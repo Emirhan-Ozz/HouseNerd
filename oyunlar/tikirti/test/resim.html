@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Tıkırtı çizimleri</title><link rel="stylesheet" href="../assets/css/hareket.css"><body style="margin:0;background:#2f3e7a;display:flex;flex-wrap:wrap;gap:10px;padding:10px"><script type="module">
+import * as C from '../assets/js/cizimler.js'; const e = document.body, s = (k, ic, w) => e.insertAdjacentHTML('beforeend', `<svg viewBox="${k}" width="${w}">${ic}</svg>`);
+e.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute"><defs>${C.TANIM}</defs></svg>`);
+for (const k in C.ODA) s('0 0 180 152', C.ODA[k], 370); C.PERDE.forEach(p => s('0 0 180 152', p, 270)); C.BOS.forEach(p => s('0 0 180 152', p, 270)); for (const k in C.ODA) { const [x, y, w] = C.YUZ[k]; s(`${x} ${y} ${w} ${w}`, C.ODA[k], 110); }
+e.insertAdjacentHTML('beforeend', C.EV.map(v => `<svg viewBox="0 0 ${v.en} ${v.boy}" height="300">${v.govde}</svg>`).join('') + [[C.PENCERE, 200], [C.SAAT, 170], [C.MUZEYYEN, 210]].map(([c, w]) => `<div style="width:${w}px">${c}</div>`).join('') + ['masa', 'simge', 'zemin'].map(a => `<img src="../assets/img/${a}.svg" height="110">`).join(''));
+</script>

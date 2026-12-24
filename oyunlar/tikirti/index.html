@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tıkırtı</title>
+    <meta name="description" content="Kulağını duvara daya, kim nerede oturuyor bul. Koku yukarı çıkar, su aşağı damlar, ses yan komşuya geçer. Her gün yeni bir apartman.">
+    <meta name="theme-color" content="#1B2350">
+    <meta property="og:title" content="Tıkırtı">
+    <meta property="og:description" content="Kulağını duvara daya, kim nerede oturuyor bul. Her gün yeni bir apartman.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/hareket.css?v=9">
+    <link rel="stylesheet" href="assets/css/tikirti.css?v=9">
+    <script type="module" src="assets/js/oyun.js?v=9"></script>
+</head>
+<body data-mod="gun">
+    <svg id="tanimlar" width="0" height="0" aria-hidden="true"><defs></defs></svg>
+    <div class="oda" aria-hidden="true">
+        <div class="pencere" id="pencere"></div>
+        <div class="zemin"></div>
+        <div class="sabah"></div>
+    </div>
+
+    <header class="ust">
+        <h1 id="logo">Tıkırtı</h1>
+        <p class="saatcik" id="saatcik"></p>
+        <nav>
+            <a class="yazi" href="../../web/#tikirti">Bütün oyunlar</a>
+            <button type="button" class="yazi" data-git="gun">Bugün</button>
+            <button type="button" class="yazi" data-git="sinirsiz">Sınırsız</button>
+            <button type="button" class="yazi" data-ac="nasil">Nasıl oynanır</button>
+            <button type="button" class="yazi" data-ac="karne">Karnem</button>
+            <button type="button" data-ses aria-label="Ses"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="dalga" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+            <button type="button" class="dar" data-ac="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </nav>
+    </header>
+
+    <main class="sahne">
+        <section class="usta">
+            <p class="laf" id="laf" role="status"></p>
+            <div class="muz" id="muz"></div>
+        </section>
+        <section class="evyeri" aria-label="Apartman">
+            <div class="ev" id="ev"></div>
+            <img class="masa" src="assets/img/masa.svg" alt="">
+        </section>
+        <section class="yan">
+            <div class="saatkutu"><div class="saat" id="saat" aria-hidden="true"></div><p id="vakit"></p></div>
+            <div id="tezgah"></div>
+        </section>
+    </main>
+
+    <dialog id="sonuc" aria-labelledby="sonucBaslik"></dialog>
+    <dialog id="karne" aria-labelledby="karneBaslik"></dialog>
+    <dialog id="nasil" aria-labelledby="nasilBaslik">
+        <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+        <h2 id="nasilBaslik">Kim nerede oturuyor?</h2>
+        <ol class="kurallar" id="kurallar"></ol>
+        <ul class="notlar">
+            <li>Bir daireye dokun, bir daha dokun: bardağı dayar, oraya <b>dışarıdan</b> ne geldiğini duyarsın. İçeride kimin olduğunu söylemez.</li>
+            <li>Perdesi kapalı dairelerde biri oturur. Karanlık daireler boştur ama kulak vermek için iyi yerdir.</li>
+            <li>Kimin oturduğundan eminsen daireyi seç, komşuya dokun: kapı çalınır. Doğruysa bedava, yanlışsa çaya buyur ederler, <b>2 saat</b> gider.</li>
+            <li>Her dinleme <b>1 saat</b>. Gün 06.00'da ağarır, o saate kadar herkesi bul.</li>
+        </ul>
+        <div class="dizi"><button type="button" class="dugme" data-git="alistirma">Müzeyyen'le dene</button><button type="button" class="dugme acik" data-kapat>Anladım</button></div>
+    </dialog>
+    <dialog id="menu" aria-labelledby="menuBaslik">
+        <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+        <h2 id="menuBaslik">Tıkırtı</h2>
+        <div class="dizi">
+            <button type="button" class="dugme acik" data-git="gun">Bugünün apartmanı</button>
+            <button type="button" class="dugme acik" data-git="sinirsiz">Sınırsız</button>
+            <button type="button" class="dugme acik" data-ac="nasil">Nasıl oynanır</button>
+            <button type="button" class="dugme acik" data-ac="karne">Karnem</button>
+            <button type="button" class="dugme acik" data-ses-yazi></button>
+            <a class="dugme acik" href="../../web/#tikirti">Oyun Apartmanı</a>
+        </div>
+    </dialog>
+</body>
+</html>

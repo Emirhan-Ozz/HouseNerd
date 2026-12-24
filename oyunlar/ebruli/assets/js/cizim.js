@@ -1,5 +1,5 @@
 // Küçük SVG parçaları: yıldızlar, kavanozlar, fırça
-import { kar } from './motor.js?v=15';
+import { kar } from './motor.js?v=16';
 
 const yildizYol = (r, k = .52) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, q = i % 2 ? r * k : r; return (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); }).join('L') + 'Z';
 const Y = yildizYol(20.5), Y2 = yildizYol(10, .5);

@@ -47,10 +47,14 @@
 - **Risk:** şansa bağlı hissettirmesi. Huylar tam kurallı olmalı.
 
 ### Tıkırtı (Müzeyyen)
-- **Kural:** koku yukarı çıkar, su aşağı damlar, ses yan komşuya geçer. Dokununca dairenin içindekini değil, oraya dışarıdan geleni öğrenirsin. Az dinleyen iyi skor alır.
-- **Günlük:** 12 daire, 7-8 kiracı. Üretici tek çözüm olduğunu kendisi doğrular.
+- **Durum:** yapıldı, `oyunlar/tikirti/`.
+- **Kural:** koku bir üst kata çıkar, su bir alt kata damlar, ses iki yan komşuya geçer. Dokununca dairenin içindekini değil, oraya dışarıdan geleni öğrenirsin. Dinleme 1 saat, yanlış kapı 2 saat, doğru kapı bedava. Saat 06.00'da gün ağarır.
+- **Komşular:** koku, su ve sesin yedi birleşimi, her birinin izi farklı (mantıcı, küvetçi, balıkçı, davulcu, mısırcı, çamaşırcı, bebek).
+- **Günlük:** 12 daire, 7 komşu. Her apartmanın tahmin etmeden çözülebildiğini üretici kendisi doğrular. Sınırsız'da 4, 5 ve 7 komşulu evler var.
+- **Oynarken değişen:** boş daireler gizliyken 12 daireden 9'unu dinlemek gerekiyordu; şimdi dolu dairelerin perdesi baştan görünür. Yanlış kapı 1 saatken rastgele kapı çalmak küçük evde dinlemekten iyiydi, 2 saate çıktı.
+- **Ölçülen zorluk** (her boyda 400 ev, bilgisayar denemesi, sabaha yetişme küçük/orta/büyük): hatasız oynayan %100/100/100, insan gibi oynayan %96/94/92, dalgın oynayan %92/72/46, rastgele kapı çalan %48/14/2. Gerçek oyuncuyla henüz denenmedi.
 - **En yakın benzer:** mayın tarlası (komşuluk mantığı), Unheard (dinleyerek dedektiflik).
-- **Risk:** portal da apartman olduğu için karışabilir; bu yüzden bebek evi olarak çizildi. Her ses simgeyle de gösterilmeli.
+- **Risk:** portal da apartman olduğu için karışabilir; bu yüzden bebek evi olarak çizildi. Her ses simgeyle ve yazıyla da gösterilir, sessiz oynanabilir.
 
 ### Eğri Büğrü (Cıva)
 - **Kural:** silindir ayna anamorfozu. Masadaki nokta kutupsal dönüşümle aynadaki noktaya gider. Mürekkep 20 saniyede kurur, 3 hak.

@@ -27,8 +27,8 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .ust { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 22px 10px 26px; background: linear-gradient(#fff6e2 0 calc(100% - 12px), #d9a067 0 calc(100% - 9px), var(--ahsap) 0 calc(100% - 3px), #7d4a26 0); box-shadow: 0 6px 12px rgba(90, 45, 15, .2); }
 #logo { font: 400 38px/1 var(--baslik); padding: 4px 6px 8px 0; background: var(--desen, linear-gradient(90deg, var(--kir), var(--sari))) 40% 30% / 230px; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 var(--lac)) drop-shadow(0 0 .6px var(--lac)); }
 .ust nav { display: flex; align-items: center; gap: 6px; }
-.ust button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 13px; background: none; font-weight: 700; cursor: pointer; }
-.ust button:hover { background: #f6e2b8; }
+.ust button, .ust a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 13px; background: none; font-weight: 700; text-decoration: none; cursor: pointer; }
+.ust button:hover, .ust a:hover { background: #f6e2b8; }
 .ust button[aria-current] { background: var(--lac); color: #fff; }
 .ust .dar { display: none; }
 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

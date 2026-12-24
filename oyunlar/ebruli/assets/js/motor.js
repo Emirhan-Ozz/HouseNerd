@@ -1,5 +1,5 @@
 // Su motoru: teknedeki her leke bir çokgendir. Damla, tarak ve biz bu çokgenleri iter; hiçbir desen hazır resim değildir.
-import { EN, BOY, GOZ, rasgele } from './bulmaca.js?v=15';
+import { EN, BOY, GOZ, rasgele } from './bulmaca.js?v=16';
 
 const TAU = Math.PI * 2;
 let X = 0, Y = 0; // itme işlevlerinin sonucu (her noktada yeni dizi açmamak için)

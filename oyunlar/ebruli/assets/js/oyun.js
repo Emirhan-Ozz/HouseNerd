@@ -1,9 +1,9 @@
 // Ebruli: oyunun akışı. Matematik bulmaca.js'te, su motor.js'te.
-import { EN, BOY, GOZ, uret, durum, it, gunNo } from './bulmaca.js?v=15';
-import { Tekne, zeminHazirla, tekneKur, halkalar, SULAR, SERBEST, BITISLER } from './motor.js?v=15';
-import { yildizSvg, minikYildiz, kavanoz, kavanozEn, firca } from './cizim.js?v=15';
-import { ses, sesAyarla } from './ses.js?v=15';
-import { D, sakla, gunKaydi } from './kayit.js?v=15';
+import { EN, BOY, GOZ, uret, durum, it, gunNo } from './bulmaca.js?v=16';
+import { Tekne, zeminHazirla, tekneKur, halkalar, SULAR, SERBEST, BITISLER } from './motor.js?v=16';
+import { yildizSvg, minikYildiz, kavanoz, kavanozEn, firca } from './cizim.js?v=16';
+import { ses, sesAyarla } from './ses.js?v=16';
+import { D, sakla, gunKaydi } from './kayit.js?v=16';
 
 const $ = s => document.querySelector(s), sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const su = $('#su'), tuval = $('#tuval'), isaret = $('#isaret'), laf = $('#laf'), tezgah = $('#tezgah'), ctx = tuval.getContext('2d');

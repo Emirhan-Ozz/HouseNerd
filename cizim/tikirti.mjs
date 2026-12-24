@@ -265,3 +265,6 @@ ortu += at(MX, MY, g(g(`<path d="${cam}" fill="#7fb4e4" fill-opacity=".12" strok
 ortu += ell(521, 792, 7, 8, '#fff') + circ(520, 793, 3.6, GECE);
 
 save('tikirti', { defs: defs + odaKlip, css, body, ortu });
+
+// oyunun çizimleri (tikirti-oyun.mjs) aynı komşuları ve Müzeyyen'i kullanır
+export { line, nokta, dizi, gec, komsu, gozN, al, davul, kuvet, manti, muz, ayaklar, defs, css, EGIM, GECE, SARI, SU, KREM, TAHTA, PEMBE };
