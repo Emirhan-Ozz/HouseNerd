@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><meta charset="utf-8"><title>Daire önizleme</title>
+<!-- Çizerken bakmak için: /cizim/onizle.html?d=wordnerd&karanlik&zil  (oran için &w=390&h=330) -->
+<style>body{margin:0;background:#222}#o{width:100vw;max-width:1200px;aspect-ratio:1.6;overflow:hidden}#o svg{width:100%;height:100%;display:block}#o.karanlik .ortu{opacity:1}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap">
+<div id="o"></div>
+<script>
+const q = new URLSearchParams(location.search), o = document.getElementById('o');
+if (q.has('w')) { o.style.width = q.get('w') + 'px'; o.style.aspectRatio = 'auto'; o.style.height = q.get('h') + 'px'; }
+o.classList.toggle('karanlik', q.has('karanlik')); o.classList.toggle('zil', q.has('zil'));
+fetch('../web/assets/img/' + (q.get('k') || 'daireler') + '/' + q.get('d') + '.svg?' + Date.now()).then(r => r.text()).then(t => { o.innerHTML = t; });
+</script></html>

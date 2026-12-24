@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>…</title><body style="font:16px sans-serif"><script type="module">
+// Bir damlanın bir karesi kaç ms? (hesap + çizim, tuval okunarak gerçekten çizdirilir)
+import { zeminHazirla, SULAR, halkalar, BITISLER } from '../assets/js/motor.js'; import { uret, EN, BOY } from '../assets/js/bulmaca.js';
+for (const w of [688, 1100]) { const c = document.createElement('canvas'); c.width = w; c.height = w * 1.25; const x = c.getContext('2d'); x.scale(w / EN, w / EN); const t = zeminHazirla(3, 2), b = uret(1, 2); for (const q of b.slice(0, 4)) t.damla(...q.cozum, q.r, halkalar(SULAR[2].renk[q.renk], q.r));
+  let a = performance.now(); const d = t.damlaBaslat(...b[4].cozum, b[4].r, halkalar('#3CC2B0', b[4].r)), haz = performance.now() - a; a = performance.now(); for (let i = 1; i <= 30; i++) d.kare(i / 30); const hes = (performance.now() - a) / 30; a = performance.now(); for (let i = 1; i <= 30; i++) t.ciz(x, '#431030'); x.getImageData(0, 0, 1, 1); const ciz = (performance.now() - a) / 30;
+  document.body.insertAdjacentHTML('beforeend', `<p>${w} px, ${t.nokta} nokta: hazırlık ${haz.toFixed(1)} ms, kare hesabı ${hes.toFixed(2)} ms, çizim ${ciz.toFixed(2)} ms</p>`); }
+document.title = 'bitti';
+</script>

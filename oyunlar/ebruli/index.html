@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ebruli</title>
+    <meta name="description" content="Her damla, öncekileri kenara iter. Renkleri yıldızlarının altına getir, kâğıdı yatır, ebrunu defterine as.">
+    <meta name="theme-color" content="#FBE9C2">
+    <meta property="og:title" content="Ebruli">
+    <meta property="og:description" content="Her damla, öncekileri kenara iter. Günde üç kâğıt.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/ebruli.css?v=15">
+    <script type="module" src="assets/js/oyun.js?v=15"></script>
+</head>
+<body>
+    <div class="oda" aria-hidden="true">
+        <img class="pencere" src="assets/img/pencere.svg" alt="">
+        <div class="huzme"></div>
+        <div class="lambri"></div>
+        <div class="zemin"></div>
+    </div>
+
+    <header class="ust">
+        <h1 id="logo">Ebruli</h1>
+        <nav aria-label="Oyun">
+            <button type="button" class="yazi" data-git="gun">Bugün</button>
+            <button type="button" class="yazi" data-git="sinirsiz">Sınırsız</button>
+            <button type="button" class="yazi" data-git="serbest">Serbest tekne</button>
+            <button type="button" class="yazi" data-ac="nasil">Nasıl oynanır</button>
+            <button type="button" class="simge" data-ac="defter" aria-label="Defterim"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M3.500 7.500H8M3.500 12H8M3.500 16.500H8"/></svg><span class="yazi">Defterim</span></button>
+            <button type="button" class="simge" data-ses aria-pressed="true" aria-label="Ses"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="dalga" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+            <button type="button" class="simge dar" data-ac="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </nav>
+    </header>
+
+    <main class="atolye">
+        <section class="usta" aria-label="Kitre">
+            <p class="laf" id="laf" role="status"></p>
+            <div class="kitre" id="kitre" aria-hidden="true"></div>
+        </section>
+
+        <section class="tekne" aria-label="Ebru teknesi">
+            <img class="cerceve" src="assets/img/tekne.svg" alt="" draggable="false">
+            <div class="su" id="su" tabindex="0" role="application" aria-label="Tekne. Ok tuşlarıyla fırçayı gezdir, boşlukla damlat.">
+                <canvas id="tuval"></canvas>
+                <div class="isilti"></div>
+                <svg id="isaret" viewBox="0 0 720 900" aria-hidden="true"></svg>
+            </div>
+            <div class="ortu-kagit" id="ortuKagit" aria-hidden="true"></div>
+        </section>
+
+        <section class="yan" aria-label="Boyalar">
+            <ol class="ip" id="ip" aria-label="Günün üç kâğıdı"></ol>
+            <h2 id="baslik"></h2>
+            <div class="tezgah" id="tezgah"></div>
+        </section>
+    </main>
+
+    <dialog id="baski" aria-label="Ebrun"></dialog>
+    <dialog id="defter" aria-label="Defterim"></dialog>
+    <dialog id="menu" aria-label="Menü">
+        <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+        <h2>Ebruli</h2>
+        <div class="dizi">
+            <button type="button" class="dugme acik" data-git="gun">Günün kâğıtları</button>
+            <button type="button" class="dugme acik" data-git="sinirsiz">Sınırsız</button>
+            <button type="button" class="dugme acik" data-git="serbest">Serbest tekne</button>
+            <button type="button" class="dugme acik" data-ac="nasil">Nasıl oynanır</button>
+            <a class="dugme acik" href="../../web/#ebruli">Oyun Apartmanı</a>
+        </div>
+    </dialog>
+    <dialog id="nasil" aria-label="Nasıl oynanır">
+        <button type="button" class="kapat" data-kapat aria-label="Kapat">×</button>
+        <h2>Her damla, öncekileri iter</h2>
+        <div class="anlatim">
+            <canvas id="gosteri" width="360" height="300" aria-hidden="true"></canvas>
+            <ol>
+                <li>Boyalar numara sırasıyla düşer. Büyük damla çok iter, küçük damla az.</li>
+                <li>Bir rengi yıldızına değil, sonrakilerin onu iteceği yolun başına damlat.</li>
+                <li>Su durulunca her yıldız kendi renginin <b>gözünde</b>, ortadaki açık halkada kalmalı.</li>
+                <li>Olmadıysa suyu tazele. Soluk halkalar geçen seferki damlalarını gösterir.</li>
+            </ol>
+        </div>
+        <div class="dizi">
+            <button type="button" class="dugme" data-git="alistirma">Kitre'yle dene</button>
+            <button type="button" class="dugme acik" data-kapat>Anladım</button>
+        </div>
+    </dialog>
+    <noscript>Ebruli için JavaScript açık olmalı.</noscript>
+</body>
+</html>
