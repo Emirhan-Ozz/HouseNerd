@@ -1,13 +1,16 @@
-// Portalın maskotu: çatı şapkalı, elinde beş anahtarla Nerdy; yanında öbür dört oyunun Nerdy'si. Sayfanın en üstünde, tabelanın üstünde durur.
-// Ayaklar çizimin alt kenarındadır. Işık çizginin dışına taşar (svg overflow: visible). Önek: mk- (karakterlerin önekleri m1..m4)
+// Portalın maskotu: çatı şapkalı, elinde sekiz anahtarla Nerdy; yanında öbür oyunların Nerdy'leri, FightNerd'inki tepede uçar. Sayfanın en üstünde, tabelanın üstünde durur.
+// Ayaklar çizimin alt kenarındadır. Işık çizginin dışına taşar (svg overflow: visible). Önek: mk- (karakterlerin önekleri m1..m7)
 import { save, many, n, rect, circ, ell, path, line, g, at, lin, rad, dark, lite } from './lib.mjs';
 import { nerdy, nerdyDefs } from './nerdy.mjs';
 import { KISI as SAH, kisiDefs as d1 } from './chessnerd.mjs';
 import { SEKERCI, kisiDefs as d2 } from './candynerd.mjs';
 import { KISI as TATIL, kisiDefs as d3 } from './noworrynerd.mjs';
 import { KISI as TOP, kisiDefs as d4 } from './ballnerd.mjs';
+import { KISI as PILOT, kisiDefs as d5 } from './fastnerd.mjs';
+import { KISI as USTA, kisiDefs as d6 } from './blocknerd.mjs';
+import { KISI as KAHRAMAN, kisiDefs as d7 } from './fightnerd.mjs';
 
-const W = 1060, H = 460, KIR = '#d8343c', KREM = '#fff1dc', ALTIN = '#ffcf3d';
+const W = 1290, H = 460, KIR = '#d8343c', KREM = '#fff1dc', ALTIN = '#ffcf3d';
 
 // ---------- çatı şapka: kiremit, tüten baca, ışığı yanan tavan arası ----------
 const sirt = y => { const t = (y + 12) / 56; return [54 - 32 * t, 106 + 32 * t]; };
@@ -19,9 +22,9 @@ const CATI = many(3, i => circ(112, -34, 6.5, '#fff', `class="mk-duman" style="a
   + line('M54 -12H106', '#9e1f2c', 6) + line('M54 -13H106', '#ff7a72', 2.4) + circ(54, -12, 4.2, ALTIN) + circ(106, -12, 4.2, ALTIN)
   + pencere + path('M19 45Q18 40 22 39Q80 29 138 39Q142 40 141 45Q141 49 137 48.500Q80 38 23 48.500Q19 49 19 45Z', KREM) + path('M19 45Q19 49 23 48.500Q80 38 137 48.500Q141 49 141 45Q80 34 19 45Z', '#e0c49a');
 
-// ---------- anahtarlar: beş oyun, beş renk ----------
+// ---------- anahtarlar: sekiz oyun, sekiz renk ----------
 const anahtar = (c, a, i) => `<g transform="rotate(${a})"><g class="mk-anahtar" style="animation-delay:-${i * .37}s">${line('M0 7V31', dark(c, .3), 4.6) + line('M0 7V31', c, 3) + path('M1 23H8V26.500H5.500V28.500H8V32H1Z', c) + circ(0, 9, 6.4, c, `stroke="${dark(c, .3)}" stroke-width="1.2"`) + circ(0, 9, 2.6, dark(c, .45)) + line('M-3.6 6.5q1.500 -2 3.500 -2.200', lite(c, .6), 1.3)}</g></g>`;
-const DEMET = circ(0, 0, 7.6, 'none', 'stroke="#b8801a" stroke-width="3.6"') + circ(0, 0, 7.6, 'none', `stroke="${ALTIN}" stroke-width="2.2"`) + g([['#3f8df0', 44], ['#12a59b', 22], ['#b06bff', -44], ['#ff5f7a', -22], ['#63c05f', 0]].map(([c, a], i) => anahtar(c, a, i)).join(''), 'transform="translate(0 5)"');
+const DEMET = circ(0, 0, 7.6, 'none', 'stroke="#b8801a" stroke-width="3.6"') + circ(0, 0, 7.6, 'none', `stroke="${ALTIN}" stroke-width="2.2"`) + g([['#3f8df0', 63], ['#b06bff', -63], ['#12a59b', 45], ['#ff7ab8', -45], ['#ff9226', 27], ['#ff5f7a', -27], ['#ffd23f', 9], ['#63c05f', -9]].map(([c, a], i) => anahtar(c, a, i)).join(''), 'transform="translate(0 5)"');
 
 // sol kol havada, anahtar demeti elinde
 let B = nerdy(CATI); const kol = 'transform="translate(39 94) rotate(48)"', dirsek = 'transform="translate(0 18) rotate(-50)"';
@@ -29,17 +32,21 @@ if (!B.includes(kol) || !B.includes(dirsek)) throw new Error('sol kol bulunamad�
 B = B.replace(dirsek, 'transform="translate(0 18) rotate(26)"').replace(kol, 'transform="translate(38 95) rotate(98)"').replace(/<\/g>\s*$/, '') + at(1, 81, `<g class="mk-demet">${DEMET}</g>`) + '</g>';
 B = B.replaceAll('wn-', 'mk-');
 
-const kucuk = (s, eski, yeni) => s.replaceAll(eski, yeni), M = [[SAH, d1, 'cn-', 'm1-', 'chessnerd', 70, 1.2], [SEKERCI, d2, 'cy-', 'm2-', 'candynerd', 194, 1.12], [TATIL, d3, 'nw-', 'm3-', 'noworrynerd', 858, 1.12], [TOP, d4, 'bn-', 'm4-', 'ballnerd', 984, 1.2]];
+const kucuk = (s, eski, yeni) => s.replaceAll(eski, yeni), M = [[SAH, d1, 'cn-', 'm1-', 'chessnerd', 78, 1.2], [SEKERCI, d2, 'cy-', 'm2-', 'candynerd', 199, 1.12], [PILOT, d5, 'fn-', 'm5-', 'fastnerd', 316, 1.12], [TATIL, d3, 'nw-', 'm3-', 'noworrynerd', 974, 1.12], [TOP, d4, 'bn-', 'm4-', 'ballnerd', 1093, 1.2], [USTA, d6, 'bk-', 'm6-', 'blocknerd', 1214, 1.12], [KAHRAMAN, d7, 'fg-', 'm7-', 'fightnerd', 1052, 1.24]];
 const defs = nerdyDefs.replaceAll('wn-', 'mk-') + M.map(m => kucuk(m[1], m[2], m[3])).join('') + `<clipPath id="mk-cati"><path d="M22 44L54 -12H106L138 44Q80 34 22 44Z"/></clipPath>` + rad('mk-cam', [[0, '#fff6c8'], [1, '#ffb938']]) + rad('mk-hale', [[0, '#fff3c4', .85], [.45, '#ffe08a', .35], [1, '#ffe08a', 0]]) + rad('mk-isin', [[.2, '#fff3c4', .5], [1, '#fff3c4', 0]]);
 const css = `
 .maskot svg{overflow:visible}
-.mk-nefes,.m1-nefes,.m2-nefes,.m3-nefes,.m4-nefes{animation:mk-nefes 3s ease-in-out infinite;transform-origin:80px 146px}
-.m1-nefes{animation-delay:-.6s}.m2-nefes{animation-delay:-1.9s}.m3-nefes{animation-delay:-1.2s}.m4-nefes{animation-delay:-2.5s}
+.mk-nefes,.m1-nefes,.m2-nefes,.m3-nefes,.m4-nefes,.m5-nefes,.m6-nefes{animation:mk-nefes 3s ease-in-out infinite;transform-origin:80px 146px}
+.m1-nefes{animation-delay:-.6s}.m2-nefes{animation-delay:-1.9s}.m3-nefes{animation-delay:-1.2s}.m4-nefes{animation-delay:-2.5s}.m5-nefes{animation-delay:-.2s}.m6-nefes{animation-delay:-1.6s}
 .mk-kol{animation:mk-selam 3.4s ease-in-out infinite}
-.m1-kol,.m2-kol,.m3-kol,.m4-kol{animation:mk-selam 5s ease-in-out infinite}
-.m2-kol{animation-delay:-3.1s}.m3-kol{animation-delay:-1.4s}.m4-kol{animation-delay:-4.2s}
-.mk-kapak,.m1-kapak,.m2-kapak,.m3-kapak,.m4-kapak{animation:mk-kirp 5s infinite}
-.m1-kapak{animation-delay:-1.3s}.m2-kapak{animation-delay:-2.2s}.m3-kapak{animation-delay:-3.4s}.m4-kapak{animation-delay:-.7s}
+.m1-kol,.m2-kol,.m3-kol,.m4-kol,.m5-kol,.m6-kol{animation:mk-selam 5s ease-in-out infinite}
+.m2-kol{animation-delay:-3.1s}.m3-kol{animation-delay:-1.4s}.m4-kol{animation-delay:-4.2s}.m5-kol{animation-delay:-2.3s}.m6-kol{animation-delay:-.6s}
+.mk-kapak,.m1-kapak,.m2-kapak,.m3-kapak,.m4-kapak,.m5-kapak,.m6-kapak,.m7-kapak{animation:mk-kirp 5s infinite}
+.m1-kapak{animation-delay:-1.3s}.m2-kapak{animation-delay:-2.2s}.m3-kapak{animation-delay:-3.4s}.m4-kapak{animation-delay:-.7s}.m5-kapak{animation-delay:-2.9s}.m6-kapak{animation-delay:-4.1s}.m7-kapak{animation-delay:-1.8s}
+.mk-uc{animation:mk-uc 4.6s ease-in-out infinite}
+.m7-pelerin{animation:mk-pel 1.1s ease-in-out infinite alternate;transform-origin:80px 98px}
+.m7-bag{animation:mk-pel 1.3s ease-in-out infinite alternate;transform-origin:124px 74px}
+.m7-pervane{animation:mk-perv .5s linear infinite;transform-box:fill-box;transform-origin:center}
 .mk-duman{animation:mk-duman 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .mk-demet{animation:mk-salla 2.6s ease-in-out infinite alternate}
 .mk-anahtar{animation:mk-sallan 1.7s ease-in-out infinite alternate}
@@ -58,13 +65,16 @@ const css = `
 @keyframes mk-salla{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes mk-sallan{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 @keyframes mk-don{to{transform:rotate(360deg)}}
+@keyframes mk-uc{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(12px,-14px) rotate(3deg)}65%{transform:translate(-10px,8px) rotate(-3deg)}}
+@keyframes mk-pel{from{transform:skewX(-5deg) scaleY(.96)}to{transform:skewX(6deg) scaleY(1.06)}}
+@keyframes mk-perv{50%{transform:scaleX(.15)}}
 @keyframes mk-hop{40%{transform:translateY(-34px)}}
-@media(prefers-reduced-motion:reduce){[class^=mk-],[class^=m1-],[class^=m2-],[class^=m3-],[class^=m4-]{animation:none!important;transition:none}.mk-duman{opacity:0}}`;
+@media(prefers-reduced-motion:reduce){[class^=mk-],[class^=m1-],[class^=m2-],[class^=m3-],[class^=m4-],[class^=m5-],[class^=m6-],[class^=m7-]{animation:none!important;transition:none}.mk-duman{opacity:0}}`;
 
-const S = 2.34, X = 530, Y = H - 3;
+const S = 2.34, X = W / 2, Y = H - 3;
 const kisi = (ic, x, s) => at(x, Y, g(ic, `transform="scale(${s}) translate(-80 -150)"`));
 let body = at(X, 230, circ(0, 0, 400, 'url(#mk-hale)', 'class="mk-parlak"') + g(many(12, i => { const a = i * 30 * Math.PI / 180, b = a + .2; return path(`M0 0L${n(Math.cos(a) * 560)} ${n(Math.sin(a) * 560)}L${n(Math.cos(b) * 560)} ${n(Math.sin(b) * 560)}Z`, 'url(#mk-isin2)'); }), 'class="mk-isin"'));
 const isin2 = `<radialGradient id="mk-isin2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="560"><stop offset=".25" stop-color="#fff3c4" stop-opacity=".42"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>`;
-body += M.map(([ic, , e, y, id, x, s]) => `<a href="#${id}" tabindex="-1" class="mk-ziyaret"><g class="mk-zipla">${kisi(kucuk(ic, e, y), x, s)}</g></a>`).join('');
+body += M.map(([ic, , e, y, id, x, s]) => { const k = kucuk(ic, e, y).replace(id === 'fightnerd' ? /^<ellipse[^>]*>/ : /$^/, ''), c = id === 'fightnerd' ? at(x, 232, `<g class="mk-uc">${g(k, `transform="rotate(13) scale(${s}) translate(-80 -150)"`)}</g>`) : kisi(k, x, s); return `<a href="#${id}" tabindex="-1" class="mk-ziyaret"><g class="mk-zipla">${c}</g></a>`; }).join('');
 body += `<g class="mk-ev"><g class="mk-zipla"><g class="mk-hop">${kisi(B, X, S)}</g></g></g>`;
 save('maskot', { w: W, h: H, dir: 'bina', defs: defs + isin2, css, body });

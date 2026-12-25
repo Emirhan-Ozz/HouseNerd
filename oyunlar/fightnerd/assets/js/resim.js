@@ -1,0 +1,21 @@
+// Resimlik: kartlardaki düşman, silah, konuk ve Nerdy resimleri dosya değildir, oyunun kendi modellerinden o anda çekilir.
+// <canvas class="rsm" data-r="d:yazim"> · d düşman, s silah, k konuk, n Nerdy (n:kalem:classic:sevin)
+import * as U from 'three'; import { cizgiMalzeme, ciz } from './malzeme.js?v=1'; import { yont } from './yontu.js?v=1'; import { dusmanModel } from './model-dusman.js?v=1'; import { Nerdy, silahGeo, konukCiz } from './model-nerdy.js?v=1'; import { KONUK } from './konuklar.js?v=1';
+const B = 320; let r = null, s, k, mal, depo = new Map(), sira = [], is = 0;
+function kur() { const t = document.createElement('canvas'); r = new U.WebGLRenderer({ canvas: t, alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(B, B, false); r.setClearColor(0, 0); s = new U.Scene(); const g = new U.DirectionalLight('#fff4e0', 2.7); g.position.set(-5, 9, 9); s.add(g, new U.HemisphereLight('#e8f0ff', '#9a8fc0', 1.8)); k = new U.PerspectiveCamera(22, 1, .1, 200); mal = cizgiMalzeme(); }
+const DURUS = { d: [.42, .2], s: [0, .1], k: [.25, .1], n: [.42, .12] };
+function model(a) {
+  const [t, id, ek = 'classic', poz = ''] = a.split(':'), G = new U.Group(); if (t === 'd') { const M = dusmanModel(id); G.add(ciz(M.govde, mal, { golge: false })); for (const p of M.parca) for (const y of p.t === 'don' ? [1] : [1, -1]) { const m = ciz(p.g, mal, { golge: false }); m.position.set(p.x * y, p.y, p.z); if (p.t !== 'don' && y < 0) m.scale.x = -1; if (p.t === 'kan') m.rotation.z = y * .25; G.add(m); } }
+  else if (t === 's') { const m = ciz(silahGeo(id), mal, { golge: false }); m.rotation.set(0, Math.PI / 2, 0); const w = new U.Group(); w.add(m); w.rotation.z = id === 'pergel' || id === 'kitap' ? .15 : .62; if (id === 'kitap') m.rotation.y = .3; if (id === 'pergel') m.rotation.set(-1.1, .5, 0); G.add(w); } else if (t === 'k') { const K = KONUK[id]; G.add(ciz(yont(konukCiz(id, K.renk, K.koyu)), mal, { golge: false })); } else { const n = new Nerdy(id, ek); const d = { hiz: poz === 'kos' ? 1 : 0, sevin: poz === 'sevin', olu: 0, atil: poz === 'atil', ger: 0 }; for (let i = 0; i < 26; i++) n.guncelle(1 / 60, d); if (poz === 'vur') { n.salla({ v: { tip: 'yay', a: 1.15 }, no: 0, on: .06, sn: .2, t: 0 }); for (let i = 0; i < 5; i++) n.guncelle(1 / 60, d); } if (poz === 'yat') { n.beden.rotation.x = -1.35; n.beden.position.y = -.45; } G.add(n.kok); }
+  return [G, DURUS[t]];
+}
+/** Resmi çeker (saklar) */
+export function cek(a) {
+  let c = depo.get(a); if (c) return c; if (!r) kur(); const [G, [ya, yu]] = model(a); s.add(G); G.rotation.y = ya; G.updateMatrixWorld(true); const q = new U.Box3().setFromObject(G), o = q.getCenter(new U.Vector3()), b = q.getSize(new U.Vector3()), h = Math.max(b.y * 1.02 + b.z * .25, b.x * 1.02, .6) * .56, d = h / Math.tan(11 * Math.PI / 180); k.position.set(o.x, o.y + Math.sin(yu * 1.6) * d, o.z + d + b.z * .3); k.lookAt(o.x, o.y, o.z); r.render(s, k); s.remove(G); c = document.createElement('canvas'); c.width = c.height = B; c.getContext('2d').drawImage(r.domElement, 0, 0); if (depo.size > 130) depo.delete(depo.keys().next().value); depo.set(a, c); return c;
+}
+const bas = el => { const a = el.dataset.r; if (!a || el.dataset.cek === a) return; el.dataset.cek = a; el.width = el.height = Math.min(B, +el.dataset.b || 240); const c = el.getContext('2d'); c.imageSmoothingQuality = 'high'; try { c.drawImage(cek(a), 0, 0, el.width, el.height); } catch (e) { console.error(a, e); } el.classList.add('hazir'); };
+function yuru() { is = 0; const t = performance.now(); while (sira.length && performance.now() - t < 9) { const e = sira.shift(); if (e.isConnected) bas(e); } if (sira.length) is = requestAnimationFrame(yuru); }
+let goz = null;
+/** k içindeki bütün resim tuvallerini, göründükçe doldurur */
+export function resimle(kok) { goz ||= new IntersectionObserver(l => { for (const q of l) if (q.isIntersecting) { goz.unobserve(q.target); sira.push(q.target); } if (!is && sira.length) is = requestAnimationFrame(yuru); }, { rootMargin: '300px' }); for (const e of kok.querySelectorAll('canvas.rsm:not(.hazir)')) goz.observe(e); }
+export const resim = (a, sinif = '', b = 240) => `<canvas class="rsm ${sinif}" data-r="${a}" data-b="${b}" width="4" height="4" aria-hidden="true"></canvas>`;

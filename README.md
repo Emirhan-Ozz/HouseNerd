@@ -19,6 +19,9 @@ Komutu deponun kökünde çalıştır, sonra:
 - CandyNerd: `http://localhost:5180/oyunlar/candynerd/`
 - NoWorryNerd: `http://localhost:5180/oyunlar/noworrynerd/`
 - BallNerd: `http://localhost:5180/oyunlar/ballnerd/`
+- FastNerd: `http://localhost:5180/oyunlar/fastnerd/`
+- BlockNerd: `http://localhost:5180/oyunlar/blocknerd/`
+- FightNerd: `http://localhost:5180/oyunlar/fightnerd/`
 
 WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağlantı verir.
 
@@ -42,7 +45,7 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 ## Klasörler
 
 - `web/` : portal
-- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/` : tek başına çalışan oyunlar
+- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/`, `oyunlar/fastnerd/`, `oyunlar/blocknerd/`, `oyunlar/fightnerd/` : tek başına çalışan oyunlar
 - `cizim/` : dairelerin, binanın ve oyunların çizim betikleri (`node cizim/<ad>.mjs`, oyunlarınki `<ad>-oyun.mjs`, sayfanın en üstündeki maskot `maskot.mjs`). Kurallar `cizim/REHBER.md` içinde.
 - `docs/fikirler.md` : binadan çıkarılan eski oyun fikirlerinin notları
 
@@ -117,4 +120,55 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - `node test/fizik.mjs`, `node test/icerik.mjs`, `node test/ana.mjs`: fizik ve kurallar, bütün içerik (48 atışın çözümü, 400 günün masası, çıkartmalar), ana sayfadaki menü topları.
 - `node test/rakip.mjs 40 8 3-5` iki seviyeyi 40 maç kapıştırır. `node test/atis-uret.mjs <kurs>` yeni atış üretir.
 - `test/surucu.js` tarayıcıda maçı kendi kendine oynar; `test/masa.html` salonları, ıstakaları ve karakterleri tek tek gösterir.
+- CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+
+## FastNerd
+
+Üstten görünen üç boyutlu trafik yarışı: şerit değiştir, arabalara çarpma, hızlan. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
+
+| Dosya (`oyunlar/fastnerd/assets/js/`) | İşi |
+| --- | --- |
+| `motor.js`, `modlar.js`, `gorev.js` | Yol, trafik, çarpışma, puan ve güçler; beş sürüş biçimi, günün yolu, görevler. Ekranı bilmezler |
+| `araclar.js`, `kasa.js`, `araba3b.js` | Trafik modelleri ve Nerdy'nin on dört arabası: sayıları ve üç boyutlu gövdeleri |
+| `dunyalar.js`, `dekor.js`, `yuzey.js` | On dört dünya, yol kenarı ve yolun boyası |
+| `cizer.js`, `golge.js`, `gl.js`, `sahne.js`, `oda.js` | WebGL2 çizici, gölgelendiriciler ve bütün sayfaların arkasında duran tek sahne |
+| `sayfa-*.js`, `hud.js` | Ana sayfa, sürüş, garaj, Günün Yolu, skorlar |
+| `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`fastnerd-1`), Türkçe/İngilizce, çıkartmalar |
+
+- `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `test/surucu.js` tarayıcıda kendi kendine sürer, `test/galeri.html` arabaları gösterir.
+- CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+
+## BlockNerd
+
+8x8 tahtaya parça yerleştirme. Yüz bölüm, sonsuz oyun, her gün yeni tahta. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
+
+| Dosya (`oyunlar/blocknerd/assets/js/`) | İşi |
+| --- | --- |
+| `motor.js`, `kurallar.js`, `gunluk.js` | Tahta, tepsi, kırılma, özel taşlar, hedefler, günün tahtası. Ekranı bilmezler |
+| `bolumler.js` | Yüz bölüm. Elle değiştirme: `node test/bolum-uret.mjs` yazar, zorluğu bilgisayar oyuncuyla ölçer |
+| `sahneler.js`, `dunya-ad.js`, `dekor.js`, `yuzey.js` | On dört dünya: ışık, eşyalar, zemin, adlar ve renkler |
+| `sahne.js`, `bloklar.js`, `cizer.js`, `golge.js`, `gl.js` | Tahtanın üç boyutlu görüntüsü ve WebGL2 çizici |
+| `sayfa-*.js` | Ana sayfa, piksel albümü, oyun, sonsuz, Günün Tahtası, skorlar |
+| `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`blocknerd-1`), Türkçe/İngilizce, rozetler |
+
+- `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `test/surucu.js` tarayıcıda kendi kendine oynar.
+- CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+
+## FightNerd
+
+Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, konuklardan güçler, koşu bitince mürekkeple kalıcı geliştirme. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+
+| Dosya (`oyunlar/fightnerd/assets/js/`) | İşi |
+| --- | --- |
+| `motor.js`, `akil.js`, `dalgalar.js` | Dövüş, düşman davranışları, sayfaların kuruluşu ve giderek artan zorluk. Ekranı bilmezler |
+| `dusmanlar.js`, `konuklar.js`, `silahlar.js`, `masa.js` | Yetmiş kötü, yedi konuğun güçleri, altı silah ve kalemtıraşları, kalıcı geliştirmeler. Dengenin bütün sayıları burada |
+| `sahne.js`, `efekt.js`, `isle.js`, `malzeme.js` | Üç boyutlu sahne, kamera, parçacıklar, çizgi roman görünümü (mürekkep, noktalı baskı) |
+| `dunyalar.js`, `dunyalar2.js`, `kurucu.js` | On dört dünya |
+| `yontu.js`, `model-dusman.js`, `model-nerdy.js`, `resim.js` | Kodla kurulan modeller ve sayfalardaki portreleri |
+| `girdi.js`, `ses.js` | Klavye, fare, dokunma, oyun kolu; tarayıcıda üretilen sesler ve müzik |
+| `sayfa-*.js` | Kapak, dövüş, çalışma masası, kalemlik, kötüler albümü, günün sayısı, skorlar |
+| `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`fightnerd-1`), Türkçe/İngilizce, rozetler |
+
+- `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `node test/denge.mjs 3` bilgisayar oyuncuyla kaçıncı sayfaya varıldığını ölçer.
+- `test/surucu.js` tarayıcıda kendi kendine oynar; `test/dunya.html?d=<dünya>` bir dünyayı, `test/model.html` modelleri gösterir. Paylaşım resmi: `node test/foto-al.mjs`, sonra `test/foto.html`.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.

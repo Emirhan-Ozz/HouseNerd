@@ -45,7 +45,7 @@ svg { display: block; }
 .nojs { padding: 20px; background: #fff; text-align: center; }
 
 /* ---------- gökyüzü ve çatı ---------- */
-.gok { --aile: clamp(200px, 41vh, 400px); position: relative; padding: clamp(26px, 4.6vh, 56px) 0 clamp(150px, 14vw, 232px); overflow: hidden; background: linear-gradient(var(--g1), var(--g2) 42%, var(--g3) 78%, var(--g4)); }
+.gok { --aile: clamp(200px, min(41vh, 34vw), 400px); position: relative; padding: clamp(26px, 4.6vh, 56px) 0 clamp(150px, 14vw, 232px); overflow: hidden; background: linear-gradient(var(--g1), var(--g2) 42%, var(--g3) 78%, var(--g4)); }
 .yildizlar { position: absolute; inset: 0; opacity: 0; background:
     radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent), radial-gradient(1.2px 1.2px at 90px 110px, #fff, transparent), radial-gradient(2px 2px at 160px 60px, #ffe9b0, transparent), radial-gradient(1.2px 1.2px at 210px 150px, #fff, transparent), radial-gradient(1.5px 1.5px at 260px 20px, #cfd8ff, transparent);
     background-size: 290px 190px; }
@@ -74,11 +74,11 @@ svg { display: block; }
 .tabela .n { color: var(--sari); }
 
 /* maskot: çatı şapkalı Nerdy ve komşuları, tabelanın üstündeki ışıklı rafta durur */
-.maskot { position: relative; z-index: 1; width: calc(var(--aile) * 1060 / 460); aspect-ratio: 1060 / 460; }
+.maskot { position: relative; z-index: 1; width: calc(var(--aile) * 1290 / 460); aspect-ratio: 1290 / 460; }
 .maskot svg { width: 100%; height: 100%; }
 .maskot .mk-parlak, .maskot .mk-isin { opacity: .55; }
 [data-vakit="gece"] .maskot :is(.mk-parlak, .mk-isin), [data-vakit="aksam"] .maskot :is(.mk-parlak, .mk-isin) { opacity: 1; }
-.raf { position: relative; z-index: 1; width: min(76vw, 1080px); height: 18px; border-radius: 6px; background: radial-gradient(circle at 50% 50%, #fff3c4 0 3.4px, #ffcf3d 3.8px 5px, transparent 5.6px) 0 0 / 30px 100%, linear-gradient(#f0565c, #c9363e 55%, #96222f); box-shadow: 0 5px 0 #5f1522, 0 0 26px rgba(255, 200, 90, .35); }
+.raf { position: relative; z-index: 1; width: min(78vw, 1170px); height: 18px; border-radius: 6px; background: radial-gradient(circle at 50% 50%, #fff3c4 0 3.4px, #ffcf3d 3.8px 5px, transparent 5.6px) 0 0 / 30px 100%, linear-gradient(#f0565c, #c9363e 55%, #96222f); box-shadow: 0 5px 0 #5f1522, 0 0 26px rgba(255, 200, 90, .35); }
 .selamlama { position: absolute; right: 67%; bottom: 74%; width: max-content; max-width: 270px; padding: 13px 18px; border-radius: 20px; background: #fff; color: var(--murekkep); font-weight: 700; font-size: 18px; line-height: 1.3; text-align: center; box-shadow: 0 6px 0 rgba(20, 8, 30, .28); opacity: 0; transform: translateY(12px) scale(.8); transform-origin: 100% 100%; transition: opacity .2s, transform .35s var(--yay); }
 .selamlama::after { content: ""; position: absolute; right: -15px; bottom: 16px; border: 9px solid transparent; border-left: 18px solid #fff; border-right: 0; }
 .selamlama.acik { opacity: 1; transform: none; }
@@ -172,7 +172,7 @@ footer p + p { margin-top: 8px; }
 
 /* ---------- dar ekran: oda üstte, sahanlık altta, asansör düğmeleri ekranın dibinde ---------- */
 @media (max-width: 1120px) {
-    .gok { --aile: min(40vw, 36vh); padding: 72px 0 146px; }
+    .gok { --aile: min(35vw, 36vh); padding: 72px 0 146px; }
     .tabela h1 { font-size: 13.4vw; }
     .raf { width: 92vw; height: 14px; background-size: 24px 100%, auto; }
     .selamlama { right: 66%; bottom: 72%; max-width: min(31vw, 240px); padding: 9px 12px; font-size: clamp(14px, 2.2vw, 17px); }

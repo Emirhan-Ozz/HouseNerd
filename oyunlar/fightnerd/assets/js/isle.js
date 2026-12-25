@@ -1,0 +1,20 @@
+// Son işleme: parlama ve çizgi roman baskısı (gölgede nokta tramı, kenarda renk kayması, kâğıt dokusu, vurulunca kırmızı mürekkep, karanlık kuralı).
+import * as U from 'three'; import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'; import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'; import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'; import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+export const BASKI = { uniforms: { tDiffuse: { value: null }, zaman: { value: 0 }, boy: { value: new U.Vector2(1, 1) }, tram: { value: 1 }, aci: { value: 0 }, sol: { value: 0 }, parla: { value: 0 }, parR: { value: new U.Color('#ffffff') }, kar: { value: 0 }, karM: { value: new U.Vector2(.5, .5) }, kapak: { value: 0 }, golge: { value: new U.Color('#2a1f5a') }, sis: { value: 0 } }, vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `varying vec2 vU; uniform sampler2D tDiffuse; uniform float zaman, tram, aci, sol, parla, kar, kapak; uniform vec2 boy, karM; uniform vec3 parR, golge; float ha(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  vec3 al(vec2 u){ return texture2D(tDiffuse, u).rgb; }
+  vec3 ton(vec3 c){ float m = max(c.r, max(c.g, c.b)); if (m > .82) { float n = .82 + (1. - exp(-(m - .82) * 1.1)) * .24; c *= n / m; c = mix(c, vec3(min(1., n)), smoothstep(1., 4., m) * .75); } return c; }
+  void main(){ vec2 m = vU - .5; float k = dot(m, m); vec2 s = m * k * (.007 + aci * .03 + kapak * .02); vec3 c = vec3(al(vU + s).r, al(vU).g, al(vU - s).b); c = ton(c); c = pow(max(c, 0.), vec3(1. / 2.2)); float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l), c, 1.2); c = mix(c, c * c * (3. - 2. * c), .32); c = clamp(c, 0., 1.);
+    vec2 g = mat2(.8192, -.5736, .5736, .8192) * gl_FragCoord.xy / (boy.y / 230.); float d = length(fract(g) - .5); float y = smoothstep(.42, .05, l); float n = smoothstep(.02, -.1, d - .52 * sqrt(y)) * tram; c = mix(c, c * .74 + golge * .1, n * .55);
+    float v = smoothstep(.16, .52, k); float vn = smoothstep(.03, -.08, d - .6 * v); c = mix(c, c * .5, vn * .5 * tram + v * .22);
+    float r = max(aci, sol * (.55 + .2 * sin(zaman * 5.))); if (r > 0.) { float e = smoothstep(.1, .42, k + .05 * sin(vU.x * 30. + zaman) * sin(vU.y * 26.)); float p = smoothstep(.04, -.08, d - .72 * e * r * 1.4); c = mix(c, vec3(.86, .06, .14), p * min(1., r * 1.6)); }
+    if (kar > 0.) { vec2 q = (vU - karM) * vec2(boy.x / boy.y, 1.); float e = smoothstep(.17, .5, length(q)); float p = smoothstep(.04, -.06, d - .74 * e); c = mix(c, vec3(.04, .03, .09), kar * max(p * .9, e * .82)); }
+    if (kapak > 0.) { float a = atan(m.y, m.x), z = step(.55, fract(a * 9. + ha(vec2(floor(a * 9.), 2.)) * .4)) * smoothstep(.03, .3, k); c = mix(c, vec3(l > .45 ? 1. : .06), min(1., kapak * 1.4)); c = mix(c, vec3(1., .82, .1), z * kapak); }
+    c = mix(c, parR, parla); c += (ha(gl_FragCoord.xy + fract(zaman) * 91.) - .5) * .022; gl_FragColor = vec4(c, 1.); }` };
+export class Isle {
+  constructor(r, sahne, kamera) { this.r = r; this.rt = null; this.sahne = sahne; this.kamera = kamera; this.d = 2; this.kur(); }
+  kur() { this.rt?.dispose(); this.b?.dispose(); const s = this.r.getDrawingBufferSize(new U.Vector2()), t = new U.WebGLRenderTarget(s.x, s.y, { type: U.HalfFloatType, samples: this.d > 1 ? 4 : this.d ? 2 : 0 }); this.rt = t; this.c = new EffectComposer(this.r, t); this.c.addPass(new RenderPass(this.sahne, this.kamera)); this.b = this.d > 0 ? new UnrealBloomPass(new U.Vector2(s.x / 2, s.y / 2), .3, .5, 1.02) : null; if (this.b) this.c.addPass(this.b); const e = this.p?.uniforms; this.p = new ShaderPass(BASKI); if (e) for (const k of ['golge', 'kar', 'sol']) this.p.uniforms[k].value = e[k].value; this.c.addPass(this.p); this.p.uniforms.boy.value.copy(s); }
+  derece(d) { if (d === this.d) return; this.d = d; this.kur(); }
+  boyut() { this.kur(); }
+  ciz(dt) { this.p.uniforms.zaman.value += dt; this.c.render(dt); }
+}

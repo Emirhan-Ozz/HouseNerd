@@ -131,7 +131,7 @@
 
   /* ---------- maskot: Nerdy selam verir; komşusuna dokunan o kata iner (çizimdeki bağlantılar) ---------- */
 
-  const SELAM = ['Hoş geldin! Hangi kapıyı açalım?', 'Beş anahtarım var, hepsi bir oyunun kapısı.', 'Şapkam çatı, bacam da tütüyor.', 'Komşulardan birine dokun, seni katına indirsin.'];
+  const SELAM = ['Hoş geldin! Hangi kapıyı açalım?', 'Sekiz anahtarım var, hepsi bir oyunun kapısı.', 'Şapkam çatı, bacam da tütüyor.', 'Komşulardan birine dokun, seni katına indirsin.'];
   let selamNo = 0, selamSure;
   function selam(sesli) {
     const s = $('selamlama');

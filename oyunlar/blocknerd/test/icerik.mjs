@@ -1,0 +1,20 @@
+// İçerik denetimi: node test/icerik.mjs  — dosya yolları, simgeler, iki dil, bölüm ve dünya kayıtları
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
+const K = join(dirname(fileURLToPath(import.meta.url)), '..'), oku = f => readFileSync(join(K, f), 'utf8'); let iyi = 0; const kotu = [], t = (s, ad) => { s ? iyi++ : kotu.push(ad); };
+const { BOLUMLER } = await import('../assets/js/bolumler.js?v=1'), { TEMALAR, DUNYA, RENK } = await import('../assets/js/dunya-ad.js?v=1');
+const js = readdirSync(join(K, 'assets/js')).filter(f => f.endsWith('.js')), hepsi = js.map(f => [f, oku('assets/js/' + f)]), html = oku('index.html'), css = oku('assets/css/blocknerd.css');
+// dosya yolları
+const yol = new Set([...html.matchAll(/(?:src|href|content)="((?:assets\/|\.\.?\/)[^"#?]+)/g)].map(m => m[1])); for (const y of yol) t(existsSync(join(K, y)), 'index.html dosyası yok: ' + y); for (const [f, s] of hepsi) for (const m of s.matchAll(/(?:from|import\()\s*'(\.\/[^'?]+)/g)) t(existsSync(join(K, 'assets/js', m[1])), `${f} dosyası yok: ${m[1]}`);
+const sur = new Set([html, ...hepsi.map(h => h[1])].flatMap(s => [...s.matchAll(/\?v=(\d+)/g)].map(m => m[1]))); t(sur.size === 1, 'sürüm karışık: ' + [...sur]);
+const sm = new Set([...oku('assets/img/icons.svg').matchAll(/id="([^"]+)"/g)].map(m => m[1])); for (const [f, s] of hepsi) for (const m of s.matchAll(/simge\('([^']+)'[,)]/g)) t(sm.has(m[1]), `${f} simgesi yok: ${m[1]}`);
+for (const d of TEMALAR) { t(existsSync(join(K, `assets/img/dunya/${d}.webp`)), 'dünya resmi yok: ' + d); t(DUNYA[d]?.ad.length === 2 && DUNYA[d].soz.length === 2, 'dünya yazısı eksik: ' + d); t(RENK[d]?.length >= 7, 'renk eksik: ' + d); } t(existsSync(join(K, 'assets/img/kapak.jpg')), 'kapak yok');
+// 100 bölüm: her resim ve ad farklı, dünyalar sırayla, zorluk düzgün artıyor
+t(BOLUMLER.length === 100, 'bölüm sayısı ' + BOLUMLER.length); t(new Set(BOLUMLER.map(b => b.ad[0])).size === 100, 'aynı adlı bölüm var'); t(new Set(BOLUMLER.map(b => JSON.stringify(b.resim))).size === 100, 'aynı resimli bölüm var'); const sira = [...new Set(BOLUMLER.map(b => b.d))]; t(sira.join() === TEMALAR.join(), 'dünya sırası bozuk');
+BOLUMLER.forEach((b, i) => { t(b.ad.length === 2 && b.ad.every(x => x.length > 1), `bölüm ${i + 1} adı eksik`); t(Object.keys(b.hedef).length > 0, `bölüm ${i + 1} hedefsiz`); t(b.y[0] <= b.y[1], `bölüm ${i + 1} yıldız sınırı ters`); t(b.o >= 12, `bölüm ${i + 1} çok sert: %${b.o}`); if (i > 7 && i < 92) { const o = (a, z) => BOLUMLER.slice(a, z).reduce((q, x) => q + x.o, 0) / (z - a); t(o(i, i + 8) <= o(i - 8, i) + 9, `bölüm ${i + 1} çevresinde zorluk düşüyor`); } });
+const ort = (a, z) => BOLUMLER.slice(a, z).reduce((q, b) => q + b.o, 0) / (z - a); for (let i = 20; i < 100; i += 20) t(ort(i, i + 20) < ort(i - 20, i), `${i + 1}-${i + 20} arası öncekinden kolay`); console.log('yirmişer bölümün kazanma oranı:', [0, 20, 40, 60, 80].map(i => Math.round(ort(i, i + 20))).join(', '));
+// iki dil: T( ile başlayan her yazının İngilizcesi de var, Türkçe harf taşımıyor
+let say = 0; for (const [f, s] of hepsi) for (const m of s.matchAll(/\bT\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g)) { say++; t(!/[çğışÇĞİŞ]/.test(m[2]), `${f} İngilizcesi Türkçe: ${m[2]}`); t(!/[—]/.test(m[1] + m[2]), `${f} uzun çizgi: ${m[1]}`); } t(say > 80, 'yazı sayısı az: ' + say);
+t(!/outline:\s*none/.test(css), 'odak çizgisi kapatılmış'); t(/prefers-reduced-motion/.test(css), 'az hareket ayarı yok');
+for (const [f, s] of hepsi) { t(!/service_role|sb_secret/.test(s), f + ' gizli anahtar içeriyor'); t(!/setItem\('wn_/.test(s), f + ' WordNerd verisine yazıyor'); }
+const bayt = d => readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? bayt(join(d, e.name)) : statSync(join(d, e.name)).size), 0), kb = Math.round(bayt(join(K, 'assets')) / 1024); t(kb < 1500, 'oyun çok ağır: ' + kb + ' KB');
+console.log(`içerik: ${iyi} iyi, ${kotu.length} kötü (${say} çift dilli yazı, ${kb} KB)`); for (const k of kotu) console.log('  -', k); process.exit(kotu.length ? 1 : 0);
