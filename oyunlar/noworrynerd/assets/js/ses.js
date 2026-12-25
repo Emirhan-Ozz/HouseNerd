@@ -1,5 +1,5 @@
 // Sesler dosyadan gelmez, tarayıcıda üretilir. ses('dogru') gibi çağrılır; ikinci sayı çoğu seste perdeyi yükseltir.
-import { D } from './kayit.js?v=3';
+import { D } from './kayit.js?v=4';
 let ac = null, ana = null, hisi = null; const son = {};
 function hazirla() {
   if (!ac) {

@@ -1,6 +1,6 @@
 // Resimlik: kartlardaki düşman, silah, konuk ve Nerdy resimleri dosya değildir, oyunun kendi modellerinden o anda çekilir.
 // <canvas class="rsm" data-r="d:yazim"> · d düşman, s silah, k konuk, n Nerdy (n:kalem:classic:sevin)
-import * as U from 'three'; import { cizgiMalzeme, ciz } from './malzeme.js?v=2'; import { yont } from './yontu.js?v=2'; import { dusmanModel } from './model-dusman.js?v=2'; import { Nerdy, silahGeo, konukCiz } from './model-nerdy.js?v=2'; import { KONUK } from './konuklar.js?v=2';
+import * as U from 'three'; import { cizgiMalzeme, ciz } from './malzeme.js?v=3'; import { yont } from './yontu.js?v=3'; import { dusmanModel } from './model-dusman.js?v=3'; import { Nerdy, silahGeo, konukCiz } from './model-nerdy.js?v=3'; import { KONUK } from './konuklar.js?v=3';
 const B = 320; let r = null, s, k, mal, depo = new Map(), sira = [], is = 0;
 function kur() { const t = document.createElement('canvas'); r = new U.WebGLRenderer({ canvas: t, alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(B, B, false); r.setClearColor(0, 0); s = new U.Scene(); const g = new U.DirectionalLight('#fff4e0', 2.7); g.position.set(-5, 9, 9); s.add(g, new U.HemisphereLight('#e8f0ff', '#9a8fc0', 1.8)); k = new U.PerspectiveCamera(22, 1, .1, 200); mal = cizgiMalzeme(); }
 const DURUS = { d: [.42, .2], s: [0, .1], k: [.25, .1], n: [.42, .12] };

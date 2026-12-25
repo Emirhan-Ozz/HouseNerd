@@ -1,18 +1,18 @@
 // Oyunun oynandığı yer: giriş kartı, geri sayım, üst çubuk, duraklatma, sonuç ve madalya.
 // Arkadaşla yarış da burada (#/yaris/<kod>): kod iki tarafa da aynı oyunu ve aynı tohumu verir.
-import { Sahne, karma } from './cekirdek.js?v=3';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=3';
-import { YER, yerSvg } from './yerler.js?v=3';
-import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=3';
-import { cikartmaBak } from './cikartma.js?v=3';
-import { esyaSvg } from './esya.js?v=3';
-import { T } from './dil.js?v=3';
-import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec } from './parca.js?v=3';
-import { ses, titre } from './ses.js?v=3';
-import { eko } from './uygulama.js?v=3';
+import { Sahne, karma } from './cekirdek.js?v=4';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=4';
+import { YER, yerSvg } from './yerler.js?v=4';
+import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=4';
+import { cikartmaBak } from './cikartma.js?v=4';
+import { esyaSvg } from './esya.js?v=4';
+import { T } from './dil.js?v=4';
+import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec } from './parca.js?v=4';
+import { ses, titre } from './ses.js?v=4';
+import { eko } from './uygulama.js?v=4';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
-  const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null; if (!og) { git(''); return; } if (gun && D.gun[gun]?.[id]) { git('gunluk'); return; } const m = await import(`./oyun/${id}.js?v=3`); baslik(T(...og.ad));
+  const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null; if (!og) { git(''); return; } if (gun && D.gun[gun]?.[id]) { git('gunluk'); return; } const m = await import(`./oyun/${id}.js?v=4`); baslik(T(...og.ad));
   const birim = og.birim ? ' ' + T(...og.birim) : '', dokunmatik = matchMedia('(pointer: coarse)').matches; kok.innerHTML = `<div class="oy" style="--c:${YER[id][0]}"><div class="oy-sahne${og.dom ? ' dom' : ''}"></div><div class="oy-ust"><a class="yuv" href="#/${gun ? 'gunluk' : ''}" aria-label="${T('Adaya dön', 'Back to the island')}">${simge('ilk', 22)}</a>${nerdy('idle', 'oy-nerdy')}<ul class="oy-bilgi"></ul><div class="oy-puan" aria-live="off"><b>0</b><i><u></u></i></div><button type="button" class="yuv" data-dur aria-label="${T('Duraklat', 'Pause')}">${simge('gear', 22)}</button></div><div class="oy-perde"></div></div>`; canlandir(kok);
   const kutu = $('.oy-sahne', kok), perde = $('.oy-perde', kok), pEl = $('.oy-puan b', kok), cub = $('.oy-puan u', kok), bEl = $('.oy-bilgi', kok), nEl = $('.oy-nerdy', kok), rek = () => (D.rekor[id] ||= { p: 0, m: 0, n: 0 }), derece = p => og.esik.filter(e => p >= e).length;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;

@@ -1,9 +1,9 @@
 // Başarımlar: çıkartma defterindeki yapıştırmalar. Koşul sağlanınca bir kez verilir.
-import { D, sakla, toplamYildiz, katYildiz, gunSeri } from './kayit.js?v=3';
-import { T } from './dil.js?v=3';
-import { bildir } from './parca.js?v=3';
-import { seker } from './sekerler.js?v=3';
-import { cal } from './ses.js?v=3';
+import { D, sakla, toplamYildiz, katYildiz, gunSeri } from './kayit.js?v=4';
+import { T } from './dil.js?v=4';
+import { bildir } from './parca.js?v=4';
+import { seker } from './sekerler.js?v=4';
+import { cal } from './ses.js?v=4';
 const bol = () => Object.keys(D.bolum).length, oz = t => D.ist.ozel[t] || 0;
 export const BASARIM = [
   ['ilk', 'lokum', ['İlk sipariş', 'First order'], ['Bir bölüm bitir', 'Finish a level'], () => bol() >= 1, [bol, 1]],

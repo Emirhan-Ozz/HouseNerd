@@ -63,7 +63,8 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 | `js/tema.js`, `js/themefx.js`, `css/temalar.css`, `css/scenery.css`, `css/holidays.css` | Tema seçimi, manzaralar, özel günlerde kendiliğinden açılan temalar |
 | `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
-| `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: yalnızca arkadaşlar (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
+| `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
+| `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
 | `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 

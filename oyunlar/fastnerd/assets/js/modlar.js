@@ -1,5 +1,5 @@
 // Beş sürüş biçimi, günün yolu ve sayıların yazılışı.
-import { T } from './dil.js?v=2'; import { DUNYALAR, tohumla, rastgele, Motor } from './motor.js?v=2'; import { ARABA } from './araclar.js?v=2'; import { D, bugun, enUzak } from './kayit.js?v=2'; import { carpan } from './gorev.js?v=2';
+import { T } from './dil.js?v=3'; import { DUNYALAR, tohumla, rastgele, Motor } from './motor.js?v=3'; import { ARABA } from './araclar.js?v=3'; import { D, bugun, enUzak } from './kayit.js?v=3'; import { carpan } from './gorev.js?v=3';
 export const MOD = {
   sonsuz: { ik: 'infinity', ad: ['Sonsuz Yol', 'Endless Road'], soz: ['Yol bitmez, hız durmaz. Gidebildiğin kadar git.', 'The road never ends and you never slow down. Go as far as you can.'] },
   ters: { ik: 'ters', ad: ['Çift Yön', 'Two-Way'], soz: ['Sol iki şerit üstüne geliyor. Orada puan iki kat.', 'The two left lanes come at you. Points are doubled there.'] },

@@ -1,6 +1,6 @@
 // FightNerd'in kuralları: ekran, ses ya da three.js bilmez. Saniyede 60 sabit adım; aynı tohum ve aynı girdi aynı oyunu verir.
 // Koordinatlar: x sağa, z oyuncuya doğru. Açı a: (cos a, sin a).
-import { SILAH, TIRAS } from './silahlar.js?v=2'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=2'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=2'; import { AKIL, fark } from './akil.js?v=2'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=2'; import { masaDeger } from './masa.js?v=2';
+import { SILAH, TIRAS } from './silahlar.js?v=3'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=3'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=3'; import { AKIL, fark } from './akil.js?v=3'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=3'; import { masaDeger } from './masa.js?v=3';
 export { rastgele }; export const DT = 1 / 60, FAZLAR = ['dalga', 'odul', 'secim', 'kapi', 'gecis', 'bitti'];
 const TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, hyp = Math.hypot, kis = (v, a, b) => Math.max(a, Math.min(b, v)); let kim = 1;
 export const tohumla = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -23,14 +23,16 @@ export class Oyun {
   get atTam() { return 2 + (this.lut.f_atil ? 1 : 0); }
   get saldiriHiz() { const p = this.p; return 1 + (this.et.hiz || 0) + p.hizK * this.v('f_vur') + (p.ivT > 0 ? this.v('f_ivme') : 0) + (p.yilT > 0 ? .3 : 0) + this.v('f_efsane'); }
   tirasEkle(id) { const t = TIRAS[this.sid].find(q => q[0] === id); if (!t || this.tiras.includes(id)) return; this.tiras.push(id); for (const k in t[3]) this.et[k] = (this.et[k] || 0) + t[3][k]; if (t[3].sarjor) this.p.tel += t[3].sarjor; }
-  lutufEkle(id, n = 0) { const L = LUTUF[id], p = this.p; if (this.lut[id]) { this.lut[id].s++; if (id === 'n_deniz') this.canArt(8); return; } if (L.yuva !== 'pasif') { const e = this.yuva[L.yuva]; if (e) delete this.lut[e]; this.yuva[L.yuva] = id; } this.lut[id] = { n, s: 1 }; this.ist.lutuf++; if (id === 'n_deniz') this.canArt(this.v(id)); if (id === 'f_atil') p.atHak = this.atTam; if (id === 'k_duvar') p.duvar = this.v(id); }
+  lutufEkle(id, n = LUTUF[id].n, s = 1) { const L = LUTUF[id], p = this.p; if (this.lut[id]) { this.lut[id].s++; if (id === 'n_deniz') this.canArt(8); return; } if (L.yuva !== 'pasif') { const e = this.yuva[L.yuva]; if (e) delete this.lut[e]; this.yuva[L.yuva] = id; } this.lut[id] = { n, s }; this.ist.lutuf++; if (id === 'n_deniz') this.canArt(this.v(id)); if (id === 'f_atil') p.atHak = this.atTam; if (id === 'k_duvar') p.duvar = this.v(id); }
   canArt(n) { this.p.tam += n; this.sifa(n); }
   sifa(n) { const p = this.p, e = p.can; p.can = Math.min(p.tam, p.can + n); if (p.can - e >= .5) this.olay('sifa', { n: p.can - e }); }
-  /** Bir konuğun sunacağı üç gücü seçer */
-  lutufSec(k) {
+  /** Nadirliğin çıkma ağırlığı: ilerledikçe ve masadaki Parlak Kâğıt'la nadirler sıklaşır */
+  sans(n, patron = false) { const P = 1 + this.masa.parlak / 100; return n === 0 ? (patron ? .2 : 1) : [0, .62 + this.dalga * .006, .34 + this.dalga * .008, 1][n] * P; }
+  /** Bir konuğun sunacağı üç gücü seçer. Şanslı kart 2. ya da 3. seviyede gelir; patrondan gelenler hep bir seviye üsttedir */
+  lutufSec(k, patron = false) {
     const r = this.r, boş = y => !this.yuva[y], var_ = id => this.lut[id], uygun = LUTUFLAR.filter(id => { const L = LUTUF[id]; if (L.ikili) return !var_(id) && L.cift.includes(k) && L.cift.every(c => Object.keys(this.lut).some(q => LUTUF[q].k === c && !LUTUF[q].ikili)); if (L.k !== k) return false; if (L.gerek && !L.gerek.some(var_)) return false; if (L.efsane && var_(id)) return false; return true; });
-    const agirlik = id => { const L = LUTUF[id]; if (L.ikili) return .55; if (L.efsane) return this.dalga > 7 ? .5 : 0; if (var_(id)) return .35; if (L.yuva === 'pasif') return Object.keys(this.lut).length ? 1 : .5; return boş(L.yuva) ? (L.yuva === 'vur' || L.yuva === 'ozel' ? 2.2 : 1.4) : .3; }, l = [];
-    while (l.length < 3 && uygun.length) { const w = uygun.map(agirlik), t = w.reduce((a, b) => a + b, 0); if (t <= 0) break; let z = r() * t, i = 0; while ((z -= w[i]) > 0 && i < w.length - 1) i++; const id = uygun.splice(i, 1)[0], L = LUTUF[id], P = this.masa.parlak / 100, s = r(), n = L.efsane || L.ikili ? 3 : s < .06 + P * .4 + this.dalga * .002 ? 2 : s < .3 + P + this.dalga * .004 ? 1 : 0; l.push({ id, n: var_(id) ? this.lut[id].n : n, seviye: !!var_(id), yerine: !var_(id) && L.yuva !== 'pasif' ? this.yuva[L.yuva] || null : null }); }
+    const agirlik = id => taban(id) * this.sans(LUTUF[id].n, patron), taban = id => { const L = LUTUF[id]; if (L.ikili) return .55; if (L.efsane) return this.dalga > 7 ? .5 : 0; if (var_(id)) return .35; if (L.yuva === 'pasif') return Object.keys(this.lut).length ? 1 : .5; return boş(L.yuva) ? (L.yuva === 'vur' || L.yuva === 'ozel' ? 2.2 : 1.4) : .3; }, l = [];
+    while (l.length < 3 && uygun.length) { const w = uygun.map(agirlik), t = w.reduce((a, b) => a + b, 0); if (t <= 0) break; let z = r() * t, i = 0; while ((z -= w[i]) > 0 && i < w.length - 1) i++; const id = uygun.splice(i, 1)[0], L = LUTUF[id], P = this.masa.parlak / 100, s = r(), sv = L.n > 2 ? 1 : (s < .06 + P * .4 + this.dalga * .002 ? 3 : s < .3 + P + this.dalga * .004 ? 2 : 1) + (patron ? 1 : 0); l.push({ id, n: var_(id) ? this.lut[id].n : L.n, s: sv, seviye: !!var_(id), yerine: !var_(id) && L.yuva !== 'pasif' ? this.yuva[L.yuva] || null : null }); }
     return l;
   }
 
@@ -54,9 +56,9 @@ export class Oyun {
   }
   murekkepVer(n) { this.murekkep += n * (1 + this.masa.murekkep / 100); }
   odulAl() {
-    const o = this.odul, p = this.p; this.odul = null; this.olay('odulAl', { o }); const kon = k => { this.secim = { tur: 'lutuf', k, l: this.lutufSec(k) }; this.faz = this.secim.l.length ? 'secim' : 'kapi'; if (this.faz === 'kapi') { this.jeton += 40; this.kapiKur(); } else this.olay('secim', { s: this.secim }); };
-    if (o.tur === 'konuk') return kon(o.k); if (o.tur === 'patron') { this.jeton += 45; this.sifa(p.tam * .25); const k = KONUKLAR[Math.floor(this.r() * 7)]; kon(k); if (this.secim) this.secim.l.forEach(q => { if (!q.seviye && q.n < 2) q.n++; }); return; }
-    if (o.tur === 'tiras') { const l = TIRAS[this.sid].map(q => q[0]).filter(q => !this.tiras.includes(q)); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(this.r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } this.secim = { tur: 'tiras', l: l.slice(0, 3) }; this.faz = 'secim'; return this.olay('secim', { s: this.secim }); }
+    const o = this.odul, p = this.p; this.odul = null; this.olay('odulAl', { o }); const kon = (k, patron = false) => { this.secim = { tur: 'lutuf', k, patron, l: this.lutufSec(k, patron) }; this.faz = this.secim.l.length ? 'secim' : 'kapi'; if (this.faz === 'kapi') { this.jeton += 40; this.kapiKur(); } else this.olay('secim', { s: this.secim }); };
+    if (o.tur === 'konuk') return kon(o.k); if (o.tur === 'patron') { this.jeton += 45; this.sifa(p.tam * .25); const k = KONUKLAR[Math.floor(this.r() * 7)]; return kon(k, true); }
+    if (o.tur === 'tiras') { const h = TIRAS[this.sid].filter(q => !this.tiras.includes(q[0])), l = []; while (l.length < 3 && h.length) { const w = h.map(q => (q[4] > 2 ? .3 : 1) * this.sans(q[4])); let z = this.r() * w.reduce((a, b) => a + b, 0), i = 0; while ((z -= w[i]) > 0 && i < w.length - 1) i++; l.push(h.splice(i, 1)[0][0]); } this.secim = { tur: 'tiras', l }; this.faz = 'secim'; return this.olay('secim', { s: this.secim }); }
     if (o.tur === 'seviye') { const l = this.yukseltilir(); if (l.length) { this.secim = { tur: 'seviye', l: l.slice(0, 3).map(id => ({ id, n: this.lut[id].n, seviye: true })) }; this.faz = 'secim'; return this.olay('secim', { s: this.secim }); } this.jeton += 40; }
     if (o.tur === 'dukkan') { this.secim = { tur: 'dukkan', l: this.dukkanKur() }; this.faz = 'secim'; return this.olay('secim', { s: this.secim }); }
     if (o.tur === 'can') this.canArt(20); if (o.tur === 'sifa') this.sifa(p.tam * .45); if (o.tur === 'jeton') { this.jeton += 55 + this.dalga * 2; this.olay('jeton', { n: 55 + this.dalga * 2 }); } if (o.tur === 'murekkep') this.murekkepVer(4 + this.dalga * .45); this.kapiKur();
@@ -66,9 +68,9 @@ export class Oyun {
   /** Seçim penceresinden gelen karar. i: sıra, -1 geç */
   secildi(i) {
     const s = this.secim; if (!s) return; if (s.tur === 'dukkan') { const q = s.l[i]; if (i < 0 || !q) { this.secim = null; return this.kapiKur(); } if (q.alindi || this.jeton < q.f) return false; this.jeton -= q.f; q.alindi = 1; this.ist.alis = (this.ist.alis || 0) + 1; if (q.tur === 'sifa') this.sifa(this.p.tam * .4); else if (q.tur === 'can') this.canArt(20); else { this.dukKal = s; this.odul = q.tur === 'konuk' ? { tur: 'konuk', k: q.k } : { tur: q.tur }; this.secim = null; this.odulAl(); } return true; }
-    if (i >= 0 && s.l[i]) { const q = s.l[i]; if (s.tur === 'tiras') this.tirasEkle(q); else this.lutufEkle(q.id, q.n); this.olay('secildi', { q, s }); } else this.jeton += 25; this.secim = null; if (this.dukKal) { this.secim = this.dukKal; this.dukKal = null; this.faz = 'secim'; this.olay('secim', { s: this.secim }); } else this.kapiKur(); return true;
+    if (i >= 0 && s.l[i]) { const q = s.l[i]; if (s.tur === 'tiras') this.tirasEkle(q); else this.lutufEkle(q.id, q.n, q.s); this.olay('secildi', { q, s }); } else this.jeton += 25; this.secim = null; if (this.dukKal) { this.secim = this.dukKal; this.dukKal = null; this.faz = 'secim'; this.olay('secim', { s: this.secim }); } else this.kapiKur(); return true;
   }
-  yenidenCiz() { const s = this.secim; if (!s || s.tur !== 'lutuf' || this.yenile < 1) return false; this.yenile--; s.l = this.lutufSec(s.k); return true; }
+  yenidenCiz() { const s = this.secim; if (!s || s.tur !== 'lutuf' || this.yenile < 1) return false; this.yenile--; s.l = this.lutufSec(s.k, s.patron); return true; }
   kapiKur() {
     if (this.dukKal) { this.secim = this.dukKal; this.dukKal = null; this.faz = 'secim'; return this.olay('secim', { s: this.secim }); }
     const r = this.r, n = this.dalga + 1, p = this.p, l = [], ek = q => { if (!l.some(w => w.tur === q.tur && w.k === q.k)) l.push(q); }, konuk = () => { const sahip = [...new Set(Object.keys(this.lut).map(i => LUTUF[i].k))]; return { tur: 'konuk', k: sahip.length > 3 && r() < .75 ? sahip[Math.floor(r() * sahip.length)] : KONUKLAR[Math.floor(r() * 7)] }; };

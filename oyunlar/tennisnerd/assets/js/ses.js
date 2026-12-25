@@ -1,5 +1,5 @@
 // Bütün sesler tarayıcıda üretilir: raket, sekme, file, tribün, ayakkabı gıcırtısı, salon müziği. Sayıyı tarayıcının kendi sesiyle hakem söyler.
-import { D } from './kayit.js?v=1'; import { dil } from './dil.js?v=1'; import { rast } from './fizik.js?v=1';
+import { D } from './kayit.js?v=2'; import { dil } from './dil.js?v=2'; import { rast } from './fizik.js?v=2';
 let ac = null, ana = null, hisi = null, muz = null, alk = null, ug = null, ugG = null; const son = {};
 export function sesHazirla() {
   if (!ac) {

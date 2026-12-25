@@ -1,6 +1,7 @@
 // Konuk oyuncular: HouseNerd'deki öbür Nerd'ler çizgi romana konuk olur ve güç verir.
-// Her konuğun dört yuva gücü (vur, ozel, fikir, atil) ve pasifleri vardır. d: [sıradan, parlak, nadir baskı, efsane] değerleri.
-export const NADIR = [['Sıradan', 'Common'], ['Parlak', 'Shiny'], ['Nadir baskı', 'Rare print'], ['Efsane', 'Legendary']];
+// Her konuğun dört yuva gücü (vur, ozel, fikir, atil) ve pasifleri vardır. d: [common, rare, epic, legendary] değerleri; güç kendi nadirliğinin değerini kullanır.
+/** Dört nadirlik. Adları iki dilde de aynıdır */
+export const NADIR = ['Common', 'Rare', 'Epic', 'Legendary'];
 export const YUVA = { vur: ['Vuruş', 'Attack'], ozel: ['Özel', 'Special'], fikir: ['Fikir', 'Idea'], atil: ['Atılış', 'Dash'], pasif: ['Pasif', 'Passive'] };
 export const KONUK = {
   word: { ad: 'WordNerd', renk: '#3fae5a', koyu: '#1d6b38', simge: 'harf', soz: [['Beş harf yeter, gerisi patlar.', 'Five letters are enough, the rest explodes.'], ['Yanlış tahmin yok, yanlış düşman var.', 'No wrong guesses, only wrong enemies.']] },
@@ -89,3 +90,7 @@ const IKILI = [
 export const LUTUF = {}; for (const [k, id, yuva, ad, ac, d, ek] of L) LUTUF[id] = { id, k, yuva, ad, ac, d, ...ek };
 for (const [cift, id, ad, ac] of IKILI) LUTUF[id] = { id, k: cift[0], cift, yuva: 'pasif', ad, ac: () => ac, d: [1, 1, 1, 1], ikili: 1 };
 export const LUTUFLAR = Object.keys(LUTUF);
+/** Her güç tek bir nadirliğe aittir (n). Konuk başına 3 common, 2 rare, 2 epic, 1 legendary; ikili güçler de legendary. Burada adı geçmeyen common'dır */
+const RARE = ['w_ozel', 'w_zayif', 'c_ozel', 'c_rok', 's_ozel', 's_agir', 'n_ozel', 'n_deniz', 'b_ozel', 'b_bant', 'f_ozel', 'f_atil', 'k_ozel', 'k_duvar'];
+const EPIC = ['w_fikir', 'w_ilk', 'c_fikir', 'c_acilis', 's_fikir', 's_zincir', 'n_fikir', 'n_sakin', 'b_fikir', 'b_falso', 'f_fikir', 'f_makas', 'k_fikir', 'k_agir'];
+for (const id of LUTUFLAR) LUTUF[id].n = LUTUF[id].efsane || LUTUF[id].ikili ? 3 : EPIC.includes(id) ? 2 : RARE.includes(id) ? 1 : 0;

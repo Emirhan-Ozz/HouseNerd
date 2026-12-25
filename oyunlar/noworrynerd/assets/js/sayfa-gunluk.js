@@ -1,10 +1,10 @@
 // Günün Üçlüsü: her gün üç oyun, herkese aynı tohumla. Her biri bir kez sayılır.
-import { OYUN, gunluk } from './oyunlar.js?v=3';
-import { tohumla, karma } from './cekirdek.js?v=3';
-import { YER, yerSvg } from './yerler.js?v=3';
-import { D, bugun, gunSeri, gunBitti } from './kayit.js?v=3';
-import { T, dil } from './dil.js?v=3';
-import { $, esc, simge, uclu, kisa, paylas, adresi, nerdy } from './parca.js?v=3';
+import { OYUN, gunluk } from './oyunlar.js?v=4';
+import { tohumla, karma } from './cekirdek.js?v=4';
+import { YER, yerSvg } from './yerler.js?v=4';
+import { D, bugun, gunSeri, gunBitti } from './kayit.js?v=4';
+import { T, dil } from './dil.js?v=4';
+import { $, esc, simge, uclu, kisa, paylas, adresi, nerdy } from './parca.js?v=4';
 export const gununUclusu = g => gunluk(g, k => tohumla(karma('noworry' + k)));
 const M = ['▫️', '🥉', '🥈', '🥇'];
 export default function (kok, { baslik }) {

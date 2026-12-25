@@ -1,6 +1,6 @@
 // Çıkartmalar: [kimlik, eşya, ad, nasıl alınır, koşul]
-import { D, sakla, madalya, toplamMadalya, gunSeri } from './kayit.js?v=3';
-import { OYUNLAR } from './oyunlar.js?v=3';
+import { D, sakla, madalya, toplamMadalya, gunSeri } from './kayit.js?v=4';
+import { OYUNLAR } from './oyunlar.js?v=4';
 const say = m => OYUNLAR.filter(o => madalya(o.id) >= m).length, grup = (g, m) => OYUNLAR.filter(o => o.grup === g).every(o => madalya(o.id) >= m);
 export const CIKARTMA = [
   ['ilk', 'gunes', ['Günaydın ada', 'Good morning, island'], ['İlk madalyanı al', 'Win your first medal'], () => say(1) >= 1],

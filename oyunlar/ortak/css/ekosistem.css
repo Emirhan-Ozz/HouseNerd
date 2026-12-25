@@ -6,6 +6,19 @@
 .ek-d:hover, .ek-d[aria-expanded="true"] { background: color-mix(in srgb, currentColor 15%, transparent); }
 .ek-d:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }
 .ek-d svg { border-radius: 3px; }
+/* HouseNerd'e dönüş düğmesi (js/ev.js) */
+.ek-ev { flex: none; text-decoration: none; color: inherit; background: color-mix(in srgb, currentColor 13%, transparent); } .ek-ev svg { flex: none; border-radius: 0; } .ek-ev span { display: none; }
+@media (min-width: 1300px) { .ek-ev.ek-ev { width: auto; display: inline-flex; align-items: center; gap: 8px; padding-inline: 11px 13px; font-weight: 750; font-size: .92rem; } .ek-ev span { display: inline; } }
+/* ara genişlikte (yan telefon, tablet) önce dil düğmesi, sonra adın yazısı gider; dil bu oyunların ayarlarında da vardır (ChessNerd'de yoktur, orada düğme hep durur) */
+@media (min-width: 761px) and (max-width: 1180px) { .ek-ev ~ .ek-arac .ek-dil { display: none; } }
+@media (min-width: 761px) and (max-width: 1020px) { .ek-ev:has(~ .ek-arac) ~ .marka :is(svg, img, .marka-nerdy) + span, .ek-ev:not(.wn) ~ .brand .brand-text { display: none; } .ek-ev:has(~ .ek-arac) ~ nav a { padding-inline: 10px; } }
+@media (min-width: 761px) and (max-width: 900px) { .menu .ek-ev:has(~ .ek-arac) ~ nav { gap: 0; } .menu .ek-ev:has(~ .ek-arac) ~ nav a { padding-inline: 8px; font-size: 14.5px; } }
+@media (min-width: 861px) and (max-width: 1180px) { .ek-ev:not(.wn) ~ .nav a svg { display: none; } }
+/* dar telefonda adın resmi ya da yazısı kısalır ki çubuk tek satırda kalsın */
+@media (max-width: 430px) { .ek-ev:not(.wn) ~ .brand .brand-nerdy, .ek-ev ~ .marka .marka-nerdy { display: none; } .ek-ev ~ .marka > svg + span { display: none; } .menu .ek-ev ~ .marka:not(:has(svg, img, span)) { font-size: 17px; } }
+/* WordNerd'in telefon çubuğunda yer yok: menü varken adın yerine bu düğme durur, oyuna menüdeki Oyna götürür */
+@media (max-width: 430px) { .topbar:has(.nav) .ek-ev.wn ~ .brand { display: none; } }
+@media (max-width: 345px) { .ek-ev ~ .ek-arac .ek-goz, .topbar:has(.nav) .ek-ev.wn ~ .tools .view-btn { display: none; } .menu .ek-ev ~ .marka:not(:has(svg, img, span)) { font-size: 14px; } .ek-ev:not(.wn) ~ .brand, .ek-ev ~ .marka .marka-yazi { font-size: 1rem; } }
 .ek-tema-r { display: block; flex: none; }
 .ek-goz .ek-ik + .ek-ik, .yalniz-tema .ek-goz .ek-ik:first-child { display: none; }
 .yalniz-tema .ek-goz .ek-ik + .ek-ik { display: block; }

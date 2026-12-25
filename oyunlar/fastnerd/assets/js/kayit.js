@@ -1,5 +1,5 @@
 // Oyuncunun kaydı yalnızca bu tarayıcıda durur (localStorage, "fastnerd-1"). Öteki Nerd sitelerinin kayıtlarına dokunmaz.
-import { ARABA, METRE } from './araclar.js?v=2';
+import { ARABA, METRE } from './araclar.js?v=3';
 const ANAHTAR = 'fastnerd-1';
 const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
 /** araba: { id: { motor, direksiyon, renk } } sahip olunanlar · skor: { mod: [{ p, m, w, a, t }] } en iyi on · dunya: { id: en uzun metre } · gun: { '2026-12-25': { n, p, m } } · gorev: { bit, no, l: [{ n, i }] } */

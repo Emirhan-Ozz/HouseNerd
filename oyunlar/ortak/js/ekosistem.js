@@ -1,10 +1,11 @@
-// HouseNerd ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, arkadaşlar ve sayfada gezen Nerdy buradan gelir.
+// HouseNerd ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, arkadaşlar, HouseNerd'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=6';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=6';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=6';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=6';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=6';
+import { ikon, BAYRAK } from './ikon.js?v=7';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=7';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=7';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=7';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=7';
+import { evKoy } from './ev.js?v=7';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili
@@ -20,7 +21,7 @@ export function ekosistem(c) {
   return {
     /** Üst menüye konacak düğmeler; menü çizildikten sonra tazele() çağrılır */
     arac: () => `<div class="ek-arac">${arkadasDugmesi()}${temaDugmeleri()}<button type="button" class="ek-d ek-dil" title="${c.dil() === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish'}" aria-label="${c.dil() === 'tr' ? 'Dil: Türkçe. İngilizceye geç' : 'Language: English. Switch to Turkish'}">${BAYRAK[c.dil()]}<span>${c.dil().toUpperCase()}</span></button></div>`,
-    tazele: () => { tazele(); rozet(); },
+    tazele: () => { tazele(); rozet(); evKoy(c.T); },
     /** Ayarlar penceresine eklenen satırlar: [ayar adı, simge html, türkçe, ingilizce]. Değişince ayar(ad) çağrılır */
     ayarlar: [['gezin', ikon('spark'), 'Nerdy sayfada gezinsin', 'Nerdy wanders around'], ['bayram', ikon('calendar'), 'Özel gün temaları hep açık', 'Holiday themes always on']],
     ayar: k => { if (k === 'gezin') hayatAyari(); if (k === 'bayram') bayramAyari(); },

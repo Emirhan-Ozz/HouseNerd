@@ -1,5 +1,5 @@
 // Bilgisayar oyuncu: menünün arkasında dövüşür, testlerde dengeyi ölçer. us: 0 acemi, 1 usta.
-import { rastgele } from './dalgalar.js?v=2'; import { LUTUF } from './konuklar.js?v=2';
+import { rastgele } from './dalgalar.js?v=3'; import { LUTUF } from './konuklar.js?v=3';
 const TAU = Math.PI * 2, hyp = Math.hypot;
 export class Bot {
   constructor(o, { us = .6, tohum = 1 } = {}) { this.o = o; this.us = us; this.r = rastgele(tohum); this.gor = new Map(); this.yan = 1; this.yanT = 0; this.g = { x: 0, z: 0, nis: null, vur: false, ozel: false, fikir: false, atil: false, kapak: false }; this.bek = 0; this.basT = 0; }
@@ -20,7 +20,7 @@ export class Bot {
   }
   yuru(x, z) { const d = hyp(x, z) || 1; this.g.x = x / d; this.g.z = z / d; const p = this.o.p; for (const c of this.o.kolon) { const dx = c.x - p.x, dz = c.z - p.z, D = hyp(dx, dz); if (D < c.r + 1.1 && dx * x + dz * z > 0) { this.g.x += -dz / D * 1.4; this.g.z += dx / D * 1.4; const n = hyp(this.g.x, this.g.z); this.g.x /= n; this.g.z /= n; } } }
   /** Seçim penceresini kapatır */
-  sec() { const o = this.o, s = o.secim; if (!s) return; if (s.tur === 'dukkan') { for (let i = 0; i < s.l.length && o.secim === s; i++) { const q = s.l[i]; if (!q.alindi && o.jeton >= q.f && (q.tur !== 'sifa' || o.p.can < o.p.tam * .7)) { if (o.secildi(i) && o.secim !== s) return; } } if (o.secim === s) o.secildi(-1); return; } if (s.tur === 'lutuf') { const p = s.l.map(q => { const L = LUTUF[q.id]; return (L.yuva === 'vur' ? 3 : L.yuva === 'ozel' ? 2.2 : L.efsane ? 3 : L.ikili ? 2.4 : 1.5) * (1 + q.n * .3) * (q.yerine ? .3 : 1) + this.r() * .8; }); return o.secildi(p.indexOf(Math.max(...p))); } o.secildi(0); }
+  sec() { const o = this.o, s = o.secim; if (!s) return; if (s.tur === 'dukkan') { for (let i = 0; i < s.l.length && o.secim === s; i++) { const q = s.l[i]; if (!q.alindi && o.jeton >= q.f && (q.tur !== 'sifa' || o.p.can < o.p.tam * .7)) { if (o.secildi(i) && o.secim !== s) return; } } if (o.secim === s) o.secildi(-1); return; } if (s.tur === 'lutuf') { const p = s.l.map(q => { const L = LUTUF[q.id]; return (L.yuva === 'vur' ? 3 : L.yuva === 'ozel' ? 2.2 : L.efsane ? 3 : L.ikili ? 2.4 : 1.5) * (1 + (q.n + (q.s || 1) - 1) * .3) * (q.yerine ? .3 : 1) + this.r() * .8; }); return o.secildi(p.indexOf(Math.max(...p))); } o.secildi(0); }
   /** Dalga sınırına ya da sona kadar oynar */
   bitir(enDalga = 99, enSn = 3600) { const o = this.o; let n = 0; while (o.faz !== 'bitti' && o.dalga <= enDalga && n++ < enSn * 60) { if (o.faz === 'gecis') { if (o.dalga >= enDalga) break; o.gec(); } else if (o.faz === 'secim') this.sec(); else o.adim(this.adim()); if (n % 30 === 0) o.olaylar.length = 0; } return o; }
 }

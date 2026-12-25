@@ -1,9 +1,9 @@
 // Şeker Defteri: şekerlerin hikâyesi, sayılar ve çıkartmalar.
-import { D, toplamYildiz, gunSeri } from './kayit.js?v=3';
-import { T } from './dil.js?v=3';
-import { nerdy, sayi } from './parca.js?v=3';
-import { seker, adi, SEKERLER } from './sekerler.js?v=3';
-import { BASARIM } from './basarim.js?v=3';
+import { D, toplamYildiz, gunSeri } from './kayit.js?v=4';
+import { T } from './dil.js?v=4';
+import { nerdy, sayi } from './parca.js?v=4';
+import { seker, adi, SEKERLER } from './sekerler.js?v=4';
+import { BASARIM } from './basarim.js?v=4';
 const HIKAYE = {
   lokum: ['Nişasta, şeker ve sabır. Üzerine pudra şekeri serpilmeden kutuya girmez.', 'Starch, sugar and patience. It never goes in the box without a dusting of sugar.'],
   akide: ['Şeker şerbeti mermerde çekilir, makasla kesilir. Adı sadakat sözünden gelir.', 'Boiled sugar pulled on marble and snipped with scissors. Its name comes from a word for loyalty.'],
