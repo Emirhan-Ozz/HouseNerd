@@ -1,6 +1,6 @@
 # HouseNerd
 
-**Hemen oyna: https://emirhan-ozz.github.io/GenelOyun/**
+**Hemen oyna: https://emirhan-ozz.github.io/HouseNerd/**
 
 Her dairede başka bir oyunun oturduğu oyun portalı. Portal oyunları barındırmaz; yalnızca bağlantılarını, görsellerini ve açıklamalarını gösterir. Burada yapılan oyunlar kendi klasöründe, kendi başına çalışan ayrı sitelerdir.
 
