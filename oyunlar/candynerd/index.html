@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr" data-theme="seker">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>CandyNerd</title>
+    <meta name="description" content="CandyNerd: on katlı dev pastada 200 bölümlük şeker eşleştirme oyunu. Lokum, akide, horoz şekeri, macun. Ücretsiz, hesap gerekmez.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CandyNerd">
+    <meta property="og:title" content="CandyNerd · Şeker eşleştirme oyunu">
+    <meta property="og:description" content="On katlı dev pastada 200 bölüm. Lokumları, akideleri ve horoz şekerlerini eşleştir, siparişleri yetiştir.">
+    <meta name="theme-color" content="#ff5f98">
+    <script>
+        // Sayfa çizilmeden önce dil: önce kendi kaydı, yoksa WordNerd'de seçilen
+        window.WN = {};
+        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('candynerd-1')) || {}; } catch (e) { } d.lang = k.dil || (o('wn_ui_lang') === 'en' ? 'en' : 'tr'); if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); })(document.documentElement);
+    </script>
+    <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DynaPuff:wght@700&family=Baloo+2:wght@500..800&display=swap">
+    <link rel="stylesheet" href="assets/css/nerdy.css?v=1">
+    <link rel="stylesheet" href="assets/css/candynerd.css?v=1">
+    <script defer src="assets/js/nerdy.js?v=1"></script>
+    <script type="module" src="assets/js/uygulama.js?v=1"></script>
+</head>
+<body>
+<svg id="semboller" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+<header class="tente"></header>
+<main id="main" tabindex="-1"></main>
+<noscript><p class="nojs">CandyNerd için JavaScript gerekiyor.</p></noscript>
+</body>
+</html>

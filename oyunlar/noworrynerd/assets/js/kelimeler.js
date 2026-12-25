@@ -1,0 +1,18 @@
+// Kelime Yağmuru ve Şişedeki Mektup için kelimeler. Yağmur: kısa, orta, uzun.
+export const YAGMUR = {
+  tr: [
+    'ada ay balon bulut çay çilek deniz dalga elma fener fıçı gemi güneş gölge halat hava incir ırmak jeton kabuk kum kova liman limon martı meltem nane nar ördek olta palmiye pusula rüzgar rota sahil simit şapka tatil top uçurtma üzüm vapur yelken yosun yunus zeytin zıpkın'.split(' '),
+    'ahtapot akordeon anahtar bisiklet buzdolabı cankurtaran çakıltaşı denizatı dondurma erguvan fırıldak gökkuşağı güvercin hamburger hindistan ıslıkçı istiridye jimnastik kaplumbağa karpuzcu kestane lavanta lunapark mandalina midyeci nilüfer okaliptüs öğretmen pancar pencere rıhtımda salıncak sandalet şemsiye şezlong terlikçi tramplen uykucu üşengeç vişneli yakamoz yelkenli zambaklar'.split(' '),
+    'ayçiçekleri akşamüstü badminton çarşafçılar denizyıldızı derinlemesine elbirliğiyle fotoğrafçı gülümsemek güneşlenmek hanımeliler hıçkırıklar ıhlamurlar istasyonlar jeneratörler karadenizli kahkahalar limonatacı lokomotifler merdivenler nazarboncuğu ortancalar öğleden pastırmacı rengarenk sivrisinekler şelaleler tatilciler tercümanlar uçurtmalar üşengeçlik vantilatörler yağmurluklar yıldırımlar zeytinyağlı'.split(' '),
+  ],
+  en: [
+    'anchor beach boat breeze cloud coral crab dune drift eel fish ferry gull gust harbor hat island ice jelly jetty kayak kite lemon lagoon mango moon net nap ocean olive palm pearl quay raft reef sail sand shell surf tide towel umbrella vest wave whale yacht zebra'.split(' '),
+    'aquarium bananas barefoot coconut catamaran dolphin daydream evening explorer flamingo fishing goggles hammock holiday icebergs inflate jellyfish journey kingfish lighthouse lanterns lemonade mermaid midnight navigate noodles octopus orchids parasail pelican quicksand rainbow seashell starfish snorkel tropical turquoise umbrellas vacation volcano whirlpool windsurf yachting zucchini'.split(' '),
+    'accordionist adventurous butterflies boardwalks cheerfulness constellation daydreaming downpours expedition everlasting fisherwoman gingerbread hummingbirds hibiscuses imagination interstellar jellyfishes kaleidoscope loggerhead lifeguarding marshmallows meadowlarks nightingales overboarding postcards peppermints quarterdeck refreshingly sandcastles sunbathing thunderstorm tangerines underwater vacationers watermelons wanderlust yesterday zookeepers'.split(' '),
+  ],
+};
+/** Şişedeki Mektup: [kelime, ipucu] */
+export const SISE = {
+  tr: [['Mutfakta', 'tencere kepçe tabak bardak süzgeç çaydanlık rende tava buzdolabı fırın kaşık sahan mikser tezgah kavanoz'], ['Hayvanlar', 'zürafa kirpi tavşan leylek sincap kaplan deve ahtapot baykuş koala penguen yarasa kunduz ceylan timsah'], ['Meyve ve sebze', 'patlıcan karpuz kayısı şeftali enginar ıspanak çilek mandalina havuç kabak incir ananas brokoli vişne domates'], ['Yolda', 'bisiklet tramvay kavşak otobüs vapur kaldırım trafik bilet durak motor direksiyon köprü tünel kamyon harita'], ['Sahilde', 'şemsiye havlu dalga kürek yengeç şezlong simit martı iskele yelken midye terlik kumsal gözlük balık']],
+  en: [['In the kitchen', 'kettle spatula pepper blender cupboard teapot grater saucepan fridge napkin toaster spoon whisk colander recipe'], ['Animals', 'giraffe hedgehog rabbit squirrel penguin octopus dolphin camel beaver tiger lizard walrus badger ostrich koala'], ['Fruit and veg', 'spinach apricot broccoli cherry carrot pumpkin mango lettuce papaya cabbage tomato avocado banana radish peach'], ['On the road', 'bicycle traffic tunnel bridge ticket station scooter highway engine luggage tractor compass garage signal journey'], ['At the beach', 'umbrella towel seagull sandals sunburn anchor lobster bucket surfing shovel seaweed sailor harbor coconut pebble']],
+};

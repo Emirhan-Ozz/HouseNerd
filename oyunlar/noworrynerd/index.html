@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>NoWorryNerd</title>
+    <meta name="description" content="NoWorryNerd: griye boyanmış bir adada on sekiz küçük oyun. Oyna, madalya al, renkleri geri getir. Ücretsiz, hesap gerekmez.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NoWorryNerd">
+    <meta property="og:title" content="NoWorryNerd · Sıkıntıya on sekiz oyun">
+    <meta property="og:description" content="Sıkıntı adayı griye boyadı. On sekiz küçük oyunla renkleri geri getir.">
+    <meta name="theme-color" content="#2bb5ab">
+    <script>
+        // Sayfa çizilmeden önce dil: önce kendi kaydı, yoksa WordNerd'de seçilen
+        window.WN = {};
+        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('noworrynerd-1')) || {}; } catch (e) { } d.lang = k.dil || (o('wn_ui_lang') === 'en' ? 'en' : 'tr'); if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); })(document.documentElement);
+    </script>
+    <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Lexend:wght@500..800&display=swap">
+    <link rel="stylesheet" href="assets/css/nerdy.css?v=1">
+    <link rel="stylesheet" href="assets/css/noworrynerd.css?v=1">
+    <script defer src="assets/js/nerdy.js?v=1"></script>
+    <script type="module" src="assets/js/uygulama.js?v=1"></script>
+</head>
+<body>
+<header class="menu"></header>
+<main id="main" tabindex="-1"></main>
+<noscript><p class="nojs">NoWorryNerd için JavaScript gerekiyor.</p></noscript>
+</body>
+</html>

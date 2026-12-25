@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><body style="margin:0;background:#e9d9b8;display:flex;flex-wrap:wrap;gap:8px;font:12px sans-serif"><script type="module">
-import { Tekne, zeminHazirla, SULAR, halkalar, BITISLER } from '../assets/js/motor.js'; import { uret, EN, BOY } from '../assets/js/bulmaca.js';
-const S = +(new URLSearchParams(location.search).get('s') || .5);
-const ek = (t, su, not) => { const k = document.createElement('canvas'); k.width = EN * S; k.height = BOY * S; const c = k.getContext('2d'); c.scale(S, S); const a = performance.now(); t.ciz(c, SULAR[su].zemin); const d = document.createElement('div'); d.append(k, document.createElement('br'), `${not} · ${t.nokta} nokta · ${(performance.now() - a).toFixed(1)} ms`); document.body.append(d); };
-for (const k of [0, 1, 2]) { const a = performance.now(), t = zeminHazirla(k + 1, k), z = performance.now() - a; ek(t, k, `zemin ${z.toFixed(0)} ms`); const b = uret(1, k), a2 = performance.now(); for (const x of b) t.damla(...x.cozum, x.r, halkalar(SULAR[k].renk[x.renk], x.r)); ek(t, k, `damlalar ${(performance.now() - a2).toFixed(0)} ms`);
-  for (const f of k ? BITISLER.slice(k * 2, k * 2 + 1) : BITISLER.slice(1)) { const q = t.kopya(), a3 = performance.now(); for (const s of f.adimlar) q.buk(s); ek(q, k, `${f.ad} ${(performance.now() - a3).toFixed(0)} ms`); } }
-</script>

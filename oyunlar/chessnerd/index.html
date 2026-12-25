@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" data-theme="classic">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>ChessNerd</title>
+    <meta name="description" content="ChessNerd: Nerdy'ye ya da arkadaşına karşı satranç oyna, günün bulmacasını çöz, oyunlarını bilgisayarla incele. Ücretsiz, hesap gerekmez.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ChessNerd">
+    <meta property="og:title" content="ChessNerd · Satranç oyna">
+    <meta property="og:description" content="Nerdy'ye ya da arkadaşına karşı satranç oyna, günün bulmacasını çöz, oyunlarını incele.">
+    <meta name="theme-color" content="#eaf6e4">
+    <script>
+        // Sayfa çizilmeden önce: tema ve dil. Özel gün temaları WordNerd'dekiyle aynı günlerde kendiliğinden açılır.
+        window.WN = {};
+        (function (d) {
+            var oku = function (a) { try { return JSON.parse(localStorage.getItem(a)); } catch (e) { return null; } }, yazi = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } };
+            var k = oku('chessnerd-1') || {}, G = { ekim29: ['10-29', '10-29'], nisan23: ['04-23', '04-23'], xmas: ['12-24', '12-31'] }, gun = new Date(Date.now() + 108e5).toISOString().slice(0, 10), b = '';
+            for (var a in G) if (gun.slice(5) >= G[a][0] && gun.slice(5) <= G[a][1]) b = a;
+            window.BAYRAM = { ad: b, atla: b + '-' + gun.slice(0, 4), gunler: G };
+            var acik = function (t) { return t && (!(t in G) || t === b || (k.ayar && k.ayar.bayram)); }, wn = yazi('wn_theme');
+            d.dataset.theme = b && k.bayramAtla !== window.BAYRAM.atla ? b : acik(k.tema) ? k.tema : wn && wn !== 'amethyst' && acik(wn) ? wn : matchMedia('(prefers-color-scheme: dark)').matches ? 'classic-dark' : 'classic';
+            d.lang = k.dil || (yazi('wn_ui_lang') === 'en' ? 'en' : 'tr');
+        })(document.documentElement);
+    </script>
+    <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap">
+    <link rel="stylesheet" href="assets/css/temalar.css?v=2">
+    <link rel="stylesheet" href="assets/css/temel.css?v=2">
+    <link rel="stylesheet" href="assets/css/scenery.css?v=2">
+    <link rel="stylesheet" href="assets/css/holidays.css?v=2">
+    <link rel="stylesheet" href="assets/css/chessnerd.css?v=2">
+    <script defer src="assets/js/nerdy.js?v=2"></script>
+    <script defer src="assets/js/themefx.js?v=2"></script>
+    <script type="module" src="assets/js/uygulama.js?v=2"></script>
+</head>
+<body>
+<svg id="semboller" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+<div class="theme-fx" aria-hidden="true"></div>
+<header class="topbar"></header>
+<main id="main" class="sayfa" tabindex="-1"></main>
+<footer class="alt"></footer>
+<noscript><p class="nojs">ChessNerd için JavaScript gerekiyor.</p></noscript>
+</body>
+</html>

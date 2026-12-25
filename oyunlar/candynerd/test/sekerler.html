@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><title>Şeker çizimleri</title>
+<style>body{margin:0;padding:14px;background:#5b2a4e;font:12px sans-serif;color:#fff}#o,#k{display:flex;flex-wrap:wrap;gap:10px}figure{margin:0;width:120px;text-align:center}figure svg{width:112px;height:112px;background:#f7e3cf;border-radius:14px}#k{margin-top:14px;background:#f3d9bf;padding:10px;width:max-content;gap:0;display:grid;grid-template-columns:repeat(9,48px)}#k svg{width:48px;height:48px}</style>
+<svg width="0" height="0" id="s" style="position:absolute"></svg><div id="o"></div><div id="k"></div>
+<script type="module">import * as S from '../assets/js/sekerler.js?v=1'; document.getElementById('s').innerHTML = S.sembolSvg();
+const q = location.hash.slice(1); document.getElementById('o').innerHTML = Object.keys(S.CIZIM).filter(k => !q || k.includes(q)).filter(k => q || !/kavanoz[1-6]-[23]|kase[1-5]$/.test(k)).map(k => `<figure>${S.seker(k)}<figcaption>${k}</figcaption></figure>`).join('');
+let r = 7; document.getElementById('k').innerHTML = Array.from({ length: 45 }, () => { r = r * 16807 % 2147483647; return S.seker(S.SEKERLER[r % 6]); }).join('');</script></html>

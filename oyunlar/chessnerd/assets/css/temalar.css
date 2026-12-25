@@ -1,0 +1,202 @@
+/* WordNerd'den: tema renkleri ve Nerdy'nin hareketleri. Tahta renkleri chessnerd.css dosyasında. */
+/* ---------- Themes ---------- */
+
+:root, [data-theme="classic"] {
+    color-scheme: light;
+    --bg-top: #eaf6e4; --bg: #f5f7f2; --bg-bottom: #f7f1e3; --glow: rgba(99, 192, 95, .24);
+    --surface: #ffffff; --surface-2: #f1f4ed; --text: #1d2420; --muted: #59625b; --border: #dbe1d6;
+    --tile-face: #ffffff; --tile-border: #cfd6ca; --tile-active: #8d978f;
+    --correct: #63c05f; --present: #f2c14b; --absent: #6b7278;
+    --on-correct: #0b2a0d; --on-present: #372700; --on-absent: #ffffff;
+    --key: #ffffff; --key-edge: #c3ccbe; --key-text: #1d2420;
+    --accent: #63c05f; --on-accent: #0b2a0d; --accent-ink: #2b7430;
+    --danger: #c22f2f; --ok-ink: #2b7430;
+    --nerdy-a: #5fae58; --nerdy-b: #93cf7b;
+    --shade: 60, 80, 55; --shade-a: .13; --pill: var(--surface);
+
+    --r-s: 10px; --r-m: 14px; --r-l: 22px;
+    --shadow: 0 1px 2px rgba(var(--shade), calc(var(--shade-a) * .8)), 0 8px 24px rgba(var(--shade), var(--shade-a));
+    --shadow-l: 0 2px 6px rgba(var(--shade), var(--shade-a)), 0 24px 60px rgba(var(--shade), calc(var(--shade-a) * 2));
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+    --font: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bar: 60px;
+}
+[data-theme="classic-dark"], [data-theme="aqua"], [data-theme="neon"], [data-theme="granite"], [data-theme="chill"], [data-theme="ruby"],
+[data-theme="forest"], [data-theme="retro"], [data-theme="gold"], [data-theme="stardust"], [data-theme="ekim29"], [data-theme="xmas"] { color-scheme: dark; --shade: 0, 0, 0; --shade-a: .3; --danger: #ff8585; --pill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
+
+[data-theme="classic-dark"] {
+    --bg-top: #1d2620; --bg: #17191d; --bg-bottom: #121316; --glow: rgba(87, 179, 92, .18);
+    --surface: #202328; --surface-2: #2a2e34; --text: #f1f3f0; --muted: #a9b0ab; --border: #363b42;
+    --tile-face: #1b1e22; --tile-border: #434952; --tile-active: #7e8791;
+    --correct: #57b35c; --present: #e0b33e; --absent: #484f57;
+    --on-correct: #06210a; --on-present: #2f2100;
+    --key: #3b4149; --key-edge: #22262b; --key-text: #f4f6f3;
+    --accent: #57b35c; --on-accent: #06210a; --accent-ink: #7ed482; --ok-ink: #7ed482;
+    --nerdy-a: #5aa653; --nerdy-b: #8fcf6f;
+}
+[data-theme="aqua"] {
+    --bg-top: #0a5a8f; --bg: #05395f; --bg-bottom: #01203a; --glow: rgba(56, 200, 255, .34);
+    --surface: #084571; --surface-2: #0c5486; --text: #ecf8ff; --muted: #a3d2ea; --border: #1b70a4;
+    --tile-face: #06406a; --tile-border: #2f86ba; --tile-active: #7fe0ff;
+    --correct: #1fd1bd; --present: #ffb35c; --absent: #2b5d7c;
+    --on-correct: #00302b; --on-present: #3d2000;
+    --key: #14659a; --key-edge: #073555; --key-text: #ecf8ff;
+    --accent: #3fccff; --on-accent: #00283c; --accent-ink: #7fe0ff; --ok-ink: #58ead8; --danger: #ffa3a3;
+    --nerdy-a: #16c4b2; --nerdy-b: #4cb6ea;
+}
+[data-theme="neon"] {
+    --bg-top: #27103f; --bg: #12121f; --bg-bottom: #08080f; --glow: rgba(255, 79, 221, .22);
+    --surface: #191a2b; --surface-2: #232440; --text: #f4f3ff; --muted: #adabd4; --border: #393a62;
+    --tile-face: #141524; --tile-border: #44467a; --tile-active: #ff4fdd;
+    --correct: #12d98b; --present: #ffd02e; --absent: #3a3b5c;
+    --on-correct: #00301c; --on-present: #332700;
+    --key: #30325a; --key-edge: #16172b; --key-text: #f4f3ff;
+    --accent: #ff4fdd; --on-accent: #35002b; --accent-ink: #ff86e8; --ok-ink: #3fecab;
+    --nerdy-a: #ff2bd6; --nerdy-b: #9d5cff;
+}
+[data-theme="granite"] {
+    --bg-top: #404950; --bg: #2c3135; --bg-bottom: #1d2124; --glow: rgba(143, 190, 218, .16);
+    --surface: #363c41; --surface-2: #424950; --text: #f0f2f3; --muted: #b7bfc5; --border: #525a61;
+    --tile-face: #31373b; --tile-border: #636c74; --tile-active: #a9b6bf;
+    --correct: #6fb476; --present: #dcb35a; --absent: #5a636b;
+    --on-correct: #0a2610; --on-present: #302200;
+    --key: #59626a; --key-edge: #2a2f33; --key-text: #f6f8f9;
+    --accent: #7fb0d0; --on-accent: #08202f; --accent-ink: #a1cbe6; --ok-ink: #97d39d;
+    --nerdy-a: #6f9cc2; --nerdy-b: #9cc0d8;
+}
+[data-theme="chill"] {
+    --bg-top: #47362c; --bg: #2f2c29; --bg-bottom: #201c1a; --glow: rgba(230, 138, 105, .22);
+    --surface: #3a3632; --surface-2: #47423d; --text: #f8f4ec; --muted: #c4bbad; --border: #5a534c;
+    --tile-face: #34302d; --tile-border: #6c645b; --tile-active: #e68a69;
+    --correct: #8fbd78; --present: #ecbb5c; --absent: #645c55;
+    --on-correct: #14260b; --on-present: #332300;
+    --key: #5c544d; --key-edge: #2a2623; --key-text: #f8f4ec;
+    --accent: #e68a69; --on-accent: #35130a; --accent-ink: #f5a98d; --ok-ink: #b1da9c;
+    --nerdy-a: #de7650; --nerdy-b: #efa761;
+}
+[data-theme="ruby"] {
+    --bg-top: #5a1626; --bg: #331119; --bg-bottom: #1c080d; --glow: rgba(255, 92, 125, .24);
+    --surface: #401722; --surface-2: #511f2c; --text: #fff0f2; --muted: #e0b0ba; --border: #6f2b3b;
+    --tile-face: #38131c; --tile-border: #863a4b; --tile-active: #ff7c95;
+    --correct: #4ec295; --present: #f2bd55; --absent: #6d3f49;
+    --on-correct: #00281a; --on-present: #352400;
+    --key: #702c3b; --key-edge: #2b0c13; --key-text: #fff0f2;
+    --accent: #ff5c7d; --on-accent: #3a0010; --accent-ink: #ff93a8; --ok-ink: #7cddb8;
+    --nerdy-a: #e8254f; --nerdy-b: #ff6b86;
+}
+[data-theme="forest"] {
+    --bg-top: #2a5b41; --bg: #183224; --bg-bottom: #0d1e15; --glow: rgba(79, 194, 116, .28);
+    --surface: #1f4130; --surface-2: #29513d; --text: #f0f7f1; --muted: #b2cab9; --border: #3b6a51;
+    --tile-face: #1a3829; --tile-border: #4e8064; --tile-active: #92e6ab;
+    --correct: #4fc274; --present: #e6c04f; --absent: #486357;
+    --on-correct: #03240f; --on-present: #302500;
+    --key: #376249; --key-edge: #12281c; --key-text: #f0f7f1;
+    --accent: #4fc274; --on-accent: #03240f; --accent-ink: #86e2a2; --ok-ink: #86e2a2;
+    --nerdy-a: #3fae60; --nerdy-b: #8ccb5c;
+}
+[data-theme="retro"] {
+    --bg-top: #3a1766; --bg: #1c1240; --bg-bottom: #2a0f3b; --glow: rgba(255, 107, 179, .26);
+    --surface: #281a55; --surface-2: #35246d; --text: #f8f1ff; --muted: #c5b2e6; --border: #4c3790;
+    --tile-face: #22164b; --tile-border: #5f49a8; --tile-active: #ff6bb3;
+    --correct: #2ad9ca; --present: #ffb84d; --absent: #4f4279;
+    --on-correct: #00302c; --on-present: #3a2300;
+    --key: #46338a; --key-edge: #160d35; --key-text: #f8f1ff;
+    --accent: #ff6bb3; --on-accent: #3a0020; --accent-ink: #ff9acb; --ok-ink: #63ece0;
+    --nerdy-a: #ff4fa3; --nerdy-b: #a96bff;
+}
+[data-theme="gold"] {
+    --bg-top: #46370f; --bg: #211b0f; --bg-bottom: #14100a; --glow: rgba(245, 197, 24, .2);
+    --surface: #2d2514; --surface-2: #3a301b; --text: #fff8e6; --muted: #d2c199; --border: #57482a;
+    --tile-face: #262010; --tile-border: #705d35; --tile-active: #f5c518;
+    --correct: #58c07c; --present: #f5c518; --absent: #5d5138;
+    --on-correct: #032611; --on-present: #332700;
+    --key: #57482a; --key-edge: #1a150b; --key-text: #fff8e6;
+    --accent: #f5c518; --on-accent: #332700; --accent-ink: #ffd95a; --ok-ink: #8adca5;
+    --nerdy-a: #f2b705; --nerdy-b: #ffd84d;
+}
+[data-theme="stardust"] {
+    --bg-top: #590283; --bg: #2c0745; --bg-bottom: #14051f; --glow: rgba(255, 133, 193, .22);
+    --surface: #3a0f57; --surface-2: #491a6a; --text: #fdf1fc; --muted: #d6b6e2; --border: #65318a;
+    --tile-face: #310b4b; --tile-border: #7b45a2; --tile-active: #ff85c1;
+    --correct: #4fcb9c; --present: #f0c05c; --absent: #61407a;
+    --on-correct: #002a1b; --on-present: #332400;
+    --key: #5f2c83; --key-edge: #200733; --key-text: #fdf1fc;
+    --accent: #ff85c1; --on-accent: #3d0021; --accent-ink: #ffa9d4; --ok-ink: #7fe3bd;
+    --nerdy-a: #b23fd8; --nerdy-b: #ff72b8;
+}
+[data-theme="ekim29"] {
+    --bg-top: #6d0f1f; --bg: #2c0a13; --bg-bottom: #17050a; --glow: rgba(255, 90, 80, .26);
+    --surface: #3d101b; --surface-2: #521825; --text: #fff5f3; --muted: #e6bcb9; --border: #7a2b39;
+    --tile-face: #330c16; --tile-border: #94404d; --tile-active: #ffffff;
+    --correct: #43c07a; --present: #f5c451; --absent: #70434c;
+    --on-correct: #02290f; --on-present: #352400;
+    --key: #742636; --key-edge: #22060d; --key-text: #fff5f3;
+    --accent: #ff5a5f; --on-accent: #330006; --accent-ink: #ffa3a3; --ok-ink: #83e0a8;
+    --nerdy-a: #d9182c; --nerdy-b: #ff6a5e;
+}
+[data-theme="nisan23"] {
+    --bg-top: #a9e0ff; --bg: #dff3ff; --bg-bottom: #cdeebf; --glow: rgba(255, 197, 61, .3);
+    --surface: #ffffff; --surface-2: #edf7ff; --text: #14293b; --muted: #47607a; --border: #c6dff0;
+    --tile-face: #ffffff; --tile-border: #a9c9e0; --tile-active: #ff6b5e;
+    --correct: #4fbf67; --present: #ffc53d; --absent: #62788b;
+    --on-correct: #05290f; --on-present: #372600; --on-absent: #ffffff;
+    --key: #ffffff; --key-edge: #a5c4da; --key-text: #14293b;
+    --accent: #ff6b5e; --on-accent: #380500; --accent-ink: #b32a1c; --danger: #b8242a; --ok-ink: #1d7236;
+    --nerdy-a: #ff7a4d; --nerdy-b: #ffc84a;
+    --shade: 20, 70, 110; --shade-a: .16;
+}
+[data-theme="xmas"] {
+    --bg-top: #12414a; --bg: #0c2230; --bg-bottom: #071521; --glow: rgba(255, 92, 92, .2);
+    --surface: #112d3c; --surface-2: #193d4e; --text: #f3fbfa; --muted: #abc8cf; --border: #2d576a;
+    --tile-face: #0e2634; --tile-border: #437084; --tile-active: #ff6b6f;
+    --correct: #3fbf6f; --present: #f3c24b; --absent: #456170;
+    --on-correct: #02270f; --on-present: #342400;
+    --key: #2b5467; --key-edge: #06141d; --key-text: #f3fbfa;
+    --accent: #f45b61; --on-accent: #2e0004; --accent-ink: #ff9fa1; --ok-ink: #86e2a2;
+    --nerdy-a: #d92f3c; --nerdy-b: #ff7d6b;
+}
+
+/* ---------- Nerdy ---------- */
+
+.nerdy { position: relative; display: inline-block; flex: none; width: 120px; aspect-ratio: 160 / 154; vertical-align: middle; -webkit-tap-highlight-color: transparent; }
+.nd { display: block; width: 100%; height: 100%; overflow: visible; will-change: transform; } /* kendi katmanında çizilir: arkasındaki sahne yeniden boyanmaz */
+.nd-limb { fill: none; stroke: color-mix(in srgb, var(--nerdy-a) 74%, #000); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; }
+.nd-brow { fill: none; stroke: color-mix(in srgb, var(--nerdy-a) 38%, #000); stroke-width: 4.4; stroke-linecap: round; }
+.nd-e { display: none; }
+.nd-open, .nd[data-eyes="happy"] .nd-happy, .nd[data-eyes="shut"] .nd-shut, .nd[data-eyes="heart"] .nd-heart, .nd[data-eyes="x"] .nd-x { display: inline; }
+.nd:is([data-eyes="happy"], [data-eyes="shut"], [data-eyes="heart"], [data-eyes="x"]) .nd-open { display: none; }
+.nd-hold { transition: opacity .2s; }
+.nd-empty .nd-hold { opacity: 0; }
+.nd :is(.nd-prop, .nd-coin, .nd-flag, .nd-tail, .nd-float, .nd-page, .nd-dot, .nd-bang, .nd-orbit) { transform-box: fill-box; transform-origin: center; }
+.nd-prop { animation: nd-prop .5s linear infinite alternate; }
+.nd-coin { animation: nd-prop 1.4s ease-in-out infinite alternate; }
+@keyframes nd-prop { to { transform: scaleX(-1); } }
+.nd .nd-flag { transform-origin: 0 50%; animation: nd-flag 1.1s ease-in-out infinite alternate; }
+@keyframes nd-flag { from { transform: skewY(-5deg) scaleX(1); } to { transform: skewY(6deg) scaleX(.94); } }
+.nd .nd-tail { transform-origin: 0 50%; animation: nd-flag .7s ease-in-out infinite alternate; }
+.nd .nd-float { transform-origin: 40% 100%; animation: nd-sway 2.4s ease-in-out infinite alternate; }
+@keyframes nd-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.nd-glow { filter: drop-shadow(0 0 3px #ff4fdd); animation: nd-glow 1.6s ease-in-out infinite alternate; }
+@keyframes nd-glow { to { opacity: .62; } }
+.nd .nd-page { transform-origin: 0 50%; animation: nd-page 5s infinite; }
+@keyframes nd-page { 0%, 87% { transform: none; } 99% { transform: scaleX(-1); } 100% { transform: scaleX(-1); opacity: 0; } }
+.nd-z { fill: var(--text); font-weight: 850; opacity: 0; animation: nd-z 2.4s infinite; }
+@keyframes nd-z { 20% { opacity: .9; } to { opacity: 0; translate: 16px -34px; } }
+.nd-heart-up { opacity: 0; animation: nd-up 1.6s infinite; }
+@keyframes nd-up { 20% { opacity: 1; } to { opacity: 0; translate: 0 -46px; } }
+.nd-note { fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: nd-up 1.6s infinite; }
+.nd-conf { opacity: 0; animation: nd-conf 1.1s infinite; }
+@keyframes nd-conf { 0% { opacity: 0; translate: 0 14px; rotate: 0deg; } 25% { opacity: 1; translate: 0 -12px; } to { opacity: 0; translate: 0 40px; rotate: 300deg; } }
+.nd-conf { transform-box: fill-box; transform-origin: center; }
+.nd-dot { animation: nd-dot 2.2s infinite both; }
+@keyframes nd-dot { 0% { transform: scale(0); } 18%, 100% { transform: scale(1); } }
+.nd-tear { opacity: 0; animation: nd-tear 2.8s infinite; }
+@keyframes nd-tear { 30% { opacity: 1; translate: 0 0; } 60% { opacity: 1; translate: 3px 26px; } 70%, 100% { opacity: 0; translate: 3px 38px; } }
+.nd-bang { animation: nd-dot .5s both; }
+.nd-sweat { opacity: 0; animation: nd-sweat .8s infinite; }
+@keyframes nd-sweat { 20% { opacity: 1; } to { opacity: 0; translate: 0 -18px; } }
+.nd-orbit { animation: nd-orbit 1.3s ease-in-out infinite alternate; }
+@keyframes nd-orbit { from { transform: translateX(-14px) rotate(-8deg); } to { transform: translateX(14px) rotate(8deg); } }
+.nd-tile text { font-family: inherit; }
+.nerdy:not(.brand-nerdy) { cursor: pointer; }

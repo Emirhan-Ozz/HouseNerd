@@ -1,6 +1,6 @@
 # Oyun fikirleri
 
-İlk 8'i binada "Fikir" etiketiyle duruyor, kalan 8'i yedek. Hiçbirinin prototipi yapılmadı. "En yakın benzer" satırları kısa web aramalarına dayanır; adların marka ve mağaza kontrolü yapılmadı.
+Bu fikirler 25 Aralık 2026'da binadan çıkarıldı; portalda yalnızca Nerd oyunları var. Notlar arşiv olarak duruyor. Ebruli yapılmıştı; odaları, çizimleri ve Ebruli'nin kendisi git geçmişinde (`be85dec`), Tıkırtı ise `598985e` kaydında bulunur. "En yakın benzer" satırları kısa web aramalarına dayanır; adların marka ve mağaza kontrolü yapılmadı.
 
 | Oyun | Tür | Zorluk (5 üstünden) | Sunucu gerekir mi |
 |---|---|---|---|
@@ -8,12 +8,11 @@
 | Ebruli | renk ve su bulmacası | 2 | hayır |
 | Püfür | arkadaşla saklambaç | 2,5 | evet (küçük kayıtlar) |
 | Gidiyorum Bak | şansını zorla | 3 | hayır |
-| Tıkırtı | dinleyerek çıkarım | 3 | hayır |
 | Eğri Büğrü | çizim becerisi | 2 | hayır |
 | Islıkça | ses çözme | 3 | hayır |
 | Çivisi Çıktı | ip ve mantık | 3 | hayır |
 
-## Binadakiler
+## Binadan çıkarılanlar
 
 ### Noktasız (Ilgın)
 - **Kural:** ı kafasında aynı anda tek işaret taşır (¸, ¨ ya da ·). Dokununca yürür, nesneden işaret alır ya da takar. Sonuç gerçek kelime değilse işaret tutmaz.
@@ -24,7 +23,7 @@
 - **Risk:** çizim yükü; her çift iki çizim ve bir geçiş ister. İngilizcesi yapılamaz.
 
 ### Ebruli (Kitre)
-- **Durum:** yapıldı, `oyunlar/ebruli/`.
+- **Durum:** yapılmıştı, `oyunlar/ebruli/` (git geçmişinde).
 - **Kural:** yeni damla eski noktaları iter: `p' = c + (p - c) * sqrt(1 + r² / |p - c|²)`. Bu, ebru simülasyonlarının bilinen formülüdür; dairedeki desen de onunla çizildi.
 - **Günlük:** yıldızlar rastgele dizilir, damlalar sondan başa ters hesaplanır; böylece her gün kesin çözümlüdür. Günde 3 kâğıt (3, 4 ve 5 damla).
 - **Oynarken değişen:** "renk yıldızı örtsün" kuralı fazla kolaydı; doğrudan yıldıza damlatan 1. kâğıdı %90 geçiyordu. Şimdi yıldız, rengin ortasındaki küçük açık halkada (göz) kalmalı.
@@ -45,16 +44,6 @@
 - **Satıcı huyları:** her satıcının sesi bir çalgı, blöfünün belli bir işareti var. Tur sonunda "işte burada sesi inceldi" diye gösterilmeli.
 - **En yakın benzer:** "şansını zorla" oyunları; yürüyerek pazarlık bulunamadı.
 - **Risk:** şansa bağlı hissettirmesi. Huylar tam kurallı olmalı.
-
-### Tıkırtı (Müzeyyen)
-- **Durum:** yapıldı, `oyunlar/tikirti/`.
-- **Kural:** koku bir üst kata çıkar, su bir alt kata damlar, ses iki yan komşuya geçer. Dokununca dairenin içindekini değil, oraya dışarıdan geleni öğrenirsin. Dinleme 1 saat, yanlış kapı 2 saat, doğru kapı bedava. Saat 06.00'da gün ağarır.
-- **Komşular:** koku, su ve sesin yedi birleşimi, her birinin izi farklı (mantıcı, küvetçi, balıkçı, davulcu, mısırcı, çamaşırcı, bebek).
-- **Günlük:** 12 daire, 7 komşu. Her apartmanın tahmin etmeden çözülebildiğini üretici kendisi doğrular. Sınırsız'da 4, 5 ve 7 komşulu evler var.
-- **Oynarken değişen:** boş daireler gizliyken 12 daireden 9'unu dinlemek gerekiyordu; şimdi dolu dairelerin perdesi baştan görünür. Yanlış kapı 1 saatken rastgele kapı çalmak küçük evde dinlemekten iyiydi, 2 saate çıktı.
-- **Ölçülen zorluk** (her boyda 400 ev, bilgisayar denemesi, sabaha yetişme küçük/orta/büyük): hatasız oynayan %100/100/100, insan gibi oynayan %96/94/92, dalgın oynayan %92/72/46, rastgele kapı çalan %48/14/2. Gerçek oyuncuyla henüz denenmedi.
-- **En yakın benzer:** mayın tarlası (komşuluk mantığı), Unheard (dinleyerek dedektiflik).
-- **Risk:** portal da apartman olduğu için karışabilir; bu yüzden bebek evi olarak çizildi. Her ses simgeyle ve yazıyla da gösterilir, sessiz oynanabilir.
 
 ### Eğri Büğrü (Cıva)
 - **Kural:** silindir ayna anamorfozu. Masadaki nokta kutupsal dönüşümle aynadaki noktaya gider. Mürekkep 20 saniyede kurur, 3 hak.

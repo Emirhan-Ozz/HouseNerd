@@ -47,7 +47,7 @@
       <article class="sahanlik" aria-labelledby="${o.id}-ad">
         <p class="no"><b>${katNo(i)}</b> <span>${o.durum === 'bos' ? 'Anahtar güvercinde' : `Zil: ${esc(o.sakin)}`}</span>
           <button type="button" class="anahtar" role="switch" aria-checked="true" data-isik="${i}" aria-label="${esc(o.ad)} odasının ışığı"><span>Işık</span><i></i></button></p>
-        <h2 id="${o.id}-ad">${esc(o.ad)}</h2>
+        <h2 id="${o.id}-ad"${o.ad.length > 10 ? ' class="uzun"' : ''}>${esc(o.ad)}</h2>
         <p class="slogan">${esc(o.slogan)}</p>
         <p class="anlat">${esc(o.anlat)}</p>
         ${o.adimlar.length ? `<ol class="adimlar">${o.adimlar.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}
@@ -172,7 +172,7 @@
   /* ---------- zil paneli ---------- */
 
   const acik = oyunlar.filter(o => o.durum === 'acik').length, fikir = oyunlar.filter(o => o.durum === 'fikir').length;
-  $('ozet').textContent = `${acik} oyunun kapısı açık, ${fikir} oyun şimdilik fikir. Bir zile bas, asansör seni kapıya götürsün.`;
+  $('ozet').textContent = `${acik} oyunun kapısı açık${fikir ? `, ${fikir} oyun şimdilik fikir` : ''}. Bir zile bas, asansör seni kapıya götürsün.`;
   $('ziller').innerHTML = oyunlar.map((o, i) => `<li><a href="#${o.id}" style="--vurgu:${o.renk.vurgu}"><span class="no2">${katNo(i)}</span>${esc(o.ad)}<small>${o.durum === 'acik' ? 'Oynanıyor' : o.durum === 'fikir' ? 'Fikir' : 'Boş'}</small><i></i></a></li>`).join('');
 
   /* ---------- vakit: güneşe (ya da aya) basınca sıradaki vakte geçer ---------- */
@@ -182,6 +182,6 @@
   vakit(root.dataset.vakit);
   $('vakit').onclick = () => vakit(adlar[(adlar.indexOf(root.dataset.vakit) + 1) % 4]);
 
-  // Adreste daire varsa (#ebruli) çizim bitince oraya in.
+  // Adreste daire varsa (#chessnerd) çizim bitince oraya in.
   if (location.hash && $(location.hash.slice(1))) requestAnimationFrame(() => $(location.hash.slice(1)).scrollIntoView());
 })();
