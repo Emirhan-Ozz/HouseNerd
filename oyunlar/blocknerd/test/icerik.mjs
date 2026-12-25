@@ -1,11 +1,11 @@
 // İçerik denetimi: node test/icerik.mjs  — dosya yolları, simgeler, iki dil, bölüm ve dünya kayıtları
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
 const K = join(dirname(fileURLToPath(import.meta.url)), '..'), oku = f => readFileSync(join(K, f), 'utf8'); let iyi = 0; const kotu = [], t = (s, ad) => { s ? iyi++ : kotu.push(ad); };
-const { BOLUMLER } = await import('../assets/js/bolumler.js?v=1'), { TEMALAR, DUNYA, RENK } = await import('../assets/js/dunya-ad.js?v=1');
+const { BOLUMLER } = await import('../assets/js/bolumler.js?v=2'), { TEMALAR, DUNYA, RENK } = await import('../assets/js/dunya-ad.js?v=2');
 const js = readdirSync(join(K, 'assets/js')).filter(f => f.endsWith('.js')), hepsi = js.map(f => [f, oku('assets/js/' + f)]), html = oku('index.html'), css = oku('assets/css/blocknerd.css');
 // dosya yolları
 const yol = new Set([...html.matchAll(/(?:src|href|content)="((?:assets\/|\.\.?\/)[^"#?]+)/g)].map(m => m[1])); for (const y of yol) t(existsSync(join(K, y)), 'index.html dosyası yok: ' + y); for (const [f, s] of hepsi) for (const m of s.matchAll(/(?:from|import\()\s*'(\.\/[^'?]+)/g)) t(existsSync(join(K, 'assets/js', m[1])), `${f} dosyası yok: ${m[1]}`);
-const sur = new Set([html, ...hepsi.map(h => h[1])].flatMap(s => [...s.matchAll(/\?v=(\d+)/g)].map(m => m[1]))); t(sur.size === 1, 'sürüm karışık: ' + [...sur]);
+const sur = new Set([html, ...hepsi.map(h => h[1])].flatMap(s => [...s.matchAll(/([\w./-]*)\?v=(\d+)/g)].filter(m => !m[1].includes('ortak/')).map(m => m[2]))); t(sur.size === 1, 'sürüm karışık: ' + [...sur]);
 const sm = new Set([...oku('assets/img/icons.svg').matchAll(/id="([^"]+)"/g)].map(m => m[1])); for (const [f, s] of hepsi) for (const m of s.matchAll(/simge\('([^']+)'[,)]/g)) t(sm.has(m[1]), `${f} simgesi yok: ${m[1]}`);
 for (const d of TEMALAR) { t(existsSync(join(K, `assets/img/dunya/${d}.webp`)), 'dünya resmi yok: ' + d); t(DUNYA[d]?.ad.length === 2 && DUNYA[d].soz.length === 2, 'dünya yazısı eksik: ' + d); t(RENK[d]?.length >= 7, 'renk eksik: ' + d); } t(existsSync(join(K, 'assets/img/kapak.jpg')), 'kapak yok');
 // 100 bölüm: her resim ve ad farklı, dünyalar sırayla, zorluk düzgün artıyor

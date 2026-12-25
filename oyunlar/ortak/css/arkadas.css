@@ -1,5 +1,25 @@
-/* Nerdy kuklasının parçaları (WordNerd'den). Rengi defter kabı pembesi. */
-:root { --nerdy-a: #d93a86; --nerdy-b: #ff93c4; }
+/* Bu dosyayı test/arkadas-css.mjs temalar.css'ten üretir, elle değiştirme.
+   Sayfa temalarını kullanmayan oyunlarda arkadaş listesinin Nerdy'leri: parçalar ve kıyafet renkleri. */
+:root, [data-theme="classic"] { --nerdy-a: #5fae58; --nerdy-b: #93cf7b; }
+[data-theme="classic-dark"] { --nerdy-a: #5aa653; --nerdy-b: #8fcf6f; }
+[data-theme="aqua"] { --nerdy-a: #16c4b2; --nerdy-b: #4cb6ea; }
+[data-theme="neon"] { --nerdy-a: #ff2bd6; --nerdy-b: #9d5cff; }
+[data-theme="granite"] { --nerdy-a: #6f9cc2; --nerdy-b: #9cc0d8; }
+[data-theme="chill"] { --nerdy-a: #de7650; --nerdy-b: #efa761; }
+[data-theme="ruby"] { --nerdy-a: #e8254f; --nerdy-b: #ff6b86; }
+[data-theme="forest"] { --nerdy-a: #3fae60; --nerdy-b: #8ccb5c; }
+[data-theme="retro"] { --nerdy-a: #ff4fa3; --nerdy-b: #a96bff; }
+[data-theme="gold"] { --nerdy-a: #f2b705; --nerdy-b: #ffd84d; }
+[data-theme="stardust"] { --nerdy-a: #b23fd8; --nerdy-b: #ff72b8; }
+[data-theme="ekim29"] { --nerdy-a: #d9182c; --nerdy-b: #ff6a5e; }
+[data-theme="nisan23"] { --nerdy-a: #ff7a4d; --nerdy-b: #ffc84a; }
+[data-theme="xmas"] { --nerdy-a: #d92f3c; --nerdy-b: #ff7d6b; }
+[data-theme="seker"] { --nerdy-a: #7b3fd6; --nerdy-b: #bd86ff; }
+[data-theme="tatil"], [data-theme="bilardo"] { --nerdy-a: #ee7a12; --nerdy-b: #ffc247; }
+
+/* ---------- Nerdy ---------- */
+
+.nerdy { position: relative; display: inline-block; flex: none; width: 120px; aspect-ratio: 160 / 154; vertical-align: middle; -webkit-tap-highlight-color: transparent; }
 .nd { display: block; width: 100%; height: 100%; overflow: visible; will-change: transform; } /* kendi katmanında çizilir: arkasındaki sahne yeniden boyanmaz */
 .nd-limb { fill: none; stroke: color-mix(in srgb, var(--nerdy-a) 74%, #000); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; }
 .nd-brow { fill: none; stroke: color-mix(in srgb, var(--nerdy-a) 38%, #000); stroke-width: 4.4; stroke-linecap: round; }

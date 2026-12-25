@@ -1,7 +1,7 @@
 // Bilardo fiziği. CueStrike'ın (github.com/Emirhan-Ozz/CueStrike) TypeScript motorundan geldi: kayma, yuvarlanma, üst/alt/yan falso, bant ve cepler.
 // Birimler metre ve saniye. Masa x: 0..UZ, y: 0..EN. Aynı vuruş aynı başlangıçtan hep aynı sonucu verir.
 export const G = 9.81, R = 0.028575, UZ = 2.54, EN = 1.27, ADIM = 1 / 120;
-export const KAYMA = 0.2, YUVAR = 0.015, YANSON = 40, SEKME = 0.95, BANTSEK = 0.75, BANTSUR = 0.2, HIZ0 = 0.3, HIZ1 = 9, FALSO = 0.5;
+export const KAYMA = 0.2, YUVAR = 0.015, YANSON = 40, SEKME = 0.95, BANTSEK = 0.8, BANTSUR = 0.2, BANTDON = 0.65, HIZ0 = 0.3, HIZ1 = 9, FALSO = 0.5;
 const DUR = 0.002, KAY = 0.005, KUV = 5 / (2 * R);
 export const AZ = (a, v, b) => Math.min(b, Math.max(a, v)), uzak = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
 
@@ -37,26 +37,50 @@ function surtun(t, dt) {
   if (t.wz) { const d = YANSON * dt; t.wz = Math.abs(t.wz) <= d ? 0 : t.wz - Math.sign(t.wz) * d; }
   if (!oynuyor(t)) t.vx = t.vy = t.wx = t.wy = 0;
 }
-function carpis(a, b) {
-  const dx = b.x - a.x, dy = b.y - a.y; if (dx > 2 * R || dx < -2 * R || dy > 2 * R || dy < -2 * R) return 0;
+/** Adımın sonunda iç içe bulunan iki cismin tam değdiği an: kaç saniye önceydi (rx, ry: aradaki fark, vx, vy: göreli hız, u: değme uzaklığı). Bu adımda değmedilerse -1 */
+function degmeAni(rx, ry, vx, vy, u, dt) { const v = vx * vx + vy * vy; if (v < 1e-12) return -1; const b = rx * vx + ry * vy, q = b * b - v * (rx * rx + ry * ry - u * u), g = (b + Math.sqrt(Math.max(0, q))) / v; return g >= 0 && g <= dt * 1.001 ? g : -1; }
+/** İki top: değdikleri ana dönülür, hızlar orada değişir, kalan süre yeni hızla gidilir. Böyle yapılmazsa top nişan çizgisinden 3-9 derece sapar */
+function carpis(a, b, dt) {
+  const dx = b.x - a.x, dy = b.y - a.y;
   const g = Math.hypot(dx, dy); if (g >= 2 * R || g === 0) return 0;
-  const nx = dx / g, ny = dy / g, c = (2 * R - g) / 2; a.x -= nx * c; a.y -= ny * c; b.x += nx * c; b.y += ny * c;
-  const h = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (h <= 0) return 0;
-  const i = (1 + SEKME) / 2 * h; a.vx -= nx * i; a.vy -= ny * i; b.vx += nx * i; b.vy += ny * i; return h;
+  const vx = a.vx - b.vx, vy = a.vy - b.vy, z = degmeAni(-dx, -dy, vx, vy, 2 * R, dt); let nx = dx / g, ny = dy / g;
+  if (z < 0) { const c = (2 * R - g) / 2; a.x -= nx * c; a.y -= ny * c; b.x += nx * c; b.y += ny * c; } else { nx = (dx + vx * z) / (2 * R); ny = (dy + vy * z) / (2 * R); }
+  const h = vx * nx + vy * ny; if (h <= 0) return 0;
+  const i = (1 + SEKME) / 2 * h; a.vx -= nx * i; a.vy -= ny * i; b.vx += nx * i; b.vy += ny * i; if (z > 0) { a.x -= nx * i * z; a.y -= ny * i * z; b.x += nx * i * z; b.y += ny * i * z; } return h;
 }
-function banta(t, [ax, ay, dx, dy, u]) {
+function banta(t, [ax, ay, dx, dy, u], dt) {
   const s = AZ(0, ((t.x - ax) * dx + (t.y - ay) * dy) / u, 1), cx = ax + dx * s, cy = ay + dy * s, g = Math.hypot(t.x - cx, t.y - cy); if (g >= R || g === 0) return 0;
-  const nx = (t.x - cx) / g, ny = (t.y - cy) / g; t.x = cx + nx * R; t.y = cy + ny * R;
-  const vn = t.vx * nx + t.vy * ny; if (vn >= 0) return 0;
+  let nx = (t.x - cx) / g, ny = (t.y - cy) / g, vn = t.vx * nx + t.vy * ny, z = 0; if (s > 0 && s < 1) { if (vn < 0) z = Math.min(dt, (R - g) / -vn); } else { const k = degmeAni(t.x - cx, t.y - cy, t.vx, t.vy, R, dt); if (k > 0) { z = k; nx = (t.x - t.vx * z - cx) / R; ny = (t.y - t.vy * z - cy) / R; vn = t.vx * nx + t.vy * ny; } }
+  if (vn >= 0) { t.x = cx + nx * R; t.y = cy + ny * R; return 0; }
+  t.x -= t.vx * z; t.y -= t.vy * z; const k = R - Math.hypot(t.x - cx, t.y - cy); if (k > 0) { t.x += nx * k; t.y += ny * k; }
   const tx = -ny, ty = nx, vt = t.vx * tx + t.vy * ty, kay = vt - R * t.wz, enc = BANTSUR * (1 + BANTSEK) * -vn, f = -Math.sign(kay) * Math.min(enc, 2 / 7 * Math.abs(kay));
-  t.vx = nx * -BANTSEK * vn + tx * (vt + f); t.vy = ny * -BANTSEK * vn + ty * (vt + f); t.wz -= 5 * f / (2 * R); return -vn;
+  // Yuvarlanma da banttan döner: topun ileri dönüşü tersine çevrilir, yoksa sekme açısı masada eğrilip bambaşka yere gider
+  const sn = R * (t.wy * nx - t.wx * ny), st = R * (t.wy * tx - t.wx * ty), sy = sn < 0 ? -BANTDON * sn : .6 * sn; t.wy = (sy * nx + st * tx) / R; t.wx = -(sy * ny + st * ty) / R;
+  t.vx = nx * -BANTSEK * vn + tx * (vt + f); t.vy = ny * -BANTSEK * vn + ty * (vt + f); t.wz -= 5 * f / (2 * R); t.x += t.vx * z; t.y += t.vy * z; return -vn;
+}
+/** Birbirine değen üç ve daha çok top (diziliş, yığın). Çarpışmalar sırayla çözülürse enerjinin çoğu tek topa gider ve açılış dağılmaz;
+ *  bu yüzden toplar o kısacık anda çok sert yaylar gibi hep birlikte itişir. Kümeyi verir; küme yoksa null */
+const TEMAS = .0005, SONUM = -Math.log(SEKME) / Math.hypot(Math.PI, Math.log(SEKME));
+function yigin(l, a, b, dt, ol) {
+  const k = [a, b]; for (let i = 0; i < k.length; i++) for (const t of l) if (!k.includes(t) && uzak(k[i].x, k[i].y, t.x, t.y) < 2 * R + TEMAS) k.push(t); if (k.length < 3) return null;
+  let v = 0; for (const t of k) { t.x -= t.vx * dt; t.y -= t.vy * dt; v = Math.max(v, Math.hypot(t.vx, t.vy)); }
+  const sure = AZ(.0003, .0009 / (v || 1), .002), h = sure / 30, yay = .5 * (Math.PI / sure) ** 2, fren = 2 * SONUM * Math.sqrt(yay * .5), n = k.length, ic = new Uint8Array(n * n);
+  for (let z = 0, dolu = true; z < dt || dolu && z < dt + .004; z += h) {
+    dolu = false; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const p = k[i], q = k[j], dx = q.x - p.x, dy = q.y - p.y, u2 = dx * dx + dy * dy; if (u2 >= 4 * R * R) { ic[i * n + j] = 0; continue; }
+      const u = Math.sqrt(u2) || 1e-9, nx = dx / u, ny = dy / u, y = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny, f = Math.max(0, yay * (2 * R - u) + fren * y) * h; dolu = true;
+      if (!ic[i * n + j]) { ic[i * n + j] = 1; if (y > .02) { const [e, g] = p.no < q.no ? [p, q] : [q, p]; ol.push({ t: 'top', a: e.no, b: g.no, h: y, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }); } }
+      p.vx -= f * nx; p.vy -= f * ny; q.vx += f * nx; q.vy += f * ny;
+    }
+    for (const t of k) { t.x += t.vx * h; t.y += t.vy * h; }
+  } return k;
 }
 function altAdim(l, dt, ol) {
   for (const t of l) if (t.vx || t.vy || t.wx || t.wy || t.wz) { surtun(t, dt); t.x += t.vx * dt; t.y += t.vy * dt; }
-  for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const h = carpis(l[i], l[j]); if (h) ol.push({ t: 'top', a: l[i].no, b: l[j].no, h, x: (l[i].x + l[j].x) / 2, y: (l[i].y + l[j].y) / 2 }); }
+  let kume = null; for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const X = l[i].x - l[j].x, Y = l[i].y - l[j].y; if (X * X + Y * Y >= 4 * R * R || kume && kume.includes(l[i]) && kume.includes(l[j])) continue; const y = yigin(l, l[i], l[j], dt, ol); if (y) { kume = kume ? kume.concat(y) : y; continue; } const h = carpis(l[i], l[j], dt); if (h) ol.push({ t: 'top', a: l[i].no, b: l[j].no, h, x: (l[i].x + l[j].x) / 2, y: (l[i].y + l[j].y) / 2 }); }
   for (const t of l) {
     if (t.x > .05 && t.x < UZ - .05 && t.y > .05 && t.y < EN - .05) continue;
-    for (const p of PAR) { const h = banta(t, p); if (h) ol.push({ t: 'bant', a: t.no, h, x: t.x, y: t.y }); }
+    for (const p of PAR) { const h = banta(t, p, dt); if (h) ol.push({ t: 'bant', a: t.no, h, x: t.x, y: t.y }); }
     let c = CEPLER.find(p => Math.hypot(t.x - p.x, t.y - p.y) < p.r); if (!c && (t.x < -.15 || t.y < -.15 || t.x > UZ + .15 || t.y > EN + .15)) c = CEPLER.reduce((a, b) => uzak(a.x, a.y, t.x, t.y) < uzak(b.x, b.y, t.x, t.y) ? a : b);
     if (c) { ol.push({ t: 'cep', a: t.no, c: c.id, h: Math.hypot(t.vx, t.vy), vx: t.vx, vy: t.vy, x: t.x, y: t.y }); t.cep = c.id + 1; t.x = c.x; t.y = c.y; t.vx = t.vy = t.wx = t.wy = t.wz = 0; }
   }
@@ -104,5 +128,5 @@ export function diz(oyun = 8, r = Math.random) {
   let l;
   if (oyun === 9) { const o = karis([2, 3, 4, 5, 6, 7, 8], r), s = [1, 2, 3, 2, 1], no = [1, o[0], o[1], o[2], 9, o[3], o[4], o[5], o[6]]; let k = 0; l = s.flatMap((n, i) => Array.from({ length: n }, (_, j) => topKur(no[k++], AYAK[0] + i * SIRA, AYAK[1] + (j - (n - 1) / 2) * AR))); }
   else { const [a, b] = r() < .5 ? [DUZ, CIZ] : [CIZ, DUZ], k = [karis(a, r)[0], karis(b, r)[0]], kalan = karis([...DUZ, ...CIZ].filter(n => !k.includes(n)), r); l = Array.from({ length: 15 }, (_, i) => { const s = Math.floor((Math.sqrt(8 * i + 1) - 1) / 2), j = i - s * (s + 1) / 2, no = i === 4 ? 8 : i === 10 ? k[0] : i === 14 ? k[1] : kalan.pop(); return topKur(no, AYAK[0] + s * SIRA, AYAK[1] + (j - s / 2) * AR); }); }
-  for (const t of l) { const a = r() * 6.28, b = r() * 6.28; t.wx = Math.cos(a); t.wy = Math.sin(a) * Math.cos(b); t.wz = Math.sin(a) * Math.sin(b); dondur(t, r() * 3); t.wx = t.wy = t.wz = 0; } return [topKur(0, ...BAS), ...l];
+  for (const t of l) { const a = r() * 6.28, b = r() * 6.28; t.wx = Math.cos(a); t.wy = Math.sin(a) * Math.cos(b); t.wz = Math.sin(a) * Math.sin(b); dondur(t, r() * 3); t.wx = t.wy = t.wz = 0; /* milimetrenin yirmide biri: iki açılış aynı olmasın */ t.x += (r() - .5) * 1e-4; t.y += (r() - .5) * 1e-4; } return [topKur(0, ...BAS), ...l];
 }

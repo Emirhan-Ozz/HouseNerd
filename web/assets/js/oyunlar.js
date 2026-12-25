@@ -109,4 +109,15 @@ window.OYUNLAR = [
     zil: [262, 262, 392, 523], ayakkabi: 'spor',
     laflar: ['Hoş geldin! Duvardaki deliğe bakma, sıradalar.', 'Pelerinlerim ütülü: biri iş, biri düğün için.', 'Kum torbası silgiden. Vurdukça hatam azalıyor.', 'Işığı kapatma, kötüler karanlıktan korkuyor.'],
   },
+  {
+    id: 'tennisnerd', ad: 'TennisNerd', sakin: 'Raketçi Nerdy', durum: 'acik',
+    link: '../oyunlar/tennisnerd/',
+    slogan: 'Bir kort, bir masa, on dört inatçı rakip.',
+    anlat: 'Üç boyutlu tenis ve masa tenisi: on dört kortta tek tek rakipleri geç, kupayı kaldır, antrenman yap ya da arkadaşınla karşılıklı oyna. Türkçe ve İngilizce, hesap gerekmez.',
+    adimlar: ['Fareyle ya da parmağınla nişan al.', 'Basılı tutup gücü topla, top gelince bırak.', 'Kesik, lob ve kısa topla rakibi şaşırt.'],
+    sure: '2-10 dakika', kisi: 'Tek kişi, aynı ekranda ya da canlı 2 kişi',
+    renk: { duvar: '#0b7378', lambri: '#074b50', yazi: '#f4fff0', vurgu: '#dfff3f', vurguYazi: '#1c2b00' },
+    zil: [880, 587, 880], ayakkabi: 'spor',
+    laflar: ['Hoş geldin! Duvarla maçtayım, şimdilik o önde.', 'Hakem bir saksı. İtirazları hiç dinlemiyor.', 'Lambadaki top mu? Bence o içerideydi.', 'Işığı kapat, rakibimin yüzünü gör.'],
+  },
 ];

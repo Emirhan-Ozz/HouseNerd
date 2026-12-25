@@ -9,7 +9,7 @@
 :where(:root:not([data-theme^="classic"], .kendi)) .footer { text-shadow: 0 0 3px #000, 0 1px 6px rgba(0, 0, 0, .9); }
 :where(:root:not([data-theme^="classic"], .kendi)) .footer a { color: var(--text); }
 :is([data-theme="chill"], [data-theme="neon"], [data-theme="forest"], [data-theme="retro"]) body::after {
-    background: url("../img/scenes/stars.svg?v=5") 50% 0 / 620px 420px;
+    background: url("../img/scenes/stars.svg?v=6") 50% 0 / 620px 420px;
     -webkit-mask-image: linear-gradient(#000, transparent 58%); mask-image: linear-gradient(#000, transparent 58%);
     animation: stars-glow 5s ease-in-out infinite alternate;
 }
@@ -24,17 +24,17 @@
 
 /* Toprak: kanyonda gün batımı */
 [data-theme="chill"] body::before { background: linear-gradient(#23162a, #43223a 26%, #74333f 48%, #b5503f 66%, #ec8a50 80%, #ffc37c 90%); }
-[data-theme="chill"] .theme-fx i:nth-child(1) { left: 64%; bottom: 4vh; width: 52vh; height: 52vh; background-image: url("../img/scenes/chill-sun.svg?v=5"); animation: glow-pulse 7s ease-in-out infinite alternate; }
-[data-theme="chill"] .theme-fx i:nth-child(2) { --tile: 1500px; left: 0; right: -1500px; bottom: 36vh; height: 220px; background: url("../img/scenes/chill-clouds.svg?v=5") repeat-x 0 0 / 1500px 220px; opacity: .8; animation: drift-l 160s linear infinite; }
-[data-theme="chill"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(7vh + clamp(150px, 33vh, 330px)); background: url("../img/scenes/chill-far.svg?v=5") repeat-x 30% 0 / auto calc(100% - 7vh), linear-gradient(#8f3f3a, #8f3f3a) 0 100% / 100% calc(7vh + 2px) no-repeat; }
-[data-theme="chill"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: calc(3vh + clamp(120px, 26vh, 270px)); background: url("../img/scenes/chill-mid.svg?v=5") repeat-x 78% 0 / auto calc(100% - 3vh), linear-gradient(#4a1f27, #4a1f27) 0 100% / 100% calc(3vh + 2px) no-repeat; }
-[data-theme="chill"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: 84px; background: url("../img/scenes/chill-ground.svg?v=5") repeat-x 50% 100% / auto 100%; }
+[data-theme="chill"] .theme-fx i:nth-child(1) { left: 64%; bottom: 4vh; width: 52vh; height: 52vh; background-image: url("../img/scenes/chill-sun.svg?v=6"); animation: glow-pulse 7s ease-in-out infinite alternate; }
+[data-theme="chill"] .theme-fx i:nth-child(2) { --tile: 1500px; left: 0; right: -1500px; bottom: 36vh; height: 220px; background: url("../img/scenes/chill-clouds.svg?v=6") repeat-x 0 0 / 1500px 220px; opacity: .8; animation: drift-l 160s linear infinite; }
+[data-theme="chill"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(7vh + clamp(150px, 33vh, 330px)); background: url("../img/scenes/chill-far.svg?v=6") repeat-x 30% 0 / auto calc(100% - 7vh), linear-gradient(#8f3f3a, #8f3f3a) 0 100% / 100% calc(7vh + 2px) no-repeat; }
+[data-theme="chill"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: calc(3vh + clamp(120px, 26vh, 270px)); background: url("../img/scenes/chill-mid.svg?v=6") repeat-x 78% 0 / auto calc(100% - 3vh), linear-gradient(#4a1f27, #4a1f27) 0 100% / 100% calc(3vh + 2px) no-repeat; }
+[data-theme="chill"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: 84px; background: url("../img/scenes/chill-ground.svg?v=6") repeat-x 50% 100% / auto 100%; }
 [data-theme="chill"] .theme-fx i:nth-child(6), [data-theme="chill"] .theme-fx i:nth-child(7) { bottom: 0; height: clamp(170px, 42vh, 420px); aspect-ratio: 420 / 340; z-index: 1; }
-[data-theme="chill"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/chill-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="chill"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/chill-right.svg?v=5") 100% 100% / contain no-repeat; }
-[data-theme="chill"] .theme-fx i:nth-child(8) { left: 0; top: 17vh; width: 58px; height: 21px; background-image: url("../img/scenes/chill-hawk.svg?v=5"); animation: hawk-fly 46s linear infinite; }
+[data-theme="chill"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/chill-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="chill"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/chill-right.svg?v=6") 100% 100% / contain no-repeat; }
+[data-theme="chill"] .theme-fx i:nth-child(8) { left: 0; top: 17vh; width: 58px; height: 21px; background-image: url("../img/scenes/chill-hawk.svg?v=6"); animation: hawk-fly 46s linear infinite; }
 [data-theme="chill"] .theme-fx::before, [data-theme="chill"] .theme-fx::after {
-    display: block; z-index: 2; left: 0; bottom: 10px; width: 46px; height: 46px; background-image: url("../img/fx-tumbleweed.svg?v=5");
+    display: block; z-index: 2; left: 0; bottom: 10px; width: 46px; height: 46px; background-image: url("../img/fx-tumbleweed.svg?v=6");
     animation: tw-roll 16s linear infinite, tw-spin 16s linear infinite, tw-hop 1.1s ease-in-out infinite alternate;
 }
 [data-theme="chill"] .theme-fx::after { width: 30px; height: 30px; bottom: 30px; z-index: 0; animation-duration: 23s, 23s, .8s; animation-delay: -9s, -9s, 0s; }
@@ -52,33 +52,33 @@
     animation: beams 15s ease-in-out infinite alternate;
 }
 @keyframes beams { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
-[data-theme="neon"] .theme-fx i:nth-child(1) { left: 0; right: 0; bottom: 7vh; height: clamp(210px, 46vh, 470px); background: url("../img/scenes/neon-far.svg?v=5") repeat-x 40% 100% / auto 100%; -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, .45)); mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, .45)); }
-[data-theme="neon"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 6vh; height: clamp(150px, 31vh, 330px); background: url("../img/scenes/neon-mid.svg?v=5") repeat-x 65% 100% / auto 100%; }
-[data-theme="neon"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: clamp(58px, 11vh, 110px); background: url("../img/scenes/neon-street.svg?v=5") repeat-x 50% 0 / auto 100%; }
+[data-theme="neon"] .theme-fx i:nth-child(1) { left: 0; right: 0; bottom: 7vh; height: clamp(210px, 46vh, 470px); background: url("../img/scenes/neon-far.svg?v=6") repeat-x 40% 100% / auto 100%; -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, .45)); mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, .45)); }
+[data-theme="neon"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 6vh; height: clamp(150px, 31vh, 330px); background: url("../img/scenes/neon-mid.svg?v=6") repeat-x 65% 100% / auto 100%; }
+[data-theme="neon"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: clamp(58px, 11vh, 110px); background: url("../img/scenes/neon-street.svg?v=6") repeat-x 50% 0 / auto 100%; }
 [data-theme="neon"] .theme-fx i:nth-child(4), [data-theme="neon"] .theme-fx i:nth-child(5) { bottom: 0; height: clamp(230px, 66vh, 660px); aspect-ratio: 340 / 560; z-index: 1; animation: sign-buzz 9s linear infinite; }
-[data-theme="neon"] .theme-fx i:nth-child(4) { left: 0; background: url("../img/scenes/neon-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="neon"] .theme-fx i:nth-child(5) { right: 0; background: url("../img/scenes/neon-right.svg?v=5") 100% 100% / contain no-repeat; animation-delay: -4.3s; }
+[data-theme="neon"] .theme-fx i:nth-child(4) { left: 0; background: url("../img/scenes/neon-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="neon"] .theme-fx i:nth-child(5) { right: 0; background: url("../img/scenes/neon-right.svg?v=6") 100% 100% / contain no-repeat; animation-delay: -4.3s; }
 @keyframes sign-buzz { 0%, 91%, 93%, 95%, 100% { filter: none; } 92%, 94% { filter: brightness(.72); } }
-[data-theme="neon"] .theme-fx i:nth-child(6) { left: 0; top: 24vh; width: 250px; height: 33px; background-image: url("../img/scenes/neon-car1.svg?v=5"); animation: hover-car 13s linear infinite; }
-[data-theme="neon"] .theme-fx i:nth-child(7) { left: 0; top: 38vh; width: 170px; height: 23px; background-image: url("../img/scenes/neon-car2.svg?v=5"); opacity: .85; animation: hover-back 19s linear -7s infinite; }
-[data-theme="neon"] .theme-fx i:nth-child(8) { left: 0; top: 15vh; width: 120px; height: 16px; background-image: url("../img/scenes/neon-car1.svg?v=5"); opacity: .6; animation: hover-back 27s linear -15s infinite; }
+[data-theme="neon"] .theme-fx i:nth-child(6) { left: 0; top: 24vh; width: 250px; height: 33px; background-image: url("../img/scenes/neon-car1.svg?v=6"); animation: hover-car 13s linear infinite; }
+[data-theme="neon"] .theme-fx i:nth-child(7) { left: 0; top: 38vh; width: 170px; height: 23px; background-image: url("../img/scenes/neon-car2.svg?v=6"); opacity: .85; animation: hover-back 19s linear -7s infinite; }
+[data-theme="neon"] .theme-fx i:nth-child(8) { left: 0; top: 15vh; width: 120px; height: 16px; background-image: url("../img/scenes/neon-car1.svg?v=6"); opacity: .6; animation: hover-back 27s linear -15s infinite; }
 @keyframes hover-car { 0% { transform: translate3d(-270px, 0, 0); } 35% { transform: translate3d(34vw, -12px, 0); } 70%, 100% { transform: translate3d(calc(100vw + 30px), 8px, 0); } }
 @keyframes hover-back { 0% { transform: translate3d(calc(100vw + 20px), 0, 0) scaleX(-1); } 75%, 100% { transform: translate3d(-270px, -14px, 0) scaleX(-1); } }
-[data-theme="neon"] .theme-fx::after { display: block; z-index: 2; left: 0; bottom: 3vh; width: 520px; height: 44px; background-image: url("../img/fx-bike.svg?v=5"); animation: bike-ride 8s cubic-bezier(.45, 0, .55, 1) infinite; }
+[data-theme="neon"] .theme-fx::after { display: block; z-index: 2; left: 0; bottom: 3vh; width: 520px; height: 44px; background-image: url("../img/fx-bike.svg?v=6"); animation: bike-ride 8s cubic-bezier(.45, 0, .55, 1) infinite; }
 @keyframes bike-ride { 0% { translate: -580px 0; } 71.4%, 100% { translate: calc(100vw + 40px) 0; } }
 
 /* Orman: ay ışığında sisli çamlık, kulübe ve ateş böcekleri */
 [data-theme="forest"] body::before { background: linear-gradient(#071a1f, #0e3238 30%, #1c5a55 54%, #3f8f76 74%, #8cc9a0 92%); }
-[data-theme="forest"] .theme-fx i:nth-child(1) { right: 13vw; top: 5vh; width: 48vh; height: 48vh; max-width: 480px; max-height: 480px; background-image: url("../img/scenes/forest-moon.svg?v=5"); animation: glow-pulse 8s ease-in-out infinite alternate; }
-[data-theme="forest"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 10vh; height: clamp(170px, 38vh, 380px); background: url("../img/scenes/forest-hills.svg?v=5") repeat-x 35% 100% / auto 100%; }
-[data-theme="forest"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(9vh + clamp(110px, 25vh, 250px)); background: url("../img/scenes/forest-far.svg?v=5") repeat-x 20% 0 / auto calc(100% - 9vh), linear-gradient(#3b7f6b, #2a6454) 0 100% / 100% calc(9vh + 2px) no-repeat; }
-[data-theme="forest"] .theme-fx i:nth-child(4), [data-theme="forest"] .theme-fx i:nth-child(6) { --tile: 1200px; left: 0; right: -1200px; bottom: 11vh; height: 150px; background: url("../img/scenes/forest-mist.svg?v=5") repeat-x 0 50% / 1200px 100%; animation: drift-l 75s linear infinite; }
-[data-theme="forest"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: calc(4vh + clamp(120px, 28vh, 290px)); background: url("../img/scenes/forest-mid.svg?v=5") repeat-x 60% 0 / auto calc(100% - 4vh), linear-gradient(#1a4f3e, #0f3529) 0 100% / 100% calc(4vh + 2px) no-repeat; }
+[data-theme="forest"] .theme-fx i:nth-child(1) { right: 13vw; top: 5vh; width: 48vh; height: 48vh; max-width: 480px; max-height: 480px; background-image: url("../img/scenes/forest-moon.svg?v=6"); animation: glow-pulse 8s ease-in-out infinite alternate; }
+[data-theme="forest"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 10vh; height: clamp(170px, 38vh, 380px); background: url("../img/scenes/forest-hills.svg?v=6") repeat-x 35% 100% / auto 100%; }
+[data-theme="forest"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(9vh + clamp(110px, 25vh, 250px)); background: url("../img/scenes/forest-far.svg?v=6") repeat-x 20% 0 / auto calc(100% - 9vh), linear-gradient(#3b7f6b, #2a6454) 0 100% / 100% calc(9vh + 2px) no-repeat; }
+[data-theme="forest"] .theme-fx i:nth-child(4), [data-theme="forest"] .theme-fx i:nth-child(6) { --tile: 1200px; left: 0; right: -1200px; bottom: 11vh; height: 150px; background: url("../img/scenes/forest-mist.svg?v=6") repeat-x 0 50% / 1200px 100%; animation: drift-l 75s linear infinite; }
+[data-theme="forest"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: calc(4vh + clamp(120px, 28vh, 290px)); background: url("../img/scenes/forest-mid.svg?v=6") repeat-x 60% 0 / auto calc(100% - 4vh), linear-gradient(#1a4f3e, #0f3529) 0 100% / 100% calc(4vh + 2px) no-repeat; }
 [data-theme="forest"] .theme-fx i:nth-child(6) { bottom: 1vh; opacity: .75; animation-duration: 52s; animation-direction: reverse; }
-[data-theme="forest"] .theme-fx i:nth-child(7) { left: 0; right: 0; bottom: 0; height: clamp(74px, 15vh, 160px); background: url("../img/scenes/forest-near.svg?v=5") repeat-x 30% 100% / auto 100%; }
+[data-theme="forest"] .theme-fx i:nth-child(7) { left: 0; right: 0; bottom: 0; height: clamp(74px, 15vh, 160px); background: url("../img/scenes/forest-near.svg?v=6") repeat-x 30% 100% / auto 100%; }
 [data-theme="forest"] .theme-fx i:nth-child(8), [data-theme="forest"] .theme-fx i:nth-child(9) { bottom: 0; height: clamp(230px, 68vh, 680px); aspect-ratio: 420 / 560; animation: tree-sway 9s ease-in-out infinite alternate; }
-[data-theme="forest"] .theme-fx i:nth-child(8) { left: -1vw; background: url("../img/scenes/forest-left.svg?v=5") 0 100% / contain no-repeat; transform-origin: 20% 100%; }
-[data-theme="forest"] .theme-fx i:nth-child(9) { right: -1vw; background: url("../img/scenes/forest-right.svg?v=5") 100% 100% / contain no-repeat; transform-origin: 80% 100%; animation-delay: -4s; }
+[data-theme="forest"] .theme-fx i:nth-child(8) { left: -1vw; background: url("../img/scenes/forest-left.svg?v=6") 0 100% / contain no-repeat; transform-origin: 20% 100%; }
+[data-theme="forest"] .theme-fx i:nth-child(9) { right: -1vw; background: url("../img/scenes/forest-right.svg?v=6") 100% 100% / contain no-repeat; transform-origin: 80% 100%; animation-delay: -4s; }
 @keyframes tree-sway { from { transform: skewX(-.5deg); } to { transform: skewX(.7deg); } }
 [data-theme="forest"] .theme-fx i:nth-child(n+10) { width: 26px; height: 26px; background: radial-gradient(circle, #fbffc2 0 2px, rgba(214, 255, 110, .55) 3px, rgba(180, 255, 100, .16) 7px, transparent 12px); opacity: 0; animation: firefly 9s ease-in-out infinite; }
 [data-theme="forest"] .theme-fx i:nth-child(10) { left: 9vw; bottom: 22vh; }
@@ -101,23 +101,23 @@
     animation: dust-up 22s linear infinite;
 }
 @keyframes dust-up { to { transform: translate3d(0, 200px, 0); } }
-[data-theme="gold"] .theme-fx i:nth-child(1) { left: 50%; top: 0; width: 120vh; height: 100%; margin-left: -60vh; background: url("../img/scenes/gold-rays.svg?v=5") 50% 0 / 100% 100% no-repeat; transform-origin: 50% 0; animation: rays 11s ease-in-out infinite alternate; }
+[data-theme="gold"] .theme-fx i:nth-child(1) { left: 50%; top: 0; width: 120vh; height: 100%; margin-left: -60vh; background: url("../img/scenes/gold-rays.svg?v=6") 50% 0 / 100% 100% no-repeat; transform-origin: 50% 0; animation: rays 11s ease-in-out infinite alternate; }
 @keyframes rays { from { transform: rotate(-3deg); opacity: .65; } to { transform: rotate(3deg); opacity: 1; } }
-[data-theme="gold"] .theme-fx i:nth-child(2) { left: 0; right: 0; top: 40px; height: clamp(100px, 21vh, 200px); background: url("../img/scenes/gold-cave.svg?v=5") repeat-x 50% 0 / auto 100%; }
+[data-theme="gold"] .theme-fx i:nth-child(2) { left: 0; right: 0; top: 40px; height: clamp(100px, 21vh, 200px); background: url("../img/scenes/gold-cave.svg?v=6") repeat-x 50% 0 / auto 100%; }
 [data-theme="gold"] .theme-fx i:nth-child(3), [data-theme="gold"] .theme-fx i:nth-child(4) { top: 0; bottom: 0; width: clamp(34px, 11vw, 190px); }
-[data-theme="gold"] .theme-fx i:nth-child(3) { left: 0; background: url("../img/scenes/gold-wall-l.svg?v=5") 0 0 / 100% 100% no-repeat; }
-[data-theme="gold"] .theme-fx i:nth-child(4) { right: 0; background: url("../img/scenes/gold-wall-r.svg?v=5") 0 0 / 100% 100% no-repeat; }
+[data-theme="gold"] .theme-fx i:nth-child(3) { left: 0; background: url("../img/scenes/gold-wall-l.svg?v=6") 0 0 / 100% 100% no-repeat; }
+[data-theme="gold"] .theme-fx i:nth-child(4) { right: 0; background: url("../img/scenes/gold-wall-r.svg?v=6") 0 0 / 100% 100% no-repeat; }
 [data-theme="gold"] .theme-fx i:nth-child(6), [data-theme="gold"] .theme-fx i:nth-child(7) { bottom: 0; height: clamp(150px, 39vh, 390px); aspect-ratio: 460 / 300; }
-[data-theme="gold"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/gold-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="gold"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/gold-right.svg?v=5") 100% 100% / contain no-repeat; }
-[data-theme="gold"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(66px, 15vh, 160px); background: url("../img/scenes/gold-pile.svg?v=5") repeat-x 50% 100% / auto 100%; }
-[data-theme="gold"] .theme-fx i:nth-child(n+8) { width: 26px; height: 26px; background-image: url("../img/fx-sparkle.svg?v=5"); opacity: 0; z-index: 1; animation: twinkle 4.5s ease-in-out infinite; }
+[data-theme="gold"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/gold-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="gold"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/gold-right.svg?v=6") 100% 100% / contain no-repeat; }
+[data-theme="gold"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(66px, 15vh, 160px); background: url("../img/scenes/gold-pile.svg?v=6") repeat-x 50% 100% / auto 100%; }
+[data-theme="gold"] .theme-fx i:nth-child(n+8) { width: 26px; height: 26px; background-image: url("../img/fx-sparkle.svg?v=6"); opacity: 0; z-index: 1; animation: twinkle 4.5s ease-in-out infinite; }
 [data-theme="gold"] .theme-fx i:nth-child(8) { left: 8vw; bottom: 24vh; }
 [data-theme="gold"] .theme-fx i:nth-child(9) { left: 17vw; bottom: 9vh; width: 20px; height: 20px; animation-delay: -1.2s; }
 [data-theme="gold"] .theme-fx i:nth-child(10) { right: 17vw; bottom: 27vh; width: 30px; height: 30px; animation-delay: -2.3s; }
 [data-theme="gold"] .theme-fx i:nth-child(11) { right: 6vw; bottom: 13vh; animation-delay: -3.4s; }
 [data-theme="gold"] .theme-fx i:nth-child(12) { left: 44vw; bottom: 8vh; width: 20px; height: 20px; animation-delay: -.6s; }
-[data-theme="gold"] .theme-fx i:nth-child(n+13) { bottom: auto; top: -60px; width: 24px; height: 24px; background-image: url("../img/fx-coin.svg?v=5"); opacity: .9; z-index: 0; animation: coin-fall 9s linear infinite, coin-spin 1.4s linear infinite; }
+[data-theme="gold"] .theme-fx i:nth-child(n+13) { bottom: auto; top: -60px; width: 24px; height: 24px; background-image: url("../img/fx-coin.svg?v=6"); opacity: .9; z-index: 0; animation: coin-fall 9s linear infinite, coin-spin 1.4s linear infinite; }
 [data-theme="gold"] .theme-fx i:nth-child(13) { left: 13vw; animation-delay: -2s, 0s; }
 [data-theme="gold"] .theme-fx i:nth-child(14) { left: 27vw; width: 17px; height: 17px; animation-duration: 12s, 1.1s; animation-delay: -8s, 0s; }
 [data-theme="gold"] .theme-fx i:nth-child(15) { left: 74vw; animation-duration: 10s, 1.7s; animation-delay: -5s, 0s; }
@@ -128,23 +128,23 @@
 
 /* Okyanus: gün batımında deniz feneri; balıkları themefx.js zıplatır */
 [data-theme="aqua"] body::before { background: linear-gradient(#052a52, #0a4f82 30%, #2584a6 52%, #7fb7b4 66%, #ffc593 78%); }
-[data-theme="aqua"] .theme-fx i:nth-child(1) { left: 23vw; bottom: calc(20vh - 22vh); width: 50vh; height: 50vh; background-image: url("../img/scenes/aqua-sun.svg?v=5"); }
-[data-theme="aqua"] .theme-fx i:nth-child(2) { --tile: 1500px; left: 0; right: -1500px; bottom: 34vh; height: 240px; background: url("../img/scenes/aqua-clouds.svg?v=5") repeat-x 0 0 / 1500px 240px; opacity: .75; animation: drift-l 140s linear infinite; }
-[data-theme="aqua"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 22vh; height: clamp(50px, 10vh, 110px); background: url("../img/scenes/aqua-isles.svg?v=5") repeat-x 12% 100% / auto 100%; opacity: .9; }
-[data-theme="aqua"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: 22.3vh; background: url("../img/scenes/aqua-glint.svg?v=5") calc(23vw + 8vh) 0 / 34vh 100% no-repeat, linear-gradient(#5fb0b8, #1f86ab 22%, #0c5f92); }
-[data-theme="aqua"] .theme-fx i:nth-child(5) { right: 0; bottom: 4vh; height: clamp(190px, 50vh, 500px); aspect-ratio: 420 / 460; background: url("../img/scenes/aqua-light.svg?v=5") 100% 100% / contain no-repeat; }
-[data-theme="aqua"] .theme-fx i:nth-child(6) { --h: clamp(190px, 50vh, 500px); right: calc(var(--h) * .418); bottom: calc(4vh + var(--h) * .72 - 80px); width: min(700px, 62vw); height: 160px; background: url("../img/scenes/aqua-beam.svg?v=5") 100% 50% / 100% 100% no-repeat; transform-origin: 100% 50%; animation: beam 12s ease-in-out infinite; }
+[data-theme="aqua"] .theme-fx i:nth-child(1) { left: 23vw; bottom: calc(20vh - 22vh); width: 50vh; height: 50vh; background-image: url("../img/scenes/aqua-sun.svg?v=6"); }
+[data-theme="aqua"] .theme-fx i:nth-child(2) { --tile: 1500px; left: 0; right: -1500px; bottom: 34vh; height: 240px; background: url("../img/scenes/aqua-clouds.svg?v=6") repeat-x 0 0 / 1500px 240px; opacity: .75; animation: drift-l 140s linear infinite; }
+[data-theme="aqua"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 22vh; height: clamp(50px, 10vh, 110px); background: url("../img/scenes/aqua-isles.svg?v=6") repeat-x 12% 100% / auto 100%; opacity: .9; }
+[data-theme="aqua"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: 22.3vh; background: url("../img/scenes/aqua-glint.svg?v=6") calc(23vw + 8vh) 0 / 34vh 100% no-repeat, linear-gradient(#5fb0b8, #1f86ab 22%, #0c5f92); }
+[data-theme="aqua"] .theme-fx i:nth-child(5) { right: 0; bottom: 4vh; height: clamp(190px, 50vh, 500px); aspect-ratio: 420 / 460; background: url("../img/scenes/aqua-light.svg?v=6") 100% 100% / contain no-repeat; }
+[data-theme="aqua"] .theme-fx i:nth-child(6) { --h: clamp(190px, 50vh, 500px); right: calc(var(--h) * .418); bottom: calc(4vh + var(--h) * .72 - 80px); width: min(700px, 62vw); height: 160px; background: url("../img/scenes/aqua-beam.svg?v=6") 100% 50% / 100% 100% no-repeat; transform-origin: 100% 50%; animation: beam 12s ease-in-out infinite; }
 @keyframes beam { 0%, 100% { transform: rotate(9deg) scaleX(1); opacity: .9; } 30% { transform: rotate(3deg) scaleX(.35); opacity: .35; } 50% { transform: rotate(-3deg) scaleX(.04); opacity: 0; } 72% { transform: rotate(2deg) scaleX(.5); opacity: .5; } }
-[data-theme="aqua"] .theme-fx i:nth-child(7) { left: 0; bottom: 13vh; width: clamp(54px, 11vh, 110px); aspect-ratio: 150 / 170; background-image: url("../img/scenes/aqua-boat.svg?v=5"); transform-origin: 50% 90%; animation: boat-sail 95s linear -22s infinite, boat-rock 4.5s ease-in-out infinite alternate; }
+[data-theme="aqua"] .theme-fx i:nth-child(7) { left: 0; bottom: 13vh; width: clamp(54px, 11vh, 110px); aspect-ratio: 150 / 170; background-image: url("../img/scenes/aqua-boat.svg?v=6"); transform-origin: 50% 90%; animation: boat-sail 95s linear -22s infinite, boat-rock 4.5s ease-in-out infinite alternate; }
 @keyframes boat-sail { from { translate: -130px 0; } to { translate: calc(100vw + 20px) 0; } }
 @keyframes boat-rock { from { transform: rotate(-4deg) translateY(2px); } to { transform: rotate(4deg) translateY(-4px); } }
 [data-theme="aqua"] .theme-fx i:nth-child(8), [data-theme="aqua"] .theme-fx i:nth-child(9), [data-theme="aqua"] .theme-fx i:nth-child(10) { left: 0; right: calc(-1 * var(--tile)); }
-[data-theme="aqua"] .theme-fx i:nth-child(8) { --tile: 900px; bottom: 6vh; height: 90px; background: url("../img/scenes/aqua-w1.svg?v=5") repeat-x 0 0 / 900px 90px; animation: drift-l 34s linear infinite, swell 5s ease-in-out infinite alternate; }
-[data-theme="aqua"] .theme-fx i:nth-child(9) { --tile: 936px; bottom: 1vh; height: 117px; background: url("../img/scenes/aqua-w2.svg?v=5") repeat-x 0 0 / 936px 100%; animation: drift-l 24s linear infinite reverse, swell 4s ease-in-out -2s infinite alternate; }
-[data-theme="aqua"] .theme-fx i:nth-child(10) { --tile: 1024px; bottom: -34px; height: 112px; background: url("../img/scenes/aqua-w3.svg?v=5") repeat-x 0 0 / 1024px 100%; animation: drift-l 17s linear infinite, swell 3.4s ease-in-out -1s infinite alternate; }
+[data-theme="aqua"] .theme-fx i:nth-child(8) { --tile: 900px; bottom: 6vh; height: 90px; background: url("../img/scenes/aqua-w1.svg?v=6") repeat-x 0 0 / 900px 90px; animation: drift-l 34s linear infinite, swell 5s ease-in-out infinite alternate; }
+[data-theme="aqua"] .theme-fx i:nth-child(9) { --tile: 936px; bottom: 1vh; height: 117px; background: url("../img/scenes/aqua-w2.svg?v=6") repeat-x 0 0 / 936px 100%; animation: drift-l 24s linear infinite reverse, swell 4s ease-in-out -2s infinite alternate; }
+[data-theme="aqua"] .theme-fx i:nth-child(10) { --tile: 1024px; bottom: -34px; height: 112px; background: url("../img/scenes/aqua-w3.svg?v=6") repeat-x 0 0 / 1024px 100%; animation: drift-l 17s linear infinite, swell 3.4s ease-in-out -1s infinite alternate; }
 @keyframes swell { from { translate: 0 5px; } to { translate: 0 -6px; } }
 [data-theme="aqua"] .theme-fx i:nth-child(n+11) { top: 13vh; left: 0; width: 36px; height: 17px; color: #f4fbff; animation: gull-fly 26s linear infinite; }
-[data-theme="aqua"] .theme-fx i:nth-child(n+11)::before { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask: url("../img/fx-gull.svg?v=5") center / contain no-repeat; mask: url("../img/fx-gull.svg?v=5") center / contain no-repeat; transform-origin: 50% 40%; animation: gull-flap .55s ease-in-out infinite alternate; }
+[data-theme="aqua"] .theme-fx i:nth-child(n+11)::before { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask: url("../img/fx-gull.svg?v=6") center / contain no-repeat; mask: url("../img/fx-gull.svg?v=6") center / contain no-repeat; transform-origin: 50% 40%; animation: gull-flap .55s ease-in-out infinite alternate; }
 [data-theme="aqua"] .theme-fx i:nth-child(12) { top: 9vh; width: 25px; height: 12px; opacity: .8; animation-duration: 34s; animation-delay: -12s; }
 [data-theme="aqua"] .theme-fx i:nth-child(13) { top: 21vh; width: 21px; height: 10px; opacity: .7; animation-duration: 40s; animation-delay: -27s; animation-direction: reverse; }
 
@@ -178,18 +178,18 @@
 /* Granit: fırtınalı dağlar, kale ve şelale */
 [data-theme="granite"] body::before { background: linear-gradient(#141b22, #2a3640 34%, #4c6070 58%, #7f97a8 78%, #a9bfcd); }
 [data-theme="granite"] .theme-fx i:nth-child(1) { inset: 0; background: radial-gradient(ellipse 55% 60% at 38% 28%, rgba(205, 228, 255, .75), transparent 70%); opacity: 0; animation: flash 12s linear infinite; }
-[data-theme="granite"] .theme-fx i:nth-child(2) { left: 24vw; top: 9vh; height: 56vh; aspect-ratio: 260 / 460; background-image: url("../img/scenes/granite-bolt1.svg?v=5"); opacity: 0; animation: flash 12s linear infinite; }
-[data-theme="granite"] .theme-fx i:nth-child(3) { right: 23vw; top: 8vh; height: 48vh; aspect-ratio: 260 / 460; background-image: url("../img/scenes/granite-bolt2.svg?v=5"); opacity: 0; animation: flash 17s linear -6s infinite; }
+[data-theme="granite"] .theme-fx i:nth-child(2) { left: 24vw; top: 9vh; height: 56vh; aspect-ratio: 260 / 460; background-image: url("../img/scenes/granite-bolt1.svg?v=6"); opacity: 0; animation: flash 12s linear infinite; }
+[data-theme="granite"] .theme-fx i:nth-child(3) { right: 23vw; top: 8vh; height: 48vh; aspect-ratio: 260 / 460; background-image: url("../img/scenes/granite-bolt2.svg?v=6"); opacity: 0; animation: flash 17s linear -6s infinite; }
 @keyframes flash { 0%, 86%, 100% { opacity: 0; } 86.6% { opacity: .95; } 87.2% { opacity: .1; } 88% { opacity: .75; } 90% { opacity: 0; } }
-[data-theme="granite"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: calc(9vh + clamp(170px, 42vh, 420px)); background: url("../img/scenes/granite-far.svg?v=5") repeat-x 52% 0 / auto calc(100% - 9vh), linear-gradient(#5f7687, #5f7687) 0 100% / 100% calc(9vh + 2px) no-repeat; }
-[data-theme="granite"] .theme-fx i:nth-child(5) { --tile: 1600px; left: 0; right: -1600px; bottom: 21vh; height: 260px; background: url("../img/scenes/granite-clouds1.svg?v=5") repeat-x 0 0 / 1600px 260px; opacity: .3; -webkit-mask-image: linear-gradient(#000 45%, transparent 88%); mask-image: linear-gradient(#000 45%, transparent 88%); animation: drift-l 110s linear infinite; }
-[data-theme="granite"] .theme-fx i:nth-child(6) { left: 0; right: 0; bottom: 0; height: calc(6vh + clamp(140px, 32vh, 340px)); background: url("../img/scenes/granite-mid.svg?v=5") repeat-x 66% 0 / auto calc(100% - 6vh), linear-gradient(#2b373f, #2b373f) 0 100% / 100% calc(6vh + 2px) no-repeat; }
-[data-theme="granite"] .theme-fx i:nth-child(7) { left: 0; right: 0; bottom: 0; height: clamp(56px, 10vh, 110px); background: url("../img/scenes/granite-lake.svg?v=5") repeat-x 50% 0 / auto 100%; }
+[data-theme="granite"] .theme-fx i:nth-child(4) { left: 0; right: 0; bottom: 0; height: calc(9vh + clamp(170px, 42vh, 420px)); background: url("../img/scenes/granite-far.svg?v=6") repeat-x 52% 0 / auto calc(100% - 9vh), linear-gradient(#5f7687, #5f7687) 0 100% / 100% calc(9vh + 2px) no-repeat; }
+[data-theme="granite"] .theme-fx i:nth-child(5) { --tile: 1600px; left: 0; right: -1600px; bottom: 21vh; height: 260px; background: url("../img/scenes/granite-clouds1.svg?v=6") repeat-x 0 0 / 1600px 260px; opacity: .3; -webkit-mask-image: linear-gradient(#000 45%, transparent 88%); mask-image: linear-gradient(#000 45%, transparent 88%); animation: drift-l 110s linear infinite; }
+[data-theme="granite"] .theme-fx i:nth-child(6) { left: 0; right: 0; bottom: 0; height: calc(6vh + clamp(140px, 32vh, 340px)); background: url("../img/scenes/granite-mid.svg?v=6") repeat-x 66% 0 / auto calc(100% - 6vh), linear-gradient(#2b373f, #2b373f) 0 100% / 100% calc(6vh + 2px) no-repeat; }
+[data-theme="granite"] .theme-fx i:nth-child(7) { left: 0; right: 0; bottom: 0; height: clamp(56px, 10vh, 110px); background: url("../img/scenes/granite-lake.svg?v=6") repeat-x 50% 0 / auto 100%; }
 [data-theme="granite"] .theme-fx i:nth-child(8), [data-theme="granite"] .theme-fx i:nth-child(9) { bottom: 0; height: clamp(230px, 66vh, 660px); aspect-ratio: 430 / 560; }
-[data-theme="granite"] .theme-fx i:nth-child(8) { left: 0; background: url("../img/scenes/granite-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="granite"] .theme-fx i:nth-child(9) { right: 0; background: url("../img/scenes/granite-right.svg?v=5") 100% 100% / contain no-repeat; }
-[data-theme="granite"] .theme-fx::before { --tile: 1400px; display: block; left: 0; right: -1400px; top: 26px; height: 200px; background: url("../img/scenes/granite-clouds2.svg?v=5") repeat-x 0 0 / 1400px 220px; opacity: .92; -webkit-mask-image: linear-gradient(#000 40%, transparent 88%); mask-image: linear-gradient(#000 40%, transparent 88%); animation: drift-l 80s linear infinite; }
-[data-theme="granite"] .theme-fx i:nth-child(10), [data-theme="granite"] .theme-fx i:nth-child(11) { left: -160px; right: -160px; top: 60px; height: calc(100vh + 160px); background: url("../img/fx-rain.svg?v=5") repeat 0 0 / 160px 160px; opacity: .3; animation: rain .9s linear infinite; }
+[data-theme="granite"] .theme-fx i:nth-child(8) { left: 0; background: url("../img/scenes/granite-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="granite"] .theme-fx i:nth-child(9) { right: 0; background: url("../img/scenes/granite-right.svg?v=6") 100% 100% / contain no-repeat; }
+[data-theme="granite"] .theme-fx::before { --tile: 1400px; display: block; left: 0; right: -1400px; top: 26px; height: 200px; background: url("../img/scenes/granite-clouds2.svg?v=6") repeat-x 0 0 / 1400px 220px; opacity: .92; -webkit-mask-image: linear-gradient(#000 40%, transparent 88%); mask-image: linear-gradient(#000 40%, transparent 88%); animation: drift-l 80s linear infinite; }
+[data-theme="granite"] .theme-fx i:nth-child(10), [data-theme="granite"] .theme-fx i:nth-child(11) { left: -160px; right: -160px; top: 60px; height: calc(100vh + 160px); background: url("../img/fx-rain.svg?v=6") repeat 0 0 / 160px 160px; opacity: .3; animation: rain .9s linear infinite; }
 [data-theme="granite"] .theme-fx i:nth-child(11) { background-size: 220px 220px; opacity: .18; animation: rain2 1.4s linear infinite; }
 @keyframes rain { from { transform: translate3d(0, -160px, 0); } to { transform: translate3d(-40px, 0, 0); } }
 @keyframes rain2 { from { transform: translate3d(0, -220px, 0); } to { transform: translate3d(-55px, 0, 0); } }
@@ -203,17 +203,17 @@
     background-size: 250px 240px, 310px 240px, 390px 240px; animation: dust-rise 26s linear infinite;
 }
 @keyframes dust-rise { from { transform: translate3d(0, 240px, 0); } to { transform: none; } }
-[data-theme="ruby"] .theme-fx i:nth-child(1) { left: 0; right: 0; bottom: 0; height: calc(8vh + clamp(150px, 38vh, 390px)); background: url("../img/scenes/ruby-far.svg?v=5") repeat-x 44% 0 / auto calc(100% - 8vh), linear-gradient(#2c0713, #2c0713) 0 100% / 100% calc(8vh + 2px) no-repeat; }
+[data-theme="ruby"] .theme-fx i:nth-child(1) { left: 0; right: 0; bottom: 0; height: calc(8vh + clamp(150px, 38vh, 390px)); background: url("../img/scenes/ruby-far.svg?v=6") repeat-x 44% 0 / auto calc(100% - 8vh), linear-gradient(#2c0713, #2c0713) 0 100% / 100% calc(8vh + 2px) no-repeat; }
 [data-theme="ruby"] .theme-fx i:nth-child(2) { left: 50%; bottom: 0; width: 130vh; height: 62vh; margin-left: -65vh; background: radial-gradient(ellipse at 50% 78%, rgba(255, 74, 114, .5), transparent 66%); animation: glow-pulse 5s ease-in-out infinite alternate; }
-[data-theme="ruby"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(4vh + clamp(110px, 27vh, 280px)); background: url("../img/scenes/ruby-mid.svg?v=5") repeat-x 30% 0 / auto calc(100% - 4vh), linear-gradient(#240610, #240610) 0 100% / 100% calc(4vh + 2px) no-repeat; }
-[data-theme="ruby"] .theme-fx i:nth-child(4) { left: 0; right: 0; top: 40px; height: clamp(90px, 21vh, 210px); background: url("../img/scenes/ruby-top.svg?v=5") repeat-x 50% 0 / auto 100%; }
-[data-theme="ruby"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(54px, 10vh, 104px); background: url("../img/scenes/ruby-floor.svg?v=5") repeat-x 50% 100% / auto 100%; }
+[data-theme="ruby"] .theme-fx i:nth-child(3) { left: 0; right: 0; bottom: 0; height: calc(4vh + clamp(110px, 27vh, 280px)); background: url("../img/scenes/ruby-mid.svg?v=6") repeat-x 30% 0 / auto calc(100% - 4vh), linear-gradient(#240610, #240610) 0 100% / 100% calc(4vh + 2px) no-repeat; }
+[data-theme="ruby"] .theme-fx i:nth-child(4) { left: 0; right: 0; top: 40px; height: clamp(90px, 21vh, 210px); background: url("../img/scenes/ruby-top.svg?v=6") repeat-x 50% 0 / auto 100%; }
+[data-theme="ruby"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(54px, 10vh, 104px); background: url("../img/scenes/ruby-floor.svg?v=6") repeat-x 50% 100% / auto 100%; }
 [data-theme="ruby"] .theme-fx i:nth-child(6), [data-theme="ruby"] .theme-fx i:nth-child(7) { bottom: 0; height: clamp(210px, 60vh, 600px); aspect-ratio: 420 / 560; }
-[data-theme="ruby"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/ruby-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="ruby"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/ruby-right.svg?v=5") 100% 100% / contain no-repeat; }
-[data-theme="ruby"] .theme-fx i:nth-child(8) { right: 15vw; top: 16vh; width: clamp(110px, 27vh, 270px); aspect-ratio: 1; background-image: url("../img/scenes/ruby-gem.svg?v=5"); animation: gem-float 6s ease-in-out infinite alternate; }
+[data-theme="ruby"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/ruby-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="ruby"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/ruby-right.svg?v=6") 100% 100% / contain no-repeat; }
+[data-theme="ruby"] .theme-fx i:nth-child(8) { right: 15vw; top: 16vh; width: clamp(110px, 27vh, 270px); aspect-ratio: 1; background-image: url("../img/scenes/ruby-gem.svg?v=6"); animation: gem-float 6s ease-in-out infinite alternate; }
 @keyframes gem-float { from { transform: translateY(-10px) rotate(-5deg); } to { transform: translateY(14px) rotate(6deg); } }
-[data-theme="ruby"] .theme-fx i:nth-child(n+9) { width: 28px; height: 28px; background-image: url("../img/fx-sparkle.svg?v=5"); opacity: 0; animation: twinkle 4.2s ease-in-out infinite; }
+[data-theme="ruby"] .theme-fx i:nth-child(n+9) { width: 28px; height: 28px; background-image: url("../img/fx-sparkle.svg?v=6"); opacity: 0; animation: twinkle 4.2s ease-in-out infinite; }
 [data-theme="ruby"] .theme-fx i:nth-child(9) { left: 7vw; bottom: 46vh; }
 [data-theme="ruby"] .theme-fx i:nth-child(10) { left: 18vw; bottom: 20vh; width: 20px; height: 20px; animation-delay: -1.3s; }
 [data-theme="ruby"] .theme-fx i:nth-child(11) { right: 8vw; bottom: 40vh; animation-delay: -2.2s; }
@@ -223,9 +223,9 @@
 
 /* Retro Dalga: çizgili güneş, tel kafes dağlar, güneşe giden dört şeritli yol, palmiyeler ve şerit değiştiren spor araba */
 [data-theme="retro"] body::before { background: linear-gradient(#0d0628, #24104f 28%, #5a1a80 50%, #b32a90 66%, #ff6f9c 77%); }
-[data-theme="retro"] .theme-fx i:nth-child(1) { left: 50%; bottom: 13vh; width: 66vh; height: 66vh; margin-left: -33vh; background-image: url("../img/scenes/retro-sun.svg?v=5"); animation: glow-pulse 8s ease-in-out infinite alternate; }
-[data-theme="retro"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 23.5vh; height: clamp(76px, 18vh, 190px); background: url("../img/scenes/retro-far.svg?v=5") repeat-x 50% 100% / auto 100%; }
-[data-theme="retro"] .theme-fx i:nth-child(3), [data-theme="retro"] .theme-fx i:nth-child(4) { bottom: 23.5vh; height: clamp(110px, 32vh, 330px); aspect-ratio: 3; background: url("../img/scenes/retro-near.svg?v=5") 0 100% / contain no-repeat; }
+[data-theme="retro"] .theme-fx i:nth-child(1) { left: 50%; bottom: 13vh; width: 66vh; height: 66vh; margin-left: -33vh; background-image: url("../img/scenes/retro-sun.svg?v=6"); animation: glow-pulse 8s ease-in-out infinite alternate; }
+[data-theme="retro"] .theme-fx i:nth-child(2) { left: 0; right: 0; bottom: 23.5vh; height: clamp(76px, 18vh, 190px); background: url("../img/scenes/retro-far.svg?v=6") repeat-x 50% 100% / auto 100%; }
+[data-theme="retro"] .theme-fx i:nth-child(3), [data-theme="retro"] .theme-fx i:nth-child(4) { bottom: 23.5vh; height: clamp(110px, 32vh, 330px); aspect-ratio: 3; background: url("../img/scenes/retro-near.svg?v=6") 0 100% / contain no-repeat; }
 [data-theme="retro"] .theme-fx i:nth-child(3) { left: 0; }
 [data-theme="retro"] .theme-fx i:nth-child(4) { right: 0; transform: scaleX(-1); }
 [data-theme="retro"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: 24vh; overflow: hidden; perspective: 24vh; perspective-origin: 50% 0; background: linear-gradient(#5a1a86, #1f0b45 45%, #0f0626); box-shadow: 0 -2px 0 #ff8fd0, 0 -4px 22px 3px rgba(255, 95, 176, .8); }
@@ -245,11 +245,11 @@
 @keyframes grid-run { from { transform: rotateX(81deg) translateY(-4vh); } to { transform: rotateX(81deg) translateY(0); } }
 [data-theme="retro"] .theme-fx i:nth-child(5)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 111, 176, .5), transparent 34%); }
 [data-theme="retro"] .theme-fx i:nth-child(6), [data-theme="retro"] .theme-fx i:nth-child(7) { bottom: 0; height: clamp(230px, 76vh, 760px); aspect-ratio: 420 / 560; animation: tree-sway 7s ease-in-out infinite alternate; }
-[data-theme="retro"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/retro-left.svg?v=5") 0 100% / contain no-repeat; transform-origin: 20% 100%; }
-[data-theme="retro"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/retro-right.svg?v=5") 100% 100% / contain no-repeat; transform-origin: 80% 100%; animation-delay: -3s; }
+[data-theme="retro"] .theme-fx i:nth-child(6) { left: 0; background: url("../img/scenes/retro-left.svg?v=6") 0 100% / contain no-repeat; transform-origin: 20% 100%; }
+[data-theme="retro"] .theme-fx i:nth-child(7) { right: 0; background: url("../img/scenes/retro-right.svg?v=6") 100% 100% / contain no-repeat; transform-origin: 80% 100%; animation-delay: -3s; }
 /* Araba: dış <i> şerit değiştirir, ::before gövdeyi titretir, ::after stop lambalarının ışığını yakar */
 [data-theme="retro"] .theme-fx i:nth-child(8) { --w: clamp(120px, 25vh, 270px); --lane: 12.7vh; left: 50%; bottom: .9vh; width: var(--w); aspect-ratio: 320 / 200; margin-left: calc(var(--w) / -2); animation: lane-change 34s cubic-bezier(.45, 0, .55, 1) infinite; }
-[data-theme="retro"] .theme-fx i:nth-child(8)::before { content: ""; position: absolute; inset: 0; background: url("../img/scenes/retro-car.svg?v=5") 50% 100% / contain no-repeat; animation: car-hum .34s ease-in-out infinite alternate; }
+[data-theme="retro"] .theme-fx i:nth-child(8)::before { content: ""; position: absolute; inset: 0; background: url("../img/scenes/retro-car.svg?v=6") 50% 100% / contain no-repeat; animation: car-hum .34s ease-in-out infinite alternate; }
 [data-theme="retro"] .theme-fx i:nth-child(8)::after { content: ""; position: absolute; left: 4%; right: 4%; top: 38%; height: 34%; background: radial-gradient(closest-side, rgba(255, 60, 110, .6), transparent) 0 0 / 38% 100% no-repeat, radial-gradient(closest-side, rgba(255, 60, 110, .6), transparent) 100% 0 / 38% 100% no-repeat; animation: brake-glow 34s linear infinite; }
 @keyframes car-hum { from { transform: translateY(0); } to { transform: translateY(-1px); } }
 @keyframes lane-change {
@@ -269,20 +269,20 @@
 
 /* Yıldız Tozu: halkalı gezegen, gökada, gözlemevi, roket ve kayan yıldızlar */
 [data-theme="stardust"] body::before { background: linear-gradient(#12032a, #2d0a56 36%, #5b1786 64%, #a3338f 86%, #d9609a); }
-[data-theme="stardust"] body::after { background: url("../img/scenes/stardust-stars.svg?v=5") 50% 0 / 760px 560px; -webkit-mask-image: linear-gradient(#000 40%, transparent 84%); mask-image: linear-gradient(#000 40%, transparent 84%); animation: stars-glow 4s ease-in-out infinite alternate; }
-[data-theme="stardust"] .theme-fx i:nth-child(1) { inset: 0; background: url("../img/scenes/stardust-nebula.svg?v=5") 50% 40% / cover no-repeat; animation: nebula 16s ease-in-out infinite alternate; }
+[data-theme="stardust"] body::after { background: url("../img/scenes/stardust-stars.svg?v=6") 50% 0 / 760px 560px; -webkit-mask-image: linear-gradient(#000 40%, transparent 84%); mask-image: linear-gradient(#000 40%, transparent 84%); animation: stars-glow 4s ease-in-out infinite alternate; }
+[data-theme="stardust"] .theme-fx i:nth-child(1) { inset: 0; background: url("../img/scenes/stardust-nebula.svg?v=6") 50% 40% / cover no-repeat; animation: nebula 16s ease-in-out infinite alternate; }
 @keyframes nebula { from { opacity: .7; transform: scale(1); } to { opacity: 1; transform: scale(1.06); } }
-[data-theme="stardust"] .theme-fx i:nth-child(2) { left: 5vw; top: 5vh; width: clamp(170px, 48vh, 480px); aspect-ratio: 1; background-image: url("../img/scenes/stardust-galaxy.svg?v=5"); animation: glow-pulse 9s ease-in-out infinite alternate; }
-[data-theme="stardust"] .theme-fx i:nth-child(3) { right: 5vw; top: 9vh; width: clamp(200px, 56vh, 560px); aspect-ratio: 600 / 460; background-image: url("../img/scenes/stardust-planet.svg?v=5"); animation: gem-float 12s ease-in-out infinite alternate; }
-[data-theme="stardust"] .theme-fx i:nth-child(4) { left: 31vw; top: 44vh; width: clamp(56px, 13vh, 130px); aspect-ratio: 1; background-image: url("../img/scenes/stardust-moon.svg?v=5"); animation: gem-float 9s ease-in-out infinite alternate-reverse; }
-[data-theme="stardust"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(90px, 22vh, 230px); background: url("../img/scenes/stardust-far.svg?v=5") repeat-x 40% 0 / auto 100%; }
-[data-theme="stardust"] .theme-fx i:nth-child(6) { left: 0; right: 0; bottom: 0; height: clamp(56px, 12vh, 120px); background: url("../img/scenes/stardust-near.svg?v=5") repeat-x 50% 0 / auto 100%; }
+[data-theme="stardust"] .theme-fx i:nth-child(2) { left: 5vw; top: 5vh; width: clamp(170px, 48vh, 480px); aspect-ratio: 1; background-image: url("../img/scenes/stardust-galaxy.svg?v=6"); animation: glow-pulse 9s ease-in-out infinite alternate; }
+[data-theme="stardust"] .theme-fx i:nth-child(3) { right: 5vw; top: 9vh; width: clamp(200px, 56vh, 560px); aspect-ratio: 600 / 460; background-image: url("../img/scenes/stardust-planet.svg?v=6"); animation: gem-float 12s ease-in-out infinite alternate; }
+[data-theme="stardust"] .theme-fx i:nth-child(4) { left: 31vw; top: 44vh; width: clamp(56px, 13vh, 130px); aspect-ratio: 1; background-image: url("../img/scenes/stardust-moon.svg?v=6"); animation: gem-float 9s ease-in-out infinite alternate-reverse; }
+[data-theme="stardust"] .theme-fx i:nth-child(5) { left: 0; right: 0; bottom: 0; height: clamp(90px, 22vh, 230px); background: url("../img/scenes/stardust-far.svg?v=6") repeat-x 40% 0 / auto 100%; }
+[data-theme="stardust"] .theme-fx i:nth-child(6) { left: 0; right: 0; bottom: 0; height: clamp(56px, 12vh, 120px); background: url("../img/scenes/stardust-near.svg?v=6") repeat-x 50% 0 / auto 100%; }
 [data-theme="stardust"] .theme-fx i:nth-child(7), [data-theme="stardust"] .theme-fx i:nth-child(8) { bottom: 0; height: clamp(220px, 64vh, 640px); aspect-ratio: 420 / 560; z-index: 1; }
-[data-theme="stardust"] .theme-fx i:nth-child(7) { left: 0; background: url("../img/scenes/stardust-left.svg?v=5") 0 100% / contain no-repeat; }
-[data-theme="stardust"] .theme-fx i:nth-child(8) { right: 0; background: url("../img/scenes/stardust-right.svg?v=5") 100% 100% / contain no-repeat; }
+[data-theme="stardust"] .theme-fx i:nth-child(7) { left: 0; background: url("../img/scenes/stardust-left.svg?v=6") 0 100% / contain no-repeat; }
+[data-theme="stardust"] .theme-fx i:nth-child(8) { right: 0; background: url("../img/scenes/stardust-right.svg?v=6") 100% 100% / contain no-repeat; }
 [data-theme="stardust"] .theme-fx i:nth-child(n+9) {
     left: 0; width: 240px; height: 26px; transform-origin: 0 50%;
-    background: url("../img/fx-star.svg?v=5") right center / 26px 26px no-repeat, linear-gradient(90deg, transparent, rgba(255, 111, 181, .1) 30%, rgba(255, 190, 225, .75)) left center / calc(100% - 13px) 4px no-repeat;
+    background: url("../img/fx-star.svg?v=6") right center / 26px 26px no-repeat, linear-gradient(90deg, transparent, rgba(255, 111, 181, .1) 30%, rgba(255, 190, 225, .75)) left center / calc(100% - 13px) 4px no-repeat;
     opacity: .85; animation: star-shoot 10s linear infinite;
 }
 [data-theme="stardust"] .theme-fx i:nth-child(9) { top: 78%; animation-delay: -1s; }

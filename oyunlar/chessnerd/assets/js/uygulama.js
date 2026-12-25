@@ -1,16 +1,16 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=3';
-import { T, dil } from './dil.js?v=3';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=3';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=5';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=3';
-import { tahtalar } from './tahta.js?v=3';
-import { cal } from './ses.js?v=3';
+import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=4';
+import { T, dil } from './dil.js?v=4';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=4';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=6';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=4';
+import { tahtalar } from './tahta.js?v=4';
+import { cal } from './ses.js?v=4';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=3'), oyna: () => import('./sayfa-oyun.js?v=3'), canli: () => import('./sayfa-canli.js?v=3'), bulmaca: () => import('./sayfa-bulmaca.js?v=3'),
-  analiz: () => import('./sayfa-analiz.js?v=3'), kur: () => import('./sayfa-kur.js?v=3'), ogren: () => import('./sayfa-ogren.js?v=3'), defter: () => import('./sayfa-defter.js?v=3'),
+  '': () => import('./sayfa-ana.js?v=4'), oyna: () => import('./sayfa-oyun.js?v=4'), canli: () => import('./sayfa-canli.js?v=4'), bulmaca: () => import('./sayfa-bulmaca.js?v=4'),
+  analiz: () => import('./sayfa-analiz.js?v=4'), kur: () => import('./sayfa-kur.js?v=4'), ogren: () => import('./sayfa-ogren.js?v=4'), defter: () => import('./sayfa-defter.js?v=4'),
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */

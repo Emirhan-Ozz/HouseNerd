@@ -1,11 +1,11 @@
 // Oyunlar: arama, süzme, sıralama ve sık oynananlar.
-import { OYUNLAR, GRUP } from './oyunlar.js?v=2';
-import { YER, yerSvg } from './yerler.js?v=2';
-import { D, sakla, madalya } from './kayit.js?v=2';
-import { T } from './dil.js?v=2';
-import { $, $$, esc, simge, uclu, kisa } from './parca.js?v=2';
-import { esyaSvg } from './esya.js?v=2';
-import { ses } from './ses.js?v=2';
+import { OYUNLAR, GRUP } from './oyunlar.js?v=3';
+import { YER, yerSvg } from './yerler.js?v=3';
+import { D, sakla, madalya } from './kayit.js?v=3';
+import { T } from './dil.js?v=3';
+import { $, $$, esc, simge, uclu, kisa } from './parca.js?v=3';
+import { esyaSvg } from './esya.js?v=3';
+import { ses } from './ses.js?v=3';
 export default function (kok, { baslik }) {
   baslik(T('Oyunlar', 'Games')); D.sevilen ||= {}; let ara = '', g = '', s = 'ada'; const kucuk = v => v.toLocaleLowerCase(T('tr', 'en')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   kok.innerHTML = `<header class="bas"><h1>${T('Oyunlar', 'Games')}</h1><div class="arama"><label>${simge('search', 20)}<input type="search" placeholder="${T('Oyun ara', 'Search games')}" aria-label="${T('Oyun ara', 'Search games')}"></label><select aria-label="${T('Sırala', 'Sort')}"><option value="ada">${T('Ada sırası', 'Island order')}</option><option value="kisa">${T('Kısa olan önce', 'Shortest first')}</option><option value="az">${T('Az oynadığım önce', 'Least played first')}</option><option value="ad">${T('A’dan Z’ye', 'A to Z')}</option></select></div></header><div class="suz" role="group">${[['', T('Hepsi', 'All')], ...Object.entries(GRUP).map(([k, v]) => [k, T(...v)]), ['sev', T('Sevdiklerim', 'Favourites')]].map(([k, v]) => `<button type="button" data-s="${k}">${v}</button>`).join('')}</div><ul class="liste"></ul>`;

@@ -4,22 +4,30 @@
 // Eşleşme:  A davet kodu üretir (kanal 1) -> B bağlantıyı açıp "istek" yollar -> A yalnızca ilk geleni kabul eder ve ona yeni, gizli bir kanal verir (kanal 2).
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
-import { Hat, rastKod, kodMu } from './hat.js?v=5';
-import { temaGecerli } from './tema.js?v=5';
+import { Hat, rastKod, kodMu } from './hat.js?v=6';
+import { temaGecerli } from './tema.js?v=6';
 const AD = 'nerd-1', COK = 30, OMUR = 14 * 864e5;
-export const OYUNLAR = { chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: 'BallNerd' };
+export const OYUNLAR = { wordnerd: 'WordNerd', chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: 'BallNerd', runnerd: 'RunNerd', fastnerd: 'FastNerd', blocknerd: 'BlockNerd', fightnerd: 'FightNerd', tennisnerd: 'TennisNerd' };
+/** Arkadaşın görülebileceği yerler: oyunlar ve apartmanın ana sayfası */
+export const YER = { ...OYUNLAR, housenerd: 'HouseNerd' };
 export const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Helal olsun!', 'Well played!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['love', 'Çok iyisin!', 'You are great!'], ['dance', 'Bugün keyfim yerinde!', 'I am in a great mood!'], ['think', 'Sıra sende.', 'Your move.'], ['surprise', 'Yok artık!', 'No way!'], ['cheer', 'Hadi oynayalım!', 'Let us play!']];
 export const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 20);
 export const bugun = () => new Date(Date.now() + 108e5).toISOString().slice(0, 10);
 const say = (x, cok) => (Number.isFinite(x) && x >= 0 && x <= cok ? Math.round(x) : null);
 
 /* ---------- günün sonuçları: her oyun kendi özetini yazar ---------- */
-/** Biçim: chessnerd {c: çözdü 0/1, h: hata, ms}  candynerd {p: puan}  noworrynerd {m: [madalya x3], p}  ballnerd {v: vuruş} */
+const puanli = { al: g => { const p = say(g.p, 1e8); return p === null ? null : { p }; }, puan: g => g.p };
+/** Biçim: wordnerd {d: kaçıncı denemede bildi, 0 bilemedi}  chessnerd {c: çözdü 0/1, h: hata, ms}  candynerd, runnerd, blocknerd {p: puan}  noworrynerd {m: [madalya x3], p}
+ *         ballnerd {v: vuruş}  fastnerd {m: metre}  fightnerd {n: sayfa, p: puan}  tennisnerd {v: puan} */
 export const GUN = {
+  wordnerd: { al: g => { const d = say(g.d, 6); return d === null ? null : { d }; }, puan: g => (g.d ? 10 - g.d : 0) },
   chessnerd: { al: g => { const h = say(g.h, 99), ms = say(g.ms, 864e5); return h === null || ms === null ? null : { c: g.c ? 1 : 0, h, ms }; }, puan: g => (g.c ? 1e9 - g.h * 1e8 - g.ms : 0) },
-  candynerd: { al: g => { const p = say(g.p, 1e8); return p === null ? null : { p }; }, puan: g => g.p },
+  candynerd: puanli, runnerd: puanli, blocknerd: puanli,
   noworrynerd: { al: g => { const m = Array.isArray(g.m) ? g.m.slice(0, 3).map(x => say(x, 3)) : [], p = say(g.p, 1e9); return !m.length || m.includes(null) || p === null ? null : { m, p }; }, puan: g => g.m.reduce((a, b) => a + b, 0) * 1e10 + g.p },
   ballnerd: { al: g => { const v = say(g.v, 999); return v ? { v } : null; }, puan: g => 1000 - g.v },
+  fastnerd: { al: g => { const m = say(g.m, 1e7); return m ? { m } : null; }, puan: g => g.m },
+  fightnerd: { al: g => { const n = say(g.n, 9999), p = say(g.p, 1e9); return n && p !== null ? { n, p } : null; }, puan: g => g.n * 1e10 + g.p },
+  tennisnerd: { al: g => { const v = say(g.v, 999); return v ? { v } : null; }, puan: g => g.v },
 };
 const gunAl = g => { if (!g || typeof g !== 'object' || !/^\d{4}-\d\d-\d\d$/.test(g.t || '')) return null; const s = {}; for (const o in GUN) { const v = g.s?.[o]; if (v && typeof v === 'object') { const t = GUN[o].al(v); if (t) s[o] = t; } } return { t: g.t, s }; };
 
@@ -39,7 +47,9 @@ export const arkadaslar = () => Object.values(K.ark).sort((a, b) => acikMi(b) - 
 export const acikMi = f => { const c = canli.get(f.kanal); return !!c && !f.bekliyor && (c.p || Date.now() - c.b < 9e5); };
 export const acikSayi = () => Object.values(K.ark).filter(acikMi).length;
 export const adim = () => temizAd(C?.D.ad) || K.ad || C?.T('Oyuncu', 'Player') || 'Nerd';
-const bilgi = () => (K.gorun ? { id: K.kimlik, ad: adim(), tema: document.documentElement.dataset.theme, oyun: C.oyun, gun: K.gun?.t === bugun() ? K.gun : undefined, y: K.yaris?.ben ? { k: K.yaris.kod, p: K.yaris.ben.p, b: K.yaris.ben.b } : undefined } : null);
+/** Arkadaşların listesinde Nerdy'm hangi kıyafette görünür: sayfanın teması; teması olmayan oyunda WordNerd'de seçilen */
+export const temam = () => { let w = null; try { w = localStorage.getItem('wn_theme'); } catch { /* kapalı */ } return temaGecerli(document.documentElement.dataset.theme || w); };
+const bilgi = () => (K.gorun ? { id: K.kimlik, ad: adim(), tema: temam(), oyun: C.oyun, gun: K.gun?.t === bugun() ? K.gun : undefined, y: K.yaris?.ben ? { k: K.yaris.kod, p: K.yaris.ben.p, b: K.yaris.ben.b } : undefined } : null);
 const isim = m => ({ ad: temizAd(m.ad) || C.T('Oyuncu', 'Player'), tema: temaGecerli(m.tema) });
 
 /** Açık kanalları kayda uydurur: her arkadaş ve bekleyen her davet için bir kanal. Hiçbiri yoksa bağlantı da yoktur */
@@ -48,15 +58,15 @@ function esitle() {
   if (!ist.size) { hat?.kapat(); hat = null; canli.clear(); return; } if (document.hidden && !hat) return;
   hat ||= new Hat({ anahtar: K.kimlik, mesaj, kimler, girdi, durum: a => haber('hat', a) }); for (const k of [...hat.kanal.keys()]) if (!ist.has(k)) { hat.cik(k); canli.delete(k); } for (const [k, b] of ist) hat.gir(k, b); hat.ac();
 }
-const girdi = kod => { const f = K.ark[kod]; if (!f) return; if (f.bekliyor) hat.gonder(kod, { t: 'istek', id: K.kimlik, ad: adim(), tema: document.documentElement.dataset.theme }); else if (K.gorun) hat.gonder(kod, { t: 'burada', sor: 1, ...bilgi() }); };
+const girdi = kod => { const f = K.ark[kod]; if (!f) return; if (f.bekliyor) hat.gonder(kod, { t: 'istek', id: K.kimlik, ad: adim(), tema: temam() }); else if (K.gorun) hat.gonder(kod, { t: 'burada', sor: 1, ...bilgi() }); };
 function tanit(kod, m) {
-  const f = K.ark[kod]; if (!f || f.bekliyor || m.id !== f.id) return false; const once = acikMi(f), i = isim(m), g = gunAl(m.gun), oy = OYUNLAR[m.oyun] ? m.oyun : '';
+  const f = K.ark[kod]; if (!f || f.bekliyor || m.id !== f.id) return false; const once = acikMi(f), i = isim(m), g = gunAl(m.gun), oy = Object.hasOwn(YER, m.oyun) ? m.oyun : '';
   if (f.ad !== i.ad || f.tema !== i.tema || f.oyun !== oy || f.eski || (g && JSON.stringify(f.gun) !== JSON.stringify(g)) || Date.now() - (f.son || 0) > 6e4) { const eski = f.eski; degis(k => { const q = k.ark[kod]; if (q) { Object.assign(q, i, { oyun: oy, son: Date.now() }); if (g) q.gun = g; delete q.eski; } }); if (eski) hat?.cik(eski); }
   if (m.y && typeof m.y === 'object') yarisGeldi(m.y.k, m.y.p, m.y.b); return once;
 }
 function kimler(kod, l) { const f = K.ark[kod]; if (!f) return; const c = canli.get(kod) || { p: false, b: 0 }, m = l.find(q => q && q.id === f.id); canli.set(kod, c); if (m) { tanit(kod, m); c.p = true; } else if (c.p) { c.p = false; c.b = 0; } haber('liste'); }
 function mesaj(kod, m) {
-  if (typeof m.id !== 'string' || !kodMu(m.id) || m.id === K.kimlik) return; const f = K.ark[kod], ben = { id: K.kimlik, ad: adim(), tema: document.documentElement.dataset.theme };
+  if (typeof m.id !== 'string' || !kodMu(m.id) || m.id === K.kimlik) return; const f = K.ark[kod], ben = { id: K.kimlik, ad: adim(), tema: temam() };
   /* eşleşme */
   if (m.t === 'istek') {
     yenile(); const bagli = Object.values(K.ark).find(q => q.eski === kod);
@@ -74,7 +84,7 @@ function mesaj(kod, m) {
   else if (m.t === 'gidiyor') { c.b = 0; haber('liste'); }
   else if (m.t === 'ayril') { degis(k => { delete k.ark[kod]; }); esitle(); haber('liste'); haber('ayrildi', f); }
   else if (m.t === 'tepki') { const t = TEPKI.find(x => x[0] === m.hal); if (t && Date.now() - (tepkiZ.get(kod) || 0) > 2500) { tepkiZ.set(kod, Date.now()); haber('tepki', { f, t }); } }
-  else if (m.t === 'davet') { if (OYUNLAR[m.oyun] && kodMu(m.kod, 8) && m.kod.length <= 16) haber('davet', { f, oyun: m.oyun, kod: m.kod }); }
+  else if (m.t === 'davet') { if (Object.hasOwn(OYUNLAR, m.oyun) && kodMu(m.kod, 8) && m.kod.length <= 16) haber('davet', { f, oyun: m.oyun, kod: m.kod, tur: typeof m.tur === 'string' ? m.tur.slice(0, 12) : '' }); }
   else if (m.t === 'cevap') { if (kodMu(m.kod, 8)) { if (!m.ev && K.yaris?.kod === m.kod) degis(k => { k.yaris = null; }); haber('cevap', { f, kod: m.kod, ev: !!m.ev }); } }
   else if (m.t === 'yaris') yarisGeldi(m.k, m.p, m.b);
 }
@@ -86,14 +96,16 @@ export function davetIptal(kod) { degis(k => { delete k.davet[kod]; }); esitle()
 export function davetAc(kod) { if (!kodMu(kod)) return 'bozuk'; if (K.davet[kod]) return 'kendi'; if (K.ark[kod] || Object.values(K.ark).some(f => f.eski === kod)) return 'var'; if (Object.keys(K.ark).length >= COK) return 'cok'; degis(k => { k.ark[kod] = { kanal: kod, bekliyor: true, eklendi: Date.now(), ad: '', tema: 'classic' }; }); esitle(); haber('liste'); return 'tamam'; }
 export function arkadasSil(f) { if (!f.bekliyor) hat?.gonder(f.kanal, { t: 'ayril', id: K.kimlik }); setTimeout(() => { degis(k => { delete k.ark[f.kanal]; }); esitle(); haber('liste'); }, 80); }
 export const tepkiYolla = (f, hal) => hat?.gonder(f.kanal, { t: 'tepki', id: K.kimlik, hal });
-export const cagir = (f, oyun, kod) => hat?.gonder(f.kanal, { t: 'davet', id: K.kimlik, oyun, kod });
+export const cagir = (f, oyun, kod, tur) => hat?.gonder(f.kanal, { t: 'davet', id: K.kimlik, oyun, kod, tur });
 export const cevapla = (f, kod, ev) => hat?.gonder(f.kanal, { t: 'cevap', id: K.kimlik, kod, ev });
 export function gorunAyar(a) { if (!a) for (const f of Object.values(K.ark)) hat?.gonder(f.kanal, { t: 'gidiyor', id: K.kimlik }); degis(k => { k.gorun = a; }); esitle(); if (a) for (const f of Object.values(K.ark)) girdi(f.kanal); }
 /** Adım, temam, oyunum ya da günün sonucu değişti: arkadaşların listesinde de değişsin */
-let bilgiSon = ''; export function bilgiYenile(zorla) { const b = JSON.stringify(bilgi()); if (b === bilgiSon && !zorla) return; bilgiSon = b; if (hat) esitle(); }
+/** Adım bütün oyunlarda aynıdır: açılışta ortak ad oyuna geçer, oyunun kendi ayarından değiştirilirse ortak ada yazılır */
+let adSon = ''; const adEsle = () => { if (C.D.ad === adSon) return; adSon = C.D.ad; const a = temizAd(adSon); if (K.ad && a && a !== K.ad) degis(k => { k.ad = a; }); };
+let bilgiSon = ''; export function bilgiYenile(zorla) { adEsle(); const b = JSON.stringify(bilgi()); if (b === bilgiSon && !zorla) return; bilgiSon = b; if (hat) esitle(); }
 /** Liste açılınca: açık görünenler gerçekten açık mı diye bir kez sorulur */
 export function yokla() { if (!hat) return; for (const f of Object.values(K.ark)) { const c = canli.get(f.kanal); if (f.bekliyor) continue; if (c && !c.p) c.b = Math.min(c.b, Date.now() - 9e5 + 5000); girdi(f.kanal); } setTimeout(() => haber('liste'), 5200); }
-export function sonucYaz(s) { const t = bugun(), v = s && GUN[C.oyun].al(s); if (!v) return; if (K.gun?.t === t && JSON.stringify(K.gun.s[C.oyun]) === JSON.stringify(v)) return; degis(k => { if (k.gun?.t !== t) k.gun = { t, s: {} }; k.gun.s[C.oyun] = v; }); bilgiYenile(); haber('liste'); }
+export function sonucYaz(s) { const t = bugun(), v = s && GUN[C.oyun]?.al(s); if (!v) return; if (K.gun?.t === t && JSON.stringify(K.gun.s[C.oyun]) === JSON.stringify(v)) return; degis(k => { if (k.gun?.t !== t) k.gun = { t, s: {} }; k.gun.s[C.oyun] = v; }); bilgiYenile(); haber('liste'); }
 
 /* ---------- yarış: iki arkadaş aynı tohumla aynı oyunu oynar, puanlar karşılıklı uçar ---------- */
 export function yarisKur(f, oyun, kod) { degis(k => { k.yaris = { kod, oyun, kanal: f.kanal, z: Date.now(), ben: null, o: null }; }); }
@@ -110,7 +122,7 @@ export const yarisBirak = () => { degis(k => { k.yaris = null; }); bilgiYenile()
 export function arkadasKur(c) {
   C = c; if (!K.kimlik) K.kimlik = rastKod(16); // ilk arkadaşa kadar kaydedilmez
   const s = Date.now(); if (Object.values(K.ark).some(f => f.bekliyor && s - f.eklendi > OMUR) || Object.values(K.davet).some(z => s - z > OMUR)) degis(k => { for (const f of Object.values(k.ark)) if (f.bekliyor && s - f.eklendi > OMUR) delete k.ark[f.kanal]; for (const d in k.davet) if (s - k.davet[d] > OMUR) delete k.davet[d]; });
-  if (!C.D.ad && K.ad) { C.D.ad = K.ad; C.sakla(); }
+  if (K.ad && C.D.ad !== K.ad) { C.D.ad = K.ad; C.sakla(); } adSon = C.D.ad; addEventListener('pagehide', adEsle);
   setTimeout(esitle, 1200);
   document.addEventListener('visibilitychange', () => { clearTimeout(gizliS); if (document.hidden) gizliS = setTimeout(() => { hat?.kapat(); hat = null; canli.clear(); }, 18e4); else if (!hat) esitle(); });
   addEventListener('pagehide', () => { if (hat && K.gorun) for (const f of Object.values(K.ark)) if (!f.bekliyor) hat.gonder(f.kanal, { t: 'gidiyor', id: K.kimlik }); });

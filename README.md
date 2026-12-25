@@ -23,6 +23,7 @@ Komutu deponun kökünde çalıştır, sonra:
 - FastNerd: `http://localhost:5180/oyunlar/fastnerd/`
 - BlockNerd: `http://localhost:5180/oyunlar/blocknerd/`
 - FightNerd: `http://localhost:5180/oyunlar/fightnerd/`
+- TennisNerd: `http://localhost:5180/oyunlar/tennisnerd/`
 
 WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağlantı verir.
 
@@ -46,14 +47,14 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 ## Klasörler
 
 - `web/` : portal
-- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/`, `oyunlar/runnerd/`, `oyunlar/fastnerd/`, `oyunlar/blocknerd/`, `oyunlar/fightnerd/` : tek başına çalışan oyunlar
-- `oyunlar/ortak/` : dört oyunun ortak temaları, Nerdy'si ve arkadaş sistemi
+- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/`, `oyunlar/runnerd/`, `oyunlar/fastnerd/`, `oyunlar/blocknerd/`, `oyunlar/fightnerd/`, `oyunlar/tennisnerd/` : tek başına çalışan oyunlar
+- `oyunlar/ortak/` : oyunların ortak temaları, Nerdy'si ve bütün oyunları birbirine bağlayan arkadaş sistemi
 - `cizim/` : dairelerin, binanın ve oyunların çizim betikleri (`node cizim/<ad>.mjs`, oyunlarınki `<ad>-oyun.mjs`, sayfanın en üstündeki maskot `maskot.mjs`). Kurallar `cizim/REHBER.md` içinde.
 - `docs/fikirler.md` : binadan çıkarılan eski oyun fikirlerinin notları
 
 ## Ortak paket (`oyunlar/ortak/`)
 
-ChessNerd, CandyNerd, NoWorryNerd ve BallNerd'in ortak parçası: temalar ve manzaraları, özel gün temaları, Nerdy, dil ve göz düğmesi, arkadaşlar. WordNerd'den alındı, düzeltme burada yapılır; oyunların içinde kopyası yoktur. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
+ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: temalar ve manzaraları, özel gün temaları, Nerdy, dil ve göz düğmesi, arkadaşlar. Kendi dünyası olan RunNerd, FastNerd, BlockNerd ve FightNerd ile portal bundan yalnızca arkadaşları kullanır. WordNerd'den alındı, düzeltme burada yapılır; oyunların içinde kopyası yoktur. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
 
 | Dosya | İşi |
 | --- | --- |
@@ -62,20 +63,27 @@ ChessNerd, CandyNerd, NoWorryNerd ve BallNerd'in ortak parçası: temalar ve man
 | `js/tema.js`, `js/themefx.js`, `css/temalar.css`, `css/scenery.css`, `css/holidays.css` | Tema seçimi, manzaralar, özel günlerde kendiliğinden açılan temalar |
 | `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
+| `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: yalnızca arkadaşlar (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
+| `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
+| `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 
-**Arkadaşlar nasıl çalışır:** Hesap yok. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve dört oyunda ortaktır; WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
+**Arkadaşlar nasıl çalışır:** Hesap yok. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır (hepsi aynı adreste durur); WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
+
+**Arkadaşla ne oynanır:** ChessNerd, BallNerd ve TennisNerd'de (tenis, masa tenisi) canlı maç. Ötekilerde yarış: ikisi aynı anda, kendi ekranında, aynı kodla kurulan aynı oyunu oynar, puanlar çubukta karşılaşır (`#/yaris/<kod>`, CandyNerd'de `#/telas/<kod>`). Yarış sayfası `eko.yaris(kod)` alır, `puan(p)`, `bitti(p)` ve `kapat()` çağırır. Yarış, tek kişilik kayıtları (FightNerd'de yarım kalan koşu gibi) değiştirmez.
+
+**WordNerd bağlantısı:** WordNerd'in `web/assets/js/layout.js` dosyasındaki tek satır `/HouseNerd/oyunlar/ortak/js/wordnerd.js` dosyasını yükler. Köprü sayfayı yalnızca okur; hesaplara, kayıtlara ve sunucuya dokunmaz. O satır yoksa WordNerd eskisi gibi çalışır, yalnızca arkadaş düğmesi görünmez.
 
 **Yeni oyunu bağlamak:**
 
-1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`.
+1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`. Yalnızca arkadaşları isteyen oyun `arkadaslik({ … })` çağırır ve renklerini `:root` altında verir; örnek: `runnerd/`.
 2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
 3. Oyunun kendi görünümünü `html.kendi` altına al, ortak tema renklerini oyunun değişkenlerine `assets/css/tema.css` içinde bağla.
 4. Oyunun adını `arkadas.js` içindeki `OYUNLAR` listesine ekle. Arkadaş çağrılabilecekse `arkadas-ekran.js` içindeki `CAGRI` listesine de bir satır ekle.
-5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır.
+5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır. Bu yüzden `ortak/` içe aktarması kendi satırında durur.
 
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
-- Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları birlikte günceller.
+- Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 
 ## ChessNerd
 
@@ -169,7 +177,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - Zorluk bilgisayar koşucusuyla ayarlandı, gerçek oyuncu verisi değildir.
 - Portaldaki daire `node cizim/runnerd.mjs` ile çizilir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
-- Ortak pakete (`oyunlar/ortak/`) bağlı değildir; kendi teması ve kendi Nerdy'si var.
+- Kendi teması ve kendi Nerdy'si var; ortak paketten yalnızca arkadaşları kullanır. Arkadaşla yarış: `sayfa-kos.js`.
 
 ## FastNerd
 
@@ -185,6 +193,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`fastnerd-1`), Türkçe/İngilizce, çıkartmalar |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `test/surucu.js` tarayıcıda kendi kendine sürer, `test/galeri.html` arabaları gösterir.
+- Arkadaşla yarış (`#/yaris/<kod>`) `sayfa-oyun.js` içindedir; `modlar.js` yolu koddan kurar.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
 ## BlockNerd
@@ -201,6 +210,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`blocknerd-1`), Türkçe/İngilizce, rozetler |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `test/surucu.js` tarayıcıda kendi kendine oynar.
+- Arkadaşla yarış (`#/yaris/<kod>`) günün tahtası gibi oynanır; tahta koddan kurulur.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
 ## FightNerd
@@ -219,5 +229,26 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`fightnerd-1`), Türkçe/İngilizce, rozetler |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `node test/denge.mjs 3` bilgisayar oyuncuyla kaçıncı sayfaya varıldığını ölçer.
+- Arkadaşla yarış (`#/yaris/<kod>`) günün sayısı gibi kurulur, yarım kalan koşuyu bozmaz.
 - `test/surucu.js` tarayıcıda kendi kendine oynar; `test/dunya.html?d=<dünya>` bir dünyayı, `test/model.html` modelleri gösterir. Paylaşım resmi: `node test/foto-al.mjs`, sonra `test/foto.html`.
+- CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+
+## TennisNerd
+
+Üç boyutlu tenis ve masa tenisi. On dört temanın her biri bir kort ve bir masadır. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+
+| Dosya (`oyunlar/tennisnerd/assets/js/`) | İşi |
+| --- | --- |
+| `fizik.js`, `kural.js`, `motor.js` | Topun uçuşu, falsosu ve sekmesi; iki sporun sayısı; maçın kendisi. Ekranı bilmezler, saniyede 240 adım |
+| `rakip.js`, `rakipler.js` | Bilgisayar oyuncu ve on dört rakibin huyu, gücü, sözleri |
+| `sahne.js`, `isle.js`, `malzeme.js`, `efekt.js`, `gok.js` | Üç boyutlu sahne, kameralar, tekrarlar, seyirci, gökyüzü |
+| `dunyalar.js`, `dunyalar2.js`, `dunya-ad.js`, `kurucu.js` | On dört kort ve masa: eşyalar, zeminin topa etkisi, adlar |
+| `nerdy3b.js`, `raket.js`, `sapka.js`, `esya.js` | Oyuncular, raketler, kılıklar, şapkalar |
+| `akis.js`, `hud.js`, `girdi.js`, `dril.js` | Maçın akışı (ağır çekim, tekrar, çizgi incelemesi), göstergeler, fare/dokunma/klavye/oyun kolu, antrenmanlar |
+| `canli.js`, `sayfa-canli.js` | Arkadaşla canlı maç. WordNerd'in Supabase projesinin anlık yayın kanalı; veritabanına yazmaz |
+| `sayfa-*.js`, `uygulama.js` | Ana sayfa, tur, kupa, antrenman, günün antrenmanı, dolap, karne; menü ve ayarlar |
+| `kayit.js`, `dil.js`, `ses.js`, `cikartma.js` | Tarayıcıdaki kayıt (`tennisnerd-1`), Türkçe/İngilizce, kodla üretilen sesler, 24 madalya |
+
+- `node test/motor.mjs`, `node test/icerik.mjs`: fizik ve kurallar, bütün içerik. `node test/denge.mjs 10` rakipleri birbirine karşı oynatıp zorluk sırasını ölçer.
+- `test/oto.js` tarayıcıda maçı kendi kendine oynar, `test/cift.html` iki oyuncuyu yan yana canlı maça sokar, `test/foto.html` kortları tek tek gösterir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.

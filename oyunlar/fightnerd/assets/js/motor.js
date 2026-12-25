@@ -1,6 +1,6 @@
 // FightNerd'in kuralları: ekran, ses ya da three.js bilmez. Saniyede 60 sabit adım; aynı tohum ve aynı girdi aynı oyunu verir.
 // Koordinatlar: x sağa, z oyuncuya doğru. Açı a: (cos a, sin a).
-import { SILAH, TIRAS } from './silahlar.js?v=1'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=1'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=1'; import { AKIL, fark } from './akil.js?v=1'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=1'; import { masaDeger } from './masa.js?v=1';
+import { SILAH, TIRAS } from './silahlar.js?v=2'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=2'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=2'; import { AKIL, fark } from './akil.js?v=2'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=2'; import { masaDeger } from './masa.js?v=2';
 export { rastgele }; export const DT = 1 / 60, FAZLAR = ['dalga', 'odul', 'secim', 'kapi', 'gecis', 'bitti'];
 const TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, hyp = Math.hypot, kis = (v, a, b) => Math.max(a, Math.min(b, v)); let kim = 1;
 export const tohumla = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };

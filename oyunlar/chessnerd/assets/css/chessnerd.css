@@ -243,3 +243,4 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 .yollar, .yollar li, .yollar button { min-width: 0; max-width: 100%; } .yollar { grid-template-columns: minmax(0, 1fr); } .analiz .acilis:empty { display: none; }
 :root:not([data-theme^="classic"]) .filters .seg { background: color-mix(in srgb, var(--surface) 92%, transparent); }
 @media (max-width: 560px) { .vitrin-alt { padding-left: 14px; gap: 8px; } .vitrin-alt .btn span { display: none; } }
+@media (max-width: 560px) { .panel .tabs { gap: 2px; } .panel .tabs a { padding: 6px 8px; font-size: .84rem; } .ders-yol:not(.buyuk) { flex-wrap: wrap; justify-content: center; gap: 3px; } .ders-yol:not(.buyuk) i { width: 11px; height: 11px; } }

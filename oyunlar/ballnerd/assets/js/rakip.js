@@ -1,6 +1,6 @@
 // Bilgisayar rakibi, seviye 1-10. Atış listesi CueStrike'tan geldi; üst seviyeler atışları kafasında oynatıp beyazın nerede kalacağına da bakıyor.
-import { G, R, UZ, EN, KAYMA, YUVAR, SEKME, HIZ0, HIZ1, AZ, uzak, CEPLER, BASX, AYAK, bosluk, konur, hafif, bitir, vur } from './fizik.js?v=3';
-import { hedefler, yargila } from './kural.js?v=3';
+import { G, R, UZ, EN, KAYMA, YUVAR, SEKME, HIZ0, HIZ1, AZ, uzak, CEPLER, BASX, AYAK, bosluk, konur, hafif, bitir, vur } from './fizik.js?v=4';
+import { hedefler, yargila } from './kural.js?v=4';
 const KD = KAYMA * G, YD = YUVAR * G, normal = r => Math.sqrt(-2 * Math.log(Math.max(r(), 1e-12))) * Math.cos(2 * Math.PI * r());
 export const nisanHata = s => 3.1 * .69 ** (s - 1), gucHata = s => .02 + .011 * (10 - s), enIyiSans = s => .35 + .065 * s;
 export function sonraHiz(h, yol) { const k = 12 / 49 * h * h / KD; if (yol <= k) return Math.sqrt(Math.max(0, h * h - 2 * KD * yol)); const y = 5 / 7 * h; return Math.sqrt(Math.max(0, y * y - 2 * YD * (yol - k))); }

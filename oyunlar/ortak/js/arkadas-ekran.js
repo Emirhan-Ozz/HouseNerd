@@ -1,40 +1,49 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, OYUNLAR, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=5';
-import { rastKod, kodMu } from './hat.js?v=5';
-import { ikon } from './ikon.js?v=5';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=6';
+import { rastKod, kodMu } from './hat.js?v=6';
+import { ikon } from './ikon.js?v=6';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
-const ner = (hal, tema = '', sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
-const simge = o => `<img src="${new URL(`../../${o}/assets/img/simge.svg`, import.meta.url).href}" alt="${OYUNLAR[o]}">`;
-const git = (oyun, yol) => { if (oyun === C.oyun) { if (location.hash === '#/' + yol) location.reload(); else location.hash = '#/' + yol; } else location.href = new URL(`../../${oyun}/#/${yol}`, import.meta.url).href; };
+const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
+const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
+const simge = o => `<img src="${new URL(o === 'wordnerd' ? '../img/wordnerd.svg' : `../../${o}/assets/img/simge.svg`, import.meta.url).href}" alt="${OYUNLAR[o]}" title="${OYUNLAR[o]}">`;
+const git = (oyun, yol) => { C.giderken?.(); if (oyun === 'wordnerd') { if (C.oyun !== oyun) location.href = WORDNERD; } else if (oyun === C.oyun) { if (location.hash === '#/' + yol) location.reload(); else location.hash = '#/' + yol; } else location.href = new URL(`../../${oyun}/#/${yol}`, import.meta.url).href; };
 const sayi = n => Math.round(n).toLocaleString(T('tr-TR', 'en-GB')), sn = ms => `${Math.floor(ms / 6e4)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 const gecen = z => { const d = (Date.now() - z) / 6e4; return d < 2 ? T('az önce', 'just now') : d < 60 ? T(`${Math.round(d)} dakika önce`, `${Math.round(d)} minutes ago`) : d < 1440 ? T(`${Math.round(d / 60)} saat önce`, `${Math.round(d / 60)} hours ago`) : T(`${Math.round(d / 1440)} gün önce`, `${Math.round(d / 1440)} days ago`); };
-/** Çağrılabilecek oyunlar. canli: iki kişi aynı masada; yaris: aynı oyunu aynı anda ayrı ayrı oynayıp puan yarıştırırlar */
-const CAGRI = [['chessnerd', 'Canlı satranç', 'Live chess', k => `canli/${k}?ev=1`, k => `canli/${k}`], ['ballnerd', 'Canlı bilardo', 'Live pool', k => `canli/${k}?o=8`, k => `canli/${k}`], ['candynerd', 'Telaş yarışı', 'Rush race', k => `telas/${k}`], ['noworrynerd', 'Sürpriz oyun yarışı', 'Surprise game race', k => `yaris/${k}`]];
-const yarisMi = o => o === 'candynerd' || o === 'noworrynerd';
+/** Çağrılabilecek oyunlar: [oyun, adı, İngilizcesi, çağıranın yolu, gelenin yolu, tür]. Canlı oyunda iki kişi aynı masadadır;
+ *  gelenin yolu ayrı yazılmamışsa yarıştır: ikisi aynı anda aynı oyunu kendi ekranında oynar, puanları karşılaşır */
+const YAR = k => `yaris/${k}`, CAN = k => `canli/${k}`;
+const CAGRI = [
+  ['chessnerd', 'Canlı satranç', 'Live chess', k => `canli/${k}?ev=1`, CAN], ['ballnerd', 'Canlı bilardo', 'Live pool', k => `canli/${k}?o=8`, CAN],
+  ['tennisnerd', 'Canlı tenis', 'Live tennis', k => `canli/${k}?o=tenis&b=hizli`, CAN, 'tenis'], ['tennisnerd', 'Canlı masa tenisi', 'Live table tennis', k => `canli/${k}?o=masa&b=hizli`, CAN, 'masa'],
+  ['candynerd', 'Telaş yarışı', 'Rush race', k => `telas/${k}`], ['noworrynerd', 'Sürpriz oyun yarışı', 'Surprise game race', YAR],
+  ['runnerd', 'Sokak yarışı', 'Street race', YAR], ['fastnerd', 'Yol yarışı', 'Road race', YAR], ['blocknerd', 'Blok yarışı', 'Block race', YAR], ['fightnerd', 'Dövüş yarışı', 'Fight race', YAR],
+  ['wordnerd', 'Günün kelimesi', 'Word of the day', () => '', () => ''],
+];
+const cagriBul = (oyun, tur) => CAGRI.find(x => x[0] === oyun && (x[5] || '') === (tur || '')) || CAGRI.find(x => x[0] === oyun), yarisMi = c => !c[4];
 
 /* ---------- günün sonuçları ---------- */
-const GUNYAZ = { chessnerd: g => (g.c ? `✓ ${sn(g.ms)}` : '✗'), candynerd: g => sayi(g.p), noworrynerd: g => g.m.map(x => ['▫️', '🥉', '🥈', '🥇'][x]).join(''), ballnerd: g => T(`${g.v} vuruş`, `${g.v} shots`) };
+const pn = g => sayi(g.p), GUNYAZ = { wordnerd: g => (g.d ? g.d + '/6' : 'X/6'), chessnerd: g => (g.c ? `✓ ${sn(g.ms)}` : '✗'), candynerd: pn, runnerd: pn, blocknerd: pn, fastnerd: g => sayi(g.m) + ' m', fightnerd: g => T(`${g.n}. sayfa`, `page ${g.n}`), tennisnerd: g => T(`${g.v} puan`, `${g.v} pts`), noworrynerd: g => g.m.map(x => ['▫️', '🥉', '🥈', '🥇'][x]).join(''), ballnerd: g => T(`${g.v} vuruş`, `${g.v} shots`) };
 function skorTablo(l) {
-  const t = bugun(), al = g => (g?.t === t ? g.s : {}), sat = [{ ad: T('Sen', 'You'), s: al(K.gun), ben: 1 }, ...l.filter(f => !f.bekliyor).map(f => ({ ad: f.ad, s: al(f.gun) }))], o = Object.keys(OYUNLAR), en = Object.fromEntries(o.map(x => [x, Math.max(...sat.map(q => (q.s[x] ? GUN[x].puan(q.s[x]) : -1)))]));
-  if (!sat.some(q => Object.keys(q.s).length)) return `<p class="ek-soluk">${T('Bugün henüz kimse günlük oyununu oynamadı. İlk sen oyna!', 'Nobody has played a daily game yet today. Be the first!')}</p>`;
-  return `<table class="ek-skor"><thead><tr><th scope="col"><span class="ek-soluk">${T('Bugün', 'Today')}</span></th>${o.map(x => `<th scope="col">${simge(x)}</th>`).join('')}</tr></thead><tbody>${sat.map(q => `<tr${q.ben ? ' class="ben"' : ''}><th scope="row">${esc(q.ad)}</th>${o.map(x => (q.s[x] ? `<td${GUN[x].puan(q.s[x]) === en[x] && sat.length > 1 ? ' class="en"' : ''}>${GUNYAZ[x](q.s[x])}</td>` : '<td class="yok">–</td>')).join('')}</tr>`).join('')}</tbody></table>`;
+  const t = bugun(), al = g => (g?.t === t ? g.s : {}), sat = [{ ad: T('Sen', 'You'), s: al(K.gun), ben: 1 }, ...l.filter(f => !f.bekliyor).map(f => ({ ad: f.ad, s: al(f.gun) }))], o = Object.keys(OYUNLAR).filter(x => sat.some(q => q.s[x])), en = Object.fromEntries(o.map(x => [x, Math.max(...sat.map(q => (q.s[x] ? GUN[x].puan(q.s[x]) : -1)))]));
+  if (!o.length) return `<p class="ek-soluk">${T('Bugün henüz kimse günlük oyununu oynamadı. İlk sen oyna!', 'Nobody has played a daily game yet today. Be the first!')}</p>`;
+  return `<div class="ek-tas" tabindex="0" role="region" aria-label="${T('Günün sonuçları', "Today's results")}" style="--n:${o.length}"><table class="ek-skor"><thead><tr><th scope="col"><span class="ek-soluk">${T('Bugün', 'Today')}</span></th>${o.map(x => `<th scope="col">${simge(x)}</th>`).join('')}</tr></thead><tbody>${sat.map(q => `<tr${q.ben ? ' class="ben"' : ''}><th scope="row">${esc(q.ad)}</th>${o.map(x => (q.s[x] ? `<td${GUN[x].puan(q.s[x]) === en[x] && sat.length > 1 ? ' class="en"' : ''}>${GUNYAZ[x](q.s[x])}</td>` : '<td class="yok">–</td>')).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- liste penceresi ---------- */
 let pen = null, acilan = '', kodAc = false;
-const baglanti = kod => location.href.replace(/[#?].*$/, '') + '#/arkadas/' + kod;
+const baglanti = kod => (C.adres || location.href.replace(/[#?].*$/, '')) + '#/arkadas/' + kod;
 function kisi(f) {
   if (f.bekliyor) return `<li class="ek-kisi"><span class="ek-yuz">${ner('think', 'classic')}</span><div><b>${T('Davet açıldı', 'Invite opened')}</b><small>${T('Seni çağıran kişi de bir Nerd oyununda olunca tamamlanır.', 'It completes when the person who invited you is in a Nerd game too.')}</small></div><div class="ek-is"><button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T('Daveti sil', 'Remove invite')}" title="${T('Daveti sil', 'Remove invite')}">${ikon('trash', 18)}</button></div></li>`;
   const a = acikMi(f), ac = acilan === f.kanal && a;
-  return `<li class="ek-kisi${a ? ' acik' : ''}"><span class="ek-yuz">${ner(a ? 'idle' : 'sleep', f.tema)}</span><div><b>${esc(f.ad)}</b><small>${a ? (f.oyun ? T(`Çevrimiçi · ${OYUNLAR[f.oyun]}`, `Online · ${OYUNLAR[f.oyun]}`) : T('Çevrimiçi', 'Online')) : T(`Son görülme: ${gecen(f.son || f.eklendi)}`, `Last seen ${gecen(f.son || f.eklendi)}`)}</small></div>
+  return `<li class="ek-kisi${a ? ' acik' : ''}"><span class="ek-yuz">${ner(a ? 'idle' : 'sleep', f.tema)}</span><div><b>${esc(f.ad)}</b><small>${a ? (YER[f.oyun] ? T(`Çevrimiçi · ${YER[f.oyun]}`, `Online · ${YER[f.oyun]}`) : T('Çevrimiçi', 'Online')) : T(`Son görülme: ${gecen(f.son || f.eklendi)}`, `Last seen ${gecen(f.son || f.eklendi)}`)}</small></div>
     <div class="ek-is">${a ? `<button type="button" class="ek-dug yuv" data-salla="${f.kanal}" aria-label="${T('El salla', 'Wave')}" title="${T('El salla', 'Wave')}">${ikon('el', 20)}</button><button type="button" class="ek-dug ince ana" data-ac="${f.kanal}" aria-expanded="${ac}">${ikon('play', 16)}${T('Çağır', 'Invite')}</button>` : ''}<button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T(`${esc(f.ad)}: arkadaşlıktan çıkar`, `Remove ${esc(f.ad)}`)}" title="${T('Arkadaşlıktan çıkar', 'Remove friend')}">${ikon('trash', 18)}</button></div>
-    ${ac ? `<div class="ek-cagir">${CAGRI.map(([o, tr, en]) => `<button type="button" class="ek-dug" data-cagir="${o}" data-kim="${f.kanal}">${simge(o)}<span>${T(tr, en)}<br><small>${OYUNLAR[o]}</small></span></button>`).join('')}</div>` : ''}</li>`;
+    ${ac ? `<div class="ek-cagir">${[...CAGRI].sort((a, b) => (b[0] === C.oyun) - (a[0] === C.oyun)).map(([o, tr, en, , , tur]) => `<button type="button" class="ek-dug" data-cagir="${o}" data-tur="${tur || ''}" data-kim="${f.kanal}">${simge(o)}<span>${T(tr, en)}<br><small>${OYUNLAR[o]}</small></span></button>`).join('')}</div>` : ''}</li>`;
 }
 function govde() {
   const l = arkadaslar(), d = Object.keys(K.davet)[0];
   return `<h2>${T('Arkadaşlar', 'Friends')}</h2>
   <div class="ek-ben">${ner('wave')}<label class="ek-alan">${T('Arkadaşların seni bu adla görür', 'Friends see you by this name')}<input id="ekAd" maxlength="20" autocomplete="nickname" value="${esc(temizAd(C.D.ad))}" placeholder="${T('Oyuncu', 'Player')}"></label></div>
-  ${l.length ? `<ul class="ek-liste">${l.map(kisi).join('')}</ul>` : `<div class="ek-bos">${ner('peek')}<p class="ek-soluk">${T('Henüz arkadaşın yok. Bir bağlantı yolla; açtığı anda dört oyunda da listene girer. Hesap gerekmez.', 'No friends yet. Send a link; the moment they open it they join your list in all four games. No account needed.')}</p></div>`}
+  ${l.length ? `<ul class="ek-liste">${l.map(kisi).join('')}</ul>` : `<div class="ek-bos">${ner('peek')}<p class="ek-soluk">${T('Henüz arkadaşın yok. Bir bağlantı yolla; açtığı anda bütün Nerd oyunlarında listene girer. Hesap gerekmez.', 'No friends yet. Send a link; the moment they open it they join your list in every Nerd game. No account needed.')}</p></div>`}
   ${d ? `<div class="ek-kutu" style="gap:8px"><p class="ek-soluk">${T('Bu bağlantı tek kişiliktir. Arkadaşın açınca, ikiniz de oyundayken tamamlanır.', 'This link is for one person. It completes once your friend opens it while you are both in a game.')}</p><div class="ek-satir"><input readonly id="ekBag" value="${esc(baglanti(d))}" aria-label="${T('Davet bağlantısı', 'Invite link')}"><button type="button" class="ek-dug ana" data-kopya>${ikon('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="ek-dug" data-yolla>${ikon('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}<button type="button" class="ek-dug yuv" data-iptal="${d}" aria-label="${T('Bağlantıyı iptal et', 'Cancel link')}" title="${T('Bağlantıyı iptal et', 'Cancel link')}">${ikon('trash', 18)}</button></div></div>` : ''}
   <div class="ek-satir">${d ? '' : `<button type="button" class="ek-dug ana" data-ekle>${ikon('plus', 18)}${T('Arkadaş ekle', 'Add a friend')}</button>`}<button type="button" class="ek-dug" data-kodac aria-expanded="${kodAc}">${ikon('link', 18)}${T('Bana bağlantı geldi', 'I have a link')}</button></div>
   ${kodAc ? `<form class="ek-satir" id="ekKodF"><input id="ekKod" autocomplete="off" spellcheck="false" placeholder="${T('Bağlantıyı yapıştır', 'Paste the link')}" aria-label="${T('Davet bağlantısı', 'Invite link')}"><button class="ek-dug ana">${T('Ekle', 'Add')}</button></form>` : ''}
@@ -59,13 +68,13 @@ export function arkadasPencere() {
     else if (s.sil && f) { const evet = f.bekliyor ? await C.sor(T('Bekleyen davet silinsin mi?', 'Delete the pending invite?'), T('Bağlantıyı yeniden açarsan tekrar eklenir.', 'Open the link again to add it back.'), T('Sil', 'Delete')) : await C.sor(T(`${f.ad} silinsin mi?`, `Remove ${f.ad}?`), T(`${f.ad} arkadaş listenden çıkar, sen de onun listesinden çıkarsın. Yeniden eklemek için yeni bir bağlantı gerekir.`, `${f.ad} leaves your list and you leave theirs. You will need a new link to add each other again.`), T('Sil', 'Remove')); if (evet) arkadasSil(f); }
     else if (s.salla && f) { tepkiYolla(f, 'wave'); b.disabled = true; setTimeout(() => { b.disabled = false; }, 3000); C.bildir(T(`${esc(f.ad)}: el salladın`, `You waved at ${esc(f.ad)}`)); }
     else if (s.ac) { acilan = acilan === s.ac ? '' : s.ac; ciz(); }
-    else if (s.cagir && f) davetEt(f, s.cagir);
+    else if (s.cagir && f) davetEt(f, s.cagir, s.tur);
     else if ('gorun' in s) { gorunAyar(!K.gorun); b.setAttribute('aria-checked', K.gorun); }
   });
 }
 let adS = 0;
 /** Arkadaşı oyuna çağırır ve beni de o oyunun odasına götürür */
-export function davetEt(f, oyun) { const kod = rastKod(10), [, , , ben] = CAGRI.find(x => x[0] === oyun); if (yarisMi(oyun)) yarisKur(f, oyun, kod); cagir(f, oyun, kod); C.bildir(T(`${esc(f.ad)} çağrıldı`, `Invited ${esc(f.ad)}`)); setTimeout(() => { pen?.kapat(); git(oyun, ben(kod)); }, 350); }
+export function davetEt(f, oyun, tur) { const kod = rastKod(10), c = cagriBul(oyun, tur); if (yarisMi(c)) yarisKur(f, oyun, kod); cagir(f, oyun, kod, c[5]); C.bildir(T(`${esc(f.ad)} çağrıldı`, `Invited ${esc(f.ad)}`)); setTimeout(() => { pen?.kapat(); git(oyun, c[3](kod)); }, 350); }
 function ac(kod) {
   const s = davetAc(kod), y = { kendi: T('Bu senin kendi bağlantın. Onu arkadaşına yolla.', 'This is your own link. Send it to a friend.'), var: T('Bu arkadaş zaten listende.', 'This friend is already on your list.'), cok: T('Listende yer kalmadı (en çok 30 arkadaş).', 'Your list is full (30 friends at most).'), bozuk: T('Bu bağlantı eksik ya da hatalı.', 'This link is incomplete or wrong.') }[s]; C.bildir(y || T('Davet açıldı', 'Invite opened')); return !y;
 }
@@ -73,7 +82,7 @@ function ac(kod) {
 async function baglantiSor(kod) {
   if (!kodMu(kod)) return void ac(kod); if (K.davet[kod] || K.ark[kod]) { ac(kod); return arkadasPencere(); }
   const p = C.pencere(`<div class="ek-kutu"><h2>${T('Arkadaşlık daveti', 'Friend invite')}</h2><div class="ek-ben">${ner('love')}<label class="ek-alan">${T('Arkadaşın seni hangi adla görsün?', 'What name should your friend see?')}<input id="ekAd2" maxlength="20" autocomplete="nickname" value="${esc(temizAd(C.D.ad))}" placeholder="${T('Oyuncu', 'Player')}"></label></div><p class="ek-soluk">${T('Eklersen birbirinizin adını, hangi Nerd oyununda olduğunu ve günlük sonuçlarını görürsünüz; birbirinizi oyuna çağırabilirsiniz. Hesap gerekmez, istediğin an silebilirsin.', 'If you add them, you will see each other’s name, which Nerd game you are in and your daily results, and you can invite each other to play. No account needed, remove it any time.')}</p><div class="ek-satir" style="justify-content:flex-end"><button type="button" class="ek-dug" data-kapat="">${T('Vazgeç', 'Cancel')}</button><button type="button" class="ek-dug ana" data-kapat="evet">${ikon('plus', 18)}${T('Arkadaş ol', 'Become friends')}</button></div></div>`, { sinif: 'ek-ark', ad: T('Arkadaşlık daveti', 'Friend invite') });
-  let ad = temizAd(C.D.ad); $('#ekAd2', p.d).addEventListener('input', e => { ad = temizAd(e.target.value); }); if (await p.soz !== 'evet') return; C.D.ad = ad; C.sakla(); degis(k => { k.ad = ad; }); if (ac(kod)) arkadasPencere();
+  if (!$('.nerdy svg', p.d)) C.canlandir(p.d); let ad = temizAd(C.D.ad); $('#ekAd2', p.d).addEventListener('input', e => { ad = temizAd(e.target.value); }); if (await p.soz !== 'evet') return; C.D.ad = ad; C.sakla(); degis(k => { k.ad = ad; }); if (ac(kod)) arkadasPencere();
 }
 function adresBak() { const m = /^#\/arkadas\/([a-z0-9]+)/i.exec(location.hash); if (!m) return; const kod = m[1].toLowerCase(); history.replaceState(null, '', '#/'); setTimeout(() => baglantiSor(kod), 700); }
 
@@ -88,11 +97,11 @@ function olay(ne, v) {
   else if (ne === 'ayrildi') C.bildir(T(`${esc(v.ad)} arkadaş listenden çıktı`, `${esc(v.ad)} left your friends list`));
   else if (ne === 'tepki') kartEkle({ hal: v.t[0], tema: v.f.tema, yazi: `${v.f.ad}: ${T(v.t[1], v.t[2])}` });
   else if (ne === 'cevap') C.bildir(v.ev ? T(`${esc(v.f.ad)} geliyor!`, `${esc(v.f.ad)} is on the way!`) : T(`${esc(v.f.ad)} şu an oynayamıyor`, `${esc(v.f.ad)} cannot play right now`), 3500);
-  else if (ne === 'davet') { const c = CAGRI.find(x => x[0] === v.oyun); kartEkle({ hal: 'wave', tema: v.f.tema, ms: 45000, son: Date.now() + 9e4, yazi: T(`${v.f.ad} seni çağırıyor: ${c[1]} (${OYUNLAR[v.oyun]})`, `${v.f.ad} invites you: ${c[2]} (${OYUNLAR[v.oyun]})`) + (C.mesgul?.() && !K.yaris?.ben?.b ? T('. Gidersen şu anki oyunun yarım kalır.', '. Joining leaves your current game.') : ''), dug: ev => { cevapla(v.f, v.kod, !!ev); if (!ev) return; if (yarisMi(v.oyun)) yarisKur(v.f, v.oyun, v.kod); setTimeout(() => git(v.oyun, (c[4] || c[3])(v.kod)), 200); } }); }
+  else if (ne === 'davet') { const c = cagriBul(v.oyun, v.tur); kartEkle({ hal: 'wave', tema: v.f.tema, ms: 45000, son: Date.now() + 9e4, yazi: T(`${v.f.ad} seni çağırıyor: ${c[1]} (${OYUNLAR[v.oyun]})`, `${v.f.ad} invites you: ${c[2]} (${OYUNLAR[v.oyun]})`) + (C.mesgul?.() && !K.yaris?.ben?.b ? T('. Gidersen şu anki oyunun yarım kalır.', '. Joining leaves your current game.') : ''), dug: ev => { cevapla(v.f, v.kod, !!ev); if (!ev) return; if (yarisMi(c)) yarisKur(v.f, v.oyun, v.kod); setTimeout(() => git(v.oyun, (c[4] || c[3])(v.kod)), 200); } }); }
 }
 let kaydirma = 0;
 export function rozet() { const n = acikSayi(); for (const b of document.querySelectorAll('.ek-ark-d')) { const r = $('.ek-rozet', b); r.hidden = !n; r.textContent = n; b.setAttribute('aria-label', n ? T(`Arkadaşlar, ${n} çevrimiçi`, `Friends, ${n} online`) : T('Arkadaşlar', 'Friends')); b.title = T('Arkadaşlar', 'Friends'); } }
-export const arkadasDugmesi = () => `<button type="button" class="ek-d ek-ark-d">${ikon('users', 21)}<span class="ek-rozet" hidden></span></button>`;
+export const arkadasDugmesi = (sinif = 'ek-d') => `<button type="button" class="${sinif} ek-ark-d">${ikon('users', 21)}<span class="ek-rozet" hidden></span></button>`;
 
 /* ---------- yarış çubuğu ---------- */
 /** Oyun sayfası çağırır. Bu kodla süren bir yarış yoksa null. Dönen: { ad, puan(p), bitti(p), kapat() } */

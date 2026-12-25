@@ -1,12 +1,12 @@
 // İçerik denetimi: node test/icerik.mjs  — dosya yolları, simgeler, iki dil, araba ve dünya kayıtları
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
 const K = join(dirname(fileURLToPath(import.meta.url)), '..'), oku = f => readFileSync(join(K, f), 'utf8'); let iyi = 0; const kotu = [], t = (s, ad) => { s ? iyi++ : kotu.push(ad); };
-const { ARABA } = await import('../assets/js/araclar.js?v=1'), { DUNYALAR } = await import('../assets/js/motor.js?v=1'), { DUNYA } = await import('../assets/js/dunyalar.js?v=1').catch(() => ({ DUNYA: null }));
+const { ARABA } = await import('../assets/js/araclar.js?v=2'), { DUNYALAR } = await import('../assets/js/motor.js?v=2'), { DUNYA } = await import('../assets/js/dunyalar.js?v=2').catch(() => ({ DUNYA: null }));
 const js = readdirSync(join(K, 'assets/js')).filter(f => f.endsWith('.js')), hepsi = js.map(f => [f, oku('assets/js/' + f)]), html = oku('index.html');
 // dosya yolları
 const yol = new Set([...html.matchAll(/(?:src|href|content)="((?:assets\/|\.\.?\/)[^"#?]+)/g)].map(m => m[1])); for (const y of yol) t(existsSync(join(K, y)), 'index.html dosyası yok: ' + y); for (const [f, s] of hepsi) for (const m of s.matchAll(/(?:from|import\()\s*'(\.\/[^'?]+)/g)) t(existsSync(join(K, 'assets/js', m[1])), `${f} dosyası yok: ${m[1]}`);
 // sürümler tek olmalı
-const sur = new Set([html, ...hepsi.map(h => h[1])].flatMap(s => [...s.matchAll(/\?v=(\d+)/g)].map(m => m[1]))); t(sur.size === 1, 'sürüm karışık: ' + [...sur]);
+const sur = new Set([html, ...hepsi.map(h => h[1])].flatMap(s => [...s.matchAll(/([\w./-]*)\?v=(\d+)/g)].filter(m => !m[1].includes('ortak/')).map(m => m[2]))); t(sur.size === 1, 'sürüm karışık: ' + [...sur]);
 // simgeler
 const sm = new Set([...oku('assets/img/icons.svg').matchAll(/id="([^"]+)"/g)].map(m => m[1])); for (const [f, s] of hepsi) for (const m of s.matchAll(/simge\('([^']+)'/g)) t(sm.has(m[1]), `${f} simgesi yok: ${m[1]}`);
 // resimler

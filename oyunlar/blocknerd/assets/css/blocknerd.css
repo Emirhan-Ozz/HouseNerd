@@ -1,5 +1,7 @@
 /* BlockNerd: kareli defter. Sayfalar kareli kâğıt, düğmeler blok, vurgu rengi (--vur) ve yedi blok rengi (--r0..--r6) seçili dünyadan gelir. */
-:root { --kg: #fdfeff; --cz: #d5e3f5; --cz2: #b5c9e6; --marj: #ff6b78; --mu: #1b2a63; --mu2: #50608f; --mu3: #8794b8; --ana: #dc2e4a; --ana2: #991630; --ye: #1f9d55; --sa: #ffc91f; --cam: rgba(22, 32, 78, .8); --vur: #57a55c; --k: 22px; --bf: 'Rowdies', 'Arial Black', sans-serif; --gf: 'Gabarito', system-ui, sans-serif; --yay: cubic-bezier(.2, 1.4, .4, 1); --text: #1b2a63; --accent-ink: #1b2a63; color-scheme: light }
+:root { --kg: #fdfeff; --cz: #d5e3f5; --cz2: #b5c9e6; --marj: #ff6b78; --mu: #1b2a63; --mu2: #50608f; --mu3: #8794b8; --ana: #dc2e4a; --ana2: #991630; --ye: #1f9d55; --sa: #ffc91f; --cam: rgba(22, 32, 78, .8); --vur: #57a55c; --k: 22px; --bf: 'Rowdies', 'Arial Black', sans-serif; --gf: 'Gabarito', system-ui, sans-serif; --yay: cubic-bezier(.2, 1.4, .4, 1); --nerdy-a: #d93a86; --nerdy-b: #ff93c4; color-scheme: light;
+  /* ortak arkadaş penceresinin renkleri (ortak/css/ekosistem.css) */ --surface: #fdfeff; --surface-2: #eaf1fc; --text: #1b2a63; --muted: #50608f; --border: #b5c9e6; --accent: #dc2e4a; --on-accent: #ffffff; --accent-ink: #1b2a63; --shade: 27, 42, 99; --shadow-l: 0 14px 40px rgba(10, 16, 50, .4); --font: var(--gf); --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.56, .64, 1) }
+.yarista .bildirim { bottom: 164px }
 *, *::before, *::after { box-sizing: border-box }
 html { height: 100%; background: #16204e; -webkit-text-size-adjust: 100%; scrollbar-color: var(--mu3) transparent }
 body { margin: 0; min-height: 100dvh; font: 500 17px/1.45 var(--gf); color: var(--mu); overflow-x: hidden; -webkit-tap-highlight-color: transparent }

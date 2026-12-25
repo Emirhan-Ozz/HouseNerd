@@ -1,5 +1,7 @@
 // Günün Koşusu: tarih tohum olur, herkes aynı sokakta koşar. Çarpan ve yükseltme geçmez, günde üç hak vardır.
-import { D, bugun, hak, HAK, gunSeri } from './kayit.js?v=2'; import { T, dil } from './dil.js?v=2'; import { $, simge, sayi, adresi, paylas, bildir } from './parca.js?v=2'; import { yerles } from './sahnem.js?v=2'; import { karma } from './parkur.js?v=2'; import { SEMT } from './mekan.js?v=2'; import { ver } from './cikartma.js?v=2'; import { sakla } from './kayit.js?v=2';
+import { D, bugun, hak, HAK, gunSeri } from './kayit.js?v=3'; import { T, dil } from './dil.js?v=3'; import { $, simge, sayi, adresi, paylas, bildir } from './parca.js?v=3'; import { yerles } from './sahnem.js?v=3'; import { karma } from './parkur.js?v=3'; import { SEMT } from './mekan.js?v=3'; import { ver } from './cikartma.js?v=3'; import { sakla } from './kayit.js?v=3';
+/** Arkadaşla yarış: yarışın kodu tohum olur, iki taraf da aynı sokakta koşar */
+export const yarisTuru = kod => { const t = karma('runnerd-yaris-' + kod); return { tip: 'yaris', tohum: t, ilk: t % 4 }; };
 export const gunTuru = (g = bugun()) => { const t = karma('runnerd-gun-' + g); return { tip: 'gunluk', gun: g, tohum: t, ilk: t % 4 }; };
 const tarih = (g, a) => new Date(g + 'T12:00:00Z').toLocaleDateString(dil() === 'en' ? 'en-GB' : 'tr-TR', { timeZone: 'UTC', ...a });
 export const gunYazi = () => { const g = D.gun[bugun()]; return T(`RunNerd Günün Koşusu, ${tarih(bugun(), { day: 'numeric', month: 'long' })}: ${sayi(g.p)} puan, ${sayi(g.m)} metre. Aynı sokakta sen kaç metre kaçarsın?\n${adresi('gunluk')}`, `RunNerd Daily Run, ${tarih(bugun(), { day: 'numeric', month: 'long' })}: ${sayi(g.p)} points, ${sayi(g.m)} m. How far would you get on the same street?\n${adresi('gunluk')}`); };

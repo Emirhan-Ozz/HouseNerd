@@ -13,16 +13,20 @@
     <meta name="theme-color" content="#14121f">
     <script>
         // Sayfa çizilmeden önce dil: önce kendi kaydı, yoksa WordNerd'de seçilen
+        window.WN = {}; // ortak/js/nerdy.js buraya yazar
         (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('fightnerd-1')) || {}; } catch (e) { } d.lang = k.dil || (o('wn_ui_lang') === 'en' ? 'en' : 'tr'); if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); })(document.documentElement);
     </script>
     <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Strike&family=Signika:wght@500..700&display=swap" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="assets/css/fightnerd.css?v=1">
+    <link rel="stylesheet" href="../ortak/css/arkadas.css?v=6">
+    <link rel="stylesheet" href="../ortak/css/ekosistem.css?v=6">
+    <link rel="stylesheet" href="assets/css/fightnerd.css?v=2">
+    <script defer src="../ortak/js/nerdy.js?v=6"></script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
-    <script type="module" src="assets/js/uygulama.js?v=1"></script>
+    <script type="module" src="assets/js/uygulama.js?v=2"></script>
 </head>
 <body>
 <canvas id="saha" aria-hidden="true"></canvas>

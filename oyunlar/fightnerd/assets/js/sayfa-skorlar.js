@@ -1,5 +1,5 @@
 // Skorlar: en iyi on koşu, toplam sayılar ve rozetler.
-import { D, kotuSay } from './kayit.js?v=1'; import { T, dil } from './dil.js?v=1'; import { sayi, sure, simge } from './parca.js?v=1'; import { SILAH } from './silahlar.js?v=1'; import { DUSMAN } from './dusmanlar.js?v=1'; import { ROZET } from './rozet.js?v=1';
+import { D, kotuSay } from './kayit.js?v=2'; import { T, dil } from './dil.js?v=2'; import { sayi, sure, simge } from './parca.js?v=2'; import { SILAH } from './silahlar.js?v=2'; import { DUSMAN } from './dusmanlar.js?v=2'; import { ROZET } from './rozet.js?v=2';
 export default function (k, { baslik }) {
   baslik(T('Skorlar', 'Scores')); const I = D.ist, l = D.skor, top = Object.entries(D.olum).sort((a, b) => b[1] - a[1])[0], n = Object.keys(D.rozet).length, t = q => new Date(q).toLocaleDateString(dil() === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' });
   const ST = [[T('Koşu', 'Runs'), sayi(I.kosu)], [T('En uzak sayfa', 'Furthest page'), sayi(I.enDalga)], [T('Silinen kötü', 'Villains erased'), sayi(I.olu)], [T('Yenilen patron', 'Bosses beaten'), sayi(I.patron)], [T('Dövüş süresi', 'Time fighting'), sure(I.sure)], [T('Kazanılan mürekkep', 'Ink earned'), sayi(I.murekkep)], [T('Çiziksiz sayfa', 'Clean pages'), sayi(I.kusursuz)], [T('En sert vuruş', 'Hardest hit'), sayi(I.enVurus)]];

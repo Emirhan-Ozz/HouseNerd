@@ -4,9 +4,9 @@
 //   o.W, o.H   mantıksal ölçü (yatayda 600 yüksek, dikeyde 600 geniş)     o.ust   üstteki çubuğun altı; önemli hiçbir şey bunun üstüne çizilmez
 //   o.el       sayfa ögesiyle kurulan oyunların kutusu                    o.r()   tohumlu rastgele (Günün Üçlüsü herkese aynı gelsin diye)
 //   bot()      denemeler için: oyunu bir adım kendi kendine oynar
-import { YUM, kis, PI2, yazi, yildiz, LACI } from './cizgi.js?v=2';
-import { ses, titre } from './ses.js?v=2';
-import { T } from './dil.js?v=2';
+import { YUM, kis, PI2, yazi, yildiz, LACI } from './cizgi.js?v=3';
+import { ses, titre } from './ses.js?v=3';
+import { T } from './dil.js?v=3';
 
 export const tohumla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const karma = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };

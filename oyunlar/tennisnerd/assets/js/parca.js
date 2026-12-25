@@ -1,0 +1,29 @@
+// Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, yüzler, yıldızlar.
+import { T } from './dil.js?v=1'; import { D, yildizSay } from './kayit.js?v=1';
+export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
+export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
+const ortam = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }; export const azHareket = () => ortam.matches || D.ayar.sakin; export const dokunmatik = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const surum = new URL(import.meta.url).search;
+export const simge = (ad, b = 20) => `<svg class="ico" width="${b}" height="${b}" aria-hidden="true"><use href="assets/img/icons.svg${surum}#${ad}"/></svg>`;
+export const nerdy = (hal = 'idle', sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}" aria-hidden="true"></span>`;
+export const canlandir = k => $$('.nerdy', k).forEach(el => { if (!WN.nerdyKnown(el)) WN.nerdy(el, el.dataset.anim); });
+export const sayi = n => Math.round(n).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
+/** Para: küçük tenis topu */
+export const topSvg = (b = 18) => `<svg class="tpara" width="${b}" height="${b}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#dfff3f"/><path d="M5 4.6a11 11 0 0 1 0 14.8M19 4.6a11 11 0 0 0 0 14.8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#6b8a10" stroke-width="1.4"/></svg>`;
+export const para = n => `<span class="para">${topSvg()}${sayi(n)}</span>`;
+export const yildizlar = (b, n = 3) => { const y = yildizSay(b); return `<span class="yildizlar" role="img" aria-label="${T(`${n} yıldızdan ${y}`, `${y} of ${n} stars`)}">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" class="${(b >> i) & 1 ? 'dolu' : ''}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>`).join('')}</span>`; };
+/** Yüz: rakiplerin ve arkadaşın iki boyutlu portresi. g: kılık */
+export const yuzSvg = (g, sinif = '') => `<svg class="yuz ${sinif}" viewBox="0 0 60 60" aria-hidden="true"><rect x="7" y="9" width="46" height="48" rx="13" fill="${g.renk}"/><path d="M7 44h46v2a11 11 0 0 1-11 11H18A11 11 0 0 1 7 46Z" fill="${g.tisort}"/><rect x="5" y="9" width="50" height="8" rx="4" fill="${g.bant}"/><path d="M30 46l-8-4.5v9zM30 46l8-4.5v9z" fill="${g.papyon || g.koyu}"/><g fill="#fff" stroke="${g.gozluk || '#17161f'}" stroke-width="3"><circle cx="20" cy="28" r="8.6"/><circle cx="40" cy="28" r="8.6"/></g><path d="M28.5 27.5q1.5-1.4 3 0" fill="none" stroke="#17161f" stroke-width="2.4"/><circle cx="21.5" cy="28.6" r="3.7" fill="#17161f"/><circle cx="41.5" cy="28.6" r="3.7" fill="#17161f"/><circle cx="20" cy="27.2" r="1.3" fill="#fff"/><circle cx="40" cy="27.2" r="1.3" fill="#fff"/><path d="M26 39.5q4 3 8 0" fill="none" stroke="#17161f" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+let bEl = null, bS = 0;
+export function bildir(yazi, ms = 2400) { if (!bEl) { bEl = document.createElement('div'); bEl.className = 'bildirim'; bEl.setAttribute('role', 'status'); if (bEl.showPopover) bEl.popover = 'manual'; document.body.append(bEl); } if (bEl.showPopover) { if (bEl.matches(':popover-open')) bEl.hidePopover(); bEl.showPopover(); } bEl.innerHTML = yazi; void bEl.offsetWidth; bEl.classList.add('var'); clearTimeout(bS); bS = setTimeout(() => { bEl.classList.remove('var'); bS = setTimeout(() => { if (bEl.showPopover && bEl.matches(':popover-open')) bEl.hidePopover(); }, 280); }, ms); }
+/** İçeriği verilen pencereyi açar. data-kapat taşıyan düğme kapatır, değeri söz olarak döner */
+export function pencere(html, { sinif = '', ad = '', kilit = false } = {}) {
+  const d = document.createElement('dialog'); d.className = 'pencere ' + sinif; if (ad) d.setAttribute('aria-label', ad); d.innerHTML = `${kilit ? '' : `<button type="button" class="pencere-x" data-kapat="" aria-label="${T('Kapat', 'Close')}">${simge('close', 18)}</button>`}${html}`; document.body.append(d); d.showModal(); canlandir(d);
+  const soz = new Promise(ok => { if (kilit) d.addEventListener('cancel', e => e.preventDefault()); d.addEventListener('click', e => { const b = e.target.closest('[data-kapat]'); if (b) { d.returnValue = b.dataset.kapat; d.close(); } else if (e.target === d && !kilit) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); d.addEventListener('close', () => { ok(d.returnValue || ''); d.remove(); }); });
+  return { d, soz, kapat: v => { d.returnValue = v || ''; d.close(); } };
+}
+export const sor = async (baslik, yazi, evet, { hayir = T('Vazgeç', 'Cancel') } = {}) => await pencere(`<h2>${esc(baslik)}</h2>${yazi ? `<p>${esc(yazi)}</p>` : ''}<div class="pencere-alt"><button type="button" class="dug" data-kapat="">${esc(hayir)}</button><button type="button" class="dug ana" data-kapat="evet">${esc(evet)}</button></div>`, { ad: baslik }).soz === 'evet';
+export async function kopyala(yazi, oldu = T('Kopyalandı', 'Copied')) { try { await navigator.clipboard.writeText(yazi); bildir(oldu); } catch { pencere(`<h2>${T('Kopyala', 'Copy')}</h2><textarea readonly rows="6">${esc(yazi)}</textarea>`); } }
+export async function paylas(yazi) { if (navigator.share && dokunmatik()) { try { await navigator.share({ text: yazi }); return; } catch (e) { if (e.name === 'AbortError') return; } } kopyala(yazi, T('Sonucun kopyalandı', 'Result copied')); }
+export const adresi = yol => location.href.replace(/[#?].*$/, '') + '#/' + yol;

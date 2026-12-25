@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>canlı maç denemesi</title>
+<!-- Aynı sayfada iki oyuncu: soldaki maçı kurar, sağdaki bağlantıyı açar. cift.html?o=masa&b=hizli&k=neon  (oto=0.05: ikisini de kendi oynatır) -->
+<style>html,body{margin:0;height:100%;background:#111}body{display:grid;grid-template-columns:1fr 1fr;gap:4px}iframe{width:100%;height:100vh;border:0}</style><iframe id="a"></iframe><iframe id="b"></iframe>
+<script type="module">
+const q = new URLSearchParams(location.search), kod = 'deneme' + Math.random().toString(36).slice(2, 8).replace(/[01lio]/g, 'z'), bekle = ms => new Promise(r => setTimeout(r, ms)), a = document.getElementById('a'), b = document.getElementById('b'), K = 'tennisnerd-1'; a.src = `../index.html#/canli/${kod}?o=${q.get('o') || 'tenis'}&b=${q.get('b') || 'hizli'}&k=${q.get('k') || 'classic'}`;
+for (; ;) { await bekle(200); const k = JSON.parse(localStorage.getItem(K) || '{}'); if (k.canli?.[kod]) { await bekle(300); delete k.canli[kod]; k.ad = 'Misafir'; k.secim.kilik = 'limon'; localStorage.setItem(K, JSON.stringify(k)); break; } }
+b.src = `../index.html#/canli/${kod}`; window.F = [a.contentWindow, b.contentWindow]; window.maclar = async () => Promise.all(F.map(async f => { const { oda } = await f.eval("import('/oyunlar/tennisnerd/assets/js/oda.js?v=1')"); const m = oda.sahne?.mac; return m ? { faz: m.faz, n: m.vurusN, sk: JSON.stringify(m.skor.ver()), ben: oda.sahne.ben } : null; })); const z = +q.get('oto'); if (z) { await bekle(5000); for (const f of F) f.eval(`import('/oyunlar/tennisnerd/test/oto.js').then(() => oto(${z}, 300))`); }
+</script></html>

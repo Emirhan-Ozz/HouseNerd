@@ -1,5 +1,5 @@
 // Bir maçın akışı: sıra kimde, vuruş, yargı, toplar yerine, sıradaki. Bilgisayara, yanındakine ve bağlantıdaki arkadaşa karşı aynı akış.
-import { oda } from './oda.js?v=3'; import { IPTAL } from './sahne.js?v=3'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=3'; import { geriKoy, beyazKoy } from './fizik.js?v=3'; import { T } from './dil.js?v=3'; import { ses } from './ses.js?v=3'; import { laf } from './rakipler.js?v=3'; import { esc } from './parca.js?v=3';
+import { oda } from './oda.js?v=4'; import { IPTAL } from './sahne.js?v=4'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=4'; import { geriKoy, beyazKoy } from './fizik.js?v=4'; import { T } from './dil.js?v=4'; import { ses } from './ses.js?v=4'; import { laf } from './rakipler.js?v=4'; import { esc } from './parca.js?v=4';
 export const masadakiler = () => oda.l.filter(t => !t.cep).map(t => t.no);
 export const FAUL = { beyaz: () => T('Beyaz cebe girdi', 'Cue ball potted'), bos: () => T('Hiçbir topa değmedi', 'No ball hit'), yanlis: () => T('Önce yanlış topa değdi', 'Wrong ball hit first'), bant: () => T('Hiçbir top banta değmedi', 'No ball reached a cushion') };
 /** kim: [{ ad, tur: 'ben'|'rakip'|'uzak', r, al }]   once/sonra: vuruş öncesi ve sonrası kancalar */
@@ -16,7 +16,7 @@ export async function macOyna({ hud, d, kim, ciz, sonra, yolla }) {
     const seri = d.kazanan === null ? d.seri : Math.max(...d.vuruslar.slice(-1).map(q => q.n), once.seri + y.iyi.length); if (y.iyi.length) ses('iyi', seri); ciz(d, masadakiler());
     if (d.kazanan === null) {
       if (y.faul) { ses('faul'); hud.mesaj(`<b>${T('Faul', 'Foul')}</b> ${FAUL[y.faul]()}${d.el ? ` · ${kim[1 - d.sira].tur === 'ben' && kim[d.sira].tur === 'ben' ? T(`beyaz: ${esc(kim[d.sira].ad)}`, `cue ball: ${esc(kim[d.sira].ad)}`) : kim[d.sira].tur === 'ben' ? T('beyaz sende', 'you get the cue ball') : T('beyaz rakibinde', 'ball in hand for your opponent')}` : ''}`, 'faul', 3); } else if (y.verilen) hud.mesaj(kim[o].tur === 'ben' && kim[1 - o].tur !== 'ben' ? (y.verilen === 'duz' ? T('Düz toplar senin (1-7)', 'You are solids (1-7)') : T('Çizgili toplar senin (9-15)', 'You are stripes (9-15)')) : `${esc(kim[o].ad)}: ${y.verilen === 'duz' ? T('düz toplar', 'solids') : T('çizgili toplar', 'stripes')}`, 'grup', 3); else if (once.acilis && y.geri.includes(8)) hud.mesaj(T('8 açılışta girdi, yerine kondu', '8 on the break: it goes back'), '', 2.6); else if (y.iyi.length > 1 || seri >= 3) hud.mesaj(y.iyi.length > 1 ? T(`Tek vuruşta ${y.iyi.length} top!`, `${y.iyi.length} balls in one shot!`) : T(`Üst üste ${seri}!`, `${seri} in a row!`), 'iyi', 1.7);
-      tepki(kim, o, y, seri); await sonra?.({ d, once, y, v, ol, o, yer }); await oda.bekle(y.faul ? 1.1 : .35);
+      tepki(kim, o, y, seri); await sonra?.({ d, once, y, v, ol, o, yer }); await oda.bekle(y.faul ? .8 : .2);
     } else await sonra?.({ d, once, y, v, ol, o, yer });
   } return d;
 }

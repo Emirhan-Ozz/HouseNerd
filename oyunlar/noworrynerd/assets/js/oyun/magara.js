@@ -1,6 +1,6 @@
 // Fenerli Mağara: yalnızca fenerinin aydınlattığını görürsün. Anahtarı bul, kapıya git, gaz bitmeden.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, rgec, karis } from '../cizgi.js?v=2';
-import { esya } from '../esya.js?v=2';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, rgec, karis } from '../cizgi.js?v=3';
+import { esya } from '../esya.js?v=3';
 const TAS = [['#5a4a78', '#75639a', '#2a2140'], ['#3d6474', '#518497', '#17303a'], ['#7a4f45', '#9c6a5b', '#331d1a'], ['#466a4c', '#5d8a64', '#1b2f1f']];
 export default function (o) {
   const { W, H, T, dik, ust } = o; let kat = 0, N, M, B, X0, Y0, duvar, ben, kapi, anahtar, esyalar, yarasa, gaz = 1, elde = false, hal = 'giris', iz, topla = 0, goz = [1, 0], hedefY = null, bas0 = null, t0 = 0, dahaOnce, karanlik; const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];

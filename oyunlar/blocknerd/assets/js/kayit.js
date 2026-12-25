@@ -1,5 +1,5 @@
 // Oyuncunun kaydı yalnızca bu tarayıcıda durur (localStorage, "blocknerd-1"). Öteki Nerd sitelerinin kayıtlarına dokunmaz.
-import { BOLUMLER } from './bolumler.js?v=1';
+import { BOLUMLER } from './bolumler.js?v=2';
 const ANAHTAR = 'blocknerd-1';
 const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
 /** bolum: { 12: { y: yıldız, p: puan, h: hamle } } · skor: sonsuzun en iyi onu [{ p, c, k, w, t }] · gun: { '2026-12-25': { n, p } } · yarim: yarım kalan sonsuz oyun { w, o } */
