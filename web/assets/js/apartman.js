@@ -26,6 +26,8 @@
   }
   document.querySelectorAll('[data-cizim]').forEach(k => ciz(k, k.dataset.cizim));
 
+  const maskot = $('maskot');
+
   /* ---------- katlar ---------- */
 
   const AYAKKABI = {
@@ -75,6 +77,7 @@
   }), { rootMargin: '900px 0px' });
   const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting)), { rootMargin: '80px 0px' });
   odalar.forEach(o => { yukleyici.observe(o); izleyici.observe(o); });
+  izleyici.observe(maskot);
 
   /* ---------- ses ---------- */
 
@@ -126,12 +129,28 @@
     }
   });
 
+  /* ---------- maskot: Nerdy selam verir; komşusuna dokunan o kata iner (çizimdeki bağlantılar) ---------- */
+
+  const SELAM = ['Hoş geldin! Hangi kapıyı açalım?', 'Beş anahtarım var, hepsi bir oyunun kapısı.', 'Şapkam çatı, bacam da tütüyor.', 'Komşulardan birine dokun, seni katına indirsin.'];
+  let selamNo = 0, selamSure;
+  function selam(sesli) {
+    const s = $('selamlama');
+    s.textContent = SELAM[selamNo++ % SELAM.length];
+    s.classList.add('acik');
+    maskot.classList.remove('selam'); void maskot.offsetWidth; maskot.classList.add('selam');
+    if (sesli) cal(t => [523, 659, 784, 1047].forEach((f, k) => nota(f, t + k * .09, .5, 'triangle', .1)));
+    clearTimeout(selamSure);
+    selamSure = setTimeout(() => { maskot.classList.remove('selam'); s.classList.remove('acik'); }, 4600);
+  }
+  maskot.addEventListener('click', e => { if (e.target.closest('.mk-ev')) selam(true); });
+  setTimeout(() => { if (scrollY < innerHeight * .5) selam(false); }, 1300);
+
   /* ---------- gözler imleci izler ---------- */
 
   let nokta = null, bekliyor = false;
   function bak() {
     bekliyor = false;
-    odalar.forEach(oda => {
+    [maskot, ...odalar].forEach(oda => {
       if (oda.classList.contains('durgun')) return;
       oda.querySelectorAll('.goz').forEach(g => {
         const m = g.parentNode.getScreenCTM && g.parentNode.getScreenCTM();

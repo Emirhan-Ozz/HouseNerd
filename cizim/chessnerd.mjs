@@ -16,7 +16,7 @@ const tas = (k, s, r2 = 1.7) => g(ic('canli-' + k).replace(/class="tg-bak"/g, `c
 const TAC = path('M49 40L44 12L61 25L80 0L99 25L116 12L111 40Z', '#b81f3d') + path('M47 46L40 12L61 30L80 3L99 30L120 12L113 46Q80 35 47 46Z', ALTIN) + path('M80 3L99 30L120 12L113 46Q97 40 80 40Z', '#e09b1f', 'opacity=".55"') + path('M47 46Q80 34 113 46L111.500 53Q80 41 48.500 53Z', '#fff3c4')
   + circ(40, 11, 4.6, '#ff5a6e') + circ(80, 1, 5.4, '#53c7ff') + circ(120, 11, 4.6, '#ff5a6e') + circ(80, 32, 4.4, '#5fd68a') + circ(61, 37, 3, '#ff5a6e') + circ(99, 37, 3, '#ff5a6e') + line('M46 20L53 41', '#fff', 2.4, 'opacity=".7"');
 const boya = s => s.replaceAll('wn-', 'cn-').replaceAll('#5fae58', '#b3223f').replaceAll('#93cf7b', '#ff7485').replaceAll('#f0533f', ALTIN).replaceAll('#c22f22', '#c98a1c').replaceAll('#41713f', '#5b3fa0').replaceAll('#33502f', '#5c1226');
-const KISI = boya(nerdy(TAC)), kisiDefs = boya(nerdyDefs).replaceAll('#bee2b0', '#ffacb6').replaceAll('#4c8b46', '#8f1b32').replaceAll('#346030', '#621323');
+export const KISI = boya(nerdy(TAC)), kisiDefs = boya(nerdyDefs).replaceAll('#bee2b0', '#ffacb6').replaceAll('#4c8b46', '#8f1b32').replaceAll('#346030', '#621323');
 
 const defs = kisiDefs + gecis + ['wK', 'wP', 'wN', 'wR', 'bK', 'bQ', 'bR', 'bP', 'bB'].map(k => `<symbol id="cn-${k}" viewBox="0 0 100 100">${ic('canli-' + k).replace(/ class="tg-bak"/g, '')}</symbol>`).join('')
   + lin('cn-duvar', [[0, '#35245f'], [.6, '#4d3685'], [1, '#5c4397']]) + lin('cn-gok', [[0, '#141a4d'], [.55, '#3f3f96'], [1, '#c47bb0']]) + lin('cn-ahsap', [[0, lite(AHSAP, .2)], [1, dark(AHSAP, .25)]]) + lin('cn-altin', [[0, '#fff0b0'], [.4, ALTIN], [1, '#c98316']])

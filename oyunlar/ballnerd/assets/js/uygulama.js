@@ -1,10 +1,10 @@
 // BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil } from './kayit.js?v=1';
-import { T, dil } from './dil.js?v=1';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec } from './parca.js?v=1';
-import { ses } from './ses.js?v=1'; import { oda } from './oda.js?v=1'; import { azHareket } from './parca.js?v=1';
+import { D, sakla, hepsiniSil } from './kayit.js?v=2';
+import { T, dil } from './dil.js?v=2';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec } from './parca.js?v=2';
+import { ses } from './ses.js?v=2'; import { oda } from './oda.js?v=2'; import { azHareket } from './parca.js?v=2';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=1'), rakip: () => import('./sayfa-rakip.js?v=1'), mac: () => import('./sayfa-mac.js?v=1'), ikili: () => import('./sayfa-ikili.js?v=1'), canli: () => import('./sayfa-canli.js?v=1'), okul: () => import('./sayfa-okul.js?v=1'), gunluk: () => import('./sayfa-gunluk.js?v=1'), dakika: () => import('./sayfa-dakika.js?v=1'), dolap: () => import('./sayfa-dolap.js?v=1') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=2'), rakip: () => import('./sayfa-rakip.js?v=2'), mac: () => import('./sayfa-mac.js?v=2'), ikili: () => import('./sayfa-ikili.js?v=2'), canli: () => import('./sayfa-canli.js?v=2'), okul: () => import('./sayfa-okul.js?v=2'), gunluk: () => import('./sayfa-gunluk.js?v=2'), dakika: () => import('./sayfa-dakika.js?v=2'), dolap: () => import('./sayfa-dolap.js?v=2') };
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion']], YARDIM = [['Kapalı', 'Off'], ['Kısa', 'Short'], ['Tam', 'Full']];
 export function ayarlar() {
   const sp = (ad, l, on) => `<div class="sec-l" role="group" aria-labelledby="a-${ad}">${l.map(([v, y]) => `<button type="button" data-${ad}="${v}" aria-pressed="${String(v) === String(on)}">${y}</button>`).join('')}</div>`;

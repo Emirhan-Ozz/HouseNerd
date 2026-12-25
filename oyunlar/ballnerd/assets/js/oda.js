@@ -1,5 +1,5 @@
 // Tek 3D oda: ilk sayfa istediğinde kurulur, sonra bütün sayfalar aynı odayı kullanır.
-import { Sahne } from './sahne.js?v=1'; import { azHareket } from './parca.js?v=1';
+import { Sahne } from './sahne.js?v=2'; import { azHareket } from './parca.js?v=2';
 export const oda = new Sahne(document.getElementById('masa')); oda.balonKok = document.getElementById('balonlar'); oda.az = azHareket();
 document.fonts?.load('800 100px Unbounded').then(() => oda.c.yazitipi(), () => { });
 /** Sayfaya girerken: önceki işi bırakır, ekran paylarını ve bakışı ayarlar */

@@ -1,4 +1,6 @@
-# Oyun Apartmanı
+# HouseNerd
+
+**Hemen oyna: https://emirhan-ozz.github.io/GenelOyun/**
 
 Her dairede başka bir oyunun oturduğu oyun portalı. Portal oyunları barındırmaz; yalnızca bağlantılarını, görsellerini ve açıklamalarını gösterir. Burada yapılan oyunlar kendi klasöründe, kendi başına çalışan ayrı sitelerdir.
 
@@ -41,7 +43,7 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 
 - `web/` : portal
 - `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/` : tek başına çalışan oyunlar
-- `cizim/` : dairelerin, binanın ve oyunların çizim betikleri (`node cizim/<ad>.mjs`, oyunlarınki `<ad>-oyun.mjs`). Kurallar `cizim/REHBER.md` içinde.
+- `cizim/` : dairelerin, binanın ve oyunların çizim betikleri (`node cizim/<ad>.mjs`, oyunlarınki `<ad>-oyun.mjs`, sayfanın en üstündeki maskot `maskot.mjs`). Kurallar `cizim/REHBER.md` içinde.
 - `docs/fikirler.md` : binadan çıkarılan eski oyun fikirlerinin notları
 
 ## ChessNerd

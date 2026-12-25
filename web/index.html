@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Oyun Apartmanı</title>
-    <meta name="description" content="Her dairede başka bir oyun, her oyunda başka bir komşu. WordNerd çatı katında oturuyor; asansöre bin, zilleri çal, kapısı açık olanla oyna.">
+    <title>HouseNerd</title>
+    <meta name="description" content="Beş Nerd, beş oyun, tek ev: WordNerd, ChessNerd, CandyNerd, NoWorryNerd ve BallNerd. Asansöre bin, zilleri çal, kapısı açık olanla oyna.">
     <meta name="theme-color" content="#2c2a66">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Oyun Apartmanı">
+    <meta property="og:title" content="HouseNerd">
     <meta property="og:description" content="Her dairede başka bir oyun, her oyunda başka bir komşu.">
     <link rel="icon" type="image/svg+xml" href="assets/img/bina/simge.svg">
     <script>
@@ -17,9 +17,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400..900&display=swap">
-    <link rel="stylesheet" href="assets/css/apartman.css?v=8">
-    <script defer src="assets/js/oyunlar.js?v=8"></script>
-    <script defer src="assets/js/apartman.js?v=8"></script>
+    <link rel="stylesheet" href="assets/css/apartman.css?v=9">
+    <script defer src="assets/js/oyunlar.js?v=9"></script>
+    <script defer src="assets/js/apartman.js?v=9"></script>
 </head>
 <body>
 <a class="atla" href="#daireler">Dairelere geç</a>
@@ -33,7 +33,12 @@
     <div class="sehir" data-cizim="bina/sehir" aria-hidden="true"></div>
 
     <div class="tabela">
-        <h1 aria-label="Oyun Apartmanı"><span aria-hidden="true"><i>O</i><i>y</i><i>u</i><i>n</i></span> <span aria-hidden="true"><i>A</i><i>p</i><i>a</i><i>r</i><i>t</i><i>m</i><i>a</i><i>n</i><i class="gevsek">ı</i></span></h1>
+        <div class="maskot" id="maskot">
+            <div class="maskot-cizim" data-cizim="bina/maskot" aria-hidden="true"></div>
+            <p class="selamlama" id="selamlama" role="status"></p>
+        </div>
+        <div class="raf" aria-hidden="true"></div>
+        <h1 aria-label="HouseNerd"><span aria-hidden="true"><i>H</i><i>o</i><i>u</i><i>s</i><i>e</i><i class="n">N</i><i class="n">e</i><i class="n">r</i><i class="n gevsek">d</i></span></h1>
         <div class="iskele" aria-hidden="true"></div>
     </div>
     <div class="cati" data-cizim="bina/cati" aria-hidden="true"></div>
@@ -68,7 +73,7 @@
 </main>
 
 <footer>
-    <p>Oyun Apartmanı oyunların kendisini barındırmaz, seni kapılarına götürür. Oyunlar kendi sitelerinde açılır.</p>
+    <p>HouseNerd seni oyunların kapısına götürür; her oyun kendi sayfasında açılır.</p>
     <p><a href="https://emirhan-ozz.github.io/WordNerdRevolution/about.html">WordNerd hakkında</a></p>
 </footer>
 <noscript><p class="nojs">Daireleri görmek için JavaScript gerekiyor. <a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd’i doğrudan oyna</a>.</p></noscript>

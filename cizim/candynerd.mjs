@@ -13,11 +13,11 @@ const sk = (ad, x, y, b, r2 = 0, x2 = '') => `<g transform="translate(${n(x)} ${
 // ---------- Şekerci Nerdy ----------
 const SAPKA = path('M52 45V28C38 28 34 8 50 3C54 -10 72 -14 80 -6C88 -14 106 -10 110 3C126 8 122 28 108 28V45Q80 36 52 45Z', '#fff') + path('M108 45V28C122 28 126 8 110 3C108 -4 102 -9 95 -10C106 0 104 20 96 26V41Q102 42 108 45Z', '#e3d5ea') + line('M66 30V16M80 28V12M94 30V16', '#e3d5ea', 2.6) + path('M50 46V33Q80 24 110 33V46Q80 37 50 46Z', CILEK) + path('M50 37V33Q80 24 110 33V37Q80 28 50 37Z', '#ffb3cd') + many(5, i => circ(58 + i * 11, 39.5 - [0, 2.4, 3.2, 2.4, 0][i], 2, '#fff')) + line('M46 14Q47 9 52 8', '#fff', 3);
 const boya = s => s.replaceAll('wn-', 'cy-').replaceAll('#5fae58', '#7b3fd6').replaceAll('#93cf7b', '#bd86ff').replaceAll('#41713f', '#2f7fd6').replaceAll('#33502f', '#3a1670');
-const KISI = boya(nerdy(SAPKA)), kisiDefs = boya(nerdyDefs).replaceAll('#bee2b0', '#d3b0ff').replaceAll('#4c8b46', '#6232ab').replaceAll('#346030', '#442376');
+const KISI = boya(nerdy(SAPKA)); export const kisiDefs = boya(nerdyDefs).replaceAll('#bee2b0', '#d3b0ff').replaceAll('#4c8b46', '#6232ab').replaceAll('#346030', '#442376');
 // önlük ve elindeki nane lolipopu
 const ONLUK = path('M46 108Q80 120 114 108L112 126Q80 137 48 126Z', '#fff7ee') + path('M48 126Q80 137 112 126L112.500 121Q80 132 47.500 121Z', '#ff97bd') + circ(56, 118, 2.2, CILEK) + circ(104, 118, 2.2, CILEK);
 const LOLIPOP = line('M0 6V-24', '#fff', 4) + line('M1 6V-24', '#dcc6d2', 1.4) + sk('nane', 0, -38, 44);
-const SEKERCI = KISI.replace('<g class="cy-nefes">', m => m + at(22, 122, LOLIPOP, { r: -16 })).replace('<path d="M80 117C73 108', m => ONLUK + m);
+export const SEKERCI = KISI.replace('<g class="cy-nefes">', m => m + at(22, 122, LOLIPOP, { r: -16 })).replace('<path d="M80 117C73 108', m => ONLUK + m);
 if (SEKERCI.length < KISI.length + 600) throw new Error('önlük ya da lolipop yerine oturmadı');
 
 const defs = kisiDefs + cy(TANIM + AKK) + SEMBOL.map(k => `<symbol id="cy-${k}" viewBox="0 0 100 100">${cy(CIZIM[k])}</symbol>`).join('')
