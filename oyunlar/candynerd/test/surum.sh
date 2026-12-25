@@ -1,6 +1,6 @@
 #!/bin/sh
-# Bütün ?v= numaralarını bir artırır (ya da verileni yazar). Yayından önce çalıştır:  sh test/surum.sh [numara]
+# Bütün ?v= numaralarını bir artırır (ya da verileni yazar). Ortak paketin numarası ayrıdır (ortak/test/surum.sh). Yayından önce çalıştır:  sh test/surum.sh [numara]
 cd "$(dirname "$0")/.."
-eski=$(grep -o '?v=[0-9]*' index.html | head -1 | tr -dc 0-9); yeni=${1:-$((eski + 1))}
-sed -i -E "s/\?v=[0-9]+/?v=$yeni/g" index.html assets/js/*.js assets/css/*.css test/surucu.js
+eski=$(grep -v ortak/ index.html | grep -o '?v=[0-9]*' | head -1 | tr -dc 0-9); yeni=${1:-$((eski + 1))}
+sed -i -E "/ortak\//!s/\?v=[0-9]+/?v=$yeni/g" index.html assets/js/*.js assets/css/*.css test/surucu.js
 echo "$eski -> $yeni"

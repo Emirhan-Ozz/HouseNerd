@@ -1,0 +1,13 @@
+// Nerdy'nin koşu kıyafetleri. Simitle alınır; oyunda üstünlük vermez.
+export const KIYAFET = {
+  kosucu: { ad: ['Koşucu', 'Runner'], laf: ['Bileği terli, gözlüğü buğulu.', 'Sweaty wrists, foggy glasses.'], fiyat: 0, renk: '#ee6f16', acik: '#ffb04a', alt: '#24314f', canta: '#2f7fd6', pabuc: '#e23b2e', sapka: 'bant', sapkaRenk: '#ffffff', serit: '#e23b2e' },
+  simitci: { ad: ['Simitçi', 'Simit Seller'], laf: ['Tepsi düşmez, simit bayatlamaz.', 'The tray never drops.'], fiyat: 250, renk: '#3f9a4c', acik: '#8fd27a', alt: '#fff3dc', canta: '#b9793e', pabuc: '#7a4a2c', sapka: 'tepsi', sapkaRenk: '#b9793e', serit: '#d98a2b' },
+  postaci: { ad: ['Postacı', 'Mail Carrier'], laf: ['İade kargosu bugün çıkmadı.', 'No returns today.'], fiyat: 400, renk: '#2a6fc9', acik: '#7fbdf5', alt: '#1a2c52', canta: '#8a5427', pabuc: '#15161a', sapka: 'kep', sapkaRenk: '#1f3f7a', serit: '#ffcf3d' },
+  asci: { ad: ['Aşçı', 'Chef'], laf: ['Çorba ocakta kaldı.', 'The soup is still on.'], fiyat: 600, renk: '#d6455d', acik: '#ff9aa6', alt: '#ffffff', canta: '#e8e4da', pabuc: '#24314f', sapka: 'asci', sapkaRenk: '#ffffff', serit: '#e23b2e' },
+  yunlu: { ad: ['Kışlık', 'Bundled Up'], laf: ['Anneannesi ördü, üç yıl giyecek.', 'Grandma knitted it.'], fiyat: 800, renk: '#7a4fd0', acik: '#b79af5', alt: '#e23b2e', canta: '#2f9c98', pabuc: '#7a4a2c', sapka: 'yun', sapkaRenk: '#e23b2e', serit: '#ffffff' },
+  usta: { ad: ['Usta', 'Builder'], laf: ['Yol çalışması mı? Onu da o yaptı.', 'Roadworks? That was him.'], fiyat: 1000, renk: '#e0a014', acik: '#ffdf73', alt: '#ff6a1f', canta: '#3a4150', pabuc: '#6b4a2a', sapka: 'baret', sapkaRenk: '#ffffff', serit: '#ff6a1f' },
+  sihirbaz: { ad: ['Sihirbaz', 'Magician'], laf: ['Kitabı bir türlü yok edemedi.', 'Could not make the book vanish.'], fiyat: 1400, renk: '#3a3f5c', acik: '#7d86b5', alt: '#15161a', canta: '#8d1f4a', pabuc: '#15161a', sapka: 'silindir', sapkaRenk: '#15161a', serit: '#b06bff' },
+  kedi: { ad: ['Kedi', 'Cat'], laf: ['Dört ayak üstüne düşer, iki ayak koşar.', 'Lands on four, runs on two.'], fiyat: 1800, renk: '#f08a34', acik: '#ffc182', alt: '#fff3dc', canta: '#5cb85c', pabuc: '#fff3dc', sapka: 'kulak', sapkaRenk: '#f08a34', serit: '#ff9fb0' },
+  uzayli: { ad: ['Uzaylı', 'Alien'], laf: ['Gezegeninde kütüphane yokmuş.', 'No libraries back home.'], fiyat: 2500, renk: '#28b5a0', acik: '#a5f2d0', alt: '#3b2a7a', canta: '#c9ced8', pabuc: '#3b2a7a', sapka: 'anten', sapkaRenk: '#28b5a0', serit: '#ff5fd0' },
+  sah: { ad: ['Şah', 'King'], laf: ['Bir kare değil, bir sokak ilerler.', 'Moves one street at a time.'], fiyat: 4000, renk: '#c4242b', acik: '#ff8a7a', alt: '#5a1220', canta: '#e8b23a', pabuc: '#e8b23a', sapka: 'tac', sapkaRenk: '#ffc42e', serit: '#2f7fd6' },
+};

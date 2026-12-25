@@ -1,7 +1,7 @@
 // Oyuncunun kaydı yalnızca bu tarayıcıda durur (localStorage, "candynerd-1"). WordNerd ve ChessNerd kayıtlarına dokunmaz; yalnızca dil ve adı oradan okur.
 const ANAHTAR = 'candynerd-1';
 export const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
-const ILK = () => ({ ad: '', dil: '', bolum: {}, acik: 1, alet: { kasik: 3, masa: 3, cirpici: 2 }, kayip: {}, gun: {}, telas: { en: 0, say: 0 }, goren: {}, basarim: {}, ist: { oyun: 0, kazanilan: 0, seker: 0, puan: 0, zincir: 0, ozel: {}, birlesim: 0, sure: 0, ikram: 0, topla: {} }, ayar: { ses: true, sakin: false, ipucu: true } });
+const ILK = () => ({ ad: '', dil: '', bolum: {}, acik: 1, alet: { kasik: 3, masa: 3, cirpici: 2 }, kayip: {}, gun: {}, telas: { en: 0, say: 0 }, goren: {}, basarim: {}, ist: { oyun: 0, kazanilan: 0, seker: 0, puan: 0, zincir: 0, ozel: {}, birlesim: 0, sure: 0, ikram: 0, topla: {} }, ayar: { ses: true, sakin: false, ipucu: true, bayram: false, gezin: true } });
 const birlestir = (a, b) => { for (const k in b || {}) a[k] = a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && b[k] && typeof b[k] === 'object' ? birlestir(a[k], b[k]) : b[k]; return a; };
 export const D = birlestir(ILK(), oku(ANAHTAR));
 let s = 0; const yaz = () => { s = 0; try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch { /* kayıt kapalıysa oyun yine oynanır */ } };

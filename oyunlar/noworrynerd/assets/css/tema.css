@@ -1,0 +1,52 @@
+/* NoWorryNerd'in temalarla ilişkisi. Temaların kendisi ../ortak/css/ içinde; burada yalnızca iki şey var:
+   1) Oyunun kendi görünümü ("tatil") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
+   2) Bir tema seçilince (html:not(.kendi)) sayfanın renkleri tema renklerine nasıl bağlanır. Ada, yer resimleri ve oyun sahneleri her temada aynı kalır. */
+[data-theme="tatil"] {
+    color-scheme: light; --bg: #2bb5ab; --surface: #fffaf0; --surface-2: #f3e6cd; --text: #14304a; --muted: #4c6173; --border: #dccfb2; --accent: #ff6b4a; --on-accent: #ffffff; --accent-ink: #b23c20; --correct: #4fb35a; --present: #ffc933; --shade: 11, 42, 58; --shade-a: .16; --font: Lexend, system-ui, sans-serif;
+}
+[data-theme="tatil"] .ek-dug.ana { text-shadow: 0 1px 0 #a8331c66; }
+.menu .ek-arac { color: inherit; } .oy-ust .nerdy > .say { left: 40%; bottom: auto; top: calc(100% + 8px); border-radius: 4px 18px 18px 18px; transform-origin: 0 0; } :is(.kars-nerdy .nerdy, .gun-nerdy) > .say { left: auto; right: 62%; border-radius: 18px 18px 4px 18px; transform-origin: 100% 100%; }
+.yarista .oy-sahne { bottom: 66px; } .yarista .oy-perde.acik { padding-bottom: 96px; } .yarista .oy-perde.son { padding-bottom: 170px; }
+
+.ek-raf + :is(.liste, .sayfa-k) { margin-top: 0; }
+
+/* ---------- tema seçilince ---------- */
+html:not(.kendi) { --cam: color-mix(in srgb, var(--surface) 90%, transparent); --krem: var(--surface); --laci: var(--text); --deniz: var(--surface); --deniz2: var(--accent); --kum: var(--bg); --kum2: var(--surface-2); --mercan: var(--accent); --mercan2: var(--accent-ink); --sari: var(--present); --gri: var(--muted); }
+html:not(.kendi) .menu { background: var(--surface); color: var(--text); box-shadow: 0 1px 0 var(--border); } html:not(.kendi) .menu::after { background: var(--surface) !important; -webkit-mask: var(--dalga) repeat-x; mask: var(--dalga) repeat-x; --dalga: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 0h80v4q-20 22-40 4t-40 0z'/%3E%3C/svg%3E"); }
+html:not(.kendi) .marka i { color: var(--accent-ink); }
+html:not(.kendi) .menu nav a:hover { background: var(--surface-2); } html:not(.kendi) .menu nav a[aria-current] { background: var(--accent); color: var(--on-accent); }
+html:not(.kendi) .yuv { box-shadow: inset 0 0 0 1px var(--border), 0 3px 0 rgba(var(--shade), .28); } html:not(.kendi) .menu .yuv { background: var(--surface-2); }
+html:not(.kendi) .dug { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), 0 5px 0 rgba(var(--shade), .3); } html:not(.kendi) .dug.ana, html:not(.kendi) .dug.mavi { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 60%, #000); text-shadow: none; } html:not(.kendi) .dug.ince { background: none; box-shadow: none; }
+
+/* ada */
+html:not(.kendi) .kars { margin: 18px 0; padding: 24px clamp(18px, 2.6vw, 36px); border-radius: 32px; background: var(--cam); color: var(--text); } html:not(.kendi) .kars h1 { color: var(--text); text-shadow: none; } html:not(.kendi) .kars h1 i { color: var(--accent-ink); }
+html:not(.kendi) .kars .dug:not(.ana) { background: var(--surface-2); }
+html:not(.kendi) .suz button, html:not(.kendi) .s-oyunlar .suz button { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); } html:not(.kendi) .suz button[aria-pressed="true"], html:not(.kendi) .s-oyunlar .suz button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+html:not(.kendi) .suz-say { padding: 6px 16px; border-radius: 99px; background: var(--cam); color: var(--text); } html:not(.kendi) .yer:hover .yer-ad { color: var(--on-accent); }
+html:not(.kendi) .dip { width: fit-content; padding: 12px 20px; border-radius: 20px; background: var(--cam); color: var(--text); }
+
+/* iç sayfalar */
+html:not(.kendi) .bas { margin: 22px 0 16px; padding: 22px clamp(18px, 2.6vw, 34px); border-radius: 30px; background: var(--cam); }
+html:not(.kendi) .arama :is(label, select) { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); } html:not(.kendi) .arama label:focus-within { box-shadow: inset 0 0 0 3px var(--accent-ink); }
+html:not(.kendi) .kart a { box-shadow: inset 0 0 0 1px var(--border), var(--shadow); } html:not(.kendi) .kart-resim { box-shadow: inset 0 0 0 1px transparent; } html:not(.kendi) .bos { padding: 24px; border-radius: 24px; background: var(--cam); }
+html:not(.kendi) .uc-k { background: var(--surface); box-shadow: inset 0 0 0 2px var(--border), var(--shadow); } html:not(.kendi) .uc-k.sirada { box-shadow: inset 0 0 0 3px var(--accent), var(--shadow); } html:not(.kendi) .uc-k .dug:not(.ana) { background: var(--surface-2); }
+html:not(.kendi) :is(.sayfa-k, .gun-alt) { padding: 22px clamp(16px, 2.4vw, 30px); border-radius: 30px; background: var(--cam); } html:not(.kendi) .cik span { background: var(--surface-2); } html:not(.kendi) .cik .esya { filter: grayscale(1) opacity(.28); } html:not(.kendi) .cik .var span { background: #fff; box-shadow: 0 0 0 6px #fff, 0 6px 14px rgba(var(--shade), .4); } html:not(.kendi) .cik .var .esya { filter: none; } html:not(.kendi) .rek a:hover { background: var(--surface-2); }
+
+/* pencereler */
+html:not(.kendi) .pencere { box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); } html:not(.kendi) .pencere::backdrop { background: rgba(0, 0, 0, .58); } html:not(.kendi) .pencere-x { background: var(--surface-2); }
+html:not(.kendi) .pencere .dug:not(.ana, .ince, .mavi), html:not(.kendi) .sk .dug:not(.ana) { background: var(--surface-2); } html:not(.kendi) .pencere textarea, html:not(.kendi) .alan input { border-color: var(--border); background: var(--surface-2); }
+html:not(.kendi) .anahtar { background: color-mix(in srgb, var(--text) 30%, var(--surface)); } html:not(.kendi) .anahtar[aria-checked="true"] { background: var(--accent); } html:not(.kendi) .dil-sec { background: var(--surface-2); } html:not(.kendi) .dil-sec [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+html:not(.kendi) .bildirim { background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); }
+
+/* oyun: göstergeler temada, sahnenin kendisi oyunun kendi renklerinde */
+html:not(.kendi) .oy-bilgi li { box-shadow: inset 0 0 0 1px var(--border), 0 3px 0 rgba(var(--shade), .25); } html:not(.kendi) .oy-bilgi .az { color: var(--on-accent); }
+html:not(.kendi) .oy-puan { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border), 0 3px 0 rgba(var(--shade), .25); } html:not(.kendi) .oy-puan i { background: color-mix(in srgb, var(--text) 22%, transparent); }
+html:not(.kendi) .sayim .say { color: #fff; text-shadow: .03em .04em 0 #14304a; } html:not(.kendi) .sk-rekor { color: var(--on-present); } html:not(.kendi) .sk-cik { background: var(--surface-2); }
+html:not(.kendi) .oy-sahne.dom { --krem: #fffaf0; --laci: #14304a; --deniz: #2bb5ab; --deniz2: #0f8a8c; --mercan: #ff6b4a; --mercan2: #c94a2e; --sari: #ffc933; color: #14304a; } html:not(.kendi) .oy-sahne.dom .dug { background: #fffaf0; color: #14304a; box-shadow: 0 5px 0 #14304a33; } html:not(.kendi) .oy-sahne.dom .dug.ana { background: #ff6b4a; color: #fff; box-shadow: 0 5px 0 #c94a2e; } html:not(.kendi) .oy-sahne.dom .dug.mavi { background: #0f8a8c; color: #fff; box-shadow: 0 5px 0 #0a5a60; }
+
+@media (max-width: 760px) {
+    .menu .ek-arac { margin-left: auto; } .menu .ek-arac ~ .yuv { margin-left: 0; } .menu .ek-dil { display: none; } .menu .ek-d { min-width: 36px; padding: 0 4px; } .menu-ic { column-gap: 6px; } .menu .marka { font-size: 22px; } .menu .yuv { width: 40px; height: 40px; }
+    html:not(.kendi) .kars h1 { font-size: min(10.8vw, 72px); }
+    html:not(.kendi) .kars { margin: 10px 0 14px; padding: 18px 16px; border-radius: 26px; } html:not(.kendi) .kars-nerdy { right: 8px; } html:not(.kendi) .bas { margin-top: 14px; }
+}
+html:not(.kendi) .uc-no { opacity: .55; }

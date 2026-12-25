@@ -1,4 +1,5 @@
-/* WordNerd'den: tema renkleri ve Nerdy'nin hareketleri. Tahta renkleri chessnerd.css dosyasında. */
+/* WordNerd'den: tema renkleri ve Nerdy'nin hareketleri. Bütün oyunlar bunu kullanır; oyuna özgü renkler oyunun kendi dosyasındadır.
+   html.kendi: oyun kendi görünümünde, tema seçilmemiş. Oyunların tema.css dosyaları bu sınıfa bakar. */
 /* ---------- Themes ---------- */
 
 :root, [data-theme="classic"] {
@@ -156,6 +157,24 @@
     --accent: #f45b61; --on-accent: #2e0004; --accent-ink: #ff9fa1; --ok-ink: #86e2a2;
     --nerdy-a: #d92f3c; --nerdy-b: #ff7d6b;
 }
+
+/* Oyunların kendi görünümünde Nerdy'nin rengi (arkadaş listesinde başka oyunlarda da görünür) */
+[data-theme="seker"] { --nerdy-a: #7b3fd6; --nerdy-b: #bd86ff; }
+[data-theme="tatil"], [data-theme="bilardo"] { --nerdy-a: #ee7a12; --nerdy-b: #ffc247; }
+
+/* ---------- Temanın zemini ---------- */
+
+html:not(.kendi) { background: var(--bg-bottom); color: var(--text); scrollbar-color: var(--border) transparent; }
+html:not(.kendi) body { position: relative; isolation: isolate; background: linear-gradient(var(--bg-top), var(--bg) min(46vh, 520px), var(--bg-bottom)); }
+.theme-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.kendi .theme-fx { display: none; }
+/* Klasik temalarda sayfaya soluk harfler serpilir */
+[data-theme^="classic"] body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .055; background: var(--text);
+    -webkit-mask: url("../img/fx-letters.svg?v=5") center top / 720px; mask: url("../img/fx-letters.svg?v=5") center top / 720px;
+}
+/* Oyunlardaki "Az hareket" ayarı manzarayı da durdurur */
+.sakin body::before, .sakin body::after, .sakin .theme-fx::before, .sakin .theme-fx::after, .sakin .theme-fx i, .sakin .theme-fx i::before { animation: none !important; }
 
 /* ---------- Nerdy ---------- */
 

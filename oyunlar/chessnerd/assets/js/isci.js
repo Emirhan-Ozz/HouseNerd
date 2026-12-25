@@ -1,7 +1,7 @@
 // Motorun işçisi: sayfa donmasın diye ayrı iş parçacığında düşünür. Bitmeden yeni iş gelirse beyin.js bu işçiyi kapatıp yenisini açar.
-import { Konum, uci } from './satranc.js?v=2';
-import { Motor, rakipHamlesi, matMi, matHamle } from './motor.js?v=2';
-import { kitapHamlesi } from './acilislar.js?v=2';
+import { Konum, uci } from './satranc.js?v=3';
+import { Motor, rakipHamlesi, matMi, matHamle } from './motor.js?v=3';
+import { kitapHamlesi } from './acilislar.js?v=3';
 const motor = new Motor(19);
 const paket = (o, sira) => ({ derinlik: o.derinlik, dugum: o.dugum, yollar: o.yollar.map(y => ({ puan: sira ? -y.puan : y.puan, mat: matMi(y.puan) ? matHamle(y.puan) * (sira ? -1 : 1) : null, pv: y.pv.map(uci) })) });
 onmessage = ({ data: d }) => {

@@ -1,0 +1,42 @@
+/* BallNerd'in temalarla ilişkisi. Temaların kendisi ../ortak/css/ içinde; burada yalnızca iki şey var:
+   1) Oyunun kendi görünümü ("bilardo") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
+   2) Bir tema seçilince (html:not(.kendi)) yazıların ve kartların renkleri tema renklerine nasıl bağlanır.
+   3D tarafı: tema seçilince salonun duvarları çizilmez, masa temanın manzarasında durur (oda.js ve golge.js, "tema" odası). Çuha, bantlar ve toplar seçilen salondan gelir. */
+[data-theme="bilardo"] {
+    color-scheme: dark; --bg: #11141c; --surface: #1b2029; --surface-2: #2a313d; --text: #fbf4e2; --muted: #c4bda9; --border: #3c4655; --accent: #f6b40e; --on-accent: #11141c; --accent-ink: #ffc83a; --shade: 0, 0, 0; --shade-a: .32; --font: 'Onest', system-ui, sans-serif;
+}
+.menu .ek-arac { padding: 3px 5px; border-radius: 99px; background: var(--cam); backdrop-filter: blur(12px); }
+main > .ic > :is(.ek-raf, .ek-yol) { pointer-events: none; } .ek-raf { width: min(1080px, calc(100vw - 32px)); margin: 0 auto -8px; } .levha .ek-yol { margin-bottom: calc(-1 * clamp(14px, 3vw, 34px)); }
+.secim > .nerdy > .say, .sonuc-ust .nerdy > .say { bottom: auto; top: 4px; left: calc(100% + 8px); border-radius: 18px 18px 18px 4px; }
+
+/* ---------- tema seçilince ---------- */
+html:not(.kendi) { --mur: var(--surface-2); --mur2: var(--surface); --mur3: color-mix(in srgb, var(--text) 13%, var(--surface)); --fil: var(--text); --fil2: var(--muted); --sari: var(--accent); --cam: color-mix(in srgb, var(--surface) 88%, transparent); --cizgi: color-mix(in srgb, var(--text) 17%, transparent); }
+html:not(.kendi) body { color: var(--text); } html:not(.kendi) :focus-visible { outline-color: var(--accent-ink); }
+html:not(.kendi) :is(.atla, .devam, .guc-ipucu, .dug.ana, .menu nav a[aria-current], .sec-l button[aria-pressed=true], .levha .sec-l button[aria-pressed=true]) { background: var(--accent); color: var(--on-accent); }
+html:not(.kendi) .marka i { color: var(--accent-ink); } html:not(.kendi) :is(.marka, .menu nav, .menu .ek-arac, .menu .yuv) { box-shadow: inset 0 0 0 1px var(--border); }
+html:not(.kendi) .dug:hover { background: color-mix(in srgb, var(--text) 22%, var(--surface)); } html:not(.kendi) .dug.ana { box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000); } html:not(.kendi) .dug.ana:hover { background: color-mix(in srgb, var(--accent) 86%, #fff); } html:not(.kendi) .ince-dug, html:not(.kendi) .ince-dug:hover { background: none; }
+
+/* salon */
+html:not(.kendi) .ana-sol { width: min(480px, calc(100% - 48px)); margin-left: 24px; padding: 26px 26px 18px 30px; border-radius: 36px; background: var(--cam); } html:not(.kendi) .ana-soz { color: var(--muted); } html:not(.kendi) .ana-menu small { opacity: 1; } html:not(.kendi) .ana-menu :is(a.on, a:focus-visible) { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+html:not(.kendi) .ana-dip { margin-top: 12px; color: var(--text); } html:not(.kendi) .ana-dip > * { padding: 6px 16px; border-radius: 99px; background: var(--cam); opacity: 1; text-shadow: none; }
+
+/* rakip seçme */
+html:not(.kendi) .yuzler button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); } html:not(.kendi) .yuzler .yenik i { background: #0a7f45; color: #fff; } html:not(.kendi) .alan input { border-color: var(--border); }
+
+/* oyun içi */
+html:not(.kendi) .oyuncu.sira { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--surface), 0 0 34px color-mix(in srgb, var(--accent) 60%, transparent); }
+html:not(.kendi) .hud-mesaj { background: var(--surface); color: var(--text); box-shadow: var(--shadow-l); } html:not(.kendi) .hud-mesaj.iyi { background: var(--accent); color: var(--on-accent); } html:not(.kendi) .hud-mesaj.faul { background: var(--kir); color: #fff; } html:not(.kendi) .hud-mesaj.el { background: var(--teb); color: #fff; }
+html:not(.kendi) :is(.soz-balon, .sonuc, .levha, .bildirim, .tepki-l button) { background: var(--surface); color: var(--text); } html:not(.kendi) .gorev .no { color: var(--accent-ink); }
+html:not(.kendi) .guc::before { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 40%, transparent) 0 2px, transparent 2px 10%); }
+html:not(.kendi) :is(.sayilar > :nth-child(3n + 2), .dolap-sayi span, .esya small, .cik small, .cik.yok b) { color: var(--muted); }
+html:not(.kendi) :is(.yildizlar .dolu, .kurs-ust > b svg) { fill: #f6b40e; }
+
+/* levhalar */
+html:not(.kendi) :is(.levha, .sonuc) { box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); } html:not(.kendi) :is(.levha, .sonuc) .dug:not(.ana, .ince-dug) { background: var(--mur3); }
+html:not(.kendi) :is(.atis, .esya, .hafta i, .levha .sec-l) { background: var(--surface-2); } html:not(.kendi) .esya[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); } html:not(.kendi) .hafta .var i { background: #0a7f45; color: #fff; }
+html:not(.kendi) .levha .alan input { background: var(--surface-2); border-color: var(--border); } html:not(.kendi) .pencere { box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); }
+
+@media (max-width: 760px) {
+    .menu .ek-arac { margin-left: auto; } .menu .ek-arac ~ .yuv { margin-left: 0; } .menu .ek-dil { display: none; } .menu .ek-d { min-width: 36px; padding: 0 5px; } .ek-raf { margin-bottom: 0; }
+    html:not(.kendi) .ana-sol { width: calc(100% - 16px); margin: auto 8px 0; padding: 16px 16px 10px; border-radius: 28px; }
+}

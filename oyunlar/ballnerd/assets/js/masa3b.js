@@ -1,5 +1,5 @@
 // Masanın 3D çizeri. Dünya: X uzunluk, Z en, Y yukarı; masanın ortası (0,0,0), çuha y=0.
-import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=2'; import { GOLGE } from './golge.js?v=2'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=2'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=2';
+import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=3'; import { GOLGE } from './golge.js?v=3'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=3'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=3';
 export const dx = x => x - UZ / 2, dz = y => y - EN / 2, LAMY = 1.04, RAY = .19;
 const tuvalYap = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return [c, c.getContext('2d')]; };
 
@@ -42,7 +42,7 @@ export function sayiDoku(s) { const [c, x] = tuvalYap(1024, 1024); x.textAlign =
 /* ---------- çizer ---------- */
 export class Cizer {
   constructor(tuval, { oran = 2, dogrudan = false } = {}) {
-    this.tuval = tuval; const gl = this.gl = tuval.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: dogrudan }); if (!gl) throw new Error('webgl2'); this.oranMax = oran; this.oran = Math.min(oran, devicePixelRatio || 1); this.kur();
+    this.tuval = tuval; const gl = this.gl = tuval.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: dogrudan }); if (!gl) throw new Error('webgl2'); this.oranMax = oran; this.oran = Math.min(oran, devicePixelRatio || 1); this.kur();
     tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); this.kayip = true; }); tuval.addEventListener('webglcontextrestored', () => { this.kur(); this.tema(this.t, true); this.takim(this.tk, true); this.istaka(this.ik, true); this.nerdyKur?.(); this.kayip = false; });
   }
   kur() {
@@ -52,6 +52,8 @@ export class Cizer {
     this.cep = new Float32Array(CEPLER.flatMap(c => [dx(c.x), dz(c.y), c.r])); this.konum = new Float32Array(64); this.yansi = new Float32Array(48);
   }
   tema(id, zorla) { if (this.t === id && !zorla) return; const gl = this.gl, t = MEKAN[id]; this.t = id; this.oda = this.odalar[id] ||= program(gl, GOLGE.TAM, GOLGE.odaKur(id), 'oda ' + id); this.masaG = yukle(gl, masaOrgu(t), false, zorla ? null : this.masaG); this.lamG = yukle(gl, lambaOrgu(t, .15), false, zorla ? null : this.lamG); const d = dogrusal; this.renk = { cuha: d(t.cuha), ah1: d(t.ah[0]), ah2: d(t.ah[1]), sedef: d(t.sedef), taban: d(t.gece) }; this.tv = t; }
+  /** Tema rengi verilirse salon çizilmez, arkada sayfanın manzarası görünür: [halı, kenar] (onaltılık renk) ya da null */
+  hali(r) { this.hl = r && r.map(dogrusal); }
   takim(id, zorla) { if (this.tk === id && !zorla) return; this.tk = id; const s = this.ts = TAKIM[id]; this.sayiD = doku(this.gl, sayiDoku(s), { eski: zorla ? null : this.sayiD }); this.renkler = Array.from({ length: 16 }, (_, n) => (n ? dogrusal(s.renk[n < 9 ? n - 1 : n - 9]) : [.93, .875, .74])); }
   istaka(id, zorla) { if (this.ik === id && !zorla) return; this.ik = id; this.istG = yukle(this.gl, istaOrgu(ISTAKA[id]), false, zorla ? null : this.istG); }
   /** Yazı tipi sonradan gelince numaralar yeniden çizilir */
@@ -72,7 +74,7 @@ export class Cizer {
     const mu = m => gl.uniformMatrix4fv(u.uM, false, m); mu(M.bir()); this.cizG(this.masaG); if (d.lamba !== false && k.g[1] < 1) this.cizG(this.lamG);
     if (d.ista) { const y = V.bir(d.ista.y), x = V.bir(V.cap(y, Math.abs(y[1]) > .95 ? [1, 0, 0] : [0, 1, 0])), z = V.cap(x, y); mu(M.eksen(x, y, z, d.ista.p)); this.cizG(this.istG); } let sonY = null; for (const e of d.ekler || []) { if (e.yuz && e.yuz !== sonY) { sonY = e.yuz; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, e.yuz); } mu(e.m); this.cizG(e.g); }
     const p = this.top; u = this.ortak(p); gl.uniform1i(u.uSayi, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.sayiD); gl.uniform3fv(u.uTaban, this.renk.taban); gl.uniform1f(u.uDesen, this.ts.desen ? 1 : 0); for (const [t, i] of ust) { gl.uniform3f(u.uMer, t.X, t.Y, t.Z); gl.uniform3fv(u.uRenk, this.renkler[t.no]); gl.uniformMatrix3fv(u.uYon, false, t.m); gl.uniform1i(u.uBen, i); gl.uniform1i(u.uNo, t.no); gl.uniform1f(u.uCiz, t.no > 8 ? 1 : 0); gl.uniform1f(u.uParlak, t.no ? .35 : .1); this.cizG(this.kureG); }
-    u = this.ortak(this.oda); gl.uniformMatrix4fv(u.uTers, false, this.kamera.ters); this.cizG(this.tam);
+    u = this.ortak(this.hl ? this.odalar.tema ||= program(gl, GOLGE.TAM, GOLGE.odaKur('tema'), 'oda tema') : this.oda); gl.uniformMatrix4fv(u.uTers, false, this.kamera.ters); if (this.hl) { gl.uniform3fv(u.uHali, this.hl[0]); gl.uniform3fv(u.uKenar, this.hl[1]); } this.cizG(this.tam);
     if (d.noktalar?.length) { const o = { v: [], i: [] }; for (const q of d.noktalar) { o.i.push(o.v.length / 12); o.v.push(q.x, q.y, q.z, q.b, 0, 0, 0, 0, ...q.c); } this.nokG = yukle(gl, o, true, this.nokG); u = this.ortak(this.nokP); gl.uniform1f(u.uOl, this.tuval.height * pr[5]); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindVertexArray(this.nokG.vao); gl.drawElements(gl.POINTS, this.nokG.n, gl.UNSIGNED_INT, 0); gl.depthMask(true); gl.disable(gl.BLEND); }
   }
   /** Dünya noktası → ekran (css pikseli); arkadaysa null */
