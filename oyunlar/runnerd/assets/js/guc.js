@@ -1,0 +1,12 @@
+// Güçlerin adları, anlatımı ve yükseltme fiyatları.
+import { SURE } from './motor.js?v=2'; import { D } from './kayit.js?v=2'; import { T } from './dil.js?v=2'; import { sure } from './parca.js?v=2';
+export const GUC = {
+  miknatis: { ad: ['Mıknatıs', 'Magnet'], ne: ['Yakındaki bütün simitleri çeker.', 'Pulls in every simit nearby.'] },
+  zipzip: { ad: ['Zıpzıp Pabuç', 'Spring Shoes'], ne: ['Tramvayın tepesine rampasız çıkarsın.', 'Jump onto a tram without a ramp.'] },
+  cift: { ad: ['Çift Gözlük', 'Double Glasses'], ne: ['Puanın ikiye katlanır.', 'Doubles your score.'] },
+  baret: { ad: ['Baret', 'Hard Hat'], ne: ['Bir çarpmayı atlatırsın.', 'Survive one crash.'] },
+  marti: { ad: ['Martı Taksi', 'Seagull Taxi'], ne: ['Sokağın üstünden uçurur, gökte simit dizili.', 'Flies you over the street. The sky is full of simit.'] },
+};
+export const ENYUKSEK = 4, FIYAT = [150, 400, 900, 1800];
+export const gucAdi = g => T(...GUC[g].ad), gucSure = (g, k = D.kademe[g]) => SURE[g][0] + SURE[g][1] * k;
+export const gucSureYazi = (g, k) => `${sure(gucSure(g, k))} ${T('sn', 's')}`;

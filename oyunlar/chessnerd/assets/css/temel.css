@@ -1,4 +1,4 @@
-/* WordNerd'den: iki sitenin ortak parçaları (düğme, üst menü, pencere, bildirim). ChessNerd'e özgü olan her şey chessnerd.css dosyasında. */
+/* WordNerd'den: iki sitenin ortak parçaları (düğme, üst menü, pencere, bildirim). ChessNerd'e özgü olan her şey chessnerd.css dosyasında; temalar, tema seçici ve arkadaşlar ../ortak/ klasöründe. */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--bg-bottom); color: var(--text); font: 16px/1.5 var(--font); -webkit-text-size-adjust: 100%; scrollbar-color: var(--border) transparent; scroll-padding-top: calc(var(--bar) + 16px); }
@@ -21,12 +21,6 @@ img, svg { flex: none; }
 h2:focus-visible { outline: 0; }
 ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
 
-/* The classic themes scatter faint letter tiles over the page */
-[data-theme^="classic"] body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .055; background: var(--text);
-    -webkit-mask: url("../img/fx-letters.svg?v=2") center top / 720px; mask: url("../img/fx-letters.svg?v=2") center top / 720px;
-}
-.theme-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 
 .page { width: min(1080px, 100%); margin: 0 auto; padding: 18px 18px 40px; flex: 1; }
 .footer { padding: 14px; text-align: center; font-size: .84rem; }
@@ -93,27 +87,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .tools { display: flex; align-items: center; gap: 7px; }
 .icon-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: background .15s; }
 .icon-btn:hover, .tool-menu.open > .icon-btn { background: var(--surface-2); }
-.lang-btn { gap: 7px; }
-.lang-btn svg { border-radius: 3px; }
-/* Yalnızca tema: göz düğmesi sayfadaki her şeyi gizler, kendisi ve tema listesi aynı yerde kalır. Açılan pencereler yine görünür. */
-.view-btn { flex: none; }
-.view-btn .ico + .ico, .only-theme .view-btn .ico:first-child { display: none; }
-.only-theme .view-btn .ico + .ico { display: block; }
-html.only-theme { overflow: hidden; }
-html.only-theme body > :not(.theme-fx) { visibility: hidden; }
-html.only-theme :is(.view-btn, .tools > .theme-picker, dialog[open]) { visibility: visible; }
-html.only-theme .topbar { margin-right: var(--sb, 0); }
-html.only-theme .theme-fx { --bar: 0px; }
-.only-theme .view-btn, body > .view-btn { background: color-mix(in srgb, var(--surface) 72%, transparent); box-shadow: 0 2px 10px rgba(var(--shade), .3), inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); }
-.only-theme .view-btn:not(:hover, :focus-visible) { opacity: .7; }
-.only-theme .theme-menu { background: color-mix(in srgb, var(--surface) 86%, transparent); }
-.theme-picker { position: relative; }
-.theme-ico { flex: none; }
-.theme-menu { background: var(--surface); border-radius: var(--r-m); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; width: 380px; max-width: calc(100vw - 24px); padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; animation: pop-in .18s var(--ease); }
-.theme-item { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--text); font: inherit; font-weight: 650; text-align: left; white-space: nowrap; cursor: pointer; }
-.theme-item:hover { background: var(--surface-2); }
-.theme-item.active { background: color-mix(in srgb, var(--accent) 24%, transparent); }
-@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
 .pref-row { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 4px 8px; font-size: .95rem; font-weight: 600; }
 .pref-row > .ico { color: var(--accent-ink); }
 .pref-text { flex: 1; min-width: 0; }
@@ -121,7 +94,6 @@ html.only-theme .theme-fx { --bar: 0px; }
 .pref-list { display: grid; gap: 6px; }
 .pref-list .pref-row { padding: 10px 0; }
 .pref-list .pref-row + .pref-row { border-top: 1px solid var(--border); }
-html.only-theme :is(.nd-ledge, .nd-walker) { visibility: hidden; }
 /* ---------- Kart, bildirim, pencere ---------- */
 .chip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 4px 14px 4px 11px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font: inherit; font-size: .93rem; font-weight: 700; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background .15s, transform .15s; }
 .chip-btn:hover { background: color-mix(in srgb, var(--text) 16%, transparent); }

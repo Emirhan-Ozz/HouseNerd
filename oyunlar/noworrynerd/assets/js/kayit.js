@@ -2,7 +2,7 @@
 const ANAHTAR = 'noworrynerd-1';
 const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
 /** rekor: { oyunId: { p: en iyi puan, m: madalya 0-3, n: kaç kez oynandı } }   gun: { '2026-12-25': { oyunId: { p, y } } }   kalici: sonsuz oyunların ilerlemesi */
-const ILK = () => ({ ad: '', dil: '', rekor: {}, gun: {}, kalici: {}, cikartma: {}, gordu: {}, ist: { oyun: 0, sure: 0, sec: 0, paylas: 0 }, ayar: { ses: true, sakin: false } });
+const ILK = () => ({ ad: '', dil: '', rekor: {}, gun: {}, kalici: {}, cikartma: {}, gordu: {}, ist: { oyun: 0, sure: 0, sec: 0, paylas: 0 }, ayar: { ses: true, sakin: false, bayram: false, gezin: true } });
 const birlestir = (a, b) => { for (const k in b || {}) a[k] = a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && b[k] && typeof b[k] === 'object' ? birlestir(a[k], b[k]) : b[k]; return a; };
 export const D = birlestir(ILK(), oku(ANAHTAR));
 let s = 0; const yaz = () => { s = 0; try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch { /* kayıt kapalıysa oyun yine oynanır */ } };

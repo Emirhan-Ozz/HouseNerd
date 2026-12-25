@@ -213,7 +213,7 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 }
 @media (max-width: 860px) {
     .sayfa { padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
-    .topbar { gap: 6px; padding: 0 10px; } .brand { font-size: 1.15rem; margin-right: auto; } .brand .nerdy { width: 36px; } .tools { gap: 3px; } .lang-btn span { display: none; } .lang-btn { padding: 5px 9px; }
+    .topbar { gap: 6px; padding: 0 10px; } .brand { font-size: 1.15rem; margin-right: auto; } .brand .nerdy { width: 36px; } .tools { gap: 3px; } .ek-dil span { display: none; } .ek-d { min-width: 38px; padding: 0 6px; }
     .topbar .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; margin: 0; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); box-shadow: 0 -1px 0 var(--border), 0 -8px 24px rgba(var(--shade), .12); } .topbar .nav a { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .74rem; border-radius: 12px; } .topbar { backdrop-filter: none; }
     .kahraman { grid-template-columns: minmax(0, 1fr); padding-top: 4px; } .kahraman-tahta { max-width: 480px; width: 100%; margin: 0 auto; } .kahraman-dugme .btn { flex: 1 1 100%; } .gunun { display: grid; }
     .oyun, .bulmaca, .analiz, .kur { --tb: min(calc(100vw - 24px), calc(100svh - var(--bar) - 250px)); grid-template-columns: minmax(0, 1fr); gap: 12px; } .bulmaca { --tb: min(calc(100vw - 24px), calc(100svh - var(--bar) - 190px)); } .orta { width: var(--tb); margin: 0 auto; gap: 10px; } .kur .orta { width: var(--tb); } .analiz:not(.kur) .orta { width: 100%; max-width: calc(var(--tb) + 34px); }
@@ -225,7 +225,6 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
     .oyun-satir > a { grid-template-columns: 60px 1fr auto; gap: 10px; } .os-ek { display: none !important; } .os-son { text-align: right; } .orta > .koc-kutu { bottom: 62px; }
 }
 @media (max-width: 560px) {
-    .theme-menu { position: fixed; left: 12px; right: 12px; top: calc(var(--bar) + 4px); width: auto; } .theme-item { padding: 6px; font-size: .92rem; white-space: normal; line-height: 1.15; }
     .rakipler { grid-template-columns: repeat(4, 74vw); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 40vw; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -12px; padding: 12px 12px 16px; scrollbar-width: none; } .rakip { scroll-snap-align: center; } .sureler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; } .sureler button { min-width: 0; padding: 7px 2px; } .sureler small { font-size: .68rem; } .sure-satir .renkler { width: 100%; justify-content: center; } .renkler button { flex: 1; max-width: 110px; }
     .kapilar, .kapilar.iki { gap: 10px; } .kapi { padding: 15px; } .kapi > span:not(.kapi-simge) { font-size: .86rem; } .kapi b { font-size: 1.05rem; } .son-oyunlar, .ders-izgara.genis { grid-template-columns: 1fr; } .konu-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tahtalar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rakip-tablo > div { grid-template-columns: 34px 70px 1fr 62px; } .dialog { padding: 22px 18px; } .vitrin-hamle { min-width: 56px; }
 }

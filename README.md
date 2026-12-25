@@ -19,6 +19,7 @@ Komutu deponun kökünde çalıştır, sonra:
 - CandyNerd: `http://localhost:5180/oyunlar/candynerd/`
 - NoWorryNerd: `http://localhost:5180/oyunlar/noworrynerd/`
 - BallNerd: `http://localhost:5180/oyunlar/ballnerd/`
+- RunNerd: `http://localhost:5180/oyunlar/runnerd/`
 
 WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağlantı verir.
 
@@ -42,9 +43,36 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 ## Klasörler
 
 - `web/` : portal
-- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/` : tek başına çalışan oyunlar
+- `oyunlar/chessnerd/`, `oyunlar/candynerd/`, `oyunlar/noworrynerd/`, `oyunlar/ballnerd/`, `oyunlar/runnerd/` : tek başına çalışan oyunlar
+- `oyunlar/ortak/` : dört oyunun ortak temaları, Nerdy'si ve arkadaş sistemi
 - `cizim/` : dairelerin, binanın ve oyunların çizim betikleri (`node cizim/<ad>.mjs`, oyunlarınki `<ad>-oyun.mjs`, sayfanın en üstündeki maskot `maskot.mjs`). Kurallar `cizim/REHBER.md` içinde.
 - `docs/fikirler.md` : binadan çıkarılan eski oyun fikirlerinin notları
+
+## Ortak paket (`oyunlar/ortak/`)
+
+ChessNerd, CandyNerd, NoWorryNerd ve BallNerd'in ortak parçası: temalar ve manzaraları, özel gün temaları, Nerdy, dil ve göz düğmesi, arkadaşlar. WordNerd'den alındı, düzeltme burada yapılır; oyunların içinde kopyası yoktur. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
+
+| Dosya | İşi |
+| --- | --- |
+| `js/basla.js` | Sayfa çizilmeden temayı ve dili uygular (yanıp sönme olmasın diye) |
+| `js/ekosistem.js` | Oyunun çağırdığı tek dosya; alanların anlamı başında yazıyor |
+| `js/tema.js`, `js/themefx.js`, `css/temalar.css`, `css/scenery.css`, `css/holidays.css` | Tema seçimi, manzaralar, özel günlerde kendiliğinden açılan temalar |
+| `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
+| `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
+
+**Arkadaşlar nasıl çalışır:** Hesap yok. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve dört oyunda ortaktır; WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
+
+**Yeni oyunu bağlamak:**
+
+1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`.
+2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
+3. Oyunun kendi görünümünü `html.kendi` altına al, ortak tema renklerini oyunun değişkenlerine `assets/css/tema.css` içinde bağla.
+4. Oyunun adını `arkadas.js` içindeki `OYUNLAR` listesine ekle. Arkadaş çağrılabilecekse `arkadas-ekran.js` içindeki `CAGRI` listesine de bir satır ekle.
+5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır.
+
+- `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
+- `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
+- Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları birlikte günceller.
 
 ## ChessNerd
 
@@ -118,3 +146,24 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - `node test/rakip.mjs 40 8 3-5` iki seviyeyi 40 maç kapıştırır. `node test/atis-uret.mjs <kurs>` yeni atış üretir.
 - `test/surucu.js` tarayıcıda maçı kendi kendine oynar; `test/masa.html` salonları, ıstakaları ve karakterleri tek tek gösterir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+
+## RunNerd
+
+Üç şeritli, bitmeyen koşu oyunu: Nerdy iade tarihi geçmiş kitaptan İstanbul sokaklarında kaçar, simit toplar. Çizim motoru, sokak, eşyalar ve parkur bu depoya özgüdür; depo dışındaki hiçbir oyundan çizim, ses ya da kod alınmadı. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
+
+| Dosya (`oyunlar/runnerd/assets/js/`) | İşi |
+| --- | --- |
+| `motor.js`, `parkur.js` | Koşunun kuralları ve parkur üreticisi. Ekranı bilmezler; aynı tohum herkese aynı sokağı verir. `Surucu` parkuru kendi kendine koşar |
+| `gl.js`, `cizer.js`, `orgu.js`, `atlas.js` | WebGL2 çizici, gölge, 3B modelleri kuran araçlar, tabela ve yüz dokuları |
+| `mekan.js`, `esyalar.js`, `dunya.js`, `kosan.js` | Dört semt, araçlar ve engeller, sokağın dizilişi, Nerdy'nin 3B hâli |
+| `sahne.js`, `sahnem.js` | Kamera, koşunun oynatılması, sayfa değişince aynı kalan tek tuval |
+| `sayfa-*.js`, `hud.js`, `uygulama.js` | Ana sayfa, koşu, Günün Koşusu, görevler, dolap, defter, meydan okuma; göstergeler; menü ve ayarlar |
+| `gorevler.js`, `guc.js`, `kiyafet.js`, `cikartma.js` | 40 görev takımı ve kalıcı çarpan, güçler, 10 kıyafet, 32 çıkartma |
+| `kayit.js`, `dil.js`, `ses.js` | Tarayıcıdaki kayıt (`runnerd-1`), Türkçe/İngilizce, kodla üretilen ses ve müzik |
+
+- `node test/parkur.mjs 40 3000` 40 sokağın 3000 metreye kadar koşulabildiğini, `node test/icerik.mjs 1` görev, çıkartma ve kıyafetleri, `node test/orgu.mjs` 3B modelleri denetler. Kural, parkur ya da model değişince çalıştır.
+- `test/surucu.js` tarayıcıda koşuyu kendi kendine sürer; `test/sahne.html` 3B sahneyi tek başına açar.
+- Zorluk bilgisayar koşucusuyla ayarlandı, gerçek oyuncu verisi değildir.
+- Portaldaki daire `node cizim/runnerd.mjs` ile çizilir.
+- CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+- Ortak pakete (`oyunlar/ortak/`) bağlı değildir; kendi teması ve kendi Nerdy'si var.

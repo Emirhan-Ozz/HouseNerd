@@ -1,6 +1,6 @@
 // Site boyunca açık kalan tek 3D oda: masa, toplar, ıstaka, rakip ve kamera. Sayfalar yalnızca "nişan al", "vur", "şuraya bak" der.
-import { M, V } from './gl.js?v=2'; import { Cizer, dx, dz } from './masa3b.js?v=2'; import { Cizer2 } from './masa2b.js?v=2'; import { Nerdy3B } from './nerdy3b.js?v=2';
-import { R, UZ, EN, ADIM, AZ, uzak, CEPLER, AYAK, diz, kopya, hafif, adim, durdu, dondur, vur, vurusHizi, onGor, konur, alana, bosluk } from './fizik.js?v=2'; import { dusun } from './rakip.js?v=2'; import { D } from './kayit.js?v=2'; import { ses, titre } from './ses.js?v=2';
+import { M, V } from './gl.js?v=3'; import { Cizer, dx, dz } from './masa3b.js?v=3'; import { Cizer2 } from './masa2b.js?v=3'; import { Nerdy3B } from './nerdy3b.js?v=3';
+import { R, UZ, EN, ADIM, AZ, uzak, CEPLER, AYAK, diz, kopya, hafif, adim, durdu, dondur, vur, vurusHizi, onGor, konur, alana, bosluk } from './fizik.js?v=3'; import { dusun } from './rakip.js?v=3'; import { D } from './kayit.js?v=3'; import { ses, titre } from './ses.js?v=3';
 export const IPTAL = Symbol('iptal'); const { sin, cos, min, max, abs, PI, hypot, atan2, tan } = Math, ara = (a, b, t) => a + (b - a) * t, yum = t => t * t * (3 - 2 * t);
 const PX = 1.88, PZ = 1.2, KOSE = [[PX, -PZ], [PX, PZ], [-PX, PZ], [-PX, -PZ]], KEN = [2 * PZ, 2 * PX, 2 * PZ, 2 * PX], TUM = 4 * PX + 4 * PZ;
 /** Masanın çevresindeki yürüyüş yolu: nokta <-> yol uzunluğu */

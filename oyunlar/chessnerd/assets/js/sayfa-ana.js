@@ -1,13 +1,13 @@
 // Ana sayfa: kendi kendine oynayan ünlü oyun, rakipler, süre seçimi, günün bulmacası.
-import { D, gunNo, gunlukSeri } from './kayit.js?v=2';
-import { T, figur } from './dil.js?v=2';
-import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=2';
-import { Tahta, miniTahta } from './tahta.js?v=2';
-import { Konum, uci } from './satranc.js?v=2';
-import { rakipAdi } from './rakipler.js?v=2';
-import { seciciHtml, seciciBagla } from './secici.js?v=2';
-import { UNLU } from './unlu.js?v=2';
-import { gunluk } from './gunluk.js?v=2';
+import { D, gunNo, gunlukSeri } from './kayit.js?v=3';
+import { T, figur } from './dil.js?v=3';
+import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=3';
+import { Tahta, miniTahta } from './tahta.js?v=3';
+import { Konum, uci } from './satranc.js?v=3';
+import { rakipAdi } from './rakipler.js?v=3';
+import { seciciHtml, seciciBagla } from './secici.js?v=3';
+import { UNLU } from './unlu.js?v=3';
+import { gunluk } from './gunluk.js?v=3';
 
 export default function (ana) {
   const no = gunNo(), b = gunluk(no), g = D.gunluk[no], seri = gunlukSeri(), suren = D.oyunlar.find(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length);
@@ -49,7 +49,7 @@ export default function (ana) {
     await bekle(900);
     let i = 0;
     for (const s of u.h.split(' ')) {
-      while (document.hidden || document.documentElement.classList.contains('only-theme')) await bekle(500);
+      while (document.hidden || document.documentElement.classList.contains('yalniz-tema')) await bekle(500);
       if (!acik || benim !== tur) return;
       const m = k.sanOku(s), y = uci(m); k.yap(m); t.kur(k, { son: y }); $('#vHamle').innerHTML = `${Math.floor(i / 2) + 1}${i % 2 ? '…' : '.'} ${figur(s)}`; i++;
       if (s.endsWith('#')) { t.devir(k.sira ? 'b' : 'w'); t.salla(); }

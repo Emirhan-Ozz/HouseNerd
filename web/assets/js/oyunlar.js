@@ -65,4 +65,15 @@ window.OYUNLAR = [
     zil: [392, 523, 392], ayakkabi: 'topuklu',
     laflar: ['Masayı duvara astım, evde yer açıldı.', 'Taburedeki beyaz top mu? Kendi vuruşunu kendi yapar.', 'Istakanı tebeşirle, gözlüğünü sil, gel.', 'Işığı kapat, ceplerin hepsi sana bakıyor.'],
   },
+  {
+    id: 'runnerd', ad: 'RunNerd', sakin: 'Koşucu Nerdy', durum: 'acik',
+    link: '../oyunlar/runnerd/',
+    slogan: 'Kitabın iade tarihi geçti, şimdi de peşinde.',
+    anlat: 'Üç şerit, dört semt, gözlüklü tramvaylar. Simit topla, martıya bin, görevleri bitir, her gün herkesle aynı sokakta koş. Türkçe ve İngilizce, hesap gerekmez.',
+    adimlar: ['Parmağını yana kaydırıp şerit değiştir.', 'Yukarı kaydır zıpla, aşağı kaydır altından kay; klavyede ok tuşları.', 'Bir kere sendelersen kitap yaklaşır, ikincide yakalar.'],
+    sure: '1-5 dakika', kisi: 'Tek kişi, her gün yeni sokak, arkadaşına meydan okuma',
+    renk: { duvar: '#1b49b8', lambri: '#12337f', yazi: '#fff8e6', vurgu: '#ff7a1c', vurguYazi: '#2b1200' },
+    zil: [587, 784, 988], ayakkabi: 'spor', balon: { x: 860, y: 590, yan: 'sag' },
+    laflar: ['Dur, duramam! Kapı açık, koşarak gir.', 'Tabloyu astım, sokak odaya taştı.', 'Kitabı 1998’de ödünç aldım. Hâlâ ikinci sayfadayım.', 'Işığı kapat, kitabın asıl derdini gör.'],
+  },
 ];

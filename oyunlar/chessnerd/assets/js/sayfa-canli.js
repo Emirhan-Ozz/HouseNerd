@@ -1,24 +1,34 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Sunucuda oyun tutulmaz; iki tarayıcı birbirinin hamlesini kurallara göre denetler, sayfayı yenileyen oyunu karşı taraftan geri alır.
-import { D, sakla, oyunBul } from './kayit.js?v=2';
-import { T } from './dil.js?v=2';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=2';
-import { Ekran, sonucYazi } from './ekran.js?v=2';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=2';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=2';
-import { SURELER } from './rakipler.js?v=2';
-import { BASLANGIC, Konum } from './satranc.js?v=2';
-import { pgnKopyala } from './baglanti.js?v=2';
-import { cal } from './ses.js?v=2';
-import { basar } from './basarim.js?v=2';
+import { D, sakla, oyunBul } from './kayit.js?v=3';
+import { T } from './dil.js?v=3';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=3';
+import { Ekran, sonucYazi } from './ekran.js?v=3';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=3';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=3';
+import { SURELER } from './rakipler.js?v=3';
+import { BASLANGIC, Konum } from './satranc.js?v=3';
+import { pgnKopyala } from './baglanti.js?v=3';
+import { cal } from './ses.js?v=3';
+import { basar } from './basarim.js?v=3';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const SONUC = ['mat', 'pat', 'yetersiz', 'tekrar', 'elli', 'terk', 'sure', 'anlasma'];
 
-export default function (ana, { yol, baslik }) {
+/** Odayı kuran tarafın kaydı: süre ve renk son seçilenler */
+function odaKur(kod) {
+  const renk = D.son.renk === 'r' ? (Math.random() < .5 ? 'w' : 'b') : D.son.renk, sure = D.son.sure;
+  D.canli[kod] = { ev: true, kimlik: kodUret(), zaman: Date.now(), oyun: { no: 1, sure, w: null, b: null, evRenk: renk, hamleler: [], kalan: null, sonuc: null } };
+  for (const [k] of Object.entries(D.canli).sort((a, b) => b[1].zaman - a[1].zaman).slice(20)) delete D.canli[k];
+  sakla();
+}
+
+export default function (ana, { yol, sorgu, baslik }) {
   baslik(T('Arkadaşınla oyna', 'Play a friend'));
   if (!kodGecerli(yol[0])) return kurSayfasi(ana);
+  // Arkadaş listesinden çağıran kişi buraya ?ev=1 ile gelir
+  if (sorgu.get('ev')) { if (!D.canli[yol[0]]) odaKur(yol[0]); history.replaceState(null, '', '#/canli/' + yol[0]); }
   return odaSayfasi(ana, yol[0]);
 }
 
@@ -31,10 +41,7 @@ function kurSayfasi(ana) {
   sureBagla(ana);
   $('#cAd', ana).addEventListener('input', e => { D.ad = temizAd(e.target.value); sakla(); });
   $('#olustur', ana).addEventListener('click', () => {
-    const kod = kodUret(), renk = D.son.renk === 'r' ? (Math.random() < .5 ? 'w' : 'b') : D.son.renk, sure = D.son.sure;
-    D.canli[kod] = { ev: true, kimlik: kodUret(), zaman: Date.now(), oyun: { no: 1, sure, w: null, b: null, evRenk: renk, hamleler: [], kalan: null, sonuc: null } };
-    for (const [k] of Object.entries(D.canli).sort((a, b) => b[1].zaman - a[1].zaman).slice(20)) delete D.canli[k];
-    sakla(); location.hash = '#/canli/' + kod;
+    const kod = kodUret(); odaKur(kod); location.hash = '#/canli/' + kod;
   });
 }
 

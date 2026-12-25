@@ -1,0 +1,8 @@
+// Parkurun her zaman geçilebilir olduğunu dener: rotayı gerçek fizikle koşar.  node test/parkur.mjs [parkur sayısı] [metre]
+import { Kosu, Surucu, ADIM } from '../assets/js/motor.js'; import { TUR } from '../assets/js/parkur.js';
+const N = +process.argv[2] || 120, M = +process.argv[3] || 5000; let hata = 0, simit = 0, sure = 0, tokez = 0; const sebep = {}, tur = {};
+for (let t = 1; t <= N; t++) {
+  const k = new Kosu({ tohum: t * 7919, egitim: t % 10 === 0 }), s = new Surucu(k); let son = null; while (k.s < M && !k.bitti) { s.adim(); for (const e of k.adim(ADIM)) { if (e.t === 'carpti' || e.t === 'yakalandi' || e.t === 'sendele') son = e; } }
+  for (const a in k.ist.gec) tur[a] = (tur[a] || 0) + k.ist.gec[a]; simit += k.simit; sure += k.t; tokez += k.ist.tokez; if (k.bitti) { hata++; const a = `${k.bitti} ${son?.o.t}${son?.o.karsi ? ' (karşı)' : ''}`; sebep[a] = (sebep[a] || 0) + 1; if (hata <= 8) console.log(`tohum ${t * 7919}: ${Math.round(k.s)} m, ${a}, şerit ${k.serit} x ${k.x.toFixed(2)} y ${k.y.toFixed(2)} hız ${k.v.toFixed(1)}  rota ${JSON.stringify(k.p.rota.filter(r => Math.abs(r.s - k.s) < 25).map(r => [r.serit, +(r.s - k.s).toFixed(1), r.is || '']))}  nesne ${JSON.stringify(k.p.nesne.filter(o => Math.abs(o.s - k.s) < 16).map(o => [o.t, o.serit, +(o.s - k.s).toFixed(1)]))}`); }
+}
+console.log(`${N} parkur x ${M} m: ${N - hata} geçildi, ${hata} takıldı, sendeleme ${tokez}; ortalama ${Math.round(simit / N)} simit, ${Math.round(sure / N)} sn`, hata ? sebep : ''); console.log('geçilen engeller', tur); const yok = Object.keys(TUR).filter(t => !tur[t]); if (yok.length) console.log('hiç çıkmayan tür:', yok); process.exit(hata || yok.length ? 1 : 0);

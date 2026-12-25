@@ -1,0 +1,8 @@
+// Defter: rekorlar, sayılar ve çıkartmalar.
+import { D, carpan } from './kayit.js?v=2'; import { T, dil } from './dil.js?v=2'; import { simge, cizim, sayi } from './parca.js?v=2'; import { yerles } from './sahnem.js?v=2'; import { CIKARTMA } from './cikartma.js?v=2';
+const ESYA = new Set(['simit', 'miknatis', 'zipzip', 'cift', 'baret', 'marti', 'kitap']);
+export default function (ana, { baslik }) {
+  baslik(T('Defter', 'Logbook')); const I = D.ist, km = m => m >= 1e4 ? `${(m / 1000).toLocaleString(dil() === 'en' ? 'en-GB' : 'tr-TR', { maximumFractionDigits: 1 })} km` : `${sayi(m)} m`, S = [[T('En yüksek puan', 'Best score'), sayi(D.rekor)], [T('En uzun koşu', 'Longest run'), km(D.uzak)], [T('Çarpan', 'Multiplier'), '×' + carpan()], [T('Koşu', 'Runs'), sayi(I.kosu)], [T('Toplam yol', 'Total distance'), km(I.metre)], [T('Toplanan simit', 'Simit collected'), sayi(I.simit)], [T('Kıl payı', 'Close calls'), sayi(I.kilpayi)], [T('Kitaba yakalanma', 'Caught by the book'), sayi(I.yakalandi)]], n = Object.keys(D.cikartma).length;
+  ana.innerHTML = `<section class="levha defter"><h1>${T('Defter', 'Logbook')}</h1><dl class="sayilar cok">${S.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h2>${T('Çıkartmalar', 'Stickers')} <span>${n}/${Object.keys(CIKARTMA).length}</span></h2><ul class="cikartmalar">${Object.entries(CIKARTMA).map(([id, [ad, nasil, s, r]]) => { const v = D.cikartma[id]; return `<li class="${v ? 'var' : ''}" style="--r:${r}"><i>${ESYA.has(s) ? cizim(s) : simge(s, 26)}</i><b>${T(...ad)}</b><small>${T(...nasil)}</small></li>`; }).join('')}</ul></section>`;
+  return yerles({ poz: 'selam', kitap: true });
+}

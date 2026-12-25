@@ -3,7 +3,7 @@
 const AD = 'chessnerd-1';
 const BOS = {
   ad: '', kiyafet: '', dil: '', tema: '', bayramAtla: '',
-  ayar: { ses: true, tahta: 'tema', takim: 'canli', uc: false, nokta: true, koor: true, onsoz: true, hareket: true, nerdy: true, koc: true, bayram: false },
+  ayar: { ses: true, tahta: 'tema', takim: 'canli', uc: false, nokta: true, koor: true, onsoz: true, hareket: true, nerdy: true, koc: true, bayram: false, gezin: true },
   son: { seviye: 2, sure: '10+0', renk: 'r' },
   oyunlar: [], bulmaca: { puan: 800, rd: 200, cozulen: 0, yanlis: 0, gorulen: [], hatali: [], gecmis: [] },
   gunluk: {}, firtina: { en: 0, son: [] }, seri: { en: 0 }, koor: { en: 0 }, ders: {}, basarim: {}, yenilen: {}, canli: {}, girisler: 0,

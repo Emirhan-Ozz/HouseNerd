@@ -1,0 +1,113 @@
+/* Bütün oyunlarda aynı olan parçalar: tema seçici, göz düğmesi, dil, arkadaşlar, davet, yarış çubuğu, sayfada gezen Nerdy.
+   Yalnızca tema değişkenlerini kullanır; oyunun kendi görünümü bu değişkenleri kendi renkleriyle doldurur (oyunun tema.css dosyası). */
+.ek-ik { display: block; flex: none; }
+.ek-arac { display: flex; align-items: center; gap: 4px; }
+.ek-d { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: .88rem; font-weight: 750; cursor: pointer; touch-action: manipulation; transition: background .15s; }
+.ek-d:hover, .ek-d[aria-expanded="true"] { background: color-mix(in srgb, currentColor 15%, transparent); }
+.ek-d:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }
+.ek-d svg { border-radius: 3px; }
+.ek-tema-r { display: block; flex: none; }
+.ek-goz .ek-ik + .ek-ik, .yalniz-tema .ek-goz .ek-ik:first-child { display: none; }
+.yalniz-tema .ek-goz .ek-ik + .ek-ik { display: block; }
+.ek-rozet { position: absolute; right: 1px; top: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #2fbf6b; color: #04240f; font-size: .68rem; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
+.ek-rozet[hidden] { display: none; }
+
+/* ---------- tema listesi ---------- */
+.ek-menu { position: fixed; z-index: 95; width: 384px; max-width: calc(100vw - 20px); max-height: calc(100svh - 90px); overflow: auto; overscroll-behavior: contain; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); font-family: var(--font); animation: ek-ac .18s var(--ease); }
+@keyframes ek-ac { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+.ek-tema { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 9px; border: 0; border-radius: 11px; background: none; color: var(--text); font: inherit; font-size: .95rem; font-weight: 650; line-height: 1.15; text-align: left; cursor: pointer; }
+.ek-tema:hover { background: var(--surface-2); }
+.ek-tema:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -2px; }
+.ek-tema[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.ek-tema.genis { grid-column: 1 / -1; }
+.ek-menu hr { grid-column: 1 / -1; width: 100%; height: 1px; margin: 4px 0; border: 0; background: var(--border); }
+/* Yalnızca tema: göz düğmesi sayfadaki her şeyi gizler; düğmenin kendisi ve tema listesi kalır */
+html.yalniz-tema { overflow: hidden; }
+html.yalniz-tema body > :not(.theme-fx, .ek-menu, .ek-kalir) { visibility: hidden; }
+html.yalniz-tema :is(.ek-goz, .ek-tema-d, dialog[open]) { visibility: visible; }
+html.yalniz-tema .theme-fx { --bar: 0px; }
+.yalniz-tema :is(.ek-goz, .ek-tema-d) { background: color-mix(in srgb, var(--surface) 78%, transparent); color: var(--text); box-shadow: 0 2px 10px rgba(var(--shade), .3), inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); }
+.yalniz-tema .ek-menu { background: color-mix(in srgb, var(--surface) 88%, transparent); }
+
+/* ---------- arkadaşlar ---------- */
+.ek-ark { width: min(560px, calc(100vw - 20px)) !important; max-width: none !important; }
+.ek-kutu { display: grid; gap: 16px; font-family: var(--font); color: var(--text); text-align: left; }
+.ek-kutu h2, .ek-kutu h3, .ek-kutu p { margin: 0; }
+.ek-kutu h2 { padding-right: 40px; }
+.ek-kutu h3 { font-size: 1.02rem; font-weight: 800; }
+.ek-soluk { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.ek-ben { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--surface-2); }
+.ek-ben .nerdy { width: 74px; grid-row: 1 / 3; }
+.ek-alan { display: grid; gap: 5px; font-size: .86rem; font-weight: 700; color: var(--muted); }
+.ek-alan input, .ek-satir input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 13px; border: 0; border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+.ek-satir input { background: var(--surface-2); }
+.ek-alan input:focus-visible, .ek-satir input:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--accent-ink); }
+.ek-satir { display: flex; flex-wrap: wrap; gap: 8px; } .ek-satir input { flex: 1 1 180px; }
+.ek-dug { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 13px; background: var(--surface-2); color: var(--text); font: inherit; font-size: .96rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 0 0 1px var(--border); transition: filter .12s, transform .12s; }
+.ek-dug:hover { filter: brightness(1.06); } .ek-dug:active { transform: translateY(1px); }
+.ek-dug:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.ek-dug.ana { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 70%, #000); }
+.ek-dug.ince { min-height: 40px; padding: 6px 12px; font-size: .88rem; }
+.ek-dug.yuv { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+.ek-dug:disabled { opacity: .5; cursor: default; }
+.ek-liste { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ek-kisi { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 2px 11px; align-items: center; padding: 9px 10px; border-radius: 16px; background: var(--surface-2); }
+.ek-yuz { position: relative; display: grid; place-items: center; width: 54px; height: 54px; } .ek-yuz .nerdy { width: 52px; }
+.ek-yuz::after { content: ""; position: absolute; right: 1px; bottom: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 3px var(--surface-2); opacity: .55; }
+.ek-kisi.acik .ek-yuz::after { background: #2fbf6b; opacity: 1; }
+.ek-kisi b { display: block; font-size: 1.02rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ek-kisi small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.ek-kisi .ek-is { display: flex; gap: 6px; align-items: center; }
+.ek-kisi .ek-cagir { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; }
+.ek-cagir .ek-dug { justify-content: flex-start; padding: 8px 12px; text-align: left; } .ek-cagir small { color: inherit; opacity: .78; font-weight: 600; }
+.ek-cagir img { width: 28px; height: 28px; flex: none; }
+.ek-bos { display: grid; justify-items: center; gap: 6px; padding: 12px 10px; text-align: center; } .ek-bos .nerdy { width: 96px; }
+.ek-skor { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.ek-skor th, .ek-skor td { padding: 7px 4px; border-top: 1px solid var(--border); font-size: .86rem; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ek-skor thead th { border: 0; } .ek-skor th:first-child { width: 27%; text-align: left; } .ek-skor img { display: block; width: 30px; height: 30px; margin: 0 auto; }
+.ek-skor tr.ben { background: color-mix(in srgb, var(--accent) 16%, transparent); } .ek-skor .en { color: var(--accent-ink); font-weight: 850; } .ek-skor td.yok { color: var(--muted); font-weight: 500; }
+.ek-anahtar { display: flex; align-items: center; gap: 11px; font-size: .94rem; font-weight: 650; } .ek-anahtar span { flex: 1; min-width: 0; }
+.ek-anahtar button { position: relative; flex: none; width: 48px; height: 28px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--text) 30%, var(--surface)); cursor: pointer; transition: background .2s; }
+.ek-anahtar button::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); transition: transform .25s var(--spring); }
+.ek-anahtar button::before { content: ""; position: absolute; inset: -8px; }
+.ek-anahtar button[aria-checked="true"] { background: var(--accent); } .ek-anahtar button[aria-checked="true"]::after { transform: translateX(20px); }
+.ek-anahtar button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+
+/* ---------- gelen davet ve selam ---------- */
+.ek-davet { position: fixed; z-index: 96; top: 14px; left: 50%; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; align-items: center; width: min(430px, calc(100vw - 20px)); padding: 12px 16px 14px 12px; border-radius: 22px; background: var(--surface); color: var(--text); font-family: var(--font); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); transform: translateX(-50%); animation: ek-in .4s var(--spring); }
+@keyframes ek-in { from { opacity: 0; transform: translate(-50%, -30px) scale(.94); } }
+.ek-davet .nerdy { width: 62px; } .ek-davet p { margin: 0; font-weight: 700; line-height: 1.35; } .ek-davet .ek-satir { grid-column: 1 / -1; margin-top: 6px; } .ek-davet .ek-satir .ek-dug { flex: 1; }
+
+/* ---------- yarış çubuğu ---------- */
+.ek-yaris { position: fixed; z-index: 60; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2px 12px; align-items: center; width: min(420px, calc(100vw - 20px)); padding: 7px 14px; border-radius: 99px; background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--text); font-family: var(--font); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.ek-yaris > div { display: flex; align-items: center; gap: 8px; min-width: 0; } .ek-yaris > div:last-of-type { flex-direction: row-reverse; text-align: right; }
+.ek-yaris .nerdy { width: 34px; } .ek-yaris b { display: block; font-size: 1.08rem; line-height: 1.1; } .ek-yaris small { display: block; max-width: 100px; color: var(--muted); font-size: .76rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ek-yaris i { font-style: normal; font-size: .8rem; font-weight: 800; color: var(--muted); }
+.ek-yaris .once b { color: var(--accent-ink); }
+.ek-yaris.bitti { border-radius: 24px; padding: 12px 16px; } .ek-yaris p { grid-column: 1 / -1; margin: 4px 0 2px; text-align: center; font-weight: 750; } .ek-yaris .ek-satir { grid-column: 1 / -1; justify-content: center; }
+
+/* ---------- sayfada yaşayan Nerdy ---------- */
+.ek-raf { position: relative; height: 50px; margin: 0; pointer-events: none; }
+.ek-raf > i { position: absolute; inset: 0; clip-path: inset(-90px -20px 0 -20px); }
+.ek-raf .nerdy { position: absolute; left: calc(var(--at, .7) * (100% - 84px)); bottom: -27px; width: 84px; transform: translateY(92px); transition: transform .45s cubic-bezier(.5, 0, .8, .5); pointer-events: auto; }
+.ek-raf.up .nerdy { transform: none; transition: transform .6s var(--spring); }
+.ek-raf .say { z-index: 6; left: auto !important; right: calc(100% - var(--at, .7) * (100% - 84px) + 2px) !important; bottom: auto !important; top: -2px !important; width: max-content; max-width: min(240px, calc(var(--at, .7) * (100% - 84px) - 8px)) !important; transform-origin: 100% 0; }
+.ek-raf .say::after { display: none; }
+.ek-yol { position: relative; width: 100%; height: 64px; margin-top: 20px; pointer-events: none; }
+.ek-gezer { position: absolute !important; left: 8px; bottom: 0; z-index: 1; width: 66px !important; pointer-events: auto; }
+.ek-gezer .say { left: 50% !important; right: auto !important; translate: -50% 0; bottom: calc(100% + 12px) !important; top: auto !important; width: max-content; transform-origin: 50% 100%; }
+.ek-gezer .say::after { left: 50% !important; right: auto !important; translate: -50% 0; }
+html.yalniz-tema :is(.ek-raf, .ek-yol) { visibility: hidden; }
+
+@media (max-width: 600px) {
+    .ek-menu { left: 10px !important; right: 10px !important; width: auto; } .ek-tema { font-size: .9rem; gap: 8px; padding: 5px 6px; }
+    .ek-raf .nerdy { width: 78px; bottom: -25px; left: calc(var(--at, .7) * (100% - 78px)); } .ek-raf { height: 46px; } .ek-gezer { width: 56px !important; }
+    .ek-arac { gap: 0; } .ek-kisi { grid-template-columns: 48px minmax(0, 1fr); } .ek-yuz { width: 48px; height: 48px; } .ek-yuz .nerdy { width: 46px; } .ek-kisi .ek-is { grid-column: 1 / -1; } .ek-kisi .ek-is .ek-dug:not(.yuv) { flex: 1; }
+    .ek-skor th, .ek-skor td { font-size: .78rem; padding: 7px 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .ek-menu, .ek-davet { animation: none; } .ek-raf .nerdy { transition: none; } }
+
+/* Konuşma balonu: oyun kendi .say stilini vermediyse bu geçerlidir (:where, özgüllüğü sıfır) */
+:where(.nerdy) { position: relative; display: block; }
+:where(.nerdy, .ek-raf) > :where(.say) { position: absolute; z-index: 9; left: 62%; bottom: calc(100% - 6px); width: max-content; max-width: 200px; padding: 9px 14px; border-radius: 18px 18px 18px 4px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); font: 700 .92rem/1.25 var(--font); text-align: left; white-space: normal; opacity: 0; transform: scale(.6); transform-origin: 0 100%; pointer-events: none; transition: opacity .18s, transform .3s var(--spring); }
+:where(.nerdy, .ek-raf) > :where(.say.show) { opacity: 1; transform: none; }
