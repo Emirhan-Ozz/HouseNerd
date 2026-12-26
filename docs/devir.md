@@ -16,6 +16,10 @@
 
 **ChessNerd tema kontrolü:** 390 × 844 ve 1440 × 900 boyutlarında ana ekran, maç ve yalnız desen görüntüleri incelendi. Görüntüler yerelde `.ekip/chess-tema-*.png` altında. `oyunlar/ortak/test/kontrast.js` iki temayı dokuz sayfada, maçta ve ayarlarda 4,5 eşiğiyle taradı. Betik tahta koordinatlarında sayfa zeminini, analiz çubuğunda ise açık renkli dolgu yerine alttaki koyu zemini ölçtüğü için bu öğeleri düşük raporladı. Temaya uygun tahtada koordinatlar gerçek kare renkleriyle ve yansımanın en güçlü olduğu değerlerle ölçüldü. En düşük oran Klasik'te 4,71:1, Koyu Klasik'te 4,77:1. `node kontrol.mjs chessnerd` 16 sayfa açılışı ve üç birim test dosyasıyla 20,4 saniyede sıfır sorun bildirdi. Bekçi sıradaki görevi seçebilir.
 
+**Dört oyunda klasik desenler:** Tamamlandı. Klasik ve Koyu Klasik temalarında CandyNerd şeker, NoWorryNerd deniz kabuğu ve palmiye, BallNerd bilardo topu ve tebeşir, TennisNerd tenis topu ve raket kullanıyor. Beşinci olarak ChessNerd'in mevcut taş deseni de ortak `--klasik-desen` değişkenine bağlandı. SVG yolları `oyunlar/ortak/css/temalar.css` dosyasına göre çözülür. Ortak paket ve ilgili oyunların önbellek sürümleri güncellendi.
+
+**Desen kontrolü:** Yükseltilmiş oturumda `node kontrol.mjs` 138 sayfa açılışını ve 20 birim test dosyasını 85,8 saniyede sıfır sorunla kontrol etti. Denetim dokuz oyunda `fx-letters.svg` isteklerini hata sayıyor ve klasik temaları kullanan beş oyunda iki temanın da kendi SVG'sini yüklediğini doğruluyor. Geçici CandyNerd denemesinde eski desen isteğini telefon ve masaüstünde yakaladı ve 1 döndü. Dört oyunun ana ekranında `ortak/test/kontrast.js` çıktısı eski desenle aynı kaldı. Ortak zemin renkleri üzerinde desenin en yoğun noktası hesaba katıldığında metin, ikincil metin ve vurgu rengi için en düşük oranlar sırasıyla temalara göre 4,62:1 ve 6,03:1. Bekçi sıradaki görevi seçebilir.
+
 **Başlangıç durumu (27.12.2026):** Oyunların ve ortak paketin 17 birim testi geçiyor. Tarayıcı kontrolü henüz yok.
 
 **Bekleyen onay:** `main`'e birleştirme ve canlı veritabanına SQL uygulama. İkisi de gece yapılmaz; `docs/emirhan.md`.

@@ -109,3 +109,4 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 27.12.2026: Tur süresi 90 dakika. Kontrol komutu bekçide en çok 10 dakika sürebilir; hedef 2 dakikanın altı.
 - 27.12.2026: Kontrol, istenenlere ek olarak oyunların birim testlerini de çalıştırır (hepsi birkaç saniye).
 - 27.12.2026: `three.js` (MIT) CDN yerine repodan yüklenecek; CDN'e ulaşılamayınca FightNerd ve TennisNerd hiç açılmıyor.
+- 27.12.2026: Klasik temaların deseni ortak CSS'teki `--klasik-desen` değişkeninden gelir. SVG yolu ortak CSS dosyasına göre yazılır. ChessNerd mevcut taş desenini aynı değişkene bağlar.

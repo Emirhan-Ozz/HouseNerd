@@ -1,7 +1,7 @@
 // Bir Zar Daha: iki zar at, topla, istediğin yerde dur. Tek "1" turu yakar, çift "1" her şeyi. Önce 100 yapan alır.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, gozluk } from '../cizgi.js?v=5';
-import { esya, ESYA, parca } from '../esya.js?v=5';
-import { afis, tahta, dugmeCiz, icinde } from '../sahneler.js?v=5';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, gozluk } from '../cizgi.js?v=6';
+import { esya, ESYA, parca } from '../esya.js?v=6';
+import { afis, tahta, dugmeCiz, icinde } from '../sahneler.js?v=6';
 const N = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, MY = dik ? ust + (H - ust) * .47 : ust + (H - ust) * .46, HDF = 100; let p = [0, 0], tur = 0, sira = 0, zar = [{ v: 5, x: cx - 60, y: MY, r: -.2 }, { v: 3, x: cx + 60, y: MY + 6, r: .25 }], don = 0, hal = 'giris', el = 0, soz = '', sozT = 0, atis = 0, basili = null, enTur = 0, yanan = 0, papH = 0; const BW = dik ? (W - 60) / 2 : 250, BH = 78, BY = H - (dik ? 118 : 100), d1 = [cx - BW - 10, BY], d2 = [cx + 10, BY];

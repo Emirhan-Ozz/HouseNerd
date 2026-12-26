@@ -1,7 +1,7 @@
 // Kafadan: bakkal kasasının başındasın, hesap makinesi bozuk. Doğru cevap süre kazandırır.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE } from '../cizgi.js?v=5';
-import { esya } from '../esya.js?v=5';
-import { tahta, icinde } from '../sahneler.js?v=5';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE } from '../cizgi.js?v=6';
+import { esya } from '../esya.js?v=6';
+import { tahta, icinde } from '../sahneler.js?v=6';
 const SURE = 40, MAL = ['elma', 'limon', 'muz', 'cilek', 'portakal', 'karpuz', 'ananas', 'hindistan', 'dondurma', 'kiraz'], DR = ['#ff6b4a', '#12a59b', '#f5a01c', '#7a5cd6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2; let kalan = SURE, s = null, no = 0, dogru = 0, seri = 0, enSeri = 0, son = null, kilit = 0, ilk = true, usta = 0; const PW = Math.min(W - 40, 720), PH = dik ? H * .36 : (H - ust) * .5, PY = ust + 8, DG = 14, DW = dik ? (W - 40 - DG) / 2 : (Math.min(W - 40, 980) - DG * 3) / 4, DH = dik ? Math.min(150, (H - PY - PH - 90) / 2) : Math.min(150, H - PY - PH - 74), dy0 = PY + PH + (dik ? 50 : 42), dug = i => (dik ? [20 + (i % 2) * (DW + DG), dy0 + Math.floor(i / 2) * (DH + DG)] : [cx - Math.min(W - 40, 980) / 2 + i * (DW + DG), dy0]);

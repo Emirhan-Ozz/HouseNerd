@@ -168,10 +168,11 @@ html:not(.kendi) { background: var(--bg-bottom); color: var(--text); scrollbar-c
 html:not(.kendi) body { position: relative; isolation: isolate; background: linear-gradient(var(--bg-top), var(--bg) min(46vh, 520px), var(--bg-bottom)); }
 .theme-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .kendi .theme-fx { display: none; }
-/* Klasik temalarda sayfaya soluk harfler serpilir */
-[data-theme^="classic"] body::before {
+/* Klasik temalarda her oyun kendi soluk desenini verir; URL bu dosyaya göre çözülür. */
+:is([data-theme="classic"], [data-theme="classic-dark"]) body::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .055; background: var(--text);
-    -webkit-mask: url("../img/fx-letters.svg?v=8") center top / 720px; mask: url("../img/fx-letters.svg?v=8") center top / 720px;
+    -webkit-mask: var(--klasik-desen, linear-gradient(transparent, transparent)) center top / 480px 396px repeat;
+    mask: var(--klasik-desen, linear-gradient(transparent, transparent)) center top / 480px 396px repeat;
 }
 /* Oyunlardaki "Az hareket" ayarı manzarayı da durdurur */
 .sakin body::before, .sakin body::after, .sakin .theme-fx::before, .sakin .theme-fx::after, .sakin .theme-fx i, .sakin .theme-fx i::before { animation: none !important; }

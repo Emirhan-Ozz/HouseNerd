@@ -1,5 +1,6 @@
 /* ChessNerd'e özgü görünüm. Ortak tema renkleri klasik satranç paletleriyle genişletilir. */
 :root { --font: Rubik, ui-rounded, "Segoe UI", system-ui, sans-serif; --acik: #f0ead6; --koyu: #7fae6a; --son: 255, 214, 64; --bas: 700; }
+:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=8"); }
 [data-theme="classic"] {
   --bg-top: #f6ecda; --bg: #efe1cb; --bg-bottom: #e6d4b9;
   --surface: #fff9ee; --surface-2: #f4e8d6; --text: #2e231b; --muted: #665144; --border: #d9c4a8;
@@ -19,8 +20,6 @@
 [data-theme="classic"] body::before, [data-theme="classic-dark"] body::before {
   opacity: .15;
   background: var(--desen-renk);
-  -webkit-mask: url("../img/tas-deseni.svg?v=7") center top / 480px 396px repeat;
-  mask: url("../img/tas-deseni.svg?v=7") center top / 480px 396px repeat;
 }
 [data-theme="aqua"] { --acik: #d4f0fb; --koyu: #2b8fc2; }
 [data-theme="neon"] { --acik: #cfc2ff; --koyu: #6a3fd0; --son: 0, 255, 213; }

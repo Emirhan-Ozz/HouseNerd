@@ -1,6 +1,6 @@
 // BlockNerd'in iskeleti: üst menü, ayarlar, konuşma balonu, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D sahne hep aynıdır.
 import { D, sakla, hepsiniSil, yildizTop, siradaki, bugun } from './kayit.js?v=4'; import { T, dil } from './dil.js?v=4'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=4'; import { ses, sesHazirla, sesDunya, muzik } from './ses.js?v=4'; import { oda, odaAc, kaliteKur } from './oda.js?v=4'; import { DUNYA, RENK } from './dunya-ad.js?v=4'; import { BOLUMLER } from './bolumler.js?v=4'; import { ROZET, rozetBak } from './rozet.js?v=4';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=8';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=9';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=4'), album: () => import('./sayfa-album.js?v=4'), sonsuz: () => import('./sayfa-sonsuz.js?v=4'), gunluk: () => import('./sayfa-gunluk.js?v=4'), skorlar: () => import('./sayfa-skorlar.js?v=4'), oyna: () => import('./sayfa-oyun.js?v=4'), yaris: () => import('./sayfa-oyun.js?v=4') };
 /** Arkadaşlar ortak pakettendir; Günün Tahtası'nın puanı listelerinde görünür */

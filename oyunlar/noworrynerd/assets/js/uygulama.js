@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, bugun, gunBitti } from './kayit.js?v=5';
-import { T, dil } from './dil.js?v=5';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=5';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=8';
-import { ses } from './ses.js?v=5';
+import { D, sakla, hepsiniSil, bugun, gunBitti } from './kayit.js?v=6';
+import { T, dil } from './dil.js?v=6';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=6';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=9';
+import { ses } from './ses.js?v=6';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=5'), oyunlar: () => import('./sayfa-liste.js?v=5'), oyna: () => import('./sayfa-oyun.js?v=5'), yaris: () => import('./sayfa-oyun.js?v=5'), gunluk: () => import('./sayfa-gunluk.js?v=5'), defter: () => import('./sayfa-defter.js?v=5') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=6'), oyunlar: () => import('./sayfa-liste.js?v=6'), oyna: () => import('./sayfa-oyun.js?v=6'), yaris: () => import('./sayfa-oyun.js?v=6'), gunluk: () => import('./sayfa-gunluk.js?v=6'), defter: () => import('./sayfa-defter.js?v=6') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({

@@ -1,6 +1,6 @@
 // FightNerd'in iskeleti: üst bant, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
 import { D, sakla, hepsiniSil, alinir, bugun } from './kayit.js?v=5'; import { T, dil } from './dil.js?v=5'; import { $, $$, simge, canlandir, pencere, sor, sayi, bildir, kopyala, azHareket } from './parca.js?v=5'; import { ses, sesHazirla, muzik } from './ses.js?v=5'; import { oda, kaliteKur, ayarKur } from './oda.js?v=5'; import { ROZET, rozetBak } from './rozet.js?v=5';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=8';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=9';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=5'), masa: () => import('./sayfa-masa.js?v=5'), kalemlik: () => import('./sayfa-kalemlik.js?v=5'), kotuler: () => import('./sayfa-kotuler.js?v=5'), gunluk: () => import('./sayfa-gunluk.js?v=5'), skorlar: () => import('./sayfa-skorlar.js?v=5'), oyna: () => import('./sayfa-oyun.js?v=5'), yaris: () => import('./sayfa-oyun.js?v=5') };
 /** Arkadaşlar ortak pakettendir; günün sayısında ulaşılan sayfa listelerinde görünür */

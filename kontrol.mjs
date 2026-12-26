@@ -11,6 +11,13 @@ import { fileURLToPath } from 'node:url';
 const kok = await realpath(dirname(fileURLToPath(import.meta.url)));
 const oyunlar = (await readdir(join(kok, 'oyunlar'), { withFileTypes: true }))
   .filter(d => d.isDirectory() && d.name.endsWith('nerd')).map(d => d.name).sort();
+const klasikDesenler = {
+  ballnerd: 'bilardo-deseni.svg',
+  candynerd: 'seker-deseni.svg',
+  chessnerd: 'tas-deseni.svg',
+  noworrynerd: 'tatil-deseni.svg',
+  tennisnerd: 'tenis-deseni.svg',
+};
 const [secim, ...fazla] = process.argv.slice(2);
 if (fazla.length || (secim && !oyunlar.includes(secim))) {
   console.error(`Kullanım: node kontrol.mjs [${oyunlar.join('|')}]`);
@@ -232,6 +239,8 @@ async function tara(cdp, origin, is) {
   let yer = `${oyun || 'portal'} ${telefon ? 'telefon' : 'masaüstü'}`;
   const oturumlar = new Set();
   const istekler = new Map();
+  const yuklenenDesenler = new Set();
+  const desenYolu = klasikDesenler[oyun] && `/oyunlar/${oyun}/assets/img/${klasikDesenler[oyun]}`;
   let hareket = 0;
   try {
     const { targetId } = await cdp.gonder('Target.createTarget', { url: 'about:blank', browserContextId });
@@ -247,11 +256,17 @@ async function tara(cdp, origin, is) {
           const konum = p.stackTrace?.callFrames?.[0];
           const mesaj = p.args.map(a => a.description ?? a.value ?? a.type).join(' ');
           bildir(yer, `console.error · ${mesaj}${konum?.url ? ` (${konum.url}:${konum.lineNumber + 1})` : ''}`);
-        } else if (ad === 'Network.requestWillBeSent' && p.request.url.startsWith(origin + '/')) {
-          istekler.set(id + ':' + p.requestId, { yer, url: p.request.url });
-          hareket = performance.now();
-        } else if (ad === 'Network.responseReceived' && p.response.url.startsWith(origin + '/') && p.response.status >= 400) {
-          bildir(istekler.get(id + ':' + p.requestId)?.yer ?? yer, `yerel HTTP ${p.response.status} · ${p.response.url}`);
+        } else if (ad === 'Network.requestWillBeSent') {
+          const { url } = p.request;
+          if (oyun && /\/fx-letters\.svg(?:[?#]|$)/i.test(url)) bildir(yer, `eski harf deseni istendi · ${url}`);
+          if (url.startsWith(origin + '/')) {
+            istekler.set(id + ':' + p.requestId, { yer, url });
+            hareket = performance.now();
+          }
+        } else if (ad === 'Network.responseReceived' && p.response.url.startsWith(origin + '/')) {
+          const { status, url } = p.response;
+          if (status >= 400) bildir(istekler.get(id + ':' + p.requestId)?.yer ?? yer, `yerel HTTP ${status} · ${url}`);
+          if (status < 400 && new URL(url).pathname === desenYolu) yuklenenDesenler.add(url);
         } else if (ad === 'Network.loadingFinished' || ad === 'Network.loadingFailed') {
           const istek = istekler.get(id + ':' + p.requestId);
           if (istek) {
@@ -379,6 +394,38 @@ async function tara(cdp, origin, is) {
       }
       oncekiHazir = hazir;
       if (!hazir) bildir(yer, 'sayfa süresinde çizilmedi');
+      if (i === 0 && hazir && desenYolu) {
+        const sonuc = await komut('Runtime.evaluate', {
+          expression: `(async () => {
+            const kok = document.documentElement;
+            const eski = kok.dataset.theme;
+            const kendi = kok.classList.contains('kendi');
+            const desenler = {};
+            try {
+              kok.classList.remove('kendi');
+              for (const tema of ['classic', 'classic-dark']) {
+                kok.dataset.theme = tema;
+                await new Promise(requestAnimationFrame);
+                await new Promise(requestAnimationFrame);
+                const stil = getComputedStyle(document.body, '::before');
+                desenler[tema] = stil.maskImage.match(/^url\\("([^"]+)"\\)$/)?.[1] ?? stil.maskImage;
+              }
+            } finally {
+              kok.dataset.theme = eski;
+              kok.classList.toggle('kendi', kendi);
+            }
+            return desenler;
+          })()`,
+          awaitPromise: true, returnByValue: true,
+        });
+        if (sonuc.exceptionDetails) throw new Error('klasik tema desenleri ölçülemedi');
+        await olc('true', 2000);
+        for (const [tema, url] of Object.entries(sonuc.result.value)) {
+          if (!yuklenenDesenler.has(url)) {
+            bildir(`${yer} · ${tema}`, `oyunun klasik desen dosyası yüklenmedi · ${url}`);
+          }
+        }
+      }
       if (telefon && hazir) {
         const { result } = await komut('Runtime.evaluate', { expression: `(${duzenOlc})()`, returnByValue: true });
         const { genislik, tasan, ornekler } = result.value;
