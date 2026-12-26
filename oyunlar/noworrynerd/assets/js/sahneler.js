@@ -1,5 +1,5 @@
 // Oyunların arka planları: eski tatil afişleri gibi düz renkli, güneş halkalı, şeritli deniz.
-import { PI2, dai, eli, kut, cok, cz, gec, yer, bulut, koyu, acik } from './cizgi.js?v=4';
+import { PI2, dai, eli, kut, cok, cz, gec, yer, bulut, koyu, acik } from './cizgi.js?v=5';
 export function isinlar(x, a, b, r, renk, n = 16, d = 0) { x.fillStyle = renk; x.beginPath(); for (let i = 0; i < n; i++) { const z = d + i * PI2 / n; x.moveTo(a, b); x.arc(a, b, r, z, z + Math.PI / n); x.closePath(); } x.fill(); }
 export function gunesHalka(x, a, b, r, l = ['#ffb25a', '#ffc65c', '#ffdc7a', '#fff0b0']) { l.forEach((c, i) => dai(x, a, b, r * (1 - i * .2), c)); }
 export function dalga(x, W, y, h, renk, genlik = 7, boy = 56, kay = 0) { x.fillStyle = renk; x.beginPath(); x.moveTo(0, y + h); x.lineTo(0, y); for (let i = -kay; i < W + boy; i += boy) x.quadraticCurveTo(i + boy / 2, y - genlik, i + boy, y); x.lineTo(W, y + h); x.fill(); }

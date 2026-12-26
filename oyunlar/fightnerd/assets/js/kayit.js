@@ -1,5 +1,5 @@
 // Oyuncunun kaydı yalnızca bu tarayıcıda durur (localStorage, "fightnerd-1"). Öteki Nerd sitelerinin kayıtlarına dokunmaz.
-import { MASA, MASALAR } from './masa.js?v=4'; import { SILAH, SILAHLAR } from './silahlar.js?v=4'; import { KUTUK } from './dusmanlar.js?v=4';
+import { MASA, MASALAR } from './masa.js?v=5'; import { SILAH, SILAHLAR } from './silahlar.js?v=5'; import { KUTUK } from './dusmanlar.js?v=5';
 const ANAHTAR = 'fightnerd-1';
 const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
 /** masa: { can: 2 } · olen: { yazim: 14 } yenilen düşmanlar · dost: { word: 3 } konuklardan alınan güçler · skor: en iyi on koşu [{ n, p, s, k, w, t }] · gun: { '2026-12-25': { n, p, d } } · yarim: yarım kalan koşu */

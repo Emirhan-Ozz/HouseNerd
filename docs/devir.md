@@ -10,6 +10,8 @@
 
 **Three.js görevi:** Tamamlandı. MIT lisanslı yerel Three.js 0.180.0 dosyaları ve importmap'ler doğrulandı. TennisNerd'e yerel `modulepreload` eklendi, README güncellendi. TennisNerd iki ortak WebGL modülünü, FightNerd efektlerle birlikte on modülü kullanıyor. `node kontrol.mjs`, jsDelivr engelliyken masaüstü ve telefon görünümünde FightNerd'de yeni koşuyu ve TennisNerd'de bilgisayara karşı maçı başlattı. Yükseltilmiş oturumdaki tam kontrol 138 sayfa açılışı ve 20 birim test dosyasıyla 128,0 saniyede 0 döndü. Sıradaki görevi bekçi seçebilir.
 
+**HouseNerd dönüş düğmesi:** Tamamlandı. Ortak CSS düğmenin menüde kapladığı alanı koruyarak geniş sol boşluklarda düğmeyi ekran kenarına yaklaştırıyor. RunNerd ana sayfasındaki esnek boşluk artık düğmeden sonra geliyor. RunNerd'in marka ve araç konumları önceki düzenle tarayıcıda karşılaştırıldı. WordNerd'in `.ek-ev.wn` kuralları korundu ve düğme yeni konum kuralının dışında tutuldu. `kontrol.mjs`, dokuz oyunun menüsü görünen sayfalarında 390, 768, 1440 ve 1920 px genişlikte sol kenar için 0–24 px sınırını ve menü öğeleriyle çakışmayı denetliyor. Düzeltme öncesi kontrol altı oyunda 75 kenar ihlali yakaladı. Paket ve oyun sürümleri güncellendikten sonra yükseltilmiş oturumdaki `node kontrol.mjs` 138 sayfa açılışını ve 20 birim test dosyasını 82,7 saniyede sorunsuz tamamladı. Bekçi sıradaki görevi seçebilir.
+
 **Başlangıç durumu (27.12.2026):** Oyunların ve ortak paketin 17 birim testi geçiyor. Tarayıcı kontrolü henüz yok.
 
 **Bekleyen onay:** `main`'e birleştirme ve canlı veritabanına SQL uygulama. İkisi de gece yapılmaz; `docs/emirhan.md`.

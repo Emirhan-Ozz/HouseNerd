@@ -1,6 +1,6 @@
 // Pıt Pıt: balonlu naylon. Parmağını gezdir, hepsini patlat, naylon değişsin. Dikenlilere dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=4';
-import { esya } from '../esya.js?v=4';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=5';
+import { esya } from '../esya.js?v=5';
 const SURE = 45, FON = [['#7fd3e6', '#5cbdd6', '#c7f1fa'], ['#ff9fb2', '#f0809a', '#ffd8e0'], ['#a6dd8f', '#84c86c', '#dcf6cf'], ['#c4aef5', '#a48ce6', '#e9defd'], ['#ffc37a', '#f5a850', '#ffe6c4']], ICI = ['yelken', 'papagan', 'hindistan', 'ananas', 'fener', 'balik', 'semsiye', 'yildizi', 'dondurma', 'capa'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, R = dik ? 33 : 29, DX = R * 2.16, DY = R * 1.9, kolon = Math.floor((W - 60) / DX - .5), satir = Math.floor((H - ust - 50) / DY), X0 = (W - (kolon + .5) * DX) / 2 + DX / 2, Y0 = ust + 14 + (H - ust - 26 - satir * DY) / 2 + DY / 2;

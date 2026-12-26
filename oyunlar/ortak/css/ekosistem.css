@@ -8,6 +8,8 @@
 .ek-d svg { border-radius: 3px; }
 /* HouseNerd'e dönüş düğmesi (js/ev.js) */
 .ek-ev { flex: none; text-decoration: none; color: inherit; background: color-mix(in srgb, currentColor 13%, transparent); } .ek-ev svg { flex: none; border-radius: 0; } .ek-ev span { display: none; }
+/* Düğmenin menüde kapladığı yeri koru, geniş sol boşluklarda düğmeyi kenara yaklaştır. */
+.ek-ev:not(.wn) { position: relative; left: min(0px, calc(20px - var(--ek-ev-kenar, 20px))); }
 @media (min-width: 1300px) { .ek-ev.ek-ev { width: auto; display: inline-flex; align-items: center; gap: 8px; padding-inline: 11px 13px; font-weight: 750; font-size: .92rem; } .ek-ev span { display: inline; } }
 /* ara genişlikte (yan telefon, tablet) önce dil düğmesi, sonra adın yazısı gider; dil bu oyunların ayarlarında da vardır (ChessNerd'de yoktur, orada düğme hep durur) */
 @media (min-width: 761px) and (max-width: 1180px) { .ek-ev ~ .ek-arac .ek-dil { display: none; } }

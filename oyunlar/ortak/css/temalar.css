@@ -171,7 +171,7 @@ html:not(.kendi) body { position: relative; isolation: isolate; background: line
 /* Klasik temalarda sayfaya soluk harfler serpilir */
 [data-theme^="classic"] body::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .055; background: var(--text);
-    -webkit-mask: url("../img/fx-letters.svg?v=7") center top / 720px; mask: url("../img/fx-letters.svg?v=7") center top / 720px;
+    -webkit-mask: url("../img/fx-letters.svg?v=8") center top / 720px; mask: url("../img/fx-letters.svg?v=8") center top / 720px;
 }
 /* Oyunlardaki "Az hareket" ayarı manzarayı da durdurur */
 .sakin body::before, .sakin body::after, .sakin .theme-fx::before, .sakin .theme-fx::after, .sakin .theme-fx i, .sakin .theme-fx i::before { animation: none !important; }

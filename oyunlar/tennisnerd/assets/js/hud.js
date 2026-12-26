@@ -1,5 +1,5 @@
 // Maç ekranı: televizyondaki gibi tabela, büyük çağrılar (AS! OUT!), vuruş notu, süper topu, hız radarı.
-import { T } from './dil.js?v=3'; import { $, esc, simge, dokunmatik } from './parca.js?v=3';
+import { T } from './dil.js?v=4'; import { $, esc, simge, dokunmatik } from './parca.js?v=4';
 const TUR = [['kes', 'Kesik', 'Slice', 'K'], ['lob', 'Lob', 'Lob', 'L'], ['kisa', 'Kısa', 'Drop', 'I']];
 export const KAL = { mukemmel: ['Mükemmel!', 'Perfect!'], iyi: ['İyi', 'Good'], erken: ['Erken', 'Early'], gec: ['Geç', 'Late'], uzak: ['Uzaktan', 'Stretched'], dal: ['Daldı!', 'Dive!'] };
 export class Hud {

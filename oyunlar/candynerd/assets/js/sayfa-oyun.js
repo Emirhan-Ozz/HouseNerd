@@ -1,16 +1,16 @@
 // Oyun ekranı. Üç kip: bölüm (#/oyna/12), Günün Tepsisi (#/gunluk), Telaş (#/telas). Arkadaşla yarış da Telaş'tır (#/telas/<kod>): kod ikisine aynı tepsiyi verir. Kural motor.js'te, görüntü sahne.js'te.
-import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=5';
-import { Sahne, katSeker } from './sahne.js?v=5';
-import { BOLUMLER } from './bolumler.js?v=5';
-import { D, sakla, bugun, gunSeri } from './kayit.js?v=5';
-import { T } from './dil.js?v=5';
-import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=5';
-import { seker, adi } from './sekerler.js?v=5';
-import { cal } from './ses.js?v=5';
-import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=5';
-import { hedefAd } from './sayfa-harita.js?v=5';
-import { basarimBak } from './basarim.js?v=5';
-import { ayarlar, eko } from './uygulama.js?v=5';
+import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=6';
+import { Sahne, katSeker } from './sahne.js?v=6';
+import { BOLUMLER } from './bolumler.js?v=6';
+import { D, sakla, bugun, gunSeri } from './kayit.js?v=6';
+import { T } from './dil.js?v=6';
+import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=6';
+import { seker, adi } from './sekerler.js?v=6';
+import { cal } from './ses.js?v=6';
+import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=6';
+import { hedefAd } from './sayfa-harita.js?v=6';
+import { basarimBak } from './basarim.js?v=6';
+import { ayarlar, eko } from './uygulama.js?v=6';
 
 const OZ = { [YATAY]: 'oklava', [DIKEY]: 'oklava', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi' };
 const SOZ = () => [T('Tatlı!', 'Sweet!'), T('Nefis!', 'Yummy!'), T('Enfes!', 'Delicious!'), T('Şahane!', 'Superb!'), T('Şeker gibi!', 'Sugar rush!'), T('Dahiyane!', 'Genius!')];
@@ -107,7 +107,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     const p = pencere(`<div class="son-nerdy">${nerdy(son ? 'dance' : y === 3 ? 'cheer' : 'clap')}</div><h2>${son ? T('Pastanın tepesindesin!', 'You reached the top of the cake!') : katBitti ? T(`${katAd(kat)} tamam!`, `${katAd(kat)} done!`) : T(`Bölüm ${n} tamam`, `Level ${n} complete`)}</h2>
       <div class="son-yildiz">${[1, 2, 3].map(i => `<span class="${i <= y ? 'dolu' : ''}" style="--i:${i}">${seker(i <= y ? 'yildiz' : 'yildizBos')}</span>`).join('')}</div><p class="son-puan"><b>${sayi(m.puan)}</b> ${T('puan', 'points')}${rekor ? ` <em>${T('Yeni rekor', 'New best')}</em>` : ''}</p>
       <p class="son-alt">${y < 3 ? T(`${y + 1}. yıldıza ${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} puan kaldı.`, `${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} points short of star ${y + 1}.`) : kalan ? T(`${kalan} hamle artırdın.`, `${kalan} moves to spare.`) : T('Tam zamanında!', 'Just in time!')}</p>
-      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=5)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
+      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=6)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
       <div class="son-dug">${son ? `<button type="button" class="ambalaj kucuk" data-kapat="harita" autofocus><span>${T('Pastaya bak', 'See the cake')}</span></button>` : `<button type="button" class="ambalaj kucuk" data-kapat="sonraki" autofocus><span>${T(`Bölüm ${n + 1}`, `Level ${n + 1}`)}</span></button>`}<div><button type="button" class="dug" data-kapat="tekrar">${simge('refresh', 16)}${T('Tekrar', 'Replay')}</button><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Bölüm tamam', 'Level complete'), kilit: true });
     for (let i = 1; i <= y; i++) setTimeout(() => cal('yildiz', i - 1), 250 + i * 260); if (Object.keys(kutu).length) setTimeout(() => cal('kutu'), 1500); basarimBak(); const v = await p.soz; if (kapandi) return; if (v === 'sonraki') git('oyna/' + (n + 1)); else if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }

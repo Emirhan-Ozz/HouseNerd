@@ -8,7 +8,7 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 .ic { max-width: 1360px; margin: 0 auto; padding: 0 var(--kenar) 60px; }
 
 /* ---------- üst menü ---------- */
-.menu { position: relative; z-index: 5; color: var(--krem); } .menu-ic { max-width: 1360px; margin: 0 auto; padding: 14px var(--kenar); display: flex; align-items: center; gap: 18px; }
+.menu { position: relative; z-index: 5; color: var(--krem); } .menu-ic { --menu-en: 1360px; --ek-ev-kenar: calc(var(--kenar) + max(0px, (100vw - var(--menu-en)) / 2)); max-width: var(--menu-en); margin: 0 auto; padding: 14px var(--kenar); display: flex; align-items: center; gap: 18px; }
 .marka { font: 400 25px/1 var(--baslik); text-decoration: none; letter-spacing: .01em; } .marka i { font-style: inherit; color: #ffe27a; } .menu nav { margin-left: auto; display: flex; gap: 4px; }
 .menu nav a { text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 99px; transition: background .15s; } .menu nav a:hover { background: #ffffff26; } .menu nav a[aria-current] { background: var(--krem); color: var(--laci); }
 .yuv { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--krem); color: var(--laci); font-weight: 800; font-size: 22px; line-height: 1; box-shadow: 0 4px 0 #14304a40; transition: transform .1s, box-shadow .1s; text-decoration: none; } .yuv:active { transform: translateY(3px); box-shadow: 0 1px 0 #14304a40; }

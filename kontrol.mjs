@@ -198,6 +198,32 @@ function duzenOlc() {
   return { genislik, tasan, ornekler };
 }
 
+function evDugmesiOlc(genislik) {
+  if (!matchMedia(`(width: ${genislik}px)`).matches) return ['istenen ekran genişliği uygulanmadı'];
+  const menu = document.querySelector('header:is(.menu, .topbar, .tente)');
+  if (!menu) return ['üst menü bulunamadı'];
+  const gorunur = e => e?.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  if (!gorunur(menu)) return [];
+
+  const dugme = menu.querySelector('.ek-ev');
+  if (!gorunur(dugme)) return ['HouseNerd düğmesi görünmüyor'];
+  const kutu = dugme.getBoundingClientRect();
+  const hatalar = [];
+  if (!kutu.width || !kutu.height || kutu.left < 0 || kutu.left > 24) {
+    hatalar.push(`HouseNerd düğmesinin sol kenarı ${kutu.left.toFixed(2)} px (beklenen 0–24 px)`);
+  }
+  for (const oge of menu.querySelectorAll('.marka, .brand, nav, .nav, .tools, .ek-arac, .kese, a, button')) {
+    if (oge === dugme || dugme.contains(oge) || oge.contains(dugme) || !gorunur(oge)) continue;
+    const diger = oge.getBoundingClientRect();
+    const yatay = Math.min(kutu.right, diger.right) - Math.max(kutu.left, diger.left);
+    const dikey = Math.min(kutu.bottom, diger.bottom) - Math.max(kutu.top, diger.top);
+    if (yatay > 0 && dikey > 0) {
+      hatalar.push(`HouseNerd düğmesi üst üste biniyor · ${oge.getAttribute('aria-label') || oge.id || oge.className || oge.localName}`);
+    }
+  }
+  return hatalar;
+}
+
 async function tara(cdp, origin, is) {
   const { browserContextId } = await cdp.gonder('Target.createBrowserContext', {
     proxyServer: origin, proxyBypassList: '<-loopback>;127.0.0.1',
@@ -277,11 +303,12 @@ async function tara(cdp, origin, is) {
     };
     await bagla(sessionId, 'page');
     const komut = (ad, veri) => cdp.gonder(ad, veri, sessionId);
+    const ekran = width => komut('Emulation.setDeviceMetricsOverride', {
+      width, height: telefon ? 844 : 900, deviceScaleFactor: telefon ? 2 : 1, mobile: telefon,
+    });
     await Promise.all([
       komut('Page.enable'),
-      komut('Emulation.setDeviceMetricsOverride', {
-        width: telefon ? 390 : 1440, height: telefon ? 844 : 900, deviceScaleFactor: telefon ? 2 : 1, mobile: telefon,
-      }),
+      ekran(telefon ? 390 : 1440),
       komut('Emulation.setTouchEmulationEnabled', { enabled: telefon, maxTouchPoints: telefon ? 5 : 1 }),
     ]);
 
@@ -358,6 +385,16 @@ async function tara(cdp, origin, is) {
         if (tasan > genislik + 1 || genislik > 391) {
           bildir(yer, `yatay taşma · ${tasan} px içerik / ${genislik} px düzen / 390 px telefon${ornekler.length ? ' · ' + ornekler.join(', ') : ''}`);
         }
+      }
+      if (oyun && hazir) {
+        for (const genislik of telefon ? [390] : [1440, 768, 1920]) {
+          if (genislik === 768 || genislik === 1920) await ekran(genislik);
+          const { result } = await komut('Runtime.evaluate', {
+            expression: `(${evDugmesiOlc})(${genislik})`, returnByValue: true,
+          });
+          for (const hata of result.value) bildir(`${yer} · ${genislik} px`, hata);
+        }
+        if (!telefon) await ekran(1440);
       }
     }
   } catch (e) {

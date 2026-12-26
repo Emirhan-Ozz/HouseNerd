@@ -1,5 +1,5 @@
 // Dünya kurma takımı: sabit yontular, çoğaltılmış eşyalar, su, ışık huzmesi, parıltı, gök ve boyalı zemin.
-import * as U from 'three'; import { yont } from './yontu.js?v=4'; import { cizgiMalzeme, murekkep, ORTAK } from './malzeme.js?v=4';
+import * as U from 'three'; import { yont } from './yontu.js?v=5'; import { cizgiMalzeme, murekkep, ORTAK } from './malzeme.js?v=5';
 const M = new U.Matrix4(), P = new U.Vector3(), Q = new U.Quaternion(), S = new U.Vector3(), Y = new U.Vector3(0, 1, 0), TAU = Math.PI * 2;
 const ek = o => Object.assign({ transparent: true, depthWrite: false }, o);
 export class Kurucu {
