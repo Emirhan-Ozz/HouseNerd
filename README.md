@@ -29,6 +29,21 @@ WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağl
 
 (Portal dosyaya çift tıklayınca da açılır ama gözler, zil ve ışık çalışmaz. Oyunlar sunucu olmadan açılmaz.)
 
+## Otomatik kontrol
+
+Node.js 24 ve kurulu Chrome ile depo kökünde çalıştır:
+
+```sh
+node kontrol.mjs
+node kontrol.mjs chessnerd
+```
+
+İlk komut portalı ve dokuz oyunu, ikincisi yalnızca seçilen oyunu denetler. Betik kendi yerel sunucusunu açar, `uygulama.js` içindeki `SAYFA` yollarını 390 × 844 dokunmatik telefon ve 1440 × 900 masaüstü boyutlarında ziyaret eder. JavaScript hatalarını, işlenmemiş Promise retlerini, `console.error` çağrılarını, yerel kaynak hatalarını ve telefondaki yatay taşmayı oyun ve sayfa adıyla yazar. Seçilen oyunların birim ve içerik testlerini de çalıştırır. Üretim, fotoğraf ve denge betikleri kapsam dışındadır.
+
+Chrome standart konumunda değilse `CHROME_PATH` ile çalıştırılabilir dosyanın yolunu belirt. Geçici profil `.ekip/` altında oluşturulur ve çıkışta temizlenir. Supabase ve WebSocket trafiği kesilir. Başarısız dış kaynak isteği bir kez tekrar denenir. Sorun bulunursa çıkış kodu **1**, tüm kontroller geçerse **0** olur.
+
+FightNerd ve TennisNerd, `oyunlar/ortak/js/vendor/three/` altındaki Three.js 0.180.0 dosyalarını kullanır. Dosyalar resmi `three` npm paketinden alınmıştır. MIT lisansı aynı klasördedir.
+
 ## Yayınlamak
 
 Portaldaki oyun bağlantıları `../oyunlar/chessnerd/` biçimindedir; `web/` ve `oyunlar/` yan yana yayınlanmalı, yani GitHub Pages'te kaynak olarak `main` dalının kökü (`/`) seçilmeli. Kökteki `index.html` ziyaretçiyi `web/` klasörüne götürür. Yalnızca `web/` yayınlanacaksa bağlantıları oyunların tam adresiyle değiştir.

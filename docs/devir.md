@@ -6,10 +6,10 @@
 
 **Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e yaptırıyor. Kararlar `docs/plan.md` içinde.
 
-**Nerede kalındı:** Plan yazıldı, kod henüz değişmedi. Sıradaki: ilk görev (`kontrol.mjs`).
+**Nerede kalındı:** İlk görev tamamlandı. `kontrol.mjs` ve README kullanımı eklendi. FightNerd ve TennisNerd'in Three.js 0.180.0 çizim dosyaları MIT lisansıyla yerelleştirildi. Geçici ChessNerd kopyasındaki kasıtlı JS hatası, Promise reddi, `console.error`, HTTP 404 ve telefon taşması yakalandı. Komut 1 döndü ve kopya kaldırıldı. Ardışık iki tam tarama 81,0 ve 69,5 saniyede 0 döndü. Her tur 138 sayfa açılışını ve 20 test dosyasını denetledi. `node kontrol.mjs chessnerd` de 16 sayfa açılışı ve üç test dosyasıyla 20,1 saniyede 0 döndü. Sıradaki görevi bekçi `docs/gorevler.md` listesinden seçer.
 
 **Başlangıç durumu (27.12.2026):** Oyunların ve ortak paketin 17 birim testi geçiyor. Tarayıcı kontrolü henüz yok.
 
 **Bekleyen onay:** `main`'e birleştirme ve canlı veritabanına SQL uygulama. İkisi de gece yapılmaz; `docs/emirhan.md`.
 
-**Dikkat:** Bekçi çalışırken bu klasörde elle iş yapma. Durum `.ekip/gunluk.txt`; durdurmak için boş `.ekip/DUR` dosyası.
+**Dikkat:** Kontrol kurulu Chrome, Node.js 24 ve yerel sunucu erişimi ister. Kısıtlı Windows oturumunda Chrome GPU süreci kapanırsa planın belirttiği gibi yükseltilmiş oturumda çalıştır. Bekçi çalışırken bu klasörde elle iş yapma. Durum `.ekip/gunluk.txt`, durdurmak için boş `.ekip/DUR` dosyası.

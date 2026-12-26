@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Dünya</title>
 <!-- Bir dünyayı bot dövüşürken gösterir: ?d=classic&n=3&s=kalem&us=.8&t=6 (önce t saniye oynar) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Strike&family=Signika:wght@500;600;700&display=swap"><style>html,body{margin:0;height:100%;overflow:hidden;background:#222}canvas{position:absolute;inset:0;width:100%;height:100%}#u{pointer-events:none}</style><canvas id="t"></canvas><canvas id="u"></canvas>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../ortak/js/vendor/three/build/three.module.min.js","three/addons/":"../../ortak/js/vendor/three/examples/jsm/"}}</script>
 <script type="module">
 import { Sahne } from '../assets/js/sahne.js?v=4'; import { Oyun, DT } from '../assets/js/motor.js?v=4'; import { Bot } from '../assets/js/bot.js?v=4'; import { TEMALAR } from '../assets/js/dusmanlar.js?v=4'; import { SILAHLAR } from '../assets/js/silahlar.js?v=4';
 const P = new URLSearchParams(location.search), d = TEMALAR.indexOf(P.get('d') || 'classic'), n = d * 5 + +(P.get('n') || 3); await document.fonts.load('40px "Protest Strike"'); const s = window.s = new Sahne(document.getElementById('t'), document.getElementById('u'), { derece: +(P.get('k') ?? 2), otomatik: false });

@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>FightNerd fotoğrafçısı</title>
 <!-- Paylaşım resmini oyunun kendi sahnesiyle çeker, test/foto-al.mjs'ye yollar. ?d=<dünya>, ?k=<beş kötünün sırası>, ?bak yollamadan gösterir; ?n=4&t=5 verilirse pozu bot belirler -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Strike&display=swap"><style>html,body{margin:0;background:#222;color:#fff}.k{position:relative;width:1200px;height:630px}canvas{position:absolute;inset:0;width:1200px;height:630px}</style><div class="k"><canvas id="t"></canvas><canvas id="u"></canvas><canvas id="s" width="1200" height="630"></canvas></div><pre id="a"></pre>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../ortak/js/vendor/three/build/three.module.min.js","three/addons/":"../../ortak/js/vendor/three/examples/jsm/"}}</script>
 <script type="module">
 import { Sahne } from '../assets/js/sahne.js?v=4'; import { Oyun, DT } from '../assets/js/motor.js?v=4'; import { Bot } from '../assets/js/bot.js?v=4'; import { TEMALAR, KUTUK } from '../assets/js/dusmanlar.js?v=4';
 const P = new URLSearchParams(location.search), $ = i => document.getElementById(i), n = TEMALAR.indexOf(P.get('d') || 'classic') * 5 + +(P.get('n') || 4); await document.fonts.load('40px "Protest Strike"').catch(() => 0);

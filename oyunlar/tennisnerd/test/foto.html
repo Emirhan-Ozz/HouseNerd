@@ -2,7 +2,7 @@
 <!-- Kortlara tek tek bakmak için: foto.html?d=neon&o=masa&m=oyun  (m: oyun, ana, kutla, dolap; hiz: maç hızı) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,75..150,400..900;1,75..150,400..900&display=swap">
 <style>html,body{margin:0;height:100%;background:#111}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../ortak/js/vendor/three/build/three.module.min.js"}}</script>
 <script type="module">
 import { Sahne } from '../assets/js/sahne.js?v=3'; import { Mac } from '../assets/js/motor.js?v=3'; import { Beyin } from '../assets/js/rakip.js?v=3'; import { zeminOf } from '../assets/js/dunya-ad.js?v=3'; import { RAKIP } from '../assets/js/rakipler.js?v=3';
 const q = new URLSearchParams(location.search), d = q.get('d') || 'classic', o = q.get('o') || 'tenis', md = q.get('m') || 'oyun'; await Promise.race([document.fonts.load('italic 900 40px Anybody'), new Promise(r => setTimeout(r, 2000))]);
