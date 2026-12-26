@@ -105,7 +105,7 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
-- 27.12.2026: İşi yalnızca Codex yapar (`ekip.json` `isciler`); limite takılınca bekçi 30 dakikada bir yeniden dener. Claude'a devredilmez.
+- 27.12.2026: İşi önce Codex yapar; limite takılınca görevi Claude (Sonnet) devralır, bekçi yarım saatte bir Codex'i yeniden dener (`ekip.json` `isciler`). İlk karar "yalnızca Codex" idi, Deniz gece 02:50'de değiştirdi.
 - 27.12.2026: Tur süresi 90 dakika. Kontrol komutu bekçide en çok 10 dakika sürebilir; hedef 2 dakikanın altı.
 - 27.12.2026: Kontrol, istenenlere ek olarak oyunların birim testlerini de çalıştırır (hepsi birkaç saniye).
 - 27.12.2026: `three.js` (MIT) CDN yerine repodan yüklenecek; CDN'e ulaşılamayınca FightNerd ve TennisNerd hiç açılmıyor.

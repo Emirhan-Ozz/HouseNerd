@@ -4,7 +4,7 @@
 
 **Dal:** `gece/hesap-ve-liderlik`. `main` canlı siteyi yayınlar, bu dal birleştirilmeden siteye bir şey gitmez.
 
-**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e yaptırıyor. Kararlar `docs/plan.md` içinde.
+**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a yaptırıyor. Kararlar `docs/plan.md` içinde.
 
 **Nerede kalındı:** İlk görev tamamlandı. `kontrol.mjs` ve README kullanımı eklendi. FightNerd ve TennisNerd'in Three.js 0.180.0 çizim dosyaları MIT lisansıyla yerelleştirildi. Geçici ChessNerd kopyasındaki kasıtlı JS hatası, Promise reddi, `console.error`, HTTP 404 ve telefon taşması yakalandı. Komut 1 döndü ve kopya kaldırıldı. Ardışık iki tam tarama 81,0 ve 69,5 saniyede 0 döndü. Her tur 138 sayfa açılışını ve 20 test dosyasını denetledi. `node kontrol.mjs chessnerd` de 16 sayfa açılışı ve üç test dosyasıyla 20,1 saniyede 0 döndü. Sıradaki görevi bekçi `docs/gorevler.md` listesinden seçer.
 
