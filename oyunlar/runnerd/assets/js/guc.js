@@ -1,5 +1,5 @@
 // Güçlerin adları, anlatımı ve yükseltme fiyatları.
-import { SURE } from './motor.js?v=4'; import { D } from './kayit.js?v=4'; import { T } from './dil.js?v=4'; import { sure } from './parca.js?v=4';
+import { SURE } from './motor.js?v=5'; import { D } from './kayit.js?v=5'; import { T } from './dil.js?v=5'; import { sure } from './parca.js?v=5';
 export const GUC = {
   miknatis: { ad: ['Mıknatıs', 'Magnet'], ne: ['Yakındaki bütün simitleri çeker.', 'Pulls in every simit nearby.'] },
   zipzip: { ad: ['Zıpzıp Pabuç', 'Spring Shoes'], ne: ['Tramvayın tepesine rampasız çıkarsın.', 'Jump onto a tram without a ramp.'] },

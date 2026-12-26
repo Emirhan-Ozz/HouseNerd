@@ -1,8 +1,8 @@
 // FastNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D yol hep aynıdır.
-import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=3'; import { T, dil } from './dil.js?v=3'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=3'; import { ses, sesHazirla } from './ses.js?v=3'; import { oda, odaAc, kaliteKur } from './oda.js?v=3'; import { DUNYA } from './dunyalar.js?v=3'; import { KAMERA } from './sahne.js?v=3';
+import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=4'; import { T, dil } from './dil.js?v=4'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=4'; import { ses, sesHazirla } from './ses.js?v=4'; import { oda, odaAc, kaliteKur } from './oda.js?v=4'; import { DUNYA } from './dunyalar.js?v=4'; import { KAMERA } from './sahne.js?v=4';
 import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=7';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=3'), sur: () => import('./sayfa-oyun.js?v=3'), yaris: () => import('./sayfa-oyun.js?v=3'), garaj: () => import('./sayfa-garaj.js?v=3'), gunluk: () => import('./sayfa-gunluk.js?v=3'), skorlar: () => import('./sayfa-skorlar.js?v=3') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=4'), sur: () => import('./sayfa-oyun.js?v=4'), yaris: () => import('./sayfa-oyun.js?v=4'), garaj: () => import('./sayfa-garaj.js?v=4'), gunluk: () => import('./sayfa-gunluk.js?v=4'), skorlar: () => import('./sayfa-skorlar.js?v=4') };
 /** Arkadaşlar ortak pakettendir; Günün Yolu'nda gidilen metre listelerinde görünür */
 export const eko = arkadaslik({ oyun: 'fastnerd', ad: 'FastNerd', D, sakla, T, pencere, sor, bildir, kopyala, sonuc: () => { const m = D.gun[bugun()]?.m; return m ? { m } : null; }, mesgul: () => kok.classList.contains('surus') });
 /** Arayüzün vurgu rengi ve Nerdy'nin kıyafeti seçili dünyadan gelir */

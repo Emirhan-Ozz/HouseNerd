@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=4';
-import { T, dil } from './dil.js?v=4';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=4';
+import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=5';
+import { T, dil } from './dil.js?v=5';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=5';
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=7';
-import { sembolSvg, seker } from './sekerler.js?v=4';
-import { cal } from './ses.js?v=4';
+import { sembolSvg, seker } from './sekerler.js?v=5';
+import { cal } from './ses.js?v=5';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=4'), harita: () => import('./sayfa-harita.js?v=4'), oyna: () => import('./sayfa-oyun.js?v=4'), gunluk: () => import('./sayfa-oyun.js?v=4'), telas: () => import('./sayfa-oyun.js?v=4'), defter: () => import('./sayfa-defter.js?v=4') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=5'), harita: () => import('./sayfa-harita.js?v=5'), oyna: () => import('./sayfa-oyun.js?v=5'), gunluk: () => import('./sayfa-oyun.js?v=5'), telas: () => import('./sayfa-oyun.js?v=5'), defter: () => import('./sayfa-defter.js?v=5') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };

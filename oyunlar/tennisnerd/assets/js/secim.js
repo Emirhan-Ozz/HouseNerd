@@ -1,5 +1,5 @@
 // Birden çok sayfada geçen seçim satırları: spor, maç uzunluğu, kort.
-import { T } from './dil.js?v=2'; import { D } from './kayit.js?v=2'; import { BICIM } from './kural.js?v=2'; import { DUNYA } from './dunya-ad.js?v=2';
+import { T } from './dil.js?v=3'; import { D } from './kayit.js?v=3'; import { BICIM } from './kural.js?v=3'; import { DUNYA } from './dunya-ad.js?v=3';
 export const sporSec = o => `<div class="sec-l spor" role="group" aria-label="${T('Spor', 'Sport')}">${[['tenis', T('Tenis', 'Tennis')], ['masa', T('Masa Tenisi', 'Table Tennis')]].map(([k, y]) => `<button type="button" data-spor="${k}" aria-pressed="${k === o}">${y}</button>`).join('')}</div>`;
 export const bicimSec = (o, b = D.bicim) => `<div class="bicim"><div class="sec-l" role="group" aria-label="${T('Maç uzunluğu', 'Match length')}">${Object.entries(BICIM[o]).map(([k, q]) => `<button type="button" data-bicim="${k}" aria-pressed="${k === b}">${T(...q.ad)}</button>`).join('')}</div><p class="bicim-ne">${T(...BICIM[o][b].ne)}</p></div>`;
 export const kortSec = d => `<div class="kort-l" role="group" aria-label="${T('Kort', 'Court')}">${Object.entries(DUNYA).map(([k, q]) => `<button type="button" data-kortu="${k}" aria-pressed="${k === d}" title="${T(...q.ad)}" aria-label="${T(...q.ad)}" style="--a:${q.kort};--b:${q.dis}"></button>`).join('')}</div>`;

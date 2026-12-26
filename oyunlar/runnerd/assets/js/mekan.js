@@ -1,5 +1,5 @@
 // Dört semt: ışığı, yolu, binaları, kaldırım eşyaları. Koşarken 650 metrede bir su kemerinden geçilip değişir.
-import { renk as R } from './cizer.js?v=4'; import { V } from './gl.js?v=4';
+import { renk as R } from './cizer.js?v=5'; import { V } from './gl.js?v=5';
 export const SEMT_BOY = 650;
 const y = (...a) => V.bir(a), c = (h, k = 1) => R(h).map(v => v * k);
 const PASTEL = ['#f7b7a3', '#ffd98a', '#a9dcc3', '#a8d4f0', '#f3a9b8', '#fff0cf', '#c9b8ec', '#f5c58c'], TAS = ['#e9d9bd', '#d9c3a0', '#efc9ae', '#cfd6cf', '#e6b9a0', '#d8cbe0'], YALI = ['#fbf6ea', '#c9473f', '#f2d9a0', '#8fc7c9', '#f0b9a8', '#fbf6ea'], GECE = ['#7d6bb0', '#a8648f', '#5f77b5', '#b5786a', '#6a8fa8', '#8f6fa8'];

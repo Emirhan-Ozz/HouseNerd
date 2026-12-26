@@ -1,5 +1,5 @@
 // Bölümlerde çıkan özellikler ve hedefler: simgesi, adı, tek cümlelik açıklaması. Yeni bir özellik ilk kez çıkınca bölümden önce anlatılır.
-import { T } from './dil.js?v=3';
+import { T } from './dil.js?v=4';
 export const KURAL = {
   gem: ['gem0', ['Taşlar', 'Gems'], ['Üstünde taş olan kareyi kır, taş senin olsun. Eksik taşlar yeni parçaların üstünde gelir.', 'Clear a tile carrying a gem to collect it. Missing gems arrive on new pieces.']],
   2: ['buz', ['Buz', 'Ice'], ['Buzlu kare ilk vuruşta çatlar, ikincide kırılır.', 'An icy tile cracks first and breaks on the second hit.']], '#': ['tas', ['Kaya', 'Rock'], ['Kaya kırılmaz ama çizgide dolu sayılır. Yalnızca çekiç kırar.', 'Rocks never clear, but they count as filled. Only the hammer breaks them.']],

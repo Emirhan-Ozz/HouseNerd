@@ -1,5 +1,5 @@
 // 14 dünya: ışık, hava, zemin, tahtanın çevresine neyin konduğu ve kırılma efektleri. Eşyalar dekor.js'ten gelir, KU kadar küçültülür.
-import { M } from './gl.js?v=3'; import { rastgele, tohumla } from './motor.js?v=3'; import { renk3 } from './cizer.js?v=3';
+import { M } from './gl.js?v=4'; import { rastgele, tohumla } from './motor.js?v=4'; import { renk3 } from './cizer.js?v=4';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, KU = .36;
 const RK = new Map(), rk = h => { if (!h) return null; if (typeof h !== 'string') return h; let v = RK.get(h); if (!v) RK.set(h, v = renk3(h)); return v; };
 const mat = (x, y, z, { don = 0, yat = 0, yan = 0, olc = 1 } = {}) => { const o = Array.isArray(olc) ? olc.map(v => v * KU) : [olc * KU, olc * KU, olc * KU]; return M.zincir(M.tasi(x, y - .1, z), M.dy(don), M.dx(yat), M.dz(yan), M.olc(...o)); };
