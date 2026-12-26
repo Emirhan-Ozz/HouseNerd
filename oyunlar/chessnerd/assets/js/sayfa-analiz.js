@@ -1,18 +1,18 @@
 // Analiz tahtası: hamle ağacı, motorun önerdiği yollar, bilgisayar incelemesi, hatalarını çözme.
-import { Konum, uci, pgnOku, BASLANGIC } from './satranc.js?v=6';
-import { Tahta } from './tahta.js?v=6';
-import { D, sakla, oyunBul } from './kayit.js?v=6';
-import { T, figur } from './dil.js?v=6';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala } from './parca.js?v=6';
-import { Beyin, kazanma, isabet, puanYaz } from './beyin.js?v=6';
-import { acilisAdi, acilisListesi } from './acilislar.js?v=6';
-import { oyunPgn, analizBag, analizYolu, hamleAyir, konumKur } from './baglanti.js?v=6';
-import { rakipAdi } from './rakipler.js?v=6';
-import { sonucYazi } from './ekran.js?v=6';
-import { oyunBaslat } from './baslat.js?v=6';
-import { UNLU } from './unlu.js?v=6';
-import { hamleSesi, cal } from './ses.js?v=6';
-import { basar } from './basarim.js?v=6';
+import { Konum, uci, pgnOku, BASLANGIC } from './satranc.js?v=7';
+import { Tahta } from './tahta.js?v=7';
+import { D, sakla, oyunBul } from './kayit.js?v=7';
+import { T, figur } from './dil.js?v=7';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala } from './parca.js?v=7';
+import { Beyin, kazanma, isabet, puanYaz } from './beyin.js?v=7';
+import { acilisAdi, acilisListesi } from './acilislar.js?v=7';
+import { oyunPgn, analizBag, analizYolu, hamleAyir, konumKur } from './baglanti.js?v=7';
+import { rakipAdi } from './rakipler.js?v=7';
+import { sonucYazi } from './ekran.js?v=7';
+import { oyunBaslat } from './baslat.js?v=7';
+import { UNLU } from './unlu.js?v=7';
+import { hamleSesi, cal } from './ses.js?v=7';
+import { basar } from './basarim.js?v=7';
 
 const NOT = [[19, '??', 'kotu', ['Büyük hata', 'Blunder']], [11, '?', 'hata', ['Hata', 'Mistake']], [6, '?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
