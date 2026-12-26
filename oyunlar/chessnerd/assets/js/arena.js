@@ -31,3 +31,5 @@ const DUNYA = {
 const zemin = (a, k) => { const U = 176, o = [U, 184, 197, 220], x = (i, y) => 200 + (i - 5) * (34 + (y - U) * 1.05); let s = kutu(0, U, 400, 46, k); for (let r = 0; r < 3; r++) for (let i = -2; i < 12; i++) if ((i + r) % 2 === 0) s += yol(`M${x(i, o[r]).toFixed(1)} ${o[r]}H${x(i + 1, o[r]).toFixed(1)}L${x(i + 1, o[r + 1]).toFixed(1)} ${o[r + 1]}H${x(i, o[r + 1]).toFixed(1)}Z`, a); return s + kutu(0, U - 2, 400, 3, '#0002'); };
 let no = 0;
 export const manzara = t => { const d = DUNYA[t] || DUNYA.classic, id = 'ar' + (++no); return `<svg class="manzara" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[0]}"/><stop offset=".72" stop-color="${d[1]}"/></linearGradient></defs><rect width="400" height="220" fill="url(#${id})"/>${d[4]}${zemin(d[2], d[3])}</svg>`; };
+/** Kart başlığı: bir ya da iki Nerdy bir dünyanın satranç zemininde durur. ic: nerdy() çıktısı */
+export const kartSahne = (t, ic) => `<div class="kart-sahne">${manzara(t)}${ic}</div>`;

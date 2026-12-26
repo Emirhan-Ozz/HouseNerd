@@ -38,6 +38,12 @@
 .kapi-tas svg { position: absolute; bottom: 0; width: 88px; height: 88px; filter: drop-shadow(0 6px 5px rgba(10, 6, 30, .35)); transition: transform .4s cubic-bezier(.3, 1.6, .4, 1); } .kapi-tas svg:first-child { left: 0; transform: rotate(-9deg); } .kapi-tas svg:last-child { right: 0; bottom: 12px; transform: rotate(8deg); } .kapi:hover .kapi-tas svg:first-child { transform: translate(8px, -12px) rotate(8deg) scale(1.08); } .kapi:hover .kapi-tas svg:last-child { transform: translate(-3px, 4px) rotate(18deg); }
 .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 128px); text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
 
+/* Mat anı */
+.mat-isik { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), rgba(255, 226, 130, .3) 0 7%, transparent 14%, rgba(10, 8, 26, .74) 32%); animation: mat-isik 3.2s ease-out both; } @keyframes mat-isik { 0% { opacity: 0; } 14%, 72% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Kart başlığındaki sahne: canlı oyun, aynı ekran, boş defter */
+.kart-sahne { position: relative; isolation: isolate; display: flex; align-items: end; justify-content: center; gap: 8%; width: 100%; height: 196px; margin-bottom: 12px !important; border-radius: 18px; overflow: hidden; } .kart-sahne .manzara { z-index: -1; } .kart-sahne .nerdy { width: 126px; margin-bottom: 6px; filter: drop-shadow(0 8px 6px rgba(10, 8, 30, .35)); } .empty-note .kart-sahne { width: min(480px, 100%); margin-inline: auto; } .kart-sahne .nerdy:nth-of-type(2) { scale: -1 1; }
+
 /* Maç sonu: rakip kendi dünyasında, kazandıysan arkasında ışınlar döner */
 .sonuc-pencere { padding-top: 0; } .sonuc-pencere .sonuc { padding-top: 0; gap: 8px; } .sonuc-pencere .dialog-x { z-index: 3; background: rgba(12, 14, 28, .66); color: #fff; }
 .sonuc-sahne { position: relative; isolation: isolate; display: grid; place-items: end center; width: calc(100% + 52px); height: 214px; margin: 0 -26px 6px; overflow: hidden; border-radius: 26px 26px 0 0; } .sonuc-sahne .manzara { z-index: -2; animation: ar-gir .7s cubic-bezier(.2, .8, .3, 1); } .sonuc-sahne .nerdy { width: 158px; margin-bottom: 6px; filter: drop-shadow(0 9px 6px rgba(10, 8, 30, .35)); animation: ar-atla .6s cubic-bezier(.25, 1.5, .4, 1) .12s backwards; }
@@ -56,6 +62,7 @@
     .kapi { min-height: 84px; } .kapilar.uc .kapi { grid-template-columns: auto 1fr; column-gap: 14px; align-content: center; } .kapilar.uc .kapi-simge { grid-row: span 2; margin: 0; align-self: center; } .kapi > .kapi-tas { width: 112px; height: 84px; bottom: -8px; } .kapi-tas svg { width: 66px; height: 66px; } .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 104px); }
     .kapilar:not(.uc) .kapi { padding-bottom: 74px; } .kapilar:not(.uc) .kapi > span:not(.kapi-simge, .kapi-tas), .kapilar:not(.uc) .kapi b { max-width: none; }
     .arena-yazi { left: 18px; width: 52%; gap: 6px; } .arena-yazi p { font-size: .96rem; } .arena-n { left: 77%; width: 142px; }
+    .kart-sahne { height: 156px; } .kart-sahne .nerdy { width: 104px; }
     .sonuc-sahne { width: calc(100% + 36px); height: 184px; margin-inline: -18px; } .sonuc-sahne .nerdy { width: 138px; }
     .ders-r { height: 104px; } .ders-r > svg:last-child { width: 78px; height: 78px; }
     .karsi .rakipler { grid-auto-columns: 112px; margin: 0 -12px; } .rakip-r { height: 96px; } .karsi .rakip .nerdy { width: 68px; } .karsi .sure-satir { padding: 16px; border-radius: 22px; }

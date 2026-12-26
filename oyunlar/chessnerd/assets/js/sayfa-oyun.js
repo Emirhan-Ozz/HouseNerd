@@ -2,7 +2,7 @@
 import { tasSvg } from './taslar.js?v=5';
 import { D, sakla, oyunBul } from './kayit.js?v=5';
 import { T, figur } from './dil.js?v=5';
-import { manzara } from './arena.js?v=5';
+import { manzara, kartSahne } from './arena.js?v=5';
 import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=5';
 import { Ekran, sonucYazi } from './ekran.js?v=5';
 import { Beyin, kazanma } from './beyin.js?v=5';
@@ -20,7 +20,7 @@ export default function (ana, { yol, baslik }) {
   if (!yol[0]) return secimSayfasi(ana, baslik);
   if (yol[0] === 'ikili') return ikiliSayfasi(ana, baslik);
   const o = oyunBul(yol[0]);
-  if (!o || o.tur === 'canli') { ana.innerHTML = `<section class="card orta-kart">${nerdy('sad', 'buyuk')}<h2>${T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser')}</h2><p>${T('Oyunlar yalnızca oynandıkları tarayıcıda saklanır.', 'Games are kept only in the browser they were played in.')}</p><a class="btn primary" href="#/oyna">${T('Yeni oyun', 'New game')}</a></section>`; return; }
+  if (!o || o.tur === 'canli') { ana.innerHTML = `<section class="card orta-kart">${kartSahne('granite', nerdy('sad'))}<h2>${T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser')}</h2><p>${T('Oyunlar yalnızca oynandıkları tarayıcıda saklanır.', 'Games are kept only in the browser they were played in.')}</p><a class="btn primary" href="#/oyna">${T('Yeni oyun', 'New game')}</a></section>`; return; }
   return oyunSayfasi(ana, o, baslik);
 }
 
@@ -38,7 +38,7 @@ function secimSayfasi(ana, baslik) {
 
 function ikiliSayfasi(ana, baslik) {
   baslik(T('Aynı ekranda', 'Same screen'));
-  ana.innerHTML = `<section class="card orta-kart genis-kart">${nerdy('juggle', 'buyuk')}<h1>${T('Aynı ekranda iki kişi', 'Two players, one screen')}</h1><p>${T('Beyaz başlar. Telefonu ortaya koyun ya da her hamlede tahtayı çevirtin.', 'White starts. Put the phone between you, or let the board flip after each move.')}</p>${sureHtml()}<div class="pref-row"><span class="pref-text" id="cevEt">${T('Her hamlede tahtayı çevir', 'Flip the board after each move')}</span><button type="button" class="switch" role="switch" id="cev" aria-checked="${!!D.ayar.cevir}" aria-labelledby="cevEt"></button></div><button type="button" class="btn big primary" id="bas">${simge('play', 20)}${T('Başla', 'Start')}</button></section>`;
+  ana.innerHTML = `<section class="card orta-kart genis-kart">${kartSahne('aqua', nerdy('juggle') + nerdy('wave', '', 'forest'))}<h1>${T('Aynı ekranda iki kişi', 'Two players, one screen')}</h1><p>${T('Beyaz başlar. Telefonu ortaya koyun ya da her hamlede tahtayı çevirtin.', 'White starts. Put the phone between you, or let the board flip after each move.')}</p>${sureHtml()}<div class="pref-row"><span class="pref-text" id="cevEt">${T('Her hamlede tahtayı çevir', 'Flip the board after each move')}</span><button type="button" class="switch" role="switch" id="cev" aria-checked="${!!D.ayar.cevir}" aria-labelledby="cevEt"></button></div><button type="button" class="btn big primary" id="bas">${simge('play', 20)}${T('Başla', 'Start')}</button></section>`;
   sureBagla(ana);
   $('#cev', ana).addEventListener('click', e => { D.ayar.cevir = !D.ayar.cevir; sakla(); e.currentTarget.setAttribute('aria-checked', D.ayar.cevir); });
   $('#bas', ana).addEventListener('click', () => oyunBaslat({ tur: 'ikili', sure: D.son.sure }));

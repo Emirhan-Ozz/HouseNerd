@@ -116,8 +116,10 @@ export class Tahta {
     setTimeout(() => kutu.remove(), 950);
   }
   salla() { if (!sakin.matches) this.kok.animate([{ translate: 0 }, { translate: '-5px 2px' }, { translate: '5px -2px' }, { translate: '-3px 1px' }, { translate: 0 }], { duration: 300 }); }
+  /** Mat anı: tahta kararır, ışık devrilen şahın üstünde kalır */
+  isikla(ad) { if (sakin.matches || this.kucuk) return; const [x, y] = this.xy(ad), i = document.createElement('i'); i.className = 'mat-isik'; i.style.setProperty('--x', (x + .5) * 12.5 + '%'); i.style.setProperty('--y', (y + .5) * 12.5 + '%'); this.ic.append(i); setTimeout(() => i.remove(), 3200); }
   /** Mat olan şah devrilir */
-  devir(renk) { this.taslar.forEach((el, ad) => { if (el.dataset.p === renk + 'K') { el.classList.add('devrik'); this.patlat(ad, ['#ff5a5f', '#ffcf3d', '#63c05f', '#3f8df0'], 22); } }); }
+  devir(renk) { this.taslar.forEach((el, ad) => { if (el.dataset.p === renk + 'K') { el.classList.add('devrik'); this.isikla(ad); this.patlat(ad, ['#ff5a5f', '#ffcf3d', '#63c05f', '#3f8df0'], 22); } }); }
 
   /** Canlı taşlar son hamleye bakar; üstünde fare varken onu izler */
   bak() {

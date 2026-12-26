@@ -1,5 +1,6 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Sunucuda oyun tutulmaz; iki tarayıcı birbirinin hamlesini kurallara göre denetler, sayfayı yenileyen oyunu karşı taraftan geri alır.
+import { kartSahne } from './arena.js?v=5';
 import { D, sakla, oyunBul } from './kayit.js?v=5';
 import { T } from './dil.js?v=5';
 import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=5';
@@ -33,7 +34,7 @@ export default function (ana, { yol, sorgu, baslik }) {
 }
 
 function kurSayfasi(ana) {
-  ana.innerHTML = `<section class="card orta-kart genis-kart"><div class="ikili-nerdy">${nerdy('wave')}${nerdy('hop', '', 'ruby')}</div><h1>${T('Arkadaşınla canlı oyna', 'Play a friend live')}</h1>
+  ana.innerHTML = `<section class="card orta-kart genis-kart">${kartSahne('ruby', nerdy('wave') + nerdy('hop', '', 'ruby'))}<h1>${T('Arkadaşınla canlı oyna', 'Play a friend live')}</h1>
     <p>${T('Bir bağlantı oluştur, arkadaşına yolla. Açtığı anda oyun başlar. İkinizin de hesap açması gerekmez.', 'Create a link and send it to your friend. The game starts the moment they open it. Neither of you needs an account.')}</p>
     <label class="alan">${T('Adın', 'Your name')}<input id="cAd" maxlength="20" autocomplete="nickname" value="${esc(D.ad)}" placeholder="${T('Oyuncu', 'Player')}"></label>
     <h3>${T('Süre', 'Time')}</h3>${sureHtml()}<h3>${T('Rengin', 'Your colour')}</h3>${renkHtml()}
@@ -53,8 +54,8 @@ function odaSayfasi(ana, kod) {
   /* ---------- bekleme ekranı ---------- */
   function bekleme() {
     const bag = adresi('canli/' + kod);
-    ana.innerHTML = ben.ev ? `<section class="card orta-kart genis-kart">${nerdy('wave', 'dev')}<h1>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p>${T('Bu bağlantıyı yolla. Sayfayı açık tut, oyun kendiliğinden başlar.', 'Send this link. Keep this page open and the game will start by itself.')}</p><div class="bag-satir"><input readonly id="bag" value="${esc(bag)}" aria-label="${T('Oyun bağlantısı', 'Game link')}"><button type="button" class="btn primary" id="bagK">${simge('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="btn" id="bagP">${simge('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}</div><p class="muted small">${g().sure || '∞'} · ${g().evRenk === 'w' ? T('Sen beyazsın', 'You are White') : T('Sen siyahsın', 'You are Black')}</p><p class="baglanti-durum small muted"></p></section>`
-      : `<section class="card orta-kart">${nerdy('think', 'dev')}<h1>${T('Oyuna bağlanıyor', 'Joining the game')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p class="ev-yok" hidden>${T('Oyunu kuran kişi şu an sayfada değil. O açınca oyun başlar.', 'The person who created the game is not on the page right now. The game starts when they open it.')}</p><p class="baglanti-durum small muted"></p></section>`;
+    ana.innerHTML = ben.ev ? `<section class="card orta-kart genis-kart">${kartSahne('classic', nerdy('wave'))}<h1>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p>${T('Bu bağlantıyı yolla. Sayfayı açık tut, oyun kendiliğinden başlar.', 'Send this link. Keep this page open and the game will start by itself.')}</p><div class="bag-satir"><input readonly id="bag" value="${esc(bag)}" aria-label="${T('Oyun bağlantısı', 'Game link')}"><button type="button" class="btn primary" id="bagK">${simge('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="btn" id="bagP">${simge('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}</div><p class="muted small">${g().sure || '∞'} · ${g().evRenk === 'w' ? T('Sen beyazsın', 'You are White') : T('Sen siyahsın', 'You are Black')}</p><p class="baglanti-durum small muted"></p></section>`
+      : `<section class="card orta-kart">${kartSahne('stardust', nerdy('think'))}<h1>${T('Oyuna bağlanıyor', 'Joining the game')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p class="ev-yok" hidden>${T('Oyunu kuran kişi şu an sayfada değil. O açınca oyun başlar.', 'The person who created the game is not on the page right now. The game starts when they open it.')}</p><p class="baglanti-durum small muted"></p></section>`;
     canlandir(ana);
     $('#bagK', ana)?.addEventListener('click', () => kopyala(bag, T('Bağlantı kopyalandı', 'Link copied'))); $('#bagP', ana)?.addEventListener('click', () => navigator.share({ title: 'ChessNerd', url: bag }).catch(() => { })); $('#bag', ana)?.addEventListener('focus', ev => ev.target.select());
   }
