@@ -1,0 +1,49 @@
+/* Rakip sahnesi: seçim ekranı ve oyun sırasındaki rakip köşesi. Çizimler arena.js'te. */
+.manzara { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ar-sur { animation: ar-sur var(--sn, 40s) linear infinite alternate; } @keyframes ar-sur { from { transform: translateX(-26px); } to { transform: translateX(46px); } }
+.ar-dalga { animation: ar-dalga var(--sn, 6s) linear infinite; } @keyframes ar-dalga { to { transform: translateX(40px); } }
+.ar-yuz { animation: ar-yuz 4.5s ease-in-out infinite alternate; } @keyframes ar-yuz { from { transform: translateY(-2px); } to { transform: translateY(4px); } }
+.ar-kirp { animation: ar-kirp 2.8s ease-in-out var(--g, 0s) infinite alternate; } @keyframes ar-kirp { to { opacity: .2; } }
+.ar-salla { animation: ar-salla 4s ease-in-out infinite alternate; transform-origin: 8px -72px; } @keyframes ar-salla { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.ar-fener { animation: ar-salla 3s ease-in-out infinite alternate; transform-origin: 148px 0; }
+.rakip .manzara *, .sakin .manzara * { animation: none !important; } @media (prefers-reduced-motion: reduce) { .manzara * { animation: none !important; } }
+
+.karsi { display: grid; grid-template: "sahne ayar" auto "kadro kadro" auto / minmax(0, 1fr) 356px; gap: 14px; }
+.arena { grid-area: sahne; position: relative; isolation: isolate; min-height: 330px; border-radius: 26px; overflow: hidden; background: #1d2433; box-shadow: var(--shadow-l); }
+.arena .manzara { z-index: -1; }
+.arena::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 14, 28, .74), rgba(12, 14, 28, .46) 36%, transparent 62%); }
+.arena-yazi { position: absolute; left: 28px; top: 0; bottom: 0; width: min(46%, 330px); display: grid; align-content: center; justify-items: start; gap: 8px; color: #fff; }
+.arena-yazi small { display: inline-flex; align-items: center; gap: 5px; font-size: .95rem; font-weight: 700; } .arena-yazi h3 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; } .arena-yazi p { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.4; }
+.arena-guc { display: flex; align-items: flex-end; gap: 4px; height: 30px; margin-top: 6px; } .arena-guc i { width: 13px; height: calc(9px + var(--i) * 3px); border-radius: 4px; background: rgba(255, 255, 255, .26); } .arena-guc .dolu { background: #ffcf3d; }
+.arena-n { position: absolute; left: 70%; bottom: 14px; width: clamp(150px, 19vw, 216px); translate: -50% 0; filter: drop-shadow(0 10px 7px rgba(10, 8, 30, .34)); }
+.arena .say { z-index: 5; left: 58%; right: auto; transform-origin: 0 100%; } .arena .say::after { right: auto; left: 12px; }
+.arena.degis .manzara { animation: ar-gir .5s cubic-bezier(.2, .8, .3, 1); } @keyframes ar-gir { from { transform: scale(1.14); opacity: .2; } }
+.arena.degis .arena-n { animation: ar-atla .55s cubic-bezier(.25, 1.5, .4, 1); } @keyframes ar-atla { from { transform: translateY(70px) scale(.8); opacity: 0; } }
+.arena.degis .arena-guc .dolu { animation: ar-dol .3s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 45ms) backwards; transform-origin: 50% 100%; } @keyframes ar-dol { from { transform: scaleY(0); } }
+
+.karsi .sure-satir { grid-area: ayar; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; margin: 0; padding: 20px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); }
+.karsi .sure-satir h3 { margin: 0; font-size: 1rem; } .karsi .sureler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .karsi .sureler button { min-width: 0; padding: 7px 2px; } .karsi .renkler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .karsi .renkler button { width: auto; } .karsi .basla-btn { width: 100%; margin: 6px 0 0; justify-content: center; }
+
+.karsi .rakipler { grid-area: kadro; }
+.karsi .rakip { padding: 0 0 10px; gap: 6px; border-radius: 20px; overflow: hidden; } .karsi .rakip b { font-size: 1rem; }
+.rakip-r { position: relative; isolation: isolate; display: grid; place-items: end center; width: 100%; height: 108px; overflow: hidden; } .rakip-r .manzara { z-index: -1; transition: transform .4s cubic-bezier(.2, .8, .3, 1); } .rakip:hover .rakip-r .manzara { transform: scale(1.1); } .karsi .rakip .nerdy { width: 78px; margin: 0 0 5px; }
+.karsi .rakip-no { background: rgba(12, 14, 28, .72); color: #fff; } .karsi .rakip[aria-pressed="true"] { transform: translateY(-5px); }
+
+.oyun .rakip-kose { position: relative; z-index: 6; isolation: isolate; align-content: end; min-height: 300px; padding: 74px 14px 14px; border-radius: 22px; background: #1d2433; color: #fff; box-shadow: var(--shadow); }
+.oyun .rakip-kose .manzara { z-index: -2; border-radius: 22px; } .oyun .rakip-kose::before { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 46%; border-radius: 0 0 22px 22px; background: linear-gradient(transparent, rgba(12, 14, 28, .86) 52%); }
+.oyun .rakip-kose p { color: #fff; } .oyun .rakip-kose .nerdy { filter: drop-shadow(0 8px 6px rgba(10, 8, 30, .35)); }
+
+/* Mod kartlarının köşesinde iki taş: üstüne gelince birbirine hamle yapar */
+.kapi { min-height: 128px; align-content: end; } .kapi::after { opacity: .7; } .kapi > * { position: relative; z-index: 1; } .kapi > .kapi-tas { position: absolute; z-index: 0; right: 6px; bottom: -14px; width: 148px; height: 118px; opacity: 1; pointer-events: none; }
+.kapi-tas svg { position: absolute; bottom: 0; width: 88px; height: 88px; filter: drop-shadow(0 6px 5px rgba(10, 6, 30, .35)); transition: transform .4s cubic-bezier(.3, 1.6, .4, 1); } .kapi-tas svg:first-child { left: 0; transform: rotate(-9deg); } .kapi-tas svg:last-child { right: 0; bottom: 12px; transform: rotate(8deg); } .kapi:hover .kapi-tas svg:first-child { transform: translate(8px, -12px) rotate(8deg) scale(1.08); } .kapi:hover .kapi-tas svg:last-child { transform: translate(-3px, 4px) rotate(18deg); }
+.kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 128px); text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+
+@media (max-width: 1020px) { .karsi { grid-template: "sahne" auto "kadro" auto "ayar" auto / minmax(0, 1fr); } }
+@media (max-width: 720px) {
+    .arena { min-height: 264px; border-radius: 22px; } .arena::after { background: linear-gradient(90deg, rgba(12, 14, 28, .78), rgba(12, 14, 28, .5) 46%, transparent 74%); }
+    .arena .say { left: auto; right: 14%; max-width: 150px; } .arena .say::after { left: auto; right: 30px; }
+    .kapi { min-height: 84px; } .kapilar.uc .kapi { grid-template-columns: auto 1fr; column-gap: 14px; align-content: center; } .kapilar.uc .kapi-simge { grid-row: span 2; margin: 0; align-self: center; } .kapi > .kapi-tas { width: 112px; height: 84px; bottom: -8px; } .kapi-tas svg { width: 66px; height: 66px; } .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 104px); }
+    .kapilar:not(.uc) .kapi { padding-bottom: 74px; } .kapilar:not(.uc) .kapi > span:not(.kapi-simge, .kapi-tas), .kapilar:not(.uc) .kapi b { max-width: none; }
+    .arena-yazi { left: 18px; width: 52%; gap: 6px; } .arena-yazi p { font-size: .96rem; } .arena-n { left: 77%; width: 142px; }
+    .karsi .rakipler { grid-auto-columns: 112px; margin: 0 -12px; } .rakip-r { height: 96px; } .karsi .rakip .nerdy { width: 68px; } .karsi .sure-satir { padding: 16px; border-radius: 22px; }
+}

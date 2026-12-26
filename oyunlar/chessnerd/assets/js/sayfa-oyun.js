@@ -1,6 +1,8 @@
 // Oyna: rakip seçme, Nerdy'ye karşı oyun ve aynı ekranda iki kişilik oyun.
+import { tasSvg } from './taslar.js?v=5';
 import { D, sakla, oyunBul } from './kayit.js?v=5';
 import { T, figur } from './dil.js?v=5';
+import { manzara } from './arena.js?v=5';
 import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=5';
 import { Ekran, sonucYazi } from './ekran.js?v=5';
 import { Beyin, kazanma } from './beyin.js?v=5';
@@ -26,9 +28,9 @@ function secimSayfasi(ana, baslik) {
   baslik(T('Oyna', 'Play'));
   const suren = D.oyunlar.filter(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length).slice(0, 4);
   ana.innerHTML = `<h1>${T('Nasıl oynamak istersin?', 'How do you want to play?')}</h1>
-    <div class="kapilar uc"><a class="kapi k-canli" href="#/canli"><span class="kapi-simge">${simge('swords', 34)}</span><b>${T('Arkadaşınla', 'With a friend')}</b><span>${T('Bağlantı yolla, canlı oyna.', 'Send a link, play live.')}</span></a>
-    <a class="kapi k-iki" href="#/oyna/ikili"><span class="kapi-simge">${simge('users', 34)}</span><b>${T('Aynı ekranda', 'Same screen')}</b><span>${T('Yanındakiyle sırayla oyna.', 'Take turns with whoever is next to you.')}</span></a>
-    <a class="kapi k-analiz" href="#/kur"><span class="kapi-simge">${simge('pen', 34)}</span><b>${T('Konum kur', 'Set up a position')}</b><span>${T('Taşları kendin diz, oradan başla.', 'Place the pieces yourself and start there.')}</span></a></div>
+    <div class="kapilar uc"><a class="kapi k-canli" href="#/canli"><span class="kapi-tas" aria-hidden="true">${tasSvg('wK')}${tasSvg('bK')}</span><span class="kapi-simge">${simge('swords', 34)}</span><b>${T('Arkadaşınla', 'With a friend')}</b><span>${T('Bağlantı yolla, canlı oyna.', 'Send a link, play live.')}</span></a>
+    <a class="kapi k-iki" href="#/oyna/ikili"><span class="kapi-tas" aria-hidden="true">${tasSvg('wN')}${tasSvg('bN')}</span><span class="kapi-simge">${simge('users', 34)}</span><b>${T('Aynı ekranda', 'Same screen')}</b><span>${T('Yanındakiyle sırayla oyna.', 'Take turns with whoever is next to you.')}</span></a>
+    <a class="kapi k-analiz" href="#/kur"><span class="kapi-tas" aria-hidden="true">${tasSvg('wR')}${tasSvg('bB')}</span><span class="kapi-simge">${simge('pen', 34)}</span><b>${T('Konum kur', 'Set up a position')}</b><span>${T('Taşları kendin diz, oradan başla.', 'Place the pieces yourself and start there.')}</span></a></div>
     ${suren.length ? `<h2>${T('Yarım kalanlar', 'Unfinished')}</h2><div class="son-oyunlar">${suren.map(o => `<a class="son-oyun" href="#/oyna/${o.id}">${miniTahta(o.fen, { yon: o.ben || 'w', son: o.hamleler.at(-1) || '' })}<span><b>${o.tur === 'bot' ? rakipAdi(o.seviye) : T('Aynı ekranda', 'Same screen')}</b><small>${Math.ceil(o.hamleler.length / 2)}. ${T('hamle', 'move')}</small></span></a>`).join('')}</div>` : ''}
     <h2>${T('Bilgisayara karşı', 'Against the computer')}</h2>${seciciHtml()}`;
   seciciBagla(ana);
@@ -49,7 +51,7 @@ function oyunSayfasi(ana, o, baslik) {
   let kapali = false, no = 0;
   const e = new Ekran(ana, o, {
     kisi, yon: bot ? ben : 'w', onsoz: bot && D.ayar.onsoz, benMi: x => !bot || x === ben,
-    yan: bot ? `<div class="rakip-kose">${nerdy('idle', 'dev', r.tema)}<b>${ad}</b><p>${T(...r.anlat)}</p></div><div class="koc-yer"></div>` : '<div class="koc-yer"></div>',
+    yan: bot ? `<div class="rakip-kose">${manzara(r.tema)}${nerdy('idle', 'dev', r.tema)}<b>${ad}</b><p>${T(...r.anlat)}</p></div><div class="koc-yer"></div>` : '<div class="koc-yer"></div>',
     eylem: '<div class="eylem-dugme"></div>',
     onHamle: u => { if (!e.oyna(u)) return; sonra(true); },
     onSure: x => { e.bitir(e.sureSonucu(x)); bitti(); },

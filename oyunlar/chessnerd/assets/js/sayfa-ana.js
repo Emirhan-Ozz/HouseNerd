@@ -1,4 +1,5 @@
 // Ana sayfa: kendi kendine oynayan ünlü oyun, rakipler, süre seçimi, günün bulmacası.
+import { tasSvg } from './taslar.js?v=5';
 import { D, gunNo, gunlukSeri } from './kayit.js?v=5';
 import { T, figur } from './dil.js?v=5';
 import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=5';
@@ -31,10 +32,10 @@ export default function (ana) {
   </section>
 
   <section class="kapilar">
-    <a class="kapi k-firtina" href="#/bulmaca/firtina"><span class="kapi-simge">${simge('yildirim', 34)}</span><b>${T('Fırtına', 'Storm')}</b><span>${T('3 dakikada kaç bulmaca?', 'How many puzzles in 3 minutes?')}</span>${D.firtina.en ? `<small>${T('Rekorun', 'Your best')}: ${D.firtina.en}</small>` : ''}</a>
-    <a class="kapi k-bulmaca" href="#/bulmaca"><span class="kapi-simge">${simge('infinity', 34)}</span><b>${T('Sınırsız bulmaca', 'Unlimited puzzles')}</b><span>${T('Seviyene göre, durmadan.', 'At your level, non-stop.')}</span>${D.bulmaca.cozulen ? `<small>${T('Puanın', 'Your rating')}: ${Math.round(D.bulmaca.puan)}</small>` : ''}</a>
-    <a class="kapi k-iki" href="#/oyna/ikili"><span class="kapi-simge">${simge('users', 34)}</span><b>${T('Aynı ekranda', 'Same screen')}</b><span>${T('Yanındakiyle sırayla oyna.', 'Take turns with whoever is next to you.')}</span></a>
-    <a class="kapi k-analiz" href="#/analiz"><span class="kapi-simge">${simge('chart', 34)}</span><b>${T('Analiz tahtası', 'Analysis board')}</b><span>${T('Dene, geri al, motora sor.', 'Try, take back, ask the engine.')}</span></a>
+    <a class="kapi k-firtina" href="#/bulmaca/firtina"><span class="kapi-tas" aria-hidden="true">${tasSvg('bQ')}${tasSvg('wN')}</span><span class="kapi-simge">${simge('yildirim', 34)}</span><b>${T('Fırtına', 'Storm')}</b><span>${T('3 dakikada kaç bulmaca?', 'How many puzzles in 3 minutes?')}</span>${D.firtina.en ? `<small>${T('Rekorun', 'Your best')}: ${D.firtina.en}</small>` : ''}</a>
+    <a class="kapi k-bulmaca" href="#/bulmaca"><span class="kapi-tas" aria-hidden="true">${tasSvg('wB')}${tasSvg('bR')}</span><span class="kapi-simge">${simge('infinity', 34)}</span><b>${T('Sınırsız bulmaca', 'Unlimited puzzles')}</b><span>${T('Seviyene göre, durmadan.', 'At your level, non-stop.')}</span>${D.bulmaca.cozulen ? `<small>${T('Puanın', 'Your rating')}: ${Math.round(D.bulmaca.puan)}</small>` : ''}</a>
+    <a class="kapi k-iki" href="#/oyna/ikili"><span class="kapi-tas" aria-hidden="true">${tasSvg('wK')}${tasSvg('bK')}</span><span class="kapi-simge">${simge('users', 34)}</span><b>${T('Aynı ekranda', 'Same screen')}</b><span>${T('Yanındakiyle sırayla oyna.', 'Take turns with whoever is next to you.')}</span></a>
+    <a class="kapi k-analiz" href="#/analiz"><span class="kapi-tas" aria-hidden="true">${tasSvg('bN')}${tasSvg('wQ')}</span><span class="kapi-simge">${simge('chart', 34)}</span><b>${T('Analiz tahtası', 'Analysis board')}</b><span>${T('Dene, geri al, motora sor.', 'Try, take back, ask the engine.')}</span></a>
   </section>
   ${D.oyunlar.some(o => o.sonuc) ? `<section><h2>${T('Son oyunların', 'Recent games')}</h2><div class="son-oyunlar">${D.oyunlar.filter(o => o.sonuc).slice(0, 4).map(o => `<a class="son-oyun" href="#/analiz/oyun/${o.id}">${miniTahta(o.fen, { yon: o.ben || 'w', son: o.hamleler.at(-1) || '' })}<span><b>${esc(o.tur === 'bot' ? rakipAdi(o.seviye) : o.tur === 'canli' ? o.ad : T('Aynı ekranda', 'Same screen'))}</b><small class="${!o.ben ? '' : o.sonuc.kazanan === null ? 'berabere' : (o.sonuc.kazanan === 0) === (o.ben === 'w') ? 'kazandi' : 'kaybetti'}">${!o.ben ? '' : o.sonuc.kazanan === null ? T('Berabere', 'Draw') : (o.sonuc.kazanan === 0) === (o.ben === 'w') ? T('Kazandın', 'Won') : T('Kaybettin', 'Lost')}</small><small>${tarih(o.zaman)}</small></span></a>`).join('')}</div></section>` : ''}`;
 
