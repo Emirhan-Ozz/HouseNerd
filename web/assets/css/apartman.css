@@ -88,7 +88,7 @@ svg { display: block; }
 .maskot .mk-parlak, .maskot .mk-isin { opacity: .55; }
 [data-vakit="gece"] .maskot :is(.mk-parlak, .mk-isin), [data-vakit="aksam"] .maskot :is(.mk-parlak, .mk-isin) { opacity: 1; }
 .raf { position: relative; z-index: 1; width: min(78vw, 1170px); height: 18px; border-radius: 6px; background: radial-gradient(circle at 50% 50%, #fff3c4 0 3.4px, #ffcf3d 3.8px 5px, transparent 5.6px) 0 0 / 30px 100%, linear-gradient(#f0565c, #c9363e 55%, #96222f); box-shadow: 0 5px 0 #5f1522, 0 0 26px rgba(255, 200, 90, .35); }
-.selamlama { position: absolute; right: 67%; bottom: 74%; width: max-content; max-width: 270px; padding: 13px 18px; border-radius: 20px; background: #fff; color: var(--murekkep); font-weight: 700; font-size: 18px; line-height: 1.3; text-align: center; box-shadow: 0 6px 0 rgba(20, 8, 30, .28); opacity: 0; transform: translateY(12px) scale(.8); transform-origin: 100% 100%; transition: opacity .2s, transform .35s var(--yay); }
+.selamlama { position: absolute; right: 60.5%; bottom: 61%; width: max-content; max-width: 18.5%; padding: 11px 14px; border-radius: 20px; background: #fff; color: var(--murekkep); font-weight: 700; font-size: 17px; line-height: 1.25; text-align: center; box-shadow: 0 6px 0 rgba(20, 8, 30, .28); opacity: 0; transform: translateY(12px) scale(.8); transform-origin: 100% 100%; transition: opacity .2s, transform .35s var(--yay); }
 .selamlama::after { content: ""; position: absolute; right: -15px; bottom: 16px; border: 9px solid transparent; border-left: 18px solid #fff; border-right: 0; }
 .selamlama.acik { opacity: 1; transform: none; }
 .tabela i { display: inline-block; font-style: normal; text-shadow: 1px 1px var(--tabela-yan), 2px 2px var(--tabela-yan), 3px 3px var(--tabela-yan), 4px 4px var(--tabela-yan), 5px 5px var(--tabela-yan), 6px 6px var(--tabela-yan), 7px 8px 0 rgba(20, 8, 30, .35), var(--isilti); }
@@ -184,7 +184,7 @@ footer p + p { margin-top: 8px; }
     .gok { --aile: min(35vw, 36vh); padding: 72px 0 146px; }
     .tabela h1 { font-size: 13.4vw; }
     .raf { width: 92vw; height: 14px; background-size: 24px 100%, auto; }
-    .selamlama { right: 66%; bottom: 72%; max-width: min(31vw, 240px); padding: 9px 12px; font-size: clamp(14px, 2.2vw, 17px); }
+    .selamlama { bottom: 58%; max-width: 19.5%; padding: 8px 10px; font-size: clamp(13px, 1.7vw, 16px); }
     .iskele { width: min(84vw, 640px); height: 26px; }
     .gunes { width: 60px; height: 60px; top: 14px; right: 18px; box-shadow: 0 0 0 9px var(--hale); }
     .gok .arkadaslar { left: 14px; top: 14px; min-height: 46px; padding: 7px 14px 7px 11px; font-size: 16px; }
@@ -220,7 +220,7 @@ footer p + p { margin-top: 8px; }
     .bilgi { grid-column: 2; grid-row: 5; }
     .paspas { grid-column: 1 / -1; margin: 0 -28px; }
 }
-@media (max-width: 719px) { .gok { padding-top: 112px; } .balon { max-width: 62%; padding: 10px 14px; font-size: 16px; } .durum { padding: 9px 13px; font-size: 14px; } }
+@media (max-width: 719px) { .gok { padding-top: 124px; } .selamlama { right: auto; left: 3%; bottom: 97%; max-width: 56vw; font-size: 14px; } .balon { max-width: 62%; padding: 10px 14px; font-size: 16px; } .durum { padding: 9px 13px; font-size: 14px; } }
 @media (max-width: 420px) { .slogan { font-size: 19px; } .durum { right: 18px; bottom: 18px; } }
 
 @media (prefers-reduced-motion: reduce) {

@@ -38,6 +38,17 @@
 .kapi-tas svg { position: absolute; bottom: 0; width: 88px; height: 88px; filter: drop-shadow(0 6px 5px rgba(10, 6, 30, .35)); transition: transform .4s cubic-bezier(.3, 1.6, .4, 1); } .kapi-tas svg:first-child { left: 0; transform: rotate(-9deg); } .kapi-tas svg:last-child { right: 0; bottom: 12px; transform: rotate(8deg); } .kapi:hover .kapi-tas svg:first-child { transform: translate(8px, -12px) rotate(8deg) scale(1.08); } .kapi:hover .kapi-tas svg:last-child { transform: translate(-3px, 4px) rotate(18deg); }
 .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 128px); text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
 
+/* Maç sonu: rakip kendi dünyasında, kazandıysan arkasında ışınlar döner */
+.sonuc-pencere { padding-top: 0; } .sonuc-pencere .sonuc { padding-top: 0; gap: 8px; } .sonuc-pencere .dialog-x { z-index: 3; background: rgba(12, 14, 28, .66); color: #fff; }
+.sonuc-sahne { position: relative; isolation: isolate; display: grid; place-items: end center; width: calc(100% + 52px); height: 214px; margin: 0 -26px 6px; overflow: hidden; border-radius: 26px 26px 0 0; } .sonuc-sahne .manzara { z-index: -2; animation: ar-gir .7s cubic-bezier(.2, .8, .3, 1); } .sonuc-sahne .nerdy { width: 158px; margin-bottom: 6px; filter: drop-shadow(0 9px 6px rgba(10, 8, 30, .35)); animation: ar-atla .6s cubic-bezier(.25, 1.5, .4, 1) .12s backwards; }
+.isin { display: none; position: absolute; left: 50%; top: 62%; z-index: -1; width: 620px; height: 620px; margin: -310px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 240, 170, .42) 0 10deg, transparent 10deg 24deg); -webkit-mask: radial-gradient(#000 12%, transparent 62%); mask: radial-gradient(#000 12%, transparent 62%); animation: isin 26s linear infinite; } .zafer .isin { display: block; } @keyframes isin { to { transform: rotate(360deg); } }
+.siradaki { position: relative; isolation: isolate; display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 12px; width: 100%; height: 84px; margin-top: 8px; padding: 0 18px 0 10px; border: 0; border-radius: 18px; overflow: hidden; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: transform .2s var(--spring); } .siradaki:hover { transform: translateY(-3px); } .siradaki .manzara { z-index: -2; } .siradaki::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, transparent 6%, rgba(12, 14, 28, .82) 34%); } .siradaki .nerdy { width: 68px; align-self: end; margin-bottom: 3px; } .siradaki small { display: block; font-size: .85rem; } .siradaki b { font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { .isin, .sonuc-sahne * { animation: none !important; } } .sakin :is(.isin, .sonuc-sahne *) { animation: none !important; }
+
+/* Öğren sayfası: her taş kendi dünyasının zemininde */
+.ders-tas { padding: 0 0 14px; overflow: hidden; gap: 8px; } .ders-r { position: relative; isolation: isolate; display: grid; place-items: end center; width: 100%; height: 138px; overflow: hidden; } .ders-r .manzara { z-index: -1; transition: transform .4s cubic-bezier(.2, .8, .3, 1); }
+.ders-r > svg:last-child { width: 104px; height: 104px; margin-bottom: 2px; filter: drop-shadow(0 6px 4px rgba(10, 6, 30, .4)); transition: transform .35s cubic-bezier(.3, 1.6, .4, 1); } .ders-tas:hover .manzara { transform: scale(1.1); } .ders-tas:hover .ders-r > svg:last-child { transform: translateY(-9px) rotate(-5deg); }
+
 @media (max-width: 1020px) { .karsi { grid-template: "sahne" auto "kadro" auto "ayar" auto / minmax(0, 1fr); } }
 @media (max-width: 720px) {
     .arena { min-height: 264px; border-radius: 22px; } .arena::after { background: linear-gradient(90deg, rgba(12, 14, 28, .78), rgba(12, 14, 28, .5) 46%, transparent 74%); }
@@ -45,5 +56,7 @@
     .kapi { min-height: 84px; } .kapilar.uc .kapi { grid-template-columns: auto 1fr; column-gap: 14px; align-content: center; } .kapilar.uc .kapi-simge { grid-row: span 2; margin: 0; align-self: center; } .kapi > .kapi-tas { width: 112px; height: 84px; bottom: -8px; } .kapi-tas svg { width: 66px; height: 66px; } .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 104px); }
     .kapilar:not(.uc) .kapi { padding-bottom: 74px; } .kapilar:not(.uc) .kapi > span:not(.kapi-simge, .kapi-tas), .kapilar:not(.uc) .kapi b { max-width: none; }
     .arena-yazi { left: 18px; width: 52%; gap: 6px; } .arena-yazi p { font-size: .96rem; } .arena-n { left: 77%; width: 142px; }
+    .sonuc-sahne { width: calc(100% + 36px); height: 184px; margin-inline: -18px; } .sonuc-sahne .nerdy { width: 138px; }
+    .ders-r { height: 104px; } .ders-r > svg:last-child { width: 78px; height: 78px; }
     .karsi .rakipler { grid-auto-columns: 112px; margin: 0 -12px; } .rakip-r { height: 96px; } .karsi .rakip .nerdy { width: 68px; } .karsi .sure-satir { padding: 16px; border-radius: 22px; }
 }

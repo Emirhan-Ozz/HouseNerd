@@ -142,6 +142,9 @@
     clearTimeout(selamSure);
     selamSure = setTimeout(() => { maskot.classList.remove('selam'); s.classList.remove('acik'); }, 4600);
   }
+  // Oyna'ya basılınca o daire büyüyüp ekranı kaplar (ortak/css/gecis.css)
+  $('liste').addEventListener('click', e => { const oda = e.target.closest('.oyna')?.closest('.kat')?.querySelector('.oda'); if (oda) { odalar.forEach(o => { o.style.viewTransitionName = ''; }); oda.style.viewTransitionName = 'oda'; } });
+  addEventListener('pageshow', () => odalar.forEach(o => { o.style.viewTransitionName = ''; }));
   maskot.addEventListener('click', e => { if (e.target.closest('.mk-ev')) selam(true); });
   setTimeout(() => { if (scrollY < innerHeight * .5) selam(false); }, 1300);
 

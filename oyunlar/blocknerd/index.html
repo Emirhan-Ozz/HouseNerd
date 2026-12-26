@@ -16,6 +16,7 @@
         window.WN = {};
         (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('blocknerd-1')) || {}; } catch (e) { } d.lang = k.dil || (o('wn_ui_lang') === 'en' ? 'en' : 'tr'); if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); d.dataset.theme = k.dunya || 'classic'; })(document.documentElement);
     </script>
+    <link rel="stylesheet" href="../ortak/css/gecis.css?v=7">
     <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

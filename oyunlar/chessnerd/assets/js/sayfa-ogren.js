@@ -8,9 +8,12 @@ import { TASLAR, GOREVLER, ALISTIRMA } from './dersler.js?v=5';
 import { acilisListesi } from './acilislar.js?v=5';
 import { oyunBaslat } from './baslat.js?v=5';
 import { tasSvg } from './taslar.js?v=5';
+import { manzara } from './arena.js?v=5';
 import { cal, hamleSesi } from './ses.js?v=5';
 import { basar } from './basarim.js?v=5';
 
+/** Her taş kendi dünyasında durur (arena.js) */
+const YER = { R: 'ruby', B: 'forest', Q: 'stardust', K: 'gold', N: 'chill', P: 'classic' };
 export default function (ana, { yol, baslik }) {
   if (yol[0] === 'tas') return yildiz(ana, baslik, TASLAR.find(t => t.id === yol[1]) || TASLAR[0], +yol[2] || 0);
   if (yol[0] === 'gorev') return gorev(ana, baslik, GOREVLER.find(g => g.id === yol[1]) || GOREVLER[0]);
@@ -18,7 +21,7 @@ export default function (ana, { yol, baslik }) {
   if (yol[0] === 'acilis') return acilislar(ana, baslik);
   baslik(T('Öğren', 'Learn'));
   const y = t => t.b.map((_, i) => D.ders[t.id + i] || 0);
-  ana.innerHTML = `<h1>${T('Satranç öğren', 'Learn chess')}</h1><h2>${T('Taşlar', 'The pieces')}</h2><div class="ders-izgara">${TASLAR.map(t => { const p = y(t), bitti = p.filter(Boolean).length; return `<a class="ders" href="#/ogren/tas/${t.id}/${Math.min(p.findIndex(x => !x) < 0 ? 0 : p.findIndex(x => !x), t.b.length - 1)}">${tasSvg('w' + t.id)}<b>${T(...t.ad)}</b><span class="ders-yol">${p.map(x => `<i class="${x ? 'y' + x : ''}"></i>`).join('')}</span>${bitti === t.b.length ? `<span class="tik">${simge('trophy', 15)}</span>` : ''}</a>`; }).join('')}</div>
+  ana.innerHTML = `<h1>${T('Satranç öğren', 'Learn chess')}</h1><h2>${T('Taşlar', 'The pieces')}</h2><div class="ders-izgara">${TASLAR.map(t => { const p = y(t), bitti = p.filter(Boolean).length; return `<a class="ders ders-tas" href="#/ogren/tas/${t.id}/${Math.min(p.findIndex(x => !x) < 0 ? 0 : p.findIndex(x => !x), t.b.length - 1)}"><span class="ders-r">${manzara(YER[t.id])}${tasSvg('w' + t.id)}</span><b>${T(...t.ad)}</b><span class="ders-yol">${p.map(x => `<i class="${x ? 'y' + x : ''}"></i>`).join('')}</span>${bitti === t.b.length ? `<span class="tik">${simge('trophy', 15)}</span>` : ''}</a>`; }).join('')}</div>
     <h2>${T('Kurallar ve ilk numaralar', 'Rules and first tricks')}</h2><div class="ders-izgara genis">${GOREVLER.map(g => `<a class="ders yatay" href="#/ogren/gorev/${g.id}">${miniTahta(g.fen, { yon: g.fen.split(' ')[1] })}<b>${T(...g.ad)}</b>${D.ders['g-' + g.id] ? `<span class="tik">${simge('trophy', 15)}</span>` : ''}</a>`).join('')}</div>
     <h2>${T('Oyun sonu alıştırmaları', 'Endgame practice')}</h2><p class="muted">${T('Motora karşı oynarsın; o elinden geleni yapar.', 'You play against the engine, and it does its best.')}</p><div class="ders-izgara genis">${ALISTIRMA.map(a => `<button type="button" class="ders yatay" data-al="${a.id}">${miniTahta(a.fen, { yon: a.fen.split(' ')[1] })}<b>${T(...a.ad)}</b><small>${a.hedef === 'kazan' ? T('Mat et', 'Checkmate') : T('Berabere kal', 'Hold the draw')}</small><small class="muted">${T(...a.ipucu)}</small>${D.ders['a-' + a.id] ? `<span class="tik">${simge('trophy', 15)}</span>` : ''}</button>`).join('')}</div>
     <div class="kapilar iki"><a class="kapi k-iki" href="#/ogren/kare"><span class="kapi-simge">${simge('grid', 34)}</span><b>${T('Kareyi bul', 'Find the square')}</b><span>${T('30 saniyede kaç kare bulursun?', 'How many squares can you find in 30 seconds?')}</span>${D.koor.en ? `<small>${T('Rekorun', 'Your best')}: ${D.koor.en}</small>` : ''}</a><a class="kapi k-analiz" href="#/ogren/acilis"><span class="kapi-simge">${simge('book', 34)}</span><b>${T('Açılış kitabı', 'Opening book')}</b><span>${T(`${acilisListesi().length} açılış, adıyla ve hamleleriyle.`, `${acilisListesi().length} openings with names and moves.`)}</span></a></div>`;

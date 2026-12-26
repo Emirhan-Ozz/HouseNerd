@@ -1,0 +1,12 @@
+/* Siteler arası geçiş: apartmandan oyuna girerken ve geri dönerken sayfa beyaza düşmez, kapıdan geçer gibi büyüyerek değişir. Desteklemeyen tarayıcıda sayfa eskisi gibi açılır. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: gecis-git .32s cubic-bezier(.5, 0, .8, .4) both; }
+    ::view-transition-new(root) { animation: gecis-gel .42s cubic-bezier(.15, .8, .3, 1) both; }
+    /* Tıklanan daire (web/assets/js/apartman.js, .oyna) ekranı kaplayana kadar yaklaşır */
+    ::view-transition-group(oda) { z-index: 1; animation: none; }
+    ::view-transition-old(oda) { animation: gecis-oda .42s cubic-bezier(.5, 0, .75, .4) both; }
+}
+@keyframes gecis-git { to { opacity: 0; } }
+@keyframes gecis-gel { from { opacity: 0; transform: scale(.965); } }
+@keyframes gecis-oda { 60% { opacity: 1; } to { opacity: 0; transform: scale(2.6); } }
