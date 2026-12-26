@@ -42,7 +42,7 @@ node kontrol.mjs chessnerd
 
 Chrome standart konumunda değilse `CHROME_PATH` ile çalıştırılabilir dosyanın yolunu belirt. Geçici profil `.ekip/` altında oluşturulur ve çıkışta temizlenir. Supabase ve WebSocket trafiği kesilir. Başarısız dış kaynak isteği bir kez tekrar denenir. Sorun bulunursa çıkış kodu **1**, tüm kontroller geçerse **0** olur.
 
-FightNerd ve TennisNerd, `oyunlar/ortak/js/vendor/three/` altındaki Three.js 0.180.0 dosyalarını kullanır. Dosyalar resmi `three` npm paketinden alınmıştır. MIT lisansı aynı klasördedir.
+FightNerd ve TennisNerd, `oyunlar/ortak/js/vendor/three/` altındaki Three.js 0.180.0 dosyalarını kullanır. İki oyun da ortak WebGL modüllerini yükler. FightNerd ayrıca görüntü efektleri için gereken modülleri yükler. Dosyalar resmi `three` npm paketinden alınmıştır. MIT lisansı aynı klasördedir.
 
 ## Yayınlamak
 
@@ -231,7 +231,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 
 ## FightNerd
 
-Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, konuklardan güçler, koşu bitince mürekkeple kalıcı geliştirme. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, konuklardan güçler, koşu bitince mürekkeple kalıcı geliştirme. Üç boyutlu çizim için gereken Three.js dosyaları oyunla birlikte aynı sunucudan yüklenir.
 
 | Dosya (`oyunlar/fightnerd/assets/js/`) | İşi |
 | --- | --- |
@@ -251,7 +251,7 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 
 ## TennisNerd
 
-Üç boyutlu tenis ve masa tenisi. On dört temanın her biri bir kort ve bir masadır. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+Üç boyutlu tenis ve masa tenisi. On dört temanın her biri bir kort ve bir masadır. Üç boyutlu çizim için gereken Three.js dosyaları oyunla birlikte aynı sunucudan yüklenir. Arkadaşla canlı maç için internet bağlantısı gerekir.
 
 | Dosya (`oyunlar/tennisnerd/assets/js/`) | İşi |
 | --- | --- |

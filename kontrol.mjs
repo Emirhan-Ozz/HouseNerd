@@ -154,6 +154,7 @@ async function sayfalar(oyun) {
 const supabase = u => /(^|\.)supabase\.co$/i.test(u.hostname.replace(/\.$/, ''));
 const disYanitlar = new Map();
 async function disYanit(url, method, headers) {
+  if (url.hostname === 'cdn.jsdelivr.net') return null;
   // Aynı yazı tipi gibi ortak dosyalar için iki denemeyi sekmeler arasında paylaş.
   const secilen = Object.fromEntries(Object.entries(headers).filter(([ad]) =>
     /^(accept|accept-language|user-agent|origin|referer)$/i.test(ad)));
@@ -301,6 +302,29 @@ async function tara(cdp, origin, is) {
       } while ((!hazir || performance.now() - hareket < 180) && performance.now() < son);
       return hazir;
     };
+    const baslat = {
+      fightnerd: { dugme: '#main a[href="#/oyna"]', skor: '#hCan' },
+      tennisnerd: { dugme: '#main #oyna', skor: '.tablo .servis .t-p' },
+    }[oyun];
+    if (baslat) {
+      yer = `${oyun} ${telefon ? 'telefon' : 'masaüstü'} · CDN kapalı oyun başlangıcı`;
+      const { dugme, skor } = baslat;
+      const nav = await komut('Page.navigate', { url: `${origin}${dizin}?kontrol=baslat#/` });
+      const dugmeIfadesi = `document.querySelector(${JSON.stringify(dugme)})`;
+      if (nav.errorText || !await olc(`location.search === '?kontrol=baslat' && !!${dugmeIfadesi}`, 8000)) {
+        bildir(yer, nav.errorText || 'ana menüde başlatma düğmesi bulunamadı');
+        return;
+      }
+      await komut('Runtime.evaluate', { expression: `${dugmeIfadesi}.click()` });
+      const cizildi = await olc(`(() => {
+        const skor = document.querySelector(${JSON.stringify(skor)});
+        const gl = skor?.textContent.trim() && document.querySelector('#saha')?.getContext('webgl2');
+        return Boolean(gl && !gl.isContextLost());
+      })()`, 8000);
+      if (cizildi) console.log(`${yer} doğrulandı.`);
+      else bildir(yer, 'WebGL sahnesi ve oyun göstergesi hazırlanmadı');
+    }
+
     let oncekiHazir = false;
     for (const [i, sayfa] of yollar.entries()) {
       sure.signal.throwIfAborted();

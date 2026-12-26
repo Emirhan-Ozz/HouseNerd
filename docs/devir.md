@@ -8,6 +8,8 @@
 
 **Nerede kalındı:** İlk görev tamamlandı. `kontrol.mjs` ve README kullanımı eklendi. FightNerd ve TennisNerd'in Three.js 0.180.0 çizim dosyaları MIT lisansıyla yerelleştirildi. Geçici ChessNerd kopyasındaki kasıtlı JS hatası, Promise reddi, `console.error`, HTTP 404 ve telefon taşması yakalandı. Komut 1 döndü ve kopya kaldırıldı. Ardışık iki tam tarama 81,0 ve 69,5 saniyede 0 döndü. Her tur 138 sayfa açılışını ve 20 test dosyasını denetledi. `node kontrol.mjs chessnerd` de 16 sayfa açılışı ve üç test dosyasıyla 20,1 saniyede 0 döndü. Sıradaki görevi bekçi `docs/gorevler.md` listesinden seçer.
 
+**Three.js görevi:** Tamamlandı. MIT lisanslı yerel Three.js 0.180.0 dosyaları ve importmap'ler doğrulandı. TennisNerd'e yerel `modulepreload` eklendi, README güncellendi. TennisNerd iki ortak WebGL modülünü, FightNerd efektlerle birlikte on modülü kullanıyor. `node kontrol.mjs`, jsDelivr engelliyken masaüstü ve telefon görünümünde FightNerd'de yeni koşuyu ve TennisNerd'de bilgisayara karşı maçı başlattı. Yükseltilmiş oturumdaki tam kontrol 138 sayfa açılışı ve 20 birim test dosyasıyla 128,0 saniyede 0 döndü. Sıradaki görevi bekçi seçebilir.
+
 **Başlangıç durumu (27.12.2026):** Oyunların ve ortak paketin 17 birim testi geçiyor. Tarayıcı kontrolü henüz yok.
 
 **Bekleyen onay:** `main`'e birleştirme ve canlı veritabanına SQL uygulama. İkisi de gece yapılmaz; `docs/emirhan.md`.
