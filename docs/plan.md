@@ -1,0 +1,111 @@
+# Plan: ortak hesap, sonuçlar ve liderlik
+
+## 0. Değişmez kurallar (her görevde geçerli)
+
+1. **Commit ve push atma, dal değiştirme, `main`'e dokunma.** Genel talimatlarında "bitince commit ve push" yazsa bile burada geçerli değildir; commit ve push'u bekçi yapar. `main` canlı siteyi yayınlar.
+2. **Canlı Supabase'e hiçbir şey yazma, hesap açma, SQL uygulama, fonksiyon yayınlama.** Denemeler sahte sunucuyla (`test/sahte-supabase.mjs`) ve yerel PGlite ile yapılır. Tarayıcı testlerinde `*.supabase.co` istekleri ve WebSocket bağlantıları kesilir.
+3. Bu klasörün dışına yazma. `C:\GitHub\DencoreX\urunler\wordnerd` yalnızca okunur. `C:\GitHub\DencoreX\urunler\housenerd` eski kopyadır, oraya bakma. WordNerd'in kendi reposuna dokunma.
+4. Şifre, gizli anahtar, `service_role` anahtarı yazma. İstemcideki `sb_publishable_…` anahtarı zaten herkese açıktır.
+5. Lichess ve chess.com yalnızca özellik örneğidir. Kodlarını, taş çizimlerini, seslerini, metinlerini kopyalama. Bütün çizimler bu repoda, elle ya da betikle yapılır.
+6. Kontrol komutu (`node kontrol.mjs`) senin işinle ilgisiz bir yerden kırıksa önce onu düzelt, yoksa sonraki bütün görevler takılır. Kontrolü gevşeterek geçirme. Göreve sığmayan işi yarım ve bozuk bırakma: çalışan kısmı bırak, kalanı `docs/devir.md`'ye yaz.
+7. Emirhan'ın hesabı gereken her şeyi (SQL, fonksiyon yayınlama, canlıda deneme, WordNerd reposu) `docs/emirhan.md`'ye ekle.
+8. Verdiğin kararı bu dosyadaki "Karar günlüğü"ne, bulduğun hatayı `docs/hatalar.md`'ye yaz.
+
+## 1. Emirhan'ın listesi (aynen)
+
+- Bütün sitelerdeki ana sayfaya dönme butonunu en sola yasla.
+- WordNerd'deki giriş sistemini tüm sitelere uygula: her oyuna ortak hesapla girilsin, oyuncuların verileri tutulsun. Her siteye misafir olarak da girilebilsin.
+- Sitelerin temalarına bak. Satranç sitesinde hâlâ WordNerd arka planları var, bu değişmeli.
+- Optimize edilecek ne varsa optimize et, bugları bul. Genel olarak siteyi 20-50 kat daha yüksek seviyeye çıkar.
+- ChessNerd: yeni, muazzam satranç tahtası ve taş temaları.
+- ChessNerd: arkadaş ve profil sistemlerinde maç geçmişleri gözüksün, analiz tahtaları olsun. Lichess örnek alınsın.
+- ChessNerd: Klasik ve Koyu Klasik temalarını değiştir, arkada harfler yerine taşlar olsun.
+- ChessNerd: rating/elo sistemi ekle, lichess veya chess.com referans alınsın.
+- CandyNerd: kayıtlı ve oynayan herkesin kaçıncı levelda olduğu, profillerde eski levelları kaç hareket, kombo, puan ve yıldızla geçtiği gözüksün. Yoksa her bölüm için yıldız sistemi ekle.
+- NoWorryNerd: her mini oyunun içeriğine göre leaderboardu olsun.
+- BallNerd: yalnızca maç geçmişi tutulsun. Kim yendi gözüksün, tıklanınca hangi topların sokulduğu, kaç vuruş ve kaç faul olduğu görülsün.
+- RunNerd: leaderboardda en yüksek skor gözüksün.
+- FastNerd: RunNerd ile aynı mantık.
+- BlockNerd: leaderboardda bölüm başı yıldız ve hamle, kimin hangi bölümde olduğu gözüksün. Bunlar profilde de olsun.
+- FightNerd: leaderboardda gelinen en yüksek seviye ve yapılan build gözüksün.
+- TennisNerd: bilgisayara karşı ve 1v1 bütün maç geçmişleri tutulsun. Leaderboardda her modda en çok kazananlar gözüksün.
+
+"20-50 kat" ölçülemediği için her oyuna bir **hata ve hız turu** kondu (bölüm 8).
+
+## 2. Repo hakkında bilinmesi gerekenler
+
+- Düz HTML/CSS/JS, derleme yok. Portal `web/`, oyunlar `oyunlar/<ad>/`, ortak paket `oyunlar/ortak/`. Ayrıntı `README.md`; işe başlamadan ilgili bölümünü oku.
+- ChessNerd, CandyNerd, NoWorryNerd, BallNerd, TennisNerd `ortak/js/ekosistem.js` çağırır; RunNerd, FastNerd, BlockNerd, FightNerd ve portal `ortak/js/arkadaslik.js` çağırır. Hepsine gelecek bir şey iki girişten de verilmelidir.
+- **WordNerd canlıda `ortak/js/wordnerd.js` dosyasını buradan yükler.** Ortak pakette `.ek-ev.wn`, `arkadaslik.js` ve `pencere.js` davranışını bozma. `wordnerd.js` yeni hesap modülünü yüklemez; WordNerd'in kendi oturumu vardır.
+- Dosya değişince `?v=` artmalı: oyunda `sh test/surum.sh`, ortak pakette `sh oyunlar/ortak/test/surum.sh`. Windows'ta `& "C:\Program Files\Git\bin\sh.exe" test/surum.sh`. Yeni ortak dosyaları da bu betiklerin kapsadığını doğrula.
+- Kısıtlı oturumda Chrome (`GPU process isn't usable`), localhost ve npm (`EACCES`) çalışmaz. Aynı komutu yükseltilmiş izinle yeniden çalıştır; bu bilgisayarda öyle çalıştığı denendi.
+- Metinler iki dillidir: `T('Türkçe', 'English')`. Yazı kısa ve sade olur, uzun tire kullanılmaz.
+- Kayıtlar `localStorage`'dadır (`chessnerd-1`, `candynerd-1`…). Var olan kayıtları bozma, sıfırlama ya da yeniden adlandırma; yeni alan eklersen eski kayıtla aç ve dene.
+- Silmede, kaydedilmemiş formu kapatmada, üzerine yazmada ve süren maçtan çıkışta onay sorulur (`sor(...)`).
+
+## 3. Hesap kararları
+
+- WordNerd'ün Supabase projesi ve hesapları kullanılır. İki site aynı adreste (`emirhan-ozz.github.io`) olduğu için `localStorage` ortaktır. **Oturum anahtarı `wn_auth`**; birinde giren öbüründe de girmiş olur, çıkan ikisinden de çıkar.
+- `supabase-js` WordNerd'dekinin aynısı olmalı (`web/assets/js/vendor/supabase.js`, MIT; `ortak/js/vendor/` içine kopyalanır, lisans notuyla). Kendi istemcimizi yazmıyoruz: yenileme anahtarı iki sitede aynı anda kullanılırsa oturum düşer, kitaplığın sekmeler arası kilidi bunu önler. Aynı ayarlar: `storageKey: 'wn_auth'`, `detectSessionInUrl: false`.
+- 223 KB'lık kitaplık **yalnızca gerekince** iner: tarayıcıda `wn_auth` varsa ya da giriş penceresi açılınca. Misafir hiç indirmez.
+- WordNerd'ün öteki kayıtlarına uyulur (`boot.js`, `auth.js`): `wn_me` profil özeti (`id,username,role,is_demo,avatar`), `wn_seen` son işlem zamanı, `wn_keep` "Beni hatırla". 30 dakika kuralı aynen uygulanır ve oyun oynarken `wn_seen` tazelenir; yoksa uzun maçtan sonra WordNerd oturumu kapatır.
+- Giriş ve kayıt oyunun içinde, pencerede yapılır. Giriş: `signInWithPassword`, e-posta `<ad>@users.wordnerd.local`. Kayıt: var olan `register` Edge Function'ı; dönen kurtarma kodu bir kez gösterilir ve "Kaydettim" denmeden pencere kapanmaz. "Şifremi unuttum" ve hesap ayarları WordNerd sayfalarına bağlantıdır.
+- Yönetici hesabı oyunlarda sıradan üye gibi davranır.
+- **Misafir** bu bilgisayarda oynayan, hesabı olmayan kişidir; sunucuda misafir hesabı açılmaz. İlk açılışta kapı gibi duran bir giriş ekranı yoktur: oyun hemen açılır, üst menüde "Giriş yap" düğmesi durur, pencerede "Misafir olarak devam et" vardır. WordNerd'de misafir oturumu (`role = 'guest'`) açıksa burada da misafir sayılır.
+- Misafirin sonuçları yalnızca bu tarayıcıda durur. Sonradan giriş yapınca **liderliğe gönderilmez** (sunucu görmediği sonuca güvenemez); profilinde "bu tarayıcıda" bölümünde görünür.
+- Giriş yapınca oyuncunun görünen adı kullanıcı adıdır.
+- **İlerleme hesaba bağlanır** (bölüm kilitleri, para, kıyafet): tablo `hn_kayit`, yalnızca sahibi okur ve yazar. Sıralamada asla kullanılmaz. Tarayıcıda ve hesapta iki farklı kayıt varsa sessizce üstüne yazılmaz: ikisinin özeti gösterilip sorulur. Aynı tarayıcıda başka hesaba geçilince önceki kayıt silinmez, sahibinin adıyla saklanır.
+
+## 4. SQL ve güven kuralları
+
+- Dosyalar `supabase/migrations/20261227HHMMSS_hn_<konu>.sql`. Veritabanı WordNerd'ünkidir: bütün tablo ve public fonksiyon adları `hn_` ile başlar. WordNerd'ün tablo, fonksiyon, tetikleyici ve policy'leri değiştirilmez; yalnızca `public.profiles`, `public.follows`, `public.take_attempt`, `auth.uid()` kullanılır.
+- İç fonksiyonlar `hn` şemasında durur. `private` şemasına koyma: WordNerd'ün migration'ları oradaki yetkileri topluca geri alıyor.
+- Dosyalar tek tek, sırayla ve yeniden çalıştırılınca zarar vermeyecek biçimde yazılır. Silen ya da WordNerd verisini değiştiren satır olmaz.
+- Her tabloda RLS açık. `anon` ve `authenticated` hiçbir `hn_` tablosuna yazamaz; yazma yalnızca `security definer` RPC ya da Edge Function (`service_role`) ile. Her fonksiyonda `set search_path = ''`. Yeni fonksiyonlara `execute` kendiliğinden verilmez, açıkça ver.
+- Misafir (`profiles.role = 'guest'`) sonuç yazamaz. Hesap silinince verisi de silinir (`on delete cascade`).
+- **Tarayıcıdan gelen skor olduğu gibi kabul edilmez.** Üç düzey vardır ve her sonuç hangisiyle kabul edildiğini taşır:
+  1. `tekrar`: tohum sunucudan gelir, istemci hamle/girdi kaydını yollar, Edge Function oyunun kendi `motor.js` dosyasıyla yeniden oynatıp skoru **kendisi** hesaplar. BlockNerd, CandyNerd, RunNerd, FastNerd.
+  2. `iki_taraf`: 1v1 maçta iki oyuncu da aynı sonucu bildirirse sayılır; uyuşmazsa "anlaşmazlık" olur ve sıralamaya girmez. BallNerd ve TennisNerd canlı maçları. Satrançta bundan fazlası var: her hamleyi sunucu denetler (bölüm 6).
+  3. `sinir`: tekrar oynatılamayan oyunda tek kullanımlık bilet (`hn_basla`), sunucunun ölçtüğü süre, o sürede ulaşılabilecek en yüksek puan ve hız sınırı. NoWorryNerd, FightNerd, bilgisayara karşı maçlar. Bu düzey hileyi zorlaştırır, bütünüyle önlemez; arayüzde ve README'de olduğundan güçlü gösterilmez.
+- Tekrar oynatma fonksiyonu yayınlanmamışsa o oyunların sonuçları "doğrulama bekliyor" kalır, sıralamaya girmez.
+- **SQL uygulanmadan da her şey çalışır.** RPC yoksa (404, `PGRST202`), ağ yoksa ya da oturum yoksa oyun hata göstermez; sonuç yerelde durur, sıralama ekranı "Sıralama henüz açılmadı" der ve bu tarayıcıdaki sonuçları gösterir.
+- Testler: `supabase/test/calistir.mjs`, PGlite ile (`@electric-sql/pglite`, Apache-2.0, yalnızca geliştirme bağımlılığı). Zemin olarak `auth.users`, `auth.uid()`, roller ve WordNerd'den kullanılan üç nesnenin küçük bir taklidi kurulur. Her tablo ve RPC için `anon`, misafir, üye ve başka üye denenir.
+- Edge Function'ların mantığı düz `.js` dosyasında durur ki Node'da denensin; `index.ts` yalnızca ince bir kabuktur. Oyun motorları `supabase/functions/_shared/motor/` içine betikle kopyalanır (`?v=` ekleri silinir); test, kopyanın kaynakla aynı olduğunu denetler.
+
+## 5. Ortak sonuç, sıralama ve profil
+
+- `ortak/js/hesap.js` oturum, `hesap-ekran.js` pencere ve düğme, `sonuc.js` yerel geçmiş ve gönderme kuyruğu, `siralama.js` sıralama, `profil.js` profil. Hepsi gerekince yüklenir.
+- Yerel geçmiş IndexedDB'de (`nerd-sonuc`) durur, çünkü `localStorage` bütün siteler için toplam 5 MB'tır ve "bütün maçlar" oraya sığmaz. Açılamazsa bellekte tutulur, oyun durmaz.
+- Bir sonuç: `{ id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }`. `ayrinti` oyuna özeldir ve küçüktür.
+- Oyundaki "her şeyi sil" düğmesi o oyunun yerel geçmişini de siler ve bunu onay metninde söyler.
+- Sayfalar her oyunda aynı yoldadır: `#/siralama` ve `#/profil/<kullanıcı>` (boşsa kendi profilin). Görünüş oyunun renklerini alır.
+- Sıralamada "Herkes / Takip ettiklerim" ve gerekiyorsa mod seçimi olur; kendi sıran ilk sayfada değilse altta ayrıca görünür. Takip WordNerd'ün `follows` tablosundan okunur.
+- Arkadaş listesi hesapsız çalışmayı sürdürür. Arkadaş penceresinde her arkadaşın yanında "Maçlar" olur: onunla yerelde oynananlar ve hesabı biliniyorsa profili.
+
+## 6. ChessNerd kararları
+
+- Rating **Glicko-2** (yayımlanmış açık yöntem). Başlangıç 1500, sapma 350, oynaklık 0,06; sapma 110'un üstündeyse yanında "?" görünür. Türler ayrı: Bullet, Blitz, Hızlı, Klasik (`rakipler.js` `sureAdi`). Süresiz oyun puansızdır.
+- Yalnızca iki üyenin canlı oyunu puanlıdır ve oyun başlamadan iki taraf da "Puanlı"yı görür. Nerdy'ye karşı, aynı ekranda ve misafirle oynanan oyun puansızdır.
+- Rating'i tarayıcı hesaplamaz. Puanlı oyunda hamleler anlık kanala ek olarak `hn-satranc` Edge Function'ına gider; sunucu `satranc.js` ile hamlenin kurala uygunluğunu, sırayı ve saati denetler, sonucu (mat, pat, tekrar, süre, terk, anlaşma) kendisi bulur ve iki rating'i tek işlemde günceller. Fonksiyon yayında değilse "Puanlı" seçeneği kapalı görünür.
+- Bulmaca puanı (`D.bulmaca.puan`) yereldir ve ayrı kalır.
+- Analiz için **dışarıdan motor eklenmiyor**: Stockfish GPL-3'tür ve bütün siteyi etkiler. Kendi motorumuz (`motor.js`, işçi parçacığında) geliştirilir. Yine de motor eklenirse adı, sürümü ve lisansı buraya yazılır.
+- "Harf" taş takımı seçenek olarak kalır, seçmiş olanın ayarı bozulmasın; arka planlardaki harfler kalkar.
+
+## 7. NoWorryNerd ölçüleri
+
+Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{ olcu, yon, tavan, azSure }`. Puanlı oyunlarda en yüksek puan; `mutfak` bulunan tarif (en çok 54), eşitlikte önce bitiren; `cay` toplam çay, büyük sayılar kısaltılarak; `dugme` puan; `zar` en yüksek puan ve kazanma sayısı; `kule` kat sayısı da; `yagmur` ve `sise` kelime sayısı da; `koro` tur da gösterilir. `tavan` ve `azSure` motorun gerçek kurallarından hesaplanır, uydurulmaz; hesabı yorumda yazar.
+
+## 8. Hata ve hız turu nasıl yapılır
+
+1. Oyunu masaüstünde ve telefonda baştan sona gerçekten oyna (`test/surucu.js` ya da CDP ile). Yarıda çıkma, geri tuşu, sayfa yenileme, bozuk kayıt, dil ve tema değiştirme, sekmeyi arkaya alma, ekranı döndürme, ağ kesilmesi, uzun oyunda bellek de denensin.
+2. En az üç gerçek hata ara. Bulunamazsa hata uydurma, neyin denendiğini yaz.
+3. Önce ölç: açılıştaki istek sayısı, inen KB, ilk çizim süresi, oyun sırasında kare süresi (ortalama ve en kötü %1). En pahalı bir iki şeyi düzelt, aynı yöntemle yeniden ölç.
+4. `docs/hatalar.md`'ye oyun başlığı altında yaz: **Hata** (nasıl tekrarlanır), **Kanıt** (konsol çıktısı, ölçüm ya da düzeltmeden önce kalan test), **Düzeltme** (dosya ve ne değişti), **Hız** (önce / sonra sayıları). Tekrarlanabilen hataya test ekle.
+5. Hızlandırırken görünüşü ve oynanışı bozma.
+
+## 9. Karar günlüğü
+
+- 27.12.2026: İşi yalnızca Codex yapar (`ekip.json` `isciler`); limite takılınca bekçi 30 dakikada bir yeniden dener. Claude'a devredilmez.
+- 27.12.2026: Tur süresi 90 dakika. Kontrol komutu bekçide en çok 10 dakika sürebilir; hedef 2 dakikanın altı.
+- 27.12.2026: Kontrol, istenenlere ek olarak oyunların birim testlerini de çalıştırır (hepsi birkaç saniye).
+- 27.12.2026: `three.js` (MIT) CDN yerine repodan yüklenecek; CDN'e ulaşılamayınca FightNerd ve TennisNerd hiç açılmıyor.

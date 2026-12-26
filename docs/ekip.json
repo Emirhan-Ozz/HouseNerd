@@ -1,0 +1,7 @@
+{
+  "isciler": ["codex"],
+  "kontrol": "node kontrol.mjs",
+  "turDakika": 90,
+  "beklemeDakika": 30,
+  "deneme": 3
+}
