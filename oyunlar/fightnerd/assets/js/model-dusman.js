@@ -1,5 +1,5 @@
 // 70 düşmanın yontuları. Ayak y=0'da, yüz +z'ye bakar. Parçalar: ay (yürüyen ayak), kan (çırpan kanat), kol (sallanan kol), don (dönen parça).
-import { yont } from './yontu.js?v=7';
+import { yont } from './yontu.js?v=8';
 const PI = Math.PI, K = '#14121f', B = '#ffffff';
 const G = {}, m = (id, g, ...p) => { G[id] = { g, p }; };
 const ay = (x, y, f, z = 0) => ({ t: 'ay', x, y, z, f }), kan = (x, y, z, f) => ({ t: 'kan', x, y, z, f }), kol = (x, y, z, f) => ({ t: 'kol', x, y, z, f }), don = (x, y, z, f, hz = 3, eks = 'y') => ({ t: 'don', x, y, z, f, hz, eks });

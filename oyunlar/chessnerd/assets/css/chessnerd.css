@@ -1,6 +1,6 @@
 /* ChessNerd'e özgü görünüm. Ortak tema renkleri klasik satranç paletleriyle genişletilir. */
 :root { --font: Rubik, ui-rounded, "Segoe UI", system-ui, sans-serif; --acik: #f0ead6; --koyu: #7fae6a; --son: 255, 214, 64; --bas: 700; }
-:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=14"); }
+:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=15"); }
 [data-theme="salon"] {
   --bg-top: #eee4d0; --bg: #e9dfca; --bg-bottom: #dbccb1;
   --surface: #fffdf6; --surface-2: #f3ebdb; --text: #232d27; --muted: #4e5750; --border: #cfbea0;
@@ -11,7 +11,7 @@
 }
 [data-theme="salon"].kendi .theme-fx {
   display: block;
-  background: url("../img/salon.svg?v=14") center / cover no-repeat;
+  background: url("../img/salon.svg?v=15") center / cover no-repeat;
 }
 [data-theme="salon"] :is(.kahraman-yazi, .vitrin-alt) {
   background: var(--surface);
@@ -320,15 +320,15 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
    Manzaranın önünde, yazının ve tahtanın arkasında durur. Durağandır; yalnızca seçili temanın SVG'si iner. */
 .satranc-manzara { position: fixed; left: 0; right: 0; bottom: 0; height: min(42vh, 420px); z-index: -1; pointer-events: none; background: none 0 0 / 100% 100% no-repeat; }
 @media (max-width: 760px) { .satranc-manzara { bottom: calc(44px + env(safe-area-inset-bottom)); } } /* alt gezinti çubuğu taşları örtmesin */
-[data-theme="aqua"] .satranc-manzara { background-image: url("../img/manzara/aqua.svg?v=14"); }
-[data-theme="neon"] .satranc-manzara { background-image: url("../img/manzara/neon.svg?v=14"); }
-[data-theme="granite"] .satranc-manzara { background-image: url("../img/manzara/granite.svg?v=14"); }
-[data-theme="chill"] .satranc-manzara { background-image: url("../img/manzara/chill.svg?v=14"); }
-[data-theme="ruby"] .satranc-manzara { background-image: url("../img/manzara/ruby.svg?v=14"); }
-[data-theme="forest"] .satranc-manzara { background-image: url("../img/manzara/forest.svg?v=14"); }
-[data-theme="retro"] .satranc-manzara { background-image: url("../img/manzara/retro.svg?v=14"); }
-[data-theme="gold"] .satranc-manzara { background-image: url("../img/manzara/gold.svg?v=14"); }
-[data-theme="stardust"] .satranc-manzara { background-image: url("../img/manzara/stardust.svg?v=14"); }
-[data-theme="ekim29"] .satranc-manzara { background-image: url("../img/manzara/ekim29.svg?v=14"); }
-[data-theme="nisan23"] .satranc-manzara { background-image: url("../img/manzara/nisan23.svg?v=14"); }
-[data-theme="xmas"] .satranc-manzara { background-image: url("../img/manzara/xmas.svg?v=14"); }
+[data-theme="aqua"] .satranc-manzara { background-image: url("../img/manzara/aqua.svg?v=15"); }
+[data-theme="neon"] .satranc-manzara { background-image: url("../img/manzara/neon.svg?v=15"); }
+[data-theme="granite"] .satranc-manzara { background-image: url("../img/manzara/granite.svg?v=15"); }
+[data-theme="chill"] .satranc-manzara { background-image: url("../img/manzara/chill.svg?v=15"); }
+[data-theme="ruby"] .satranc-manzara { background-image: url("../img/manzara/ruby.svg?v=15"); }
+[data-theme="forest"] .satranc-manzara { background-image: url("../img/manzara/forest.svg?v=15"); }
+[data-theme="retro"] .satranc-manzara { background-image: url("../img/manzara/retro.svg?v=15"); }
+[data-theme="gold"] .satranc-manzara { background-image: url("../img/manzara/gold.svg?v=15"); }
+[data-theme="stardust"] .satranc-manzara { background-image: url("../img/manzara/stardust.svg?v=15"); }
+[data-theme="ekim29"] .satranc-manzara { background-image: url("../img/manzara/ekim29.svg?v=15"); }
+[data-theme="nisan23"] .satranc-manzara { background-image: url("../img/manzara/nisan23.svg?v=15"); }
+[data-theme="xmas"] .satranc-manzara { background-image: url("../img/manzara/xmas.svg?v=15"); }

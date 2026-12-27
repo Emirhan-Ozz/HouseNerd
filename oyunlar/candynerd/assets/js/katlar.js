@@ -1,5 +1,5 @@
 // On katın adı, rengi ve yeni gelen kuralı. Bölüm numarasından kat: ceil(n / 20)
-import { T } from './dil.js?v=9';
+import { T } from './dil.js?v=10';
 export const KATLAR = [
   { ad: ['Lokum Limanı', 'Lokum Harbour'], r: '#ff7aa8', k: '#c2316c', krema: '#fff1f6', yeni: 'pudra', soz: ['Şerbet denizinin kıyısında ilk siparişler.', 'First orders by the sherbet sea.'] },
   { ad: ['Nane Ormanı', 'Mint Forest'], r: '#3cc98a', k: '#0e7a4c', krema: '#e6fff1', yeni: 'biskuvi', soz: ['Ağaçları lolipop, taşları bisküvi.', 'Lollipop trees and biscuit stones.'] },

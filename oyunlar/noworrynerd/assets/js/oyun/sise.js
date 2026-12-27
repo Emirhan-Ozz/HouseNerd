@@ -1,9 +1,9 @@
 // Şişedeki Mektup: ıslanan mektubun harfleri karışmış. Harflere sırayla dokun, kelimeyi kur.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, ara, GOVDE } from '../cizgi.js?v=8';
-import { afis, dalga, dugmeCiz, icinde, kumsal } from '../sahneler.js?v=8';
-import { esya } from '../esya.js?v=8';
-import { dil } from '../dil.js?v=8';
-import { SISE } from '../kelimeler.js?v=8';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, ara, GOVDE } from '../cizgi.js?v=9';
+import { afis, dalga, dugmeCiz, icinde, kumsal } from '../sahneler.js?v=9';
+import { esya } from '../esya.js?v=9';
+import { dil } from '../dil.js?v=9';
+import { SISE } from '../kelimeler.js?v=9';
 const SURE = 90, RENK = [MERCAN, DENIZ, '#e08a12', '#7a5cd6', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, d = dil(), bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), KY = ust + (H - ust) * (dik ? .3 : .3), HY = ust + (H - ust) * (dik ? .62 : .66), BY = H - 84, BW = dik ? 170 : 180, bx = i => cx + (i - 1) * (BW + 16) - BW / 2;

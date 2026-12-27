@@ -1,17 +1,17 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=14';
-import { T, dil } from './dil.js?v=14';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=14';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=11';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=14';
-import { Tahta, tahtalar } from './tahta.js?v=14';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=14';
-import { cal } from './ses.js?v=14';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=15';
+import { T, dil } from './dil.js?v=15';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=15';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=13';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=15';
+import { Tahta, tahtalar } from './tahta.js?v=15';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=15';
+import { cal } from './ses.js?v=15';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=14'), oyna: () => import('./sayfa-oyun.js?v=14'), canli: () => import('./sayfa-canli.js?v=14'), bulmaca: () => import('./sayfa-bulmaca.js?v=14'),
-  analiz: () => import('./sayfa-analiz.js?v=14'), kur: () => import('./sayfa-kur.js?v=14'), ogren: () => import('./sayfa-ogren.js?v=14'), defter: () => import('./sayfa-defter.js?v=14'),
+  '': () => import('./sayfa-ana.js?v=15'), oyna: () => import('./sayfa-oyun.js?v=15'), canli: () => import('./sayfa-canli.js?v=15'), bulmaca: () => import('./sayfa-bulmaca.js?v=15'),
+  analiz: () => import('./sayfa-analiz.js?v=15'), kur: () => import('./sayfa-kur.js?v=15'), ogren: () => import('./sayfa-ogren.js?v=15'), defter: () => import('./sayfa-defter.js?v=15'),
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */

@@ -110,11 +110,14 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
   }
   function sakla() { if (!silindi && !bekle) bekle = setTimeout(yaz, 120); }
   function silmeNotu(T) {
-    return k.id ? T(` Bağlantı kurulunca ${k.ad} hesabındaki ilerleme de sıfırlanır. Misafir kaydı kalır.`,
-      ` Progress for ${k.ad} also resets when online. Guest progress is kept.`) : '';
+    const gecmis = T(' Bu oyunun bu tarayıcıdaki maç geçmişi de silinir.', ' Your match history for this game in this browser is removed too.');
+    return gecmis + (k.id ? T(` Bağlantı kurulunca ${k.ad} hesabındaki ilerleme de sıfırlanır. Misafir kaydı kalır.`,
+      ` Progress for ${k.ad} also resets when online. Guest progress is kept.`) : '');
   }
   function hepsiniSil() {
     clearTimeout(bekle); clearTimeout(zaman); silindi = true;
+    // Geçmiş (sonuc.js) bu andan eskisini yok sayar ve sonra siler. Sayfa hemen yenilendiği için eşzamanlı yazılır.
+    try { localStorage.setItem('nerd-sonuc-sil:' + oyun + ':' + (k.id || 'misafir'), Date.now()); } catch { /* depo kapalı */ }
     if (k.id) {
       const veri = { ...bos, ...sec(ilk(), yerel) };
       depola(k.anahtar, { ad: k.ad, surum: k.surum, sifirla: true, veri });

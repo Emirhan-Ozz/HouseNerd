@@ -1,5 +1,5 @@
 // Rozetler: bir kez kazanılır, Skorlar sayfasındaki defterde durur.
-import { D, sakla, bitenSay, yildizTop, dunyaBolum, gunSeri } from './kayit.js?v=6'; import { TEMALAR } from './dunya-ad.js?v=6';
+import { D, sakla, bitenSay, yildizTop, dunyaBolum, gunSeri } from './kayit.js?v=7'; import { TEMALAR } from './dunya-ad.js?v=7';
 const dunyaBitti = d => dunyaBolum(d).every(n => D.bolum[n]), I = () => D.ist;
 /** ad: [simge, [ad tr, en], [açıklama tr, en], koşul] */
 export const ROZET = {
