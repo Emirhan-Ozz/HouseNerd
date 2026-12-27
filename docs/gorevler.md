@@ -54,7 +54,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 ## NoWorryNerd
 
 - [!] NoWorryNerd'in 18 mini oyununa ölçü tanımı ekle (bölüm 7, oyunlar.js tablo alanı): gösterilecek ölçü, yön, birim, tavan ve en az süre motorun kurallarından hesaplansın; hn_oyun satırlarını bu listeden üreten betik ve ikisinin aynı olduğunu denetleyen test yaz. Her mini oyun bitince sonucu ortak geçmişe içeriğine uygun ayrıntıyla (kat, kelime, tur, tarif…) yazsın.
-- [ ] NoWorryNerd'de her mini oyunun kendi sıralamasını göster: #/siralama içinde 18 oyun seçici, oyun sayfasının girişinde ve sonunda o oyunun ilk beşi ve kendi sıran, profilde oyun başına en iyi sonuç. Çay ve düğme gibi süren oyunlarda ara durum gönderilsin ama aynı değer tekrar tekrar gönderilmesin. 18 oyunun hepsi telefonda ve masaüstünde tek tek denensin.
+- [!] NoWorryNerd'de her mini oyunun kendi sıralamasını göster: #/siralama içinde 18 oyun seçici, oyun sayfasının girişinde ve sonunda o oyunun ilk beşi ve kendi sıran, profilde oyun başına en iyi sonuç. Çay ve düğme gibi süren oyunlarda ara durum gönderilsin ama aynı değer tekrar tekrar gönderilmesin. 18 oyunun hepsi telefonda ve masaüstünde tek tek denensin.
 - [ ] NoWorryNerd hata ve hız turu (bölüm 8): 18 mini oyunun hepsi, Günün Üçlüsü, çark, yarış, Türkçe klavyeyle Kelime Yağmuru, çevrimdışı çay kazancı. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## BallNerd
