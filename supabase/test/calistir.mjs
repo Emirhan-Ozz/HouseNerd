@@ -467,3 +467,230 @@ test('hn_basla ve hn_bitir · bilet, sınırlar, hız sınırı ve yetkiler', as
   await sayacSil();
   assert.equal((await bitir(son)).ok, true);
 });
+
+test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek taraf ve yetkiler', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+
+  const [ali, veli, ayse, misafir] = Array.from({ length: 4 }, randomUUID);
+  for (const [id, ad, rol] of [[ali, 'ali', 'user'], [veli, 'veli', 'user'], [ayse, 'ayse', 'admin'], [misafir, 'konuk', 'guest']]) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles (id, username, role) values ($1, $2, $3)', [id, ad, rol]);
+  }
+  await db.exec(`
+    insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, siralama) values
+      ('tennisnerd', 'test', 'galibiyet', 'azalan', 1, 5000, 'iki_taraf', true),
+      ('runnerd', 'test', 'puan', 'azalan', 100, 0, 'sinir', true);
+  `);
+  await uygula(db);
+
+  let kim = null;
+  async function gir(id) {
+    kim = id;
+    await db.exec(id ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id ?? '']);
+  }
+  async function yonetici(sql, p) {
+    await db.exec('reset role');
+    const r = (await db.query(sql, p)).rows;
+    await gir(kim);
+    return r;
+  }
+  const sayacSil = () => yonetici('delete from private.attempts');
+  const tek = async (sql, p) => (await db.query(sql, p)).rows[0].r;
+  const ac = (oyun = 'tennisnerd', mod = 'test', sahip = kim) =>
+    tek('select public.hn_mac_ac($1, $2, $3) r', [oyun, mod, sahip]);
+  const katil = (mac, sahip = kim) => tek('select public.hn_mac_katil($1, $2) r', [mac, sahip]);
+  const bildir = (mac, kazanan = 1, ayrinti = '{"skor":"6-4"}', sahip = kim) =>
+    tek('select public.hn_mac_bildir($1, $2, $3, $4::jsonb) r', [mac, sahip, kazanan, ayrinti]);
+  const olarak = async (id, is) => { await gir(id); return is(); };
+  // Maçın bütün zamanlarını geriye alır.
+  const eskit = async (mac, aralik = '10 seconds') => {
+    await yonetici(`update public.hn_mac set baslangic = baslangic - $2::interval,
+      katilim_at = katilim_at - $2::interval where id = $1`, [mac, aralik]);
+    await yonetici('update public.hn_mac_taraf set bildirim_at = bildirim_at - $2::interval where mac = $1', [mac, aralik]);
+  };
+  async function hazirMac() {
+    await sayacSil();
+    const { mac } = await olarak(ali, () => ac());
+    assert.equal((await olarak(veli, () => katil(mac))).ok, true);
+    await eskit(mac);
+    await gir(ali);
+    return mac;
+  }
+  const durum = async mac => (await yonetici('select durum, kazanan, ayrinti, bitis is not null bitti from public.hn_mac where id = $1', [mac]))[0];
+  const sonuclar = mac => yonetici(`select sahip, puan::text puan, sure_ms::int sure, ayrinti, durum, dogrulama
+    from public.hn_sonuc where mac = $1 order by puan desc, sahip`, [mac]);
+  const ret = error => ({ ok: false, error });
+  const yasak = p => assert.rejects(p, { code: '42501' });
+  const yok = randomUUID();
+
+  // Girişsiz, misafir, başkası adına ve iç fonksiyon.
+  await gir(null);
+  await yasak(ac('tennisnerd', 'test', ali));
+  await yasak(katil(yok, ali));
+  await yasak(bildir(yok, 1, '{}', ali));
+  await gir(misafir);
+  await yasak(ac());
+  await yasak(katil(yok));
+  await yasak(bildir(yok));
+  await gir(veli);
+  await yasak(ac('tennisnerd', 'test', ali));
+  await yasak(katil(yok, ali));
+  await yasak(bildir(yok, 1, '{}', ali));
+  await yasak(ac('tennisnerd', 'test', null));
+  await yasak(db.query('select hn.mac_kapat($1)', [veli]));
+
+  // Açma: yalnız 1v1 modu, her maça ayrı rastgele kod.
+  await gir(ali);
+  for (const [oyun, mod] of [['runnerd', 'test'], ['tennisnerd', 'yok'], [null, null]]) {
+    assert.deepEqual(await ac(oyun, mod), ret('err_bad_request'));
+  }
+  const acilan = await ac();
+  assert.equal(acilan.ok, true);
+  assert.equal(acilan.taraf, 1);
+  assert.match(acilan.mac, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.notEqual((await ac()).mac, acilan.mac);
+
+  // Kendine karşı maç yok; rakipsiz maça bildirim yok; ikinci rakip yok.
+  const { mac } = acilan;
+  assert.deepEqual(await katil(mac), ret('err_kendi'));
+  assert.deepEqual(await katil(yok), ret('err_mac'));
+  assert.deepEqual(await bildir(mac), ret('err_rakip'));
+  await gir(veli);
+  const katilim = { ok: true, mac, taraf: 2, oyun: 'tennisnerd', mod: 'test' };
+  assert.deepEqual(await katil(mac), katilim);
+  assert.deepEqual(await katil(mac), katilim); // yeniden gönderim
+  await gir(ayse);
+  assert.deepEqual(await katil(mac), ret('err_dolu'));
+  await gir(ali);
+  assert.deepEqual(await katil(mac), ret('err_kendi'));
+  assert.equal((await yonetici('select count(*)::int n from public.hn_mac_taraf where mac = $1', [mac]))[0].n, 2);
+
+  // En az süreden önce bildirim kaydedilmez, sonra yeniden gönderilebilir.
+  assert.deepEqual(await bildir(mac), ret('err_too_fast'));
+  await eskit(mac);
+
+  // Üçüncü kişinin bildirimi.
+  await gir(ayse);
+  assert.deepEqual(await bildir(mac), ret('err_mac'));
+  assert.deepEqual(await bildir(yok), ret('err_mac'));
+
+  // Bozuk bildirim kaydedilmez.
+  await gir(ali);
+  for (const kazanan of [null, -1, 3]) assert.deepEqual(await bildir(mac, kazanan), ret('err_bad_request'));
+  for (const ayrinti of [null, '[]', '1', '{"Ad":1}', JSON.stringify({ x: 'ü'.repeat(2048) }),
+    JSON.stringify(Object.fromEntries(Array.from({ length: 33 }, (_, i) => ['a' + i, 1])))]) {
+    assert.deepEqual(await bildir(mac, 1, ayrinti), ret('err_detail'));
+  }
+
+  // Tek bildirim sonuç doğurmaz; değiştirilemez; aynısı yinelenebilir.
+  const bekliyor = { ok: true, durum: 'bekliyor', taraf: 1 };
+  assert.deepEqual(await bildir(mac, 1, '{"skor":"6-4","set":1}'), bekliyor);
+  assert.deepEqual(await bildir(mac, 2, '{"skor":"6-4","set":1}'), ret('err_degisti'));
+  assert.deepEqual(await bildir(mac, 1, '{"skor":"6-0","set":1}'), ret('err_degisti'));
+  assert.deepEqual(await bildir(mac, 1, '{"set":1,"skor":"6-4"}'), bekliyor);
+  assert.deepEqual(await sonuclar(mac), []);
+  await gir(veli); // rakibin ham bildirimi görünmez
+  assert.deepEqual((await db.query('select sahip, bildirim from public.hn_mac_taraf where mac = $1', [mac])).rows,
+    [{ sahip: veli, bildirim: null }]);
+
+  // Uyuşunca kesinleşir (alan sırası önemsiz).
+  assert.deepEqual(await bildir(mac, 1, '{"set":1,"skor":"6-4"}'), { ok: true, durum: 'onayli', taraf: 2 });
+  assert.deepEqual(await durum(mac), { durum: 'onayli', kazanan: 1, ayrinti: { set: 1, skor: '6-4' }, bitti: true });
+  const iki = await sonuclar(mac);
+  assert.deepEqual(iki.map(s => [s.sahip, s.puan, s.durum, s.dogrulama]),
+    [[ali, '1', 'onayli', 'iki_taraf'], [veli, '0', 'onayli', 'iki_taraf']]);
+  assert.ok(iki.every(s => s.sure >= 9000 && s.sure < 60000));
+  assert.deepEqual(await bildir(mac, 2), ret('err_degisti'));
+  assert.deepEqual(await bildir(mac, 1, '{"set":1,"skor":"6-4"}'), { ok: true, durum: 'onayli', taraf: 2 });
+  assert.equal((await sonuclar(mac)).length, 2);
+  await gir(ayse);
+  assert.deepEqual(await katil(mac), ret('err_dolu'));
+
+  // Beraberlik.
+  const berabere = await hazirMac();
+  await bildir(berabere, 0, '{}');
+  await olarak(veli, () => bildir(berabere, 0, '{}'));
+  assert.equal((await durum(berabere)).kazanan, null);
+  assert.deepEqual((await sonuclar(berabere)).map(s => s.puan), ['0.5', '0.5']);
+
+  // Uyuşmazlık: kazananda ya da ayrıntıda. Sonuç satırı yok, sonradan düzeltilemez.
+  for (const [kazanan, ayrinti] of [[2, '{"skor":"6-4"}'], [1, '{"skor":"6-3"}']]) {
+    const m = await hazirMac();
+    await bildir(m);
+    assert.deepEqual(await olarak(veli, () => bildir(m, kazanan, ayrinti)), { ok: true, durum: 'anlasmazlik', taraf: 2 });
+    assert.deepEqual(await bildir(m), ret('err_degisti'));
+    assert.deepEqual(await durum(m), { durum: 'anlasmazlik', kazanan: null, ayrinti: {}, bitti: true });
+    assert.deepEqual(await sonuclar(m), []);
+  }
+
+  // Aynı anda iki bildirim. PGlite tek bağlantılıdır, istekler sıraya girer: burada yalnız
+  // sonucun bir kez yazıldığı denenir. Gerçek eşzamanlılıkta sırayı satır kilidi verir.
+  const es = await hazirMac();
+  await db.exec('reset role');
+  const cagir = (uye) => db.transaction(async tx => {
+    await tx.exec('set local role authenticated');
+    await tx.query("select set_config('request.jwt.claim.sub', $1, true)", [uye]);
+    return (await tx.query(`select public.hn_mac_bildir($1, $2, 1, '{}') r`, [es, uye])).rows[0].r;
+  });
+  const yanitlar = await Promise.all([cagir(ali), cagir(veli)]);
+  assert.deepEqual(yanitlar.map(y => y.durum).sort(), ['bekliyor', 'onayli']);
+  await gir(ali);
+  assert.equal((await sonuclar(es)).length, 2);
+
+  // Tek taraflı: süre dolmadan bekler; dolunca geç gelen bildirim kabul edilmez.
+  const tekli = await hazirMac();
+  await bildir(tekli);
+  await eskit(tekli, '14 minutes');
+  assert.deepEqual(await bildir(tekli), bekliyor);
+  await eskit(tekli, '2 minutes');
+  assert.deepEqual(await olarak(veli, () => bildir(tekli)), { ok: false, error: 'err_sure', durum: 'tek_tarafli' });
+  assert.deepEqual(await olarak(ali, () => bildir(tekli)), { ok: true, durum: 'tek_tarafli', taraf: 1 });
+  assert.deepEqual(await durum(tekli), { durum: 'tek_tarafli', kazanan: null, ayrinti: {}, bitti: true });
+  assert.deepEqual(await sonuclar(tekli), []);
+
+  // Rakip hiç dönmezse üyenin sonraki maç çağrısı kapatır; başkasının çağrısı dokunmaz.
+  const unutulan = await hazirMac();
+  await bildir(unutulan);
+  await eskit(unutulan, '20 minutes');
+  await gir(ayse);
+  await ac();
+  assert.equal((await durum(unutulan)).durum, 'bekliyor');
+  await gir(veli);
+  await ac();
+  assert.equal((await durum(unutulan)).durum, 'tek_tarafli');
+
+  // Katılım bir saatte, ilk bildirim bir günde biter.
+  await sayacSil();
+  await gir(ali);
+  const gec = (await ac()).mac;
+  await eskit(gec, '61 minutes');
+  assert.deepEqual(await olarak(veli, () => katil(gec)), ret('err_sure'));
+  const bayat = await hazirMac();
+  await eskit(bayat, '25 hours');
+  assert.deepEqual(await bildir(bayat), ret('err_sure'));
+
+  // Rakibin hesabı silinince yeri dolmaz, kalanın tek bildirimi sonuç doğurmaz.
+  const giden = await hazirMac();
+  await db.exec('begin');
+  await db.exec('reset role');
+  await db.query('delete from auth.users where id = $1', [veli]);
+  await gir(ayse);
+  assert.deepEqual(await katil(giden), ret('err_dolu'));
+  assert.deepEqual(await olarak(ali, () => bildir(giden)), ret('err_rakip'));
+  await db.exec('rollback');
+
+  // Hız sınırları.
+  await gir(ali);
+  await sayacSil();
+  for (let i = 0; i < 10; i++) assert.equal((await ac()).ok, true);
+  assert.deepEqual(await ac(), ret('err_rate_limit'));
+  await sayacSil();
+  for (let i = 0; i < 30; i++) assert.deepEqual(await katil(yok), ret('err_mac'));
+  assert.deepEqual(await katil(yok), ret('err_rate_limit'));
+  for (let i = 0; i < 30; i++) assert.deepEqual(await bildir(yok), ret('err_mac'));
+  assert.deepEqual(await bildir(yok), ret('err_rate_limit'));
+});
