@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BallNerd bekçi yeniden doğrulaması (27.12.2026)** Mevcut uygulama bilgisayara karşı, aynı ekranda ve canlı 8 Top/9 Top maçlarının altısını da kapsıyor. `node --test oyunlar/ballnerd/test/mac-tarayici.js` yerel Chrome ve sahte Supabase ile 7/7 geçti (17,1 sn). Vuruş, faul ve cep sırası fizik olaylarıyla eşleşti. Yarım maç bitene kadar geçmiş boş kaldı, yenilemede kayıt çoğalmadı ve iki canlı modda hesapların bildirimleri eşleşti. Hedefli PGlite `hn_mac_ac` testi iki canlı modda `iki_taraf` onayını ve tekrar bildirimin sonucunu doğruladı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 sayfa açılışıyla 0 sorun (18,3 sn).
+
+**Nerede kalındı ve dikkat** BallNerd görevinin hedefli kontrolleri tamamlandı. Tam `node kontrol.mjs` 146,6 saniyede 3 sorunla kapandı. Toplu motor/SQL grubu ve `test/hesap-ekran.mjs` genel 145 saniye sınırında kesildi. Bu turda yalnız devir notu güncellendi. Canlı SQL yayın adımı `docs/emirhan.md` adım 15. Görevi işaretleme, commit ve push bekçide.
+
 **BallNerd maç kaydı yeniden denetimi (27.12.2026)** Bekçinin kaydettiği `07a8849` sürümü altı maç biçimini kapsıyor. Canlı 8 Top testine yarım maçtan ayrılma ve aynı odaya dönme eklendi. Yerel Chrome ve sahte Supabase ile maç testleri 7/7 geçti. Gerçek fizik olaylarıyla vuruş, faul ve top sırası eşleşti. Yarım maç geçmişe erken yazılmadı, biten maç yenilemede çoğalmadı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 sayfa açılışında 0 sorun (10,4 sn).
 
 **Kontrol ve dikkat** Yerel PGlite ile `node supabase/test/calistir.mjs` 24/24 geçti (84 sn). Tam `node kontrol.mjs` 145,4 saniyede 7 sorunla döndü. Portal ve BallNerd’in telefon/masaüstü CDP komutları zaman aşımına uğradı. Depo geneli motor/SQL grubu ve `test/hesap-ekran.mjs` 145 saniyelik sınırda kesildi. Bekçi tam depo kontrolünü yeniden deneyebilir. Canlı SQL yayın adımı `docs/emirhan.md` adım 15.

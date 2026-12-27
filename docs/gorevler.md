@@ -59,7 +59,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 
 ## BallNerd
 
-- [ ] BallNerd maçlarını kaydet (bilgisayara karşı, aynı ekranda iki kişi, canlı; 8 Top ve 9 Top): kim yendi, iki tarafın soktuğu toplar sırasıyla, vuruş ve faul sayısı, maçın nasıl bittiği, süre. Canlı maç iki_taraf olarak bildirilsin. Yarım kalan maç bitince bir kez yazılsın. Test: kayıtlı bir maçın vuruş, faul ve top sayıları motorun olaylarıyla aynı.
+- [!] BallNerd maçlarını kaydet (bilgisayara karşı, aynı ekranda iki kişi, canlı; 8 Top ve 9 Top): kim yendi, iki tarafın soktuğu toplar sırasıyla, vuruş ve faul sayısı, maçın nasıl bittiği, süre. Canlı maç iki_taraf olarak bildirilsin. Yarım kalan maç bitince bir kez yazılsın. Test: kayıtlı bir maçın vuruş, faul ve top sayıları motorun olaylarıyla aynı.
 - [ ] BallNerd'de Maç geçmişi sayfasını yap (sıralama yok, yalnızca geçmiş): listede tarih, rakip, kazanan; tıklanınca iki tarafın soktuğu toplar top çizimleriyle, vuruş ve faul sayıları. Profilde ve arkadaşın "Maçlar" ekranında da aynı görünüm. Boş durum, 500 maçlık liste, telefon ve iki dil denensin. BallNerd menüsünde sıralama bağlantısı görünmesin.
 - [ ] BallNerd hata ve hız turu (bölüm 8): 8 ve 9 Top kural köşeleri, falso, iki kişi, canlı maçta kopma, Atış Okulu, WebGL2 yokken 2B masa, fizik adımının süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
