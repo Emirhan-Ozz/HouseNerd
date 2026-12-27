@@ -22,7 +22,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   let tohum = gt?.tohum ?? (Math.random() * 1e9 | 0);
   let g, sonucDeposu, sonucEli, tekrar = null;
   if (mod === 'sonsuz') {
-    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=22').catch(() => null);
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=23').catch(() => null);
     if (!ic.isConnected) return null;
     const eski = yarim?.tekrar;
     if (eski?.surum === SURUM && tohumMu(eski.tohum)) {

@@ -50,6 +50,112 @@ function sayilar(k, beklenen) {
 before(D.ac);
 after(D.kapat);
 
+const tikla = (a, q) => a.al(`document.querySelector(${JSON.stringify(q)}).click()`);
+const metin = (a, q, y) => a.olana(`document.querySelector(${JSON.stringify(q)})?.textContent.includes(${JSON.stringify(y)})`);
+const telefon = { width: 320, height: 700, mobile: true };
+const gecmisOrnegi = {
+  id: 'bilardo-ornek', sahip: null, oyun: 'ballnerd', mod: 'canli-9', t: Date.parse('2026-12-27T10:15:00Z'),
+  rakip: { ad: 'Deniz' }, sonuc: 'kaybetti', durum: 'yerel',
+  ayrinti: { oyun: 9, tur: 'canli', adlar: ['Ada', 'Deniz'], kazanan: 1, neden: 'dokuz', sure_ms: 64_000,
+    taraflar: [{ vurus: 5, faul: 2, cepler: [9, 1], toplar: [1] }, { vurus: 3, faul: 0, cepler: [4, 9], toplar: [4, 9] }] },
+};
+
+test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde', async t => {
+  const { ac: sekme, s } = await D.tarayici(t);
+  const a = await sekme(yol, { ekran: telefon, hazir: `!!document.querySelector('.menu nav')` });
+  const gecmisBag = '.menu a[href="#/gecmis"]', gecmisAlan = '[data-mac-liste]', profilAlan = '[data-yerel]', arkadasAlan = 'dialog[open] [data-ark-gecmis]';
+  const kanal = 'aaaaaaaaaaaaaaaaaaaaaaaa', arkadasDug = `dialog[open] [data-maclar="${kanal}"]`;
+  const arkadasAc = async () => { await tikla(a, '.ek-ark-d'); await tikla(a, arkadasDug); };
+  const arkadasKapat = async () => {
+    await tikla(a, 'dialog[open]:has([data-ark-gecmis]) .pencere-x');
+    await tikla(a, 'dialog[open]:has([data-maclar]) .pencere-x');
+    await a.olana(`!document.querySelector('dialog.ek-ark')`);
+  };
+  const tasmaYok = async q => assert.equal(await a.al(`(() => {
+    const alan = document.querySelector(${JSON.stringify(q)});
+    return document.documentElement.scrollWidth <= innerWidth && alan.scrollWidth <= alan.clientWidth + 1;
+  })()`), true);
+  const ayrinti = async (q, en = false) => {
+    await a.olana(`!!document.querySelector(${JSON.stringify(`${q} summary`)})`);
+    await tikla(a, `${q} summary`);
+    const secim = `${q} details[open]`;
+    await metin(a, secim, en ? '5 shots · 2 fouls' : '5 vuruş · 2 faul');
+    await metin(a, secim, en ? '3 shots · 0 fouls' : '3 vuruş · 0 faul');
+    assert.deepEqual(await a.al(`Array.from(document.querySelectorAll('${secim} .mac-gecmis-taraf'), taraf =>
+      Array.from(taraf.querySelectorAll('.mac-gecmis-toplar:first-of-type .mac-gecmis-top'), top => top.textContent))`), [['9', '1'], ['4', '9']]);
+    const top = `${secim} .mac-gecmis-top.cizgili`;
+    assert.equal(await a.al(`document.querySelector('${top}').getAttribute('aria-label')`), en ? 'Ball 9' : '9 numaralı top');
+    await a.olana(`getComputedStyle(document.querySelector('${top}')).backgroundImage.includes('linear-gradient')`);
+    await tasmaYok(q);
+  };
+
+  await a.al(`${paket('arkadas')}.then(m => m.degis(k => {
+    k.ark['${kanal}'] = { kanal: '${kanal}', id: 'aaaaaaaaaaaa', ad: 'Deniz', tema: 'classic', eklendi: Date.now() };
+  }))`);
+  await arkadasAc();
+  await metin(a, arkadasAlan, 'Birlikte oynanmış kayıtlı maç yok.');
+  await arkadasKapat();
+  await git(a, 'profil');
+  await metin(a, profilAlan, 'Burada henüz kayıtlı maç yok.');
+  await tikla(a, gecmisBag);
+  await metin(a, gecmisAlan, 'Burada henüz kayıtlı maç yok.');
+  assert.equal(await a.al(`!!document.querySelector('.menu a[href="#/siralama"]')`), false);
+
+  await a.al(`${paket('sonuc')}.then(async s => {
+    const ornek = ${JSON.stringify(gecmisOrnegi)};
+    for (let i = 0; i < 500; i++) {
+      const rakip = i === 499 ? 'Deniz' : 'Rakip ' + i;
+      await s.gecmiseYaz({ ...ornek, id: 'bilardo-' + i, t: ornek.t + i * 60000, rakip: { ad: rakip },
+        ayrinti: { ...ornek.ayrinti, adlar: ['Ada', rakip] } });
+    }
+  })`);
+  await git(a, 'profil');
+  await metin(a, profilAlan, 'Kazanan: Deniz');
+  await ayrinti(profilAlan);
+  await arkadasAc();
+  await ayrinti(arkadasAlan);
+  assert.equal(await a.al(`document.querySelectorAll('${arkadasAlan} details').length`), 1);
+  await arkadasKapat();
+
+  await git(a, 'gecmis');
+  await metin(a, gecmisAlan, 'Rakip: Deniz');
+  await ayrinti(gecmisAlan);
+  const siralanan = await a.al(`(() => {
+    const tarihler = [];
+    for (let sayfa = 1; sayfa <= 20; sayfa++) {
+      tarihler.push(...Array.from(document.querySelectorAll('[data-mac-liste] time'), t => t.dateTime));
+      document.querySelector('[data-mac-sayfa="1"]:enabled')?.click();
+    }
+    return tarihler;
+  })()`);
+  assert.deepEqual(siralanan, Array.from({ length: 500 }, (_, i) => new Date(gecmisOrnegi.t + (499 - i) * 60000).toISOString()));
+  await metin(a, gecmisAlan, '20 / 20');
+  await tikla(a, '.ek-dil');
+  await metin(a, '.mac-gecmis h1', 'Match history');
+  await metin(a, gecmisAlan, 'Winner: Deniz');
+  await ayrinti(gecmisAlan, true);
+  await git(a, 'profil');
+  await metin(a, profilAlan, 'Matches in this browser');
+  await ayrinti(profilAlan, true);
+  await arkadasAc();
+  await ayrinti(arkadasAlan, true);
+  assert.equal(s.sayi('/rest/v1/rpc/hn_siralama'), 0);
+});
+
+test('hesap profili doğrulanan canlı maçın ayrıntılarını gösterir', async t => {
+  const { ac: sekme, s } = await D.tarayici(t);
+  s.rpc.hn_profil = ({ p_ad }) => ({ ok: true, ad: p_ad, oyunlar: [] });
+  s.rpc.hn_gecmis = ({ p_oyun }) => ({ ok: true, toplam: Number(p_oyun === 'ballnerd'), satirlar: [
+    { ...gecmisOrnegi, tur: 'mac', durum: 'onayli', t: new Date(gecmisOrnegi.t).toISOString() },
+  ] });
+  const a = await sekme(yol + '#/profil/ada');
+  await metin(a, '[data-gecmis] summary', 'Kazanan: Deniz');
+  await tikla(a, '[data-gecmis] summary');
+  await metin(a, '[data-gecmis] details[open]', 'İki taraf onayladı');
+  assert.equal(await a.al(`document.querySelectorAll('[data-gecmis] .mac-gecmis-taraf').length`), 2);
+  assert.equal(s.sayi('/rest/v1/rpc/hn_siralama'), 0);
+});
+
 test('8 Top bot maçı, yarım kayıt sürdürülüp bir kez geçmişe yazılır', async t => {
   const { ac: sekme } = await D.tarayici(t), a = await ac(sekme);
   await kur(a);
@@ -82,10 +188,15 @@ test('8 Top bot maçı, yarım kayıt sürdürülüp bir kez geçmişe yazılır
   sayilar(k, [[2, 1, [3, 1], [3, 1]], [1, 0, [], [8]]]);
   await git(a, 'siralama');
   await a.olana(`!!document.querySelector('.mac-gecmis-satir')`);
-  const gorunen = await a.al(`(() => { const d = document.querySelector('.mac-gecmis-satir'); d.querySelector('summary').click(); return [d.open, d.textContent]; })()`);
-  assert.equal(gorunen[0], true);
-  assert.match(gorunen[1], /3, 1/);
-  assert.match(gorunen[1], /erken/);
+  assert.equal(await a.al('location.hash'), '#/gecmis');
+  const gorunen = await a.al(`(() => {
+    const d = document.querySelector('.mac-gecmis-satir');
+    d.querySelector('summary').click();
+    return { acik: d.open, yazi: d.textContent, toplar: [...d.querySelectorAll('.mac-gecmis-top')].map(t => t.textContent) };
+  })()`);
+  assert.equal(gorunen.acik, true);
+  assert.deepEqual(gorunen.toplar, ['3', '1', '8']);
+  assert.match(gorunen.yazi, /erken/);
   await a.yenile();
   assert.equal((await liste(a)).length, 1);
 });

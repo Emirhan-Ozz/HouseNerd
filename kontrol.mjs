@@ -155,7 +155,8 @@ async function sayfalar(oyun) {
   if (yorumYok.replace(kayit, '').trim() || !yollar.includes('') || new Set(yollar).size !== yollar.length) {
     throw new Error(`${oyun}/uygulama.js: SAYFA listesi okunamadı`);
   }
-  if (!yollar.includes('siralama')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde siralama yok`);
+  const sonucYolu = oyun === 'ballnerd' ? 'gecmis' : 'siralama';
+  if (!yollar.includes(sonucYolu)) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde ${sonucYolu} yok`);
   if (!yollar.includes('profil')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde profil yok`);
   return yollar;
 }
@@ -207,24 +208,25 @@ function duzenOlc() {
   return { genislik, tasan, ornekler };
 }
 
-// Ortak sıralama sayfası çizildi, sunucu bekleyişi bitti ve üst menüden ona giden bağlantı ekranda.
+// Sonuç sayfası çizildi, bekleyiş bitti ve üst menüden ona giden bağlantı ekranda.
 // Supabase kesik olduğu için burada "ulaşılamadı" durumu görünür; öteki durumlar test/siralama.mjs'dedir.
-function siralamaOlc(oyun) {
+function sonucSayfasiOlc(oyun) {
   const srl = document.querySelector('#main .srl');
+  const yol = oyun === 'ballnerd' ? 'gecmis' : 'siralama';
   if (oyun === 'ballnerd') {
     if (!document.querySelector('#main .mac-gecmis h1')) return 'bilardo maç geçmişi çizilmedi';
-    if (srl?.querySelector('.srl-sunucu')) return 'bilardo geçmişinde sıralama açıldı';
+    if (srl || document.querySelector('header a[href="#/siralama"]')) return 'bilardo ekranında sıralama açıldı';
   } else {
     if (!srl) return 'ortak sıralama sayfası çizilmedi';
     const sunucu = srl.querySelector('.srl-sunucu');
     if (sunucu && (!sunucu.dataset.hal || sunucu.dataset.hal === 'yukleniyor')) return 'sıralama "yükleniyor"da kaldı';
     if (!srl.querySelector('.srl-yerel h2')) return 'bu tarayıcıdaki sonuçlar çizilmedi';
   }
-  const bag = [...document.querySelectorAll('header a[href="#/siralama"]')].find(a => {
+  const bag = [...document.querySelectorAll(`header a[href="#/${yol}"]`)].find(a => {
     const k = a.getBoundingClientRect();
     return a.checkVisibility({ visibilityProperty: true }) && k.width && k.left >= -1 && k.right <= document.documentElement.clientWidth + 1;
   });
-  return bag ? '' : 'menüde görünen sıralama bağlantısı yok';
+  return bag ? '' : `menüde görünen ${yol} bağlantısı yok`;
 }
 
 function evDugmesiOlc(genislik) {
@@ -454,10 +456,10 @@ async function tara(cdp, origin, is) {
           }
         }
       }
-      if (sayfa === 'siralama' && hazir) {
-        await olc(oyun === 'ballnerd' ? `!!document.querySelector('#main .mac-gecmis h1')`
+      if (sayfa === (oyun === 'ballnerd' ? 'gecmis' : 'siralama') && hazir) {
+        await olc(oyun === 'ballnerd' ? `!!document.querySelector('#main .mac-gecmis h1') && !document.querySelector('[data-mac-liste][aria-busy]')`
           : `!!document.querySelector('#main .srl-yerel h2') && !document.querySelector('#main .srl-sunucu[aria-busy]')`, 4000);
-        const { result } = await komut('Runtime.evaluate', { expression: `(${siralamaOlc})(${JSON.stringify(oyun)})`, returnByValue: true });
+        const { result } = await komut('Runtime.evaluate', { expression: `(${sonucSayfasiOlc})(${JSON.stringify(oyun)})`, returnByValue: true });
         if (result.value) bildir(yer, result.value);
       }
       if (sayfa === 'profil' && hazir && !await olc(`!!document.querySelector('#main .hn-profil [data-yerel] h2')`, 4000)) {

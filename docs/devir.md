@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BallNerd Maç geçmişi ekranı (27.12.2026)** Menü `#/gecmis` yolunu açıyor. Eski `#/siralama` adresi geçmişe dönüyor. Geçmiş, profil ve arkadaş penceresi tarih, rakip, kazanan, iki tarafın vuruş/faul sayısı ve numaralı top çizimleri için aynı açılır kartı kullanıyor. Geçmişte sayfa başına 25 maç var. Profil, bu tarayıcıdaki ve hesapta görülebilen geçmişi ayrı bölümlerde sunuyor. Arkadaş penceresi var olan rakip eşleştirmesini kullanıyor. BallNerd 15, ortak paket 23.
+
+**Kontrol ve dikkat** Yerel Chrome ve sahte Supabase ile maç ve ortak profil testleri 14/14 geçti. 320 piksel telefon görünümünde boş durum, 500 maçın tamamı, Türkçe/İngilizce, profil ve arkadaş ayrıntıları doğrulandı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 açılışta 0 sorun. Tam `node kontrol.mjs` 145,5 saniyede 7 sorunla kapandı. BlockNerd'in üç açılışı ve ortak hesap testlerinin ikisi zaman aşımına uğradı, motor/SQL grubu ile hesap ekranı genel sınırda kesildi. Gerçek telefon ve canlı Supabase kullanılmadı. Bu ekran için yeni migration veya bekleyen onay yok. Görevi işaretleme, commit ve push bekçide.
+
 **BallNerd bekçi yeniden doğrulaması (27.12.2026)** Mevcut uygulama bilgisayara karşı, aynı ekranda ve canlı 8 Top/9 Top maçlarının altısını da kapsıyor. `node --test oyunlar/ballnerd/test/mac-tarayici.js` yerel Chrome ve sahte Supabase ile 7/7 geçti (17,1 sn). Vuruş, faul ve cep sırası fizik olaylarıyla eşleşti. Yarım maç bitene kadar geçmiş boş kaldı, yenilemede kayıt çoğalmadı ve iki canlı modda hesapların bildirimleri eşleşti. Hedefli PGlite `hn_mac_ac` testi iki canlı modda `iki_taraf` onayını ve tekrar bildirimin sonucunu doğruladı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 sayfa açılışıyla 0 sorun (18,3 sn).
 
 **Nerede kalındı ve dikkat** BallNerd görevinin hedefli kontrolleri tamamlandı. Tam `node kontrol.mjs` 146,6 saniyede 3 sorunla kapandı. Toplu motor/SQL grubu ve `test/hesap-ekran.mjs` genel 145 saniye sınırında kesildi. Bu turda yalnız devir notu güncellendi. Canlı SQL yayın adımı `docs/emirhan.md` adım 15. Görevi işaretleme, commit ve push bekçide.

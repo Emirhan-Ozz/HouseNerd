@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=22';
-import { gecmis } from './sonuc.js?v=22';
-import { OYUNLAR } from './arkadas.js?v=22';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=23';
+import { gecmis } from './sonuc.js?v=23';
+import { OYUNLAR } from './arkadas.js?v=23';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=22', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=23', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -66,8 +66,9 @@ const liste = (satirlar, satir, bos) => satirlar.length
 
 // ek(alan, { ad, T, gecerli }): oyunun profile eklediği bölüm (ChessNerd'de rating). Sunucu profili gelince çağrılır.
 // enIyi: her modun en iyi sonucu ayrı bölümde, hiç oynanmamışlar da. { baglanti(mod) → adres, kayit?() → { mod: puan } (bu oyuncunun eski rekorları) }
-export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi }) {
+export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi, macGorunumu }) {
   stilYukle();
+  macGorunumu?.stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
   try {
@@ -85,14 +86,17 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
   const bul = s => kutu.querySelector(s);
   const { sayi, modAdi, olcu, satir } = satirArac({ T, modlar, yaz });
   const hesapDugmesi = uye => `<button type="button" data-hesap-pencere>${uye ? T('Hesabı yönet', 'Manage account') : T('Giriş yap', 'Sign in')}</button>`;
-  const bos = T('Henüz sonuç yok.', 'No results yet.');
+  const bos = macGorunumu ? T(...macGorunumu.bos) : T('Henüz sonuç yok.', 'No results yet.');
+  const gecmisBaslik = macGorunumu ? T(...macGorunumu.baslik) : T('Sonuç geçmişi', 'Result history');
   let sira = 0, gecmisSira = 0, kendi = false, sayfa = 1, yerelAdet = BOYUT, yerelListe = [], hazir = false;
   const gecerli = no => kutu.isConnected && no === sira;
   const macSatiri = k => `<li>${satranc.satirIci(k, T)}</li>`;
+  const ozelSatir = macGorunumu ? k => `<li>${macGorunumu.satir(k, T)}</li>` : null;
   const yerelCiz = () => {
     const y = satranc ? satranc.suz(kutu, yerelListe) : yerelListe;
-    bul('[data-yerel]').innerHTML = kendi && hazir ? `<h2>${T('Bu tarayıcıda', 'In this browser')}</h2>${liste(
-      y.slice(0, yerelAdet), satranc ? macSatiri : s => satir({ ...s, yerel: true }), bos)}
+    const baslik = macGorunumu ? T('Bu tarayıcıdaki maçlar', 'Matches in this browser') : T('Bu tarayıcıda', 'In this browser');
+    bul('[data-yerel]').innerHTML = kendi && hazir ? `<h2>${baslik}</h2>${liste(
+      y.slice(0, yerelAdet), ozelSatir || (satranc ? macSatiri : s => satir({ ...s, yerel: true })), bos)}
       ${yerelAdet < y.length ? `<button type="button" data-yerel-daha>${T('Daha fazla', 'Show more')}</button>` : ''}` : '';
   };
 
@@ -127,7 +131,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=22').then(() => {
+    import('./wordnerd-avatar.js?v=23').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -146,14 +150,15 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const { veri, hata } = await istek('hn_gecmis', { p_ad: ad, p_oyun: oyun, p_sayfa: istenen, p_boyut: BOYUT });
     if (!gecerli(no) || istekNo !== gecmisSira) return;
     alan.removeAttribute('aria-busy');
-    const baslik = `<h2>${T('Sonuç geçmişi', 'Result history')}</h2>`;
+    const baslik = `<h2>${gecmisBaslik}</h2>`;
     if (hata || !veri?.ok) {
       alan.innerHTML = baslik + `<p>${T('Geçmiş alınamadı.', 'Could not load history.')}</p><button type="button" data-gecmis-sayfa="${istenen}">${T('Yeniden dene', 'Try again')}</button>`;
       return;
     }
     sayfa = istenen;
     const toplam = Math.max(1, Math.ceil(veri.toplam / BOYUT));
-    alan.innerHTML = baslik + liste(veri.satirlar || [], s => satir(s), bos)
+    const satirlar = veri.satirlar || [];
+    alan.innerHTML = baslik + liste(macGorunumu ? satirlar.filter(macGorunumu.macMi) : satirlar, ozelSatir || (s => satir(s)), bos)
       + (toplam > 1 ? `<div class="hn-profil-sayfa"><button type="button" data-gecmis-sayfa="${sayfa - 1}" ${sayfa === 1 ? 'disabled' : ''}>${T('Önceki', 'Previous')}</button>
         <span>${sayfa} / ${toplam}</span><button type="button" data-gecmis-sayfa="${sayfa + 1}" ${sayfa >= toplam ? 'disabled' : ''}>${T('Sonraki', 'Next')}</button></div>` : '');
   }
@@ -203,7 +208,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     kim(kendi ? uye?.username ? '@' + uye.username : T('Misafir', 'Guest') : gecersiz ? T('Profil', 'Profile') : '@' + ad, kendi ? uye?.avatar : null, no);
     oyunlar(!gecersiz && ad);
     const yerelYuklendi = kendi ? (satranc ? satranc.satrancGecmisi(uye?.id) : yerel(oyun, uye?.id)).then(s => {
-      if (gecerli(no)) { yerelListe = s; hazir = true; yerelCiz(); enIyiCiz(); }
+      if (gecerli(no)) { yerelListe = macGorunumu ? s.filter(macGorunumu.macMi) : s; hazir = true; yerelCiz(); enIyiCiz(); }
     }) : Promise.resolve();
     durum.textContent = '';
     if (gecersiz) { durum.textContent = T('Kullanıcı bulunamadı.', 'User not found.'); return; }
@@ -226,7 +231,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const ozet = (veri.oyunlar || []).filter(s => s.oyun === oyun);
     sunucuOzet = ozet;
     enIyiCiz();
-    if (!enIyi) bul('[data-ozet]').innerHTML = `<h2>${OYUNLAR[oyun]} · ${T('Özet', 'Summary')}</h2>${liste(ozet, s => {
+    if (!enIyi && !macGorunumu) bul('[data-ozet]').innerHTML = `<h2>${OYUNLAR[oyun]} · ${T('Özet', 'Summary')}</h2>${liste(ozet, s => {
       const a = s.galibiyet ? {} : olcu(s);
       const notlar = [T(`${sayi(s.adet)} sonuç`, `${sayi(s.adet)} results`), ...(a.ek || [])];
       if (s.galibiyet) notlar.push(T(`${sayi(s.puan)} galibiyet · ${sayi(s.maglubiyet)} mağlubiyet · ${sayi(s.beraberlik)} beraberlik`,
@@ -284,14 +289,21 @@ export async function arkadasMaclari(alan, f, { T }) {
     if (r.hesap) return !!f.hesap && r.hesap.toLowerCase() === f.hesap.toLowerCase();
     return typeof ad === 'string' && adlar.has(ad.toLocaleLowerCase('tr'));
   }).sort((a, b) => b.t - a.t);
+  const bilardo = maclar.some(m => m.oyun === 'ballnerd')
+    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=15')).macGorunumu : null;
+  if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
+  bilardo?.stilYukle();
   const { satir } = satirArac({ T });
   let adet = BOYUT;
   alan.innerHTML = (maclar.some(m => m.oyun === 'chessnerd') ? satranc.suzgec(T) : '') + '<div data-ark-satirlar></div>';
   const satirlar = alan.querySelector('[data-ark-satirlar]');
   const ciz = () => {
     const mac = satranc.suz(alan, maclar);
-    satirlar.innerHTML = liste(mac.slice(0, adet), s => s.oyun === 'chessnerd'
-      ? `<li>${satranc.satirIci(s, T, { arkadas: true })}</li>` : satir(s, true),
+    satirlar.innerHTML = liste(mac.slice(0, adet), s => {
+      if (s.oyun === 'chessnerd') return `<li>${satranc.satirIci(s, T, { arkadas: true })}</li>`;
+      if (s.oyun === 'ballnerd' && bilardo?.macMi(s)) return `<li>${bilardo.satir(s, T, { arkadas: true })}</li>`;
+      return satir(s, true);
+    },
     T('Birlikte oynanmış kayıtlı maç yok.', 'No saved matches together.'))
       + (adet < mac.length ? `<button type="button" class="ek-dug" data-mac-daha>${T('Daha fazla', 'Show more')}</button>` : '');
     alan.removeAttribute('aria-busy');
