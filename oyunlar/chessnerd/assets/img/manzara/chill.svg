@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs>
+<linearGradient id="a" ><stop offset="0" stop-color="#713b3a"/><stop offset="0.32" stop-color="#d28857"/><stop offset="0.58" stop-color="#b76549"/><stop offset="1" stop-color="#773a3b"/></linearGradient>
+</defs>
+<svg width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMinYMax meet">
+<ellipse cx="100" cy="203" rx="85" ry="10" fill="#6b3537" opacity=".32"/>
+<path d="M39 200h122l-4-21-20-13-18-52 11-8-4-13h-13c13-7 23-19 22-34l-31 12 25-29-28-26C85 28 66 47 65 64c0 14 9 24 22 29H74l-4 13 11 8-18 52-20 13z" fill="url(#a)" stroke="#6b3537" stroke-width="3" stroke-linejoin="round"/>
+<clipPath id="clip-a"><path d="M39 200h122l-4-21-20-13-18-52 11-8-4-13h-13c13-7 23-19 22-34l-31 12 25-29-28-26C85 28 66 47 65 64c0 14 9 24 22 29H74l-4 13 11 8-18 52-20 13z"/></clipPath>
+<g clip-path="url(#clip-a)">
+<path d="M15 59q52 13 90 2t80 0v12q-52-7-79 4t-89-1zm0 59q49 15 93-3t78 1v12q-38-10-76 4t-95 1zm0 42q46 12 96-6t77-5v13q-37-1-76 12t-97-1z" fill="#632e36" opacity=".48"/>
+<path d="M17 84q45 13 87-2t79-5m-166 68q50 7 96-10t70-11m-167 64q48 3 95-15t71-10" fill="none" stroke="#ffd698" stroke-width="3" opacity=".65"/>
+</g>
+
+</svg>
+<svg x="65%" width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMaxYMax meet">
+<ellipse cx="100" cy="203" rx="85" ry="10" fill="#693439" opacity=".32"/>
+<path d="M31 200h138l-4-23-14-14c7-32 8-63-10-88-12-16-24-23-39-28L93 22 79 42 59 32l4 29-35 39-6 26 23 15 17-13 16-4 28-23c0 22-15 42-40 65l-31 13z" fill="url(#a)" stroke="#693439" stroke-width="3" stroke-linejoin="round"/>
+<clipPath id="clip-a"><path d="M31 200h138l-4-23-14-14c7-32 8-63-10-88-12-16-24-23-39-28L93 22 79 42 59 32l4 29-35 39-6 26 23 15 17-13 16-4 28-23c0 22-15 42-40 65l-31 13z"/></clipPath>
+<g clip-path="url(#clip-a)">
+<path d="M15 59q52 13 90 2t80 0v12q-52-7-79 4t-89-1zm0 59q49 15 93-3t78 1v12q-38-10-76 4t-95 1zm0 42q46 12 96-6t77-5v13q-37-1-76 12t-97-1z" fill="#632e36" opacity=".48"/>
+<path d="M17 84q45 13 87-2t79-5m-166 68q50 7 96-10t70-11m-167 64q48 3 95-15t71-10" fill="none" stroke="#ffd698" stroke-width="3" opacity=".65"/>
+<circle cx="73" cy="82" r="4" fill="#53292e"/>
+</g>
+
+</svg>
+</svg>

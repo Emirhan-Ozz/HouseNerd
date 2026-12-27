@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<svg width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMinYMax meet">
+<ellipse cx="100" cy="203" rx="85" ry="10" fill="#27114e" opacity=".32"/>
+<path d="M31 200h138l-4-23-14-14c7-32 8-63-10-88-12-16-24-23-39-28L93 22 79 42 59 32l4 29-35 39-6 26 23 15 17-13 16-4 28-23c0 22-15 42-40 65l-31 13z" fill="#1c103e" stroke="#77236f" stroke-width="13" stroke-linejoin="round"/>
+<path d="M31 200h138l-4-23-14-14c7-32 8-63-10-88-12-16-24-23-39-28L93 22 79 42 59 32l4 29-35 39-6 26 23 15 17-13 16-4 28-23c0 22-15 42-40 65l-31 13z" fill="none" stroke="#f36ace" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M31 200h138l-4-23-14-14c7-32 8-63-10-88-12-16-24-23-39-28L93 22 79 42 59 32l4 29-35 39-6 26 23 15 17-13 16-4 28-23c0 22-15 42-40 65l-31 13z" fill="none" stroke="#ffcced" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M46 119l12-13 31-7 25-27m-62 106h96m-53-11q34-31 37-71" fill="none" stroke="#74e8fc" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="73" cy="82" r="3.8" fill="#c1f8ff"/>
+<path d="M23 209h154m-140 5h89" fill="none" stroke="#d330ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+</svg>
+<svg x="65%" width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMaxYMax meet">
+<ellipse cx="100" cy="203" rx="85" ry="10" fill="#201246" opacity=".32"/>
+<path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z" fill="#121b42" stroke="#265576" stroke-width="13" stroke-linejoin="round"/>
+<path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z" fill="none" stroke="#69dff8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z" fill="none" stroke="#cbfcff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M50 63h100M65 96h70m-62 67h56m-83 19h110m-71-32v-32h28v32" fill="none" stroke="#f57bd9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M23 209h154" fill="none" stroke="#7ef2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+</svg>
+</svg>

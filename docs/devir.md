@@ -6,6 +6,8 @@
 
 **Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a yaptırıyor. Kararlar `docs/plan.md` içinde.
 
+**ChessNerd manzaraları:** 12 temanın özgün SVG çizimleri hazır. Değişiklik öncesi mobil kare süresi ölçülüyor. Sırada çizimleri ChessNerd'e bağlamak, aynı maç senaryosunu yeniden ölçmek ve her temayı maçta ve yalnızca tema görünümünde incelemek var.
+
 **ChessNerd Satranç salonu:** Tamamlandı. Kemerli pencereler, kürsü ve parke özgün SVG olarak çizildi. Açık yüzeyler ana ekran, maç ve ayarlarda ChessNerd'in tema değişkenlerinden geliyor. Tema `data-kendi="salon"` ile seçimi olmayan oyuncuya açılıyor ve tema seçicide ilk sırada duruyor. Göz düğmesi salonu tek başına gösteriyor. Kayıtlı ChessNerd teması ve tahta tercihi korunuyor. Özel günlerin otomatik açılışı ve o yıl için atlama kuralı ortak paketteki sırasıyla çalışıyor. ChessNerd önbellek sürümü 9'a çıktı.
 
 **Satranç salonu kontrolü:** 390 × 844 ve 1440 × 900 boyutlarında ana ekran, ayarlar, maç ve tek başına salon görüntüleri `.ekip/salon-*.png` altında. Chrome'da temiz ve eski kayıt, İngilizce/Türkçe seçici, kaydedilen salon tercihi, maçta e4 hamlesi, 23 Nisan, 29 Ekim ve X-mas açılış/atlama senaryoları geçti. Ölçülen yüzey, düğme ve tahta koordinatı kontrastlarının en düşüğü 5,06:1. Son `node kontrol.mjs chessnerd` 16 sayfa açılışını ve üç test dosyasını sıfır sorunla tamamladı. Tam depo kontrolünde 138 sayfa açılışı ve 20 test dosyası geçti. Görevin işaretlenmesi ve commit bekçide.
