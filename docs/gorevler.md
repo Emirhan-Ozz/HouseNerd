@@ -68,7 +68,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 - [!] RunNerd sıralamasını yap: en yüksek skor, yanında metre; dönem seçimi ve Günün Koşusu sekmesi. Koşu sunucunun tohumuyla ve girdi kaydıyla oynanır, hn-dogrula motor.js ile yeniden oynatır; kalıcı çarpan ve güç yükseltmeleri skoru etkilediği için ya sunucuda sınırlanır ya da sıralama skorundan çıkarılır, hangisi seçildiyse plana yaz. Biten ekranda sıran, profilde en iyi koşular. Test: 20 koşu aynı skoru verir, değiştirilmiş kayıt reddedilir.
 - [!] RunNerd hata ve hız turu (bölüm 8): uzun koşu (3000 metre), güçler, duraklatma, sekme değişimi, dokunma hareketleri, meydan okuma, yarış, kare süresi ve bellek. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 - [!] FastNerd sıralamasını RunNerd ile aynı mantıkla yap: sürüş biçimi başına en yüksek skor, yanında metre ve araba; sunucunun tohumu, girdi kaydı, hn-dogrula'da yeniden oynatma; araba ve güç yükseltmelerinin skora etkisi aynı kuralla ele alınır. Biten ekranda sıran, profilde en iyi sürüşler. Test: 20 sürüş aynı skoru verir, değiştirilmiş kayıt reddedilir.
-- [ ] FastNerd hata ve hız turu (bölüm 8): beş sürüş biçimi, 14 dünya, garaj, görevler, uzun sürüş, kalite ayarı, kare süresi ve bellek. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
+- [!] FastNerd hata ve hız turu (bölüm 8): beş sürüş biçimi, 14 dünya, garaj, görevler, uzun sürüş, kalite ayarı, kare süresi ve bellek. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## BlockNerd
 
