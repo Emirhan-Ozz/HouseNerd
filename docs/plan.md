@@ -111,3 +111,4 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 27.12.2026: `three.js` (MIT) CDN yerine repodan yüklenecek; CDN'e ulaşılamayınca FightNerd ve TennisNerd hiç açılmıyor.
 - 27.12.2026: Klasik temaların deseni ortak CSS'teki `--klasik-desen` değişkeninden gelir. SVG yolu ortak CSS dosyasına göre yazılır. ChessNerd mevcut taş desenini aynı değişkene bağlar.
 - 27.12.2026: Dokulu ChessNerd tahtaları betikle üretilen durağan SVG'dir (SVG süzgeci yok). Son hamle, şah ve hedef işaretlerine eklenen kenar bütün tahtalarda geçerlidir. Renk körü modu ChessNerd ayarından da açılır, WordNerd'ün kaydına yazmaz.
+- 27.12.2026: Yeni taş takımları (Turnuva, Cam, Ahşap oyma, Piksel) kodla çizilen SVG'dir. Koyu taşlarda kenarın dışında açık bir hâle vardır; denetim her dokulu tahtada dolgu ya da kenar için en az 3:1 ister. Varsayılan takım Canlı kalır.

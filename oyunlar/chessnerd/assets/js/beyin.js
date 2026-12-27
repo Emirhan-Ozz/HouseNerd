@@ -1,5 +1,5 @@
 // Sayfanın motorla konuştuğu yer. Puanlar burada hep beyaz açısındandır (artı: beyaz iyi). mat: kaç hamlede, işaretiyle.
-import { BASLANGIC } from './satranc.js?v=11';
+import { BASLANGIC } from './satranc.js?v=12';
 const surum = new URL(import.meta.url).search;
 export class Beyin {
   constructor() { this.no = 0; this.is = null; this.ac(); }

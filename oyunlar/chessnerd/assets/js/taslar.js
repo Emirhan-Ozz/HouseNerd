@@ -1,7 +1,8 @@
-// Taş çizimleri. Üç takım: canli (gözlüklü, Nerdy'nin akrabaları), klasik, harf (WordNerd kareleri).
+// Taş çizimleri. canli (gözlüklü, Nerdy'nin akrabaları), klasik ve harf (WordNerd kareleri) burada; turnuva, cam, oyma, piksel taslar-ek.js'te.
 // Her taş 100x100'lük kutuya çizilir, tabanı y=90'dadır. Sayfaya bir kez <symbol> olarak konur, tahtada <use> ile çağrılır;
 // göz bebekleri --gx, --gy değişkenlerini, göz kırpma sırası --d değişkenini tahtadan alır.
-export const TAKIMLAR = ['canli', 'klasik', 'harf'];
+import { EK_TAKIMLAR, ekTas, ekGecisler } from './taslar-ek.js?v=12';
+export const TAKIMLAR = ['canli', 'klasik', ...EK_TAKIMLAR, 'harf'];
 
 const TABAN = '<path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/>';
 const BILEZIK = (y, w) => `<rect x="${50 - w}" y="${y}" width="${w * 2}" height="7" rx="3.5"/>`;
@@ -56,8 +57,9 @@ const harf = (t, w, dil) => {
 export function sembolSvg(dil) {
   const gecis = w => `<linearGradient id="tg-${w}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${RENK[w].a}"/><stop offset=".55" stop-color="${RENK[w].b}"/><stop offset="1" stop-color="${RENK[w].c}"/></linearGradient>`;
   // Tahtanın koyu kareleri de burada: tek çizim, kareler arasında dikiş kalmaz
-  let o = `<defs>${gecis('w')}${gecis('b')}</defs><symbol id="dama" viewBox="0 0 8 8"><path d="${Array.from({ length: 32 }, (_, i) => `M${(i * 2) % 8 + (Math.floor(i / 4) % 2 ? 0 : 1)} ${Math.floor(i / 4)}h1v1h-1z`).join('')}" shape-rendering="crispEdges"/></symbol>`;
+  let o = `<defs>${gecis('w')}${gecis('b')}${ekGecisler()}</defs><symbol id="dama" viewBox="0 0 8 8"><path d="${Array.from({ length: 32 }, (_, i) => `M${(i * 2) % 8 + (Math.floor(i / 4) % 2 ? 0 : 1)} ${Math.floor(i / 4)}h1v1h-1z`).join('')}" shape-rendering="crispEdges"/></symbol>`;
   for (const w of ['w', 'b']) for (const t of 'PNBRQK') o += `<symbol id="canli-${w}${t}" viewBox="0 0 100 100">${klasik(t, w, true)}</symbol><symbol id="klasik-${w}${t}" viewBox="0 0 100 100">${klasik(t, w, false)}</symbol><symbol id="harf-${w}${t}" viewBox="0 0 100 100">${harf(t, w, dil)}</symbol>`;
+  for (const ad of EK_TAKIMLAR) for (const w of ['w', 'b']) for (const t of 'PNBRQK') o += `<symbol id="${ad}-${w}${t}" viewBox="0 0 100 100">${ekTas(ad, t, w)}</symbol>`;
   return o;
 }
 let takim = 'canli';

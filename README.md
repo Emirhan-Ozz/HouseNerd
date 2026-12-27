@@ -112,7 +112,7 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | Dosya (`oyunlar/chessnerd/assets/js/`) | İşi |
 | --- | --- |
 | `satranc.js`, `motor.js` | Kurallar ve bilgisayar rakip; motor `isci.js` içinde ayrı iş parçacığında çalışır, `beyin.js` onu çağırır |
-| `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve üç taş takımı |
+| `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve yedi taş takımı: `taslar.js` içinde canlı, klasik, harf; `taslar-ek.js` içinde turnuva, cam, ahşap oyma, piksel (hepsi burada çizildi; `test/icerik.mjs` eksiksizliği ve tahtalarda seçilmeyi denetler) |
 | `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
 | `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır, veritabanına yazmaz |
