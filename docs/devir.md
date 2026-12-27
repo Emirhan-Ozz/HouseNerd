@@ -8,7 +8,7 @@
 
 **Dal:** `gece/hesap-ve-liderlik`. `main` canlı siteyi yayınlar, bu dal birleştirilmeden siteye bir şey gitmez.
 
-**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a yaptırıyor. Kararlar `docs/plan.md` içinde.
+**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a, ikisi de limitteyken Gemini'ye yaptırıyor. Kararlar `docs/plan.md` içinde.
 
 **Ortak oturum modülü:** Tamamlandı (27.12.2026). `oyunlar/ortak/js/hesap.js` (`ben`, `uyeMi`, `hazir`, `profil`, `gir`, `kaydol`, `cik`, `rpc`, `fonksiyon`, `degisince`, `dokun`, `suresiDoldu`), `vendor/supabase.js` (WordNerd'deki 2.121.0'ın aynısı, lisansı yanında), `test/sahte-supabase.mjs` ve `test/hesap.mjs`. Test WordNerd'ün kendi `boot.js` + `auth.js` dosyasıyla iki sekmede 20 senaryo dener (yaklaşık 38 sn) ve tam `node kontrol.mjs` içinde koşar; `HESAP_UZUN=1` ile süresi dolmuş anahtarla çevrimdışı açılış da geçti. Tam kontrol 22 test dosyası ve 138 sayfayla üç kez 0 sorun (85, 78 ve 77 sn).
 
