@@ -1,24 +1,24 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=13';
-import { T, dil } from './dil.js?v=13';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=13';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=13';
-import { Tahta, tahtalar } from './tahta.js?v=13';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=13';
-import { cal } from './ses.js?v=13';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=14';
+import { T, dil } from './dil.js?v=14';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=14';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=11';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=14';
+import { Tahta, tahtalar } from './tahta.js?v=14';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=14';
+import { cal } from './ses.js?v=14';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=13'), oyna: () => import('./sayfa-oyun.js?v=13'), canli: () => import('./sayfa-canli.js?v=13'), bulmaca: () => import('./sayfa-bulmaca.js?v=13'),
-  analiz: () => import('./sayfa-analiz.js?v=13'), kur: () => import('./sayfa-kur.js?v=13'), ogren: () => import('./sayfa-ogren.js?v=13'), defter: () => import('./sayfa-defter.js?v=13'),
+  '': () => import('./sayfa-ana.js?v=14'), oyna: () => import('./sayfa-oyun.js?v=14'), canli: () => import('./sayfa-canli.js?v=14'), bulmaca: () => import('./sayfa-bulmaca.js?v=14'),
+  analiz: () => import('./sayfa-analiz.js?v=14'), kur: () => import('./sayfa-kur.js?v=14'), ogren: () => import('./sayfa-ogren.js?v=14'), defter: () => import('./sayfa-defter.js?v=14'),
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
-  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
+  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
   kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/salon-simge.svg?v=9' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });
@@ -53,7 +53,7 @@ function ayarlar() {
     <h3>${T('Taşlar', 'Pieces')}</h3><div class="secim takimlar">${TAKIMLAR.map(t => `<button type="button" data-takim="${t}" aria-pressed="${D.ayar.takim === t}"><span class="ornek">${tasSvg('wN', t)}${tasSvg('bQ', t)}</span>${T(...TAKIM_AD[t])}</button>`).join('')}</div>
     <h3>${T('Tahta', 'Board')}</h3><div class="secim tahtalar">${TAHTALAR.map(([t, tr, en]) => `<button type="button" data-tahtasec="${t}" aria-pressed="${D.ayar.tahta === t}"><span class="ornek dama" data-tahta="${t}"${t === 'tema' ? ` data-theme="${kok.dataset.theme}"` : ''}></span>${T(tr, en)}</button>`).join('')}</div></div>
     <div class="pref-list">${ANAHTAR.map(satir).join('')}</div>
-    <button type="button" class="btn small danger" id="aySil">${simge('trash', 16)}${T('Bu tarayıcıdaki her şeyi sil', 'Erase everything in this browser')}</button>`;
+    <button type="button" class="btn small danger" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button>`;
   const p = pencere(`<div class="ayar">${ciz()}</div>`, { sinif: 'ayar-pencere', ad: T('Ayarlar', 'Settings') }), kutu = $('.ayar', p.d);
   const ornek = onizleme($('.onizleme-kutu', kutu)); p.soz.then(() => ornek.sil());
   kutu.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 20); sakla(); ustMenu(); } });
@@ -64,7 +64,7 @@ function ayarlar() {
     else if (b.dataset.takim) { D.ayar.takim = b.dataset.takim; isaretle(); }
     else if (b.dataset.tahtasec) { D.ayar.tahta = b.dataset.tahtasec; isaretle(); }
     else if (b.id === 'ayRastgele') { const baska = (l, simdiki) => { const k = l.filter(x => x !== simdiki); return k[Math.floor(Math.random() * k.length)]; }; D.ayar.takim = baska(TAKIMLAR, D.ayar.takim); D.ayar.tahta = baska(TAHTALAR.map(t => t[0]), D.ayar.tahta); isaretle(); }
-    else if (b.id === 'aySil') { if (await sor(T('Her şey silinsin mi?', 'Erase everything?'), T('Oyunların, bulmaca puanın, başarımların ve ayarların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating, achievements and settings are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.'), T('Sil', 'Erase'), { tehlike: true })) { hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
+    else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) { hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
     sakla(); ayarUygula(); document.dispatchEvent(new Event('cn:ayar'));
   });
 }

@@ -2,9 +2,13 @@
 
 ## Şu anki durum
 
+**Hesapta ilerleme (27.12.2026)** tamamlandı. `supabase/migrations/20261227040000_hn_kayit.sql` içinde RLS, dokuz oyun, 512 KiB sınırı, sahip ve sürüm denetimli `hn_kayit_oku` ve `hn_kayit_yaz` var. `oyunlar/ortak/js/bulut.js` dokuz oyunun kayıtlarına bağlandı. İlk üye misafir ilerlemesinin kopyasıyla başlıyor. Eski anahtar misafirin, üye kopyaları ad ve sürümle `:uye:<id>` altında. Farklı ilerlemeler için özetli seçim var. Hesaptaki seçilirse eski yerel ilerleme `:yedek:<zaman>` ekiyle saklanıyor. Ayarlar cihazda ortak, satranç bulmaca puanı ve canlı oda kimlikleri yerelde. Üyenin onayladığı sıfırlama bağlantı gelince hesaba da yansır.
+
+**Kontrol ve dikkat** PGlite geliştirme bağımlılığı için temiz klonda `npm ci` gerekir. `node supabase/test/calistir.mjs` migration'ı iki kez ve dört kullanıcı durumuyla denedi. `test/bulut.mjs` Chrome'da sahte Supabase ile 17 senaryo içeriyor. Geç gelen 401 yanıtının yeni oturumu kapatması ve silinen kaydın sayfa kapanışında geri yazılması düzeltildi. Tam kontrolde aralıklı Chrome zaman aşımları görüldü. Three.js açılışları çakışmayacak şekilde sıralandı, süre sınırları değişmedi. Son `node kontrol.mjs` 25 dosya ve 138 sayfa açılışıyla 109,7 saniyede 0 sorun. Ortak sürüm 11, portalın arkadaş betiği 15, dokuz oyunun sürümleri artırıldı. Canlı SQL uygulanmadı, Emirhan'ın adımı `docs/emirhan.md` içinde. Commit, push ve sıradaki görev bekçide.
+
 **Dal:** `gece/hesap-ve-liderlik`. `main` canlı siteyi yayınlar, bu dal birleştirilmeden siteye bir şey gitmez.
 
-**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a yaptırıyor. Kararlar `docs/plan.md` içinde.
+**Ne yapılıyor:** Emirhan'ın listesi, `docs/gorevler.md` sırasıyla. İşi bekçi (`C:\GitHub\ekip`) Codex'e, Codex limitteyken Claude'a, ikisi de limitteyken Gemini'ye yaptırıyor. Kararlar `docs/plan.md` içinde.
 
 **Ortak oturum modülü:** Tamamlandı (27.12.2026). `oyunlar/ortak/js/hesap.js` (`ben`, `uyeMi`, `hazir`, `profil`, `gir`, `kaydol`, `cik`, `rpc`, `fonksiyon`, `degisince`, `dokun`, `suresiDoldu`), `vendor/supabase.js` (WordNerd'deki 2.121.0'ın aynısı, lisansı yanında), `test/sahte-supabase.mjs` ve `test/hesap.mjs`. Test WordNerd'ün kendi `boot.js` + `auth.js` dosyasıyla iki sekmede 20 senaryo dener (yaklaşık 38 sn) ve tam `node kontrol.mjs` içinde koşar; `HESAP_UZUN=1` ile süresi dolmuş anahtarla çevrimdışı açılış da geçti. Tam kontrol 22 test dosyası ve 138 sayfayla üç kez 0 sorun (85, 78 ve 77 sn).
 

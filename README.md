@@ -34,11 +34,12 @@ WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağl
 Node.js 24 ve kurulu Chrome ile depo kökünde çalıştır:
 
 ```sh
+npm ci
 node kontrol.mjs
 node kontrol.mjs chessnerd
 ```
 
-İlk komut portalı ve dokuz oyunu, ikincisi yalnızca seçilen oyunu denetler. Betik kendi yerel sunucusunu açar, `uygulama.js` içindeki `SAYFA` yollarını 390 × 844 dokunmatik telefon ve 1440 × 900 masaüstü boyutlarında ziyaret eder. JavaScript hatalarını, işlenmemiş Promise retlerini, `console.error` çağrılarını, yerel kaynak hatalarını ve telefondaki yatay taşmayı oyun ve sayfa adıyla yazar. Seçilen oyunların birim ve içerik testlerini de çalıştırır. Üretim, fotoğraf ve denge betikleri kapsam dışındadır.
+`npm ci` yerel SQL testleri için PGlite'ı kurar (Apache-2.0, yalnızca geliştirme bağımlılığı). `node kontrol.mjs` portalı ve dokuz oyunu, oyun adı verilirse yalnızca seçilen oyunu denetler. Betik kendi yerel sunucusunu açar, `uygulama.js` içindeki `SAYFA` yollarını 390 × 844 dokunmatik telefon ve 1440 × 900 masaüstü boyutlarında ziyaret eder. JavaScript hatalarını, işlenmemiş Promise retlerini, `console.error` çağrılarını, yerel kaynak hatalarını ve telefondaki yatay taşmayı oyun ve sayfa adıyla yazar. Seçilen oyunların birim ve içerik testlerini de çalıştırır. Üretim, fotoğraf ve denge betikleri kapsam dışındadır.
 
 Chrome standart konumunda değilse `CHROME_PATH` ile çalıştırılabilir dosyanın yolunu belirt. Geçici profil `.ekip/` altında oluşturulur ve çıkışta temizlenir. Supabase ve WebSocket trafiği kesilir. Başarısız dış kaynak isteği bir kez tekrar denenir. Sorun bulunursa çıkış kodu **1**, tüm kontroller geçerse **0** olur.
 
@@ -80,12 +81,15 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
 | `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
 | `js/hesap-menu.js`, `js/hesap-ekran.js` | Hesap düğmesi, giriş, kayıt, kurtarma kodu ve çıkış onayı. Pencere ilk tıklamada yüklenir. Oyun sürerken açılmaz. |
+| `js/bulut.js` | Dokuz oyunun yerel kaydı, üye değişimi ve hesaptaki ilerlemeyle eşitleme |
 | `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
 | `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
 | `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 
 **Oturum** aynı tarayıcı ve adreste WordNerd ile paylaşılır. Misafirler doğrudan oynayabilir. Üye girişi ve çıkışı açık sekmelere de yansır. Kayıtta kurtarma kodu yalnızca bir kez gösterilir. Şifre yenileme ve hesap ayarları WordNerd'de açılır.
+
+**İlerleme** her oyun için ayrı saklanır. İlk üye eski misafir ilerlemesinin kopyasıyla başlar. Çıkışta misafir kaydı geri gelir. Sonraki üyelerin kendi kayıtları vardır. Ağ veya SQL yoksa ilerleme tarayıcıda kalır. Yeniden bağlanınca ya da oyun yeniden açılınca hesapla karşılaştırılır. İki ayrı ilerleme varsa oyuncu özetlerden birini seçebilir veya kararı sonraki açılışa bırakabilir. Hesaptakini seçerse önceki yerel ilerleme tarayıcıda yedeklenir. Bu veriler sıralama için kullanılmaz.
 
 **Arkadaşlık** için hesap gerekmez. Arkadaşlar giriş yapınca hesap adını, çıkınca yerel takma adı görür. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır. WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
 
@@ -104,6 +108,7 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
 - `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
 - `node --test test/hesap-ekran.mjs` portal ve dokuz oyunda hesap penceresini aynı sahte sunucuyla sınar. Tam kontrole dahildir.
+- `node --test test/bulut.mjs` dokuz oyunda kayıtları sahte sunucuyla, `node supabase/test/calistir.mjs` migration'ları bellekte PostgreSQL ile dener. Tam kontrol ikisini de çalıştırır.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 

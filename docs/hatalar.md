@@ -1,5 +1,11 @@
 # Hata günlüğü
 
+## Hesapta ilerleme
+
+- A hesabındaki kayıt okunurken B hesabına girildiğinde A'nın gecikmiş 401 yanıtı B'yi de çıkarıyordu. `test/bulut.mjs` içindeki geciken 401 denemesinde beklenen `veli` yerine `undefined` geldi. `hesap.js` RPC reddinde yalnız isteği yapan oturumu kapatıyor. Profil yanıtı da yalnız hâlâ aynı kullanıcı açıksa işleniyor.
+- CandyNerd ve NoWorryNerd'de silme sonrası `pagehide` eski kaydı geri yazabiliyordu. Silme zamanlayıcıyı -1 yapıyor, kapanıştaki koşul bunu bekleyen yazma sayıyordu. Ortak `bulut.js` silinen kaydı tekrar yazmıyor. Üye sıfırlaması ve eski misafir kaydı Chrome'da sınanıyor.
+- Tam taramanın tekrarlarında TennisNerd masaüstünde başlatma düğmesi 8 saniyede bulunamadı. İki Three.js oyununu başa alınca bu kez FightNerd ve TennisNerd'de Chrome yanıtı zaman aşımına uğradı. `kontrol.mjs` bu oyunları BallNerd ve BlockNerd'den sonra, birbirleriyle çakışmadan tarıyor. Sayfa, WebGL ve süre denetimleri aynı.
+
 ## Giriş ekranı
 
 - Yeni düğme eklendiğinde ChessNerd'in sekiz sayfası 390 piksel telefonda 393 piksele taşıyordu. BlockNerd'de 768, FightNerd'de 862 pikselde hesap düğmesi ekran dışında kalıyordu. Ortak CSS dar menülerde marka ve gezinme alanını küçültüyor. `test/hesap-ekran.mjs` düğmeyi 320, 768, 862 ve 1440 pikselde de denetliyor.

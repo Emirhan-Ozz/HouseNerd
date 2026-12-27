@@ -1,5 +1,5 @@
 {
-  "isciler": ["codex", "claude"],
+  "isciler": ["codex", "claude", "gemini"],
   "kontrol": "node kontrol.mjs",
   "turDakika": 90,
   "beklemeDakika": 30,

@@ -1,6 +1,6 @@
 // Kendi penceresi olmayan sayfalar (apartmanın ana sayfası, WordNerd) için pencere, soru, bildirim ve kopyalama. Görünüşü css/pencere.css'tedir.
 // Oyunlar kendi pencerelerini kullanır; adlar ve dönen değerler onlarınkiyle aynıdır.
-import { ikon } from './ikon.js?v=10';
+import { ikon } from './ikon.js?v=11';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let bEl = null, bS = 0;
 /** T: (tr, en) => sayfanın dilindeki yazı */
