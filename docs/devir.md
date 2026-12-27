@@ -2,6 +2,8 @@
 
 ## Şu anki durum
 
+**ChessNerd oyun incelemesi (27.12.2026)** Sürüyor. Defter, profil ve arkadaş kartları aynı bağlantı üreticisini kullanıyor. Tamamlanan oyunlarda inceleme otomatik açılacak. Eski rapor yalnız çalışma listesindeki oyuna yazılıyor. Arşiv ve uzak profil için konum ve hamle dizisine bağlı yerel saklama, beş hamle türü, kayıp, dönüm noktaları ve alıştırma üzerinde çalışılıyor. Sırada altı oyun ve 4 kat CPU yavaşlatmalı Chrome deneyi var. Bekleyen onay yok. Commit ve push bekçide.
+
 **ChessNerd analiz tahtası (27.12.2026)** Tamamlandı, sürüm 19. Kendi motorumuzla canlı çubuk, seçili dalda gezilebilir grafik, 1–3 öneri, oklar, derinlik ve tehdit görünümü var. Varyant ekleme, dal silme, ana yol yapma, yorum ve altı işaret, PGN/FEN, konum bağlantısı ve klavye bağlandı. Canlı arama, grafik önizlemesi, inceleme ve PGN okuma işçileri sayfa kapanınca durur. `docs/hatalar.md` içindeki 20 eş FEN ölçümünde ortalama derinlik 13,85 → 14,05, süre 3031,2 → 2992,4 ms ve ilk yanıt 133,1 → 33,7 ms. İlk yanıt daha sığdır. Tekrar için ChessNerd klasöründe `node test/analiz-olc.js`.
 
 **Kontrol ve dikkat** 17 motor, 19 kural, 4 analiz testi ve `node test/analiz-tarayici.js` geçti. Tam kontrol 29 dosya, 174 sayfa ve 0 sorun (83,1 sn). Tehditte pat durumu düzeltildikten sonra Chrome etkileşim testi ve `node kontrol.mjs chessnerd` yeniden geçti (5 dosya, 20 sayfa, 0 sorun). Telefon boyutları Chrome’da denendi, gerçek telefon kullanılmadı. Analiz ağacı bu oturumdadır. Dalları ve notları saklamak için PGN indirilir. Konum bağlantısı yalnız FEN ve yönü taşır. Bilgisayar incelemesi ana yolu kullanır. Bekleyen onay yok. Sıradaki görev, işaretleme, commit ve push bekçide.

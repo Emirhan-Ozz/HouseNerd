@@ -64,7 +64,11 @@ function ayarlar() {
     else if (b.dataset.takim) { D.ayar.takim = b.dataset.takim; isaretle(); }
     else if (b.dataset.tahtasec) { D.ayar.tahta = b.dataset.tahtasec; isaretle(); }
     else if (b.id === 'ayRastgele') { const baska = (l, simdiki) => { const k = l.filter(x => x !== simdiki); return k[Math.floor(Math.random() * k.length)]; }; D.ayar.takim = baska(TAKIMLAR, D.ayar.takim); D.ayar.tahta = baska(TAHTALAR.map(t => t[0]), D.ayar.tahta); isaretle(); }
-    else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) { hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
+    else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) {
+      const { incelemeleriSil } = await import('./inceleme-depo.js?v=19');
+      const { sahipKim } = await import('./gecmis.js?v=19');
+      await incelemeleriSil(sahipKim());
+      hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
     sakla(); ayarUygula(); document.dispatchEvent(new Event('cn:ayar'));
   });
 }

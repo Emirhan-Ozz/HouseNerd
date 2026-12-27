@@ -330,6 +330,30 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 .an-tus summary { cursor: pointer; font-weight: 650; }
 .nag { margin-bottom: 14px; }
 .analiz .incele-sure button { grid-column: 1 / -1; }
+.analiz :is(#rapor, #hamleNotu):empty, .analiz [data-is=incele][hidden],
+.analiz .cozuyor :is(#agac, #hamleNotu, #aAcilis, #rapor) { display: none; }
+.ra-acilis { display: block; margin-bottom: 8px; color: var(--accent-ink); }
+.ra-kisi { min-width: 0; grid-template-columns: auto minmax(0, 1fr); }
+.ra-kisi strong { margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ra-kisi small b, .ra-kisi li b { color: var(--text); }
+.ra-kisi li span { display: inline-block; width: 1.5em; text-align: center; color: var(--danger); font-weight: 800; }
+.ra-kisi li .dogru { color: var(--ok-ink); }
+.ra-donum { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: .9rem; }
+.ra-donum b { width: 100%; }
+.ra-donum .btn { min-height: 36px; padding: 4px 8px; }
+.ra-bilgi { margin-top: 8px; }
+.ra-bilgi summary { cursor: pointer; }
+#hamleNotu { padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.analiz .coz-kutu { display: grid; gap: 10px; }
+.analiz .coz-kutu > div { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 390px) {
+    .analiz .ra-kisi { padding: 8px; gap: 0 5px; }
+    .ra-kisi li b { min-width: 1.1em; }
+    .ra-kisi li span { width: 1.2em; }
+}
+@media (min-width: 901px) {
+    .analiz:has(.rapor) .orta { position: sticky; top: calc(var(--bar) + 8px); }
+}
 .analiz .gr-simdi { stroke: #369de9; }
 .analiz .agac { height: clamp(118px, calc(var(--tb) - 510px), 280px); }
 @media (max-width: 900px) {

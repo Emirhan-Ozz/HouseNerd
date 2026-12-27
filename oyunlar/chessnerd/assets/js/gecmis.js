@@ -158,10 +158,10 @@ export function satirIci(k, T, { arkadas = false } = {}) {
   ].filter(Boolean);
   const yol = devam ? (tip === 'canli' ? '#/canli/' + a.id.split('-')[1] : '#/oyna/' + encodeURIComponent(a.id))
     : !sunucu && a.id ? '#/analiz/oyun/' + encodeURIComponent(a.id)
-      : hamleler ? '#/' + analizYolu(a.bas, hamleler, renk) : '';
+      : hamleler ? '#/' + analizYolu(a.bas, hamleler, renk) + '&incele=1' : '';
   const adres = yol && new URL('../../', import.meta.url);
   if (adres) adres.hash = yol.slice(1);
   const icerik = `${typeof a.fen === 'string' ? miniTahta(a.fen, { yon: renk || 'w', son: hamleler?.at(-1), tekBasina: !document.querySelector('#semboller #dama') }) : ''}
-    <span><b>${esc(ad || T('ChessNerd', 'ChessNerd'))}</b><small>${esc([sonuc, cevir(NEDEN, a.neden, T)].filter(Boolean).join(' · '))}</small><small>${esc(bilgi.join(' · '))}</small></span>`;
+    <span><b>${esc(ad || T('ChessNerd', 'ChessNerd'))}</b><small>${esc([sonuc, cevir(NEDEN, a.neden, T)].filter(Boolean).join(' · '))}</small><small>${esc(bilgi.join(' · '))}</small>${!devam && hamleler?.length ? `<strong class="hn-incele">${T('Oyunu incele', 'Review game')} ›</strong>` : ''}</span>`;
   return adres ? `<a class="hn-satranc-satir" href="${esc(adres.href)}">${icerik}</a>` : `<div class="hn-satranc-satir">${icerik}</div>`;
 }

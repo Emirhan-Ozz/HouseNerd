@@ -5,7 +5,7 @@ import { Tahta } from './tahta.js?v=19';
 import { D, sakla, oyunBul } from './kayit.js?v=19';
 import { T, figur } from './dil.js?v=19';
 import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=19';
-import { Beyin, kazanma, isabet, puanYaz } from './beyin.js?v=19';
+import { Beyin, kazanma, puanYaz } from './beyin.js?v=19';
 import { acilisAdi, acilisListesi } from './acilislar.js?v=19';
 import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=19';
 import { rakipAdi } from './rakipler.js?v=19';
@@ -14,20 +14,22 @@ import { oyunBaslat } from './baslat.js?v=19';
 import { UNLU } from './unlu.js?v=19';
 import { hamleSesi, cal } from './ses.js?v=19';
 import { basar } from './basarim.js?v=19';
-import { kayittanOyun, satrancGecmisi } from './gecmis.js?v=19';
+import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=19';
 
-const NOT = [[19, '??', 'kotu', ['Büyük hata', 'Blunder']], [11, '?', 'hata', ['Hata', 'Mistake']], [6, '?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
+import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=19';
+import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=19';
 
-const ISARETLER = [null, [0, '!', 'dogru', ['İyi hamle', 'Good move']], NOT[1], [0, '!!', 'dogru', ['Harika hamle', 'Brilliant move']], NOT[0], [0, '!?', 'dogru', ['İlginç hamle', 'Interesting move']], NOT[2]];
+const ISARETLER = [null, ['!', 'dogru', ['İyi hamle', 'Good move']], TUR[3], ['!!', 'dogru', ['Harika hamle', 'Brilliant move']], TUR[4], ['!?', 'dogru', ['İlginç hamle', 'Interesting move']], ['?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
 export default async function (ana, { yol, sorgu, baslik }) {
+  let sahip = sahipKim();
   let kapali = false, oyun = null, bas = BASLANGIC, yon = sorgu.get('yon') === 'b' ? 'b' : 'w', hamleler = [], ad = T('Analiz tahtası', 'Analysis board'), alt = '', beyaz = '', siyah = '';
   if (yol[0] === 'oyun') {
     oyun = oyunBul(yol[1]);
     if (!oyun) {
       const satir = (await satrancGecmisi()).find(k => k.ayrinti?.id === yol[1]);
       if (!ana.isConnected) return;
-      if (satir) oyun = kayittanOyun(satir);
+      if (satir) { oyun = kayittanOyun(satir); sahip = satir.sahip; }
     }
     if (oyun) {
       bas = oyun.bas || BASLANGIC; hamleler = oyun.hamleler || []; yon = oyun.ben || 'w';
@@ -65,6 +67,8 @@ export default async function (ana, { yol, sorgu, baslik }) {
 
   ana.innerHTML = `<div class="analiz"><div class="orta"><div class="tahta-satir"><div class="puan-cubuk" id="cubuk" aria-hidden="true"><i></i><b></b></div><div class="tahta-yer"></div></div><div class="grafik" id="grafik" hidden></div></div>
     <section class="panel card"><div class="an-bas"><div><h1 id="aAd"></h1><p class="muted small" id="aAlt"></p></div></div>
+      <div id="rapor"></div>
+      <div id="hamleNotu" class="small" aria-live="polite"></div>
       <div class="motor-satir"><button type="button" class="switch" role="switch" id="motorAc" aria-checked="true" aria-label="${T('Motor', 'Engine')}"></button><b id="mPuan">–</b><span class="muted small" id="mBilgi">${T('Motor', 'Engine')}</span></div>
       <div class="motor-sec">
         <label>${T('Yol', 'Lines')} <select id="yolAdet">${[1, 2, 3].map(i => `<option>${i}</option>`).join('')}</select></label>
@@ -72,7 +76,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
         <button type="button" class="btn small" data-is="tehdit" aria-pressed="false" title="${T('Sıra rakipte olsaydı ne oynardı? (T)', 'What if your opponent could move now? (T)')}">${T('Tehdit', 'Threat')}</button>
       </div>
       <ol class="yollar" id="yollar"></ol>
-      <div id="rapor"></div><p class="acilis" id="aAcilis"></p>
+      <p class="acilis" id="aAcilis"></p>
       <div class="agac" id="agac" tabindex="0" aria-label="${T('Hamleler', 'Moves')}"></div>
       <div class="gezin">${[['ilk', 'İlk konum', 'First position'], ['once', 'Önceki', 'Previous'], ['sonraki', 'Sonraki', 'Next'], ['son', 'Son konum', 'Last position'], ['cevir', 'Tahtayı çevir (F)', 'Flip the board (F)']].map(([g, tr, en]) => `<button type="button" class="icon-btn" data-is="${g}" title="${T(tr, en)}" aria-label="${T(tr, en)}">${simge(g, 22)}</button>`).join('')}</div>
       <div class="dal-arac">
@@ -90,7 +94,18 @@ export default async function (ana, { yol, sorgu, baslik }) {
   const isaret = d => d.nag ? ISARETLER[d.nag] : d.otomatik;
   function boya() {
     const i = isaret(simdi);
-    t.isaretle(i ? [[simdi.u.slice(2, 4), i[2]]] : []);
+    t.isaretle(i ? [[simdi.u.slice(2, 4), i[1]]] : []);
+    const d = simdi;
+    const metin = $('#hamleNotu');
+    metin.textContent = '';
+    if (!d.otomatik) return;
+    const h = d.p.ev.en?.[0];
+    const parcalar = [no(d) + ' ' + figur(d.san), T(...d.otomatik[2]), '−' + d.kayip + ' cp'];
+    if (h && h !== d.u) {
+      const k = new Konum(d.p.fen);
+      parcalar.push(T('En iyi ', 'Best ') + figur(k.san(k.uciOku(h))));
+    }
+    metin.textContent = parcalar.join(' · ');
   }
   let agacDegisti = true;
   function git(d, { ses = false, animasyon = true } = {}) {
@@ -113,14 +128,14 @@ export default async function (ana, { yol, sorgu, baslik }) {
     $('#aAlt').textContent = alt;
     boya();
     const dugme = (d, yaz) => {
-      const i = isaret(d), yorum = d.yorum || d.ipucu;
-      return `<span class="hn">${yaz || d.p.fen.split(' ')[1] === 'w' ? no(d) : ''}</span><button type="button" data-n="${d.id}" class="${d === simdi ? 'simdi ' : ''}${i?.[2] || ''}"${i ? ` title="${T(...i[3])}"` : ''}>${figur(d.san)}${i ? `<sup>${i[1]}</sup>` : ''}</button>${yorum ? `<q>${esc(yorum)}</q>` : ''}`;
+      const i = isaret(d), yorum = d.yorum;
+      return `<span class="hn">${yaz || d.p.fen.split(' ')[1] === 'w' ? no(d) : ''}</span><button type="button" data-n="${d.id}" class="${d === simdi ? 'simdi ' : ''}${i?.[1] || ''}"${i ? ` title="${T(...i[2])}"` : ''}>${figur(d.san)}${i ? `<sup>${i[0]}</sup>` : ''}</button>${yorum ? `<q>${esc(yorum)}</q>` : ''}`;
     };
     function yaz(d, ilk) {
       let o = '';
       for (; d.c.length; d = d.c[0]) {
         o += dugme(d.c[0], ilk);
-        ilk = !!(d.c[0].yorum || d.c[0].ipucu);
+        ilk = !!(d.c[0].yorum);
         for (const v of d.c.slice(1)) {
           o += `<span class="varyant">(${dugme(v, true)}${yaz(v, !!v.yorum)})</span>`;
           ilk = true;
@@ -232,51 +247,79 @@ export default async function (ana, { yol, sorgu, baslik }) {
 
   /* ---------- bilgisayar incelemesi ---------- */
   let inceleniyor = null, rapor = null;
+  const dugme = $('[data-is=incele]', ana);
   function incelemeDurdur() {
     inceleniyor?.forEach(b => b.sil());
     inceleniyor = null;
+    dugme.hidden = !!rapor;
   }
   function raporSil() {
+    rapor = null;
     incelemeDurdur();
     agacDegisti = true;
-    rapor = null;
     $('#rapor').replaceChildren();
     for (const d of agac.dugumler.values()) {
       d.otomatik = null;
-      d.ipucu = '';
+      d.kayip = null;
     }
   }
-  async function incele() {
+  function yukle(l, veri) {
+    if (!Array.isArray(veri) || veri.length !== l.length) return false;
+    // Eski oyun.ev dizisi de okunur. Eksik veya bozuk öneri alıştırmaya girmesin.
+    for (let i = 0; i < l.length; i++) {
+      const s = veri[i];
+      if (!Array.isArray(s) || !Number.isFinite(s[0]) || !(s[1] === null || Number.isFinite(s[1]))) return false;
+      const k = new Konum(l[i].fen);
+      if (s[2] === null ? !k.sonuc() : !Array.isArray(s[2]) || typeof s[2][0] !== 'string' || !k.uciOku(s[2][0])) return false;
+    }
+    l.forEach((d, i) => {
+      const [puan, mat, en] = veri[i];
+      d.ev = { puan, mat, en, bitis: !en };
+    });
+    return true;
+  }
+  async function incele(ilk = false) {
     const l = anaYol();
-    if (l.length < 2 || inceleniyor) return;
-    raporSil();
-    const y = $('#rapor'), n = Math.min(l.length, Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)));
-    const isciler = Array.from({ length: n }, () => new Beyin());
+    if (l.length < 2 || inceleniyor || rapor) return;
+    const k = anahtar(sahip, kok.fen, l.slice(1).map(d => d.u));
+    const y = $('#rapor'), isciler = [];
     inceleniyor = isciler;
-    let sira = 0, bitti = 0;
-    ciz();
-    dusun();
-    y.innerHTML = `<div class="incele-sure">${nerdy('read')}<div><b>${T('Nerdy oyununu inceliyor', 'Nerdy is reviewing the game')}</b><div class="cizgi"><i></i></div></div><button type="button" class="btn small" data-is="durdur">${T('Durdur', 'Stop')}</button></div>`;
-    canlandir(y);
+    dugme.hidden = true;
+    if (ilk) git(kok, { animasyon: false });
+    else dusun();
     try {
+      const veri = await incelemeOku(k);
+      if (inceleniyor !== isciler) return;
+      if (yukle(l, veri) || (oyun && orijinal() && hamleler.length === l.length - 1 && yukle(l, oyun.ev))) {
+        raporla(l);
+        return;
+      }
+      y.innerHTML = `<div class="incele-sure">${nerdy('read')}<div><b>${T('Nerdy oyununu inceliyor', 'Nerdy is reviewing the game')}</b>
+        <span class="small"></span><div class="cizgi"><i></i></div></div><button type="button" class="btn small" data-is="durdur">${T('Durdur', 'Stop')}</button></div>`;
+      canlandir(y);
+      const cubukIci = $('.cizgi i', y), sayac = $('.incele-sure .small', y);
+      const n = Math.min(l.length, Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)));
+      for (let i = 0; i < n; i++) isciler.push(new Beyin());
+      let sira = 0, bitti = 0;
       await Promise.all(isciler.map(async b => {
         while (sira < l.length && inceleniyor === isciler) {
           const d = l[sira++], s = new Konum(d.fen).sonuc();
           if (s) d.ev = sonPuan(s);
           else {
-            const r = await b.bak(d.fen, { dugum: 220000 });
+            const r = await b.bak(d.fen, { dugum: DUGUM });
             if (!r || inceleniyor !== isciler) return;
             const z = r.yollar[0];
-            d.ev = { puan: z.puan, mat: z.mat, en: z.pv };
+            d.ev = { puan: z.puan, mat: z.mat, en: z.pv.slice(0, 1) };
           }
-          $('.cizgi i', y).style.transform = `scaleX(${++bitti / l.length})`;
+          cubukIci.style.transform = `scaleX(${++bitti / l.length})`;
+          sayac.textContent = ` ${bitti}/${l.length}`;
           if (d === simdi && motorAcik) cubuk(d.ev);
-          if (performance.now() - sonCizim > 120) grafikCiz();
+          if (performance.now() - sonCizim > 150) grafikCiz();
         }
       }));
       if (inceleniyor !== isciler) return;
-      if (oyun && orijinal()) oyun.ev = l.map(d => [d.ev.puan, d.ev.mat, d.ev.en?.slice(0, 6) || null]);
-      raporla();
+      void incelemeYaz(k, l.map(d => [d.ev.puan, d.ev.mat, d.ev.en]));
+      raporla(l);
     } catch {
       if (inceleniyor === isciler) y.textContent = T('İnceleme tamamlanamadı.', 'Review failed.');
     } finally {
@@ -286,14 +329,43 @@ export default async function (ana, { yol, sorgu, baslik }) {
       }
     }
   }
-  function raporla() {
-    const l = anaYol(), say2 = [[0, 0, 0], [0, 0, 0]], dog = [[], []]; rapor = { hata: [] };
-    for (let i = 1; i < l.length; i++) { const d = l[i], o = l[i - 1]; if (!d.ev || !o.ev) return; const r = o.fen.split(' ')[1] === 'w' ? 0 : 1, c = v => (r ? 100 - v : v), a = c(kazanma(o.ev)), b = c(kazanma(d.ev)), dus = a - b; d.otomatik = null; dog[r].push(o.ev.en?.[0] === d.u ? 100 : isabet(a, b)); if (o.ev.en?.[0] === d.u) continue; const j = NOT.findIndex(x => dus >= x[0]); if (j >= 0) { d.otomatik = NOT[j]; say2[r][j]++; rapor.hata.push(d); if (o.ev.en) { const k = new Konum(o.fen); d.ipucu = T('En iyisi ', 'Best was ') + k.san(k.uciOku(o.ev.en[0])); } } }
-    const ort = x => { if (!x.length) return 100; const m = x.reduce((a, b) => a + b, 0) / x.length, h = x.length / x.reduce((a, b) => a + 1 / Math.max(b, 4), 0); return (m + h) / 2; };
-    rapor.isabet = dog.map(ort); if (oyun && orijinal()) { oyun.isabet = rapor.isabet.map(Math.round); sakla(); const ben = oyun.ben ? rapor.isabet[oyun.ben === 'w' ? 0 : 1] : 0; if (ben >= 90 && l.length >= 30) basar('isabet90'); }
-    const kisi = r => `<div class="ra-kisi"><span class="renk-${r ? 'b' : 'w'}"></span><b>${esc((r ? siyah : beyaz) || T(...(r ? ['Siyah', 'Black'] : ['Beyaz', 'White'])))}</b><strong>%${Math.round(rapor.isabet[r])}</strong><small>${T('isabet', 'accuracy')}</small><ul>${[2, 1, 0].map(j => `<li class="${NOT[j][2]}"><b>${say2[r][j]}</b> ${T(...NOT[j][3])}</li>`).join('')}</ul></div>`;
-    const benR = oyun?.ben ? (oyun.ben === 'w' ? 0 : 1) : -1, benim = rapor.hata.filter(d => benR < 0 || (d.p.fen.split(' ')[1] === 'w' ? 0 : 1) === benR);
-    $('#rapor').innerHTML = `<div class="rapor">${kisi(0)}${kisi(1)}</div>${benim.length ? `<button type="button" class="btn small hata-coz" data-is="hatalar">${simge('hedef', 17)}${benR < 0 ? T(`Hataları çöz (${benim.length})`, `Solve the mistakes (${benim.length})`) : T(`Hatalarından öğren (${benim.length})`, `Learn from your mistakes (${benim.length})`)}</button>` : `<p class="muted small">${T('Hata bulunmadı. Tertemiz!', 'No mistakes found. Spotless!')}</p>`}`; rapor.benim = benim; ciz();
+  function raporla(l) {
+    rapor = degerlendir(l);
+    for (const { d, tur, puan } of rapor.hamleler) {
+      d.otomatik = TUR[tur];
+      d.kayip = puan;
+    }
+    const renk = oyun?.ben;
+    if (oyun && orijinal() && oyunBul(oyun.id) === oyun) {
+      const isabet = rapor.ozet.map(s => s.isabet);
+      if (String(oyun.isabet) !== String(isabet)) {
+        oyun.isabet = isabet;
+        sakla();
+      }
+      if (renk && isabet[renk === 'w' ? 0 : 1] >= 90 && l.length >= 30) basar('isabet90');
+    }
+    const benim = rapor.hatalar.filter(h => !renk || renk === (h.renk ? 'b' : 'w'));
+    rapor.benim = benim.map(h => h.d);
+    const kisi = (s, r) => {
+      const ad = (r ? siyah : beyaz) || T(...(r ? ['Siyah', 'Black'] : ['Beyaz', 'White']));
+      const yuzde = s.isabet === null ? '–' : T('%' + s.isabet, s.isabet + '%');
+      return `<div class="ra-kisi"><span class="renk-${r ? 'b' : 'w'}"></span><b>${esc(ad)}</b>
+        <strong>${yuzde}</strong><small>${T('Doğruluk', 'Accuracy')}</small>
+        <small>${T('Ort. kayıp', 'Avg. loss')} <b>${s.ortalama ?? '–'} cp</b></small>
+        <ul>${TUR.map(([im, stil, ad], i) => `<li><b>${s.adet[i]}</b> <span class="${stil}">${im}</span> ${T(...ad)}</li>`).join('')}</ul></div>`;
+    };
+    const acilis = l.findLast(d => acilisAdi(d.fen));
+    const donum = rapor.donum.map(({ d, tur, dusus }) =>
+      `<button type="button" class="btn small" data-n="${d.id}" title="${T(...TUR[tur][2])}">${no(d)} ${figur(d.san)}${TUR[tur][0]} <small>−${Math.round(dusus)} ${T('puan', 'pp')}</small></button>`).join('');
+    $('#rapor').innerHTML = `<b class="ra-acilis">${acilis ? T(...acilisAdi(acilis.fen)) : T('Açılış belirlenmedi', 'Unknown opening')}</b>
+      <div class="rapor">${rapor.ozet.map(kisi).join('')}</div>
+      <div class="ra-donum"><b>${T('Dönüm noktaları', 'Turning points')}</b>${donum || T('Belirgin bir düşüş yok.', 'No significant drops.')}</div>
+      ${benim.length ? `<button type="button" class="btn primary small hata-coz" data-is="hatalar">${simge('hedef', 17)}${T('Hatalarından öğren', 'Learn from your mistakes')} (${benim.length})</button>`
+        : `<p class="muted small">${T('Çalışılacak hata bulunmadı.', 'No mistakes to practise.')}</p>`}
+      <details class="ra-bilgi muted small"><summary>${T('Puanlar ne anlama geliyor?', 'What do the scores mean?')}</summary>
+      ${T('100 cp bir piyondur. Ortalama kayıp her hamledeki değerlendirme kaybıdır. Doğruluk ve dönüm noktaları, kazanma ihtimalindeki düşüşe dayanır. Eksik 6, hata 11, büyük hata 19 yüzde puanından başlar.',
+      '100 cp is one pawn. Average loss measures evaluation lost per move. Accuracy and turning points use the drop in winning chances. Inaccuracy, mistake and blunder start at 6, 11 and 19 percentage points.')}</details>`;
+    ciz();
   }
   // Grafikte seçili varyantı izle. Bakılmamış hamlelere uydurma puan verme.
   let sonCizim = 0;
@@ -313,7 +385,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
         cizgi += `M${son}L${p}`;
       }
       son = p;
-      if (d === simdi || isaret(d)) noktalar += `<i class="${isaret(d)?.[2] || ''}" style="left:${x(i)}%;top:${y / .4}%"></i>`;
+      if (d === simdi || d.nag || rapor?.donum.some(h => h.d === d)) noktalar += `<i class="${isaret(d)?.[1] || ''}" style="left:${x(i)}%;top:${y / .4}%"></i>`;
     });
     g.innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${T('Üstünlük grafiği, yukarısı beyaz', 'Advantage graph, up is White')}"><path class="gr-alan" d="${alan}"/><path class="gr-orta" d="M0 20H100"/><path class="gr-cizgi" d="${cizgi}"/><path class="gr-simdi" d="M${x(l.indexOf(simdi))} 0V40"/></svg>${noktalar}`;
   }
@@ -350,18 +422,111 @@ export default async function (ana, { yol, sorgu, baslik }) {
 
   /* ---------- hatalarını çöz ---------- */
   function hatalar() {
-    const l = rapor.benim; let i = -1; const eski = t.onHamle; coz = true; beyin.dur(); onizleme.dur(); grafikCiz(); $('#cubuk').classList.add('kapali'); const kutu = document.createElement('div'); kutu.className = 'coz-kutu'; $('.panel', ana).classList.add('cozuyor'); $('#rapor').after(kutu);
-    const cik = () => { beyin.dur(); coz = null; t.onHamle = eski; kutu.remove(); $('.panel', ana).classList.remove('cozuyor'); if (!kapali) git(simdi); };
-    const ileri = () => { i++; if (i >= l.length) { kutu.innerHTML = `${nerdy('cheer')}<p><b>${T('Hepsini gözden geçirdin!', 'You have been through them all!')}</b></p><button type="button" class="btn small primary" data-c="cik">${T('Bitti', 'Done')}</button>`; canlandir(kutu); return; } const d = l[i]; t.cevir(d.p.fen.split(' ')[1]); simdi = d.p; t.kur(d.p.fen, { son: d.p.u }); t.oklar([{ a: d.u.slice(0, 2), b: d.u.slice(2, 4), renk: 'kotu' }]); t.isaretle([]); t.izin = d.p.fen.split(' ')[1]; yaz(T(`${figur(d.san)} oynandı. Daha iyisini bul.`, `${figur(d.san)} was played. Find something better.`), false); };
-    const yaz = (y, oldu) => { kutu.innerHTML = `<p><small>${i + 1}/${l.length}</small> ${y}</p><div>${oldu ? `<button type="button" class="btn small primary" data-c="ileri">${T('Sıradaki', 'Next')}</button>` : `<button type="button" class="btn small" data-c="goster">${T('Göster', 'Show me')}</button>`}<button type="button" class="btn small ghost" data-c="cik">${T('Çık', 'Exit')}</button></div>`; };
+    const liste = rapor.benim, eski = t.onHamle, oncekiYon = t.yon;
+    const kutu = document.createElement('div');
+    let i = 0, zaman;
+    coz = kutu;
+    beyin.sil();
+    onizleme.sil();
+    grafikCiz();
+    $('#cubuk').classList.add('kapali');
+    kutu.className = 'coz-kutu';
+    $('.panel', ana).classList.add('cozuyor');
+    $('#rapor').after(kutu);
+    t.cizimler = [];
+    function cik() {
+      clearTimeout(zaman);
+      beyin.sil();
+      coz = null;
+      t.kapat?.();
+      t.onHamle = eski;
+      t.cevir(oncekiYon);
+      kutu.remove();
+      $('.panel', ana).classList.remove('cozuyor');
+      git(simdi, { animasyon: false });
+    }
+    function yaz(yazi, oldu = false, bekle = false) {
+      const ileri = i + 1 === liste.length ? T('Bitti', 'Done') : T('Sıradaki', 'Next');
+      kutu.innerHTML = `<p role="status"><small>${i + 1}/${liste.length}</small> ${yazi}</p>
+        <div>${oldu ? `<button type="button" class="btn small primary" data-c="ileri">${ileri}</button>`
+          : `<button type="button" class="btn small" data-c="goster" ${bekle ? 'disabled' : ''}>${T('Göster', 'Show me')}</button>`}
+        <button type="button" class="btn small ghost" data-c="cik">${T('Çık', 'Exit')}</button></div>`;
+    }
+    function konum() {
+      const d = liste[i], renk = d.p.fen.split(' ')[1];
+      t.kapat?.();
+      t.cevir(renk);
+      t.kur(d.p.fen, { son: d.p.u, animasyon: false });
+      t.oklar([{ a: d.u.slice(0, 2), b: d.u.slice(2, 4), renk: 'kotu' }]);
+      t.isaretle([]);
+      t.izin = renk;
+    }
+    function sor() {
+      konum();
+      const d = liste[i], hamle = no(d) + ' ' + figur(d.san);
+      yaz(T(`${hamle} oynandı. Daha iyisini bul.`, `${hamle} was played. Find something better.`));
+      $('.tahta-satir', ana).scrollIntoView({ block: 'nearest' });
+    }
     t.onHamle = async u => {
-      const d = l[i], o = d.p, w = o.fen.split(' ')[1] === 'w', k = new Konum(o.fen), m = k.uciOku(u), san = k.san(m); if (u === d.u) { t.geriKoy(); cal('yanlis'); return yaz(T('Bu, oyunda oynanan hamle. Başka bir şey dene.', 'That is what was played. Try something else.')); }
-      k.yap(m); t.kur(k, { son: u, birak: t.birakildi }); t.birakildi = false; t.izin = null; t.oklar([]); hamleSesi(san); const s = k.sonuc(); let iyi = u === o.ev.en?.[0] || s?.tur === 'mat';
-      if (!iyi && !s) { yaz(T('Bakıyorum…', 'Checking…')); const r = await beyin.bak(k.fen(), { dugum: 220000 }).catch(() => null); if (!coz || kapali) return; if (!r) { cik(); return; } const c = v => (w ? v : 100 - v); iyi = c(kazanma(o.ev)) - c(kazanma(r.yollar[0])) < 5; }
-      if (iyi) { cal('dogru'); t.isaretle([[u.slice(2, 4), 'dogru']]); t.patlat(u.slice(2, 4), ['#63c05f', '#ffcf3d', '#fff']); yaz(T(`<b>${figur(san)}</b> çok daha iyi!`, `<b>${figur(san)}</b> is much better!`), true); } else { cal('yanlis'); t.isaretle([[u.slice(2, 4), 'yanlis']]); yaz(T(`${figur(san)} de yetmiyor, bir daha dene.`, `${figur(san)} is not enough either. Try again.`)); setTimeout(() => { if (!kapali && coz && l[i] === d) { t.kur(o.fen, { son: o.u }); t.izin = w ? 'w' : 'b'; } }, 900); }
+      const d = liste[i], o = d.p, k = new Konum(o.fen), siyah = k.sira;
+      const m = k.uciOku(u), san = k.san(m);
+      if (u === d.u) {
+        t.geriKoy();
+        t.birakildi = false;
+        cal('yanlis');
+        return yaz(T('Oyunda da bunu oynadın. Başka bir hamle dene.', 'That is what was played. Try another move.'));
+      }
+      k.yap(m);
+      t.kur(k, { son: u, birak: t.birakildi });
+      t.birakildi = false;
+      t.izin = null;
+      t.oklar([]);
+      hamleSesi(san);
+      let iyi = u === o.ev.en[0];
+      if (!iyi) {
+        const son = k.sonuc();
+        let ev;
+        if (son) ev = sonPuan(son);
+        else {
+          yaz(T('Bakıyorum…', 'Checking…'), false, true);
+          const r = await beyin.bak(k.fen(), { dugum: DUGUM }).catch(() => null);
+          if (coz !== kutu || kapali) return;
+          if (!r) {
+            konum();
+            return yaz(T('Hamle değerlendirilemedi. Tekrar dene.', 'Could not check the move. Try again.'));
+          }
+          ev = r.yollar[0];
+        }
+        iyi = kayip(o.ev, ev, siyah).dusus < 5;
+      }
+      const kare = u.slice(2, 4);
+      cal(iyi ? 'dogru' : 'yanlis');
+      t.isaretle([[kare, iyi ? 'dogru' : 'yanlis']]);
+      if (iyi) {
+        t.patlat(kare, ['#63c05f', '#ffcf3d', '#fff']);
+        yaz(T(`<b>${figur(san)}</b> daha iyi!`, `<b>${figur(san)}</b> is better!`), true);
+      } else {
+        yaz(T(`${figur(san)} yetmiyor. Bir daha dene.`, `${figur(san)} is not enough. Try again.`));
+        zaman = setTimeout(() => { if (!kapali && coz === kutu) konum(); }, 900);
+      }
     };
-    kutu.addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c; if (c === 'ileri') ileri(); else if (c === 'cik') cik(); else if (c === 'goster') { const o = l[i].p, h = o.ev.en[0], k = new Konum(o.fen); t.oklar([{ a: h.slice(0, 2), b: h.slice(2, 4), renk: 'iyi' }]); t.izin = null; yaz(T(`En iyisi <b>${figur(k.san(k.uciOku(h)))}</b> idi.`, `<b>${figur(k.san(k.uciOku(h)))}</b> was best.`), true); } });
-    ileri();
+    kutu.addEventListener('click', e => {
+      const c = e.target.closest('[data-c]')?.dataset.c;
+      if (c === 'ileri') {
+        if (++i < liste.length) sor();
+        else cik();
+      } else if (c === 'cik') cik();
+      else if (c === 'goster') {
+        clearTimeout(zaman);
+        konum();
+        const o = liste[i].p, h = o.ev.en[0], k = new Konum(o.fen);
+        const san = figur(k.san(k.uciOku(h)));
+        t.oklar([{ a: h.slice(0, 2), b: h.slice(2, 4), renk: 'iyi' }]);
+        t.izin = null;
+        yaz(T(`En iyi hamle <b>${san}</b>.`, `The best move is <b>${san}</b>.`), true);
+      }
+    });
+    sor();
   }
   /* ---------- yorum ve dal düzenleme ---------- */
   let kirli = null;
@@ -385,7 +550,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
   function notDuzenle() {
     const d = simdi;
     const p = pencere(`<h2>${d.p ? no(d) + ' ' + d.san : T('İlk konum', 'Initial position')}</h2>
-      ${d.p ? `<div class="nag">${NAG.slice(1).map((s, i) => `<button type="button" class="btn small" data-nag="${i + 1}" aria-pressed="${d.nag === i + 1}" title="${T(...ISARETLER[i + 1][3])}">${s}</button>`).join('')}</div>` : ''}
+      ${d.p ? `<div class="nag">${NAG.slice(1).map((s, i) => `<button type="button" class="btn small" data-nag="${i + 1}" aria-pressed="${d.nag === i + 1}" title="${T(...ISARETLER[i + 1][2])}">${s}</button>`).join('')}</div>` : ''}
       <label>${T('Yorum', 'Comment')}<textarea class="genis" id="yorum" rows="4">${esc(d.yorum)}</textarea></label>
       <div class="dialog-actions"><button class="btn" data-kapat="">${T('Vazgeç', 'Cancel')}</button><button class="btn primary" id="notKaydet">${T('Kaydet', 'Save')}</button></div>`);
     const alan = $('#yorum', p.d);
@@ -516,7 +681,6 @@ export default async function (ana, { yol, sorgu, baslik }) {
       motorAcik = !motorAcik;
       D.ayar.motor = motorAcik;
       sakla();
-      if (!motorAcik && inceleniyor) raporSil();
       dusun();
     }
   });
@@ -559,13 +723,11 @@ export default async function (ana, { yol, sorgu, baslik }) {
   addEventListener('pagehide', dur);
   addEventListener('pageshow', geriDon);
   const l = anaYol();
-  if (oyun?.ev?.length === l.length && hamleler.length === l.length - 1) {
-    l.forEach((d, i) => { d.ev = { puan: oyun.ev[i][0], mat: oyun.ev[i][1], en: oyun.ev[i][2] }; });
-    git(kok, { animasyon: false });
-    raporla();
-  } else {
+  const tam = oyun?.sonuc || sorgu.get('incele') === '1';
+  if (tam && l.length > 1) incele(true);
+  else {
     git(oyun || yol[0] === 'unlu' ? kok : asilSon, { animasyon: false });
-    if (sorgu.get('incele') && oyun) incele();
+    if (tam) $('#rapor').textContent = T('İncelenecek hamle yok.', 'No moves to review.');
   }
   return () => {
     kapali = true;

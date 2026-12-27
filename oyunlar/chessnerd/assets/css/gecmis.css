@@ -21,6 +21,7 @@
 }
 .hn-satranc-satir > span:not(.mini-tahta) { min-width: 0; }
 .hn-satranc-satir small { display: block; color: var(--muted, inherit); }
+.hn-satranc-satir .hn-incele { display: block; color: var(--accent-ink, inherit); font-size: .86rem; margin-top: 4px; }
 a.hn-satranc-satir:hover b { text-decoration: underline; }
 .hn-satranc-satir:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
 .hn-satranc-satir .mini-tahta { flex: 0 0 clamp(48px, 16vw, 74px); }

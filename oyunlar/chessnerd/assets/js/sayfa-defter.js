@@ -5,6 +5,7 @@ import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=19';
 import { RAKIPLER } from './rakipler.js?v=19';
 import { kaydiSil } from '../../../ortak/js/sonuc.js?v=17';
 import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=19';
+import { anahtar, incelemeSil } from './inceleme-depo.js?v=19';
 import { BASARIMLAR } from './basarim.js?v=19';
 import { oyunPgn } from './baglanti.js?v=19';
 
@@ -43,6 +44,8 @@ export default async function (ana, { yol, baslik }) {
         D.oyunlar = D.oyunlar.filter(o => o.id !== k.ayrinti.id); sakla();
       }
       await kaydiSil(k);
+      const { bas, hamleler } = k.ayrinti;
+      if (hamleler?.length) await incelemeSil(anahtar(k.sahip, bas, hamleler));
       l.splice(l.indexOf(k), 1); ciz();
     } else if (e.target.closest('#indir')) {
       const pgn = l.map(k => k.durum === 'suruyor' ? D.oyunlar.find(o => o.id === k.ayrinti.id) : kayittanOyun(k))
