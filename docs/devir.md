@@ -4,11 +4,16 @@
 
 **BEKLEMEDE: Deniz planı Max'e geçirince devam edilecek (27.12.2026 akşamı)** Deniz haftalık limiti saklamak istedi; bekçi ve Claude durduruldu. Deniz "devam" demeden bekçi başlatılmaz.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
-  - Canlı sunucuda kurulu değil, kurmak için Deniz'e sorulur: `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula`nın yeni sürümü. O zamana kadar BallNerd canlı maçları yalnız tarayıcıda kalır, RunNerd sıralaması "henüz açılmadı" der. İkisi taşımadan ÖNCE yazıldı, canlıda SONRA çalışacak; bu sırayı önce kopyada dene (`supabase/tasima/kopya.mjs`).
+  - Canlı sunucuda KURULDU (28.12.2026 01:00, Deniz'in onayıyla): `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula` (canlıda 2. sürüm). Yeniden çalıştırılmaz.
+    - Taşımadan sonra kurulduğu için canlıya giden metinde `public.profiles` yerine `nerdhouse.profiles` yazıldı; sonuç, depodaki dosyalar + taşıma ile birebir aynı (kopyada karşılaştırıldı). Depodaki iki dosya bu yüzden değiştirilmedi.
+    - Bakıldı: öncesinde canlıdaki 23 `hn_` işlevi ve 22 kural satırı depodakiyle aynıydı; sonrasında yalnız dört kural satırı, `hn_runnerd_en_iyi`, `hn_tekrar_oku` ve `hn_tekrar_kesinlestir` değişti. Misafir olarak RunNerd'in iki sıralaması açılıyor.
+    - Denenmedi: gerçek üyeyle doğrulanan bir RunNerd koşusu ve iki üyeyle 8BallNerd canlı maçı.
+    - Geri alma: Emirhan'ın bilgisayarında `C:\GitHub\WordNerdRevolution\.yerel\yedek\2026-12-28-ballnerd-runnerd-oncesi\geri.sql` ve `hn-dogrula`nın 1. sürümü (`c34a09c` ile aynı). O modlarda bilet ya da sonuç varsa durur; önce Deniz'e sor.
+    - Taşımadan sonraki ilk gece işi `wn_settle_seasons` 28.12 00:10'da sorunsuz çalıştı.
   - Sırada `docs/gorevler.md`'deki 15 açık görev (RunNerd hata turundan başlar). Başlamadan gece dalını `main`e eşitle, yoksa aynı `?v=` çakışmaları yeniden çıkar; menü ve dil düğmesi değiştiği için eski testler de buradakiyle gelmeli. Bekçi: `C:\GitHub\ekip\gece.cmd C:\GitHub\HouseNerd --bitis yok --tur 200 --push`.
   - Aynı anda üç tarayıcılı test koşunca `test/hesap-ekran.mjs` süre aşımına düşebiliyor; tek başına 22/22.
 
-**Altı oyun birlikte yayında (27.12.2026)** Aşağıdaki 8BallNerd, RunNerd, FastNerd, FightNerd ve TennisNerd işleri tek yayında `main`e alındı; geri dönüş noktası `1d49c4f`. SQL ve Edge Function kurulmadı. **Sürümler:** ortak 27, web 24; TennisNerd 17, 8BallNerd 19, FightNerd 17, FastNerd 16, RunNerd 18, BlockNerd 17. `supabase/test/calistir.mjs` RunNerd koşularını artık 0-6 kademeyle dener (eski sınır 4 iken yazılan denetim yarı yarıya düşüyordu).
+**Altı oyun birlikte yayında (27.12.2026)** Aşağıdaki 8BallNerd, RunNerd, FastNerd, FightNerd ve TennisNerd işleri tek yayında `main`e alındı; geri dönüş noktası `1d49c4f`. SQL ve Edge Function 28.12.2026'da kuruldu. **Sürümler:** ortak 27, web 24; TennisNerd 17, 8BallNerd 19, FightNerd 17, FastNerd 16, RunNerd 18, BlockNerd 17. `supabase/test/calistir.mjs` RunNerd koşularını artık 0-6 kademeyle dener (eski sınır 4 iken yazılan denetim yarı yarıya düşüyordu).
 
 **8BallNerd: ad, maç sonu, kendi karakterin (27.12.2026, sürüm 19)** Emirhan'ın isteği. Görünen ad 8BallNerd oldu; klasör, adres (`oyunlar/ballnerd/`), kayıt adı (`ballnerd-1`) ve veritabanındaki ad aynı kaldı, değiştirilirse bağlantılar ve ilerlemeler kopar.
   - Maç sonunda ekranın büyüyüp küçülmesi: `sahne.js` içindeki `'kutla'` bakışı masanın çevresinde dönerken uzaklığı her karede yeniden hesaplıyordu. Şimdi bir kez hesaplanıyor ve kamera duruyor (`oda.kutla()`); üç ekranda ölçülen oynama 0 piksel. Beş mod da bunu kullanır, `gozEt('kutla')` doğrudan çağrılmaz.
@@ -21,7 +26,7 @@
   - Martı 13,5 metrede uçuyor (`UCUS`), sokağın üstünden geçen hiçbir şey o yolda değil; simitler de orada. `test/orgu.mjs` bakar.
   - Beş tema (İstanbul, Yılbaşı, Retrowave, Neon Şehir, Bahar) ve karışık; seçimi Dolap > Temalar, ücretsiz. 52 yeni kıyafet (toplam 62), güçlere iki kademe daha (4.500 ve 9.000 simit). Kelimeler `kelime.js`, ilki NERDY.
   - Müzik baştan yazıldı: 16 şarkı, mekân değişince şarkı değişir, tempo yine hızla artar.
-  - Sokağın dizilişi değişti: `tekrar.js` `SURUM` 2, meydan okuma bağlantıları 2. sürüm (eskileri açılmaz, uyarı çıkar). `hn-dogrula` kurulurken bu depodaki yeni hâli kurulmalı.
+  - Sokağın dizilişi değişti: `tekrar.js` `SURUM` 2, meydan okuma bağlantıları 2. sürüm (eskileri açılmaz, uyarı çıkar). Canlıdaki `hn-dogrula` da `SURUM` 2.
 
 **FastNerd: kelimeler, mıknatıs, hız, uyarılar (27.12.2026, sürüm 16)** NERD'den sonra başka kelimeler geliyor (`kelime.js`, 40 kelime; iki dilde aynı uzunluk, günün yolunda dil üstünlük vermesin). Mıknatısın çekişi yeni animasyonlu. Hız her anda yaklaşık %5 arttı. Şerit uyarısı artık "Önde" / "Arkada" diye yazıyor, ok ve renk ayrı.
 
