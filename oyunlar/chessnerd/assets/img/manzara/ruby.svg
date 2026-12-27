@@ -5,8 +5,8 @@
 <svg width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMinYMax meet">
 <ellipse cx="100" cy="203" rx="85" ry="10" fill="#681b45" opacity=".32"/>
 <path d="M38 201h124l-4-22-18-12-12-66 12-12 15-43-31 25-1-43-23 39-23-39-1 43-31-25 15 43 12 12-12 66-18 12z" fill="url(#a)" stroke="#681b45" stroke-width="3" stroke-linejoin="round"/>
-<clipPath id="clip-a"><path d="M38 201h124l-4-22-18-12-12-66 12-12 15-43-31 25-1-43-23 39-23-39-1 43-31-25 15 43 12 12-12 66-18 12z"/></clipPath>
-<g clip-path="url(#clip-a)">
+<clipPath id="clip-7"><path d="M38 201h124l-4-22-18-12-12-66 12-12 15-43-31 25-1-43-23 39-23-39-1 43-31-25 15 43 12 12-12 66-18 12z"/></clipPath>
+<g clip-path="url(#clip-7)">
 <path d="m100 16 22 55-22 31-21-31zm0 86 41 65-41-14-38 14zm0 51 47 28-47 17-47-17z" fill="#ff90a0" opacity=".58"/>
 <path d="m30 41 43 54 27 7-38 65-22 13 60 18H28zm98 60 30-28 15 129h-70l46-21-9-14-40-65z" fill="#64063a" opacity=".5"/>
 <path d="M31 42l69 60 67-58M62 165l38-63 40 65M50 180l49-27 51 27-50 18z" fill="none" stroke="#ff9aaf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
@@ -20,8 +20,8 @@
 <svg x="65%" width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMaxYMax meet">
 <ellipse cx="100" cy="203" rx="85" ry="10" fill="#681b45" opacity=".32"/>
 <path d="M39 200h122l-4-21-20-13-18-52 11-8-4-13h-13c13-7 23-19 22-34l-31 12 25-29-28-26C85 28 66 47 65 64c0 14 9 24 22 29H74l-4 13 11 8-18 52-20 13z" fill="url(#a)" stroke="#681b45" stroke-width="3" stroke-linejoin="round"/>
-<clipPath id="clip-a"><path d="M39 200h122l-4-21-20-13-18-52 11-8-4-13h-13c13-7 23-19 22-34l-31 12 25-29-28-26C85 28 66 47 65 64c0 14 9 24 22 29H74l-4 13 11 8-18 52-20 13z"/></clipPath>
-<g clip-path="url(#clip-a)">
+<clipPath id="clip-8"><path d="M39 200h122l-4-21-20-13-18-52 11-8-4-13h-13c13-7 23-19 22-34l-31 12 25-29-28-26C85 28 66 47 65 64c0 14 9 24 22 29H74l-4 13 11 8-18 52-20 13z"/></clipPath>
+<g clip-path="url(#clip-8)">
 <path d="m100 16 22 55-22 31-21-31zm0 86 41 65-41-14-38 14zm0 51 47 28-47 17-47-17z" fill="#ff90a0" opacity=".58"/>
 <path d="m30 41 43 54 27 7-38 65-22 13 60 18H28zm98 60 30-28 15 129h-70l46-21-9-14-40-65z" fill="#64063a" opacity=".5"/>
 <path d="M31 42l69 60 67-58M62 165l38-63 40 65M50 180l49-27 51 27-50 18z" fill="none" stroke="#ff9aaf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>

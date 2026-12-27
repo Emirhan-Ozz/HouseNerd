@@ -105,6 +105,8 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 
 WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.
 
+WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur: alt köşelerde o temanın malzemesinden iki büyük taş (`assets/img/manzara/<tema>.svg`, `.satranc-manzara`). Durağandır, tahtanın ve yazının arkasında kalır; yalnızca seçili temanın dosyası iner.
+
 | Dosya (`oyunlar/chessnerd/assets/js/`) | İşi |
 | --- | --- |
 | `satranc.js`, `motor.js` | Kurallar ve bilgisayar rakip; motor `isci.js` içinde ayrı iş parçacığında çalışır, `beyin.js` onu çağırır |

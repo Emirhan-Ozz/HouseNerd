@@ -5,8 +5,8 @@
 <svg width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMinYMax meet">
 <ellipse cx="100" cy="203" rx="85" ry="10" fill="#204f63" opacity=".32"/>
 <path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z" fill="url(#a)" stroke="#204f63" stroke-width="3" stroke-linejoin="round"/>
-<clipPath id="clip-a"><path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z"/></clipPath>
-<g clip-path="url(#clip-a)">
+<clipPath id="clip-1"><path d="M29 201h142l-4-21-17-12-13-79 15-16V22l-22 5v19l-18 2V26H88v22l-18-2V27l-22-5v51l15 16-13 79-17 12z"/></clipPath>
+<g clip-path="url(#clip-1)">
 <path d="M20 89q64 41 154-21m-155 63q95 33 159-29m-150 67q88 20 150-32" fill="none" stroke="#d0f1d2" stroke-width="8" opacity=".4"/>
 <path d="M44 76l17 15 72-5m-76 83q40 10 84-1m-81-11 12-61" fill="none" stroke="#daf4d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 </g>
@@ -19,8 +19,8 @@
 <svg x="65%" width="35%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMaxYMax meet">
 <ellipse cx="100" cy="203" rx="85" ry="10" fill="#204f63" opacity=".32"/>
 <path d="M43 198h114l-3-21-19-13-15-49 11-10-4-13h-13c11-7 17-19 17-31a31 31 0 0 0-62 0c0 12 6 24 17 31H73l-4 13 11 10-15 49-19 13z" fill="url(#a)" stroke="#204f63" stroke-width="3" stroke-linejoin="round"/>
-<clipPath id="clip-a"><path d="M43 198h114l-3-21-19-13-15-49 11-10-4-13h-13c11-7 17-19 17-31a31 31 0 0 0-62 0c0 12 6 24 17 31H73l-4 13 11 10-15 49-19 13z"/></clipPath>
-<g clip-path="url(#clip-a)">
+<clipPath id="clip-2"><path d="M43 198h114l-3-21-19-13-15-49 11-10-4-13h-13c11-7 17-19 17-31a31 31 0 0 0-62 0c0 12 6 24 17 31H73l-4 13 11 10-15 49-19 13z"/></clipPath>
+<g clip-path="url(#clip-2)">
 <path d="M73 53q27-25 41 1M66 105q30 7 65-1m-69 64q40 10 73-1m-97 18q71 15 122-6" fill="none" stroke="#cbf4d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
 </g>
 <circle cx="44" cy="84" r="5" fill="none" stroke="#a5ddd1" stroke-width="2"/>
