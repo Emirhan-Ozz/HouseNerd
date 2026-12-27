@@ -1,7 +1,7 @@
 // Demli: çay ocağını büyüt. Doldurdukça çay, çay oldukça tezgâh. Sen yokken de demlenir (en çok 4 saat).
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=14';
-import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=14';
-import { esya } from '../esya.js?v=14';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=15';
+import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=15';
+import { esya } from '../esya.js?v=15';
 const L = [ // ad, açıklama, ilk fiyat, saniyede getirdiği (0: tıklamaya eklenir), çizim
   [['Büyük tepsi', 'Bigger tray'], 15, 0, 'cay'], [['Çırak yengeç', 'Crab apprentice'], 60, 1, 'yengec'], [['Semaver', 'Samovar'], 450, 7, 'kazan'], [['Simit tezgâhı', 'Simit stand'], 3e3, 38, 'cadir'], [['Çay bahçesi', 'Tea garden'], 22e3, 210, 'semsiye'], [['Vapur büfesi', 'Ferry kiosk'], 18e4, 1300, 'yelken'], [['Fener kahvesi', 'Lighthouse café'], 15e5, 8600, 'fener'], [['Çay adası', 'Tea island'], 14e6, 62e3, 'hindistan'],
 ];
@@ -9,19 +9,25 @@ export const kisalt = (n, tr) => { if (n < 1e4) return Math.floor(n).toLocaleStr
 export default function (o) {
   const { W, H, T, dik, ust } = o, tr = T(1, 0) === 1, k = o.c.kalici; k.c ??= 0; k.t ??= 0; k.u ??= L.map(() => 0); k.el ??= 0; while (k.u.length < L.length) k.u.push(0);
   const PX = dik ? 14 : W - Math.min(440, W * .42), PY = dik ? ust + (H - ust) * .5 : ust + 6, PW = W - PX - 14, PH = H - PY - 12, kol = dik ? 2 : 1, sat = Math.ceil(L.length / kol), SW = (PW - 24 - (kol - 1) * 8) / kol, SH = (PH - 24 - (sat - 1) * 6) / sat, sahW = dik ? W : PX - 10, cx = sahW / 2, cy = dik ? ust + (H * .5 - ust * .5) * .62 : ust + (H - ust) * .56, R = dik ? 128 : 138;
-  let vur = 0, ilk = true, altin = null, bekA = 14, carpan = 0, biriken = 0, yaz = 0, kose = 0, buhar = 0; const fiyat = i => Math.ceil(L[i][1] * 1.16 ** k.u[i]), sn = () => L.reduce((a, l, i) => a + l[2] * k.u[i], 0), tik = () => Math.max(1, 1 + k.u[0] + Math.floor(sn() * .04)), kac = () => (carpan > 0 ? 3 : 1), f = n => kisalt(n, tr);
+  let vur = 0, ilk = true, altin = null, bekA = 14, carpan = 0, biriken = 0, yaz = 0, kose = 0, buhar = 0, sonKare = 0; const fiyat = i => Math.ceil(L[i][1] * 1.16 ** k.u[i]), sn = () => L.reduce((a, l, i) => a + l[2] * k.u[i], 0), tik = () => Math.max(1, 1 + k.u[0] + Math.floor(sn() * .04)), kac = () => (carpan > 0 ? 3 : 1), f = n => kisalt(n, tr);
   const satir = i => [PX + 12 + (i % kol) * (SW + 8), PY + 12 + Math.floor(i / kol) * (SH + 6)], bilgi = () => o.bilgi([{ i: 'cay', m: f(sn() * kac()) + T('/sn', '/s') }]), gelir = n => { k.c += n; k.t += n; };
   function doldur(x, y) { const n = tik() * kac(); gelir(n); k.el++; vur = 1; o.ses(k.el % 2 ? 'yut' : 'pit', k.el % 9); o.titre(8); o.uc(x + (Math.random() - .5) * 60, y - 40, '+' + f(n), { boy: 30, renk: carpan > 0 ? SARI : '#fff' }); o.sac(x, y, 4, { renk: ['#ff7a3d', '#ffb08a'], v: 200, b: 5 }); }
   function al(i) { const p = fiyat(i); if (k.c < p) { o.ses('tok'); return; } k.c -= p; k.u[i]++; o.ses('para'); o.titre(15); const [a, b] = satir(i); o.sac(a + 40, b + SH / 2, 10, { renk: [SARI, '#fff'] }); if (k.u[i] === 1 && i) { o.nerdy('cheer'); o.uc(cx, cy - R - 20, T('Yeni: ', 'New: ') + T(...L[i][0]), { boy: 34, sn: 1.5, renk: SARI }); o.ses('tepe'); } else if (k.u[i] % 10 === 0) o.nerdy('dance'); o.c.sakla(); bilgi(); }
   const bas = p => { if (altin && Math.hypot(p.x - altin.x, p.y - altin.y) < 60) { altin = null; bekA = 40 + Math.random() * 40; if (Math.random() < .5) { carpan = 20; o.uc(cx, cy - R, T('20 saniye ×3!', '×3 for 20 s!'), { boy: 48, renk: SARI, sn: 1.6 }); } else { const n = Math.max(50, sn() * 60); gelir(n); o.uc(p.x, p.y, '+' + f(n), { boy: 52, renk: SARI, sn: 1.6 }); } o.ses('sandik'); o.nerdy('love'); o.sac(p.x, p.y, 26, { renk: [SARI, '#fff0b0'], t: 'yildiz' }); return; } for (let i = 0; i < L.length; i++) if (icinde(p, ...satir(i), SW, SH)) return al(i); if (Math.hypot(p.x - cx, p.y - cy) < R * 1.35) doldur(p.x, p.y); };
+  // Kare çizilmeyen süre (oyun kapalıyken ya da sekme arkadayken) yarım hızla, en çok 4 saat demlenir.
+  function yokken() {
+    const g = k.son ? Math.min(4 * 3600, (Date.now() - k.son) / 1000) : 0, n = Math.floor(g * sn() * .5); k.son = Date.now();
+    if (g > 60 && n > 0) { gelir(n); o.uc(cx, cy - R - 10, T(`Sen yokken ${f(n)} çay demlendi`, `${f(n)} teas brewed while you were away`), { boy: 28, sn: 3, yuk: 20 }); o.ses('sandik'); o.puanYaz(k.t); }
+  }
   return {
     ozet: () => ({ puan: Math.floor(k.t), ayrinti: { dokunus: k.el, tezgah: k.u.reduce((a, b) => a + b, 0) } }),
     kare(dt) {
-      if (ilk) { ilk = false; bilgi(); const g = k.son ? Math.min(4 * 3600, (Date.now() - k.son) / 1000) : 0, n = Math.floor(g * sn() * .5); if (g > 60 && n > 0) { gelir(n); o.uc(cx, cy - R - 10, T(`Sen yokken ${f(n)} çay demlendi`, `${f(n)} teas brewed while you were away`), { boy: 28, sn: 3, yuk: 20 }); o.ses('sandik'); } o.puanYaz(k.t); }
+      const simdi = Date.now(); if (ilk) { ilk = false; bilgi(); yokken(); o.puanYaz(k.t); } else if (simdi - sonKare > 6e4) yokken(); sonKare = simdi;
       const g = sn() * kac() * dt; if (g) gelir(g); vur *= Math.max(0, 1 - dt * 8); if (carpan > 0) { carpan -= dt; if (carpan <= 0) bilgi(); } if (!altin) { bekA -= dt; if (bekA <= 0) altin = { x: o.sec([sahW * .16, sahW * .84]), y: cy + (Math.random() - .5) * 120, o: 9 }; } else { altin.o -= dt; if (altin.o <= 0) { altin = null; bekA = 25 + Math.random() * 30; } }
       yaz += dt; if (yaz > .25) { yaz = 0; o.puanYaz(k.t); kose += .25; if (kose > 3) { kose = 0; k.son = Date.now(); o.c.sakla(); } }
     },
-    bas, tus(e) { if (e.repeat) return; if (e.key === ' ' || e.key === 'Enter') doldur(cx, cy); else if (/^[1-8]$/.test(e.key)) al(+e.key - 1); }, bot() { if (Math.random() < .12) doldur(cx, cy); if (altin && Math.random() < .02) bas(altin); let en = -1, ev = 1e18; L.forEach((l, i) => { const v = fiyat(i) / (l[2] || Math.max(1, 4)); if (v < ev) { ev = v; en = i; } }); if (en >= 0 && k.c >= fiyat(en)) al(en); }, kapat() { k.son = Date.now(); o.c.sakla(); },
+    bas, tus(e) { if (e.repeat) return; if (e.key === ' ' || e.key === 'Enter') doldur(cx, cy); else if (/^[1-8]$/.test(e.key)) al(+e.key - 1); }, bot() { if (Math.random() < .12) doldur(cx, cy); if (altin && Math.random() < .02) bas(altin); let en = -1, ev = 1e18; L.forEach((l, i) => { const v = fiyat(i) / (l[2] || Math.max(1, 4)); if (v < ev) { ev = v; en = i; } }); if (en >= 0 && k.c >= fiyat(en)) al(en); }, // Hiç başlatılmadıysa ya da uzun moladan sonra çıkılıyorsa k.son'a dokunulmaz: o süre sonraki açılışta demlenir.
+    kapat() { if (!ilk && Date.now() - sonKare < 6e4) { k.son = Date.now(); o.c.sakla(); } },
     ciz(x) {
       o.zemin('a', x => { afis(x, W, H, ust + (dik ? 90 : 150), { gx: cx, gr: 240, kum: ust + (dik ? 170 : 260), gok: ['#ff9f7a', '#ffdca8'], bulutlar: false }); palmiye(x, sahW * .08, cy + 130, dik ? .9 : 1.15); if (!dik) palmiye(x, sahW * .95, cy + 150, 1.05, -1); });
       const u = k.u, yerx = dik ? [.13, .87, .2, .82, .1, .5, .92] : [.12, .87, .22, .8, .08, .5, .93]; if (u[6]) esya(x, 'fener', sahW * .9, ust + (dik ? 56 : 116), dik ? .9 : 1.2); if (u[7]) esya(x, 'hindistan', sahW * .3, ust + (dik ? 70 : 132), .6); if (u[5]) esya(x, 'yelken', sahW * (.5 + .3 * Math.sin(o.t * .15)), ust + (dik ? 84 : 150) + Math.sin(o.t * 1.5) * 3, .7); for (let i = 0; i < Math.min(4, u[4]); i++) esya(x, 'semsiye', sahW * [.16, .86, .28, .74][i], cy - 60 - (i > 1 ? 40 : 0), dik ? .8 : .95); if (u[3]) esya(x, 'cadir', sahW * .83, cy + 96, dik ? .95 : 1.15); if (u[2]) esya(x, 'kazan', sahW * .17, cy + 100, dik ? .85 : 1); for (let i = 0; i < Math.min(5, u[1]); i++) { const z = o.t * .7 + i * 1.7; esya(x, 'yengec', cx + Math.sin(z) * sahW * .38, cy + R * .98 + (i % 2) * 18 - Math.abs(Math.sin(z * 8)) * 5, .46); }

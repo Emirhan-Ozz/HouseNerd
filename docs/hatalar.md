@@ -160,3 +160,41 @@ Düzeltilen pahalı şey: haritada ekran dışındaki katların içi artık çiz
 ### Ayrıca denenip sorun çıkmayanlar
 
 Bozuk kayıt (7 biçim) ana sayfa, bölüm ve Günün Tepsisi'nde; 320, 360, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce 7 sayfa; yarıştan sayfa içinden çıkış (ortak modül zaten soruyor); bölüm, Telaş ve sunucu doğrulaması (`test/bolum-tarayici.js`, `test/siralama-tarayici.js`). Ağ kesikken oyun yerel sürer (testlerde dış ağ hep kesik). Tarayıcının geri tuşuyla süren yarıştan çıkış sormaz: puan yine yazılır.
+
+## NoWorryNerd hata ve hız turu (27.12.2026, sürüm 15)
+
+Testler: `oyunlar/noworrynerd` içinde `node --test test/tur-tarayici.js` (13 senaryo). İlk dokuz hatanın testleri düzeltmeden önce kaldı, şimdi 13/13 geçiyor.
+
+### Hatalar
+
+- **Hata:** Demli'ye girip "Başla"ya basmadan çıkınca sen yokken demlenen çay siliniyordu. **Kanıt:** 1 saat önceki kayıtla girip çık, sonra başlat: 9000 çay gelmiyor. **Düzeltme:** `oyun/cay.js`, hiç başlamamış oyun `son` zamanına dokunmaz.
+- **Hata:** Demli açıkken sekme ya da uygulama arkaya alınınca geçen süre hiç demlenmiyordu; dönünce ilk kayıt o süreyi de siliyordu. **Kanıt:** saat 1 saat ileri alındığında yalnız 3 çay arttı. **Düzeltme:** `oyun/cay.js`, iki kare arası 1 dakikayı geçerse çevrimdışı kazanç yeniden hesaplanır.
+- **Hata:** Günün Üçlüsü "bir hakkın var" diyor ama oyun yarıda bırakılıp ya da sayfa yenilenip sınırsız yeniden denenebiliyordu. **Kanıt:** geri okuna basınca soru sorulmadan çıkılıyor, aynı oyun baştan açılıyor. **Düzeltme:** `sayfa-oyun.js`, hak oyun başladığı anda kayda girer, yarıda kalan tur o anki puanla sayılır; çıkarken sorulur.
+- **Hata:** Süren oyunda sol üstteki geri oku sormadan çıkıyor, tur kayboluyordu. **Düzeltme:** kaydı saklanmayan oyunlarda "Oyundan çıkılsın mı?" sorulur. Demli, Mutfak ve Düğme kaldığı yeri sakladığı için sormaz; yarışta ortak modül zaten soruyordu.
+- **Hata:** Kelime Yağmuru yatay telefonda oynanamıyordu: ekran klavyesi yalnız dikeyde çiziliyordu. **Kanıt:** 844×390, dokunarak hiçbir harf yazılamıyor. **Düzeltme:** `oyun/yagmur.js`, dokunmatik ekranda yatayda da klavye.
+- **Hata:** Parmak ya da fare oyun duraklamışken kalkarsa (telefonda uygulama değiştirme) oyun bunu hiç öğrenmiyordu; Aşağı Yukarı'nın bardağı dönüşte kendi kendine taşıyordu. **Kanıt:** duraklatılmış sahnede `pointercancel` oyuna ulaşmıyor. **Düzeltme:** `cekirdek.js`, bırakma her zaman iletilir.
+- **Hata:** Geri sayım sırasında sekme arkaya alınırsa oyun duraklatılmadan başlıyordu. **Düzeltme:** `sayfa-oyun.js`, başlarken sayfa gizliyse mola açılır.
+- **Hata:** Düğme'nin kırkıncı basışından sonraki 1,6 saniyede çıkılırsa sonuç, rekor ve madalya yazılmıyordu. **Düzeltme:** `oyun/dugme.js`, dönüşte bitiş tamamlanır.
+- **Hata:** Düğme'nin molasında "Baştan" düğmesi vardı ama kaldığı yer saklandığı için hiçbir şeyi baştan başlatmıyordu. **Düzeltme:** birikimli oyunlarda düğme gösterilmez.
+- Elle bozulmuş kayıtta (`gun` içinde boş gün) Defter açılmıyordu. `kayit.js` böyle girdileri atar.
+
+### Hız
+
+`node --test test/tur-olc.js`. Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık. Gerçek telefon değil.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Donuk sahnede (giriş kartı) saniyedeki çizim, 18 oyun | 75–142 | 0–1 |
+| Donuk sahnede çizime giden süre, 18 oyun ortalaması (ms/sn) | 110 | 0 |
+| Aynı ölçü, en ağır altı oyun: yengeç, yağmur, zar, çay, kule, düğme (ms/sn) | 205–270 | 0 |
+| Oynanırken ortalama / en kötü %1 kare, 18 oyun (ms) | 7,0 / 11,4 | değişmedi (aşağıya bak) |
+| Açılış ana sayfa: istek / KB / ilk çizim (ms) | 49 / 553 / 100 | 49 / 554 / 116 |
+| Açılış Kelime Yağmuru: istek / KB / ilk çizim (ms) | 57 / 845 / 108 | 57 / 848 / 152 |
+
+Düzeltilen pahalı şey: giriş kartı ve mola açıkken donmuş sahne her karede yeniden çiziliyordu. Artık yalnız boyut ya da yazı tipi değişince çizilir. Oynanış sırasındaki çizim yolu aynıdır.
+
+**Ölçümün sınırı:** "Sonra" koşuları sırasında makinede başka işler vardı. Aynı saatte eski kod da ölçüldü: ortalama kare 17,2 ms, yeni kod 9,6 ms. İlk çizim de eski kodla 132 / 160 ms çıktı. Bu yüzden kare ve ilk çizim süreleri arasındaki farklar gürültüdür. Ana iş parçacığının toplam yükünde de (giriş ve mola, eski ve yeni çizim art arda) gürültünün üstünde bir fark ölçülemedi: asıl yük maskot döngüsü ve CSS animasyonlarıdır.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+18 oyunun her biri telefon ve masaüstünde botla baştan sona (`test/tablo-tarayici.js`, `test/sonuc-tarayici.js`); Günün Üçlüsü'nün üç oyunu, çark, yarış; Türkçe klavyenin bütün harfleri (ı, i, ğ, ü, ş, ö, ç) Kelime Yağmuru'nda; ekran döndürme; bozuk kayıt (5 biçim). Gerçek telefon, gerçek dokunmatik klavye ve ses denenmedi. Tarayıcının geri tuşu süren turdan sormadan çıkar (Günün Üçlüsü'nde puan yine yazılır). Oyun bitmeden önceki son gösteri sırasında (1-2 sn) geri tuşuyla çıkılırsa genel rekora yazılmaz.

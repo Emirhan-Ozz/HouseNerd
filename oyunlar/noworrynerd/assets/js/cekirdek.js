@@ -4,9 +4,9 @@
 //   o.W, o.H   mantıksal ölçü (yatayda 600 yüksek, dikeyde 600 geniş)     o.ust   üstteki çubuğun altı; önemli hiçbir şey bunun üstüne çizilmez
 //   o.el       sayfa ögesiyle kurulan oyunların kutusu                    o.r()   tohumlu rastgele (Günün Üçlüsü herkese aynı gelsin diye)
 //   bot()      denemeler için: oyunu bir adım kendi kendine oynar
-import { YUM, kis, PI2, yazi, yildiz, LACI } from './cizgi.js?v=14';
-import { ses, titre } from './ses.js?v=14';
-import { T } from './dil.js?v=14';
+import { YUM, kis, PI2, yazi, yildiz, LACI } from './cizgi.js?v=15';
+import { ses, titre } from './ses.js?v=15';
+import { T } from './dil.js?v=15';
 
 export const tohumla = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const karma = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -19,14 +19,14 @@ export class Sahne {
     const r = kutu.getBoundingClientRect(), or = r.width / Math.max(1, r.height); this.dik = or < .95; if (this.dik) { this.W = 600; this.H = Math.round(kis(600 / or, 720, 1300)); } else { this.H = 600; this.W = Math.round(kis(600 * or, 760, 1400)); }
     this.olc(); this.ust = Math.round((c.ustPx || 72) / this.k) + 6; this.cop = new AbortController(); this.girdi(); this.ro = new ResizeObserver(() => this.olc()); this.ro.observe(kutu);
   }
-  olc() { const r = this.kutu.getBoundingClientRect(), o = Math.min(devicePixelRatio || 1, 2); this.k = Math.min(r.width / this.W, r.height / this.H) || 1; const w = this.W * this.k, h = this.H * this.k; this.tuval.style.cssText = `width:${w}px;height:${h}px;left:${(r.width - w) / 2}px;top:${(r.height - h) / 2}px`; this.tuval.width = Math.round(w * o); this.tuval.height = Math.round(h * o); this.o = o; }
+  olc() { const r = this.kutu.getBoundingClientRect(), o = Math.min(devicePixelRatio || 1, 2); this.k = Math.min(r.width / this.W, r.height / this.H) || 1; const w = this.W * this.k, h = this.H * this.k; this.tuval.style.cssText = `width:${w}px;height:${h}px;left:${(r.width - w) / 2}px;top:${(r.height - h) / 2}px`; this.tuval.width = Math.round(w * o); this.tuval.height = Math.round(h * o); this.o = o; this.kirli = true; this.temiz = false; }
   /** Durağan çizimi bir kez yapıp saklar; her karede yalnızca resmi basar */
   zemin(ad, f) { this.zeminler ??= new Map(); const q = this.k * this.o; let z = this.zeminler.get(ad); if (!z || z.q !== q) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(this.W * q)); c.height = Math.max(1, Math.round(this.H * q)); const x = c.getContext('2d'); x.setTransform(q, 0, 0, q, 0, 0); f(x); z = { c, q }; this.zeminler.set(ad, z); } this.x.drawImage(z.c, 0, 0, this.W, this.H); }
   /** Oyun saati, son kareden bu yana geçeni de sayar (tepki süresi ölçmek için) */
   simdi() { return this.t + (this.dur ? 0 : Math.min(.05, Math.max(0, (performance.now() - (this.kareZ || 0)) / 1000))); }
-  baslat(oyun) { this.oyun = oyun; let once = performance.now(); const kare = z => { if (this.kapali) return; this.raf = requestAnimationFrame(kare); this.kareZ = performance.now(); const dt = Math.min(.05, Math.max(0, (z - once) / 1000)); once = z; if (!this.dur) for (let i = 0; i < this.hiz; i++) this.adim(dt); this.ciz(); }; this.raf = requestAnimationFrame(kare); }
+  baslat(oyun) { this.oyun = oyun; let once = performance.now(); const kare = z => { if (this.kapali) return; this.raf = requestAnimationFrame(kare); this.kareZ = performance.now(); const dt = Math.min(.05, Math.max(0, (z - once) / 1000)); once = z; if (!this.dur) for (let i = 0; i < this.hiz; i++) this.adim(dt); if (!this.dur || this.kirli) this.ciz(); }; this.raf = requestAnimationFrame(kare); }
   adim(dt) {
-    this.t += dt; const ms = dt * 1000;
+    this.t += dt; this.kirli = true; const ms = dt * 1000;
     if (this.isler.length) { for (const i of this.isler) i.k -= ms; const l = this.isler.filter(i => i.k <= 0); if (l.length) { this.isler = this.isler.filter(i => i.k > 0); for (const i of l) i.f(); } }
     for (const a of this.oynalar) { a.g += ms; if (a.g < 0) continue; const p = kis(a.g / a.ms); a.f(a.yum(p), p); if (p >= 1) { a.bitti = true; a.ok(); } } if (this.oynalar.some(a => a.bitti)) this.oynalar = this.oynalar.filter(a => !a.bitti);
     if (!this.bittiMi) this.oyun?.kare?.(dt);
@@ -34,7 +34,8 @@ export class Sahne {
     for (const y of this.yazilar) y.o -= dt / y.s; if (this.yazilar.length) this.yazilar = this.yazilar.filter(y => y.o > 0); for (const h of this.halkalar) h.o -= dt / h.s; if (this.halkalar.length) this.halkalar = this.halkalar.filter(h => h.o > 0); this.sars *= Math.max(0, 1 - dt * 9);
   }
   ciz() {
-    const x = this.x, q = this.k * this.o; x.setTransform(1, 0, 0, 1, 0, 0); if (this.dom) { if (!this.par.length && !this.yazilar.length && !this.halkalar.length && this.temiz) return; x.clearRect(0, 0, this.tuval.width, this.tuval.height); this.temiz = true; } const s = this.sakin ? 0 : this.sars; x.setTransform(q, 0, 0, q, (Math.random() - .5) * s * q, (Math.random() - .5) * s * q);
+    // Donuk sahne (giriş kartı, mola) yalnız bir şey değişince yeniden çizilir: adım, boyut, yazı tipi.
+    this.kirli = false; const x = this.x, q = this.k * this.o; x.setTransform(1, 0, 0, 1, 0, 0); if (this.dom) { if (!this.par.length && !this.yazilar.length && !this.halkalar.length && this.temiz) return; x.clearRect(0, 0, this.tuval.width, this.tuval.height); this.temiz = true; } const s = this.sakin ? 0 : this.sars; x.setTransform(q, 0, 0, q, (Math.random() - .5) * s * q, (Math.random() - .5) * s * q);
     this.oyun?.ciz?.(x, this.t); if (this.par.length || this.yazilar.length || this.halkalar.length) this.temiz = false;
     for (const h of this.halkalar) { x.globalAlpha = kis(h.o); x.strokeStyle = h.c; x.lineWidth = h.w * h.o; x.beginPath(); x.arc(h.x, h.y, h.r * YUM.cik(1 - h.o), 0, PI2); x.stroke(); }
     for (const p of this.par) { x.save(); x.globalAlpha = kis(p.o * 2); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; const b = p.b; if (p.t === 'kare') x.fillRect(-b, -b * .6, b * 2, b * 1.2); else if (p.t === 'yildiz') yildiz(x, 0, 0, b * 1.5, p.c); else { x.beginPath(); x.arc(0, 0, b * (p.t === 'duman' ? 1 + (1 - p.o) * 1.4 : .4 + p.o * .6), 0, PI2); x.fill(); } x.restore(); }
@@ -44,7 +45,9 @@ export class Sahne {
   nokta(e) { const r = this.tuval.getBoundingClientRect(); return { x: (e.clientX - r.left) / this.k, y: (e.clientY - r.top) / this.k, no: e.pointerId, e }; }
   girdi() {
     const s = { signal: this.cop.signal }, f = ad => e => { if (this.dur || this.bittiMi) return; const p = this.nokta(e); this.imlec = p; this.oyun?.[ad]?.(p); };
-    if (!this.dom) { this.tuval.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); try { this.tuval.setPointerCapture(e.pointerId); } catch { /* yapay olay */ } this.basili = true; f('bas')(e); }, s); this.tuval.addEventListener('pointermove', e => (this.basili ? f('surukle') : f('gez'))(e), s); const b = e => { if (!this.basili) return; this.basili = false; f('birak')(e); }; this.tuval.addEventListener('pointerup', b, s); this.tuval.addEventListener('pointercancel', b, s); }
+    if (!this.dom) { this.tuval.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); try { this.tuval.setPointerCapture(e.pointerId); } catch { /* yapay olay */ } this.basili = true; f('bas')(e); }, s); this.tuval.addEventListener('pointermove', e => (this.basili ? f('surukle') : f('gez'))(e), s); // Duraklamışken kalkan parmak da oyuna bildirilir, yoksa oyun tuşu basılı sanır.
+ const b = e => { if (!this.basili) return; this.basili = false; if (!this.bittiMi) this.oyun?.birak?.(this.nokta(e)); }; this.tuval.addEventListener('pointerup', b, s); this.tuval.addEventListener('pointercancel', b, s); }
+    document.fonts?.addEventListener('loadingdone', () => { this.kirli = true; this.zeminler?.clear(); }, s);
     document.addEventListener('keydown', e => { if (this.dur || this.bittiMi || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return; const yaziMi = /INPUT|TEXTAREA/.test(e.target.tagName); if (!yaziMi && /^(Arrow|\s$)/.test(e.key) && !(e.key === ' ' && e.target.tagName === 'BUTTON')) e.preventDefault(); this.oyun?.tus?.(e, yaziMi); }, s);
   }
   /* ---------- oyunların kullandıkları ---------- */
