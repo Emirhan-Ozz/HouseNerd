@@ -24,6 +24,6 @@ Bekçi `gece/hesap-ve-liderlik` dalında çalışırken Claude'un ayrı klasörd
 2. `?v=` numaraları burada bilerek artırılmadı (çakışmasın diye). Birleştirdikten sonra `oyunlar/` içinde `sh ortak/test/surum.sh` ve değişen oyunlarda (chess, candy, fast, block, fight, tennis) `test/surum.sh` çalıştır; `web/index.html` içindeki `?v=` numarasını da artır. Yoksa eski ziyaretçi eski dosyayı görür.
 3. `node kontrol.mjs`.
 
-**27.12.2026 12:10:** Gece dalı `421f4b5`'e kadar (31 görev) birleştirildi. CandyNerd'in kısa telefondaki açılışında Nerdy rozetin
+**27.12.2026 11:55:** Gece dalı `421f4b5`'e kadar (31 görev) birleştirildi. CandyNerd'in kısa telefondaki açılışında Nerdy rozetin
 üstüne biniyordu, ChessNerd'in puanlı davet kartı sahnesizdi; ikisi düzeltildi. SQL 040900-041100, `puanli.js` ve `sonuc.js`
 güvenlik için okundu, açık bulunmadı. SQL testi 24/24, `kontrol.mjs` 174 sayfa, 0 sorun.
