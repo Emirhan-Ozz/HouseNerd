@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 // Her doğrulayıcı için motor ve DOM gerektirmeyen bağımlılıklarını listele.
-const motorlar = { blocknerd: ['motor.js', 'tekrar.js'], chessnerd: ['satranc.js'] };
+const motorlar = { blocknerd: ['motor.js', 'tekrar.js'], candynerd: ['motor.js', 'bolumler.js', 'tekrar.js'], chessnerd: ['satranc.js'] };
 const kontrol = process.argv.includes('--kontrol');
 for (const [oyun, dosyalar] of Object.entries(motorlar)) {
   const kaynak = new URL(`../oyunlar/${oyun}/assets/js/`, import.meta.url);

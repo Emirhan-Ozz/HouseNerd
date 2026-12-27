@@ -1,13 +1,13 @@
 // Oyun ekranı: tahta, iki oyuncunun şeridi, saatler, hamle listesi. Bilgisayara karşı, aynı ekranda ve canlı oyun bunu paylaşır.
-import { Konum, uci } from './satranc.js?v=22';
-import { Tahta } from './tahta.js?v=22';
-import { acilisAdi } from './acilislar.js?v=22';
-import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=22';
-import { oyunEkle, sakla, kapanista } from './kayit.js?v=22';
-import { T, figur, oku } from './dil.js?v=22';
-import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=22';
-import { hamleSesi, cal, titre } from './ses.js?v=22';
-import { tasSvg } from './taslar.js?v=22';
+import { Konum, uci } from './satranc.js?v=23';
+import { Tahta } from './tahta.js?v=23';
+import { acilisAdi } from './acilislar.js?v=23';
+import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=23';
+import { oyunEkle, sakla, kapanista } from './kayit.js?v=23';
+import { T, figur, oku } from './dil.js?v=23';
+import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=23';
+import { hamleSesi, cal, titre } from './ses.js?v=23';
+import { tasSvg } from './taslar.js?v=23';
 
 const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, harf = i => (i ? 'b' : 'w');
 /** Bitiş yazısı: [başlık, neden] */

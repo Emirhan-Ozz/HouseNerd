@@ -1,5 +1,5 @@
 // Direksiyondaki Nerdy: yuvarlak köşeli karo, kalın gözlük, dünyasına göre şapka. Yüzü tuvale çizilir, kolları ve şapkası ayrı parçadır.
-import { M, V, doku, dogrusal } from './gl.js?v=9'; import { MAT, METAL, PARLAK, KUMAS, YUZ, ISIL, ATL, BAYRAK, KRIS } from './kasa.js?v=9'; import { at } from './atlas.js?v=9';
+import { M, V, doku, dogrusal } from './gl.js?v=10'; import { MAT, METAL, PARLAK, KUMAS, YUZ, ISIL, ATL, BAYRAK, KRIS } from './kasa.js?v=10'; import { at } from './atlas.js?v=10';
 const BX = .3, BY = .33, BZ = .2, BR = .1, PI = Math.PI, AZ = (a, v, b) => Math.min(b, Math.max(a, v)), sin = Math.sin, cos = Math.cos, B = '#ffffff';
 /** Her dünyanın Nerdy'si: gövde renkleri ve çerçeve (WordNerd temalarıyla aynı) */
 export const GIYIM = { classic: ['#57a55c', '#93cf7b'], 'classic-dark': ['#4a964f', '#8fcf6f'], aqua: ['#16b4a6', '#4cb6ea'], neon: ['#ff2bd6', '#9d5cff', '#19e7ff'], granite: ['#6f9cc2', '#9cc0d8'], chill: ['#de7650', '#efa761'], ruby: ['#e8254f', '#ff6b86'], forest: ['#3fae60', '#8ccb5c'], retro: ['#ff4fa3', '#a96bff', '#ffffff'], gold: ['#f2b705', '#ffd84d'], stardust: ['#b23fd8', '#ff72b8'], ekim29: ['#d9182c', '#ff6a5e'], nisan23: ['#2f8df0', '#6fd0ff'], xmas: ['#2f9e54', '#7fd08a'], pilot: ['#f07b1e', '#ffc247'] };

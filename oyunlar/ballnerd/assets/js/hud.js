@@ -1,5 +1,5 @@
 // Oyun içi kumandalar: güç çubuğu, falso topu, ince ayar şeridi, bakış düğmesi, mesaj ve klavye.
-import { oda } from './oda.js?v=12'; import { T } from './dil.js?v=12'; import { $, simge } from './parca.js?v=12'; import { ses, titre } from './ses.js?v=12'; import { D, sakla } from './kayit.js?v=12'; import { AZ } from './fizik.js?v=12';
+import { oda } from './oda.js?v=13'; import { T } from './dil.js?v=13'; import { $, simge } from './parca.js?v=13'; import { ses, titre } from './ses.js?v=13'; import { D, sakla } from './kayit.js?v=13'; import { AZ } from './fizik.js?v=13';
 export class Hud {
   constructor(kok, { ust = '', geri = '#/' } = {}) {
     kok.innerHTML = `<div class="hud"><div class="hud-ust"><a class="yuv hud-geri" href="${geri}" aria-label="${T('Masadan kalk', 'Leave the table')}" title="${T('Masadan kalk', 'Leave the table')}">${simge('close', 20)}</a><div class="hud-orta">${ust}</div><button type="button" class="yuv" id="hBak" aria-label="${T('Bakışı değiştir (V)', 'Change view (V)')}" title="${T('Bakışı değiştir (V)', 'Change view (V)')}">${simge('eye', 21)}</button></div>

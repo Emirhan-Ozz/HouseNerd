@@ -11,6 +11,8 @@ export const RENK = 6, YATAY = 10, DIKEY = 11, KAZAN = 12, ARI = 13, DAHI = 14, 
 export const BISKUVI = 1, KARAMEL = 2, KASE = 3, KAVANOZ = 4, PAMUK = 5;
 export const ozelMi = t => t >= YATAY && t <= DAHI;
 const rengiVar = t => t > 0 && t <= RENK, EN = 9;
+// Math.hypot değil: onun son basamağı tarayıcıya göre değişebilir, sunucudaki tekrar aynı sırayı bulmalı.
+const uzak = (x, y) => Math.sqrt(x * x + y * y);
 
 /** Harita simgeleri: her kare iki karakter. 1.: taş ya da engel, 2.: zemin */
 //  .  rastgele şeker   #  boşluk (tepsi yok)   1-6 belli renk   b B C  bisküvi 1-2-3 kat   k karamel   o yumurta   g pembe.. kavanoz: G+renk ayrı listede   p P pamuk 1-2 kat   K kâse (2x2, sol üst köşesi; öteki üç kare 'q')
@@ -174,7 +176,7 @@ export class Motor {
     else if (t === DIKEY) for (let k = 0; k < h; k++) v(x, k, Math.abs(k - y));
     else if (t === KAZAN) this.alan(x, y, 2, v, 2);
     else if (t === ARI) { for (const k of this.kom[c]) v(k % w, k / w | 0, 1); this.uc(c, tik, 0, rec); }
-    else if (t === DAHI) { const r = renk || this.cokRenk(); if (!r) return; const l = []; for (let k = 0; k < this.n; k++) if (this.t[k] === r && (!this.e[k] || this.e[k] === PAMUK)) l.push(k); l.sort((a, b) => Math.hypot(a % w - x, (a / w | 0) - y) - Math.hypot(b % w - x, (b / w | 0) - y)); if (this.kayit) this.ozelOlay.at(-1).kareler = l; l.forEach((k, i) => v(k % w, k / w | 0, 8 + (i >> 1))); }
+    else if (t === DAHI) { const r = renk || this.cokRenk(); if (!r) return; const l = []; for (let k = 0; k < this.n; k++) if (this.t[k] === r && (!this.e[k] || this.e[k] === PAMUK)) l.push(k); l.sort((a, b) => uzak(a % w - x, (a / w | 0) - y) - uzak(b % w - x, (b / w | 0) - y)); if (this.kayit) this.ozelOlay.at(-1).kareler = l; l.forEach((k, i) => v(k % w, k / w | 0, 8 + (i >> 1))); }
   }
   /** Eşkenar dörtgen alan; r yarıçap */
   alan(x, y, r, v, bek = 1) { for (let k = -r; k <= r; k++) for (let i = -r; i <= r; i++) { const d = Math.abs(i) + Math.abs(k); if (d <= r + (r > 2 ? 1 : 0)) v(x + i, y + k, bek + d); } }
@@ -201,7 +203,7 @@ export class Motor {
     const v = (im, rec) => (i, k, d) => { if (i >= 0 && k >= 0 && i < w && k < this.h && this.v[k * w + i]) this.ekle(d, q => { this.vur(k * w + i, q, 'oz', 0, im); if (rec) this.recelSur(k * w + i, q); }); };
     if (!iki) { const c = ozelMi(x) ? a : b, o = c === a ? b : a; if (this.t[c] === DAHI) return this.patlat(c, 0, DAHI, this.t[o]); return this.patlat(c, 0); }
     const ok = t => t === YATAY || t === DIKEY, rec = this.j[a] || this.j[b]; this.not(0, a, 'ozel', { t: x, id: this.id[a] }); this.not(0, b, 'ozel', { t: y, id: this.id[b] }); this.t[a] = this.t[b] = 0; this.dalgaPuan += 200; if (this.kayit) this.ozelOlay.push({ k: 0, c: b, t: 'birlesim', x, y }); this.pudra(a, 0); this.pudra(b, 0);
-    if (x === DAHI && y === DAHI) { for (let c = 0; c < this.n; c++) v('dd', rec)(c % w, c / w | 0, 6 + Math.round(1.6 * Math.hypot(c % w - bx, (c / w | 0) - by))); }
+    if (x === DAHI && y === DAHI) { for (let c = 0; c < this.n; c++) v('dd', rec)(c % w, c / w | 0, 6 + Math.round(1.6 * uzak(c % w - bx, (c / w | 0) - by))); }
     else if (x === DAHI || y === DAHI) {
       const o = x === DAHI ? y : x, r = this.cokRenk(), l = []; for (let c = 0; c < this.n; c++) if (this.t[c] === r && !this.e[c]) l.push(c);
       const don = l.map((c, i) => { const t = ok(o) ? (this.rast() < .5 ? YATAY : DIKEY) : o; this.ekle(6 + i, q => { if (this.t[c] === r) { this.t[c] = t; this.iste('r' + r); this.not(q, c, 'donus', { t, id: this.id[c] }); } }); this.ekle(10 + l.length + i * 2, q => { if (this.t[c] === t) this.patlat(c, q); }); return c; }); if (this.kayit) this.ozelOlay.at(-1).kareler = don;

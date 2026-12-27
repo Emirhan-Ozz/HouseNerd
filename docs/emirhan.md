@@ -20,10 +20,13 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 10. `supabase/migrations/20261227040800_hn_satranc_yaz.sql` dosyasını uygula (9. adımdan sonra). `hn_satranc_oyun` tablosuna `surum` sütununu ve yalnız `service_role` çağırabilen `hn_satranc_oku`, `hn_satranc_ac`, `hn_satranc_yaz`, `hn_satranc_bekleyen` işlevlerini ekler.
 11. HouseNerd kökünde `node supabase/motor-kopyala.mjs --kontrol` ve `node supabase/test/calistir.mjs` çalıştır. Ardından `supabase functions deploy hn-satranc --project-ref <WordNerd-proje-ref> --no-verify-jwt` ile puanlı satranç fonksiyonunu yayınla. Fonksiyon oturumu Supabase Auth'a kendisi doğrulatır ve Edge ortamındaki `SUPABASE_URL` ile `SUPABASE_SERVICE_ROLE_KEY` değerlerini kullanır; elle anahtar eklenmez. `_shared/istek.js` artık `hn-dogrula` ile ortaktır: `hn-dogrula` daha önce yayınlandıysa onu da yeniden yayınlamak gerekmez, davranışı aynıdır.
 12. `supabase/migrations/20261227040900_hn_rating_siralama.sql` dosyasını uygula. Rating sıralaması (`hn_rating_siralama`) ve profildeki rating grafiği (`hn_rating_seyri`) işlevlerini ekler. Uygulanmadan sıralama "henüz açılmadı" der. `hn-satranc` daha önce yayınlandıysa 11. adımdaki komutla yeniden yayınla (yanıta `ilk_ms` eklendi ve biten oyunda rating iki oyuncuya da dönüyor).
+13. `supabase/migrations/20261227041000_hn_candynerd.sql` dosyasını uygula. CandyNerd'in `bolum` ve `telas` mod satırlarını, bölümlerin sırayla sayılması şartını (`hn_tekrar_kesinlestir` yenilenir) ve `hn_candy_siralama`, `hn_candy_bolumler` işlevlerini ekler. Ardından `hn-dogrula` fonksiyonunu **yeniden yayınla** (7. adımdaki komut); yayınlanmazsa CandyNerd sonuçları "doğrulama bekliyor" kalır. 6. adımın dosyası sonradan yeniden çalıştırılırsa bu dosyayı da yeniden çalıştır.
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
 ## Canlıda denenecekler
+
+- CandyNerd: üye olarak 1. ve 2. bölümü geç, bir Telaş turu oyna. Sıralamada "Bölüm 2" ve toplam yıldız, Telaş sekmesinde puan görünmeli. Fonksiyon günlüğünde hata olmamalı. Başka tarayıcıdan adına tıklayınca bölüm listesi açılmalı.
 
 - Üye olarak BlockNerd Sonsuz oyunu başlat, birkaç hamle yapıp menüye dön, yarım oyunu sürdür ve bitir. Üye geçmişindeki puan ekrandakiyle aynı, sonuç `onayli`, doğrulama türü `tekrar` olmalı. Başka bir hesap aynı bileti doğrulayamamalı. Misafirin sonucu tarayıcı geçmişinde görünmeli.
 

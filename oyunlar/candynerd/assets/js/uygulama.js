@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=13';
-import { T, dil } from './dil.js?v=13';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=13';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=19';
-import { sembolSvg, seker } from './sekerler.js?v=13';
-import { cal } from './ses.js?v=13';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=14';
+import { T, dil } from './dil.js?v=14';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=14';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=20';
+import { sembolSvg, seker } from './sekerler.js?v=14';
+import { cal } from './ses.js?v=14';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=13'), harita: () => import('./sayfa-harita.js?v=13'), oyna: () => import('./sayfa-oyun.js?v=13'), gunluk: () => import('./sayfa-oyun.js?v=13'), telas: () => import('./sayfa-oyun.js?v=13'), defter: () => import('./sayfa-defter.js?v=13'), siralama: () => import('./sayfa-siralama.js?v=13'), profil: () => import('./sayfa-siralama.js?v=13') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=14'), harita: () => import('./sayfa-harita.js?v=14'), oyna: () => import('./sayfa-oyun.js?v=14'), gunluk: () => import('./sayfa-oyun.js?v=14'), telas: () => import('./sayfa-oyun.js?v=14'), defter: () => import('./sayfa-defter.js?v=14'), siralama: () => import('./sayfa-siralama.js?v=14'), profil: () => import('./sayfa-siralama.js?v=14') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
@@ -64,3 +64,5 @@ addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 
 $('#semboller').innerHTML = sembolSvg(); git();
+// Sırada bekleyen sonuçlar oyun açılınca gönderilir.
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=20').catch(() => {});

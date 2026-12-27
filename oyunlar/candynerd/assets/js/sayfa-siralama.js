@@ -1,32 +1,47 @@
 // Kimin kaçıncı bölümde olduğu ve Telaş puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=13';
-import { bolumListesi } from './bolum-listesi.js?v=13';
-const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'] }, { id: 'telas', ad: ['Telaş', 'Rush'] }];
+import { T } from './dil.js?v=14';
+import { bolumListesi } from './bolum-listesi.js?v=14';
+const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'], donemsiz: true,
+  not: ['Bölümler sırayla sayılır: 1. bölümden başlar, sonraki bölüm bir öncekini burada geçtiysen eklenir.', 'Levels count in order: it starts at level 1, and the next one counts once you have passed the one before.'] },
+{ id: 'telas', ad: ['Telaş', 'Rush'] }];
+// Sıralama satırında "toplam" (bütün yıldızlar), tek bir geçişte "yildiz" ve "skor" gelir.
 const yaz = ({ mod, puan, ayrinti: a }, { sayi }) => mod === 'bolum'
-  ? { deger: `${T('Bölüm', 'Level')} ${sayi(puan)}`, ek: [a.yildiz !== undefined && `${sayi(a.yildiz)} ★`] }
+  ? { deger: `${T('Bölüm', 'Level')} ${sayi(puan)}`, ek: a.toplam !== undefined ? [`${T('toplam', 'total')} ${sayi(a.toplam)} ★`]
+    : [a.yildiz !== undefined && `${sayi(a.yildiz)} ★`, a.skor !== undefined && `${sayi(a.skor)} ${T('puan', 'points')}`] }
   : { deger: sayi(puan) };
+// Bölümlerde satır başına tek sonuç yetmez (toplam yıldız): kendi okuması var.
+const cagri = (s, sayfa, boyut) => s.mod === 'bolum'
+  ? ['hn_candy_siralama', { p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]
+  : ['hn_siralama', { p_oyun: 'candynerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=19')
-    : await import('../../../ortak/js/siralama.js?v=19');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=20')
+    : await import('../../../ortak/js/siralama.js?v=20');
   if (!ic.isConnected) return;
-  const kapat = await ac(ic, { ...k, oyun: 'candynerd', T, modlar, yaz });
-  return k.sayfa === 'profil' ? benimBolumlerim(ic, k.yol, kapat) : kapat;
+  const kapat = await ac(ic, { ...k, oyun: 'candynerd', T, modlar, yaz, cagri });
+  return k.sayfa === 'profil' ? bolumleriGoster(ic, k.yol, kapat) : kapat;
 };
 
-// Bölüm kayıtları bu cihazda (üyede hesap kopyasında) durduğu için liste yalnız kendi profilinde görünür.
-async function benimBolumlerim(ic, yol, kapat) {
-  const { uyeMi, ben, degisince } = await import('../../../ortak/js/hesap.js?v=19');
+// Kendi profilinde bu cihazdaki (üyede hesap kopyasındaki) kayıtlar; başkasınınkinde sunucunun doğruladıkları.
+async function bolumleriGoster(ic, yol, kapat) {
+  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=20');
   const profil = ic.querySelector('.hn-profil');
   if (!profil) return kapat;
   const alan = document.createElement('section');
   alan.dataset.bolumler = '';
   profil.querySelector('[data-ozet]').before(alan);
-  const ciz = () => {
-    const kendi = !yol[0] || yol.length === 1 && uyeMi() && ben().username.toLowerCase() === yol[0].toLowerCase();
-    alan.hidden = !kendi;
-    alan.innerHTML = kendi ? `<h2>${T('Bölümler', 'Levels')}</h2>${bolumListesi()}` : '';
+  let sira = 0;
+  const yaz = bolum => { alan.hidden = false; alan.innerHTML = `<h2>${T('Bölümler', 'Levels')}</h2>${bolumListesi(bolum)}`; };
+  const ciz = async () => {
+    const no = ++sira, kendi = !yol[0] || yol.length === 1 && uyeMi() && ben().username.toLowerCase() === yol[0].toLowerCase();
+    alan.hidden = true;
+    alan.replaceChildren();
+    if (kendi) return yaz();
+    if (yol.length !== 1 || !/^[a-z0-9_]{3,20}$/i.test(yol[0])) return;
+    const { veri } = await rpc('hn_candy_bolumler', { p_ad: yol[0] });
+    if (no !== sira || !veri?.ok || !veri.satirlar?.length) return;
+    yaz(Object.fromEntries(veri.satirlar.map(r => [Number(r.n), { y: Number(r.yildiz) || 0, p: Number(r.skor) || 0, h: Number(r.hamle) || 0, k: Number(r.kombo) || 0 }])));
   };
   ciz();
   const birak = degisince(ciz);
-  return () => { birak(); kapat?.(); };
+  return () => { sira++; birak(); kapat?.(); };
 }

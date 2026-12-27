@@ -147,9 +147,11 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `sahne.js`, `sekerler.js`, `yigin.js` | Olayları tuvalde canlandıran sahne, bütün şeker çizimleri, vitrindeki şeker yığını |
 | `bolumler.js`, `katlar.js` | 200 bölüm (elle değiştirme, `test/bolum-uret.mjs` yazar) ve on katın adı, rengi, yeni kuralı |
 | `sayfa-oyun.js` | Bölüm, Günün Tepsisi (herkese aynı, 20 hamle) ve Telaş (90 saniye) |
+| `tekrar.js` | Hamle kaydını yeniden oynatır. Oyun kaydı tutar, `hn-dogrula` aynı dosyayla puanı kendisi hesaplar |
 | `sayfa-ana.js`, `sayfa-harita.js`, `sayfa-defter.js` | Vitrin, pasta haritası, şeker defteri |
 | `uygulama.js`, `basarim.js`, `dil.js`, `kayit.js` | Menü ve ayarlar, çıkartmalar, Türkçe/İngilizce, tarayıcıdaki kayıt (`candynerd-1`) |
 
+- Sıralama: üyenin bölüm ve Telaş oyunu sunucunun tohumuyla kurulur, sonuç `hn-dogrula`'da yeniden oynatılınca sayılır. Bölümler sırayla sayılır (n için n-1 doğrulanmış geçilmiş olmalı). Sunucu oyuncunun alet sayısını bilmez, bir geçişte en çok 30 alet kabul eder; hamleleri bilgisayarın seçmesi de engellenemez. `motor.js` ya da `bolumler.js` değişince `node supabase/motor-kopyala.mjs` çalıştır, fonksiyonu yeniden yayınla ve kural değiştiyse `tekrar.js` içindeki `SURUM`'u artır. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
 - `node test/motor.mjs` kuralları, `node test/bolum-dene.mjs` 200 bölümün hepsinin kazanılabildiğini dener. Kural ya da bölüm değişince ikisini de çalıştır.
 - `node test/bolum-uret.mjs` bölümleri ve hamle sayılarını yeniden üretir. Zorluk bilgisayar oyuncuyla ölçülür (`bolumler.js` içindeki `OLCUM`); gerçek oyuncu verisi değildir.
 - `node test/gunluk.mjs` ve `node test/telas.mjs` günlük tepsinin ve Telaş'ın puan aralığını gösterir; `test/surucu.js` tarayıcıda oyunu kendi kendine oynar.

@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=19';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=20';
 const AD = 'chessnerd-1';
 const BOS = {
   ad: '', kiyafet: '', dil: '', tema: '', bayramAtla: '',

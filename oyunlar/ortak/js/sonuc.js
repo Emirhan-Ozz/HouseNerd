@@ -2,11 +2,12 @@
 //   const el = basla('runnerd', 'kosu');            // hemen döner; bilet arkada istenir
 //   const tohum = el.tohumAl();                     // yalnız "tekrar" oyunları: tohum henüz yoksa null ve sonuç yerelde kalır
 //   bitir(el, { sonuc, puan, ayrinti, rakip });     // hemen döner; sayfa kapanırken de çağrılabilir
+//   sirali: true                                    // önceki doğrulanmadan sonraki gönderilmez (CandyNerd bölümleri)
 //   basla(oyun, mod, { bilet: false })              // puanı sunucuya gitmeyen mod (yerel maç, 1v1: maç RPC'leri ayrı)
 // Sonuç: { id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }
 // durum: 'yerel' hiç gönderilmeyecek · 'bekliyor' sırada · 'gonderildi' sunucu aldı ('sunucu' alanı onun durumu) · 'ret'
 // Geçmiş IndexedDB'dedir (nerd-sonuc); açılamazsa bellekte durur. Hiçbir işlev oyuna hata fırlatmaz.
-import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=19';
+import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=20';
 
 const DB = 'nerd-sonuc', TABLO = 'sonuc';
 // bitir() anında eşzamanlı yazılır, IndexedDB'ye geçince silinir: kapanan sayfada işlem yarım kalabilir.
@@ -175,7 +176,7 @@ export function basla(oyun, mod, { bilet = true, tekrar = false, onceki = null }
 }
 
 /** Sonucu geçmişe yazar ve biletliyse sıraya koyar. Aynı oyun için ikinci çağrı yeni sonuç üretmez. */
-export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = null, yerel = false } = {}) {
+export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = null, yerel = false, sirali = false } = {}) {
   if (el.kayit) return el.kayit;
   const b = yerel ? null : el.biletAl();
   const sayi = Number.isFinite(puan) ? Math.round(puan * 1000) / 1000 : null;
@@ -183,7 +184,7 @@ export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = nul
     id: crypto.randomUUID(), oyun: el.oyun, mod: el.mod, t: Date.now(), sahip: el.sahip,
     rakip, sonuc, puan: sayi, ayrinti: kopya(ayrinti), durum: b && sayi !== null ? 'bekliyor' : 'yerel',
   };
-  if (k.durum === 'bekliyor') Object.assign(k, { bilet: b.bilet, son: b.son, deneme: 0, tekrar: el.tekrar });
+  if (k.durum === 'bekliyor') Object.assign(k, { bilet: b.bilet, son: b.son, deneme: 0, tekrar: el.tekrar, ...(sirali && { sirali }) });
   try { yaz(YEDEK + k.id, JSON.stringify(k)); } catch { /* serileştirilemeyen alan */ }
   yazSirada(() => ekle(k));
   if (k.durum === 'bekliyor') gonder();
@@ -244,6 +245,9 @@ async function macBildir(k) {
 
 async function bosalt() {
   await yazim;
+  // "sirali" sonuçlarda (CandyNerd bölümleri) sunucu öncekini doğrulamadan sonrakini reddeder:
+  // öncekinin doğrulaması yarım kaldıysa sonrakiler de bekler.
+  const tutulan = new Set();
   for (const k of await bekleyenler()) {
     // Yalnız sahibinin oturumunda gider. Misafirin sonucu hiç 'bekliyor' olmaz.
     if (k.sahip !== simdikiSahip() || silinmis(k)) continue;
@@ -251,6 +255,8 @@ async function bosalt() {
     if (!k.sunucu && !(k.tekrar && k.deneme) && k.son && k.son < Date.now()) {
       await guncelle({ ...k, durum: 'yerel' }); continue;
     }
+    const sira = k.sirali && k.sahip + ':' + k.oyun + '/' + k.mod;
+    if (sira && tutulan.has(sira)) continue;
     const dogrulamaBekliyor = k.sunucu === 'bekliyor';
     const onceki = k.deneme || 0;
     if (!dogrulamaBekliyor) {
@@ -269,6 +275,7 @@ async function bosalt() {
       else if (r.veri?.kod === 'err_bilet' || r.veri?.kod === 'err_uye') {
         await guncelle({ ...k, durum: 'ret', sunucu: null, hata: r.veri.kod });
       } else {
+        if (sira) tutulan.add(sira);
         yenidenDene();
       }
       continue;

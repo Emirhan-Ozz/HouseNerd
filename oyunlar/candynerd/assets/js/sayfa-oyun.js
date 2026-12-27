@@ -1,17 +1,18 @@
 // Oyun ekranı. Üç kip: bölüm (#/oyna/12), Günün Tepsisi (#/gunluk), Telaş (#/telas). Arkadaşla yarış da Telaş'tır (#/telas/<kod>): kod ikisine aynı tepsiyi verir. Kural motor.js'te, görüntü sahne.js'te.
-import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=13';
-import { Sahne, katSeker } from './sahne.js?v=13';
-import { BOLUMLER } from './bolumler.js?v=13';
-import { D, sakla, bugun, gunSeri } from './kayit.js?v=13';
-import { T } from './dil.js?v=13';
-import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=13';
-import { seker, adi } from './sekerler.js?v=13';
-import { cal } from './ses.js?v=13';
-import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=13';
-import { hedefAd } from './sayfa-harita.js?v=13';
-import { basarimBak } from './basarim.js?v=13';
-import { ayarlar, eko } from './uygulama.js?v=13';
-import { esikYazi } from './bolum-listesi.js?v=13';
+import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=14';
+import { Sahne, katSeker } from './sahne.js?v=14';
+import { BOLUMLER } from './bolumler.js?v=14';
+import { D, sakla, bugun, gunSeri } from './kayit.js?v=14';
+import { T } from './dil.js?v=14';
+import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=14';
+import { seker, adi } from './sekerler.js?v=14';
+import { cal } from './ses.js?v=14';
+import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=14';
+import { hedefAd } from './sayfa-harita.js?v=14';
+import { basarimBak } from './basarim.js?v=14';
+import { ayarlar, eko } from './uygulama.js?v=14';
+import { esikYazi } from './bolum-listesi.js?v=14';
+import { SURUM, HAMLE_SINIRI, telasTepsisi, ikramVer, tohumMu } from './tekrar.js?v=14';
 
 const OZ = { [YATAY]: 'oklava', [DIKEY]: 'oklava', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi' };
 const SOZ = () => [T('Tatlı!', 'Sweet!'), T('Nefis!', 'Yummy!'), T('Enfes!', 'Delicious!'), T('Şahane!', 'Superb!'), T('Şeker gibi!', 'Sugar rush!'), T('Dahiyane!', 'Genius!')];
@@ -22,7 +23,7 @@ export function gunBolumu(gun) {
   const h = karma('candynerd ' + gun), uyg = BOLUMLER.filter(b => !b.bant && b.harita.join('').replace(/[^#]./g, '').length <= 40), s = uyg[h % uyg.length];
   return { b: { w: s.w, h: s.h, harita: s.harita.map(r => r.replace(/(.)(.)/g, (_, a) => (a === '#' ? '#_' : '._'))), renk: 5, hamle: 20, hedef: {}, puanli: true, ad: s.ad }, tohum: h, kat: 1 + (h >>> 8) % 10 };
 }
-const telasBolumu = kod => ({ b: { w: 8, h: 8, harita: Array(8).fill('._'.repeat(8)), renk: 5, hamle: 999, hedef: {}, puanli: true, ad: ['Telaş', 'Rush'] }, tohum: kod ? karma('telas ' + kod) & 0x7fffffff : Math.random() * 2 ** 31 | 0, kat: 1 + (kod ? karma(kod) % 10 : Math.floor(Math.random() * 10)) });
+const telasBolumu = kod => ({ b: telasTepsisi(), tohum: kod ? karma('telas ' + kod) & 0x7fffffff : Math.random() * 2 ** 31 | 0, kat: 1 + (kod ? karma(kod) % 10 : Math.floor(Math.random() * 10)) });
 /** Nerdy aynı tepside kaç puan yapar */
 async function nerdyPuani({ b, tohum }) { const m = new Motor(b, tohum); m.kayit = false; let z = tohum; const rast = () => (z = Math.imul(z ^ z >>> 15, 2246822519) + 7 | 0, (z >>> 0) / 4294967296); /* herkese aynı Nerdy */ while (!m.durum) { const h = enIyiHamle(m, rast, .45); if (!h) break; m.oyna(h[0], h[1]); await bekle(0); } m.solen(); return m.puan; }
 
@@ -48,6 +49,8 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   </div>`;
   eko.cubukRengi(KATLAR[kat - 1].k); canlandir(kok); arkaCiz($('.oy-arka', kok), kat);
   const el = { tepsi: $('.tepsi', kok), hedef: $('.hedefler', kok), saat: $('.saat', kok), puan: $('.puan b', kok), kav: $('.kav', kok), soz: $('.soz', kok), nerdy: $('.oy-nerdy', kok), duyur: $('#duyur', kok), orta: $('.oy-orta', kok), alet: $('.alet-yazi', kok) };
+  // Sunucu tohumu alınabildiyse kayit = { tohum, hamleler }: sonuç hn-dogrula'da yeniden oynatılır (tekrar.js).
+  let depo = null, bilet = null, kayit = null;
   let m, s, bitti = true, arac = null, tutulan = -1, bekleyen = null, puanHedef = 0, puanGoster = 0, goster = {}, ipS = 0, ikramOldu = false, kapandi = false, enZincir = 0, aletKullandi = 0, sureKalan = 90, sureS = 0, ucan = 0, yapilan = {}, birl = 0, basladi = Date.now(), sari = 0;
 
   /* ---------- göstergeler ---------- */
@@ -72,6 +75,21 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     else if (ne === 'birlesim') { D.ist.birlesim++; birl++; sozYaz(v[0] === DAHI && v[1] === DAHI ? T('Çifte Dahi!', 'Double Genius!') : T('Birleşim!', 'Combo!')); yap('surprise', 1500); } else if (ne === 'karistir') de(T('Hamle kalmadı, karıştırıyorum.', 'No moves left. Stirring!'));
   }
 
+  /* ---------- sonuç ---------- */
+  const kaydet = h => { if (!kayit) return; if (kayit.hamleler.length >= HAMLE_SINIRI) kayit = null; else kayit.hamleler.push(h); };
+  /** Bölüm ve Telaş için tek kullanımlık bilet. Yarışta ve Günün Tepsisi'nde tohum koddan ya da tarihten gelir. */
+  async function biletAl() {
+    bilet = kayit = null;
+    if (kip === 'gunluk' || yaris) return null;
+    depo ||= await import('../../../ortak/js/sonuc.js?v=20').catch(() => null);
+    const e = depo?.basla('candynerd', kip, { tekrar: true }); if (!e) return null;
+    let sure; await Promise.race([e.bilet, new Promise(ok => { sure = setTimeout(ok, 1200); })]); clearTimeout(sure);
+    const t = e.tohumAl(); bilet = e; if (!tohumMu(t)) return null;
+    kayit = { tohum: t, hamleler: [] }; return t;
+  }
+  /** ayrinti: ekranda yazan değerler; sunucu hamlelerden kendisi hesaplayıp onları kullanır. */
+  const sonucYaz = (puan, ayrinti, sonuc = null) => { if (bilet) depo.bitir(bilet, { sonuc, puan, ayrinti: { ...ayrinti, ...(kayit ? { surum: SURUM, tohum: kayit.tohum, hamleler: kayit.hamleler } : {}) }, yerel: !kayit, sirali: kip === 'bolum' }); };
+
   /* ---------- hamle ---------- */
   const ipucuKur = () => { clearTimeout(ipS); if (s) s.ipucu = null; if (bitti || !D.ayar.ipucu) return; ipS = setTimeout(() => { if (!bitti && !s.mesgul && !$('dialog[open]')) { const h = enIyiHamle(m, Math.random, .25); if (h) s.ipucu = h; } }, kip === 'bolum' && n === 1 && m.hamle > b.hamle - 3 ? 500 : 7000); };
   const secKare = c => { s.secili = tutulan = c; if (c >= 0) cal('sec'); };
@@ -79,7 +97,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     if (bitti || !s) return; if (s.mesgul) { bekleyen = [x, y]; s.hiz = Math.max(s.hiz, 1.9); return; } secKare(-1); s.ipucu = null; clearTimeout(ipS);
     if (arac) return aletKullan(x, y); const once = m.hamle, ol = m.oyna(x, y, { serbest: kip === 'telas' });
     if (!ol) { if (x !== y) { const kilitli = m.e[x] || m.e[y]; await s.gecersiz(x, y); if (!kilitli && Math.random() < .12) de(T('O hamlede eşleşme çıkmıyor.', 'That swap makes no match.')); } ipucuKur(); return; }
-    if (once !== m.hamle) hamleYaz(); s.hiz = kip === 'telas' ? 1.3 : 1; await s.oynat(ol); s.hiz = 1; await sonra();
+    kaydet([x, y]); if (once !== m.hamle) hamleYaz(); s.hiz = kip === 'telas' ? 1.3 : 1; await s.oynat(ol); s.hiz = 1; await sonra();
   }
   async function sonra() {
     if (kapandi) return; puanHedef = m.puan; yaris?.puan(m.puan); for (const h of m.hedef) if (goster[h.tip] !== h.kalan) { if (h.tip === 'karamel' && h.kalan > goster[h.tip]) $(`[data-tip="karamel"]`, el.hedef)?.classList.remove('tamam'); goster[h.tip] = h.kalan; hedefYaz(h.tip); } hamleYaz(); aletYaz();
@@ -94,7 +112,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     s.hedefKare = arac === 'kasik' ? c => m.v[c] && (m.t[c] || m.e[c]) && m.t[c] !== 20 : arac === 'masa' ? c => m.oynar(c) : null; el.alet.textContent = arac ? ALETYAZI[arac]() : ''; secKare(-1); aletYaz(); if (arac) cal('sec');
   }
   async function aletKullan(x, y) {
-    const a = arac; if (a === 'masa' && x === y) return; const ol = m.arac(a, x, y); if (!ol) return cal('gecersiz'); arac = null; s.hedefKare = null; el.alet.textContent = ''; D.alet[a]--; aletKullandi++; sakla(); aletYaz(); if (a === 'kasik') cal('kon'); await s.oynat(ol); await sonra();
+    const a = arac; if (a === 'masa' && x === y) return; const ol = m.arac(a, x, y); if (!ol) return cal('gecersiz'); kaydet(a === 'kasik' ? ['k', x] : a === 'masa' ? ['m', x, y] : ['c']); arac = null; s.hedefKare = null; el.alet.textContent = ''; D.alet[a]--; aletKullandi++; sakla(); aletYaz(); if (a === 'kasik') cal('kon'); await s.oynat(ol); await sonra();
   }
 
   /* ---------- bitiş ---------- */
@@ -106,13 +124,13 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     // Saklanan hamle ve kombo en yüksek puanlı geçişindir; puan eşitse az hamleli olan kalır
     const gecis = { p: m.puan, h: hamleSayisi, k: kombo }, iyi = !eski || gecis.p > eski.p || (gecis.p === eski.p && !(eski.h <= gecis.h));
     D.bolum[n] = { ...(iyi ? gecis : eski), y: Math.max(y, eski?.y || 0) }; D.acik = Math.max(D.acik, n + 1); delete D.kayip[n]; D.ist.kazanilan++; D.ist.yardimsiz = aletKullandi ? 0 : (D.ist.yardimsiz || 0) + 1;
-    const ver = (a, k = 1) => { kutu[a] = (kutu[a] || 0) + k; D.alet[a] += k; }; if (ilk && n % 20 === 0) { ver('kasik', 2); ver('masa', 2); ver('cirpici', 2); } else if (ilk && n % 5 === 0) { ver(['kasik', 'masa', 'cirpici'][n / 5 % 3]); ver(['kasik', 'masa', 'cirpici'][(n / 5 + 1) % 3]); } if (y === 3 && (eski?.y || 0) < 3 && n % 5) ver(['kasik', 'masa', 'cirpici'][n % 3]); istYaz();
+    const ver = (a, k = 1) => { kutu[a] = (kutu[a] || 0) + k; D.alet[a] += k; }; if (ilk && n % 20 === 0) { ver('kasik', 2); ver('masa', 2); ver('cirpici', 2); } else if (ilk && n % 5 === 0) { ver(['kasik', 'masa', 'cirpici'][n / 5 % 3]); ver(['kasik', 'masa', 'cirpici'][(n / 5 + 1) % 3]); } if (y === 3 && (eski?.y || 0) < 3 && n % 5) ver(['kasik', 'masa', 'cirpici'][n % 3]); istYaz(); sonucYaz(n, { bolum: n, skor: m.puan, yildiz: y, hamle: hamleSayisi, kombo }, 'kazandi');
     const son = n === 200, katBitti = ilk && n % 20 === 0 && !son; if (y === 3 || katBitti || son) konfeti(son ? 6 : 3);
     const p = pencere(`<div class="son-nerdy">${nerdy(son ? 'dance' : y === 3 ? 'cheer' : 'clap')}</div><h2>${son ? T('Pastanın tepesindesin!', 'You reached the top of the cake!') : katBitti ? T(`${katAd(kat)} tamam!`, `${katAd(kat)} done!`) : T(`Bölüm ${n} tamam`, `Level ${n} complete`)}</h2>
       <div class="son-yildiz">${[1, 2, 3].map(i => `<span class="${i <= y ? 'dolu' : ''}" style="--i:${i}">${seker(i <= y ? 'yildiz' : 'yildizBos')}</span>`).join('')}</div><p class="son-puan"><b>${sayi(m.puan)}</b> ${T('puan', 'points')}${rekor ? ` <em>${T('Yeni rekor', 'New best')}</em>` : ''}</p>
       <p class="son-alt">${y < 3 ? T(`${y + 1}. yıldıza ${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} puan kaldı.`, `${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} points short of star ${y + 1}.`) : kalan ? T(`${kalan} hamle artırdın.`, `${kalan} moves to spare.`) : T('Tam zamanında!', 'Just in time!')}</p>
       <p class="son-gecis">${T(`${hamleSayisi} hamle · ${kombo} kombo`, `${hamleSayisi} moves · ${kombo} chain`)}</p>${esikYazi(b, m.puan)}
-      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=13)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
+      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=14)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
       <div class="son-dug">${son ? `<button type="button" class="ambalaj kucuk" data-kapat="harita" autofocus><span>${T('Pastaya bak', 'See the cake')}</span></button>` : `<button type="button" class="ambalaj kucuk" data-kapat="sonraki" autofocus><span>${T(`Bölüm ${n + 1}`, `Level ${n + 1}`)}</span></button>`}<div><button type="button" class="dug" data-kapat="tekrar">${simge('refresh', 16)}${T('Tekrar', 'Replay')}</button><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Bölüm tamam', 'Level complete'), kilit: true });
     for (let i = 1; i <= y; i++) setTimeout(() => cal('yildiz', i - 1), 250 + i * 260); if (Object.keys(kutu).length) setTimeout(() => cal('kutu'), 1500); basarimBak(); const v = await p.soz; if (kapandi) return; if (v === 'sonraki') git('oyna/' + (n + 1)); else if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
@@ -120,12 +138,12 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     bitti = true; clearTimeout(ipS); cal('kaybetti'); yap('sad', 4000); const k = D.kayip[n] = (D.kayip[n] || 0) + 1, kalan = m.hedef.filter(h => h.kalan > 0), az = kalan.length === 1 && kalan[0].kalan <= 4, ikram = !ikramOldu && (k >= 2 || az); await bekle(document.hidden ? 0 : 500); if (kapandi) return;
     const p = pencere(`<div class="son-nerdy">${nerdy('sad')}</div><h2>${az ? T('Kıl payı!', 'So close!') : T('Hamlen bitti', 'Out of moves')}</h2><p class="son-alt">${T('Siparişte eksik kalan', 'Still missing')}</p><ul class="fis-hedef">${kalan.map(h => { const [a, i] = hedefAd(h.tip, sek, b); return `<li>${seker(a)}<span>${i}</span><b>${h.kalan}</b></li>`; }).join('')}</ul>${esikYazi(b)}
       <div class="son-dug">${ikram ? `<button type="button" class="ambalaj kucuk nane" data-kapat="ikram" autofocus><span>${T('5 hamle daha', '5 more moves')}</span></button><p class="ikram">${T("Nerdy'den ikram, ücretsiz.", 'On the house, from Nerdy.')}</p>` : ''}<button type="button" class="${ikram ? 'dug' : 'ambalaj kucuk'}" data-kapat="tekrar"><span>${T('Tekrar dene', 'Try again')}</span></button><div><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Hamlen bitti', 'Out of moves'), kilit: true });
-    const v = await p.soz; if (kapandi) return; if (v === 'ikram') { ikramOldu = true; D.ist.ikram++; m.durum = null; m.hamle = 5; bitti = false; sakla(); hamleYaz(); cal('kutu'); de(T('Afiyet olsun, beş hamlen var!', 'Enjoy, five more moves!')); yap('cheer', 1800); if (!m.hamleVar()) { m.olay = []; m.karistir(); await s.oynat(m.olay); } ipucuKur(); return; } istYaz(); if (v === 'tekrar') basla(false); else git('harita/' + kat);
+    const v = await p.soz; if (kapandi) return; if (v === 'ikram') { ikramOldu = true; D.ist.ikram++; const karisti = ikramVer(m); kaydet(['i']); bitti = false; sakla(); hamleYaz(); cal('kutu'); de(T('Afiyet olsun, beş hamlen var!', 'Enjoy, five more moves!')); yap('cheer', 1800); if (karisti.length) await s.oynat(karisti); ipucuKur(); return; } istYaz(); if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
   async function puanBitti() {
     bitti = true; clearTimeout(ipS); clearInterval(sureS); sozYaz(kip === 'telas' ? T('Süre doldu!', 'Time is up!') : T('Tepsi bitti!', 'Tray finished!'), true); cal('kazandi'); await bekle(document.hidden ? 0 : 800); if (kip === 'telas') m.hamle = 0; /* süreli oyunda artan hamle yok: tepside kalan özel taşlar patlar, o kadar */ await solen(); if (kapandi) return; istYaz();
     if (kip === 'gunluk') { if (!D.gun[gun]) { D.gun[gun] = { p: m.puan, z: enZincir, o: yapilan, b: birl }; sakla(); basarimBak(); konfeti(2.4); git('gunluk'); } else { const e = D.gun[gun].p; const p = pencere(`<div class="son-nerdy">${nerdy('clap')}</div><h2>${sayi(m.puan)} ${T('puan', 'points')}</h2><p class="son-alt">${T(`Alıştırma turu. Bugünkü asıl puanın ${sayi(e)}.`, `Practice round. Your official score today is ${sayi(e)}.`)}</p><div class="son-dug"><button type="button" class="ambalaj kucuk" data-kapat="t" autofocus><span>${T('Tekrar', 'Again')}</span></button><div><button type="button" class="dug" data-kapat="g">${T('Bugünün sonucu', 'Today’s result')}</button></div></div>`, { sinif: 'son', ad: T('Alıştırma bitti', 'Practice done'), kilit: true }); const v = await p.soz; if (kapandi) return; if (v === 't') basla(false); else git('gunluk'); } return; }
-    const rekor = m.puan > D.telas.en; D.telas.say++; D.telas.en = Math.max(D.telas.en, m.puan); sakla(); basarimBak(); if (rekor) konfeti(2.6); if (yaris) { yaris.bitti(m.puan); el.duyur.textContent = `${sayi(m.puan)} ${T('puan', 'points')}`; return; }
+    const rekor = m.puan > D.telas.en; D.telas.say++; D.telas.en = Math.max(D.telas.en, m.puan); sakla(); sonucYaz(m.puan, { kombo: Math.max(1, enZincir) }); basarimBak(); if (rekor) konfeti(2.6); if (yaris) { yaris.bitti(m.puan); el.duyur.textContent = `${sayi(m.puan)} ${T('puan', 'points')}`; return; }
     const p = pencere(`<div class="son-nerdy">${nerdy(rekor ? 'cheer' : 'clap')}</div><h2>${sayi(m.puan)} ${T('puan', 'points')}</h2><p class="son-alt">${rekor ? T('Yeni rekorun!', 'That is your new best!') : T(`Rekorun ${sayi(D.telas.en)}. En uzun zincirin ${enZincir} dalga.`, `Your best is ${sayi(D.telas.en)}. Longest chain: ${enZincir} waves.`)}</p><div class="son-dug"><button type="button" class="ambalaj kucuk" data-kapat="tekrar" autofocus><span>${T('Bir daha', 'Once more')}</span></button><div><button type="button" class="dug" id="telPay">${simge('paylas', 16)}${T('Paylaş', 'Share')}</button><button type="button" class="dug" data-kapat="ana">${T('Vitrin', 'Home')}</button></div></div>`, { sinif: 'son', ad: T('Süre doldu', 'Time is up'), kilit: true });
     $('#telPay', p.d).onclick = () => paylas(`CandyNerd · ${T('Telaş', 'Rush')}\n🍬 ${sayi(m.puan)} ${T('puan', 'points')} · 🔥 ${enZincir}\n${adresi('telas')}`); const v = await p.soz; if (kapandi) return; if (v === 'tekrar') git('telas'); else git('');
   }
@@ -135,7 +153,8 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   async function tanit() { const y = TANITIM[n]; if (kip !== 'bolum' || !y || D.goren[n]) return; D.goren[n] = 1; sakla(); await pencere(`<div class="tanit-r">${seker(y[0])}</div><h2>${T(...y[1])}</h2><p>${T(...y[2])}</p><button type="button" class="ambalaj kucuk" data-kapat="1" autofocus><span>${T('Anladım', 'Got it')}</span></button>`, { sinif: 'tanit', ad: T(...y[1]) }).soz; }
   async function basla(ilk) {
     clearTimeout(ipS); clearInterval(sureS); bitti = true; arac = null; bekleyen = null; tutulan = -1; ikramOldu = false; enZincir = aletKullandi = birl = 0; yapilan = {}; sureKalan = 90; puanHedef = puanGoster = 0; sonDolu = -1; el.puan.textContent = '0'; $$('.var', el.kav).forEach(q => q.classList.remove('var')); basladi = Date.now(); const no = ++sari;
-    m = new Motor(b, kip === 'gunluk' || yaris ? bil.tohum : Math.random() * 2 ** 31 | 0); s?.kapat(); el.tepsi.replaceChildren(); s = new Sahne(el.tepsi, { kaydir: (x, y) => { if (arac === 'kasik') return; tutulan = -1; hamle(x, y); }, dokun, topla, olay }); s.sakin = azHareket(); await s.kur(m, { kat, sekerler: sek }); if (kapandi || no !== sari) return; for (const q of s.tas.values()) q.a = 0; await olcu(); if (kapandi || no !== sari) return; hedefKur(); hamleYaz(); aletYaz(); el.tepsi.focus({ preventScroll: true });
+    const sunucuTohumu = await biletAl(); if (kapandi || no !== sari) return;
+    m = new Motor(b, kip === 'gunluk' || yaris ? bil.tohum : sunucuTohumu ?? (Math.random() * 2 ** 31 | 0)); s?.kapat(); el.tepsi.replaceChildren(); s = new Sahne(el.tepsi, { kaydir: (x, y) => { if (arac === 'kasik') return; tutulan = -1; hamle(x, y); }, dokun, topla, olay }); s.sakin = azHareket(); await s.kur(m, { kat, sekerler: sek }); if (kapandi || no !== sari) return; for (const q of s.tas.values()) q.a = 0; await olcu(); if (kapandi || no !== sari) return; hedefKur(); hamleYaz(); aletYaz(); el.tepsi.focus({ preventScroll: true });
     if (ilk && kip === 'bolum' && sessionStorage.getItem('cn-gordu') !== String(n)) { sozYaz(ad, true); await bekle(azHareket() || document.hidden ? 0 : 500); } sessionStorage.removeItem('cn-gordu'); if (kapandi || no !== sari) return; await s.giris(); if (kapandi || no !== sari) return; if (ilk) await tanit(); if (kapandi || no !== sari) return;
     if (kip === 'telas') { for (const q of ['3', '2', '1', T('Başla!', 'Go!')]) { sozYaz(q); cal('tik'); await bekle(document.hidden ? 0 : 620); if (kapandi || no !== sari) return; } let z = performance.now(); sureS = setInterval(() => { const y = performance.now(), dur = document.hidden || $('dialog[open]'); if (!dur) { const e = Math.ceil(sureKalan); sureKalan -= Math.min(1, (y - z) / 1000); if (Math.ceil(sureKalan) !== e) { hamleYaz(); if (sureKalan <= 10 && sureKalan > 0) cal('tik'); } } z = y; if (sureKalan <= 0) { clearInterval(sureS); if (!s.mesgul && !bitti) sonra(); } }, 100); }
     bitti = false; if (kip === 'bolum' && n === 1 && ilk) { de(T('Kıpırdayan şekeri yanındakinin üstüne kaydır!', 'Swipe the wiggling candy onto its neighbour!'), 6000); yap('point', 5000); } else if (ilk) yap('wave', 1800); ipucuKur();

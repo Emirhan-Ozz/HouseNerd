@@ -1,6 +1,6 @@
 // Maçın akışı: motoru yürütür, düğmeleri ve rakibi bağlar, sesleri ve yazıları zamanında verir, güzel sayıyı tekrar gösterir.
-import { oda, kort, ayarKur } from './oda.js?v=10'; import { Mac, gy } from './motor.js?v=10'; import { ADIM, SAHA, kis } from './fizik.js?v=10'; import { Beyin } from './rakip.js?v=10'; import { Girdi } from './girdi.js?v=10'; import { Hud, KAL, tusYazi } from './hud.js?v=10'; import { zeminOf } from './dunya-ad.js?v=10';
-import { D, sakla } from './kayit.js?v=10'; import { T } from './dil.js?v=10'; import { esc, pencere, simge, sec, bildir, azHareket } from './parca.js?v=10'; import { ses, alkis, oha, ugultu, hakem, muzik, titre, sesHazirla } from './ses.js?v=10'; import { ver } from './cikartma.js?v=10';
+import { oda, kort, ayarKur } from './oda.js?v=11'; import { Mac, gy } from './motor.js?v=11'; import { ADIM, SAHA, kis } from './fizik.js?v=11'; import { Beyin } from './rakip.js?v=11'; import { Girdi } from './girdi.js?v=11'; import { Hud, KAL, tusYazi } from './hud.js?v=11'; import { zeminOf } from './dunya-ad.js?v=11';
+import { D, sakla } from './kayit.js?v=11'; import { T } from './dil.js?v=11'; import { esc, pencere, simge, sec, bildir, azHareket } from './parca.js?v=11'; import { ses, alkis, oha, ugultu, hakem, muzik, titre, sesHazirla } from './ses.js?v=11'; import { ver } from './cikartma.js?v=11';
 const kmh = v => v * 3.6, YARDIM = [1, .82, .6];
 /** Motorda ralli hızı: masa tenisi biraz ağır çekimde oynanır, yoksa kimse yetişemez */
 export const tempo = o => (o === 'masa' ? .72 : 1);

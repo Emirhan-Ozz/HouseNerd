@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=11';
-import { T, dil } from './dil.js?v=11';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=11';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=19';
-import { ses } from './ses.js?v=11';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=12';
+import { T, dil } from './dil.js?v=12';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=12';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=20';
+import { ses } from './ses.js?v=12';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=11'), oyunlar: () => import('./sayfa-liste.js?v=11'), oyna: () => import('./sayfa-oyun.js?v=11'), yaris: () => import('./sayfa-oyun.js?v=11'), gunluk: () => import('./sayfa-gunluk.js?v=11'), defter: () => import('./sayfa-defter.js?v=11'), siralama: () => import('./sayfa-siralama.js?v=11'), profil: () => import('./sayfa-siralama.js?v=11') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), oyunlar: () => import('./sayfa-liste.js?v=12'), oyna: () => import('./sayfa-oyun.js?v=12'), yaris: () => import('./sayfa-oyun.js?v=12'), gunluk: () => import('./sayfa-gunluk.js?v=12'), defter: () => import('./sayfa-defter.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
