@@ -1,6 +1,6 @@
 // Bilgisayar rakibi, seviye 1-10. Atış listesi CueStrike'tan geldi; üst seviyeler atışları kafasında oynatıp beyazın nerede kalacağına da bakıyor.
-import { G, R, UZ, EN, KAYMA, YUVAR, SEKME, HIZ0, HIZ1, AZ, uzak, CEPLER, BASX, AYAK, bosluk, konur, hafif, bitir, vur } from './fizik.js?v=17';
-import { hedefler, yargila } from './kural.js?v=17';
+import { G, R, UZ, EN, KAYMA, YUVAR, SEKME, HIZ0, HIZ1, AZ, uzak, CEPLER, BASX, AYAK, bosluk, konur, hafif, bitir, vur } from './fizik.js?v=18';
+import { hedefler, yargila } from './kural.js?v=18';
 const KD = KAYMA * G, YD = YUVAR * G, normal = r => Math.sqrt(-2 * Math.log(Math.max(r(), 1e-12))) * Math.cos(2 * Math.PI * r());
 export const nisanHata = s => 3.1 * .69 ** (s - 1), gucHata = s => .02 + .011 * (10 - s), enIyiSans = s => .35 + .065 * s;
 export function sonraHiz(h, yol) { const k = 12 / 49 * h * h / KD; if (yol <= k) return Math.sqrt(Math.max(0, h * h - 2 * KD * yol)); const y = 5 / 7 * h; return Math.sqrt(Math.max(0, y * y - 2 * YD * (yol - k))); }
@@ -19,9 +19,10 @@ export function atislar(l, bx, by, hedef) {
     o.push({ a: Math.atan2(dy, dx), g, p: kos * kos * ag * risk / (1 + .6 * bu + 1.2 * yol), no, c: c.id }); } } return o.sort((a, b) => b.p - a.p);
 }
 const beyazda = (l, x, y) => l.map(t => (t.no ? t : { ...t, x, y, cep: 0 }));
-function yerSec(l, d, s, hedef) {
+/** Üreteç: ızgaranın her noktası bir düşünme parçası, tarama tek karede yapılınca ekran donuyordu */
+function* yerSec(l, d, s, hedef) {
   const b = l.find(t => !t.no), m = d.el === 'mutfak', sim = !b.cep && konur(l, b.x, b.y, 0, m) ? [b.x, b.y] : null; if (s <= 3 && sim) return sim; let en = null, ep = -2, ad = s < 6 ? .16 : .1;
-  for (let x = R * 2; x <= (m ? BASX : UZ - R); x += ad) for (let y = R * 2; y <= EN - R * 2; y += ad) if (konur(l, x, y, 0, m)) { const p = atislar(beyazda(l, x, y), x, y, hedef)[0]?.p ?? -1; if (p > ep) { ep = p; en = [x, y]; } } return en || sim || [b.x, b.y];
+  for (let x = R * 2; x <= (m ? BASX : UZ - R); x += ad) for (let y = R * 2; y <= EN - R * 2; y += ad) if (konur(l, x, y, 0, m)) { const p = atislar(beyazda(l, x, y), x, y, hedef)[0]?.p ?? -1; if (p > ep) { ep = p; en = [x, y]; } yield; } return en || sim || [b.x, b.y];
 }
 /** Atışı kafada oynatır, sonucu puanlar */
 function dene(l, d, v) {
@@ -31,7 +32,7 @@ function dene(l, d, v) {
 }
 /** Üreteç: her yield bir düşünme anı, ekran donmasın diye. Sonunda { yer, v } döner */
 export function* dusun(l, d, s, r = Math.random) {
-  const masa = l.filter(t => !t.cep).map(t => t.no), hedef = hedefler(d, masa), yer = d.el && !(d.acilis) ? yerSec(l, d, s, hedef) : null, m = yer ? beyazda(l, ...yer) : l, b = m.find(t => !t.no), hata = nisanHata(s) * Math.PI / 180; yield;
+  const masa = l.filter(t => !t.cep).map(t => t.no), hedef = hedefler(d, masa), yer = d.el && !(d.acilis) ? yield* yerSec(l, d, s, hedef) : null, m = yer ? beyazda(l, ...yer) : l, b = m.find(t => !t.no), hata = nisanHata(s) * Math.PI / 180; yield;
   if (d.acilis) return { yer: null, v: { a: Math.atan2(AYAK[1] - b.y, AYAK[0] - b.x) + normal(r) * hata, g: AZ(0, .8 + .02 * s, 1), yan: 0, dik: 0 } };
   const at = atislar(m, b.x, b.y, hedef); let v = null;
   if (at.length) {

@@ -1,5 +1,5 @@
 // Sayfaların ortak küçük parçaları: simge, eşya çizimleri, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=16'; import { D } from './kayit.js?v=16';
+import { T } from './dil.js?v=17'; import { D } from './kayit.js?v=17';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];

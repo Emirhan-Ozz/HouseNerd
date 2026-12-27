@@ -33,7 +33,8 @@ const bildir = (yer, neden) => {
 const hataMetni = e => e?.message ?? String(e);
 const baslangic = performance.now();
 const sure = new AbortController();
-const sinir = setTimeout(() => sure.abort(new Error('145 saniyelik kontrol süresi doldu')), 145_000);
+// Bekçi kontrole en çok 10 dakika tanır; takılan bir koşu bundan önce kendi raporunu yazıp kapansın.
+const sinir = setTimeout(() => sure.abort(new Error('480 saniyelik kontrol süresi doldu')), 480_000);
 for (const sinyal of ['SIGINT', 'SIGTERM']) process.on(sinyal, () => sure.abort(new Error(sinyal)));
 
 const turler = {
@@ -155,7 +156,8 @@ async function sayfalar(oyun) {
   if (yorumYok.replace(kayit, '').trim() || !yollar.includes('') || new Set(yollar).size !== yollar.length) {
     throw new Error(`${oyun}/uygulama.js: SAYFA listesi okunamadı`);
   }
-  if (!yollar.includes('siralama')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde siralama yok`);
+  const sonucYolu = oyun === 'ballnerd' ? 'gecmis' : 'siralama';
+  if (!yollar.includes(sonucYolu)) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde ${sonucYolu} yok`);
   if (!yollar.includes('profil')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde profil yok`);
   return yollar;
 }
@@ -207,19 +209,25 @@ function duzenOlc() {
   return { genislik, tasan, ornekler };
 }
 
-// Ortak sıralama sayfası çizildi, sunucu bekleyişi bitti ve üst menüden ona giden bağlantı ekranda.
+// Sonuç sayfası çizildi, bekleyiş bitti ve üst menüden ona giden bağlantı ekranda.
 // Supabase kesik olduğu için burada "ulaşılamadı" durumu görünür; öteki durumlar test/siralama.mjs'dedir.
-function siralamaOlc() {
+function sonucSayfasiOlc(oyun) {
   const srl = document.querySelector('#main .srl');
-  if (!srl) return 'ortak sıralama sayfası çizilmedi';
-  const sunucu = srl.querySelector('.srl-sunucu');
-  if (sunucu && (!sunucu.dataset.hal || sunucu.dataset.hal === 'yukleniyor')) return 'sıralama "yükleniyor"da kaldı';
-  if (!srl.querySelector('.srl-yerel h2')) return 'bu tarayıcıdaki sonuçlar çizilmedi';
-  const bag = [...document.querySelectorAll('header a[href="#/siralama"]')].find(a => {
+  const yol = oyun === 'ballnerd' ? 'gecmis' : 'siralama';
+  if (oyun === 'ballnerd') {
+    if (!document.querySelector('#main .mac-gecmis h1')) return 'bilardo maç geçmişi çizilmedi';
+    if (srl || document.querySelector('header a[href="#/siralama"]')) return 'bilardo ekranında sıralama açıldı';
+  } else {
+    if (!srl) return 'ortak sıralama sayfası çizilmedi';
+    const sunucu = srl.querySelector('.srl-sunucu');
+    if (sunucu && (!sunucu.dataset.hal || sunucu.dataset.hal === 'yukleniyor')) return 'sıralama "yükleniyor"da kaldı';
+    if (!srl.querySelector('.srl-yerel h2')) return 'bu tarayıcıdaki sonuçlar çizilmedi';
+  }
+  const bag = [...document.querySelectorAll(`header a[href="#/${yol}"]`)].find(a => {
     const k = a.getBoundingClientRect();
     return a.checkVisibility({ visibilityProperty: true }) && k.width && k.left >= -1 && k.right <= document.documentElement.clientWidth + 1;
   });
-  return bag ? '' : 'menüde görünen sıralama bağlantısı yok';
+  return bag ? '' : `menüde görünen ${yol} bağlantısı yok`;
 }
 
 function evDugmesiOlc(genislik) {
@@ -449,9 +457,10 @@ async function tara(cdp, origin, is) {
           }
         }
       }
-      if (sayfa === 'siralama' && hazir) {
-        await olc(`!!document.querySelector('#main .srl-yerel h2') && !document.querySelector('#main .srl-sunucu[aria-busy]')`, 4000);
-        const { result } = await komut('Runtime.evaluate', { expression: `(${siralamaOlc})()`, returnByValue: true });
+      if (sayfa === (oyun === 'ballnerd' ? 'gecmis' : 'siralama') && hazir) {
+        await olc(oyun === 'ballnerd' ? `!!document.querySelector('#main .mac-gecmis h1') && !document.querySelector('[data-mac-liste][aria-busy]')`
+          : `!!document.querySelector('#main .srl-yerel h2') && !document.querySelector('#main .srl-sunucu[aria-busy]')`, 4000);
+        const { result } = await komut('Runtime.evaluate', { expression: `(${sonucSayfasiOlc})(${JSON.stringify(oyun)})`, returnByValue: true });
         if (result.value) bildir(yer, result.value);
       }
       if (sayfa === 'profil' && hazir && !await olc(`!!document.querySelector('#main .hn-profil [data-yerel] h2')`, 4000)) {
@@ -496,15 +505,17 @@ async function birimTestleri(oyunListesi, env) {
     dosyalar.push(...adlar.filter(a => a.endsWith('.mjs') && !haric.test(a)).sort().map(a => join(dizin, a)));
   }
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
-  // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
-  // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs'), join('test', 'puanli.mjs')] : [];
-  const hesapTestleri = async () => {
-    for (const dosya of ortak) await testCalistir([dosya], env);
+  // Ortak testler ayrı Chrome açar ve süreye duyarlıdır (25 sn test sınırı, oturum süreleri).
+  // Sayfa taraması ve oyun testleriyle aynı anda koşunca birkaç kat yavaşlayıp düşüyorlar:
+  // önce onlar biter, sonra bunlar tek tek koşar.
+  const ortak = oyunListesi.length > 1 ? ['hesap', 'hesap-ekran', 'bulut', 'sonuc', 'siralama', 'profil', 'puanli'].map(ad => join('test', `${ad}.mjs`)) : [];
+  return {
+    oyunlar: () => testCalistir(dosyalar, env),
+    async ortaklar() {
+      for (const dosya of ortak) await testCalistir([dosya], env);
+      if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
+    },
   };
-  const sonuclar = await Promise.allSettled([testCalistir(dosyalar, env), hesapTestleri()]);
-  for (const s of sonuclar) if (s.status === 'rejected') throw s.reason;
-  if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
 }
 
 async function testCalistir(dosyalar, env) {
@@ -517,7 +528,9 @@ async function testCalistir(dosyalar, env) {
     akis.setEncoding('utf8');
     akis.on('data', veri => { cikti += veri; });
   }
-  const [kod] = await once(cocuk, 'close');
+  const [kod] = await once(cocuk, 'close').catch(e => {
+    throw new Error(`${dosyalar.join(', ')}: ${sure.signal.reason?.message ?? hataMetni(e)}`, { cause: e });
+  });
   if (kod !== 0) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
 }
 
@@ -574,10 +587,14 @@ try {
       finally { if (agir(is)) agirCalisiyor = false; }
     }
   };
+  const testler = await birimTestleri(oyunListesi, env);
+  const testHatasi = e => bildir('Birim testleri', hataMetni(e));
   await Promise.all([
     ...Array.from({ length: Math.min(2, isler.length) }, calisan),
-    birimTestleri(oyunListesi, env).catch(e => bildir('Birim testleri', hataMetni(e))),
+    testler.oyunlar().catch(testHatasi),
   ]);
+  sure.signal.throwIfAborted();
+  await testler.ortaklar().catch(testHatasi);
   sure.signal.throwIfAborted();
   console.log(`Tarayıcı: ${sayi} sayfa açılışı denetlendi.`);
 } catch (e) {

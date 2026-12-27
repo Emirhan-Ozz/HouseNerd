@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=20';
-import { T, dil } from './dil.js?v=20';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=20';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=25';
-import { sembolSvg, seker } from './sekerler.js?v=20';
-import { cal } from './ses.js?v=20';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=21';
+import { T, dil } from './dil.js?v=21';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=21';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=26';
+import { sembolSvg, seker } from './sekerler.js?v=21';
+import { cal } from './ses.js?v=21';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=20'), harita: () => import('./sayfa-harita.js?v=20'), oyna: () => import('./sayfa-oyun.js?v=20'), gunluk: () => import('./sayfa-oyun.js?v=20'), telas: () => import('./sayfa-oyun.js?v=20'), defter: () => import('./sayfa-defter.js?v=20'), siralama: () => import('./sayfa-siralama.js?v=20'), profil: () => import('./sayfa-siralama.js?v=20') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=21'), harita: () => import('./sayfa-harita.js?v=21'), oyna: () => import('./sayfa-oyun.js?v=21'), gunluk: () => import('./sayfa-oyun.js?v=21'), telas: () => import('./sayfa-oyun.js?v=21'), defter: () => import('./sayfa-defter.js?v=21'), siralama: () => import('./sayfa-siralama.js?v=21'), profil: () => import('./sayfa-siralama.js?v=21') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = async d => { if (kok.classList.contains('oyunda') && WN.oyun?.suruyor && !await sor(T('Oyun baştan başlasın mı?', 'Restart the game?'), T('Dil değişince süren oyun baştan başlar.', 'Changing the language restarts the game in progress.'), T('Değiştir', 'Change'))) return; D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
@@ -65,4 +65,4 @@ export const git2 = yol => { if (location.hash === '#/' + yol) git(); else locat
 
 $('#semboller').innerHTML = sembolSvg(); git();
 // Sırada bekleyen sonuçlar oyun açılınca gönderilir.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=25').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=26').catch(() => {});

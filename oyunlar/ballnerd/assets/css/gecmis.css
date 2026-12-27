@@ -1,0 +1,35 @@
+.mac-gecmis h1 { margin-bottom: 16px; }
+.mac-gecmis-satir { width: 100%; border-top: 1px solid var(--border, #8886); overflow-wrap: anywhere; }
+.hn-profil-liste li:has(> .mac-gecmis-satir) { padding: 0 8px; }
+.mac-gecmis-satir summary { cursor: pointer; min-height: 44px; padding: 10px 4px; }
+.mac-gecmis-satir summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: -2px; }
+.mac-gecmis-ozet > :not(:first-child) { display: block; margin-inline-start: 1.1em; }
+.mac-gecmis-detay { padding: 0 4px 12px; }
+.mac-gecmis-taraflar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.mac-gecmis-taraf { padding: 10px; border-radius: 10px; background: var(--surface-2, #8882); }
+.mac-gecmis-satir .mac-gecmis-detay p { margin: 6px 0; }
+.mac-gecmis-toplar { display: flex; flex-wrap: wrap; gap: 5px; }
+.mac-gecmis-top {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #171716;
+  background: radial-gradient(circle at 30% 24%, #fff8, transparent 45%, #0006), var(--top-renk);
+}
+.mac-gecmis-top.cizgili {
+  background: radial-gradient(circle at 30% 24%, #fff8, transparent 45%, #0006),
+    linear-gradient(#fbf5e6 25%, var(--top-renk) 25% 75%, #fbf5e6 75%);
+}
+.mac-gecmis-top > span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fbf5e6;
+  color: #14151a;
+  font: bold 11px/1 system-ui, sans-serif;
+}
+.mac-gecmis-sayfa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }

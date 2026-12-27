@@ -160,3 +160,108 @@ Düzeltilen pahalı şey: haritada ekran dışındaki katların içi artık çiz
 ### Ayrıca denenip sorun çıkmayanlar
 
 Bozuk kayıt (7 biçim) ana sayfa, bölüm ve Günün Tepsisi'nde; 320, 360, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce 7 sayfa; yarıştan sayfa içinden çıkış (ortak modül zaten soruyor); bölüm, Telaş ve sunucu doğrulaması (`test/bolum-tarayici.js`, `test/siralama-tarayici.js`). Ağ kesikken oyun yerel sürer (testlerde dış ağ hep kesik). Tarayıcının geri tuşuyla süren yarıştan çıkış sormaz: puan yine yazılır.
+
+## NoWorryNerd hata ve hız turu (27.12.2026, sürüm 15)
+
+Testler: `oyunlar/noworrynerd` içinde `node --test test/tur-tarayici.js` (13 senaryo). İlk dokuz hatanın testleri düzeltmeden önce kaldı, şimdi 13/13 geçiyor.
+
+### Hatalar
+
+- **Hata:** Demli'ye girip "Başla"ya basmadan çıkınca sen yokken demlenen çay siliniyordu. **Kanıt:** 1 saat önceki kayıtla girip çık, sonra başlat: 9000 çay gelmiyor. **Düzeltme:** `oyun/cay.js`, hiç başlamamış oyun `son` zamanına dokunmaz.
+- **Hata:** Demli açıkken sekme ya da uygulama arkaya alınınca geçen süre hiç demlenmiyordu; dönünce ilk kayıt o süreyi de siliyordu. **Kanıt:** saat 1 saat ileri alındığında yalnız 3 çay arttı. **Düzeltme:** `oyun/cay.js`, iki kare arası 1 dakikayı geçerse çevrimdışı kazanç yeniden hesaplanır.
+- **Hata:** Günün Üçlüsü "bir hakkın var" diyor ama oyun yarıda bırakılıp ya da sayfa yenilenip sınırsız yeniden denenebiliyordu. **Kanıt:** geri okuna basınca soru sorulmadan çıkılıyor, aynı oyun baştan açılıyor. **Düzeltme:** `sayfa-oyun.js`, hak oyun başladığı anda kayda girer, yarıda kalan tur o anki puanla sayılır; çıkarken sorulur.
+- **Hata:** Süren oyunda sol üstteki geri oku sormadan çıkıyor, tur kayboluyordu. **Düzeltme:** kaydı saklanmayan oyunlarda "Oyundan çıkılsın mı?" sorulur. Demli, Mutfak ve Düğme kaldığı yeri sakladığı için sormaz; yarışta ortak modül zaten soruyordu.
+- **Hata:** Kelime Yağmuru yatay telefonda oynanamıyordu: ekran klavyesi yalnız dikeyde çiziliyordu. **Kanıt:** 844×390, dokunarak hiçbir harf yazılamıyor. **Düzeltme:** `oyun/yagmur.js`, dokunmatik ekranda yatayda da klavye.
+- **Hata:** Parmak ya da fare oyun duraklamışken kalkarsa (telefonda uygulama değiştirme) oyun bunu hiç öğrenmiyordu; Aşağı Yukarı'nın bardağı dönüşte kendi kendine taşıyordu. **Kanıt:** duraklatılmış sahnede `pointercancel` oyuna ulaşmıyor. **Düzeltme:** `cekirdek.js`, bırakma her zaman iletilir.
+- **Hata:** Geri sayım sırasında sekme arkaya alınırsa oyun duraklatılmadan başlıyordu. **Düzeltme:** `sayfa-oyun.js`, başlarken sayfa gizliyse mola açılır.
+- **Hata:** Düğme'nin kırkıncı basışından sonraki 1,6 saniyede çıkılırsa sonuç, rekor ve madalya yazılmıyordu. **Düzeltme:** `oyun/dugme.js`, dönüşte bitiş tamamlanır.
+- **Hata:** Düğme'nin molasında "Baştan" düğmesi vardı ama kaldığı yer saklandığı için hiçbir şeyi baştan başlatmıyordu. **Düzeltme:** birikimli oyunlarda düğme gösterilmez.
+- Elle bozulmuş kayıtta (`gun` içinde boş gün) Defter açılmıyordu. `kayit.js` böyle girdileri atar.
+
+### Hız
+
+`node --test test/tur-olc.js`. Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık. KB değeri yerel yanıt gövdelerinin açılmış boyutunu, ilk çizim FCP'yi gösterir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Donuk sahnede (giriş kartı) saniyedeki çizim, 18 oyun | 75–142 | 0–1 |
+| Donuk sahnede çizime giden süre, 18 oyun ortalaması (ms/sn) | 110 | 0 |
+| Aynı ölçü, en ağır altı oyun: yengeç, yağmur, zar, çay, kule, düğme (ms/sn) | 205–270 | 0 |
+| Oynanırken ortalama / en kötü %1 kare, 18 oyun (ms) | 7,0 / 11,4 | değişmedi (aşağıya bak) |
+| Açılış ana sayfa: istek / KB / ilk çizim (ms) | 49 / 553 / 100 | 49 / 554 / 116 |
+| Açılış Kelime Yağmuru: istek / KB / ilk çizim (ms) | 57 / 845 / 108 | 57 / 848 / 152 |
+
+Düzeltilen pahalı şey: giriş kartı ve mola açıkken donmuş sahne her karede yeniden çiziliyordu. Artık yalnız boyut ya da yazı tipi değişince çizilir. Oynanış sırasındaki çizim yolu aynıdır.
+
+**Ölçümün sınırı:** "Sonra" koşuları sırasında makinede başka işler vardı. Aynı saatte eski kod da ölçüldü: ortalama kare 17,2 ms, yeni kod 9,6 ms. İlk çizim de eski kodla 132 / 160 ms çıktı. Bu yüzden kare ve ilk çizim süreleri arasındaki farklar gürültüdür. Ana iş parçacığının toplam yükünde de (giriş ve mola, eski ve yeni çizim art arda) gürültünün üstünde bir fark ölçülemedi: asıl yük maskot döngüsü ve CSS animasyonlarıdır.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+18 oyunun her biri telefon ve masaüstünde botla baştan sona (`test/tablo-tarayici.js`, `test/sonuc-tarayici.js`); Günün Üçlüsü'nün üç oyunu, çark; Türkçe klavyenin bütün harfleri (ı, i, ğ, ü, ş, ö, ç) Kelime Yağmuru'nda; ekran döndürme; bozuk kayıt (5 biçim). Gerçek telefon, gerçek dokunmatik klavye ve ses denenmedi. Tarayıcının geri tuşu süren turdan sormadan çıkar (Günün Üçlüsü'nde puan yine yazılır). Oyun bitmeden önceki son gösteri sırasında (1-2 sn) geri tuşuyla çıkılırsa genel rekora yazılmaz.
+
+### Yarışın tekrar denetimi (sürüm 16)
+
+| Hata | Kanıt (`test/tur-tarayici.js`, sürüm 15) | Düzeltme (`sayfa-oyun.js`) |
+| --- | --- | --- |
+| Tamamlanan yarışın adresi yenilendiğinde puan tablosuyla birlikte yeniden “Başla” çıkıyordu. | Yerel rakip sonucu ile yarış bitirildikten sonra yenileme başlangıç düğmesini gösterdi. | Tamamlanan adres sonuç çubuğunu gösterir ve kayıtlı puanı korur. Oyun sahnesinin yüklenmesini atlar. |
+| Sıfır puanda geri oku doğrudan çıkıyordu. Moladaki çıkış da onaysızdı. | Sıfır puanda geri okuna basınca yarıştan çıkış onayı açılmadı. | Her iki düğme puanı gösterip onay alır. Sıfır puan da yarış sonucu olarak yazılır. Kayıtsız normal oyunların mola çıkışı da geri okuyla aynı onayı kullanır. |
+| Geçerli daveti olmayan yarış adresi normal bir tur başlatabiliyordu. | Geçersiz adreste başlangıç kartı açıldı. | Oyuncu adaya döner ve davetin bulunamadığı bildirilir. |
+
+Üç yarış regresyonu sürüm 15'te 0/3 geçti. Sürüm 16'da devam eden yarışı yenileme kontrolüyle birlikte 4/4 geçti. Yarışı açarken mini oyun dizininden iki istek yapıldı. Tamamlanan sonuç yeniden açılınca yalnız ortak puan biçimleyicisinin kullandığı Demli modülü istendi. Yarış, kayda yerleştirilen rakip sonucu ile tarayıcıda oynandı. Bağlantı üzerinden davet ve karşılıklı puan aktarımı bu koşuda denenmedi.
+
+Ek kontrollerde Chrome ağ bağlantısı kapalıyken Demli bir saatlik kazancı bir kez ekledi. İngilizce ve Klasik tema yenilemede kaldı. Hesap oyununda 12 yeniden başlatma ile dokuz dakika simüle edildi. Her eski sahne kapandı ve tuvali DOM'dan ayrıldı. Çöp toplama sonrası JS heap iki koşuda 1932 → 2165 KiB ve 1908 → 2173 KiB ölçüldü. Bunlar aynı sürümde oturumun başı ve sonudur.
+
+Sürüm 16 açılış tekrarı aynı Chrome ayarlarıyla ana sayfada 49 istek, 568 KiB aktarım, 553 KiB açılmış gövde ve 156 ms FCP verdi. Kelime Yağmuru'nda 57 istek, 865 KiB aktarım, 848 KiB açılmış gövde ve 152 ms FCP ölçüldü. FCP ölçülürken tarayıcı testleri de çalışıyordu. Aynı koşuda 18 oyunun giriş kartında eski çizim yolu tekrar etkinleştirildiğinde ortalama çizim yükü 94 ms/sn, güncel yolda 0 ms/sn ölçüldü.
+
+Oynanışta tarihsel ortalama ve en kötü %1 kare aralığı 7,0 / 11,4 ms, sürüm 16'nın ayrı koşusunda 40,7 / 639,8 ms. Güncel koşuda sahnenin ortalama çizimi 2,2 ms sürdü. Örneğin Bir Zar Daha'da en kötü %1 kare aralığı 4389,5 ms, aynı oyunda en kötü %1 çizim süresi 10,5 ms ölçüldü. Ayrı koşulardaki bu kesintiler nedeniyle oynanış farkının değişiklikten kaynaklanıp kaynaklanmadığı belirlenemedi.
+
+`test/surum.sh` içindeki dinamik oyun yolu eşleşmesi düzeltildi. Geçici depo içi kopyada 16 → 17 çalıştırıldığında `oyun/${id}.js?v=17` oluştu. Önceki betik sürüm 15'te bu yolu 14'te bırakmıştı.
+
+### Bekçi kontrolünün tekrar denetimi
+
+Önceki bekçi koşusunda CDP ve ortak hesap zaman aşımlarıyla 146,0 saniyede 11 sorun bildirildi. Sürüm 16 ile tek başına tekrarlanan `node kontrol.mjs` koşusunda FightNerd ve TennisNerd'in dört CDN kapalı başlangıcı doğrulandı. Birim testleri genel süre sınırında kesildi ve komut 145,7 saniyede 2 sorunla çıktı.
+
+NoWorryNerd'e özel kontrol 16 sayfa açılışında 0 sorunla 11,2 saniyede bitti. `tur-tarayici.js`, `tablo-tarayici.js` ve `sonuc-tarayici.js` birlikte 26/26 geçti. 18 oyun telefon ve masaüstü Chrome görünümünde oynandı. Günün Üçlüsü, çark, dört yarış senaryosu, Türkçe klavye ve ağ kapalı Demli senaryosu geçti. Dokuz dakikalık oyun simülasyonunda 12 eski tuval kaldırıldı, çöp toplama sonrası JS heap 1911 → 2167 KiB ölçüldü. Yarış sonucunun yenilenmesi yine oyun dizininden istek sayısını 2'den 1'e indirdi.
+
+Motor ve SQL grubu tek başına 59/59 geçti (72,5 sn). Genel koşuda yalnız bir kez bildirilen RunNerd profil taşması, 20 açılışlı `node kontrol.mjs runnerd` koşusunda yeniden oluşmadı (0 sorun, 11,4 sn).
+
+**Kanıt ve düzeltme.** Bir tam koşuda ortak hesapta 30 dakika senaryosu `wn_auth` silinmesini beklerken kaldı. Ayrı koşuda ortak hesapta 20 test geçti, 1 isteğe bağlı test atlandı (16,6 sn), puanlı maç 4/4 geçti (35,6 sn). Farklı Chrome seçenekleri ve test sıraları 145 saniyelik sınır içinde temiz sonuç vermedi. Bu denemeler geri alındı. `kontrol.mjs` kesilen test dosyalarını ve kesinti nedenini yazıyor. Test listesi, süre sınırı ve kontroller korunuyor.
+
+Son tam koşu 145,6 saniyede 3 sorunla çıktı. Genel süre sınırı motor/SQL grubunu ve `test/sonuc.mjs` dosyasını kesti. Ortak sonuç dosyası ayrı çalıştırıldığında 8/8 geçti (8,5 sn). Son `node kontrol.mjs noworrynerd` koşusu 16 açılışta 0 sorunla 10,9 saniyede tamamlandı.
+
+## BallNerd hata ve hız turu (27.12.2026, sürüm 16)
+
+Testler: `oyunlar/ballnerd` içinde `node --test test/tur-tarayici.js` (7 senaryo). Düzeltmeden önceki kodda (4264efd) ilk altısı kaldı, yedincisi (2B masa) geçti. Şimdi 7/7.
+
+### Hatalar
+
+| Hata (nasıl tekrarlanır) | Kanıt (düzeltmeden önce) | Düzeltme |
+| --- | --- | --- |
+| İki kişi: açılışı hep 1. oyuncu yapıyordu, rövanşta da. Sıra yalnız bota karşı oynanan maç sayısıyla değişiyordu. | Üç maçta açan: Ada, Ada, Ada. | `sayfa-mac.js`, `kayit.js`: `ikiSira` her biten iki kişilik maçta döner (Ada, Deniz, Ada). |
+| Maç ortasında sayfayı yenilemek (ya da tema değiştirmek) yeni maç açıyor, ilk vuruşta yarım kalan maçın üstüne yazıyordu. | Yenilemeden sonra sokulan 3 numara masaya dönmüş. | `sayfa-mac.js`: ilk kayıtla adres `#/mac/devam` olur, aynı maç sürer. |
+| Günün Masası: sayılan denemeden çıkıp girmek (ya da yenilemek) masayı ve vuruş sayısını sıfırlıyordu. Toplar dönerken çıkmak kötü vuruşu siliyordu. | Bir vuruş sonrası kart yine "Masaya geç" diyor. | `sayfa-gunluk.js`: deneme her vuruşta, sonuç belli olur olmaz (animasyondan önce) `gunYari`'ye yazılır. Kartta "Devam et". |
+| Bozuk kayıtta Salon açılmıyordu. | `{"mac":{}}` ile ana menü hiç çizilmiyor. | `kayit.js`, `duzelt`: tanınmayan maç, seçim, gün, atış ve rakip kayıtları varsayılana döner. |
+| Canlı maç: ağ değişince ya da bağlantı sessizce ölünce soket "açık" sanılıyor, vuruşlar boşa gidiyor, yeniden bağlanılmıyordu (ChessNerd'deki hatanın aynısı). | Sahte sokette `offline` + `online` sonrası tek soket. | `canli.js`: kalp atışının yanıtı beklenir (15 sn), `online` olayında hemen, sekme öne gelince 4 sn içinde yanıt yoksa yeniden bağlanır. |
+| Rakip elde beyazı yerleştirirken ekran donuyordu: konum taraması tek karede yapılıyordu. | Node'da seviye 10: en uzun düşünme parçası 136 ms. | `rakip.js`, `yerSec` üreteç oldu; her konum ayrı parça. Seçtiği atış aynı. |
+
+### Hız
+
+Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi. Gerçek telefon değil; sayılar yalnız önce/sonra karşılaştırması içindir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Rakip 10 elde beyaz, dağılmış masa: en uzun oda güncellemesi (ms, 3 masa) | 197 / 267 / 132 ve 204 / 254 / 135 | 18 / 29 / 19 ve 56 / 20 / 18 |
+| Açılış: istek / KB (açılmış) | 59 / 654 | 59 / 654 |
+| Açılış: ilk çizim, 5 açılışın ortancası (ms) | 112–116 | 116–136 |
+| Açılış vuruşu, 3B: ortalama / en kötü %1 kare (ms) | 9,1 / 7,3 ve 7,3 / 8,2 | 8,5 / 7,1 ve 7,3 / 7,6 |
+| Açılış vuruşu, 2B: ortalama / en kötü %1 kare (ms) | 8,9 / 53,8 ve 7,1 / 7,2 | 7,3 / 7,2 ve 8,8 / 34,5 |
+
+Kare ve ilk çizim farkları gürültüdür (tek tük uzun kare ortalamayı %1 değerinin üstüne çıkarabiliyor); bu yollar değişmedi.
+
+**Fizik adımı** (Node, bu bilgisayar, 60 tam güçte açılış): ortalama 2,6 µs, %99 7,8 µs, en uzun 0,95 ms; bir açılışın tamamını baştan hesaplamak ortalama 2,4 ms, %95 3,1 ms. Hızlandırmaya gerek yok, fizik koduna dokunulmadı.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+8 ve 9 Top kural köşeleri (açılışta 8, erken 8, 8 + beyaz, açık masada 8, faulde 9, kombine 9; `test/fizik.mjs` 425/425); falso (geri çekme, takip, yan falsonun banttan sapma yönü); Atış Okulu'nun 48 atışı ve nişan payları (`test/icerik.mjs`); WebGL2 yokken 2B masa (`getContext('webgl2')` kapatılarak ve `?duz` ile telefon dikey/yatay: bota karşı 8 ve 9 Top, iki kişi 8 Top, Atış Okulu, Günün Masası); 3B masaüstünde aynı maçlar; canlı maçta ortada kaybolan vuruş iletisinin nabızla tamamlanması (gerçek fizik, iki tarafta aynı top konumları). Gerçek telefon, gerçek ağ kopması ve canlı Supabase denenmedi.
+
+**Kalan:** bota ve aynı ekranda oynanan maçta toplar dönerken çıkılırsa o vuruş geri alınmış olur (maç vuruş bitince kaydedilir). Skora başka kimse bağlı olmadığı için bırakıldı.

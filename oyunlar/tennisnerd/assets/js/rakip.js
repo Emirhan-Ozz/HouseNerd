@@ -1,5 +1,5 @@
 // Rakip aklı: insanla aynı düğmelere basar (nereye, ne zaman, ne kadar güçlü). Kolay rakip geç görür, zamanı kaçırır, hep ortaya vurur.
-import { SAHA, kis, kar, rast, gauss, dusus, icerde } from './fizik.js?v=15'; import { gy } from './motor.js?v=15';
+import { SAHA, kis, kar, rast, gauss, dusus, icerde } from './fizik.js?v=16'; import { gy } from './motor.js?v=16';
 /** z: ustalık 0..1. huy: { saldir, file, aci, kisa, lob, kes } 0..1 */
 export class Beyin {
   constructor(m, i, { z = .5, huy = {}, tohum = 7 } = {}) { this.m = m; this.i = i; this.z = z; this.huy = { saldir: .5, file: .2, aci: .5, kisa: .1, lob: .1, kes: .25, ...huy }; this.r = rast(tohum * 31 + i); this.sonN = -1; this.k = null; m.beyin[i] = this; m.o[i].oto = true; }

@@ -1,7 +1,7 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=20';
-import { D } from './kayit.js?v=20';
-import { seker } from './sekerler.js?v=20';
+import { T } from './dil.js?v=21';
+import { D } from './kayit.js?v=21';
+import { seker } from './sekerler.js?v=21';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -56,5 +56,5 @@ export function damla(renk, tohum = 1, sinif = '') {
 export function arkaCiz(el, kat) {
   // ResizeObserver öğeyle birlikte toplanır. Bayram temasında arka plan gizlidir: boyu 0 olur, resim hiç yüklenmez.
   let i; const ciz = () => { if (!i?.complete || !el.clientWidth) return; const o = Math.min(1.5, devicePixelRatio || 1), W = Math.round(innerWidth * o), H = Math.round(innerHeight * o), c = document.createElement('canvas'), k = Math.max(W / 1200, H / 1000) * 1.03; c.width = W; c.height = H; const x = c.getContext('2d'); x.filter = `blur(${(2.2 * o).toFixed(1)}px)`; x.drawImage(i, (W - 1200 * k) / 2, (H - 1000 * k) / 2, 1200 * k, 1000 * k); el.replaceChildren(c); };
-  new ResizeObserver(() => { if (!el.clientWidth) return; if (i) return ciz(); i = new Image(); i.onload = ciz; i.src = `assets/img/kat/${kat}.svg?v=20`; }).observe(el);
+  new ResizeObserver(() => { if (!el.clientWidth) return; if (i) return ciz(); i = new Image(); i.onload = ciz; i.src = `assets/img/kat/${kat}.svg?v=21`; }).observe(el);
 }

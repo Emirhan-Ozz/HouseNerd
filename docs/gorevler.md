@@ -55,13 +55,13 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 
 - [x] NoWorryNerd'in 18 mini oyununa ölçü tanımı ekle (bölüm 7, oyunlar.js tablo alanı): gösterilecek ölçü, yön, birim, tavan ve en az süre motorun kurallarından hesaplansın; hn_oyun satırlarını bu listeden üreten betik ve ikisinin aynı olduğunu denetleyen test yaz. Her mini oyun bitince sonucu ortak geçmişe içeriğine uygun ayrıntıyla (kat, kelime, tur, tarif…) yazsın.
 - [x] NoWorryNerd'de her mini oyunun kendi sıralamasını göster: #/siralama içinde 18 oyun seçici, oyun sayfasının girişinde ve sonunda o oyunun ilk beşi ve kendi sıran, profilde oyun başına en iyi sonuç. Çay ve düğme gibi süren oyunlarda ara durum gönderilsin ama aynı değer tekrar tekrar gönderilmesin. 18 oyunun hepsi telefonda ve masaüstünde tek tek denensin.
-- [ ] NoWorryNerd hata ve hız turu (bölüm 8): 18 mini oyunun hepsi, Günün Üçlüsü, çark, yarış, Türkçe klavyeyle Kelime Yağmuru, çevrimdışı çay kazancı. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
+- [!] NoWorryNerd hata ve hız turu (bölüm 8): 18 mini oyunun hepsi, Günün Üçlüsü, çark, yarış, Türkçe klavyeyle Kelime Yağmuru, çevrimdışı çay kazancı. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## BallNerd
 
-- [ ] BallNerd maçlarını kaydet (bilgisayara karşı, aynı ekranda iki kişi, canlı; 8 Top ve 9 Top): kim yendi, iki tarafın soktuğu toplar sırasıyla, vuruş ve faul sayısı, maçın nasıl bittiği, süre. Canlı maç iki_taraf olarak bildirilsin. Yarım kalan maç bitince bir kez yazılsın. Test: kayıtlı bir maçın vuruş, faul ve top sayıları motorun olaylarıyla aynı.
-- [ ] BallNerd'de Maç geçmişi sayfasını yap (sıralama yok, yalnızca geçmiş): listede tarih, rakip, kazanan; tıklanınca iki tarafın soktuğu toplar top çizimleriyle, vuruş ve faul sayıları. Profilde ve arkadaşın "Maçlar" ekranında da aynı görünüm. Boş durum, 500 maçlık liste, telefon ve iki dil denensin. BallNerd menüsünde sıralama bağlantısı görünmesin.
-- [ ] BallNerd hata ve hız turu (bölüm 8): 8 ve 9 Top kural köşeleri, falso, iki kişi, canlı maçta kopma, Atış Okulu, WebGL2 yokken 2B masa, fizik adımının süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
+- [!] BallNerd maçlarını kaydet (bilgisayara karşı, aynı ekranda iki kişi, canlı; 8 Top ve 9 Top): kim yendi, iki tarafın soktuğu toplar sırasıyla, vuruş ve faul sayısı, maçın nasıl bittiği, süre. Canlı maç iki_taraf olarak bildirilsin. Yarım kalan maç bitince bir kez yazılsın. Test: kayıtlı bir maçın vuruş, faul ve top sayıları motorun olaylarıyla aynı.
+- [!] BallNerd'de Maç geçmişi sayfasını yap (sıralama yok, yalnızca geçmiş): listede tarih, rakip, kazanan; tıklanınca iki tarafın soktuğu toplar top çizimleriyle, vuruş ve faul sayıları. Profilde ve arkadaşın "Maçlar" ekranında da aynı görünüm. Boş durum, 500 maçlık liste, telefon ve iki dil denensin. BallNerd menüsünde sıralama bağlantısı görünmesin.
+- [x] BallNerd hata ve hız turu (bölüm 8): 8 ve 9 Top kural köşeleri, falso, iki kişi, canlı maçta kopma, Atış Okulu, WebGL2 yokken 2B masa, fizik adımının süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## RunNerd ve FastNerd
 

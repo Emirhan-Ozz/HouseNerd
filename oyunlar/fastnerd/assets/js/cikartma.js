@@ -1,5 +1,5 @@
 // Çıkartmalar: sürüşte ve garajda olan bitene bakıp deftere çıkartma yapıştırır.
-import { D, sakla, yildiz, gunSeri } from './kayit.js?v=14'; import { T } from './dil.js?v=14'; import { DUNYALAR } from './motor.js?v=14'; import { ARABA } from './araclar.js?v=14';
+import { D, sakla, yildiz, gunSeri } from './kayit.js?v=15'; import { T } from './dil.js?v=15'; import { DUNYALAR } from './motor.js?v=15'; import { ARABA } from './araclar.js?v=15';
 /** id → [ad, nasıl, koşul(m: motor, son: sürüş bitti mi)] ; m yoksa yalnız kayda bakılır */
 export const CIKARTMA = {
   ilk: [['Kontak', 'Ignition'], ['İlk sürüşünü bitir', 'Finish your first run'], (m, s) => s], bin: [['Bir Kilometre', 'One Kilometre'], ['Tek sürüşte 1.000 metre', '1,000 m in one run'], m => m?.metre >= 1000], ucbin: [['Uzun Yol', 'Long Haul'], ['Tek sürüşte 3.000 metre', '3,000 m in one run'], m => m?.metre >= 3000], yedibin: [['Yol Bitmez', 'Endless Road'], ['Tek sürüşte 7.000 metre', '7,000 m in one run'], m => m?.metre >= 7000], maraton: [['Maraton', 'Marathon'], ['Toplam 42.195 metre git', 'Drive 42,195 m in total'], m => D.ist.metre + (m?.metre || 0) >= 42195],

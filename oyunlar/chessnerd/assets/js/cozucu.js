@@ -1,9 +1,9 @@
 // Bir bulmacayı tahtada oynatan parça: rakibin hatasını gösterir, senin hamlelerini denetler, karşılığını oynar.
-import { Konum, uci } from './satranc.js?v=27';
-import { Tahta } from './tahta.js?v=27';
-import { hamleSesi, cal, titre } from './ses.js?v=27';
-import { bekle } from './parca.js?v=27';
-import { T } from './dil.js?v=27';
+import { Konum, uci } from './satranc.js?v=28';
+import { Tahta } from './tahta.js?v=28';
+import { hamleSesi, cal, titre } from './ses.js?v=28';
+import { bekle } from './parca.js?v=28';
+import { T } from './dil.js?v=28';
 export const KONU = { mat1: ['1 hamlede mat', 'Mate in 1'], mat2: ['2 hamlede mat', 'Mate in 2'], mat3: ['3 hamlede mat', 'Mate in 3'], mat4: ['4 hamlede mat', 'Mate in 4'], catal: ['Çatal', 'Fork'], feda: ['Feda', 'Sacrifice'], sessiz: ['Sessiz hamle', 'Quiet move'], terfi: ['Terfi', 'Promotion'], acarak: ['Açarak saldırı', 'Discovered attack'], asili: ['Boşta taş', 'Hanging piece'], bogma: ['Boğma mat', 'Smothered mate'], sonsira: ['Son sıra matı', 'Back rank mate'], acilis: ['Açılış', 'Opening'], ortaoyun: ['Oyun ortası', 'Middlegame'], oyunsonu: ['Oyun sonu', 'Endgame'] };
 export const konuAdi = k => T(...(KONU[k] || [k, k]));
 
