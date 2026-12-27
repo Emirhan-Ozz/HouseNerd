@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 27.12.2026: Oyun kuralları herkese açık. Sonucun tam satırı ve bilet yalnızca sahibine, maç katılan üyelere, ham maç bildirimi yalnızca gönderen üyeye görünür. Genel sıralama ve profil alanları okuma RPC'lerinden dönecek. Sonuç tabloları migration'ı mod satırı eklemez. Ölçü ve eşikler ilgili oyun görevlerinde motorun kurallarından çıkarılır.
+
 - 27.12.2026: İlerleme üst sınırı her üye ve oyun için 512 KiB (JSONB'nin metin biçimi). RPC'lerde `p_sahip` oturumla karşılaştırılır. Sürüm 0 ilk yazmadır. Aynı sürümün yerelde değişmesi çevrimdışı ilerleme sayılır. Farklı sürümde farklı ilerleme varsa seçim sorulur.
 - 27.12.2026: Eski `<oyun>-1` misafire aittir. İlk üye bir kopyayla başlar. Her üyenin adı, ilerlemesi ve sürümü `:uye:<id>` ekli anahtarda durur. Hesaptaki seçilirse eski yerel ilerleme `:yedek:<zaman>` ekiyle korunur. Dil, takma ad ve cihaz ayarları ortak kalır. ChessNerd bulmacaları ve canlı oda kimlikleri hesaba gönderilmez. Üye ilerlemesini silme onayı, bağlantı geldiğinde hesaba da yansıyacak sıfırlamayı belirtir.
 
@@ -120,3 +122,4 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 27.12.2026: Bölüm 3'teki "kitaplığın sekmeler arası kilidi" supabase-js 2.121'de artık varsayılan değil (istemci kilitsiz çalışır). WordNerd de kilit vermediği için biz de vermedik: iki sekme aynı anda yenilerse iki istek gider, oturumu sunucunun yenileme anahtarını yeniden kullanma süresi (Supabase'de varsayılan 10 sn) korur.
 - 27.12.2026: `hesap.js` oturumu yalnızca sunucu reddederse kapatır (401 ya da `err_session`). Üyeyken gelen 42501, WordNerd'den farklı olarak `yetki` hatasıdır: bizim SQL'deki bir yetki eksiği oyuncuyu iki siteden birden atmasın.
 - 27.12.2026: Codex ve Claude ikisi de limitteyken görevi Gemini 4 Neon yapar (high, `[zor]` görevde xhigh). Erişilebilen Gemini modelleri içinde kodlama ölçümünde en yükseği (AA Coding Agent Index: xhigh %58,8; Carbon high %55,5) ve denememizde Carbon'dan 2,5 kat hızlıydı. Yalnızca sandbox içinde ve bu klasörde çalışır; repo dışı dosya isteyen görevler Codex ve Claude'a kalır.
+- 27.12.2026: Maçı kuranın hesabı silinince rakibin maçı ve sonucu silinmez: `hn_mac.kuran` boşalır. Tarafı ve kurucusu kalmayan maç silinir.
