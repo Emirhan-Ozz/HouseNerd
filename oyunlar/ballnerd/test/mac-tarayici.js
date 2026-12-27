@@ -51,6 +51,8 @@ before(D.ac);
 after(D.kapat);
 
 const tikla = (a, q) => a.al(`document.querySelector(${JSON.stringify(q)}).click()`);
+// Dil düğmesi üst menüde değil, Ayarlar penceresinde.
+const dilDegis = async a => { await tikla(a, '#ayarBtn'); await tikla(a, 'dialog[open] [data-dil][aria-pressed="false"]'); };
 const metin = (a, q, y) => a.olana(`document.querySelector(${JSON.stringify(q)})?.textContent.includes(${JSON.stringify(y)})`);
 const telefon = { width: 320, height: 700, mobile: true };
 const gecmisOrnegi = {
@@ -103,14 +105,14 @@ test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde',
   await git(a, 'siralama');
   await a.olana(`location.hash === '#/gecmis'`);
   await metin(a, gecmisAlan, 'Burada henüz kayıtlı maç yok.');
-  await tikla(a, '.ek-dil');
+  await dilDegis(a);
   await metin(a, gecmisAlan, 'No saved matches here yet.');
   await git(a, 'profil');
   await metin(a, profilAlan, 'No saved matches here yet.');
   await arkadasAc();
   await metin(a, arkadasAlan, 'No saved matches together.');
   await arkadasKapat();
-  await tikla(a, '.ek-dil');
+  await dilDegis(a);
   await metin(a, profilAlan, 'Burada henüz kayıtlı maç yok.');
   // Profil açıkken yazılan kayıt ekranı yeniden çizmez: önce ayrıl, sonra dön.
   await git(a, '');
@@ -148,7 +150,7 @@ test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde',
   await tikla(a, '[data-mac-sayfa="-1"]');
   await metin(a, gecmisAlan, '19 / 20');
   assert.equal(await a.al(`document.querySelector('[data-mac-liste] time').dateTime`), siralanan[450]);
-  await tikla(a, '.ek-dil');
+  await dilDegis(a);
   await metin(a, '.mac-gecmis h1', 'Match history');
   await metin(a, gecmisAlan, 'Opponent: Deniz');
   await metin(a, gecmisAlan, 'Winner: Deniz');

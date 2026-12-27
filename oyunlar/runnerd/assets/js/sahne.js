@@ -16,7 +16,7 @@ export class Sahne {
   vitrin({ poz = 'selam', yer = [0, 0], yakin = 1, kitap = true } = {}) { if (this.mod !== 'vitrin' && this.mod !== 'dolap') { this.k = null; this.p = []; this.cekilen = []; this.vz = 6; this.dunyaKur(1, 0); this.kitapY.z = -3.2; } this.mod = 'vitrin'; this.poz = poz; this.yer = yer; this.yakin = yakin; this.kitapVar = kitap; this.dur = false; }
   /** Koşuyu başlatır; olaylar dinle(e) ile gelir */
   basla(ayar, dinle) { const devam = this.mod === 'vitrin'; this.k = new Kosu(ayar); this.dunyaKur(ayar.tohum, ayar.ilk || 0); this.mod = 'kosu'; this.dinle = dinle; this.giris = devam && !this.az ? 0 : 1; this.eski = { s: 0, x: 0, y: 0 }; this.bir = 0; this.p = []; this.cekilen = []; this.sersem = 0; this.dur = false; this.bitisT = 0; this.kamX = 0; this.kamY = 0; this.nefes = 0; this.semt = -1; this.kapanis = null; this.surucu = null; return this.k; }
-  girdi(is) { if (this.k && !this.dur && !this.k.bitti) this.k.girdi(is); }
+  girdi(is) { if (this.k && !this.dur && !this.k.bitti) this.k.bas(is); }
   canlan() { this.k.canlan(); this.bitisT = 0; this.sersem = 0; this.kapanis = null; this.eski = { s: this.k.s, x: this.k.x, y: this.k.y }; this.patlat(this.k.x, 1, this.k.s + 1, 18, 'konfeti'); }
 
   kare(t) {

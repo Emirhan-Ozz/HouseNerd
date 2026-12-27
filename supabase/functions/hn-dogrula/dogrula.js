@@ -1,5 +1,6 @@
 import { yenidenOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
 import { yenidenOyna as candyOyna, SURUM as CANDY_SURUM } from '../_shared/motor/candynerd/tekrar.js';
+import { yenidenOyna as kosuOyna, gunTohumu, SURUM as KOSU_SURUM } from '../_shared/motor/runnerd/tekrar.js';
 
 import { CORS, yanit, govdeOku } from '../_shared/istek.js';
 
@@ -37,7 +38,20 @@ export function candynerd({ mod, tohum, ayrinti, puan }, sonZaman = performance.
     : { puan: s.puan, ayrinti: { hamle: s.hamle, kombo: s.kombo } };
 }
 
-const motorlar = new Map([['blocknerd/sonsuz', blocknerd], ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd]]);
+// RunNerd: puan kalıcı çarpansız sayılır. Güç yükseltmeleri (0-4) istemcinin söylediğidir, kayıtta sınırlanır;
+// Günün Koşusu'nda hiç yoktur ve tohum biletin gününden gelir.
+export function runnerd({ mod, tohum, gun, ayrinti, puan }, sonZaman = performance.now() + 2 * TEKRAR_MS) {
+  if (ayrinti?.surum !== KOSU_SURUM || !Number.isSafeInteger(puan)) return null;
+  const gunluk = mod === 'gunluk';
+  if (gunluk && (!gun || ayrinti.kademe !== '00000')) return null;
+  const t = gunluk ? gunTohumu(gun) : tohum;
+  if (ayrinti.tohum !== t) return null;
+  const s = kosuOyna(t, ayrinti.kademe, ayrinti.adim, ayrinti.girdi, sonZaman);
+  if (!s || s.puan !== puan) return null;
+  return { puan, ayrinti: { metre: s.metre, sure_ms: s.sureMs } };
+}
+
+const motorlar = new Map([['runnerd/kosu', runnerd], ['runnerd/gunluk', runnerd], ['blocknerd/sonsuz', blocknerd], ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd]]);
 
 export function dogrulayici({ oturum, rpc }, istekMs = ISTEK_MS) {
   return async istek => {

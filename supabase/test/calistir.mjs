@@ -20,6 +20,10 @@ import { OYUNLAR as NOWORRY } from '../../oyunlar/noworrynerd/assets/js/oyunlar.
 import { satrancSunucusu, zaman, SURELER, ILK_HAMLE_MS, KATILIM_MS } from '../functions/hn-satranc/oyun.js';
 import { Konum, uci, alinan, nereden, P } from '../../oyunlar/chessnerd/assets/js/satranc.js';
 
+import { Kosu, Surucu, ADIM } from '../../oyunlar/runnerd/assets/js/motor.js';
+import { rng, karma } from '../../oyunlar/runnerd/assets/js/parkur.js';
+import * as kosu from '../../oyunlar/runnerd/assets/js/tekrar.js';
+
 const dizin = new URL('../migrations/', import.meta.url);
 // Taşınmış düzende taraf satırı hangi oyunun bölümüne gideceğini de söyler.
 const TENIS = BOLUM ? ", 'tennisnerd'" : '';
@@ -327,6 +331,150 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
   assert.deepEqual([r.toplam, r.ben.ad, r.ben.sira], [2, 'baskasi', 2]);
 });
 
+// Gerçek istemci motoru: rotayı izleyen sürücü, arada rastgele tuşlar, kalıcı çarpan ve yükseltmelerle.
+function kosuOyna(tohum, i, { kademe = i % 5, enCok = 120 * (20 + i * 4) } = {}) {
+  const kd = { miknatis: kademe, zipzip: (kademe + 1) % 5, cift: (kademe + 2) % 5, baret: kademe, marti: (kademe + 3) % 5 };
+  if (kademe === 0) for (const g in kd) kd[g] = 0;
+  const k = new Kosu({ tohum, kademe: kd, carpan: 1 + i }), surucu = new Surucu(k), r = rng(i + 99);
+  while (!k.bitti && k.n < enCok) {
+    surucu.adim();
+    if (r() < .001 * (i % 3)) k.bas(['sol', 'sag', 'zipla', 'kay'][Math.floor(r() * 4)]);
+    k.adim(ADIM);
+  }
+  return { puan: Math.floor(k.ham), carpanli: Math.floor(k.puan),
+    ayrinti: { surum: kosu.SURUM, tohum, kademe: kosu.kademeYaz(k.kademe), adim: k.n, girdi: kosu.girdiYaz(k.kayit, k.n), metre: Math.floor(k.s) } };
+}
+
+test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt reddedilir', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const kisiler = { uye: randomUUID(), diger: randomUUID() };
+  for (const [ad, id] of Object.entries(kisiler)) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [id, ad, 'user']);
+  }
+  const sql = async (s, p) => (await db.query(s, p)).rows[0]?.r;
+  const gir = async ad => {
+    await db.exec(ad === 'servis' ? 'set role service_role' : ad ? 'set role authenticated' : 'reset role');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [kisiler[ad] ?? '']);
+  };
+  const edge = dogrulayici({
+    oturum: async baslik => ({ id: kisiler[baslik.slice(7)] }),
+    rpc: async (ad, p) => {
+      await gir('servis');
+      return ad === 'hn_tekrar_oku' ? sql('select public.hn_tekrar_oku($1,$2) r', [p.p_sahip, p.p_bilet])
+        : sql('select public.hn_tekrar_kesinlestir($1,$2,$3,$4) r', [p.p_sahip, p.p_bilet, p.p_puan, p.p_ayrinti ? JSON.stringify(p.p_ayrinti) : null]);
+    },
+  });
+  const temizSayac = async () => { await gir(); await db.exec('delete from private.attempts'); };
+  const basla = async mod => {
+    await temizSayac(); await gir('uye');
+    const b = await sql("select public.hn_basla('runnerd',$1,$2) r", [mod, kisiler.uye]);
+    assert.equal(b.ok, true);
+    return b;
+  };
+  // Koşu gerçek zamanda oynanmış sayılsın diye bilet geçmişe alınır.
+  const gonder = async (b, puan, ayrinti, bekleme = 3600) => {
+    await gir();
+    await db.query("update public.hn_bilet set baslangic = baslangic - make_interval(secs => $2) where id = $1", [b.bilet, bekleme]);
+    await gir('uye');
+    const y = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, puan, JSON.stringify(ayrinti)]);
+    assert.equal(y.ok, true, JSON.stringify(y));
+    return (await (await edge(edgeBilet(b.bilet))).json()).durum;
+  };
+
+  const sureler = [];
+  let tekrarli, enYuksek = 0;
+  for (let i = 0; i < 20; i++) {
+    const b = await basla('kosu');
+    const o = kosuOyna(b.tohum, i);
+    assert.ok(o.ayrinti.girdi.length > 0);
+    if (i > 0) assert.ok(o.carpanli > o.puan, 'kalıcı çarpan sıralama puanında yok');
+    const once = performance.now();
+    const s = kosu.yenidenOyna(b.tohum, o.ayrinti.kademe, o.ayrinti.adim, o.ayrinti.girdi);
+    sureler.push(performance.now() - once);
+    assert.deepEqual([s.puan, s.metre], [o.puan, o.ayrinti.metre]);
+    assert.equal(await gonder(b, o.puan, o.ayrinti), 'onayli', 'koşu ' + i);
+    enYuksek = Math.max(enYuksek, o.puan);
+    tekrarli = o;
+  }
+  t.diagnostic(`20 koşu, en uzun yeniden oynatma ${Math.max(...sureler).toFixed(0)} ms`);
+
+  // 30 dakikalık tavan bile Edge süre sınırına sığmalı.
+  const uzun = kosuOyna(7, 3, { enCok: 120 * 300 });
+  let once = performance.now();
+  assert.ok(kosu.yenidenOyna(7, uzun.ayrinti.kademe, uzun.ayrinti.adim, uzun.ayrinti.girdi));
+  t.diagnostic(`${(uzun.ayrinti.adim / 120).toFixed(0)} sn'lik koşu ${(performance.now() - once).toFixed(0)} ms'de oynatıldı`);
+
+  const degisiklikler = {
+    puan: o => ({ puan: o.puan + 1 }),
+    tohum: o => ({ ayrinti: { tohum: (o.ayrinti.tohum + 1) >>> 0 } }),
+    adim: o => ({ ayrinti: { adim: o.ayrinti.adim - 120 } }),
+    girdi: o => ({ ayrinti: { girdi: '' } }),
+    bozukGirdi: o => ({ ayrinti: { girdi: o.ayrinti.girdi + 'X' } }),
+    fazlaKademe: () => ({ ayrinti: { kademe: '55555' } }),
+    baskaKademe: o => ({ ayrinti: { kademe: o.ayrinti.kademe === '00000' ? '44444' : '00000' } }),
+    surum: () => ({ ayrinti: { surum: 0 } }),
+    carpanli: o => ({ puan: o.carpanli }),
+  };
+  for (const [ad, degistir] of Object.entries(degisiklikler)) {
+    let b, o, d, a;
+    // Güç alınmayan koşuda kademe sonucu değiştirmez; değiştirdiği bir koşu denenir.
+    do {
+      b = await basla('kosu');
+      o = kosuOyna(b.tohum, 9);
+      d = degistir(o);
+      a = { ...o.ayrinti, ...d.ayrinti };
+    } while (ad === 'baskaKademe' && kosu.yenidenOyna(b.tohum, a.kademe, a.adim, a.girdi)?.puan === o.puan);
+    assert.equal(await gonder(b, d.puan ?? o.puan, { ...o.ayrinti, ...d.ayrinti }), 'reddedildi', ad);
+  }
+  // Başka biletin kaydı kopyalanamaz; bilet alınır alınmaz gönderilen uzun koşu da geçmez.
+  let b = await basla('kosu');
+  assert.equal(await gonder(b, tekrarli.puan, tekrarli.ayrinti), 'reddedildi');
+  b = await basla('kosu');
+  let o = kosuOyna(b.tohum, 9);
+  assert.equal(await gonder(b, o.puan, o.ayrinti, 0), 'reddedildi', 'süreden hızlı');
+
+  // Günün Koşusu: tohum biletin gününden, yükseltme yok, günde ilk üç bilet.
+  await gir();
+  const gun = await sql("select to_char(now() at time zone 'Europe/Istanbul', 'YYYY-MM-DD') r");
+  const tohum = kosu.gunTohumu(gun);
+  assert.equal(tohum, karma('runnerd-gun-' + gun));
+  const sonuclar = [];
+  for (let i = 0; i < 4; i++) {
+    b = await basla('gunluk');
+    o = kosuOyna(tohum, i, { kademe: 0, enCok: 1200 });
+    await gir('uye');
+    const y = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, o.puan, JSON.stringify(o.ayrinti)]);
+    assert.equal(y.ok, true);
+    await gir();
+    await db.query('update public.hn_sonuc set sure_ms = 3600000 where bilet = $1', [b.bilet]);
+    sonuclar.push((await (await edge(edgeBilet(b.bilet))).json()).durum);
+  }
+  assert.deepEqual(sonuclar, ['onayli', 'onayli', 'onayli', 'reddedildi']);
+  await gir();
+  await db.exec('delete from public.hn_bilet where mod = \'gunluk\' and id not in (select bilet from public.hn_sonuc where bilet is not null)');
+  await db.query("delete from public.hn_sonuc where mod = 'gunluk'");
+  await db.query("delete from public.hn_bilet where mod = 'gunluk'");
+  for (const [ad, kademe, baskaTohum] of [['yükseltmeli', 2, false], ['serbest tohumlu', 0, true]]) {
+    b = await basla('gunluk');
+    o = kosuOyna(baskaTohum ? b.tohum : tohum, 5, { kademe, enCok: 1200 });
+    assert.equal(await gonder(b, o.puan, o.ayrinti, 60), 'reddedildi', ad);
+  }
+
+  await gir('diger');
+  const s = await sql("select public.hn_siralama('runnerd','kosu') r");
+  assert.equal(s.satirlar[0].puan, enYuksek);
+  assert.ok(s.satirlar[0].ayrinti.metre > 0);
+  const en = await sql("select public.hn_runnerd_en_iyi('UYE') r");
+  const kosular = en.satirlar.filter(x => x.mod === 'kosu');
+  assert.equal(kosular.length, 5);
+  assert.equal(kosular[0].puan, enYuksek);
+  assert.ok(kosular.every((x, i) => !i || x.puan <= kosular[i - 1].puan));
+});
+
 test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t => {
   const db = new PGlite();
   t.after(() => db.close());
@@ -512,7 +660,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
         }
       }
       assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'candynerd', 'candynerd',
-        'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+        'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });

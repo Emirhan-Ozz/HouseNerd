@@ -2,6 +2,12 @@
 
 ## Şu anki durum
 
+**BEKLEMEDE: Deniz planı Max'e geçirince devam edilecek (27.12.2026 akşamı)** Deniz haftalık limiti saklamak istedi; bekçi ve Claude durduruldu. Deniz "devam" demeden bekçi başlatılmaz.
+  - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
+  - Canlı sunucuda kurulu değil, kurmak için Deniz'e sorulur: `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula`nın yeni sürümü. O zamana kadar BallNerd canlı maçları yalnız tarayıcıda kalır, RunNerd sıralaması "henüz açılmadı" der. İkisi taşımadan ÖNCE yazıldı, canlıda SONRA çalışacak; bu sırayı önce kopyada dene (`supabase/tasima/kopya.mjs`).
+  - Sırada `docs/gorevler.md`'deki 15 açık görev (RunNerd hata turundan başlar). Başlamadan gece dalını `main`e eşitle, yoksa aynı `?v=` çakışmaları yeniden çıkar; menü ve dil düğmesi değiştiği için eski testler de buradakiyle gelmeli. Bekçi: `C:\GitHub\ekip\gece.cmd C:\GitHub\HouseNerd --bitis yok --tur 200 --push`.
+  - Aynı anda üç tarayıcılı test koşunca `test/hesap-ekran.mjs` süre aşımına düşebiliyor; tek başına 22/22.
+
 **NerdHouse veritabanı ayrıldı, CANLIDA (27.12.2026 16:40)** Deniz'in onayıyla Emirhan'ın Supabase projesinde (WordNerdRevolution) taşıma çalıştırıldı. Hesaplar `nerdhouse`, WordNerd verisi `wordnerd`, dokuz oyunun verisi kendi şemasında (`<oyun>.kural/bilet/mac/mac_taraf/sonuc/kayit`, satranç ek tabloları `chessnerd.hn_*`); hepsi üyeye `nerdhouse.profiles` numarasıyla bağlı. Aynı proje içinde ayrı bölümler, ayrı proje değil. Sitelerin çağırdığı işlevlerin adı ve yanıtı değişmedi.
   - Canlıda bakıldı: bütün dolu tabloların satır parmak izi taşımadan hemen önceki yedekle aynı (22 hesap dahil), işlev, yetki, kısıt, indeks ve satır kuralı kopyadakiyle aynı. 19 üye gözüyle okuma ile not, takip ve oyun başlatma, geri alınan tek bir işlemde denendi; iz kalmadı. Misafir olarak portal, WordNerd ve dört sıralama açıldı, hata kaydı yok.
   - Denenmedi: gerçek bir üye girişi ve iki kişilik canlı düello (anlık kanal). Düellonun SQL'i kopyada kurma, katılma, tahmin, çekilme olarak iki düzende aynı.
@@ -14,6 +20,10 @@
 **Dikkat** Gece dalı (`gece/hesap-ve-liderlik`) birleştirilirken eski ad ve eski cümleler geri gelmesin; sürüm numaraları yeniden eşitlensin.
 
 **İkinci yayın (27.12.2026)** On sitenin yeni menüsü ve NoWorryNerd sıralaması `main`e alındı (geri dönüş noktası `86e7c7a`). Emirhan SQL dosyalarını ve `hn-dogrula`, `hn-satranc` fonksiyonlarını kurdu, WordNerd'in giriş penceresi de yayında. Gece dalının `ab1a767` ve `55d5672` commit'leri kontrolden geçmediği için alınmadı; bekçi listenin kalanını sürdürüyor. Birleştirirken `?v=` sayıları her oyunda tek değere çekilir.
+
+**RunNerd sıralaması (27.12.2026)** Görev tamam, RunNerd sürümü 13. Serbest koşu ve Günün Koşusu girdi kaydıyla tutuluyor (`assets/js/tekrar.js`), `hn-dogrula` aynı `motor.js` ile yeniden oynatıp puanı kendisi hesaplıyor. Kalıcı çarpan sıralama puanında yok, güç yükseltmeleri 0-4 ile sınırlı (karar `docs/plan.md` günlüğünde). Sonuç ekranında sıralama puanı ve sıran, sıralamada metre ve dönem seçimi, profilde "En iyi koşular". Migration `20261227041300_hn_runnerd.sql`; canlı adımı `docs/emirhan.md` 16.
+
+**Kontrol ve dikkat** `node supabase/test/calistir.mjs` 25/25 (20 koşu aynı puan, değiştirilmiş kayıt reddi, süreden hızlı gönderim, günlük üç hak). `node kontrol.mjs` 31 dosya, 174 sayfa, 0 sorun (211 sn). `oyunlar/runnerd/test/siralama-tarayici.js` 2/2 (kontrole dahil değil, elle: `node --test`). `motor.js` / `parkur.js` / `tekrar.js` değişince `node supabase/motor-kopyala.mjs`. Canlı Supabase, gerçek telefon, Firefox ve Safari denenmedi. FastNerd görevi aynı yolu izleyebilir (`hn_tekrar_oku` artık `gun` de döndürüyor; `hn_tekrar_kesinlestir` yenilenecekse 041300 sürümünden kopyalanmalı).
 
 **BallNerd hata ve hız turu (27.12.2026, sürüm 16)** Görev tamam. Düzeltilen altı hata: iki kişide açılış sırası, yenileme ya da tema değişince maçın sıfırlanması, Günün Masası denemesinin baştan alınabilmesi, bozuk kayıtta Salon'un açılmaması, canlı maçta ölü soket, rakip elde beyazı koyarken donma (132–267 ms → 18–56 ms). Ayrıntı ve ölçümler `docs/hatalar.md`. `test/tur-tarayici.js` 7/7, `mac-tarayici.js` 9/9, `node kontrol.mjs` 0 sorun (213 sn). Dikkat: `onHesap().l` toplarında `m` yok, `kopya()` ile kopyalanmaz; `D`'ye yeni alan eklenirse `kayit.js` içindeki `duzelt`'e de bak. Gerçek telefon ve canlı Supabase denenmedi.
 

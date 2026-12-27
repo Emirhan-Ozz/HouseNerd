@@ -27,6 +27,8 @@ async function basla(a) { await a.al('WN.oyunT.basla()'); await a.olana(`WN.oyun
 // Kayıt 120 ms gecikmeyle yazılır (ortak/js/bulut.js).
 const kayit = async (a, ifade) => { await bekle(300); return a.al(`JSON.parse(localStorage.getItem('noworrynerd-1')).${ifade}`); };
 const tikla = (a, q) => a.al(`document.querySelector(${JSON.stringify(q)}).click()`);
+// Dil düğmesi üst menüde değil, Ayarlar penceresinde.
+const dilDegis = async a => { await tikla(a, '#ayarBtn'); await tikla(a, 'dialog[open] [data-dil][aria-pressed="false"]'); };
 /** Oyunu elle ilerletip botla oynatır. */
 const botla = (a, sn) => a.al(`(async () => { const s = WN.oyunT.s; for (let n = 0; n < ${sn} * 60 && !s.bittiMi; n++) { s.adim(1 / 60); s.oyun.bot(); if (n % 30 === 0) await new Promise(r => setTimeout(r)); } return s.puan; })()`);
 const CAY = { kalici: { cay: { c: 0, t: 100, u: [0, 5, 0, 0, 0, 0, 0, 0], el: 0 } } };
@@ -200,9 +202,10 @@ describe('NoWorryNerd hata turu', () => {
 
   test('dil ve tema yenilemede kalır, oyun ayara uyum sağlar', async t => {
     const a = await ac(t);
-    await tikla(a, '.ek-dil');
-    await a.olana(`document.documentElement.lang === 'en' && !!document.querySelector('.ek-tema-d')`);
-    await tikla(a, '.ek-tema-d');
+    await dilDegis(a);
+    await a.olana(`document.documentElement.lang === 'en' && !document.querySelector('dialog[open]')`);
+    await tikla(a, '#ayarBtn');
+    await tikla(a, 'dialog[open] .ek-tema-d');
     await tikla(a, '.ek-menu [data-tema="classic"]');
     await a.olana(`document.documentElement.dataset.theme === 'classic'`);
     await a.yenile();

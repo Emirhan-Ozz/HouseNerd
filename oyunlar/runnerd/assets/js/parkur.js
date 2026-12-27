@@ -4,11 +4,14 @@ export const SERIT = 2.3, X = i => (i - 1) * SERIT, CATI = 2.65;
 /** Tohumlu rastgele (mulberry32) */
 export const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const karma = yazi => { let h = 2166136261; for (const c of String(yazi)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+/** e^x (x ≤ 0), yalnız dört işlemle: Math.exp'in son basamağı tarayıcıdan tarayıcıya değişebilir,
+ *  sunucu ise koşuyu aynı sayılarla yeniden oynatmak zorundadır */
+export const us = x => { const n = Math.floor(x / Math.LN2), r = x - n * Math.LN2; let terim = 1, t = 1; for (let i = 1; i < 18; i++) { terim *= r / i; t += terim; } for (let i = 0; i > n; i--) t /= 2; return t; };
 /** Hız yalnızca gidilen yola bağlıdır; böylece aynı parkur herkese aynı hızda gelir (m/sn) */
-export const hiz = s => 11.5 + 13.5 * (1 - Math.exp(-Math.max(0, s) / 2600));
-export const zorluk = s => 1 - Math.exp(-Math.max(0, s) / 2000);
+export const hiz = s => 11.5 + 13.5 * (1 - us(-Math.max(0, s) / 2600));
+export const zorluk = s => 1 - us(-Math.max(0, s) / 2000);
 /** Zıplama: tepe 1,95 m, havada 0,66 sn */
-export const ZIP = { tepe: 1.95, sure: .66 }, YER = 8 * ZIP.tepe / ZIP.sure ** 2, V0 = 4 * ZIP.tepe / ZIP.sure, KAYMA = .62;
+export const ZIP = { tepe: 1.95, sure: .66 }, YER = 8 * ZIP.tepe / (ZIP.sure * ZIP.sure), V0 = 4 * ZIP.tepe / ZIP.sure, KAYMA = .62;
 
 /** en: yarı genişlik   y0-y1: kapladığı yükseklik   boy: ileri doğru uzunluk   gec: nasıl geçilir   ust: tepesinde koşulur */
 export const TUR = {

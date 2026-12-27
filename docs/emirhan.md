@@ -23,10 +23,13 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 13. `supabase/migrations/20261227041000_hn_candynerd.sql` dosyasını uygula. CandyNerd'in `bolum` ve `telas` mod satırlarını, bölümlerin sırayla sayılması şartını (`hn_tekrar_kesinlestir` yenilenir) ve `hn_candy_siralama`, `hn_candy_bolumler` işlevlerini ekler. Ardından `hn-dogrula` fonksiyonunu **yeniden yayınla** (7. adımdaki komut); yayınlanmazsa CandyNerd sonuçları "doğrulama bekliyor" kalır. 6. adımın dosyası sonradan yeniden çalıştırılırsa bu dosyayı da yeniden çalıştır.
 14. `supabase/migrations/20261227041100_hn_noworrynerd.sql` dosyasını uygula (6. adımın dosyalarından sonra). NoWorryNerd'in 18 `hn_oyun` satırını ve zar sıralamasının `hn_noworry_zar` işlevini ekler. Uygulanmadan sıralama "henüz açılmadı" der, sonuçlar tarayıcıda durur. Edge Function gerekmez.
 15. `supabase/migrations/20261227041200_hn_ballnerd.sql` dosyasını uygula. Canlı 8 Top ve 9 Top için `iki_taraf` modlarını ekler. Maç geçmişi uygulamadan önce de tarayıcıda çalışır. Canlıda iki farklı üyeyle 8 Top ve 9 Top bitir. Aynı maçın iki tarafında da kazanan, top sırası ve sayılar eşleşmeli, `hn_mac.durum` `onayli` olmalı.
+16. `supabase/migrations/20261227041300_hn_runnerd.sql` dosyasını uygula (13. adımdan sonra). RunNerd'in `kosu` ve `gunluk` mod satırlarını ve `hn_runnerd_en_iyi` işlevini ekler; `hn_tekrar_oku` ile `hn_tekrar_kesinlestir` yenilenir (13. adımın dosyası sonradan yeniden çalıştırılırsa bunu da yeniden çalıştır). Ardından `node supabase/motor-kopyala.mjs --kontrol` geçince `hn-dogrula` fonksiyonunu **yeniden yayınla** (7. adımdaki komut); yayınlanmazsa RunNerd koşuları "doğrulama bekliyor" kalır.
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
 ## Canlıda denenecekler
+
+- RunNerd: üye olarak bir serbest koşu ve bir Günün Koşusu bitir. Sonuç ekranında sıran, sıralamada puan ve metre, profilde "En iyi koşular" görünmeli. Telefonla ve bilgisayarla ayrı ayrı dene: farklı tarayıcı motorunda da "kabul edilmedi" çıkmamalı. Fonksiyon günlüğünde hata olmamalı.
 
 - CandyNerd: üye olarak 1. ve 2. bölümü geç, bir Telaş turu oyna. Sıralamada "Bölüm 2" ve toplam yıldız, Telaş sekmesinde puan görünmeli. Fonksiyon günlüğünde hata olmamalı. Başka tarayıcıdan adına tıklayınca bölüm listesi açılmalı.
 
