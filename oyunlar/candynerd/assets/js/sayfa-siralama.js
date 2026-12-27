@@ -1,6 +1,6 @@
 // Kimin kaçıncı bölümde olduğu ve Telaş puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=15';
-import { bolumListesi } from './bolum-listesi.js?v=15';
+import { T } from './dil.js?v=16';
+import { bolumListesi } from './bolum-listesi.js?v=16';
 const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'], donemsiz: true,
   not: ['Bölümler sırayla sayılır: 1. bölümden başlar, sonraki bölüm bir öncekini burada geçtiysen eklenir.', 'Levels count in order: it starts at level 1, and the next one counts once you have passed the one before.'] },
 { id: 'telas', ad: ['Telaş', 'Rush'] }];
@@ -14,8 +14,8 @@ const cagri = (s, sayfa, boyut) => s.mod === 'bolum'
   ? ['hn_candy_siralama', { p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]
   : ['hn_siralama', { p_oyun: 'candynerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=21')
-    : await import('../../../ortak/js/siralama.js?v=21');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=22')
+    : await import('../../../ortak/js/siralama.js?v=22');
   if (!ic.isConnected) return;
   const kapat = await ac(ic, { ...k, oyun: 'candynerd', T, modlar, yaz, cagri });
   return k.sayfa === 'profil' ? bolumleriGoster(ic, k.yol, kapat) : kapat;
@@ -23,7 +23,7 @@ export default async (ic, k) => {
 
 // Kendi profilinde bu cihazdaki (üyede hesap kopyasındaki) kayıtlar; başkasınınkinde sunucunun doğruladıkları.
 async function bolumleriGoster(ic, yol, kapat) {
-  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=21');
+  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=22');
   const profil = ic.querySelector('.hn-profil');
   if (!profil) return kapat;
   const alan = document.createElement('section');

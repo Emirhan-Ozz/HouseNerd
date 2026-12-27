@@ -1,5 +1,5 @@
 // Efektler: yerdeki tehlike işaretleri, parçacıklar, kılıç izleri, ışınlar ve üst katmandaki çizgi roman sözleri.
-import * as U from 'three'; import { ORTAK } from './malzeme.js?v=11';
+import * as U from 'three'; import { ORTAK } from './malzeme.js?v=12';
 const TAU = Math.PI * 2, kareGeo = () => { const g = new U.InstancedBufferGeometry(); g.index = new U.BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1); g.setAttribute('position', new U.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); return g; };
 const nit = (g, ad, n, b) => { const a = new U.InstancedBufferAttribute(new Float32Array(n * b), b); a.setUsage(U.DynamicDrawUsage); g.setAttribute(ad, a); return a; };
 /* ---------- yer işaretleri ---------- */

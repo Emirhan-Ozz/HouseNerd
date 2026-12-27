@@ -1,7 +1,7 @@
 // Her mini oyunun kendi sıralaması. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=13';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=13';
-import { kisalt } from './oyun/cay.js?v=13';
+import { T } from './dil.js?v=14';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=14';
+import { kisalt } from './oyun/cay.js?v=14';
 const modlar = OYUNLAR.map(o => ({ id: o.id, ad: o.ad, yon: o.tablo.yon, ozet: o.id === 'zar' }));
 // Sonuç ayrıntısındaki sayılar, satırın altında bu sırayla yazılır.
 const EK = [['kat', 'kat', 'floors'], ['kelime', 'kelime', 'words'], ['tur', 'tur', 'rounds'], ['toplam_galibiyet', 'galibiyet', 'wins'],
@@ -18,7 +18,7 @@ const cagri = (s, sayfa, boyut) => (s.mod === 'zar'
   ? ['hn_noworry_zar', { p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]
   : ['hn_siralama', { p_oyun: 'noworrynerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]);
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=21')
-    : await import('../../../ortak/js/siralama.js?v=21');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=22')
+    : await import('../../../ortak/js/siralama.js?v=22');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar, yaz, cagri });
 };

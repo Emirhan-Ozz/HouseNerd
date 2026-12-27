@@ -1,6 +1,6 @@
 // Yok mu Bir İndirim?: beş tezgâh, beş huy. Satıcının dip fiyatı gizli, sabrı görünür.
-import { ESYA, parcaSvg, esyaSvg, C, E, R } from '../esya.js?v=13';
-import { esc } from '../parca.js?v=13';
+import { ESYA, parcaSvg, esyaSvg, C, E, R } from '../esya.js?v=14';
+import { esc } from '../parca.js?v=14';
 const L = '#14304a';
 const SATICI = [
   { ad: ['Rüstem Reis', 'Captain Rüstem'], huy: ['İnatçıdır ama övgüye dayanamaz.', 'Stubborn, but melts at a compliment.'], sabir: 5, iner: .55, ov: .16, kus: -.02, git: .04, ten: '#e8a878', yaka: '#2b5a8a', sac: '#8a93a6', sapka: 'reis', biyik: 1, sinir: .5 },

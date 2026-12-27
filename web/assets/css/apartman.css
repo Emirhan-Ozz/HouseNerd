@@ -238,3 +238,15 @@ footer p + p { margin-top: 8px; }
     .dugme, .gunes, .balon, .selamlama, .goz, .oda .ortu { transition: none; }
 }
 @media (max-width: 360px) { .kapi { max-width: calc(100% - 24px); } }
+
+/* ---------- kapının zil paneli ---------- */
+.kapi { padding: 11px 15px; border-radius: 17px; --vida: radial-gradient(circle, #7d5512 0 1.900px, #f7dd97 2.200px 2.800px, transparent 3.100px); background: var(--vida) 5px 5px / 7px 7px no-repeat, var(--vida) calc(100% - 5px) 5px / 7px 7px no-repeat, var(--vida) 5px calc(100% - 5px) / 7px 7px no-repeat, var(--vida) calc(100% - 5px) calc(100% - 5px) / 7px 7px no-repeat, linear-gradient(155deg, #ffe7a6, #e8b64b 45%, #c98d2b); box-shadow: inset 0 0 0 2px #a87322, 0 5px 0 #8a5a16, 0 12px 22px rgba(40, 15, 30, .3); }
+.gok .kapi > button { border-radius: 9px; background: #fffaf0; color: #3a1420; box-shadow: inset 0 0 0 2px #a87322, inset 0 3px 5px rgba(80, 40, 0, .22); }
+.gok .kapi > button:hover { transform: none; background: #fff; box-shadow: inset 0 0 0 2px #a87322, 0 0 0 3px rgba(255, 250, 240, .75); } .gok .kapi > button:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px #a87322, inset 0 4px 7px rgba(80, 40, 0, .4); }
+.kapi > button svg.posta { width: 38px; height: 34px; stroke-width: initial; } .kapi .bayrak { transform-box: fill-box; transform-origin: 20% 100%; transform: rotate(80deg); transition: transform .35s var(--yay); } .kapi > button:is(:hover, :has(.ek-rozet:not([hidden]))) .bayrak { transform: none; }
+/* zil düğmesi */
+.gok .kapi .ek-harf { width: 31px; height: 31px; color: #fff; background: radial-gradient(circle at 26% 16%, rgba(255, 255, 255, .75) 0 5%, transparent 15%), #b3262f; box-shadow: 0 0 0 3px #e9c469, 0 0 0 4.500px #8a5a16, inset 0 -3px 4px rgba(70, 0, 10, .4); margin: 0 4px 0 3px; } .gok .kapi > .hesap:hover .ek-harf { scale: .92; }
+@media (max-width: 1120px) { .kapi { padding: 9px 12px; } .gok .kapi > button { padding: 5px 11px 5px 8px; } .kapi > button svg.posta { width: 33px; height: 30px; } .gok .kapi .ek-harf { width: 26px; height: 26px; } }
+@media (max-width: 400px) { .kapi { max-width: calc(100% - 92px); } .kapi > .arkadaslar span:not(.ek-rozet) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kapi .bayrak { transition: none; } }
+@media (max-width: 700px) { .kapi { top: 10px; padding: 6px 10px; } .gok .kapi > button { min-height: 44px; } .gok .kapi > .arkadaslar { min-width: 48px; justify-content: center; } }

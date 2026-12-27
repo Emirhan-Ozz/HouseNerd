@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=21';
-import { rastKod, kodMu } from './hat.js?v=21';
-import { ikon } from './ikon.js?v=21';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=22';
+import { rastKod, kodMu } from './hat.js?v=22';
+import { ikon } from './ikon.js?v=22';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -47,7 +47,7 @@ function macPencere(f) {
     if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     p.kapat(); pen?.kapat();
   });
-  import('./profil.js?v=21').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+  import('./profil.js?v=22').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
     alan.removeAttribute('aria-busy');
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });
@@ -122,7 +122,8 @@ function olay(ne, v) {
 }
 let kaydirma = 0;
 export function rozet() { const n = acikSayi(); for (const b of document.querySelectorAll('.ek-ark-d')) { const r = $('.ek-rozet', b); r.hidden = !n; r.textContent = n; b.setAttribute('aria-label', n ? T(`Arkadaşlar, ${n} çevrimiçi`, `Friends, ${n} online`) : T('Arkadaşlar', 'Friends')); b.title = T('Arkadaşlar', 'Friends'); } }
-export const arkadasDugmesi = (sinif = 'ek-d') => `<button type="button" class="${sinif} ek-ark-d">${ikon('users', 21)}<span class="ek-rozet" hidden></span></button>`;
+const IKI = '<svg class="ek-iki" viewBox="0 0 38 28" width="33" height="25" aria-hidden="true"><g transform="rotate(8 27 13)"><rect x="17" y="3" width="19" height="19" rx="6.500" fill="#f2a33c"/><path d="M17 15h19v.500a6.500 6.500 0 0 1-6.500 6.500h-6a6.500 6.500 0 0 1-6.500-6.500z" fill="#d07d18"/><g fill="#fff" stroke="#1d2433" stroke-width="1.700"><circle cx="23.300" cy="11.500" r="3.300"/><circle cx="30.700" cy="11.500" r="3.300"/></g><circle cx="23.800" cy="11.700" r="1.300" fill="#1d2433"/><circle cx="30.200" cy="11.700" r="1.300" fill="#1d2433"/></g><g transform="rotate(-7 12 15)"><rect x="2" y="5" width="21" height="21" rx="7" fill="#6cc06f"/><path d="M2 18h21v1a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7z" fill="#3f8f4c"/><g fill="#fff" stroke="#1d2433" stroke-width="1.800"><circle cx="8.600" cy="14" r="3.700"/><circle cx="16.800" cy="14" r="3.700"/></g><circle cx="9.200" cy="14.200" r="1.500" fill="#1d2433"/><circle cx="16.200" cy="14.200" r="1.500" fill="#1d2433"/><path d="M10.700 20q2 1.500 4 0" fill="none" stroke="#1d2433" stroke-width="1.500" stroke-linecap="round"/></g></svg>';
+export const arkadasDugmesi = (sinif = 'ek-d') => `<button type="button" class="${sinif} ek-ark-d">${IKI}<span class="ek-rozet" hidden></span></button>`;
 
 /* ---------- yarış çubuğu ---------- */
 /** Oyun sayfası çağırır. Bu kodla süren bir yarış yoksa null. Dönen: { ad, puan(p), bitti(p), kapat() } */

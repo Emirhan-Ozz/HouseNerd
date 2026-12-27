@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=21';
-import { gecmis } from './sonuc.js?v=21';
-import { OYUNLAR } from './arkadas.js?v=21';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=22';
+import { gecmis } from './sonuc.js?v=22';
+import { OYUNLAR } from './arkadas.js?v=22';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=21', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=22', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -102,7 +102,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=21').then(() => {
+    import('./wordnerd-avatar.js?v=22').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});

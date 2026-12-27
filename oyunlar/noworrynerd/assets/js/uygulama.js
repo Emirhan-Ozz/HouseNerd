@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=13';
-import { T, dil } from './dil.js?v=13';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=13';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=21';
-import { ses } from './ses.js?v=13';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=14';
+import { T, dil } from './dil.js?v=14';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=14';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=22';
+import { ses } from './ses.js?v=14';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=13'), oyunlar: () => import('./sayfa-liste.js?v=13'), oyna: () => import('./sayfa-oyun.js?v=13'), yaris: () => import('./sayfa-oyun.js?v=13'), gunluk: () => import('./sayfa-gunluk.js?v=13'), defter: () => import('./sayfa-defter.js?v=13'), siralama: () => import('./sayfa-siralama.js?v=13'), profil: () => import('./sayfa-siralama.js?v=13') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=14'), oyunlar: () => import('./sayfa-liste.js?v=14'), oyna: () => import('./sayfa-oyun.js?v=14'), yaris: () => import('./sayfa-oyun.js?v=14'), gunluk: () => import('./sayfa-gunluk.js?v=14'), defter: () => import('./sayfa-defter.js?v=14'), siralama: () => import('./sayfa-siralama.js?v=14'), profil: () => import('./sayfa-siralama.js?v=14') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -15,7 +15,7 @@ export const eko = ekosistem({
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion'], ...eko.ayarlar];
 export function ayarlar() {
   const p = pencere(`<h2>${T('Ayarlar', 'Settings')}</h2><label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="16" value="${esc(D.ad)}" placeholder="${T('Tatilci', 'Holidaymaker')}" autocomplete="nickname"></label>
-    <div class="ayar-l">${ANAHTAR.map(([k, s, tr, en]) => `<div class="ayar-s">${s[0] === '<' ? s : simge(s, 20)}<span id="a-${k}">${T(tr, en)}</span><button type="button" class="anahtar" role="switch" data-a="${k}" aria-checked="${!!D.ayar[k]}" aria-labelledby="a-${k}"></button></div>`).join('')}
+    <div class="ayar-l">${eko.gorunum('ayar-s')}${ANAHTAR.map(([k, s, tr, en]) => `<div class="ayar-s">${s[0] === '<' ? s : simge(s, 20)}<span id="a-${k}">${T(tr, en)}</span><button type="button" class="anahtar" role="switch" data-a="${k}" aria-checked="${!!D.ayar[k]}" aria-labelledby="a-${k}"></button></div>`).join('')}
     <div class="ayar-s">${simge('globe', 20)}<span id="a-dil">${T('Dil', 'Language')}</span><div class="dil-sec" role="group" aria-labelledby="a-dil"><button type="button" data-dil="tr" aria-pressed="${dil() === 'tr'}">Türkçe</button><button type="button" data-dil="en" aria-pressed="${dil() === 'en'}">English</button></div></div></div>
     <button type="button" class="dug ince" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button>`, { sinif: 'ayar', ad: T('Ayarlar', 'Settings') });
   p.d.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 16); sakla(); } });
@@ -41,4 +41,4 @@ addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 git();
 // Üyenin sırada kalan sonuçları oyun açılmadan da gider.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=21').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=22').catch(() => {});

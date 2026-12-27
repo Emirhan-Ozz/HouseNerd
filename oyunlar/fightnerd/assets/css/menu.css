@@ -1,0 +1,25 @@
+/* Üst menü çizgi roman kapağının başlık şerididir: her sayfa eğik bir kare, seçili olan patlama balonudur. */
+.menu { --ek-ev-kenar: 20px; --k: #23a7e0; gap: 10px; height: 62px; color: var(--mu); background: radial-gradient(circle, rgba(20, 18, 31, .13) 1.500px, transparent 1.900px) 0 0 / 8px 8px, linear-gradient(100deg, #ffd34d, #ffbf1f 55%, #ff9d2e); border-bottom: 4px solid var(--mu); box-shadow: 0 5px 0 var(--kag), 0 9px 0 var(--mu); }
+.menu .marka { font-size: 31px; transform: skewX(-6deg) rotate(-2deg); } .menu .marka span { -webkit-text-stroke: 5px var(--mu); paint-order: stroke fill; } .menu .marka span:last-child { color: var(--kag); }
+.menu nav { gap: 9px; } .menu nav a { min-height: 44px; padding: 5px 15px; font-size: 16.500px; font-weight: 700; color: var(--mu); z-index: 0; transition: translate .14s, scale .2s var(--yay); }
+.menu nav a::before, .menu nav a:hover::before { inset: 0; opacity: 1; background: radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--k) 40%, transparent) 0 26%, transparent 60%), radial-gradient(circle, color-mix(in srgb, var(--k) 46%, transparent) 1.300px, transparent 1.700px) 0 0 / 7px 7px, var(--kag); border: 3px solid var(--mu); box-shadow: 3px 3px 0 var(--mu); transform: skewX(-11deg); }
+.menu nav a:nth-child(2) { --k: #2fae62; } .menu nav a:nth-child(3) { --k: #7a4de0; } .menu nav a:nth-child(4) { --k: #e8262e; } .menu nav a:nth-child(5) { --k: #ff9d2e; } .menu nav a:nth-child(6) { --k: #0d5f8c; }
+.menu nav a:hover { translate: 0 -3px; }
+.menu nav a[aria-current] { color: #fff; z-index: 1; -webkit-text-stroke: 3.500px #5c0a12; paint-order: stroke fill; } .menu nav a[aria-current] .smg { stroke: #5c0a12; stroke-width: 2.500; paint-order: stroke fill; }
+.menu nav a[aria-current]::before, .menu nav a[aria-current]::after { content: ''; position: absolute; z-index: -1; border: 0; box-shadow: none; opacity: 1; transform: rotate(-2deg); clip-path: polygon(0 28%, 9% 25%, 6% 3%, 19% 15%, 27% 0, 35% 13%, 47% 1%, 55% 13%, 68% 0, 73% 14%, 90% 2%, 89% 24%, 100% 27%, 94% 48%, 100% 70%, 90% 73%, 93% 97%, 77% 85%, 69% 100%, 60% 87%, 48% 99%, 41% 87%, 28% 100%, 23% 86%, 8% 98%, 10% 76%, 0 71%, 6% 49%); }
+.menu nav a[aria-current]::before { inset: -13px -15px -15px; background: var(--mu); } .menu nav a[aria-current]::after { inset: -8px -10px -10px; background: radial-gradient(circle, rgba(255, 214, 80, .5) 1.300px, transparent 1.700px) 0 0 / 7px 7px, var(--kir); }
+.menu nav a:not([aria-current])::after { content: none; }
+.menu .kese { height: 44px; padding: 0 13px; color: #fff; background: #3148c9; border: 3px solid var(--mu); box-shadow: 3px 3px 0 var(--mu); } .menu .yuv { width: 44px; height: 44px; background: var(--kag); border: 3px solid var(--mu); border-radius: 0; box-shadow: 3px 3px 0 var(--mu); }
+.menu .ek-ev { background: var(--kag); padding: 0 11px; } .menu :is(.yuv, .kese, .ek-ev):hover { color: inherit; background: #fff; translate: 0 -2px; } .menu .kese:hover { background: #3f5ae6; color: #fff; } .menu :is(.yuv, .kese):active { translate: 3px 3px; box-shadow: 0 0 0 var(--mu); }
+.menu :focus-visible { outline: 3px solid var(--mu); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+@media (min-width: 861px) and (max-width: 1330px) { .menu { gap: 8px; } .menu nav { gap: 7px; } .menu nav .smg { display: none; } .menu nav a { padding-inline: 10px; font-size: 15px; } .menu .marka { font-size: 25px; } }
+@media (max-width: 860px) {
+  .menu { --ek-ev-kenar: 12px; gap: 8px; height: 58px; } .menu .marka { font-size: 25px; } .menu .kese { padding: 0 9px; }
+  .menu nav { gap: 5px; padding: 8px 9px calc(9px + env(safe-area-inset-bottom)); background: radial-gradient(circle, rgba(20, 18, 31, .13) 1.500px, transparent 1.900px) 0 0 / 8px 8px, #ffbf1f; border-top: 4px solid var(--mu); } .menu nav a { justify-content: center; min-height: 52px; padding: 3px 0; font-size: 12px; } .menu nav a::before, .menu nav a:hover::before { transform: skewX(-5deg); box-shadow: 2px 2px 0 var(--mu); border-width: 2.500px; } .menu nav a[aria-current]::before { inset: -11px -7px -8px; } .menu nav a[aria-current]::after { inset: -7px -4px -4px; } .menu nav a[aria-current] { -webkit-text-stroke-width: 2.500px; }
+  main { padding-bottom: 88px; }
+}
+.menu .ek-ev.yuv { width: auto; min-width: 44px; display: inline-flex; align-items: center; }
+.menu nav a { min-width: 44px; justify-content: center; }
+@media (max-width: 480px) { .menu .marka { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 20px !important; line-height: .86; } }
+@media (max-width: 380px) { .menu { --ek-ev-kenar: 8px; gap: 6px; } .menu nav a { font-size: 11px; } .menu nav { padding-inline: 7px; gap: 4px; } .menu .ek-ev.yuv { padding-inline: 5px; } .menu .kese { padding: 0 6px; } }
+.menu .ek-harf { background: #c71b26; }

@@ -1,0 +1,15 @@
+/* Üst menü mahallenin sokak levhalarıdır: emaye, vidalı, yönü gösteren uçlu. */
+.menu :is(.marka, .yuv) { --vida: radial-gradient(circle, #cfd9f4 0 1.500px, #0c2a80 1.800px 2.300px, transparent 2.600px); background: var(--vida) 5px 5px / 6px 6px no-repeat, var(--vida) calc(100% - 5px) 5px / 6px 6px no-repeat, var(--vida) 5px calc(100% - 5px) / 6px 6px no-repeat, var(--vida) calc(100% - 5px) calc(100% - 5px) / 6px 6px no-repeat, linear-gradient(160deg, rgba(255, 255, 255, .24), transparent 42%), var(--em); border-radius: 9px; box-shadow: inset 0 0 0 2px var(--em), inset 0 0 0 4px #fff8e6, 0 3px 0 var(--em2), 0 7px 12px rgba(10, 25, 80, .3); }
+.menu :is(.marka, .yuv):hover { background-color: #1f55e0; translate: 0 -2px; } .menu :is(.marka, .yuv):active { translate: 0 3px; }
+/* ev yönünü gösteren levha */
+.menu .ek-ev.yuv { width: auto; padding: 0 15px 0 27px; border-radius: 0; color: #fff8e6; background: linear-gradient(160deg, rgba(255, 255, 255, .2), transparent 42%), #0b6b43; box-shadow: none; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); } .menu .ek-ev.yuv::before { content: ''; position: absolute; inset: 3px 3px 3px 4px; background: #fff8e6; clip-path: polygon(17px 0, 100% 0, 100% 100%, 17px 100%, 0 50%, 17px 0, 18px 2px, 3px 50%, 18px calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 2px, 18px 2px); pointer-events: none; } .menu .ek-ev.yuv:hover { background-color: #0f8354; }
+.menu { gap: 9px; } .menu .marka { font-size: 19px; }
+/* simit tablası */
+.menu .cuzdan { border-radius: 99px; padding: 0 17px 0 9px; box-shadow: inset 0 0 0 2px var(--kag), inset 0 0 0 4px #c77a2a, 0 3px 0 #a8601a, 0 7px 12px rgba(80, 40, 0, .25); } .menu .cuzdan:hover { translate: 0 -2px; }
+.menu .yuv[aria-current] { background-color: #b3261e; box-shadow: inset 0 0 0 2px #b3261e, inset 0 0 0 4px #fff8e6, 0 3px 0 #6e120d, 0 7px 12px rgba(80, 10, 10, .3); }
+.menu .m-ad { display: none; } .menu .yuv { position: relative; }
+@media (min-width: 1080px) { .menu .yuv:has(.m-ad) { width: auto; gap: 8px; padding: 0 17px 0 13px; font-weight: 800; font-size: 15.500px; } .menu .m-ad { display: block; } }
+@media (max-width: 480px) { .menu { gap: 7px; } .menu .ek-ev.yuv { padding: 0 9px 0 20px; } .menu .cuzdan { padding: 0 12px 0 7px; } .menu .yuv:not(.ek-ev) { width: 45px; } }
+@media (max-width: 480px) { .menu .marka { width: 45px; padding: 0; justify-content: center; } .menu .marka span { display: none; } .menu .marka ~ [href='#/siralama']:not([aria-current]), .menu:has([href='#/siralama'][aria-current]) .cuzdan { display: none; } }
+@media (max-width: 375px) { .menu { gap: 4px; padding-inline: 8px; } .menu .ek-ev.yuv { padding: 0 5px 0 13px; } .menu .yuv:not(.ek-ev), .menu .marka { width: 44px; } .menu .cuzdan { padding: 0 10px 0 5px; font-size: 15px; } }
+@media (max-width: 345px) { .menu .cuzdan .esya { display: none; } .menu .cuzdan { padding: 0 9px; } }

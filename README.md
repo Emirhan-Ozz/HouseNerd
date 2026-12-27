@@ -100,7 +100,7 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 **Yeni oyunu bağlamak:**
 
 1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`. Yalnızca arkadaşları isteyen oyun `arkadaslik({ … })` çağırır ve renklerini `:root` altında verir; örnek: `runnerd/`.
-2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
+2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri (hesap ve arkadaşlar), `gorunum(sinif)` Ayarlar'ın tema satırı, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
 3. Oyunun kendi görünümünü `html.kendi` altına al, ortak tema renklerini oyunun değişkenlerine `assets/css/tema.css` içinde bağla.
 4. Oyunun adını `arkadas.js` içindeki `OYUNLAR` listesine ekle. Arkadaş çağrılabilecekse `arkadas-ekran.js` içindeki `CAGRI` listesine de bir satır ekle.
 5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır. Bu yüzden `ortak/` içe aktarması kendi satırında durur.

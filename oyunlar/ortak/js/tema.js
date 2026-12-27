@@ -1,5 +1,5 @@
 // Tema seçimi. Oyunun kendi görünümü ("kendi") varsa listenin ilk sırasında durur.
-import { ikon } from './ikon.js?v=21';
+import { ikon } from './ikon.js?v=22';
 const kok = document.documentElement, surum = new URL(import.meta.url).search, IMG = new URL('../img/', import.meta.url).href;
 export const TEMALAR = [['classic', 'Klasik', 'Classic'], ['classic-dark', 'Klasik Koyu', 'Classic Dark'], ['aqua', 'Okyanus', 'Ocean'], ['neon', 'Neon', 'Neon'], ['granite', 'Granit', 'Granite'], ['chill', 'Toprak', 'Earth'], ['ruby', 'Yakut', 'Ruby'],
   ['forest', 'Orman', 'Forest'], ['retro', 'Retro Dalga', 'Retro Wave'], ['gold', 'Altın', 'Gold'], ['stardust', 'Yıldız Tozu', 'Stardust'], ['ekim29', '29 Ekim', 'Republic Day'], ['nisan23', '23 Nisan', "Children's Day"], ['xmas', 'X-mas', 'X-mas']];
@@ -8,7 +8,7 @@ const PARCA = { aqua: 13, forest: 18, gold: 16, neon: 8, chill: 8, granite: 12, 
 /** Başkasından gelen tema adı buradan geçer: tanınmayan ad klasik sayılır */
 export const temaGecerli = t => (['seker', 'tatil', 'bilardo'].includes(t) || TEMALAR.some(x => x[0] === t) ? t : 'classic');
 
-let C = null, menu = null;
+let C = null, menu = null, acan = null; // acan: listeyi açan düğme
 export const tema = () => kok.dataset.theme, kendiMi = () => kok.classList.contains('kendi');
 export const temaAcik = t => t === KENDI || !(t in BAYRAM.gunler) || t === BAYRAM.ad || !!C.D.ayar.bayram;
 const liste = () => [...(KENDI ? [[KENDI, ...C.kendi.ad]] : []), ...TEMALAR].filter(x => temaAcik(x[0]));
@@ -28,30 +28,37 @@ export function temaSec(t) {
 export const bayramAyari = () => { if (!temaAcik(tema())) temaSec(KENDI || 'classic'); };
 
 /* ---------- düğmeler ve liste ---------- */
-export const temaDugmeleri = () => `<button type="button" class="ek-d ek-tema-d" aria-haspopup="true" aria-expanded="false"></button><button type="button" class="ek-d ek-goz">${ikon('eye')}${ikon('eyeoff')}</button>`;
+// Ayarlar'daki tema satırında ve "yalnızca tema" görünümünün köşesinde durur.
+const temaIc = () => `${resim(tema(), 26)}<span>${adi(tema())}</span>`;
+export const temaDugmeleri = () => `<button type="button" class="ek-d ek-tema-d" aria-haspopup="true" aria-expanded="false" aria-label="${C.T('Tema', 'Theme')}: ${adi(tema())}">${temaIc()}</button><button type="button" class="ek-d ek-goz" title="${C.T('Yalnızca temayı göster', 'Show only the theme')}" aria-label="${C.T('Yalnızca temayı göster', 'Show only the theme')}"${kendiMi() && !C.kendiSahne ? ' hidden' : ''}>${ikon('eye')}${ikon('eyeoff')}</button>`;
 export function tazele() {
   const { T } = C, y = kok.classList.contains('yalniz-tema'), gozAd = y ? T('Sayfayı geri getir', 'Bring the page back') : T('Yalnızca temayı göster', 'Show only the theme');
-  for (const b of document.querySelectorAll('.ek-tema-d')) { b.innerHTML = resim(tema(), 26); b.title = T('Tema', 'Theme'); b.setAttribute('aria-label', `${T('Tema', 'Theme')}: ${adi(tema())}`); b.setAttribute('aria-expanded', !!menu); }
-  for (const b of document.querySelectorAll('.ek-goz')) { b.title = gozAd; b.setAttribute('aria-label', gozAd); b.hidden = kendiMi() && !C.kendiSahne; b.style.display = b.hidden ? 'none' : ''; }
+  for (const b of document.querySelectorAll('.ek-tema-d')) { b.innerHTML = temaIc(); b.title = T('Tema', 'Theme'); b.setAttribute('aria-label', `${T('Tema', 'Theme')}: ${adi(tema())}`); b.setAttribute('aria-expanded', !!menu && b === acan); }
+  for (const b of document.querySelectorAll('.ek-goz')) { b.title = gozAd; b.setAttribute('aria-label', gozAd); b.hidden = kendiMi() && !C.kendiSahne; }
   if (menu) menu.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === tema()));
 }
-const yerlestir = () => { const b = document.querySelector('.ek-tema-d'); if (!menu || !b) return; const r = b.getBoundingClientRect(); menu.style.top = Math.max(8, r.bottom + 8) + 'px'; menu.style.right = Math.max(10, innerWidth - r.right - 60) + 'px'; menu.style.maxHeight = Math.max(200, innerHeight - r.bottom - 20) + 'px'; };
-export function menuAc(ac = !menu) {
-  if (!ac) { if (menu) { const ic = menu.contains(document.activeElement); menu.remove(); menu = null; if (ic) document.querySelector('.ek-tema-d')?.focus(); } return tazele(); }
-  if (menu) return; menu = document.createElement('div'); menu.className = 'ek-menu'; menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', C.T('Temalar', 'Themes'));
+// Penceredeyken liste satırın altında açılır, köşedeyken düğmenin altında yüzer.
+const yerlestir = () => { const b = acan; if (!menu || !b || b.closest('dialog')) return; const r = b.getBoundingClientRect(); menu.style.top = Math.max(8, r.bottom + 8) + 'px'; menu.style.right = Math.max(10, innerWidth - r.right - 60) + 'px'; menu.style.maxHeight = Math.max(200, innerHeight - r.bottom - 20) + 'px'; };
+export function menuAc(ac = !menu, b = null) {
+  if (!ac) { if (menu) { const ic = menu.contains(document.activeElement); menu.remove(); menu = null; if (ic) acan?.focus(); acan = null; } return tazele(); }
+  if (menu || !b) return; acan = b; menu = document.createElement('div'); menu.className = 'ek-menu'; menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', C.T('Temalar', 'Themes'));
   menu.innerHTML = liste().map(([x, tr, en]) => `<button type="button" class="ek-tema${x === KENDI ? ' genis' : ''}" data-tema="${x}">${resim(x, 32)}<span>${C.T(tr, en)}</span></button>`).join('');
-  document.body.append(menu); yerlestir(); tazele(); menu.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  if (b.closest('dialog')) b.closest('.ek-gor').after(menu); else document.body.append(menu); yerlestir(); tazele(); menu.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
 }
-function yalniz(ac) { kok.classList.toggle('yalniz-tema', ac); menuAc(false); }
+function yalniz(ac) {
+  menuAc(false); document.querySelector('.ek-yalniz')?.remove(); kok.classList.toggle('yalniz-tema', ac); if (!ac) return;
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const k = document.createElement('div'); k.className = 'ek-yalniz'; k.innerHTML = temaDugmeleri(); document.body.append(k); tazele(); k.querySelector('.ek-goz').focus({ preventScroll: true });
+}
 
 export function temaKur(c) {
   C = c; C.renk = document.querySelector('meta[name=theme-color]')?.content || '#ffffff'; sahne();
   document.addEventListener('click', e => {
-    const x = s => e.target.closest?.(s); if (x('.ek-tema-d')) return menuAc();
+    const x = s => e.target.closest?.(s); if (x('.ek-tema-d')) return menuAc(!menu, x('.ek-tema-d'));
     if (x('.ek-goz')) return yalniz(!kok.classList.contains('yalniz-tema'));
     if (x('.ek-menu [data-tema]')) return temaSec(x('[data-tema]').dataset.tema);
     if (menu && !x('.ek-menu')) menuAc(false);
   });
   addEventListener('keydown', e => { if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return; if (menu) menuAc(false); else if (kok.classList.contains('yalniz-tema')) yalniz(false); });
-  addEventListener('resize', yerlestir); addEventListener('scroll', yerlestir, { passive: true }); addEventListener('hashchange', () => { menuAc(false); kok.classList.remove('yalniz-tema'); });
+  addEventListener('resize', yerlestir); addEventListener('scroll', yerlestir, { passive: true }); addEventListener('hashchange', () => yalniz(false));
 }

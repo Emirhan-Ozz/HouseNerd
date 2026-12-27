@@ -1,12 +1,12 @@
 // HouseNerd ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, giriş düğmesi, arkadaşlar, HouseNerd'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=21';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=21';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=21';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=21';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=21';
-import { evKoy } from './ev.js?v=21';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=21';
+import { ikon, BAYRAK } from './ikon.js?v=22';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=22';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=22';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=22';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=22';
+import { evKoy } from './ev.js?v=22';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=22';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili
@@ -18,10 +18,12 @@ import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=21';
 export function ekosistem(c) {
   temaKur(c); arkadasKur(c); ekranKur(c); hayatKur(c); c.hesapDegisti = bilgiYenile; hesapKur(c);
   const bak = () => { try { sonucYaz(c.sonuc()); } catch (e) { console.error(e); } }; setTimeout(bak, 900); setInterval(() => { if (!document.hidden) { bak(); bilgiYenile(); } }, 6000);
-  document.addEventListener('click', e => { if (e.target.closest?.('.ek-dil')) c.dilSec(c.dil() === 'tr' ? 'en' : 'tr'); });
+  document.addEventListener('click', e => { const b = e.target.closest?.('.ek-dil'); if (!b) return; b.closest('dialog')?.close(); c.dilSec(c.dil() === 'tr' ? 'en' : 'tr'); });
   return {
     /** Üst menüye konacak düğmeler; menü çizildikten sonra tazele() çağrılır */
-    arac: () => `<div class="ek-arac">${hesapDugmesi()}${arkadasDugmesi()}${temaDugmeleri()}<button type="button" class="ek-d ek-dil" title="${c.dil() === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish'}" aria-label="${c.dil() === 'tr' ? 'Dil: Türkçe. İngilizceye geç' : 'Language: English. Switch to Turkish'}">${BAYRAK[c.dil()]}<span>${c.dil().toUpperCase()}</span></button></div>`,
+    arac: () => `<div class="ek-arac">${hesapDugmesi()}${arkadasDugmesi()}</div>`,
+    /** Ayarlar penceresinin tema satırı (tema seçici ve "yalnızca tema" düğmesi). sinif: oyunun ayar satırı. dil: true → dil düğmesi de konur (oyunun kendi dil satırı yoksa) */
+    gorunum: (sinif, dil = false) => `<div class="${sinif} ek-gor">${ikon('palet')}<span>${c.T('Tema', 'Theme')}</span>${temaDugmeleri()}</div>${dil ? `<div class="${sinif} ek-gor">${BAYRAK[c.dil()]}<span>${c.T('Dil', 'Language')}</span><button type="button" class="ek-d ek-dil" lang="${c.dil() === 'tr' ? 'en' : 'tr'}">${c.dil() === 'tr' ? 'Switch to English' : 'Türkçeye geç'}</button></div>` : ''}`,
     tazele: () => { tazele(); rozet(); hesapTazele(); evKoy(c.T); },
     /** Ayarlar penceresine eklenen satırlar: [ayar adı, simge html, türkçe, ingilizce]. Değişince ayar(ad) çağrılır */
     ayarlar: [['gezin', ikon('spark'), 'Nerdy sayfada gezinsin', 'Nerdy wanders around'], ['bayram', ikon('calendar'), 'Özel gün temaları hep açık', 'Holiday themes always on']],

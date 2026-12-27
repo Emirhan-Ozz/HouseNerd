@@ -1,5 +1,5 @@
 // Bir maçın akışı: sıra kimde, vuruş, yargı, toplar yerine, sıradaki. Bilgisayara, yanındakine ve bağlantıdaki arkadaşa karşı aynı akış.
-import { oda } from './oda.js?v=13'; import { IPTAL } from './sahne.js?v=13'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=13'; import { geriKoy, beyazKoy } from './fizik.js?v=13'; import { T } from './dil.js?v=13'; import { ses } from './ses.js?v=13'; import { laf } from './rakipler.js?v=13'; import { esc } from './parca.js?v=13';
+import { oda } from './oda.js?v=14'; import { IPTAL } from './sahne.js?v=14'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=14'; import { geriKoy, beyazKoy } from './fizik.js?v=14'; import { T } from './dil.js?v=14'; import { ses } from './ses.js?v=14'; import { laf } from './rakipler.js?v=14'; import { esc } from './parca.js?v=14';
 export const masadakiler = () => oda.l.filter(t => !t.cep).map(t => t.no);
 export const FAUL = { beyaz: () => T('Beyaz cebe girdi', 'Cue ball potted'), bos: () => T('Hiçbir topa değmedi', 'No ball hit'), yanlis: () => T('Önce yanlış topa değdi', 'Wrong ball hit first'), bant: () => T('Hiçbir top banta değmedi', 'No ball reached a cushion') };
 /** kim: [{ ad, tur: 'ben'|'rakip'|'uzak', r, al }]   once/sonra: vuruş öncesi ve sonrası kancalar */

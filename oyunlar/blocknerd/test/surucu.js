@@ -1,5 +1,5 @@
 // Tarayıcı içi deneme sürücüsü. Oyunda konsoldan: await import('/oyunlar/blocknerd/test/surucu.js'); sonra await surucu.oyna(20), await surucu.bolum(12) ya da await surucu.hepsi()
-import { Bot } from '../assets/js/motor.js?v=11'; import { TEMALAR } from '../assets/js/dunya-ad.js?v=11'; import { D, sakla } from '../assets/js/kayit.js?v=11';
+import { Bot } from '../assets/js/motor.js?v=12'; import { TEMALAR } from '../assets/js/dunya-ad.js?v=12'; import { D, sakla } from '../assets/js/kayit.js?v=12';
 const bek = ms => new Promise(r => setTimeout(r, ms));
 const hazir = async () => { for (let i = 0; i < 60 && !window.__bn; i++) await bek(100); return window.__bn; };
 /** Açık oyunda bilgisayar oyuncuya n hamle yaptırır */

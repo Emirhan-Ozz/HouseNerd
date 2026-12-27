@@ -1,0 +1,28 @@
+/* Tente dükkânın önünde kalır, sayfa adları ondan ipiyle sarkan şeker etiketleridir. Seçili etiket saçağın önüne iner. */
+.tente { --ip: #ffd9e8; --et: #fff6e4; --ey: #7a1440; --eg: #a30f48; --sec: #ffe06a; }
+html:not(.kendi) .tente { --ip: var(--border); --et: var(--surface-2); --ey: var(--text); --eg: color-mix(in srgb, var(--surface) 55%, #000); --sec: var(--accent); --secy: var(--on-accent); }
+.tente .tente-ic { position: relative; z-index: 1; --ek-ev-kenar: 20px; min-height: 66px; gap: 14px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 48px, transparent 48px 96px), linear-gradient(#df3d79, #bd1d55); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28); }
+html:not(.kendi) .tente .tente-ic { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 13%, transparent) 0 48px, transparent 48px 96px), var(--surface); }
+.tente .marka { text-shadow: 0 2px 0 rgba(90, 0, 40, .4); } html:not(.kendi) .tente .marka { text-shadow: none; }
+/* kurabiye kapı */
+.tente .ek-ev { height: 46px; border-radius: 14px; color: #5b2c10; background: radial-gradient(circle, #fff6e4 0 1.800px, transparent 2.300px) 0 0 / 11px 11px round, #f3b566; box-shadow: inset 0 0 0 5px #f3b566, inset 0 0 0 6.500px #fff3dc, 0 3px 0 #a8641d, 0 6px 10px rgba(90, 5, 40, .3); padding-inline: 12px 15px; } .tente .ek-ev:hover { background-color: #ffc67b; filter: brightness(1.04); }
+.tente .ek-ev svg { width: 30px; height: 28px; }
+.tente nav { gap: 9px; align-self: stretch; align-items: flex-start; }
+.tente nav a, html:not(.kendi) .tente nav a:hover { position: relative; min-height: 44px; margin-top: 10px; padding: 3px 15px 3px 10px; border-radius: 13px; background: var(--et); color: var(--ey); box-shadow: inset 0 0 0 2px var(--et), inset 0 0 0 3.500px color-mix(in srgb, var(--ey) 30%, var(--et)), 0 3px 0 var(--eg), 0 7px 10px rgba(60, 5, 30, .28); transform-origin: 50% -14px; transition: translate .3s var(--yay), background .15s, rotate .2s; }
+.tente nav a:nth-child(odd) { rotate: -1.300deg; } .tente nav a:nth-child(even) { rotate: 1.300deg; }
+.tente nav a::before { content: ''; position: absolute; left: 24%; right: 24%; bottom: calc(100% - 1px); height: 24px; border: solid var(--ip); border-width: 0 2.500px; pointer-events: none; }
+.tente nav a::after { content: ''; position: absolute; left: calc(24% - 2px); right: calc(24% - 2px); top: 4px; height: 6px; background: radial-gradient(circle at 3px 3px, var(--eg) 2.700px, transparent 3.200px), radial-gradient(circle at calc(100% - 3px) 3px, var(--eg) 2.700px, transparent 3.200px); pointer-events: none; }
+.tente nav a:hover { background: var(--et); } html .tente nav a[aria-current], html:not(.kendi) .tente nav a[aria-current]:hover { background: var(--sec); color: var(--secy, #6d0f36); translate: 0 15px; box-shadow: inset 0 0 0 2px var(--sec), inset 0 0 0 3.500px color-mix(in srgb, var(--secy, #6d0f36) 45%, var(--sec)), 0 4px 0 var(--eg), 0 10px 14px rgba(60, 5, 30, .34); }
+.tente .ek-d:not(.ek-ev), .tente .yuv { height: 44px; min-width: 44px; background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .5) 0 9%, transparent 26%), rgba(110, 0, 50, .42); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 2px 0 rgba(90, 0, 40, .5); } .tente .ek-arac { gap: 8px; }
+html:not(.kendi) .tente :is(.ek-d:not(.ek-ev), .yuv) { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 2px var(--border), 0 2px 0 rgba(var(--shade), .3); }
+.tente .ek-d:not(.ek-ev):hover, .tente .yuv:hover { filter: brightness(1.16); }
+.tente :focus-visible { outline: 3px solid #fff; outline-offset: 2px; } html:not(.kendi) .tente :focus-visible { outline-color: var(--accent-ink); }
+@media (min-width: 761px) { @keyframes etiket { 25% { rotate: 5deg; } 60% { rotate: -4deg; } } .tente nav a:hover { animation: etiket .7s ease-in-out; } .sakin .tente nav a:hover { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tente nav a:hover { animation: none; } }
+@media (min-width: 761px) and (max-width: 1240px) { .tente nav { gap: 6px; } .tente nav a { padding: 3px 9px; font-size: .93rem; } .tente nav a .sk { display: none; } .tente .tente-ic { gap: 9px; } }
+@media (max-width: 760px) {
+  .tente .tente-ic { --ek-ev-kenar: 12px; min-height: 58px; gap: 7px; } .tente .ek-ev { padding-inline: 8px; } .tente .marka { margin-right: auto; } .tente .marka ~ .yuv { margin-left: 0; }
+  .tente nav, html:not(.kendi) .tente nav { align-items: stretch; gap: 5px; padding: 8px 6px max(7px, env(safe-area-inset-bottom)); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 30px, transparent 30px 60px), linear-gradient(#df3d79, #bd1d55); } html:not(.kendi) .tente nav { background: var(--surface); }
+  .tente nav a, html:not(.kendi) .tente nav a:hover { margin: 0; padding: 4px 1px 3px; min-height: 52px; border-radius: 13px; line-height: 1.15; justify-content: center; rotate: none !important; } .tente nav a::before, .tente nav a::after { display: none; }
+  .tente nav a[aria-current], html:not(.kendi) .tente nav a[aria-current]:hover { translate: 0 -7px !important; }
+}

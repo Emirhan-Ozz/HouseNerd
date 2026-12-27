@@ -1,6 +1,6 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=21';
+import { ikon } from './ikon.js?v=22';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');

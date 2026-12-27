@@ -28,28 +28,34 @@ Bekçi `gece/hesap-ve-liderlik` dalında çalışırken Claude'un ayrı klasörd
 üstüne biniyordu, ChessNerd'in puanlı davet kartı sahnesizdi; ikisi düzeltildi. SQL 040900-041100, `puanli.js` ve `sonuc.js`
 güvenlik için okundu, açık bulunmadı. SQL testi 24/24, `kontrol.mjs` 174 sayfa, 0 sorun.
 
-## Sıradaki iş: menüler (Deniz'in isteği, 27.12.2026: "çok yapay duruyor")
+## Menüler (Deniz'in isteği, 27.12.2026: "çok yapay duruyor")
 
 Bu iş görsel dalda yapılır, bekçinin listesinde değildir. İkisi aynı CSS'e dokunmasın.
 
 **Sorun:** Sekiz oyunda aynı "HouseNerd" hapı, aynı ince çizgi simgeler, sağda eşit ağırlıkta 5-6 düğme. BallNerd, FastNerd ve BlockNerd'de menü sahnenin üstünde yüzen koyu ya da beyaz haplar. Hiçbiri oyunun dünyasından bir nesne gibi durmuyor.
 
 **Ortak kurallar**
-- [ ] Sağ taraf sadeleşir: hesap, arkadaşlar ve ayarlar kalır. Tema, göz ve dil Ayarlar'a taşınır; Ayarlar'da yoksa önce oraya eklenir, hiçbir özellik kaybolmaz.
-- [ ] HouseNerd düğmesi her oyunda aynı kapı fikridir ama o oyunun malzemesinden yapılır. Yeri değişmez: sol kenardan en çok 24 piksel.
-- [ ] Seçili sayfa beyaz hapla değil, oyunun kendi işaretiyle belli olur.
-- [ ] Bütün düğmelerin üzerine gelme, basma ve klavye odağı hâli vardır; "az hareket" ayarında kıpırdamaz.
+- [x] Sağ taraf sadeleşir: hesap, arkadaşlar ve ayarlar kalır. Tema, göz ve dil Ayarlar'a taşınır; Ayarlar'da yoksa önce oraya eklenir, hiçbir özellik kaybolmaz.
+- [x] HouseNerd düğmesi her oyunda aynı kapı fikridir ama o oyunun malzemesinden yapılır. Yeri değişmez: sol kenardan en çok 24 piksel.
+- [x] Seçili sayfa beyaz hapla değil, oyunun kendi işaretiyle belli olur.
+- [x] Bütün düğmelerin üzerine gelme, basma ve klavye odağı hâli vardır; "az hareket" ayarında kıpırdamaz.
 
 **Oyun oyun**
-- [ ] BallNerd: bilardo masasının ahşap bandı, pirinç köşeler; seçili sayfanın yanında numaralı top.
-- [ ] BlockNerd: menü başlıkları tahtadaki parçalar gibi dizilen renkli bloklar; seçili blok yerine oturmuş durur.
-- [ ] CandyNerd: tente kalır; başlıklar tenteden sarkan şeker etiketleri olur.
-- [ ] ChessNerd: tahtanın ahşap kenarı; seçili sayfanın altında tahta karesi, yanında küçük taş.
-- [ ] FastNerd: yol tabelası; seçili sayfa yanan şerit oku, para göstergesi kilometre sayacı gibi.
-- [ ] FightNerd: çizgi roman başlık şeridi, eğik kareler; seçili sayfa patlama balonu.
-- [ ] NoWorryNerd: ada iskelesinin tahta tabelası; ana sayfada da görünür (şimdi orada menü yok).
-- [ ] RunNerd: mahalle sokak tabelaları; simge düğmelerin adı da görünür.
-- [ ] TennisNerd: kort çizgileri ve file; seçili sayfada top.
-- [ ] Portal: düğmeler apartmanın zil paneli ve posta kutusu gibi.
+- [x] BallNerd: bilardo masasının ahşap bandı, pirinç köşeler; seçili sayfanın yanında numaralı top.
+- [x] BlockNerd: menü başlıkları tahtadaki parçalar gibi dizilen renkli bloklar; seçili blok yerine oturmuş durur.
+- [x] CandyNerd: tente kalır; başlıklar tenteden sarkan şeker etiketleri olur.
+- [x] ChessNerd: tahtanın ahşap kenarı; seçili sayfanın altında tahta karesi, yanında küçük taş.
+- [x] FastNerd: yol tabelası; seçili sayfa yanan şerit oku, para göstergesi kilometre sayacı gibi.
+- [x] FightNerd: çizgi roman başlık şeridi, eğik kareler; seçili sayfa patlama balonu.
+- [x] NoWorryNerd: ada iskelesinin tahta tabelası; ana sayfada da görünür (şimdi orada menü yok).
+- [x] RunNerd: mahalle sokak tabelaları; simge düğmelerin adı da görünür.
+- [x] TennisNerd: kort çizgileri ve file; seçili sayfada top.
+- [x] Portal: düğmeler apartmanın zil paneli ve posta kutusu gibi.
 
 **Bitti sayılması için:** 320, 390, 768, 1024, 1280, 1440 ve 1920 pikselde taşma ve üst üste binme yok, 20 harfli kullanıcı adıyla da. Dokunma alanı en az 44 piksel, yazı karşıtlığı en az 4,5. Bütün temalarda ve bayram kıyafetlerinde bakılır, önce/sonra görüntüsü alınır, `kontrol.mjs` 0 sorun.
+
+**Durum (27.12.2026):** On menü görsel dalda bitti, **yayınlanmadı**; Deniz görüntüleri onaylayınca `main`e gider.
+- Her oyunun menüsü kendi `assets/css/menu.css` dosyasındadır; portalınki `web/assets/css/apartman.css` sonundadır. Düğmelerin ortak ölçüsü (en az 44 piksel) `ortak/css/ekosistem.css` içindedir.
+- Tema, göz ve dil Ayarlar'a taşındı: `eko.gorunum(sinif, dil)`. Göz düğmesi pencereyi kapatır, geri dönüş düğmeleri sayfanın köşesinde kalır (`.ek-yalniz`).
+- Ölçüldü: 14 genişlik (320–1920), kısa ve 20 harfli ad, 14 tema; taşma, çakışma ya da küçük düğme yok. Küçük yazıların karşıtlığı en az 4,5; büyük logolarda 3 ya da koyu çerçeve.
+- Dar telefonda yer açmak için: FastNerd'de 400 pikselin altında logo, BlockNerd'de 350'nin altında yıldız sayısı, RunNerd'de iç sayfalarda sıralama düğmesi gizlenir.

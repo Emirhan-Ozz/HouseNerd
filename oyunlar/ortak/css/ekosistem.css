@@ -11,8 +11,6 @@
 /* Düğmenin menüde kapladığı yeri koru, geniş sol boşluklarda düğmeyi kenara yaklaştır. */
 .ek-ev:not(.wn) { position: relative; left: min(0px, calc(20px - var(--ek-ev-kenar, 20px))); }
 @media (min-width: 1300px) { .ek-ev.ek-ev { width: auto; display: inline-flex; align-items: center; gap: 8px; padding-inline: 11px 13px; font-weight: 750; font-size: .92rem; } .ek-ev span { display: inline; } }
-/* ara genişlikte (yan telefon, tablet) önce dil düğmesi, sonra adın yazısı gider; dil bu oyunların ayarlarında da vardır (ChessNerd'de yoktur, orada düğme hep durur) */
-@media (min-width: 761px) and (max-width: 1180px) { .ek-ev ~ .ek-arac .ek-dil { display: none; } }
 @media (min-width: 761px) and (max-width: 1020px) { .ek-ev:has(~ .ek-arac) ~ .marka :is(svg, img, .marka-nerdy) + span, .ek-ev:not(.wn) ~ .brand .brand-text { display: none; } .ek-ev:has(~ .ek-arac) ~ nav a { padding-inline: 10px; } }
 @media (min-width: 761px) and (max-width: 900px) { .menu .ek-ev:has(~ .ek-arac) ~ nav { gap: 0; } .menu .ek-ev:has(~ .ek-arac) ~ nav a { padding-inline: 8px; font-size: 14.5px; } }
 @media (min-width: 861px) and (max-width: 1180px) { .ek-ev:not(.wn) ~ .nav a svg { display: none; } }
@@ -20,13 +18,20 @@
 @media (max-width: 430px) { .ek-ev:not(.wn) ~ .brand .brand-nerdy, .ek-ev ~ .marka .marka-nerdy { display: none; } .ek-ev ~ .marka > svg + span { display: none; } .menu .ek-ev ~ .marka:not(:has(svg, img, span)) { font-size: 17px; } }
 /* WordNerd'in telefon çubuğunda yer yok: menü varken adın yerine bu düğme durur, oyuna menüdeki Oyna götürür */
 @media (max-width: 430px) { .topbar:has(.nav) .ek-ev.wn ~ .brand { display: none; } }
-@media (max-width: 345px) { .ek-ev ~ .ek-arac .ek-goz, .topbar:has(.nav) .ek-ev.wn ~ .tools .view-btn { display: none; } .menu .ek-ev ~ .marka:not(:has(svg, img, span)) { font-size: 14px; } .ek-ev:not(.wn) ~ .brand, .ek-ev ~ .marka .marka-yazi { font-size: 1rem; } }
+@media (max-width: 345px) { .topbar:has(.nav) .ek-ev.wn ~ .tools .view-btn { display: none; } .menu .ek-ev ~ .marka:not(:has(svg, img, span)) { font-size: 14px; } .ek-ev:not(.wn) ~ .brand, .ek-ev ~ .marka .marka-yazi { font-size: 1rem; } }
 .ek-tema-r { display: block; flex: none; }
 .ek-goz .ek-ik + .ek-ik, .yalniz-tema .ek-goz .ek-ik:first-child { display: none; }
 .yalniz-tema .ek-goz .ek-ik + .ek-ik { display: block; }
 .ek-rozet { position: absolute; right: 1px; top: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #2fbf6b; color: #04240f; font-size: .68rem; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
 .ek-rozet[hidden] { display: none; }
 .ek-ark-d { position: relative; }
+
+/* Ayarlar'daki tema satırı ve yalnızca tema görünürken köşede kalan düğmeler */
+.ek-gor .ek-d { padding: 0 13px; background: color-mix(in srgb, currentColor 11%, transparent); min-height: 44px; } .ek-gor .ek-goz { padding: 0; width: 44px; } .ek-d[hidden] { display: none; }
+.ek-gor > svg { flex: none; }
+dialog .ek-gor + .ek-menu { position: static; width: auto; max-width: none; max-height: none; box-shadow: inset 0 0 0 1px var(--border); margin: 4px 0 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ek-yalniz { position: fixed; z-index: 96; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); display: flex; gap: 8px; }
+.ek-yalniz .ek-d { height: 46px; padding: 0 14px; } .ek-yalniz .ek-goz { width: 46px; padding: 0; }
 
 /* ---------- tema listesi ---------- */
 .ek-menu { position: fixed; z-index: 95; width: 384px; max-width: calc(100vw - 20px); max-height: calc(100svh - 90px); overflow: auto; overscroll-behavior: contain; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); font-family: var(--font); animation: ek-ac .18s var(--ease); }
@@ -39,8 +44,8 @@
 .ek-menu hr { grid-column: 1 / -1; width: 100%; height: 1px; margin: 4px 0; border: 0; background: var(--border); }
 /* Yalnızca tema: göz düğmesi sayfadaki her şeyi gizler; düğmenin kendisi ve tema listesi kalır */
 html.yalniz-tema { overflow: hidden; }
-html.yalniz-tema body > :not(.theme-fx, .ek-menu, .ek-kalir) { visibility: hidden; }
-html.yalniz-tema :is(.ek-goz, .ek-tema-d, dialog[open]) { visibility: visible; }
+html.yalniz-tema body > :not(.theme-fx, .ek-menu, .ek-kalir, .ek-yalniz) { visibility: hidden; }
+html.yalniz-tema dialog[open] { visibility: visible; }
 html.yalniz-tema .theme-fx { --bar: 0px; }
 .yalniz-tema :is(.ek-goz, .ek-tema-d) { background: color-mix(in srgb, var(--surface) 78%, transparent); color: var(--text); box-shadow: 0 2px 10px rgba(var(--shade), .3), inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); }
 .yalniz-tema .ek-menu { background: color-mix(in srgb, var(--surface) 88%, transparent); }
@@ -111,16 +116,14 @@ html.yalniz-tema .theme-fx { --bar: 0px; }
     .menu:has(.ek-hesap), .menu-ic:has(.ek-hesap) { column-gap: 4px; }
     .menu:has(.ek-hesap) .marka:has(> span + span) { font-size: 20px; }
 }
-@media (max-width: 410px) {
+@media (max-width: 385px) {
     .topbar:has(.ek-hesap) .brand .brand-nerdy { display: block; }
     .topbar:has(.ek-hesap) .brand-text { display: none; }
 }
 @media (max-width: 375px) {
     .topbar:has(.ek-hesap) { padding-inline: 4px; gap: 3px; }
-    .menu:has(.ek-hesap) .yuv { width: 40px; }
     .menu:has(.ek-hesap) nav a { padding-inline: 4px; }
     .menu:has(.ek-hesap) .marka:has(> span + span) { font-size: 16px; }
-    .menu:has(.ek-hesap) .ek-d { padding-inline: 4px; min-width: 35px; }
     .ek-ev ~ .marka .marka-yazi { font-size: 1rem; }
 }
 .ek-hp { box-sizing: border-box; position: fixed; inset: 0; width: min(430px, calc(100vw - 16px)); max-width: none; height: fit-content; max-height: calc(var(--ek-vh, 100dvh) - 16px); margin: auto; padding: 0; border: 0; border-radius: 24px; overflow: hidden; overscroll-behavior: contain; background: var(--surface); color: var(--text); font: 500 1rem/1.45 var(--font); letter-spacing: normal; text-align: left; text-transform: none; box-shadow: var(--shadow-l), 0 0 0 1px var(--border); }
@@ -200,3 +203,7 @@ html.yalniz-tema :is(.ek-raf, .ek-yol) { visibility: hidden; }
 :where(.nerdy) { position: relative; display: block; }
 :where(.nerdy, .ek-raf) > :where(.say) { position: absolute; z-index: 9; left: 62%; bottom: calc(100% - 6px); width: max-content; max-width: 200px; padding: 9px 14px; border-radius: 18px 18px 18px 4px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); font: 700 .92rem/1.25 var(--font); text-align: left; white-space: normal; opacity: 0; transform: scale(.6); transform-origin: 0 100%; pointer-events: none; transition: opacity .18s, transform .3s var(--spring); }
 :where(.nerdy, .ek-raf) > :where(.say.show) { opacity: 1; transform: none; }
+/* Menüdeki her düğme parmakla rahat tutulur */
+:is(.menu, .tente) .marka, .topbar .brand:not(.wn) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.menu .ek-ev:not(.wn), .tente .ek-ev, :is(.menu, .tente, .topbar) .ek-arac .ek-d { min-width: 44px; }
+.ek-gor > span { flex: 1; } .ek-gor .ek-d span { flex: none; font-weight: 700; }
