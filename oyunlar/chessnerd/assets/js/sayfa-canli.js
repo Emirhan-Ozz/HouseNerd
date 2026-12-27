@@ -1,20 +1,24 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
-// Sunucuda oyun tutulmaz; iki tarayıcı birbirinin hamlesini kurallara göre denetler, sayfayı yenileyen oyunu karşı taraftan geri alır.
-import { D, sakla, oyunBul } from './kayit.js?v=17';
-import { T } from './dil.js?v=17';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=17';
-import { Ekran, sonucYazi } from './ekran.js?v=17';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=17';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=17';
-import { SURELER } from './rakipler.js?v=17';
-import { BASLANGIC, Konum } from './satranc.js?v=17';
-import { pgnKopyala } from './baglanti.js?v=17';
-import { cal } from './ses.js?v=17';
-import { basar } from './basarim.js?v=17';
+// İki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
+import { D, sakla, oyunBul } from './kayit.js?v=18';
+import { T } from './dil.js?v=18';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=18';
+import { Ekran, sonucYazi } from './ekran.js?v=18';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=18';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=18';
+import { SURELER } from './rakipler.js?v=18';
+import { BASLANGIC, Konum } from './satranc.js?v=18';
+import { pgnKopyala } from './baglanti.js?v=18';
+import { cal } from './ses.js?v=18';
+import { basar } from './basarim.js?v=18';
+import { ben as hesap, rpc } from '../../../ortak/js/hesap.js?v=17';
+import { K } from '../../../ortak/js/arkadas.js?v=17';
+import { arsivle, sahipKim } from './gecmis.js?v=18';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const SONUC = ['mat', 'pat', 'yetersiz', 'tekrar', 'elli', 'terk', 'sure', 'anlasma'];
+const macIdMi = id => typeof id === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
 
 /** Odayı kuran tarafın kaydı: süre ve renk son seçilenler */
 function odaKur(kod) {
@@ -28,8 +32,9 @@ export default function (ana, { yol, sorgu, baslik }) {
   baslik(T('Arkadaşınla oyna', 'Play a friend'));
   if (!kodGecerli(yol[0])) return kurSayfasi(ana);
   // Arkadaş listesinden çağıran kişi buraya ?ev=1 ile gelir
-  if (sorgu.get('ev')) { if (!D.canli[yol[0]]) odaKur(yol[0]); history.replaceState(null, '', '#/canli/' + yol[0]); }
-  return odaSayfasi(ana, yol[0]);
+  if (sorgu.get('ev') && !D.canli[yol[0]]) odaKur(yol[0]);
+  if (sorgu.has('ev') || sorgu.has('ark')) history.replaceState(null, '', '#/canli/' + yol[0]);
+  return odaSayfasi(ana, yol[0], sorgu.get('ark'));
 }
 
 function kurSayfasi(ana) {
@@ -45,10 +50,40 @@ function kurSayfasi(ana) {
   });
 }
 
-function odaSayfasi(ana, kod) {
+function odaSayfasi(ana, kod, ark) {
   const ben = D.canli[kod] ||= { ev: false, kimlik: kodUret(), zaman: Date.now(), oyun: null }; sakla();
+  if (ark && Object.hasOwn(K.ark, ark)) ben.ark = ark;
   let e = null, renk = null, oda = null, kapali = false, durum = 'baglaniyor', sonHaber = 0, rovans = { ben: false, o: false }, teklif = null, izin = 0, nabiz = 0, evYok = 0;
-  const g = () => ben.oyun, rengim = () => (g()?.w?.id === ben.kimlik ? 'w' : g()?.b?.id === ben.kimlik ? 'b' : null), adim = () => D.ad || T('Oyuncu', 'Player');
+  const g = () => ben.oyun, rengim = () => (g()?.w?.id === ben.kimlik ? 'w' : g()?.b?.id === ben.kimlik ? 'b' : null);
+  const adim = () => (sahipKim() && hesap()?.username) || D.ad || T('Oyuncu', 'Player');
+  const merhaba = () => ({ t: 'merhaba', ad: adim(), uye: !!sahipKim() });
+  let rakipUye = false, acilanNo = 0, macDene = 0;
+
+  function bildirim(k) {
+    const o = g(), s = k.sonuc;
+    if (!o.mac || !o.sahip || !renk) return undefined;
+    const kazanan = s.kazanan === null ? 0 : (s.kazanan === 0 ? 'w' : 'b') === o.evRenk ? 1 : 2;
+    return { id: o.mac, katil: !ben.ev, kazanan, ayrinti: { ev_renk: o.evRenk, kazanan: s.kazanan,
+      neden: s.tur, sure: k.sure, ac: k.ac, fen: k.fen, hamleler: [...k.hamleler] } };
+  }
+
+  function maciSakla(o, mac) {
+    o.mac = mac; sakla();
+    if (e?.o.sonuc) void arsivle({ ...e.o, rakip: e.s.rakip }, o.sahip, bildirim(e.o));
+  }
+
+  async function maciAc() {
+    const o = g();
+    if (!ben.ev || !o?.sahip || o.sahip !== sahipKim() || !rakipUye || durum !== 'acik') return;
+    if (o.mac) { gonder({ t: 'mac', no: o.no, mac: o.mac }, false); return; }
+    if (o.sonuc || acilanNo === o.no || Date.now() < macDene) return;
+    acilanNo = o.no; macDene = Date.now() + 20_000;
+    const { veri } = await rpc('hn_mac_ac', { p_oyun: 'chessnerd', p_mod: 'canli', p_sahip: o.sahip });
+    if (acilanNo === o.no) acilanNo = 0;
+    if (g()?.no !== o.no || o.sahip !== sahipKim() || !veri?.ok || !macIdMi(veri.mac)) return;
+    maciSakla(g(), veri.mac);
+    if (!kapali) gonder({ t: 'mac', no: o.no, mac: veri.mac });
+  }
 
   /* ---------- bekleme ekranı ---------- */
   function bekleme() {
@@ -62,13 +97,18 @@ function odaSayfasi(ana, kod) {
   /* ---------- oyun ekranı ---------- */
   function ac() {
     e?.sil(); const o = g(); renk = rengim(); const [dk, ek] = o.sure ? o.sure.split('+').map(Number) : [0, 0], id = `c-${kod}-${o.no}`, eski = oyunBul(id);
-    const kayit = { id, tur: 'canli', seviye: 0, ben: renk, sure: o.sure, ek: ek * 1000, kalan: o.sure ? (o.kalan ? [...o.kalan] : [dk * 60000, dk * 60000]) : null, bas: BASLANGIC, fen: BASLANGIC, hamleler: [...o.hamleler], saatler: eski?.saatler?.length === o.hamleler.length ? eski.saatler : o.hamleler.map(() => 0), sonuc: null, yardim: 0, zaman: eski?.zaman || Date.now(), ad: renk ? o[renk === 'w' ? 'b' : 'w'].ad : `${o.w.ad} – ${o.b.ad}` };
+    if (renk && o.sahip === undefined) { o.sahip = sahipKim(); sakla(); }
+    const f = Object.hasOwn(K.ark, ben.ark) ? K.ark[ben.ark] : null;
+    const ad = renk ? o[renk === 'w' ? 'b' : 'w'].ad : `${o.w.ad} – ${o.b.ad}`;
+    const rakip = f ? { ad, kanal: f.kanal, id: f.id } : { ad };
+    const kayit = { id, tur: 'canli', seviye: 0, ben: renk, sure: o.sure, ek: ek * 1000, kalan: o.sure ? (o.kalan ? [...o.kalan] : [dk * 60000, dk * 60000]) : null, bas: BASLANGIC, fen: BASLANGIC, hamleler: [...o.hamleler], saatler: eski?.saatler?.length === o.hamleler.length ? eski.saatler : o.hamleler.map(() => 0), sonuc: null, yardim: 0, zaman: eski?.zaman || Date.now(), bitis: eski?.bitis, ad };
     ana.replaceChildren();
     e = new Ekran(ana, kayit, {
       kisi: { w: { ad: o.w.ad, tema: renk === 'b' ? 'ruby' : '' }, b: { ad: o.b.ad, tema: renk === 'b' ? '' : 'ruby' } }, yon: renk || 'w', onsoz: D.ayar.onsoz, benMi: x => x === renk, kayit: !!renk,
       yan: `<div class="canli-durum"><span class="nokta"></span><span></span></div>${renk ? `<div class="tepkiler" role="group" aria-label="${T('Tepki yolla', 'Send a reaction')}">${TEPKI.map(([h, tr, en]) => `<button type="button" class="chip" data-tepki="${h}">${T(tr, en)}</button>`).join('')}</div>` : `<p class="muted">${T('İzliyorsun', 'You are watching')}</p>`}`,
-      eylem: '<div class="teklif-yer"></div><div class="eylem-dugme"></div>', onHamle: benimHamlem, onSure: sureBitti,
+      eylem: '<div class="teklif-yer"></div><div class="eylem-dugme"></div>', onHamle: benimHamlem, onSure: sureBitti, bildirim, rakip,
     });
+    e.sahip = o.sahip ?? null;
     e.dondur = () => { }; // canlı oyunda saat, sayfadan çıkınca durmaz
     canlandir(ana); dugmeler(); durumYaz();
     if (o.sonuc) { e.bitir(o.sonuc, { sessiz: true }); dugmeler(); } else { e.saatBaslat(o.hamleler.length >= 2 && o.t0 ? Math.max(0, Date.now() - o.t0) : 0); e.izinVer(renk); if (!o.hamleler.length) cal('basla'); }
@@ -98,24 +138,31 @@ function odaSayfasi(ana, kod) {
         const kisi = { id: m.k, ad: temizAd(m.ad) || T('Misafir', 'Guest') }, benimki = { id: ben.kimlik, ad: adim() };
         o[o.evRenk] = benimki; o[o.evRenk === 'w' ? 'b' : 'w'] = kisi; o.kalan = null; sonHaber = Date.now(); sakla(); cal('haber'); ac();
       }
+      if (oyuncuMu(m.k)) rakipUye = m.uye === true;
       if (o?.w && o?.b && (rengim() || ben.ev)) gonder(durumMesaji(), false);
+      void maciAc();
       return;
     }
     if (m.t === 'durum') return durumGeldi(m);
     if (!e || !oyuncuMu(m.k)) return;
     const onun = o.w.id === m.k ? 'w' : 'b';
-    if (m.t === 'hamle') {
+    if (m.t === 'mac' && !ben.ev && renk && o.sahip && o.sahip === sahipKim() && m.no === o.no
+      && onun === o.evRenk && !o.mac && macIdMi(m.mac)) {
+      maciSakla(o, m.mac);
+      void rpc('hn_mac_katil', { p_mac: m.mac, p_sahip: o.sahip });
+    } else if (m.t === 'hamle') {
       if (m.no !== o.no || o.sonuc) return;
-      if (m.n > o.hamleler.length) return gonder({ t: 'merhaba', ad: adim() }, false); // arada kaçan hamle var, durumu iste
+      if (m.n > o.hamleler.length) return gonder(merhaba(), false); // arada kaçan hamle var, durumu iste
       if (m.n < o.hamleler.length || (e.k.sira ? 'b' : 'w') !== onun || typeof m.u !== 'string') return;
       const kalan = o.sure && Number.isFinite(m.kalan) ? Math.max(0, Math.min(m.kalan, 36e5)) : null;
       if (!e.oyna(m.u, { rakip: true, kalan })) return;
       hamleOldu(); if (e.tahta.onsoz) setTimeout(() => { if (!kapali && !o.sonuc) e.tahta.onsozOyna(); }, 60);
     } else if (m.t === 'bitti' && m.no === o.no && !o.sonuc) {
       const s = sonucOku(m.sonuc); if (!s) return; const r = onun === 'w' ? 0 : 1;
-      const gecerli = s.tur === 'terk' ? s.kazanan === 1 - r : s.tur === 'anlasma' ? !renk || teklif === 'ben' : s.tur === 'sure' ? o.sure && e.isler !== null && e.kalan(e.isler) < 4000 : false; // mat, pat gibi sonuçları herkes kendisi hesaplar
+      const gecerli = s.tur === 'terk' ? s.kazanan === 1 - r : s.tur === 'anlasma' ? s.kazanan === null && (!renk || teklif === 'ben') : s.tur === 'sure' ? o.sure && e.isler !== null && e.kalan(e.isler) < 4000 && e.sureSonucu(e.isler).kazanan === s.kazanan : false; // mat, pat gibi sonuçları herkes kendisi hesaplar
       if (gecerli) bitir(s); else gonder(durumMesaji(), false);
-    } else if (m.t === 'berabere' && renk) { teklif = m.v ? 'o' : null; if (!m.v) bildir(T('Beraberliği kabul etmedi', 'Draw declined')); else cal('haber'); dugmeler(); }
+    } else if (m.t === 'nabiz') { rakipUye = m.uye === true; void maciAc(); }
+    else if (m.t === 'berabere' && renk) { teklif = m.v ? 'o' : null; if (!m.v) bildir(T('Beraberliği kabul etmedi', 'Draw declined')); else cal('haber'); dugmeler(); }
     else if (m.t === 'rovans' && renk && o.sonuc) { rovans.o = true; cal('haber'); dugmeler(); if (rovans.ben) yeniOyun(); }
     else if (m.t === 'tepki') { const t = TEPKI.find(x => x[0] === m.h); if (t) tepkiGoster(onun, t); }
   }
@@ -126,7 +173,7 @@ function odaSayfasi(ana, kod) {
     if (o?.w && (m.no < o.no || (m.no === o.no && (m.h.length < o.hamleler.length || (m.h.length === o.hamleler.length && (e && (!m.sonuc || o.sonuc))))))) { if (m.no < o.no || m.h.length < o.hamleler.length) { if (rengim()) gonder(durumMesaji(), false); } return; }
     const k = new Konum(); for (const u of m.h) { const x = typeof u === 'string' && k.uciOku(u); if (!x) return; k.yap(x); } // baştan sona kurallı mı
     const kalan = m.sure && Array.isArray(m.kalan) && m.kalan.length === 2 && m.kalan.every(Number.isFinite) ? m.kalan.map(x => Math.max(0, Math.min(x, 36e5))) : null, ilk = !o?.w || m.no !== o.no;
-    ben.oyun = { no: m.no, sure: m.sure, w, b, evRenk: m.evRenk === 'b' ? 'b' : 'w', hamleler: m.h.slice(), kalan, t0: Date.now() - (Number.isFinite(m.gecen) ? Math.max(0, m.gecen) : 0), sonuc: k.sonuc() || sonucOku(m.sonuc) };
+    ben.oyun = { no: m.no, sure: m.sure, w, b, evRenk: m.evRenk === 'b' ? 'b' : 'w', hamleler: m.h.slice(), kalan, t0: Date.now() - (Number.isFinite(m.gecen) ? Math.max(0, m.gecen) : 0), sonuc: k.sonuc() || sonucOku(m.sonuc), ...(!ilk && { mac: o.mac, sahip: o.sahip }) };
     if (ilk) { rovans = { ben: false, o: false }; $$('dialog.sonuc-pencere').forEach(d => d.close()); } teklif = null; sonHaber = Date.now(); sakla(); ac();
   }
 
@@ -149,7 +196,7 @@ function odaSayfasi(ana, kod) {
   }
   function yeniOyun() { // yalnızca kuran kişi yeni oyunu açar, öteki "durum" mesajıyla alır
     if (!ben.ev) return; const o = g();
-    ben.oyun = { no: o.no + 1, sure: o.sure, w: o.b, b: o.w, evRenk: o.evRenk === 'w' ? 'b' : 'w', hamleler: [], kalan: null, t0: Date.now(), sonuc: null }; rovans = { ben: false, o: false }; sakla(); $$('dialog.sonuc-pencere').forEach(d => d.close()); ac(); gonder(durumMesaji());
+    ben.oyun = { no: o.no + 1, sure: o.sure, w: o.b, b: o.w, evRenk: o.evRenk === 'w' ? 'b' : 'w', hamleler: [], kalan: null, t0: Date.now(), sonuc: null }; rovans = { ben: false, o: false }; macDene = 0; sakla(); $$('dialog.sonuc-pencere').forEach(d => d.close()); ac(); gonder(durumMesaji()); void maciAc();
   }
   function tepkiGoster(r, t) { const n = $('.nerdy', e.serit[r]); WN.nerdyReact(n, t[0], 2200); WN.nerdySay(n, T(t[1], t[2]), 2600); }
   const IS = {
@@ -164,10 +211,10 @@ function odaSayfasi(ana, kod) {
   ana.addEventListener('click', tikla);
 
   if (g()?.w && g()?.b) ac(); else bekleme();
-  oda = new Oda(kod, { mesaj: m => { try { mesaj(m); } catch (x) { console.error(x); } }, durum: d => { durum = d; durumYaz(); if (d === 'acik') gonder({ t: 'merhaba', ad: adim() }); } });
+  oda = new Oda(kod, { mesaj: m => { try { mesaj(m); } catch (x) { console.error(x); } }, durum: d => { durum = d; durumYaz(); if (d === 'acik') gonder(merhaba()); } });
   nabiz = setInterval(() => {
     if (kapali) return;
-    if (rengim()) gonder({ t: 'nabiz' }, false); else if (!g()?.w && !ben.ev && durum === 'acik') { gonder({ t: 'merhaba', ad: adim() }, false); if (++evYok > 0) { const x = $('.ev-yok', ana); if (x) x.hidden = false; } }
+    if (rengim()) gonder({ t: 'nabiz', uye: !!g().sahip && g().sahip === sahipKim() }, false); else if (!g()?.w && !ben.ev && durum === 'acik') { gonder(merhaba(), false); if (++evYok > 0) { const x = $('.ev-yok', ana); if (x) x.hidden = false; } }
     durumYaz();
   }, 9000);
   return () => { kapali = true; clearInterval(nabiz); clearTimeout(izin); ana.removeEventListener('click', tikla); oda.kapat(); e?.sil(); };

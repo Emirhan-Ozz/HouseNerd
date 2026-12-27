@@ -1,17 +1,17 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=17';
-import { T, dil } from './dil.js?v=17';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=17';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=16';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=17';
-import { Tahta, tahtalar } from './tahta.js?v=17';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=17';
-import { cal } from './ses.js?v=17';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=18';
+import { T, dil } from './dil.js?v=18';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=18';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=17';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=18';
+import { Tahta, tahtalar } from './tahta.js?v=18';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=18';
+import { cal } from './ses.js?v=18';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=17'), oyna: () => import('./sayfa-oyun.js?v=17'), canli: () => import('./sayfa-canli.js?v=17'), bulmaca: () => import('./sayfa-bulmaca.js?v=17'),
-  analiz: () => import('./sayfa-analiz.js?v=17'), kur: () => import('./sayfa-kur.js?v=17'), ogren: () => import('./sayfa-ogren.js?v=17'), defter: () => import('./sayfa-defter.js?v=17'), siralama: () => import('./sayfa-siralama.js?v=17'), profil: () => import('./sayfa-siralama.js?v=17')
+  '': () => import('./sayfa-ana.js?v=18'), oyna: () => import('./sayfa-oyun.js?v=18'), canli: () => import('./sayfa-canli.js?v=18'), bulmaca: () => import('./sayfa-bulmaca.js?v=18'),
+  analiz: () => import('./sayfa-analiz.js?v=18'), kur: () => import('./sayfa-kur.js?v=18'), ogren: () => import('./sayfa-ogren.js?v=18'), defter: () => import('./sayfa-defter.js?v=18'), siralama: () => import('./sayfa-siralama.js?v=18'), profil: () => import('./sayfa-siralama.js?v=18')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */

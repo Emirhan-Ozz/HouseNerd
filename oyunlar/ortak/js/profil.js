@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=16';
-import { gecmis } from './sonuc.js?v=16';
-import { OYUNLAR } from './arkadas.js?v=16';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=17';
+import { gecmis } from './sonuc.js?v=17';
+import { OYUNLAR } from './arkadas.js?v=17';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=16', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=17', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -35,32 +35,9 @@ function istek(ad, args) {
   ]).finally(() => clearTimeout(sure));
 }
 
-// Eski satranç defterindeki tamamlanmış oyunlar da bu tarayıcıdaki geçmişe dahildir.
-function eskiSatranc(sahip, T) {
-  try {
-    const kayit = JSON.parse(localStorage.getItem('chessnerd-1' + (sahip ? ':uye:' + sahip : '')));
-    const oyunlar = sahip ? kayit?.veri?.oyunlar : kayit?.oyunlar;
-    if (!Array.isArray(oyunlar)) return [];
-    return oyunlar.filter(o => o?.id && o.sonuc && Number.isFinite(o.zaman)).map(o => ({
-      id: o.id, oyun: 'chessnerd', t: o.zaman, sahip, puan: null, mod: '',
-      rakip: o.tur === 'canli' && o.ben ? o.ad : o.tur === 'bot' ? 'Nerdy' : T('Aynı ekranda', 'Same screen'),
-      sonuc: o.sonuc.kazanan === null ? 'berabere' : !o.ben ? null
-        : (o.sonuc.kazanan === 0) === (o.ben === 'w') ? 'kazandi' : 'kaybetti',
-      hamle: Math.ceil((o.hamleler?.length || 0) / 2), eski: true, canli: o.tur === 'canli' && !!o.ben,
-    }));
-  } catch { return []; }
-}
-
-async function yerel(oyun, sahip, T) {
-  const liste = await Promise.all((sahip ? [sahip, null] : [null]).map(async id => [
-    ...await gecmis(oyun, { sahip: id }), ...(oyun === 'chessnerd' ? eskiSatranc(id, T) : []),
-  ]));
-  const gorulen = new Set();
-  return liste.flat().filter(s => {
-    if (gorulen.has(s.id)) return false;
-    gorulen.add(s.id);
-    return true;
-  }).sort((a, b) => b.t - a.t);
+async function yerel(oyun, sahip) {
+  const liste = await Promise.all((sahip ? [sahip, null] : [null]).map(id => gecmis(oyun, { sahip: id })));
+  return liste.flat().sort((a, b) => b.t - a.t);
 }
 
 function satirArac({ T, modlar = [], yaz }) {
@@ -72,11 +49,11 @@ function satirArac({ T, modlar = [], yaz }) {
   const olcu = s => yaz?.({ ...s, ayrinti: s.ayrinti || {} }, { T, sayi }) || {};
   const satir = (s, arkadas = false) => {
     const rakip = rakipAdi(s), sonuc = cevir(SONUC, s.sonuc);
-    const a = !s.eski && !arkadas ? olcu(s) : {};
+    const a = !arkadas ? olcu(s) : {};
     const durum = s.sunucu === 'bekliyor' ? 'dogrulaniyor'
       : s.tur === 'sonuc' && s.durum === 'bekliyor' ? 'dogrulaniyor' : s.durum;
     const detay = [tarih(s.t), arkadas && modAdi(s.mod), !arkadas && rakip ? modAdi(s.mod) : '',
-      cevir(DURUM, durum), s.hamle ? T(`${sayi(s.hamle)} hamle`, `${sayi(s.hamle)} moves`) : '', ...(a.ek || [])].filter(Boolean);
+      cevir(DURUM, durum), ...(a.ek || [])].filter(Boolean);
     const puan = s.puan == null || s.tur === 'mac' ? '' : a.deger ?? sayi(s.puan);
     return `<li><div><b>${esc(arkadas ? [OYUNLAR[s.oyun], sonuc].filter(Boolean).join(' · ')
       : [sonuc, rakip].filter(Boolean).join(' · ') || modAdi(s.mod) || T('Oyun', 'Game'))}</b><small>${esc(detay.join(' · '))}</small></div>${puan === '' ? '' : `<strong>${esc(puan)}</strong>`}</li>`;
@@ -87,7 +64,7 @@ function satirArac({ T, modlar = [], yaz }) {
 const liste = (satirlar, satir, bos) => satirlar.length
   ? `<ol class="hn-profil-liste">${satirlar.map(satir).join('')}</ol>` : `<p>${bos}</p>`;
 
-export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
+export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc }) {
   stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
@@ -99,7 +76,8 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
   kutu.className = 'hn-profil';
   kutu.innerHTML = `<header class="hn-profil-kim"><span class="hn-profil-yuz" aria-hidden="true"></span><div><h1></h1><p data-takip></p></div></header>
     <div data-hesap-eylem></div><p role="status" data-profil-durum></p>
-    <section data-ozet></section><section data-gecmis></section><section data-yerel></section>
+    <section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
+    <section data-gecmis></section><section data-yerel></section>
     <nav aria-label="${T('Diğer oyunlar', 'Other games')}" data-oyunlar></nav>`;
   ic.replaceChildren(kutu);
   const bul = s => kutu.querySelector(s);
@@ -108,10 +86,12 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
   const bos = T('Henüz sonuç yok.', 'No results yet.');
   let sira = 0, gecmisSira = 0, kendi = false, sayfa = 1, yerelAdet = BOYUT, yerelListe = [], hazir = false;
   const gecerli = no => kutu.isConnected && no === sira;
+  const macSatiri = k => `<li>${satranc.satirIci(k, T)}</li>`;
   const yerelCiz = () => {
+    const y = satranc ? satranc.suz(kutu, yerelListe) : yerelListe;
     bul('[data-yerel]').innerHTML = kendi && hazir ? `<h2>${T('Bu tarayıcıda', 'In this browser')}</h2>${liste(
-      yerelListe.slice(0, yerelAdet), s => satir({ ...s, yerel: true }), bos)}
-      ${yerelAdet < yerelListe.length ? `<button type="button" data-yerel-daha>${T('Daha fazla', 'Show more')}</button>` : ''}` : '';
+      y.slice(0, yerelAdet), satranc ? macSatiri : s => satir({ ...s, yerel: true }), bos)}
+      ${yerelAdet < y.length ? `<button type="button" data-yerel-daha>${T('Daha fazla', 'Show more')}</button>` : ''}` : '';
   };
 
   function kim(ad, avatar, no) {
@@ -121,7 +101,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=16').then(() => {
+    import('./wordnerd-avatar.js?v=17').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -152,11 +132,39 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
         <span>${sayfa} / ${toplam}</span><button type="button" data-gecmis-sayfa="${sayfa + 1}" ${sayfa >= toplam ? 'disabled' : ''}>${T('Sonraki', 'Next')}</button></div>` : '');
   }
 
+  let uzak = [], uzakSayfa = 1, uzakDaha = false, uzakHazir = false, uzakHata = false, uzakAdet = BOYUT;
+  async function satrancGecmisi(no, devam = false) {
+    const alan = bul('[data-gecmis]'), istekNo = ++gecmisSira;
+    const guncel = () => gecerli(no) && istekNo === gecmisSira;
+    const yerelMaclar = new Set(yerelListe.map(satranc.macKimligi).filter(Boolean));
+    const secilen = () => satranc.suz(kutu, uzak.filter(k => !yerelMaclar.has(k.id)));
+    if (!devam) uzakAdet = BOYUT;
+    alan.setAttribute('aria-busy', 'true');
+    while (!uzakHazir || uzakDaha && secilen().length < uzakAdet) {
+      const { veri, hata } = await istek('hn_gecmis', { p_ad: ad, p_oyun: oyun, p_sayfa: uzakSayfa, p_boyut: BOYUT });
+      if (!guncel()) return;
+      uzakHata = !!hata || !veri?.ok;
+      if (uzakHata) break;
+      uzakHazir = true;
+      uzak.push(...(veri.satirlar || []).filter(k => k.tur === 'mac' && k.sonuc));
+      uzakDaha = !!veri.satirlar?.length && uzakSayfa * BOYUT < veri.toplam;
+      uzakSayfa++;
+    }
+    if (!guncel()) return;
+    alan.removeAttribute('aria-busy');
+    const secim = secilen();
+    alan.innerHTML = `<h2>${T('Sonuç geçmişi', 'Result history')}</h2>${liste(secim.slice(0, uzakAdet), macSatiri, bos)}
+      ${uzakHata ? `<button type="button" data-satranc-yeniden>${T('Yeniden dene', 'Try again')}</button>`
+        : uzakDaha || secim.length > uzakAdet ? `<button type="button" data-satranc-daha>${T('Daha fazla', 'Show more')}</button>` : ''}`;
+  }
+
   async function yukle() {
     const no = ++sira, uye = uyeMi() ? ben() : null;
     const durum = bul('[data-profil-durum]');
     kendi = !ad && !gecersiz || !!uye && uye.username.toLowerCase() === ad?.toLowerCase();
-    hazir = false; yerelAdet = BOYUT;
+    hazir = false; yerelAdet = BOYUT; yerelListe = [];
+    uzak = []; uzakSayfa = 1; uzakDaha = uzakHazir = uzakHata = false;
+    if (satranc) bul('[data-satranc-suz]').hidden = !kendi;
     bul('[data-ozet]').replaceChildren();
     bul('[data-gecmis]').replaceChildren();
     bul('[data-gecmis]').removeAttribute('aria-busy');
@@ -165,9 +173,9 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
     yerelCiz();
     kim(kendi ? uye?.username ? '@' + uye.username : T('Misafir', 'Guest') : gecersiz ? T('Profil', 'Profile') : '@' + ad, kendi ? uye?.avatar : null, no);
     oyunlar(!gecersiz && ad);
-    if (kendi) void yerel(oyun, uye?.id, T).then(s => {
+    const yerelYuklendi = kendi ? (satranc ? satranc.satrancGecmisi(uye?.id) : yerel(oyun, uye?.id)).then(s => {
       if (gecerli(no)) { yerelListe = s; hazir = true; yerelCiz(); }
-    });
+    }) : Promise.resolve();
     durum.textContent = '';
     if (gecersiz) { durum.textContent = T('Kullanıcı bulunamadı.', 'User not found.'); return; }
     if (!ad && !uye) return;
@@ -194,7 +202,12 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
       return `<li><div><b>${esc(modAdi(s.mod))}</b><small>${esc(notlar.filter(Boolean).join(' · '))}</small></div>
         ${s.galibiyet ? '' : `<strong>${esc(a.deger ?? sayi(s.puan))}</strong>`}</li>`;
     }, bos)}`;
-    void sunucuGecmisi(no);
+    if (satranc) {
+      await yerelYuklendi;
+      if (!gecerli(no)) return;
+      bul('[data-satranc-suz]').hidden = false;
+      void satrancGecmisi(no);
+    } else void sunucuGecmisi(no);
     if (veri.ben) return;
     const takip = bul('[data-takip]');
     takip.innerHTML = `<span></span><a href="${wordProfil(veri.ad)}">${T('WordNerd profili', 'WordNerd profile')}</a>`;
@@ -212,6 +225,13 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
     if ('profilYeniden' in b.dataset) void yukle();
     if ('gecmisSayfa' in b.dataset) void sunucuGecmisi(sira, Number(b.dataset.gecmisSayfa));
     if ('yerelDaha' in b.dataset) { yerelAdet += BOYUT; yerelCiz(); }
+    if ('satrancDaha' in b.dataset) { uzakAdet += BOYUT; void satrancGecmisi(sira, true); }
+    if ('satrancYeniden' in b.dataset) void satrancGecmisi(sira, true);
+  });
+  kutu.addEventListener('change', e => {
+    if (!satranc || !e.target.closest('[data-satranc-suz]')) return;
+    yerelAdet = BOYUT; yerelCiz();
+    if (bul('[data-gecmis]').hasChildNodes() || bul('[data-gecmis]').hasAttribute('aria-busy')) void satrancGecmisi(sira);
   });
   const birak = degisince(yukle);
   void yukle();
@@ -222,10 +242,11 @@ export async function arkadasMaclari(alan, f, { T }) {
   stilYukle();
   const sahip = uyeMi() ? ben().id : null;
   const adlar = new Set([f.ad, f.hesap].filter(Boolean).map(ad => ad.toLocaleLowerCase('tr')));
-  const hepsi = await Promise.all(OYUN.map(o => yerel(o, sahip, T)));
+  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=18');
+  const hepsi = await Promise.all(OYUN.map(o => o === 'chessnerd' ? satranc.satrancGecmisi(sahip) : yerel(o, sahip)));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   const maclar = hepsi.flat().filter(s => {
-    if (!s.rakip || s.eski && !s.canli) return false;
+    if (!s.rakip || s.oyun === 'chessnerd' && s.mod !== 'canli') return false;
     const r = s.rakip, ad = rakipAdi(s);
     if (r.kanal || r.id) return !!r.kanal && r.kanal === f.kanal || !!r.id && r.id === f.id;
     if (r.hesap) return !!f.hesap && r.hesap.toLowerCase() === f.hesap.toLowerCase();
@@ -233,11 +254,17 @@ export async function arkadasMaclari(alan, f, { T }) {
   }).sort((a, b) => b.t - a.t);
   const { satir } = satirArac({ T });
   let adet = BOYUT;
+  alan.innerHTML = (maclar.some(m => m.oyun === 'chessnerd') ? satranc.suzgec(T) : '') + '<div data-ark-satirlar></div>';
+  const satirlar = alan.querySelector('[data-ark-satirlar]');
   const ciz = () => {
-    alan.innerHTML = liste(maclar.slice(0, adet), s => satir(s, true), T('Birlikte oynanmış kayıtlı maç yok.', 'No saved matches together.'))
-      + (adet < maclar.length ? `<button type="button" class="ek-dug" data-mac-daha>${T('Daha fazla', 'Show more')}</button>` : '');
+    const mac = satranc.suz(alan, maclar);
+    satirlar.innerHTML = liste(mac.slice(0, adet), s => s.oyun === 'chessnerd'
+      ? `<li>${satranc.satirIci(s, T, { arkadas: true })}</li>` : satir(s, true),
+    T('Birlikte oynanmış kayıtlı maç yok.', 'No saved matches together.'))
+      + (adet < mac.length ? `<button type="button" class="ek-dug" data-mac-daha>${T('Daha fazla', 'Show more')}</button>` : '');
     alan.removeAttribute('aria-busy');
     alan.querySelector('[data-mac-daha]')?.addEventListener('click', () => { adet += BOYUT; ciz(); });
   };
+  alan.addEventListener('change', () => { adet = BOYUT; ciz(); });
   ciz();
 }

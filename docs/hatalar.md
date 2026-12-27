@@ -1,5 +1,10 @@
 # Hata günlüğü
 
+## ChessNerd maç geçmişi
+
+- Defterim’in oyun listesi 200 kayıtla sınırlıydı. Profildeki eski oyun özeti ayrı bir kaynaktan geldiği için o satırlardan analiz açılamıyordu. Tamamlanan maçlar şimdi ortak arşivde duruyor ve analiz, çalışma listesinden çıkan oyunu arşivden açıyor.
+- Ortak arşiv eklendiğinde ChessNerd ana sayfası hesap kodunu açılışta indirmeye başladı. Rakip seçici oyun başlatma modülünü yalnızca oyuncu başlat düğmesine bastığında veya seçili rakibe çift tıkladığında yüklüyor. Tam taramanın misafir açılışı testi geçti.
+
 ## BlockNerd tekrar doğrulaması
 
 - Ek şansın temizleyeceği kareler rastgele bir sıralama karşılaştırıcısıyla seçiliyordu. Karşılaştırma çağrı sırası tarayıcı motoruna göre değişebildiği için aynı tohumla aynı kareler garanti edilemiyordu. `motor.js` sabit sırayla örnek alıyor. Çizgi ödülü de oyun tohumunu kullanıyor. PGlite ve Chrome denemeleri güçleri ve yeniden oynatmayı kapsıyor.

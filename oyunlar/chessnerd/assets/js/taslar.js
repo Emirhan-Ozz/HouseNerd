@@ -1,7 +1,7 @@
 // Taş çizimleri. canli (gözlüklü, Nerdy'nin akrabaları), klasik ve harf (WordNerd kareleri) burada; turnuva, cam, oyma, piksel taslar-ek.js'te.
 // Her taş 100x100'lük kutuya çizilir, tabanı y=90'dadır. Sayfaya bir kez <symbol> olarak konur, tahtada <use> ile çağrılır;
 // göz bebekleri --gx, --gy değişkenlerini, göz kırpma sırası --d değişkenini tahtadan alır.
-import { EK_TAKIMLAR, ekTas, ekGecisler } from './taslar-ek.js?v=17';
+import { EK_TAKIMLAR, ekTas, ekGecisler } from './taslar-ek.js?v=18';
 export const TAKIMLAR = ['canli', 'klasik', ...EK_TAKIMLAR, 'harf'];
 
 const TABAN = '<path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/>';
@@ -36,9 +36,9 @@ const gozler = (t, r) => {
   return g.map(tek).join('') + kopru + agiz;
 };
 
-const klasik = (t, w, canli) => {
+const klasik = (t, w, canli, tekBasina = false) => {
   const r = RENK[w];
-  return `<g fill="url(#tg-${w})" stroke="${r.cizgi}" stroke-width="3.200" stroke-linejoin="round">${GOVDE[t]}</g>`
+  return `<g fill="${tekBasina ? r.b : `url(#tg-${w})`}" stroke="${r.cizgi}" stroke-width="3.200" stroke-linejoin="round">${GOVDE[t]}</g>`
     + (IC[t] ? `<path d="${IC[t]}" fill="none" stroke="${r.ic}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>` : '')
     + `<path d="${ISIK[t]}" fill="none" stroke="${r.isik}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="${w === 'w' ? .9 : .55}"/>`
     + (canli ? gozler(t, r) : t === 'N' ? `<circle cx="43" cy="31" r="3.400" fill="${r.cizgi}"/><circle cx="42" cy="30" r="1.100" fill="${w === 'w' ? '#fff' : r.isik}"/>` : '');
@@ -67,6 +67,7 @@ export const takimSec = t => { takim = TAKIMLAR.includes(t) ? t : 'canli'; };
 export const takimNe = () => takim;
 /** p: 'wK' gibi. Takımı sembol adında taşır; takım değişince tahtalar yeniden çizilir */
 export const tasSvg = (p, hangi = takim) => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${hangi}-${p}"/></svg>`;
+export const klasikTasSvg = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${klasik(p[1], p[0], false, true)}</svg>`;
 export const damaSvg = '<svg class="dama-svg" viewBox="0 0 8 8" aria-hidden="true"><use href="#dama"/></svg>';
 /** 'N' -> 'bN', 'p' -> 'bP' */
 export const tasKodu = c => (c === c.toUpperCase() ? 'w' : 'b') + c.toUpperCase();

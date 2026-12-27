@@ -362,7 +362,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), [{ oyun: 'blocknerd' }, { oyun: 'runnerd' }, { oyun: 'tennisnerd' }]);
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'chessnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
@@ -663,6 +663,23 @@ test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek tar
   await gir(veli);
   await yasak(ac('tennisnerd', 'test', ali));
   await yasak(katil(yok, ali));
+
+  const satranc = await olarak(ali, () => ac('chessnerd', 'canli'));
+  assert.equal(satranc.ok, true);
+  assert.equal((await olarak(veli, () => katil(satranc.mac))).ok, true);
+  const satrancAyrinti = JSON.stringify({ ev_renk: 'b', kazanan: 0, neden: 'terk', sure: '10+0',
+    ac: ['Şah Piyonu', 'King’s Pawn'], fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1', hamleler: ['e2e4'] });
+  assert.equal((await olarak(ali, () => bildir(satranc.mac, 2, satrancAyrinti))).durum, 'bekliyor');
+  const gecmis = ad => tek("select public.hn_gecmis($1, 'chessnerd', 1, 20) r", [ad]);
+  assert.equal((await olarak(null, () => gecmis('ali'))).toplam, 0);
+  assert.equal((await olarak(veli, () => bildir(satranc.mac, 2, satrancAyrinti))).durum, 'onayli');
+  assert.equal((await olarak(veli, () => bildir(satranc.mac, 2, satrancAyrinti))).durum, 'onayli');
+  const [satir] = (await olarak(null, () => gecmis('veli'))).satirlar;
+  assert.equal(satir.sonuc, 'kazandi');
+  assert.equal(satir.rakip.ad, 'ali');
+  assert.deepEqual(satir.ayrinti, JSON.parse(satrancAyrinti));
+  assert.equal((await sonuclar(satranc.mac)).length, 2);
+  await gir(veli);
   await yasak(bildir(yok, 1, '{}', ali));
   await yasak(ac('tennisnerd', 'test', null));
   await yasak(db.query('select hn.mac_kapat($1)', [veli]));

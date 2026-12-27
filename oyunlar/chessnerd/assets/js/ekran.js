@@ -1,20 +1,17 @@
 // Oyun ekranı: tahta, iki oyuncunun şeridi, saatler, hamle listesi. Bilgisayara karşı, aynı ekranda ve canlı oyun bunu paylaşır.
-import { Konum, uci } from './satranc.js?v=17';
-import { Tahta } from './tahta.js?v=17';
-import { acilisAdi } from './acilislar.js?v=17';
-import { oyunEkle, sakla } from './kayit.js?v=17';
-import { T, figur, oku } from './dil.js?v=17';
-import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=17';
-import { hamleSesi, cal, titre } from './ses.js?v=17';
-import { tasSvg } from './taslar.js?v=17';
+import { Konum, uci } from './satranc.js?v=18';
+import { Tahta } from './tahta.js?v=18';
+import { acilisAdi } from './acilislar.js?v=18';
+import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=18';
+import { oyunEkle, sakla } from './kayit.js?v=18';
+import { T, figur, oku } from './dil.js?v=18';
+import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=18';
+import { hamleSesi, cal, titre } from './ses.js?v=18';
+import { tasSvg } from './taslar.js?v=18';
 
-const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, r01 = r => (r === 'w' ? 0 : 1), harf = i => (i ? 'b' : 'w');
+const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, harf = i => (i ? 'b' : 'w');
 /** Bitiş yazısı: [başlık, neden] */
-export function sonucYazi(s, ben) {
-  const NEDEN = { mat: ['Şah mat', 'Checkmate'], pat: ['Pat: oynayacak hamle yok', 'Stalemate: no legal move'], yetersiz: ['Mat edecek taş kalmadı', 'Not enough material to mate'], tekrar: ['Aynı konum üç kez geldi', 'Threefold repetition'], elli: ['50 hamledir taş alınmadı, piyon oynamadı', 'Fifty moves without a capture or pawn move'], terk: ['Terk etti', 'Resignation'], sure: ['Süre bitti', 'Time ran out'], anlasma: ['Anlaşmayla', 'By agreement'] };
-  const bas = s.kazanan === null ? T('Berabere', 'Draw') : ben ? (s.kazanan === r01(ben) ? T('Kazandın!', 'You won!') : T('Kaybettin', 'You lost')) : s.kazanan === 0 ? T('Beyaz kazandı', 'White wins') : T('Siyah kazandı', 'Black wins');
-  return [bas, T(...NEDEN[s.tur])];
-}
+export const sonucYazi = (s, renk) => bitisYazisi(s, renk, T);
 export const sonucKisa = s => (!s ? '*' : s.kazanan === null ? '½-½' : s.kazanan === 0 ? '1-0' : '0-1');
 
 export class Ekran {
@@ -25,6 +22,8 @@ export class Ekran {
    */
   constructor(ana, o, s) {
     Object.assign(this, { ana, o, s, kisi: s.kisi, k: new Konum(o.bas), fenler: [o.bas], sanlar: [], isler: null, t0: 0, acilis: '' });
+    this.sahip = sahipKim();
+    if (s.kayit !== false) void eskiGecmisiAktar(this.sahip);
     this.ilkSiyah = this.k.sira === 1; this.ilkNo = this.k.tam;
     ana.innerHTML = `<div class="oyun"><aside class="yan">${s.yan || ''}</aside>
       <div class="orta"><div class="serit-yer ust"></div><div class="tahta-yer"></div><div class="serit-yer alt-yer"></div></div>
@@ -128,7 +127,11 @@ export class Ekran {
 
   bitir(sonuc, { sessiz = false } = {}) {
     const o = this.o; if (o.kalan && this.isler !== null) o.kalan[this.isler] = this.kalan(this.isler);
-    this.isler = null; o.sonuc = sonuc; o.fen = this.k.fen(); this.izinVer(null); this.tahta.onsoz = null; this.tahta.boya(); this.saatYaz(); this.listele(); this.sakla();
+    this.isler = null; o.sonuc = sonuc; o.fen = this.k.fen(); o.ac = this.acilis || null; o.bitis ||= Date.now();
+    if (this.s.kayit !== false) {
+      void arsivle({ ...o, rakip: this.s.rakip }, this.sahip, this.s.bildirim?.(o));
+    }
+    this.izinVer(null); this.tahta.onsoz = null; this.tahta.boya(); this.saatYaz(); this.listele(); this.sakla();
     if (sonuc.tur === 'mat' && !sessiz) { setTimeout(() => { this.tahta.devir(harf(1 - sonuc.kazanan)); this.tahta.salla(); }, 260); }
     this.ana.firstChild.classList.add('bitti');
   }

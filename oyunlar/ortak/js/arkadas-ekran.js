@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=16';
-import { rastKod, kodMu } from './hat.js?v=16';
-import { ikon } from './ikon.js?v=16';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=17';
+import { rastKod, kodMu } from './hat.js?v=17';
+import { ikon } from './ikon.js?v=17';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -13,7 +13,8 @@ const gecen = z => { const d = (Date.now() - z) / 6e4; return d < 2 ? T('az önc
  *  gelenin yolu ayrı yazılmamışsa yarıştır: ikisi aynı anda aynı oyunu kendi ekranında oynar, puanları karşılaşır */
 const YAR = k => `yaris/${k}`, CAN = k => `canli/${k}`;
 const CAGRI = [
-  ['chessnerd', 'Canlı satranç', 'Live chess', k => `canli/${k}?ev=1`, CAN], ['ballnerd', 'Canlı bilardo', 'Live pool', k => `canli/${k}?o=8`, CAN],
+  ['chessnerd', 'Canlı satranç', 'Live chess', (k, f) => `canli/${k}?ev=1&ark=${encodeURIComponent(f.kanal)}`,
+    (k, f) => `canli/${k}?ark=${encodeURIComponent(f.kanal)}`], ['ballnerd', 'Canlı bilardo', 'Live pool', k => `canli/${k}?o=8`, CAN],
   ['tennisnerd', 'Canlı tenis', 'Live tennis', k => `canli/${k}?o=tenis&b=hizli`, CAN, 'tenis'], ['tennisnerd', 'Canlı masa tenisi', 'Live table tennis', k => `canli/${k}?o=masa&b=hizli`, CAN, 'masa'],
   ['candynerd', 'Telaş yarışı', 'Rush race', k => `telas/${k}`], ['noworrynerd', 'Sürpriz oyun yarışı', 'Surprise game race', YAR],
   ['runnerd', 'Sokak yarışı', 'Street race', YAR], ['fastnerd', 'Yol yarışı', 'Road race', YAR], ['blocknerd', 'Blok yarışı', 'Block race', YAR], ['fightnerd', 'Dövüş yarışı', 'Fight race', YAR],
@@ -42,11 +43,11 @@ function macPencere(f) {
     ${hesapAdiMi(f.hesap) ? `<div class="ek-satir"><a class="ek-dug" href="${profil}">${T('Profili aç', 'Open profile')}</a></div>` : ''}
     <div role="region" aria-label="${T('Bu tarayıcıda', 'In this browser')}" aria-busy="true" data-ark-gecmis><p>${T('Maçlar yükleniyor…', 'Loading matches…')}</p></div></div>`, { sinif: 'ek-ark', ad: baslik });
   const alan = $('[data-ark-gecmis]', p.d);
-  $('a', p.d)?.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  p.d.addEventListener('click', e => {
+    if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     p.kapat(); pen?.kapat();
   });
-  import('./profil.js?v=16').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+  import('./profil.js?v=17').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
     alan.removeAttribute('aria-busy');
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });
@@ -94,7 +95,7 @@ export function arkadasPencere() {
 }
 let adS = 0;
 /** Arkadaşı oyuna çağırır ve beni de o oyunun odasına götürür */
-export function davetEt(f, oyun, tur) { const kod = rastKod(10), c = cagriBul(oyun, tur); if (yarisMi(c)) yarisKur(f, oyun, kod); cagir(f, oyun, kod, c[5]); C.bildir(T(`${esc(f.ad)} çağrıldı`, `Invited ${esc(f.ad)}`)); setTimeout(() => { pen?.kapat(); git(oyun, c[3](kod)); }, 350); }
+export function davetEt(f, oyun, tur) { const kod = rastKod(10), c = cagriBul(oyun, tur); if (yarisMi(c)) yarisKur(f, oyun, kod); cagir(f, oyun, kod, c[5]); C.bildir(T(`${esc(f.ad)} çağrıldı`, `Invited ${esc(f.ad)}`)); setTimeout(() => { pen?.kapat(); git(oyun, c[3](kod, f)); }, 350); }
 function ac(kod) {
   const s = davetAc(kod), y = { kendi: T('Bu senin kendi bağlantın. Onu arkadaşına yolla.', 'This is your own link. Send it to a friend.'), var: T('Bu arkadaş zaten listende.', 'This friend is already on your list.'), cok: T('Listende yer kalmadı (en çok 30 arkadaş).', 'Your list is full (30 friends at most).'), bozuk: T('Bu bağlantı eksik ya da hatalı.', 'This link is incomplete or wrong.') }[s]; C.bildir(y || T('Davet açıldı', 'Invite opened')); return !y;
 }
@@ -117,7 +118,7 @@ function olay(ne, v) {
   else if (ne === 'ayrildi') C.bildir(T(`${esc(v.ad)} arkadaş listenden çıktı`, `${esc(v.ad)} left your friends list`));
   else if (ne === 'tepki') kartEkle({ hal: v.t[0], tema: v.f.tema, yazi: `${v.f.ad}: ${T(v.t[1], v.t[2])}` });
   else if (ne === 'cevap') C.bildir(v.ev ? T(`${esc(v.f.ad)} geliyor!`, `${esc(v.f.ad)} is on the way!`) : T(`${esc(v.f.ad)} şu an oynayamıyor`, `${esc(v.f.ad)} cannot play right now`), 3500);
-  else if (ne === 'davet') { const c = cagriBul(v.oyun, v.tur); kartEkle({ hal: 'wave', tema: v.f.tema, ms: 45000, son: Date.now() + 9e4, yazi: T(`${v.f.ad} seni çağırıyor: ${c[1]} (${OYUNLAR[v.oyun]})`, `${v.f.ad} invites you: ${c[2]} (${OYUNLAR[v.oyun]})`) + (C.mesgul?.() && !K.yaris?.ben?.b ? T('. Gidersen şu anki oyunun yarım kalır.', '. Joining leaves your current game.') : ''), dug: ev => { cevapla(v.f, v.kod, !!ev); if (!ev) return; if (yarisMi(c)) yarisKur(v.f, v.oyun, v.kod); setTimeout(() => git(v.oyun, (c[4] || c[3])(v.kod)), 200); } }); }
+  else if (ne === 'davet') { const c = cagriBul(v.oyun, v.tur); kartEkle({ hal: 'wave', tema: v.f.tema, ms: 45000, son: Date.now() + 9e4, yazi: T(`${v.f.ad} seni çağırıyor: ${c[1]} (${OYUNLAR[v.oyun]})`, `${v.f.ad} invites you: ${c[2]} (${OYUNLAR[v.oyun]})`) + (C.mesgul?.() && !K.yaris?.ben?.b ? T('. Gidersen şu anki oyunun yarım kalır.', '. Joining leaves your current game.') : ''), dug: ev => { cevapla(v.f, v.kod, !!ev); if (!ev) return; if (yarisMi(c)) yarisKur(v.f, v.oyun, v.kod); setTimeout(() => git(v.oyun, (c[4] || c[3])(v.kod, v.f)), 200); } }); }
 }
 let kaydirma = 0;
 export function rozet() { const n = acikSayi(); for (const b of document.querySelectorAll('.ek-ark-d')) { const r = $('.ek-rozet', b); r.hidden = !n; r.textContent = n; b.setAttribute('aria-label', n ? T(`Arkadaşlar, ${n} çevrimiçi`, `Friends, ${n} online`) : T('Arkadaşlar', 'Friends')); b.title = T('Arkadaşlar', 'Friends'); } }

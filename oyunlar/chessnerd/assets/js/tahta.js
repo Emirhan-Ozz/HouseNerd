@@ -1,8 +1,8 @@
 // Tahta: taşları çizer, sürükleme ve tıklamayı alır, hamleleri canlandırır. Oyunun kendisini bilmez;
 // kimin hangi hamleyi yapabileceğini sayfa söyler (izin, yasal), oynanmak isteneni onHamle ile sayfaya bildirir.
-import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=17';
-import { tasSvg, tasKodu, damaSvg } from './taslar.js?v=17';
-import { T, tasAdi } from './dil.js?v=17';
+import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=18';
+import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=18';
+import { T, tasAdi } from './dil.js?v=18';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2,.85,.25,1)';
@@ -283,9 +283,10 @@ export class Tahta {
 }
 
 /** Oynamak için olmayan küçük tahta: tek parça HTML, dinleyici yok */
-export function miniTahta(fen, { yon = 'w', son = '' } = {}) {
+export function miniTahta(fen, { yon = 'w', son = '', tekBasina = false } = {}) {
   let k; try { k = new Konum(fen); } catch { k = new Konum(); }
   const yer = ad => { const x = ad.charCodeAt(0) - 97, y = ad.charCodeAt(1) - 49; return `left:${(yon === 'w' ? x : 7 - x) * 12.5}%;top:${(yon === 'w' ? 7 - y : y) * 12.5}%`; };
-  return `<span class="mini-tahta" aria-hidden="true">${damaSvg}${son ? [son.slice(0, 2), son.slice(2, 4)].map(a => `<i style="${yer(a)}"></i>`).join('') : ''}${Object.entries(k.taslar()).map(([ad, c]) => `<b data-tas="${tasKodu(c)}" style="${yer(ad)}">${tasSvg(tasKodu(c))}</b>`).join('')}</span>`;
+  const tas = tekBasina ? klasikTasSvg : tasSvg;
+  return `<span class="mini-tahta${tekBasina ? ' mini-bagimsiz' : ''}" aria-hidden="true">${tekBasina ? '' : damaSvg}${son ? [son.slice(0, 2), son.slice(2, 4)].map(a => `<i style="${yer(a)}"></i>`).join('') : ''}${Object.entries(k.taslar()).map(([ad, c]) => `<b data-tas="${tasKodu(c)}" style="${yer(ad)}">${tas(tasKodu(c))}</b>`).join('')}</span>`;
 }
 export { alinan };

@@ -6,7 +6,7 @@
 // Sonuç: { id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }
 // durum: 'yerel' hiç gönderilmeyecek · 'bekliyor' sırada · 'gonderildi' sunucu aldı ('sunucu' alanı onun durumu) · 'ret'
 // Geçmiş IndexedDB'dedir (nerd-sonuc); açılamazsa bellekte durur. Hiçbir işlev oyuna hata fırlatmaz.
-import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=16';
+import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=17';
 
 const DB = 'nerd-sonuc', TABLO = 'sonuc';
 // bitir() anında eşzamanlı yazılır, IndexedDB'ye geçince silinir: kapanan sayfada işlem yarım kalabilir.
@@ -64,19 +64,29 @@ async function islem(mod, is) {
 /** Aynı kimlik varsa dokunmaz: yedekten dönüş gönderilmiş bir sonucu geri "bekliyor" yapamaz. */
 async function ekle(k) {
   const oldu = await islem('readwrite', t => {
-    const istek = t.add(k);
-    istek.onerror = e => { if (istek.error?.name === 'ConstraintError') e.preventDefault(); };
+    const istek = t.get(k.id);
+    istek.onsuccess = () => {
+      const eski = istek.result;
+      if (!eski) t.add(k);
+      else if (k.bildirim && !eski.bildirim && !eski.silindi) t.put({ ...eski, bildirim: k.bildirim, dogrulama: k.dogrulama, durum: k.durum });
+    };
   });
   if (oldu) yaz(YEDEK + k.id, null);
   else {
-    bellek.set(k.id, k);
+    const eski = bellek.get(k.id);
+    if (!eski) bellek.set(k.id, k);
+    else if (k.bildirim && !eski.bildirim && !eski.silindi) bellek.set(k.id, { ...eski, bildirim: k.bildirim, dogrulama: k.dogrulama, durum: k.durum });
     if (!await ac()) yaz(YEDEK + k.id, null); // depo hiç yok: yedekler 5 MB'ı doldurmasın
   }
 }
 
 async function guncelle(k) {
-  if (bellek.has(k.id)) bellek.set(k.id, k);
-  else await islem('readwrite', t => { t.put(k); });
+  if (bellek.has(k.id)) {
+    if (!bellek.get(k.id).silindi) bellek.set(k.id, k);
+  } else await islem('readwrite', t => {
+    const istek = t.get(k.id);
+    istek.onsuccess = () => { if (istek.result && !istek.result.silindi) t.put(k); };
+  });
 }
 
 async function bekleyenler() {
@@ -96,6 +106,25 @@ function kurtar() {
     if (!k?.id || !k.oyun || silinmis(k)) yaz(a, null);
     else yazSirada(() => ekle(k));
   }
+}
+
+/** Sabit kimlikli oyunları içe alır. Yeni biten oyunlar sayfa kapanmasına karşı da yedeklenir. */
+export function gecmiseYaz(k, yedekle = false) {
+  if (silinmis(k)) return yazim;
+  if (yedekle) yaz(YEDEK + k.id, JSON.stringify(k));
+  const yazildi = yazSirada(() => ekle(k));
+  if (yedekle && k.durum === 'bekliyor') gonder();
+  return yazildi;
+}
+
+/** Kaynak kayıt eski bir sekmede veya bulut kopyasında kalmış olsa da yeniden içe alınmasın. */
+export function kaydiSil(k) {
+  yaz(YEDEK + k.id, null);
+  const silinen = { id: k.id, oyun: k.oyun, t: k.t, sahip: k.sahip, ayrinti: { id: k.ayrinti?.id }, silindi: true };
+  return yazSirada(async () => {
+    bellek.set(k.id, silinen);
+    if (await islem('readwrite', t => { t.put(silinen); })) bellek.delete(k.id);
+  });
 }
 
 // "Her şeyi sil"den sonra sayfa hemen yenilendiği için kayıtlar sonraki açılışta silinir.
@@ -162,9 +191,9 @@ export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = nul
 }
 
 /** Bu oyunun sonuçları, yeniden eskiye. sahip: verilmezse şimdiki oyuncu, null misafir, '*' herkes. */
-export async function gecmis(oyun, { sahip = simdikiSahip(), sinir = Infinity } = {}) {
+export async function gecmis(oyun, { sahip = simdikiSahip(), sinir = Infinity, silinenler = false } = {}) {
   await yazim;
-  const uygun = k => (sahip === '*' || k.sahip === sahip) && !silinmis(k);
+  const uygun = k => (silinenler || !k.silindi) && (sahip === '*' || k.sahip === sahip) && !silinmis(k);
   const liste = [];
   await islem('readonly', t => {
     const i = t.index('oyun').openCursor(IDBKeyRange.bound([oyun, 0], [oyun, Infinity]), 'prev');
@@ -190,11 +219,35 @@ export function sil(oyun) {
 
 let kuyruk = Promise.resolve(), yeniden = null;
 
+async function macBildir(k) {
+  const { id, katil, kazanan, ayrinti } = k.bildirim;
+  let r;
+  if (katil) {
+    r = await rpc('hn_mac_katil', { p_mac: id, p_sahip: k.sahip });
+    if (k.sahip !== simdikiSahip()) return;
+    if (r.veri?.ok && (r.veri.oyun !== k.oyun || r.veri.mod !== k.mod)) {
+      await guncelle({ ...k, durum: 'ret' });
+      return;
+    }
+  }
+  if (!katil || r.veri?.ok) {
+    r = await rpc('hn_mac_bildir', { p_mac: id, p_sahip: k.sahip, p_kazanan: kazanan, p_ayrinti: ayrinti });
+  }
+  if (k.sahip !== simdikiSahip()) return;
+  const durum = r.veri?.durum, kod = r.veri?.error;
+  if (durum && durum !== 'bekliyor') await guncelle({ ...k, durum: 'gonderildi', sunucu: durum });
+  else if (kod && !['err_rakip', 'err_rate_limit', 'err_too_fast'].includes(kod)) {
+    await guncelle({ ...k, durum: 'ret', hata: kod });
+  } else if (r.hata === 'hata') await guncelle({ ...k, durum: 'ret', hata: r.kod });
+  else yenidenDene();
+}
+
 async function bosalt() {
   await yazim;
   for (const k of await bekleyenler()) {
     // Yalnız sahibinin oturumunda gider. Misafirin sonucu hiç 'bekliyor' olmaz.
     if (k.sahip !== simdikiSahip() || silinmis(k)) continue;
+    if (k.bildirim) { await macBildir(k); continue; }
     if (!k.sunucu && !(k.tekrar && k.deneme) && k.son && k.son < Date.now()) {
       await guncelle({ ...k, durum: 'yerel' }); continue;
     }

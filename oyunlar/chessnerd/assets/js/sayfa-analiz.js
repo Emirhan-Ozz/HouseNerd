@@ -1,24 +1,39 @@
 // Analiz tahtası: hamle ağacı, motorun önerdiği yollar, bilgisayar incelemesi, hatalarını çözme.
-import { Konum, uci, pgnOku, BASLANGIC } from './satranc.js?v=17';
-import { Tahta } from './tahta.js?v=17';
-import { D, sakla, oyunBul } from './kayit.js?v=17';
-import { T, figur } from './dil.js?v=17';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala } from './parca.js?v=17';
-import { Beyin, kazanma, isabet, puanYaz } from './beyin.js?v=17';
-import { acilisAdi, acilisListesi } from './acilislar.js?v=17';
-import { oyunPgn, analizBag, analizYolu, hamleAyir, konumKur } from './baglanti.js?v=17';
-import { rakipAdi } from './rakipler.js?v=17';
-import { sonucYazi } from './ekran.js?v=17';
-import { oyunBaslat } from './baslat.js?v=17';
-import { UNLU } from './unlu.js?v=17';
-import { hamleSesi, cal } from './ses.js?v=17';
-import { basar } from './basarim.js?v=17';
+import { Konum, uci, pgnOku, BASLANGIC } from './satranc.js?v=18';
+import { Tahta } from './tahta.js?v=18';
+import { D, sakla, oyunBul } from './kayit.js?v=18';
+import { T, figur } from './dil.js?v=18';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala } from './parca.js?v=18';
+import { Beyin, kazanma, isabet, puanYaz } from './beyin.js?v=18';
+import { acilisAdi, acilisListesi } from './acilislar.js?v=18';
+import { oyunPgn, analizBag, analizYolu, hamleAyir, konumKur } from './baglanti.js?v=18';
+import { rakipAdi } from './rakipler.js?v=18';
+import { sonucYazi } from './ekran.js?v=18';
+import { oyunBaslat } from './baslat.js?v=18';
+import { UNLU } from './unlu.js?v=18';
+import { hamleSesi, cal } from './ses.js?v=18';
+import { basar } from './basarim.js?v=18';
+import { kayittanOyun, satrancGecmisi } from './gecmis.js?v=18';
 
 const NOT = [[19, '??', 'kotu', ['Büyük hata', 'Blunder']], [11, '?', 'hata', ['Hata', 'Mistake']], [6, '?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
-export default function (ana, { yol, sorgu, baslik }) {
+export default async function (ana, { yol, sorgu, baslik }) {
   let kapali = false, say = 0, oyun = null, bas = BASLANGIC, yon = sorgu.get('yon') === 'b' ? 'b' : 'w', hamleler = [], ad = T('Analiz tahtası', 'Analysis board'), alt = '', beyaz = '', siyah = '';
-  if (yol[0] === 'oyun') { oyun = oyunBul(yol[1]); if (oyun) { bas = oyun.bas; hamleler = oyun.hamleler; yon = oyun.ben || 'w'; const r = oyun.tur === 'bot' ? rakipAdi(oyun.seviye) : oyun.ad || T('Siyah', 'Black'), b = oyun.ben ? D.ad || T('Sen', 'You') : T('Beyaz', 'White'); [beyaz, siyah] = oyun.ben === 'b' ? [r, b] : [b, r]; ad = `${beyaz} – ${siyah}`; alt = oyun.sonuc ? sonucYazi(oyun.sonuc, oyun.ben).join('. ') : T('Sürüyor', 'In progress'); } else bildir(T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser')); }
+  if (yol[0] === 'oyun') {
+    oyun = oyunBul(yol[1]);
+    if (!oyun) {
+      const satir = (await satrancGecmisi()).find(k => k.ayrinti?.id === yol[1]);
+      if (!ana.isConnected) return;
+      if (satir) oyun = kayittanOyun(satir);
+    }
+    if (oyun) {
+      bas = oyun.bas || BASLANGIC; hamleler = oyun.hamleler || []; yon = oyun.ben || 'w';
+      const r = oyun.tur === 'bot' ? rakipAdi(oyun.seviye) : oyun.ad || T('Siyah', 'Black');
+      const b = oyun.ben ? D.ad || T('Sen', 'You') : T('Beyaz', 'White');
+      [beyaz, siyah] = oyun.ben === 'b' ? [r, b] : [b, r]; ad = `${beyaz} – ${siyah}`;
+      alt = oyun.sonuc ? sonucYazi(oyun.sonuc, oyun.ben).filter(Boolean).join('. ') : T('Sürüyor', 'In progress');
+    } else bildir(T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser'));
+  }
   else if (yol[0] === 'unlu' && UNLU[yol[1]]) { const u = UNLU[yol[1]], k = new Konum(); hamleler = u.h.split(' ').map(s => { const m = k.sanOku(s); k.yap(m); return uci(m); }); ad = T(...u.ad);[beyaz, siyah] = T(u.kim, u.en || u.kim); alt = `${beyaz} – ${siyah}, ${T(u.yer, u.yerEn || u.yer)}`; yon = u.yon || 'w'; }
   else if (yol[0] === 'acilis') { const a = acilisListesi()[+yol[1]]; if (a) { const k = new Konum(); hamleler = a.hamleler.map(s => { const m = k.sanOku(s); k.yap(m); return uci(m); }); ad = T(a.ad, a.en); } }
   else { if (sorgu.get('fen')) { try { new Konum(sorgu.get('fen')); bas = sorgu.get('fen'); } catch { bildir(T('Bu konum geçerli değil', 'That position is not valid')); } } hamleler = hamleAyir(sorgu.get('h')); }

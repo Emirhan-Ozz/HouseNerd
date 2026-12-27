@@ -44,7 +44,7 @@ function kitaplik() {
   if (globalThis.supabase?.createClient) return Promise.resolve();
   return new Promise((tamam, hata) => {
     const s = document.createElement('script');
-    s.src = new URL('./vendor/supabase.js?v=16', import.meta.url).href;
+    s.src = new URL('./vendor/supabase.js?v=17', import.meta.url).href;
     s.onload = () => tamam();
     s.onerror = () => { s.remove(); hata(new Error('supabase-js yüklenemedi')); };
     document.head.append(s);

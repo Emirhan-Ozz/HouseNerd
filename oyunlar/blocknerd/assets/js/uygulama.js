@@ -1,6 +1,6 @@
 // BlockNerd'in iskeleti: üst menü, ayarlar, konuşma balonu, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D sahne hep aynıdır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, yildizTop, siradaki, bugun } from './kayit.js?v=10'; import { T, dil } from './dil.js?v=10'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=10'; import { ses, sesHazirla, sesDunya, muzik } from './ses.js?v=10'; import { oda, odaAc, kaliteKur } from './oda.js?v=10'; import { DUNYA, RENK } from './dunya-ad.js?v=10'; import { BOLUMLER } from './bolumler.js?v=10'; import { ROZET, rozetBak } from './rozet.js?v=10';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=16';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=17';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=10'), album: () => import('./sayfa-album.js?v=10'), sonsuz: () => import('./sayfa-sonsuz.js?v=10'), gunluk: () => import('./sayfa-gunluk.js?v=10'), skorlar: () => import('./sayfa-skorlar.js?v=10'), oyna: () => import('./sayfa-oyun.js?v=10'), yaris: () => import('./sayfa-oyun.js?v=10'), siralama: () => import('./sayfa-siralama.js?v=10'), profil: () => import('./sayfa-siralama.js?v=10') };
 /** Arkadaşlar ortak pakettendir; Günün Tahtası'nın puanı listelerinde görünür */
@@ -53,7 +53,7 @@ function hata3b(ana, e) { perde(); ana.innerHTML = `<section class="yaprak dar">
 addEventListener('hashchange', () => git());
 // Üye ana menüye döndüğünde de bekleyen doğrulamalar devam etsin.
 try {
-  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=16').catch(() => {});
+  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=17').catch(() => {});
 } catch { /* depo kapalı */ }
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 $('#perdeYazi').textContent = T('Nerdy blokları diziyor', 'Nerdy is stacking the blocks'); dunyaKur(evDunya()); odaAc().catch(() => 0); git();
