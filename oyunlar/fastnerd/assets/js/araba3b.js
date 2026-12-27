@@ -1,6 +1,6 @@
 // Nerdy'nin arabaları: hepsi üstü açık, çünkü Nerdy yukarıdan görünmeli. YERI: koltuk, direksiyon, egzoz ve ön teker yerleri.
-import { M } from './gl.js?v=7'; import { at } from './atlas.js?v=7'; import { ARABA } from './araclar.js?v=7';
-import { MAT, BOYA, CAM, METAL, PARLAK, FAR, STOP, ISIL, ATL, ATLI, RMAT, KUMAS, YANSON, KRIS, teker, tekerler, isiklar } from './kasa.js?v=7';
+import { M } from './gl.js?v=8'; import { at } from './atlas.js?v=8'; import { ARABA } from './araclar.js?v=8';
+import { MAT, BOYA, CAM, METAL, PARLAK, FAR, STOP, ISIL, ATL, ATLI, RMAT, KUMAS, YANSON, KRIS, teker, tekerler, isiklar } from './kasa.js?v=8';
 const B = '#ffffff', LAS = '#17181c', IC = '#1d2027', PI = Math.PI;
 /** y, z: koltuk; o: Nerdy ölçeği; e: egzozlar; t: ön teker [x, z, r, en, jant]; h: yerden yükseklik */
 export const YERI = {

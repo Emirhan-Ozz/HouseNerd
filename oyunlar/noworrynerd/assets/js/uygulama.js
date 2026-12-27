@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=9';
-import { T, dil } from './dil.js?v=9';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=9';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=13';
-import { ses } from './ses.js?v=9';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=10';
+import { T, dil } from './dil.js?v=10';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=10';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
+import { ses } from './ses.js?v=10';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=9'), oyunlar: () => import('./sayfa-liste.js?v=9'), oyna: () => import('./sayfa-oyun.js?v=9'), yaris: () => import('./sayfa-oyun.js?v=9'), gunluk: () => import('./sayfa-gunluk.js?v=9'), defter: () => import('./sayfa-defter.js?v=9') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=10'), oyunlar: () => import('./sayfa-liste.js?v=10'), oyna: () => import('./sayfa-oyun.js?v=10'), yaris: () => import('./sayfa-oyun.js?v=10'), gunluk: () => import('./sayfa-gunluk.js?v=10'), defter: () => import('./sayfa-defter.js?v=10'), siralama: () => import('./sayfa-siralama.js?v=10') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -21,7 +21,7 @@ export function ayarlar() {
   p.d.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 16); sakla(); } });
   p.d.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') ses('dogru'); if (k === 'sakin') kok.classList.toggle('sakin', D.ayar.sakin); eko.ayar(k); } else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); dilSec(b.dataset.dil); } else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Madalyaların, rekorların, tariflerin ve çay ocağın bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your medals, records, recipes and tea house are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); } });
 }
-const MENU = [['', 'Ada', 'Island'], ['oyunlar', 'Oyunlar', 'Games'], ['gunluk', 'Günün Üçlüsü', 'Daily Trio'], ['defter', 'Defter', 'Notebook']];
+const MENU = [['', 'Ada', 'Island'], ['oyunlar', 'Oyunlar', 'Games'], ['gunluk', 'Günün Üçlüsü', 'Daily Trio'], ['defter', 'Defter', 'Notebook'], ['siralama', 'Sıralama', 'Ranking']];
 function menu(s) { const b = $('.menu'); kok.classList.toggle('oyunda', s === 'oyna' || s === 'yaris'); if (!b.firstChild) { b.innerHTML = `<a class="atla" href="#main">${T('İçeriğe geç', 'Skip to content')}</a><div class="menu-ic"><a class="marka" href="#/" aria-label="NoWorryNerd">NoWorry<i>Nerd</i></a><nav></nav>${eko.arac()}<button type="button" class="yuv" id="ayarBtn" aria-label="${T('Ayarlar', 'Settings')}" title="${T('Ayarlar', 'Settings')}">${simge('gear', 22)}</button></div>`; } $('nav', b).setAttribute('aria-label', T('Menü', 'Menu')); $('nav', b).innerHTML = MENU.map(([m, tr, en]) => `<a href="#/${m}"${m === s ? ' aria-current="page"' : ''}>${T(tr, en)}</a>`).join(''); eko.tazele(); }
 const LAF = () => [T('Hindistan cevizim bitmeden bir tur daha.', 'One more round before my coconut runs out.'), T('Sıkıntı mı? O buraya giremez, kapıda yengeç var.', 'Boredom? Cannot get in. There is a crab at the door.'), T('Acele yok, ada bir yere gitmiyor.', 'No rush. The island is not going anywhere.'), T('Ben güneş kremi sürdüm, sen düğmeye basma.', 'I put on sunscreen. You keep off the button.'), T('Arılara dokunma, geçen yaz kavga ettik, barıştık.', 'Leave the bees alone. We only just made up.'), T('Arkadaşını ekle, aynı oyunda yarışın.', 'Add a friend and race them in the same game.')];
 let durtme = 0, durtS = 0;

@@ -1,5 +1,5 @@
 // Sahil Mutfağı: on temel malzeme, gerisi tencerede. Çizimler kalıplardan üretilir: [kalıp, renkler…]
-import { C, E, R, Y } from './esya.js?v=9';
+import { C, E, R, Y } from './esya.js?v=10';
 const L = '#14304a';
 const K = {
   kase: (ic, ust = '#fff', kase = '#3f9be8') => [['M-44 -6H44C44 24 26 40 0 40C-26 40 -44 24 -44 -6Z', kase], [E(0, -6, 44, 13), '#fffaf0'], [E(0, -6, 37, 9.5), ic], [C(-14, -8, 5) + C(8, -4, 6) + C(18, -9, 4) + C(-2, -11, 4), ust], ['M-32 12Q-26 26 -14 31', '#ffffff66', 5]],

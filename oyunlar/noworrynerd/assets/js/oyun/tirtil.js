@@ -1,6 +1,6 @@
 // Kıtır Kıtır: tırtıl meyve yedikçe uzar, kenardan çıkan öbür kenardan girer. Sekiz meyvede bir koza örer, bahçe değişir.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, karis } from '../cizgi.js?v=9';
-import { esya } from '../esya.js?v=9';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, karis } from '../cizgi.js?v=10';
+import { esya } from '../esya.js?v=10';
 const MEYVE = ['elma', 'cilek', 'kiraz', 'portakal', 'limon', 'karpuz', 'muz'], YON = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 const BAHCE = [['#8ed27a', '#7fc76c', '#4f9a48'], ['#ffd98a', '#fbcb70', '#c98a2e'], ['#9ddfe0', '#8bd2d6', '#3c96a0'], ['#d9b8f2', '#cda8ea', '#8a5cc0'], ['#ffb7a0', '#fba78d', '#c85a3c']];
 export default function (o) {

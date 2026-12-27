@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=10';
-import { T, dil } from './dil.js?v=10';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=10';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=13';
-import { sembolSvg, seker } from './sekerler.js?v=10';
-import { cal } from './ses.js?v=10';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=11';
+import { T, dil } from './dil.js?v=11';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=11';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
+import { sembolSvg, seker } from './sekerler.js?v=11';
+import { cal } from './ses.js?v=11';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=10'), harita: () => import('./sayfa-harita.js?v=10'), oyna: () => import('./sayfa-oyun.js?v=10'), gunluk: () => import('./sayfa-oyun.js?v=10'), telas: () => import('./sayfa-oyun.js?v=10'), defter: () => import('./sayfa-defter.js?v=10') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=11'), harita: () => import('./sayfa-harita.js?v=11'), oyna: () => import('./sayfa-oyun.js?v=11'), gunluk: () => import('./sayfa-oyun.js?v=11'), telas: () => import('./sayfa-oyun.js?v=11'), defter: () => import('./sayfa-defter.js?v=11'), siralama: () => import('./sayfa-siralama.js?v=11') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
@@ -33,7 +33,7 @@ export function ayarlar() {
 }
 
 /* ---------- tente ---------- */
-const MENU = [['harita', 'Pasta', 'Cake', 'pasta'], ['gunluk', 'Günün Tepsisi', 'Daily Tray', 'yumurta'], ['telas', 'Telaş', 'Rush', 'dahi'], ['defter', 'Defter', 'Notebook', 'biskuvi2']];
+const MENU = [['harita', 'Pasta', 'Cake', 'pasta'], ['gunluk', 'Günün Tepsisi', 'Daily Tray', 'yumurta'], ['telas', 'Telaş', 'Rush', 'dahi'], ['defter', 'Defter', 'Notebook', 'biskuvi2'], ['siralama', 'Sıralama', 'Ranking', 'akide']];
 function tente(s) {
   const b = $('.tente'); kok.classList.toggle('oyunda', ['oyna', 'gunluk', 'telas'].includes(s));
   if (!b.firstChild) { b.innerHTML = `<a class="atla" href="#main">${T('İçeriğe geç', 'Skip to content')}</a><div class="tente-ic"><a class="marka" href="#/" aria-label="CandyNerd">${nerdy('idle', 'marka-nerdy')}<span class="marka-yazi">Candy<i>Nerd</i></span></a><nav></nav>${eko.arac()}<button type="button" class="yuv" id="ayarBtn" aria-label="${T('Ayarlar', 'Settings')}" title="${T('Ayarlar', 'Settings')}">${simge('gear', 22)}</button></div><div class="tente-sacak" aria-hidden="true"></div>`; canlandir(b); }

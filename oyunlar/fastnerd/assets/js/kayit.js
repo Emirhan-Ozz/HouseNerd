@@ -1,5 +1,5 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=13';
-import { ARABA, METRE } from './araclar.js?v=7';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=14';
+import { ARABA, METRE } from './araclar.js?v=8';
 const ANAHTAR = 'fastnerd-1';
 /** araba: { id: { motor, direksiyon, renk } } sahip olunanlar · skor: { mod: [{ p, m, w, a, t }] } en iyi on · dunya: { id: en uzun metre } · gun: { '2026-12-25': { n, p, m } } · gorev: { bit, no, l: [{ n, i }] } */
 const ILK = () => ({ dil: '', para: 0, secim: { araba: 'karton', mod: 'sonsuz', dunya: 'classic', kiyafet: '' }, araba: { karton: { motor: 0, direksiyon: 0, renk: 0 } }, guc: { nitro: 0, miknatis: 0, kalkan: 0, yavas: 0, iki: 0, dev: 0 }, skor: { sonsuz: [], ters: [], tur: [], sure: [] }, dunya: {}, gun: {}, gorev: { bit: 0, no: 3, l: [{ n: 0, i: 0 }, { n: 1, i: 0 }, { n: 2, i: 0 }] }, cikartma: {}, gordu: {},

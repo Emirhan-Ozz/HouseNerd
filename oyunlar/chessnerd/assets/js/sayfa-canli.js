@@ -1,16 +1,16 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Sunucuda oyun tutulmaz; iki tarayıcı birbirinin hamlesini kurallara göre denetler, sayfayı yenileyen oyunu karşı taraftan geri alır.
-import { D, sakla, oyunBul } from './kayit.js?v=15';
-import { T } from './dil.js?v=15';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=15';
-import { Ekran, sonucYazi } from './ekran.js?v=15';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=15';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=15';
-import { SURELER } from './rakipler.js?v=15';
-import { BASLANGIC, Konum } from './satranc.js?v=15';
-import { pgnKopyala } from './baglanti.js?v=15';
-import { cal } from './ses.js?v=15';
-import { basar } from './basarim.js?v=15';
+import { D, sakla, oyunBul } from './kayit.js?v=16';
+import { T } from './dil.js?v=16';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=16';
+import { Ekran, sonucYazi } from './ekran.js?v=16';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=16';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=16';
+import { SURELER } from './rakipler.js?v=16';
+import { BASLANGIC, Konum } from './satranc.js?v=16';
+import { pgnKopyala } from './baglanti.js?v=16';
+import { cal } from './ses.js?v=16';
+import { basar } from './basarim.js?v=16';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
