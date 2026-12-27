@@ -27,3 +27,29 @@ Bekçi `gece/hesap-ve-liderlik` dalında çalışırken Claude'un ayrı klasörd
 **27.12.2026 11:55:** Gece dalı `421f4b5`'e kadar (31 görev) birleştirildi. CandyNerd'in kısa telefondaki açılışında Nerdy rozetin
 üstüne biniyordu, ChessNerd'in puanlı davet kartı sahnesizdi; ikisi düzeltildi. SQL 040900-041100, `puanli.js` ve `sonuc.js`
 güvenlik için okundu, açık bulunmadı. SQL testi 24/24, `kontrol.mjs` 174 sayfa, 0 sorun.
+
+## Sıradaki iş: menüler (Deniz'in isteği, 27.12.2026: "çok yapay duruyor")
+
+Bu iş görsel dalda yapılır, bekçinin listesinde değildir. İkisi aynı CSS'e dokunmasın.
+
+**Sorun:** Sekiz oyunda aynı "HouseNerd" hapı, aynı ince çizgi simgeler, sağda eşit ağırlıkta 5-6 düğme. BallNerd, FastNerd ve BlockNerd'de menü sahnenin üstünde yüzen koyu ya da beyaz haplar. Hiçbiri oyunun dünyasından bir nesne gibi durmuyor.
+
+**Ortak kurallar**
+- [ ] Sağ taraf sadeleşir: hesap, arkadaşlar ve ayarlar kalır. Tema, göz ve dil Ayarlar'a taşınır; Ayarlar'da yoksa önce oraya eklenir, hiçbir özellik kaybolmaz.
+- [ ] HouseNerd düğmesi her oyunda aynı kapı fikridir ama o oyunun malzemesinden yapılır. Yeri değişmez: sol kenardan en çok 24 piksel.
+- [ ] Seçili sayfa beyaz hapla değil, oyunun kendi işaretiyle belli olur.
+- [ ] Bütün düğmelerin üzerine gelme, basma ve klavye odağı hâli vardır; "az hareket" ayarında kıpırdamaz.
+
+**Oyun oyun**
+- [ ] BallNerd: bilardo masasının ahşap bandı, pirinç köşeler; seçili sayfanın yanında numaralı top.
+- [ ] BlockNerd: menü başlıkları tahtadaki parçalar gibi dizilen renkli bloklar; seçili blok yerine oturmuş durur.
+- [ ] CandyNerd: tente kalır; başlıklar tenteden sarkan şeker etiketleri olur.
+- [ ] ChessNerd: tahtanın ahşap kenarı; seçili sayfanın altında tahta karesi, yanında küçük taş.
+- [ ] FastNerd: yol tabelası; seçili sayfa yanan şerit oku, para göstergesi kilometre sayacı gibi.
+- [ ] FightNerd: çizgi roman başlık şeridi, eğik kareler; seçili sayfa patlama balonu.
+- [ ] NoWorryNerd: ada iskelesinin tahta tabelası; ana sayfada da görünür (şimdi orada menü yok).
+- [ ] RunNerd: mahalle sokak tabelaları; simge düğmelerin adı da görünür.
+- [ ] TennisNerd: kort çizgileri ve file; seçili sayfada top.
+- [ ] Portal: düğmeler apartmanın zil paneli ve posta kutusu gibi.
+
+**Bitti sayılması için:** 320, 390, 768, 1024, 1280, 1440 ve 1920 pikselde taşma ve üst üste binme yok, 20 harfli kullanıcı adıyla da. Dokunma alanı en az 44 piksel, yazı karşıtlığı en az 4,5. Bütün temalarda ve bayram kıyafetlerinde bakılır, önce/sonra görüntüsü alınır, `kontrol.mjs` 0 sorun.
