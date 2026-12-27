@@ -2,6 +2,8 @@
 
 ## Şu anki durum
 
+**BallNerd hata ve hız turu (27.12.2026, sürüm 16)** Görev tamam. Düzeltilen altı hata: iki kişide açılış sırası, yenileme ya da tema değişince maçın sıfırlanması, Günün Masası denemesinin baştan alınabilmesi, bozuk kayıtta Salon'un açılmaması, canlı maçta ölü soket, rakip elde beyazı koyarken donma (132–267 ms → 18–56 ms). Ayrıntı ve ölçümler `docs/hatalar.md`. `test/tur-tarayici.js` 7/7, `mac-tarayici.js` 9/9, `node kontrol.mjs` 0 sorun (213 sn). Dikkat: `onHesap().l` toplarında `m` yok, `kopya()` ile kopyalanmaz; `D`'ye yeni alan eklenirse `kayit.js` içindeki `duzelt`'e de bak. Gerçek telefon ve canlı Supabase denenmedi.
+
 **BallNerd Maç geçmişi, Claude denetimi (27.12.2026)** Görev tamam. Codex'in ekranı yerindeydi; limitte yarım kalan yalnız testti (500 maç profil açıkken yazıldığı için ekran yeniden çizilmiyordu). Ayrıca dar telefonda menünün son düğmesi taşıyordu: `ballnerd.css`'te menü yazıları artık iki satıra kırılıyor. `mac-tarayici.js` 9/9, `node kontrol.mjs ballnerd` 0 sorun; 320 px'te boş durum, liste, ayrıntı ve profil ekran görüntüsüyle bakıldı.
 
 **Tam kontrol yeşil (27.12.2026).** `node kontrol.mjs`: 31 test dosyası, 174 sayfa, 0 sorun (234 ve 281 sn). Eski 145 sn sınırına artık sığmıyordu: `test/` altındaki tarayıcı testleri sayfa taramasıyla aynı anda koşunca birkaç kat yavaşlıyordu. Artık tarama ve oyun testleri bitince tek tek koşuyorlar, genel sınır 480 sn (bekçi 10 dk tanır). `puanli.mjs` testleri de ikişer değil sırayla; 25 sn test sınırı ve denetimler aynı. `mac-tarayici.js` 9/9. Gerçek telefon ve canlı Supabase denenmedi.

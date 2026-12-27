@@ -228,3 +228,40 @@ Motor ve SQL grubu tek başına 59/59 geçti (72,5 sn). Genel koşuda yalnız bi
 **Kanıt ve düzeltme.** Bir tam koşuda ortak hesapta 30 dakika senaryosu `wn_auth` silinmesini beklerken kaldı. Ayrı koşuda ortak hesapta 20 test geçti, 1 isteğe bağlı test atlandı (16,6 sn), puanlı maç 4/4 geçti (35,6 sn). Farklı Chrome seçenekleri ve test sıraları 145 saniyelik sınır içinde temiz sonuç vermedi. Bu denemeler geri alındı. `kontrol.mjs` kesilen test dosyalarını ve kesinti nedenini yazıyor. Test listesi, süre sınırı ve kontroller korunuyor.
 
 Son tam koşu 145,6 saniyede 3 sorunla çıktı. Genel süre sınırı motor/SQL grubunu ve `test/sonuc.mjs` dosyasını kesti. Ortak sonuç dosyası ayrı çalıştırıldığında 8/8 geçti (8,5 sn). Son `node kontrol.mjs noworrynerd` koşusu 16 açılışta 0 sorunla 10,9 saniyede tamamlandı.
+
+## BallNerd hata ve hız turu (27.12.2026, sürüm 16)
+
+Testler: `oyunlar/ballnerd` içinde `node --test test/tur-tarayici.js` (7 senaryo). Düzeltmeden önceki kodda (4264efd) ilk altısı kaldı, yedincisi (2B masa) geçti. Şimdi 7/7.
+
+### Hatalar
+
+| Hata (nasıl tekrarlanır) | Kanıt (düzeltmeden önce) | Düzeltme |
+| --- | --- | --- |
+| İki kişi: açılışı hep 1. oyuncu yapıyordu, rövanşta da. Sıra yalnız bota karşı oynanan maç sayısıyla değişiyordu. | Üç maçta açan: Ada, Ada, Ada. | `sayfa-mac.js`, `kayit.js`: `ikiSira` her biten iki kişilik maçta döner (Ada, Deniz, Ada). |
+| Maç ortasında sayfayı yenilemek (ya da tema değiştirmek) yeni maç açıyor, ilk vuruşta yarım kalan maçın üstüne yazıyordu. | Yenilemeden sonra sokulan 3 numara masaya dönmüş. | `sayfa-mac.js`: ilk kayıtla adres `#/mac/devam` olur, aynı maç sürer. |
+| Günün Masası: sayılan denemeden çıkıp girmek (ya da yenilemek) masayı ve vuruş sayısını sıfırlıyordu. Toplar dönerken çıkmak kötü vuruşu siliyordu. | Bir vuruş sonrası kart yine "Masaya geç" diyor. | `sayfa-gunluk.js`: deneme her vuruşta, sonuç belli olur olmaz (animasyondan önce) `gunYari`'ye yazılır. Kartta "Devam et". |
+| Bozuk kayıtta Salon açılmıyordu. | `{"mac":{}}` ile ana menü hiç çizilmiyor. | `kayit.js`, `duzelt`: tanınmayan maç, seçim, gün, atış ve rakip kayıtları varsayılana döner. |
+| Canlı maç: ağ değişince ya da bağlantı sessizce ölünce soket "açık" sanılıyor, vuruşlar boşa gidiyor, yeniden bağlanılmıyordu (ChessNerd'deki hatanın aynısı). | Sahte sokette `offline` + `online` sonrası tek soket. | `canli.js`: kalp atışının yanıtı beklenir (15 sn), `online` olayında hemen, sekme öne gelince 4 sn içinde yanıt yoksa yeniden bağlanır. |
+| Rakip elde beyazı yerleştirirken ekran donuyordu: konum taraması tek karede yapılıyordu. | Node'da seviye 10: en uzun düşünme parçası 136 ms. | `rakip.js`, `yerSec` üreteç oldu; her konum ayrı parça. Seçtiği atış aynı. |
+
+### Hız
+
+Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi. Gerçek telefon değil; sayılar yalnız önce/sonra karşılaştırması içindir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Rakip 10 elde beyaz, dağılmış masa: en uzun oda güncellemesi (ms, 3 masa) | 197 / 267 / 132 ve 204 / 254 / 135 | 18 / 29 / 19 ve 56 / 20 / 18 |
+| Açılış: istek / KB (açılmış) | 59 / 654 | 59 / 654 |
+| Açılış: ilk çizim, 5 açılışın ortancası (ms) | 112–116 | 116–136 |
+| Açılış vuruşu, 3B: ortalama / en kötü %1 kare (ms) | 9,1 / 7,3 ve 7,3 / 8,2 | 8,5 / 7,1 ve 7,3 / 7,6 |
+| Açılış vuruşu, 2B: ortalama / en kötü %1 kare (ms) | 8,9 / 53,8 ve 7,1 / 7,2 | 7,3 / 7,2 ve 8,8 / 34,5 |
+
+Kare ve ilk çizim farkları gürültüdür (tek tük uzun kare ortalamayı %1 değerinin üstüne çıkarabiliyor); bu yollar değişmedi.
+
+**Fizik adımı** (Node, bu bilgisayar, 60 tam güçte açılış): ortalama 2,6 µs, %99 7,8 µs, en uzun 0,95 ms; bir açılışın tamamını baştan hesaplamak ortalama 2,4 ms, %95 3,1 ms. Hızlandırmaya gerek yok, fizik koduna dokunulmadı.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+8 ve 9 Top kural köşeleri (açılışta 8, erken 8, 8 + beyaz, açık masada 8, faulde 9, kombine 9; `test/fizik.mjs` 425/425); falso (geri çekme, takip, yan falsonun banttan sapma yönü); Atış Okulu'nun 48 atışı ve nişan payları (`test/icerik.mjs`); WebGL2 yokken 2B masa (`getContext('webgl2')` kapatılarak ve `?duz` ile telefon dikey/yatay: bota karşı 8 ve 9 Top, iki kişi 8 Top, Atış Okulu, Günün Masası); 3B masaüstünde aynı maçlar; canlı maçta ortada kaybolan vuruş iletisinin nabızla tamamlanması (gerçek fizik, iki tarafta aynı top konumları). Gerçek telefon, gerçek ağ kopması ve canlı Supabase denenmedi.
+
+**Kalan:** bota ve aynı ekranda oynanan maçta toplar dönerken çıkılırsa o vuruş geri alınmış olur (maç vuruş bitince kaydedilir). Skora başka kimse bağlı olmadığı için bırakıldı.
