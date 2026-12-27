@@ -1,5 +1,5 @@
 // Koşan Nerdy: BallNerd'deki üç boyutlu Nerdy'nin sırt çantalı hâli. Bacaklar ve kollar her karede iki kemikle yeniden kurulur.
-import { M, V, Orgu, dogrusal } from './gl.js?v=8'; import { MAL as L } from './cizer.js?v=8'; import { O } from './orgu.js?v=8'; import { baretOrgu } from './esyalar.js?v=8';
+import { M, V, Orgu, dogrusal } from './gl.js?v=11'; import { MAL as L } from './cizer.js?v=11'; import { O } from './orgu.js?v=11'; import { baretOrgu } from './esyalar.js?v=11';
 const BX = .3, BY = .33, BZ = .19, BR = .1, AZ = (a, v, b) => Math.min(b, Math.max(a, v)), { sin, cos, PI, abs } = Math, koyu = (h, k) => dogrusal(h).map(v => v * k), KOYU = '#15161a'; export const BUYUK = 1.24;
 function govde(r) {
   const o = new O(), a = dogrusal(r.renk), b = dogrusal(r.acik), rk = y => y < -.14 ? dogrusal(r.alt) : V.ara(a, b, AZ(0, (y + BY) / (2 * BY), 1)); o.renk(a, L.parlak).yr().kutu(BX, BY, BZ, BR, 6); for (let i = 0; i < o.v.length; i += 12) o.v.splice(i + 8, 3, ...rk(o.v[i + 1]));

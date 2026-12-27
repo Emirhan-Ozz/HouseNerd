@@ -237,48 +237,71 @@ export function perft(k, d) { let n = 0; for (const m of k.uret([])) { if (!k.ya
 
 /* ---------- PGN ---------- */
 
-/** PGN metni -> { etiket: {...}, fen, dallar }. Yorumlar, NAG'ler ve parantezli varyantlar okunur.
-    dallar: ana yol [{ san, uci, yorum, varyant: [ [..], [..] ] }] */
+// PGN sayısal hamle işaretleri, $1 ile $6.
+export const NAG = ['', '!', '?', '!!', '??', '!?', '?!'];
+
+/** PGN metni -> { etiket, fen, yorum, yol }. Her hamle kendi yan yollarını taşır. */
 export function pgnOku(metin) {
   const etiket = {};
-  const govde = metin.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, a, b) => { etiket[a] = b.replace(/\\(.)/g, '$1'); return ''; }).replace(/^%.*$/gm, '').replace(/;.*$/gm, '');
-  const parca = govde.match(/\{[^}]*\}|\(|\)|\$\d+|[^\s(){}]+/g) || [];
-  const fen = etiket.FEN || BASLANGIC;
-  let i = 0;
-  const oku = k => {
+  const govde = metin.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, a, b) => { etiket[a] = b.replace(/\\(.)/g, '$1'); return ''; }).replace(/^%.*$/gm, '');
+  const parca = govde.match(/\{[^}]*\}|;[^\n]*|[(){}]|\$\d+|[^\s(){};$]+/g) || [];
+  const bas = new Konum(etiket.FEN || BASLANGIC);
+  let i = 0, yorum = '';
+  const oku = (k, kat) => {
     const yol = [];
-    let geri = 0;
+    let once = '';
     while (i < parca.length) {
-      const p = parca[i++];
-      if (p === ')') break;
-      if (p === '(') {
-        if (!yol.length) { oku(new Konum(k.fen())); continue; }
-        const m = k.geri(), yeni = oku(new Konum(k.fen())); k.yap(m);
-        if (yeni.length) yol[yol.length - 1].varyant.push(yeni);
+      const p = parca[i++], son = yol.at(-1);
+      if (p === ')' && kat) return yol;
+      if (p === '(' && son && kat < 64) {
+        const m = k.geri(), yeni = oku(new Konum(k.fen()), kat + 1);
+        k.yap(m);
+        if (yeni.length) son.varyant.push(yeni);
         continue;
       }
-      if (p[0] === '{') { if (yol.length) yol[yol.length - 1].yorum = p.slice(1, -1).replace(/\[%[^\]]*\]/g, '').trim(); continue; }
-      if (p[0] === '$' || /^(1-0|0-1|1\/2-1\/2|\*)$/.test(p)) continue;
-      const s = p.replace(/^\d+\.*/, '');
-      if (!s || /^[!?]+$/.test(s)) continue;
+      if (p.length > 1 && p[0] === '{' || p[0] === ';') {
+        const y = (p[0] === ';' ? p.slice(1) : p.slice(1, -1)).replace(/\[%[^\]]*\]/g, '').trim();
+        if (son) son.yorum = (son.yorum + ' ' + y).trim();
+        else if (kat) once = (once + ' ' + y).trim();
+        else yorum = (yorum + ' ' + y).trim();
+        continue;
+      }
+      if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(p)) {
+        if (!kat) etiket.Result = p;
+        continue;
+      }
+      const s = p.replace(/^\d+\.+/, '');
+      if (!s || s === '...') continue;
+      if (s[0] === '$' || /^[!?]+$/.test(s)) {
+        const n = s[0] === '$' ? Number(s.slice(1)) : NAG.indexOf(s);
+        if (son && NAG[n]) son.nag = n;
+        continue;
+      }
       const m = k.sanOku(s);
       if (!m) throw Object.assign(new Error('PGN: oynanamayan hamle ' + p), { hamle: p });
-      yol.push({ san: k.san(m), uci: uci(m), yorum: '', varyant: [] });
-      k.yap(m); geri++;
+      const san = k.san(m), nag = Math.max(0, NAG.indexOf(s.match(/[!?]+$/)?.[0]));
+      k.yap(m);
+      yol.push({ san, uci: uci(m), fen: k.fen(), yorum: once, nag, varyant: [] });
+      once = '';
     }
-    while (geri--) k.geri();
+    if (kat) throw new Error('PGN: kapanmamış varyant');
     return yol;
   };
-  const yol = oku(new Konum(fen));
-  return { etiket, fen, yol };
+  const fen = bas.fen(), yol = oku(bas, 0);
+  return { etiket, fen, yorum, yol };
+}
+
+export function pgnBaslik(etiketler, fen, sonuc) {
+  const b = { ...etiketler, Result: sonuc };
+  if (fen !== BASLANGIC) { b.SetUp = '1'; b.FEN = fen; }
+  else { delete b.SetUp; delete b.FEN; }
+  return Object.entries(b).map(([a, v]) => `[${a} "${String(v).replace(/["\\]/g, '\\$&')}"]`).join('\n') + '\n\n';
 }
 
 /** Düz hamle listesinden PGN */
 export function pgnYaz(etiketler, sanlar, fen = BASLANGIC, sonuc = '*') {
-  const b = { ...etiketler, Result: sonuc };
-  if (fen !== BASLANGIC) { b.SetUp = '1'; b.FEN = fen; }
   const [, sira, , , , tam] = fen.split(' ');
   let no = +tam || 1, siyah = sira === 'b';
   const govde = sanlar.map((s, i) => { const o = siyah ? (i ? '' : no + '... ') : no + '. '; if (siyah) no++; siyah = !siyah; return o + s; });
-  return Object.entries(b).map(([a, v]) => `[${a} "${String(v).replace(/["\\]/g, '\\$&')}"]`).join('\n') + '\n\n' + [...govde, sonuc].join(' ').replace(/(.{1,78})(\s|$)/g, '$1\n').trim() + '\n';
+  return pgnBaslik(etiketler, fen, sonuc) + [...govde, sonuc].join(' ').replace(/(.{1,78})(\s|$)/g, '$1\n').trim() + '\n';
 }

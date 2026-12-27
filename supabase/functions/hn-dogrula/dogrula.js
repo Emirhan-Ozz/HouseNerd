@@ -1,0 +1,56 @@
+import { yenidenOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
+
+import { CORS, yanit, govdeOku } from '../_shared/istek.js';
+
+export { supabase } from '../_shared/istek.js';
+
+const ISTEK_MS = 8000, TEKRAR_MS = 750;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function biletOku(istek, signal) {
+  const { veri, status } = await govdeOku(istek, signal);
+  if (status) return { status };
+  if (typeof veri?.bilet === 'string' && UUID.test(veri.bilet) && Object.keys(veri).length === 1) {
+    return { bilet: veri.bilet };
+  }
+  return { status: 400 };
+}
+
+export function blocknerd({ tohum, ayrinti, puan }, sonZaman = performance.now() + TEKRAR_MS) {
+  if (ayrinti?.surum !== SURUM || ayrinti.tohum !== tohum || !Number.isSafeInteger(puan)) return null;
+  const g = yenidenOyna(tohum, ayrinti.hamleler, sonZaman);
+  if (!g?.bitti || g.puan !== puan) return null;
+  return { puan: g.puan, ayrinti: { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo, sonuc: g.bitti } };
+}
+
+const motorlar = new Map([['blocknerd/sonsuz', blocknerd]]);
+
+export function dogrulayici({ oturum, rpc }, istekMs = ISTEK_MS) {
+  return async istek => {
+    if (istek.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (istek.method !== 'POST') return yanit({ ok: false }, 405);
+    const kimlik = istek.headers.get('authorization');
+    if (!/^Bearer [^\s]+$/i.test(kimlik ?? '')) return yanit({ ok: false }, 401);
+    const signal = AbortSignal.any([istek.signal, AbortSignal.timeout(istekMs)]);
+    try {
+      const { bilet, status } = await biletOku(istek, signal);
+      if (!bilet) return yanit({ ok: false }, status);
+      const kullanici = await oturum(kimlik, signal);
+      if (!kullanici?.id || kullanici.is_anonymous) return yanit({ ok: false }, 401);
+
+      const args = { p_sahip: kullanici.id, p_bilet: bilet };
+      const kayit = await rpc('hn_tekrar_oku', args, signal);
+      if (!kayit.ok || kayit.durum !== 'bekliyor') return yanit(kayit);
+      const motor = motorlar.get(kayit.oyun + '/' + kayit.mod);
+      if (!motor) return yanit({ ok: false, kod: 'err_motor' });
+
+      const sonuc = motor(kayit);
+      signal.throwIfAborted();
+      return yanit(await rpc('hn_tekrar_kesinlestir', {
+        ...args, p_puan: sonuc?.puan ?? null, p_ayrinti: sonuc?.ayrinti ?? null,
+      }, signal));
+    } catch {
+      return yanit({ ok: false }, signal.aborted ? 408 : 503);
+    }
+  };
+}

@@ -1,16 +1,16 @@
 // Öğren: taş dersleri, kurallar, kare bulma, oyun sonu alıştırmaları, açılış listesi.
-import { D, sakla } from './kayit.js?v=14';
+import { D, sakla } from './kayit.js?v=20';
 import { T } from "./dil.js";
-import { $, $$, esc, simge, nerdy, canlandir, bekle, konfeti } from './parca.js?v=14';
-import { Tahta, miniTahta } from './tahta.js?v=14';
-import { Konum, uci } from './satranc.js?v=14';
-import { TASLAR, GOREVLER, ALISTIRMA } from './dersler.js?v=14';
-import { acilisListesi } from './acilislar.js?v=14';
-import { oyunBaslat } from './baslat.js?v=14';
-import { tasSvg } from './taslar.js?v=14';
-import { manzara } from './arena.js?v=14';
-import { cal, hamleSesi } from './ses.js?v=14';
-import { basar } from './basarim.js?v=14';
+import { $, $$, esc, simge, nerdy, canlandir, bekle, konfeti } from './parca.js?v=20';
+import { Tahta, miniTahta } from './tahta.js?v=20';
+import { Konum, uci } from './satranc.js?v=20';
+import { TASLAR, GOREVLER, ALISTIRMA } from './dersler.js?v=20';
+import { acilisListesi } from './acilislar.js?v=20';
+import { oyunBaslat } from './baslat.js?v=20';
+import { tasSvg } from './taslar.js?v=20';
+import { manzara } from './arena.js?v=20';
+import { cal, hamleSesi } from './ses.js?v=20';
+import { basar } from './basarim.js?v=20';
 
 /** Her taş kendi dünyasında durur (arena.js) */
 const YER = { R: 'ruby', B: 'forest', Q: 'stardust', K: 'gold', N: 'chill', P: 'classic' };

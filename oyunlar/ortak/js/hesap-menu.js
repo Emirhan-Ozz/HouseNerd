@@ -13,11 +13,12 @@ function uye() {
 }
 const etiket = m => (m ? T(`Hesabın: ${m.username}`, `Your account: ${m.username}`) : T('Giriş yap', 'Sign in'));
 const icerik = m => (m ? `<i class="ek-harf" aria-hidden="true">${esc(m.username.slice(0, 1).toUpperCase())}</i><span>${esc(m.username)}</span>` : `${KISI}<span>${T('Giriş yap', 'Sign in')}</span>`);
+const profileGider = m => !!m && C?.oyun !== 'housenerd';
 
 /** Menüye konacak düğme. sinif: oyunun düğme görünümü. */
 export function hesapDugmesi(sinif = 'ek-d') {
   const m = uye();
-  return `<button type="button" class="${sinif} ek-hesap" aria-haspopup="dialog" aria-label="${esc(etiket(m))}" title="${esc(etiket(m))}">${icerik(m)}</button>`;
+  return `<button type="button" class="${sinif} ek-hesap"${profileGider(m) ? '' : ' aria-haspopup="dialog"'} aria-label="${esc(etiket(m))}" title="${esc(etiket(m))}">${icerik(m)}</button>`;
 }
 /** Sayfadaki düğmeleri güncel ada ve dile getirir. Menü her çizildiğinde çağrılır. */
 export function hesapTazele() {
@@ -25,6 +26,7 @@ export function hesapTazele() {
   const m = uye(), ad = etiket(m), ic = icerik(m);
   for (const b of document.querySelectorAll('.ek-hesap')) {
     if (b.ekIc !== ic) { b.innerHTML = ic; b.ekIc = ic; }
+    if (profileGider(m)) b.removeAttribute('aria-haspopup'); else b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-label', ad); b.title = ad;
   }
 }
@@ -32,7 +34,7 @@ export function hesapTazele() {
 /* ---------- kurulum ---------- */
 
 function yukle() {
-  return yukleme ||= import('./hesap.js?v=11').then(m => {
+  return yukleme ||= import('./hesap.js?v=18').then(m => {
     H = m;
     H.degisince(degisti);
     C.bulutBagla?.(H, C);
@@ -44,6 +46,7 @@ function yukle() {
 
 function degisti() {
   hesapTazele();
+  C.hesapDegisti?.();
   if (!H.suresiDoldu()) dolduSoylendi = false;
   else if (!dolduSoylendi) {
     dolduSoylendi = true;
@@ -55,7 +58,12 @@ function degisti() {
 export function hesapKur(c) {
   C = c; T = c.T;
   c.hesapAdi = () => uye()?.username;
-  document.addEventListener('click', e => { if (e.target.closest?.('.ek-hesap')) ac(); });
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('[data-hesap-pencere]')) return void ac();
+    if (!e.target.closest?.('.ek-hesap')) return;
+    if (!C.mesgul?.() && profileGider(uye()) && !/^#\/profil\/?$/.test(location.hash)) location.hash = '#/profil';
+    else void ac();
+  });
   const oturumVarsa = () => {
     if (H) return;
     try { if (localStorage.getItem('wn_auth')) yukle().catch(() => {}); } catch { /* depo kapalı */ }
@@ -91,7 +99,7 @@ export function hesapKur(c) {
 async function ac() {
   if (C.mesgul?.()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
-  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=11'), yukle()]); }
+  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=18'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
   if (!C.mesgul?.()) ekran.hesapAc(C, H);
 }

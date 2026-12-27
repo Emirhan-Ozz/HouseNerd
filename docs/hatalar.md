@@ -1,5 +1,18 @@
 # Hata günlüğü
 
+## ChessNerd maç geçmişi
+
+- Defterim’in oyun listesi 200 kayıtla sınırlıydı. Profildeki eski oyun özeti ayrı bir kaynaktan geldiği için o satırlardan analiz açılamıyordu. Tamamlanan maçlar şimdi ortak arşivde duruyor ve analiz, çalışma listesinden çıkan oyunu arşivden açıyor.
+- Ortak arşiv eklendiğinde ChessNerd ana sayfası hesap kodunu açılışta indirmeye başladı. Rakip seçici oyun başlatma modülünü yalnızca oyuncu başlat düğmesine bastığında veya seçili rakibe çift tıkladığında yüklüyor. Tam taramanın misafir açılışı testi geçti.
+
+## BlockNerd tekrar doğrulaması
+
+- Ek şansın temizleyeceği kareler rastgele bir sıralama karşılaştırıcısıyla seçiliyordu. Karşılaştırma çağrı sırası tarayıcı motoruna göre değişebildiği için aynı tohumla aynı kareler garanti edilemiyordu. `motor.js` sabit sırayla örnek alıyor. Çizgi ödülü de oyun tohumunu kullanıyor. PGlite ve Chrome denemeleri güçleri ve yeniden oynatmayı kapsıyor.
+
+## Ortak profil
+
+- RunNerd'de profil düğmesi ana içerikten gelen işaretçi kısıtlamasını devralıyordu. Telefon dokunuşu testi düğmenin merkezine erişemedi. Ortak profil işaretçi etkileşimini açıyor ve RunNerd'de sabit üst menü için sıralamayla aynı boşluğu kullanıyor. Hesap testi profilin stili ve yerel bölüm hazırken düğmeyi gerçek dokunuşla deniyor.
+
 ## Hesapta ilerleme
 
 - A hesabındaki kayıt okunurken B hesabına girildiğinde A'nın gecikmiş 401 yanıtı B'yi de çıkarıyordu. `test/bulut.mjs` içindeki geciken 401 denemesinde beklenen `veli` yerine `undefined` geldi. `hesap.js` RPC reddinde yalnız isteği yapan oturumu kapatıyor. Profil yanıtı da yalnız hâlâ aynı kullanıcı açıksa işleniyor.
@@ -23,3 +36,46 @@
 
 - **Hata:** WordNerd'de renk körü modu açıkken ChessNerd `data-renkkoru` niteliğini koyuyordu ama hiçbir stil bunu okumuyordu; tahta aynı görünüyordu. **Kanıt:** değişiklikten önce `renkkoru` sözcüğü CSS dosyalarında hiç geçmiyordu. **Düzeltme:** `chessnerd.css` içinde renk körü işaretleri, `uygulama.js` içinde ayar anahtarı.
 - **Hata:** Ayarlarda başka bir tahta seçiliyken "Temaya uygun" örneği de o tahtanın renklerini gösteriyordu. **Kanıt:** telefon görüntüsünde neon seçiliyken örnek neon renklerindeydi. **Düzeltme:** `uygulama.js`, örnek temanın renklerini `data-theme` ile alır.
+
+## ChessNerd analiz tahtası (27.12.2026)
+
+- **Paylaşım ve PGN.** Önceki sayfada yan dal seçilmişken bağlantı ana yolun sonunu açıyordu. `agacPgn` yalnız ana yolun hamlelerini yazıyor, `pgnOku` sayısal işaretleri atlıyordu. Artık bağlantı seçili konumu ve yönü, PGN ise iç içe dalları, yorumları ve altı hamle işaretini taşır. `test/analiz.mjs` ve `test/analiz-tarayici.js` içinde 1. e4 e5 (1... c5!?) örneğiyle doğrulanır.
+- **İnceleme.** Canlı arama, incelemenin en iyi hamlesini içeren `ev` alanını yalnız puanla değiştiriyordu. İnceleme sırasında oyun açmak da eski işçilerin yeni ağaca rapor yazmasına yol açabiliyordu. Canlı puan, önizleme, kullanıcı notu ve inceleme ayrı tutuluyor. Ağaç değiştiğinde eski inceleme iptal ediliyor. Sayfa kapanınca canlı arama, grafik, içe aktarma ve inceleme işçileri sonlandırılıyor.
+
+- **Tehditte pat.** `7k/5Q2/6K1/8/8/8/8/8 w - - 0 1` konumunda beyaz oynayabilir, fakat pas varsayımında siyahın hamlesi yoktur. Boş motor yanıtı ekranda sürekli hesaplanıyor görünüyordu. Bu durumda tehdit satırı artık rakibin hamlesinin olmadığını bildirir. Chrome testinde ok çizilmediği de doğrulanır.
+
+### Aynı 20 konumda önce ve sonra
+
+ChessNerd klasöründe `node test/analiz-olc.js`. Başlangıç kodu `4ded08c`, son sürüm 19. Chrome'da her FEN ayrı analiz sayfası olarak açılır. Konumlar `assets/js/unlu.js` içindeki 0, 1 ve 3 numaralı oyunların belirtilen yarım hamlesinden sonra oluşur. İki turdaki 20 FEN birebir eşleşti. Her konumda kendi motorumuz, yeni işçi, üç yol (en çok yasal hamle sayısı) ve 4000 ms bütçe kullanıldı. Süre sayfanın işçiye istek göndermesinden son yanıta kadar geçer. İlk yanıt ilk ara değerlendirmedir. Derinlik tamamlanan son arama derinliğidir.
+
+| Oyun | Yarım hamle | Derinlik önce | Sonra | Süre önce (ms) | Sonra (ms) | İlk yanıt önce (ms) | Sonra (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Opera | 0 | 14 | 14 | 2529 | 2543 | 122 | 57 |
+| Opera | 3 | 13 | 13 | 2483 | 2366 | 144 | 34 |
+| Opera | 6 | 12 | 13 | 4022 | 3923 | 107 | 34 |
+| Opera | 10 | 13 | 13 | 3325 | 3157 | 137 | 39 |
+| Opera | 13 | 13 | 13 | 3303 | 3157 | 129 | 34 |
+| Opera | 18 | 13 | 14 | 2226 | 2829 | 135 | 29 |
+| Opera | 23 | 15 | 15 | 2720 | 2485 | 127 | 33 |
+| Opera | 28 | 17 | 17 | 2808 | 2621 | 136 | 26 |
+| Ölümsüz | 4 | 13 | 13 | 3220 | 3128 | 129 | 36 |
+| Ölümsüz | 9 | 13 | 13 | 2982 | 2918 | 134 | 33 |
+| Ölümsüz | 14 | 12 | 12 | 3126 | 2926 | 116 | 43 |
+| Ölümsüz | 19 | 14 | 14 | 4025 | 4017 | 130 | 29 |
+| Ölümsüz | 24 | 14 | 14 | 3050 | 3109 | 144 | 40 |
+| Ölümsüz | 31 | 12 | 13 | 4019 | 3787 | 162 | 40 |
+| Yüzyılın oyunu | 7 | 13 | 13 | 4027 | 4027 | 136 | 41 |
+| Yüzyılın oyunu | 22 | 15 | 15 | 2873 | 2677 | 121 | 31 |
+| Yüzyılın oyunu | 35 | 15 | 15 | 2475 | 2446 | 103 | 24 |
+| Yüzyılın oyunu | 46 | 15 | 15 | 2639 | 2468 | 150 | 27 |
+| Yüzyılın oyunu | 57 | 18 | 18 | 2520 | 2390 | 128 | 15 |
+| Yüzyılın oyunu | 64 | 13 | 14 | 2252 | 2874 | 172 | 29 |
+| **Ortalama** | | **13,85** | **14,05** | **3031,2** | **2992,4** | **133,1** | **33,7** |
+
+İşçi ilk ara sonucu artık derinlik 3'te gönderiyor. Önceden en az 6 gerekiyordu ve zaman eşiği vardı. Böylece ilk öneri daha erken ve daha sığ geliyor. Arama algoritması aynı kaldı. Bütçenin sonuna yakın yeni derinliğe başlanmadığından süreler değişiyor. Tek turdaki küçük derinlik ve toplam süre farkı motorun güçlendiğini göstermez.
+
+## ChessNerd oyun incelemesi (27.12.2026)
+
+- **Hata:** 1440 px civarında (kaydırma çubuklu masaüstü) ChessNerd üst çubuğunun ayar ve dil düğmeleri ekrandan taşıyor, yatay kaydırma çıkıyordu. Ana sayfa ve analiz de aynıydı.
+- **Kanıt:** `test/inceleme-tarayici.js` 1440 px: `scrollWidth` 1449, `clientWidth` 1425.
+- **Düzeltme:** `assets/css/chessnerd.css`, 1300–1520 px arasında menü simgeleri gizli. Test 1300, 1440, 1520 ve 1600 px genişlikleri de deniyor.

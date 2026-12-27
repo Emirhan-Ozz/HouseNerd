@@ -1,5 +1,5 @@
 // WebGL2 çizici: her örgü (mesh) bir kez yüklenir, her karede kopyaları (instance) tek çizimde gider. Yol ileride aşağı ve yana kıvrılır.
-import { M, V, program, doku, dogrusal } from './gl.js?v=8';
+import { M, V, program, doku, dogrusal } from './gl.js?v=11';
 
 /** Köşedeki malzeme numaraları */
 export const MAL = { mat: 0, boya: 1, parlak: 2, metal: 3, cam: 4, isik: 5, yazi: 6, yuz: 7, yaprak: 8, boyaParlak: 9, yol: 10, kaldirim: 11, zemin: 12, su: 13 };

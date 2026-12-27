@@ -1,7 +1,7 @@
 // Apartmanın kapısındaki arkadaş düğmesi. Liste, davetler ve günün sonuçları oyunlardakiyle aynıdır (oyunlar/ortak): oyunlardan biri açılmadan da
 // kimin çevrimiçi olduğu görülür, arkadaş oyuna çağrılır, gelen davet kabul edilir. Davet bağlantısı da bu sayfaya gelebilir (#/arkadas/<kod>).
-import { arkadaslik } from '../../../oyunlar/ortak/js/arkadaslik.js?v=11';
-import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=11';
+import { arkadaslik } from '../../../oyunlar/ortak/js/arkadaslik.js?v=18';
+import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=18';
 let ingilizce = false;
 try { ingilizce = localStorage.getItem('wn_ui_lang') === 'en'; } catch { /* depo kapalı */ }
 const T = (tr, en) => ingilizce ? en : tr;

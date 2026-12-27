@@ -1,15 +1,54 @@
 // Oyun sayfası: bölüm, sonsuz ve günün tahtası aynı masada oynanır. Kural motor.js'te, görüntü sahne.js'te; burası dokunuşları, göstergeleri ve sonucu yönetir.
-import { D, sakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=6'; import { T } from './dil.js?v=6'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=6'; import { ses, titre, muzik } from './ses.js?v=6'; import { oda, odaAc } from './oda.js?v=6'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=6'; import { BOLUMLER } from './bolumler.js?v=6'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=6'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=6'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=6'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=6';
+import { D, sakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=10'; import { T } from './dil.js?v=10'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=10'; import { ses, titre, muzik } from './ses.js?v=10'; import { oda, odaAc } from './oda.js?v=10'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=10'; import { BOLUMLER } from './bolumler.js?v=10'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=10'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=10'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=10'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=10';
 const GUCAD = { cekic: ['cekic', 'Çekiç', 'Hammer', 'Kırmak istediğin kareye dokun', 'Tap a tile to smash it'], dondur: ['refresh', 'Döndür', 'Rotate', 'Döndürmek istediğin parçaya dokun', 'Tap a piece to rotate it'], yenile: ['cevir', 'Yenile', 'Refresh', '', ''] };
 const SOZ = [['Güzel!', 'Nice!'], ['Harika!', 'Great!'], ['Muhteşem!', 'Superb!'], ['İnanılmaz!', 'Unreal!']], NEDEN = { sikisti: ['Yer kalmadı', 'No room left'], hamle: ['Hamlen bitti', 'Out of moves'], bomba: ['Bomba patladı', 'The bomb went off'] };
-const ODUL_CIZGI = 20;
+import { SURUM, HAMLE_SINIRI, sonsuzOyun, cizgiOdulu, hamleKaydi, yenidenOyna, tohumMu } from './tekrar.js?v=10';
+
+async function biletBekle(el) {
+  let zaman;
+  try {
+    await Promise.race([el.bilet, new Promise(tamam => { zaman = setTimeout(tamam, 1200); })]);
+  } finally {
+    clearTimeout(zaman);
+  }
+}
 export default async function (ic, { yol, baslik, git, sayfa }) {
   /* Arkadaşla yarış (#/yaris/<kod>): günün tahtası gibi oynanır, kod iki tarafa da aynı resmi ve aynı parçaları verir */
   const yaris = sayfa === 'yaris' ? eko.yaris(yol[0], { kapaninca: () => git('') }) : null; if (sayfa === 'yaris' && (!yaris || yaris.bittiMi)) { yaris?.kapat(); bildir(T('Bu yarış bitmiş', 'This race is over')); git(''); return null; }
   const tur = yol[0], bolumMu = !yaris && /^\d+$/.test(tur || ''), no = +tur; if (bolumMu && (no < 1 || no > SAYI || !acik(no))) { git('album'); return null; }
   const mod = bolumMu ? 'bolum' : yaris || tur === 'gunluk' ? 'gun' : 'sonsuz', b = bolumMu ? BOLUMLER[no - 1] : null, gt = mod === 'gun' ? gunTahta(yaris ? 'yaris-' + tur : undefined) : null, gAd = yaris ? T('Blok yarışı', 'Block race') : T('Günün Tahtası', 'Daily Board'), gk = mod === 'gun' && !yaris ? (D.gun[bugun()] ||= { n: 0, p: 0 }) : null; if (gk && gk.n >= HAK) { git('gunluk'); return null; }
-  let yarim = mod === 'sonsuz' && yol[1] === 'devam' ? D.yarim : null; const dunya = b?.d || gt?.dunya || yarim?.w || (TEMALAR.includes(yol[1]) ? yol[1] : D.dunya), tohum = gt ? gt.tohum : Math.random() * 1e9 | 0;
-  let g; try { g = yarim ? Oyun.oku(yarim.o, tohum) : null; } catch { yarim = null; } g ||= new Oyun({ tohum, mod, b: b || gt?.b, dizi: gt?.dizi, guc: mod === 'bolum' ? D.guc : mod === 'sonsuz' ? { cekic: 1, dondur: 1, yenile: 1 } : {} }); const resim = b?.resim || gt?.resim, ad = b ? T(...b.ad) : gt ? T(...gt.ad) : T('Sonsuz', 'Endless');
+  let yarim = mod === 'sonsuz' && yol[1] === 'devam' ? D.yarim : null;
+  const dunya = b?.d || gt?.dunya || yarim?.w || (TEMALAR.includes(yol[1]) ? yol[1] : D.dunya);
+  let tohum = gt?.tohum ?? (Math.random() * 1e9 | 0);
+  let g, sonucDeposu, sonucEli, tekrar = null;
+  if (mod === 'sonsuz') {
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=18').catch(() => null);
+    if (!ic.isConnected) return null;
+    const eski = yarim?.tekrar;
+    if (eski?.surum === SURUM && tohumMu(eski.tohum)) {
+      g = yenidenOyna(eski.tohum, eski.hamleler);
+      if (g && !g.bitti) tekrar = { ...eski, hamleler: [...eski.hamleler] };
+      else g = null;
+    }
+    sonucEli = sonucDeposu?.basla('blocknerd', 'sonsuz', { bilet: !yarim, tekrar: true, onceki: tekrar });
+    if (!yarim && sonucEli) await biletBekle(sonucEli);
+    if (!ic.isConnected) return null;
+    const sunucuTohumu = sonucEli?.tohumAl();
+    if (!yarim && tohumMu(sunucuTohumu)) {
+      tohum = sunucuTohumu;
+      tekrar = { ...sonucEli.biletAl(), sahip: sonucEli.sahip, surum: SURUM, tohum, hamleler: [] };
+    }
+  }
+  if (yarim && !g) {
+    try { g = Oyun.oku(yarim.o, tohum); } catch { yarim = null; }
+  }
+  g ||= mod === 'sonsuz' ? sonsuzOyun(tohum) : new Oyun({ tohum, mod, b: b || gt?.b, dizi: gt?.dizi, guc: b ? D.guc : {} });
+  const resim = b?.resim || gt?.resim, ad = b ? T(...b.ad) : gt ? T(...gt.ad) : T('Sonsuz', 'Endless');
+  const kaydetHamle = h => {
+    if (!tekrar || !h) return;
+    if (tekrar.hamleler.length >= HAMLE_SINIRI) tekrar = null;
+    else tekrar.hamleler.push(h);
+  };
   baslik(b ? `${no}. ${ad}` : gt ? gAd : ad); dunyaKur(dunya); if (mod === 'sonsuz') { D.dunya = dunya; sakla(); }
   const pikseller = resim ? resim.split('/').flatMap((s, y) => [...s].flatMap((c, x) => c === '.' ? [] : [[y * N + x, x, y, 'roygbpw'.indexOf(c)]])) : [];
   ic.innerHTML = `<div class="hud m-${mod}"><div class="dokun"></div>
@@ -18,7 +57,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
         ${resim ? `<svg class="h-resim" viewBox="0 0 8 8" aria-hidden="true">${pikseller.map(([j, x, y, r]) => `<g data-j="${j}"><rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" fill="var(--r${r})"/></g>`).join('')}</svg>` : ''}
         <ul class="h-hedef"></ul><div class="h-say"><div class="h-puan"><b>0</b><small></small></div>${g.b?.hamle ? `<div class="h-hamle"><b></b><small>${T('hamle', 'moves')}</small></div>` : ''}</div><div class="h-kombo"><b></b><i></i><i></i><i></i></div></div></div>
     <div class="h-guc" role="group" aria-label="${T('Güçler', 'Powers')}">${mod === 'gun' ? '' : GUC.map(k => `<button type="button" data-guc="${k}" title="${T(GUCAD[k][1], GUCAD[k][2])}"><span class="guc-k">${simge(GUCAD[k][0], 28)}</span><b></b><small>${T(GUCAD[k][1], GUCAD[k][2])}</small></button>`).join('')}</div>
-    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=6#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
+    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=10#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
   const s = await odaAc(); if (!ic.isConnected) { yaris?.kapat(); return null; } const hud = $('.hud', ic), ucan = $('.h-ucan', ic), dk = $('.dokun', ic), I = D.ist; let bitti = false, arac = '', bos = 0, sure = 0, im = null, ders = b && no === 1 && !D.bolum[1] ? 1 : 0, gor = 0, tutulan = -1, bas = null, mola = false, pk = 0, istE = { ...g.ist }, gemE = [...g.gem], kapali = false, zam = [];
   const sonraya = (f, ms) => { const z = setTimeout(() => { if (!kapali) f(); }, ms); zam.push(z); return z; };
   s.kip = 'oyun'; s.sakin = azHareket(); s.tema(dunya);
@@ -38,13 +77,13 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   /* ---------- hamle ---------- */
   const istYaz = () => { for (const k of ['kare', 'renkli', 'bomba', 'buz', 'sandik', 'hediye', 'guc']) { I[k] += g.ist[k] - (istE[k] || 0); } I.enCizgi = Math.max(I.enCizgi, g.ist.enCizgi); I.enKombo = Math.max(I.enKombo, g.enKombo); I.gem += g.gem.reduce((a, v, i) => a + v - gemE[i], 0); gemE = [...g.gem]; istE = { ...g.ist }; };
   const isle = (o, tasi) => {
-    if (!o) return; bos = 0; s.ipucu = null; s.secim = null; el(null); const sn = s.olay(o, tasi), k = s.orta || [0, 0], [x, y] = o.tur === 'koy' ? s.c.ekrana(k[0], 1, k[1]) : [innerWidth / 2, innerHeight / 2], n = o.cizgi?.length || 0;
+    if (!o) return; kaydetHamle(hamleKaydi(o)); bos = 0; s.ipucu = null; s.secim = null; el(null); const sn = s.olay(o, tasi), k = s.orta || [0, 0], [x, y] = o.tur === 'koy' ? s.c.ekrana(k[0], 1, k[1]) : [innerWidth / 2, innerHeight / 2], n = o.cizgi?.length || 0;
     if (o.tur === 'koy') { ses('koy'); titre(8); I.hamle++; } if (n) { ses('kir', [n, o.kombo], 0, .05); titre(n > 1 ? [12, 30, 24] : 16); I.cizgi += n; if (n > 1 || o.kombo > 2) { const q = Math.min(3, Math.max(n - 2, Math.floor((o.kombo - 2) / 2))); sonraya(() => { ucur(T(...SOZ[Math.max(0, q)]), x, y - 46, 'soz'); ses('soz', q * 2); }, 160); if (q > 1 && Math.random() < .7) sonraya(() => konus(T(...sec([['Bunu defterime yazıyorum!', 'I am writing this one down!'], ['Kareler alkışlıyor!', 'The squares are clapping!'], ['Geometri budur!', 'Now that is geometry!']]))), 500); } if (o.renkli) sonraya(() => ucur(T('Tek renk +60', 'One colour +60'), x, y - 90, 'renkli'), 420); }
     if (o.temiz) { I.temiz++; sonraya(() => { ucur(T('Tertemiz! +300', 'Spotless! +300'), innerWidth / 2, innerHeight * .4, 'soz dev'); ses('temiz'); konus(T('Tahtayı sildin süpürdün!', 'You wiped the board clean!')); }, 460); }
     const pu = (o.puan || 0) + (o.ek?.puan || 0); if (n && pu) ucur('+' + sayi(pu), x, y, 'pu'); if (o.komboBitti) ses('kombobitti'); if (o.kapi) { sonraya(() => ses('kapi'), 340); uyari(T('Kapılar açıldı', 'The gates are open'), 'iyi', 1800); } if (o.hediye) sonraya(() => ses('hediye'), 110); if (o.sar) { ses('sar'); } if (o.uc) sonraya(() => ses('uc'), 200); if (o.ek?.cizgi?.length) { I.cizgi += o.ek.cizgi.length; ses('kir', [o.ek.cizgi.length, 1], 0, .3); }
     if (o.tepsi && o.tur !== 'yenile') sonraya(() => ses('tepsi'), n ? 280 : 90); if (o.tur === 'cekic') { ses('cekic'); titre([20, 20, 40]); } if (o.tur === 'dondur') ses('dondur'); if (o.tur === 'yenile') ses('yenile');
     const bm = g.kare.filter(c => c?.b).reduce((a, c) => Math.min(a, c.b), 99); if (o.tur === 'koy' && bm <= 5) ses('tik', bm <= 3 ? 1 : 0, 0, .12);
-    istYaz(); if (mod === 'bolum') D.guc = { ...g.guc }; if (mod === 'sonsuz') { const od = Math.floor(g.cizgi / ODUL_CIZGI); if (od > (g.ist.od || 0) && !g.bitti) { g.ist.od = od; const q = sec(GUC); g.guc[q]++; sonraya(() => { ses('guc'); uyari(`${simge(GUCAD[q][0], 24)}${T(`${g.cizgi} çizgi! Bir ${GUCAD[q][1].toLocaleLowerCase('tr')} kazandın`, `${g.cizgi} lines! You earned a ${GUCAD[q][2].toLowerCase()}`)}`, 'iyi', 2600); gucYaz(); }, 700); } D.yarim = g.bitti ? null : { w: dunya, o: g.yaz() }; } sakla();
+    istYaz(); if (mod === 'bolum') D.guc = { ...g.guc }; if (mod === 'sonsuz') { const q = cizgiOdulu(g); if (q) { g.guc[q]++; sonraya(() => { ses('guc'); uyari(`${simge(GUCAD[q][0], 24)}${T(`${g.cizgi} çizgi! Bir ${GUCAD[q][1].toLocaleLowerCase('tr')} kazandın`, `${g.cizgi} lines! You earned a ${GUCAD[q][2].toLowerCase()}`)}`, 'iyi', 2600); gucYaz(); }, 700); } D.yarim = g.bitti ? null : { w: dunya, o: g.yaz(), ...(tekrar ? { tekrar } : {}) }; } sakla();
     if (n) $('.sr', ic).textContent = T(`${n} çizgi kırıldı, ${pu} puan`, `${n} lines cleared, ${pu} points`); yaz(); if (g.bitti) { bitti = true; dk.classList.add('dur'); sonraya(son, g.bitti === 'kazandi' ? sn * 1000 + 250 : 700); return; }
     if (o.sikisti || g.sikisti()) { uyari(`<b>${T('Sığan parça yok', 'Nothing fits')}</b>${T('Bir güç kullan ya da oyunu bitir.', 'Use a power or finish the game.')}<button type="button" class="dug kucuk" data-pes>${T('Bitir', 'Finish')}</button>`, 'sikis'); ses('sikis'); hud.classList.add('sikis'); } else { if ($('.h-uyari', ic).classList.contains('sikis')) uyari(''); hud.classList.remove('sikis'); } if (ders) dersAdim(sn);
   };
@@ -92,7 +131,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
 
   /* ---------- mola, son ---------- */
   const molaAc = async () => { if (bitti || document.querySelector('dialog[open]')) return; mola = true; const p = pencere(`<h2>${T('Mola', 'Paused')}</h2>${nerdy('idle', 'mola-n')}<div class="dik"><button type="button" class="dug ana buyuk" data-kapat="">${simge('play', 20)}${T('Devam et', 'Resume')}</button><button type="button" class="dug" data-kapat="bas">${simge('refresh', 18)}${yaris ? T('Yarışı bitir', 'End the race') : gt ? T('Bu denemeyi bitir', 'End this try') : T('Baştan başla', 'Start over')}</button><button type="button" class="dug" data-kapat="ayar">${simge('gear', 18)}${T('Ayarlar', 'Settings')}</button><button type="button" class="dug" data-kapat="cik">${simge(b ? 'album' : 'ev', 18)}${b ? T('Albüme dön', 'Back to album') : T('Çık', 'Leave')}</button></div>`, { sinif: 'mola', ad: T('Mola', 'Paused') }), c = await p.soz; if (kapali) return; mola = false; if (c === 'ayar') { mola = true; await ayarlar().soz; mola = false; } else if (c === 'bas') { if (gt) { g.bitti = 'hamle'; bitti = true; son(); return; } if (mod === 'sonsuz') { D.yarim = null; sakla(); } git(b ? 'oyna/' + no : 'oyna/sonsuz/' + dunya); } else if (c === 'cik') git(b ? 'album/' + dunya : yaris ? '' : gt ? 'gunluk' : 'sonsuz'); };
-  $('[data-mola]', ic).addEventListener('click', molaAc); $('.h-guc', ic).addEventListener('click', e => { const q = e.target.closest('[data-guc]'); if (q) { ses('dugme'); aracSec(q.dataset.guc); } }); ic.addEventListener('click', e => { if (e.target.closest('[data-pes]') && !bitti) { g.bitti = 'sikisti'; bitti = true; uyari(''); son(); } });
+  $('[data-mola]', ic).addEventListener('click', molaAc); $('.h-guc', ic).addEventListener('click', e => { const q = e.target.closest('[data-guc]'); if (q) { ses('dugme'); aracSec(q.dataset.guc); } }); ic.addEventListener('click', e => { if (e.target.closest('[data-pes]') && !bitti && g.sikisti()) { kaydetHamle(['pes']); g.bitti = 'sikisti'; bitti = true; uyari(''); son(); } });
   async function son() {
     uyari(''); hud.classList.remove('sikis'); if (g.bitti === 'kazandi') return kazandi(); s.griH = .85; ses(g.bitti === 'bomba' ? 'patla' : 'kaybetti'); titre([60, 40, 90]);
     if (mod !== 'gun' && !g.devam && g.hamle > 2) { await bekle(500); if (kapali) return; const p = pencere(`${nerdy('sad', 'teklif-n')}<h2>${T(...NEDEN[g.bitti])}</h2><p>${b ? kalanYaz() : T(`${sayi(g.puan)} puandasın.`, `You are at ${sayi(g.puan)} points.`)} ${g.bitti === 'hamle' ? T('Altı hamle ve yeni parçalarla sürdürebilirsin.', 'Go on with six moves and fresh pieces.') : T('Bir kez yer açıp yeni parçalarla sürdürebilirsin.', 'Once per game you can clear some room and get fresh pieces.')}</p><div class="pencere-alt"><button type="button" class="dug" data-kapat="son">${T('Bitir', 'Finish')}</button><button type="button" class="dug ana" data-kapat="devam">${simge('spark', 18)}${T('Bir şans daha', 'One more chance')}</button></div>`, { sinif: 'teklif', ad: T(...NEDEN[g.bitti]), kilit: true }); if (await p.soz === 'devam') { if (kapali) return; bitti = false; dk.classList.remove('dur'); s.griH = 0; const o = g.devamEt(); ses('guc'); isle(o); return; } if (kapali) return; } sonuc();
@@ -107,6 +146,11 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   };
   const sonBag = (p, metin) => p.d.addEventListener('click', e => { const q = e.target.closest('a, [data-paylas]'); if (!q) return; if (q.dataset.paylas !== undefined) { I.paylas++; paylas(metin); return; } ses('sayfa'); if (q.getAttribute('href') === location.hash) { e.preventDefault(); git(location.hash.slice(2)); } });
   const sonuc = async () => {
+    if (sonucEli) {
+      const ayrinti = { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo };
+      if (tekrar) Object.assign(ayrinti, { surum: tekrar.surum, tohum: tekrar.tohum, hamleler: tekrar.hamleler });
+      sonucDeposu.bitir(sonucEli, { sonuc: g.bitti, puan: g.puan, ayrinti, yerel: !tekrar });
+    }
     I.oyun++; I.sure += Math.round(sure); sure = 0; if (yaris) { sakla(); yaris.bitti(g.puan); uyari(`<b>${T(...NEDEN[g.bitti])}</b>${T(`${sayi(g.puan)} puan yaptın.`, `You scored ${sayi(g.puan)}.`)}`, 'baslik'); kutlaRozet(); return; } /* sonucu yarış çubuğu gösterir */ let html, metin; const yn = `<a class="dug ana buyuk" href="#/${b ? 'oyna/' + no : 'oyna/sonsuz/' + dunya}">${simge('refresh', 20)}${T('Yeniden dene', 'Try again')}</a>`;
     if (b) { html = `<div class="sn-r">${tablo(resim, RENK[dunya], { hal: 'iz', sinif: 'buyuk' })}${nerdy('sad', 'sn-n')}</div><div class="sn-y"><h2>${T(...NEDEN[g.bitti])}</h2><p class="sn-soz">${kalanYaz()}</p><dl class="sn-s"><div><dt>${T('Puan', 'Score')}</dt><dd>${sayi(g.puan)}</dd></div><div><dt>${T('Hamle', 'Moves')}</dt><dd>${g.hamle}</dd></div><div><dt>${T('En iyi kombo', 'Best combo')}</dt><dd>×${g.enKombo}</dd></div></dl><div class="sn-alt">${yn}<a class="dug" href="#/album/${dunya}">${simge('album', 18)}${T('Albüm', 'Album')}</a></div></div>`; }
     else if (gt) { const once = gk.p; gk.p = Math.max(gk.p, g.puan); const m = madalya(g.puan, gt.sinir), kal = HAK - gk.n; metin = `BlockNerd ${T('Günün Tahtası', 'Daily Board')} ${new Date(gt.gun).toLocaleDateString(T('tr-TR', 'en-GB'), { timeZone: 'UTC' })} ${['', '🥉', '🥈', '🥇'][madalya(gk.p, gt.sinir)]}\n${emojiTablo(resim)}\n${sayi(gk.p)} ${T('puan', 'points')}\n${adresi('gunluk')}`; html = `<div class="sn-r">${tablo(resim, RENK[dunya], { sinif: 'buyuk', ad })}</div><div class="sn-y"><p class="sn-ust">${m ? T(`${MADAD[m][0]} madalya`, `${MADAD[m][1]} medal`) : T('Günün Tahtası', 'Daily Board')}</p><h2 class="sn-p">${sayi(g.puan)}</h2><p class="sn-soz">${once && g.puan <= once ? T(`Bugünkü en iyin ${sayi(once)}.`, `Your best today is ${sayi(once)}.`) : m < 3 ? T(`${sayi(gt.sinir[m])} puanda ${MADAD[m + 1][0].toLocaleLowerCase('tr')} var.`, `${MADAD[m + 1][1]} is at ${sayi(gt.sinir[m])} points.`) : T('Bugünün en yüksek madalyası sende.', 'You have the top medal of the day.')} ${kal ? T(`${kal} hakkın kaldı.`, `${kal} ${kal > 1 ? 'tries' : 'try'} left.`) : ''}</p><div class="sn-alt">${kal ? `<a class="dug ana buyuk" href="#/oyna/gunluk">${simge('refresh', 20)}${T('Bir daha', 'Once more')}</a>` : `<a class="dug ana buyuk" href="#/sonsuz">${simge('infinity', 20)}${T('Sonsuz oyna', 'Play endless')}</a>`}<a class="dug" href="#/gunluk">${simge('calendar', 18)}${T('Takvim', 'Calendar')}</a><button type="button" class="dug" data-paylas>${simge('paylas', 18)}${T('Paylaş', 'Share')}</button></div></div>`; }

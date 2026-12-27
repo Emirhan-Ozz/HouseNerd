@@ -1,5 +1,5 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma.
-import { T } from './dil.js?v=14';
+import { T } from './dil.js?v=20';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms));

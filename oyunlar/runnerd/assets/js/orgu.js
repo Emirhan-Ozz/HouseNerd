@@ -1,5 +1,5 @@
 // Örgü kurucusunun kısa yazımı: kutu, silindir, küre, tabela ve pencere. Bütün eşya çizimleri bununla yapılır.
-import { M, Orgu } from './gl.js?v=8'; import { MAL } from './cizer.js?v=8'; import { YERI } from './atlas.js?v=8';
+import { M, Orgu } from './gl.js?v=11'; import { MAL } from './cizer.js?v=11'; import { YERI } from './atlas.js?v=11';
 export class O extends Orgu {
   constructor() { super(); this.t = M.bir(); }
   ic(m, f) { const e = this.t; this.t = M.carp(e, m); f(this); this.t = e; return this; }

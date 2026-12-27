@@ -137,3 +137,9 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; touch
 }
 .sakin *, .sakin *::before, .sakin *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
+
+/* Beş başlık ve hesap düğmesi bu aralıkta birkaç piksel taşıyordu. */
+@media (min-width: 1061px) and (max-width: 1180px), (min-width: 1400px) and (max-width: 1500px) { .tente:has(.ek-hesap) nav a { padding-inline: 8px; } }
+
+/* Ortak sıralama ve profil sayfası tentenin saçağının altından başlar. */
+.s-siralama .srl, .s-profil .hn-profil { margin-top: 36px; }

@@ -1,5 +1,5 @@
 // 14 dünya: ışık, hava, zemin ve yol kenarına neyin nereye konduğu. Dünya 48 birimlik parçalar hâlinde, tohumdan kurulur.
-import { M } from './gl.js?v=6'; import { rastgele } from './motor.js?v=6'; import { renk3 } from './cizer.js?v=6'; import { yuzeyKur } from './yuzey.js?v=6';
+import { M } from './gl.js?v=9'; import { rastgele } from './motor.js?v=9'; import { renk3 } from './cizer.js?v=9'; import { yuzeyKur } from './yuzey.js?v=9';
 export const PB = 48; const P = 2 * Math.PI / 480, sin = Math.sin, cos = Math.cos, PI = Math.PI, yum = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Zemin yüksekliği: golge.js'teki yuk() ile aynı formül */
 export const yukseklik = (k, x, s) => { const ax = Math.abs(x); if (ax < 9.35) return 0; const g = x < 0 ? k[0] : k[1], t = yum(10, 10 + k[3], ax), n = .62 + .2 * sin(P * 5 * s + x * .09) + .17 * sin(P * 13 * s - x * .17 + 1.3) + .13 * sin(P * 29 * s + x * .31 + 4); return k[2] + g * t * n + (Math.abs(k[2]) <= .5 ? (sin(P * 8 * s + x * .2) * .22 + sin(P * 21 * s - x * .33) * .16) * yum(9.5, 13, ax) : 0); };

@@ -1,6 +1,6 @@
 /* TennisNerd: arayüz kort boyasıyla çizilir. Düz renk, kalın beyaz çizgi, köşeler keskin; tek yuvarlak şey toptur (ana düğme). Renkler arka plandaki 3D korttan gelir. */
 :root { --bf: 'Anybody', 'Arial Black', Impact, sans-serif; --gf: 'Albert Sans', system-ui, sans-serif; --bar: 60px; --top: #dfff3f; --ty: #1c2606; --yay: cubic-bezier(.2, 1.5, .4, 1); --topdoku: radial-gradient(circle at -13px 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px), radial-gradient(circle at calc(100% + 13px) 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px); color-scheme: dark }
-:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=7"); }
+:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=10"); }
 /* koyulaştırılmış kort renkleri: üstlerine beyaz yazı okunur (en az 4,9'a 1) */
 [data-theme=classic] { --kort: #367c50; --dis: #2f6f86; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #143028 }
 [data-theme=nisan23] { --kort: #2872ab; --dis: #71608a; --masa: #a0538b; --vurgu: #ffd23f; --koyu: #12406b }
@@ -46,7 +46,9 @@ kbd { display: inline-block; font: 700 13px/1 var(--gf); border: 2px solid curre
 .menu nav { display: flex; align-self: stretch } .menu nav a { position: relative; display: flex; align-items: center; gap: 7px; padding: 0 13px; text-decoration: none; font-weight: 650; white-space: nowrap; border-left: 2px solid #fff3 } .menu nav a:last-child { border-right: 2px solid #fff3 } .menu nav a:hover { background: var(--dis) } .menu nav a[aria-current] { background: var(--kort) } .menu nav a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: -3px; width: 3px; height: 12px; background: #fff }
 .m-para { text-decoration: none; padding: 6px 8px } .para { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-variant-numeric: tabular-nums } .tpara { flex: none }
 .yuv { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; flex: none; border-radius: 50% } .yuv:hover { background: #fff2 }
-@media (max-width: 1080px) { .menu nav a span { display: none } }
+/* Yedi başlık simgeleriyle 1560'ın altında sığmıyor: önce simgeler, sonra yazılar gizlenir. */
+@media (min-width: 1241px) and (max-width: 1560px) { .menu nav a .ico { display: none } }
+@media (max-width: 1240px) { .menu nav a span { display: none } }
 @media (max-width: 760px) { .menu { gap: 2px } .menu nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--koyu); border-top: 3px solid #fff; padding-bottom: env(safe-area-inset-bottom) } .menu nav a { flex: 1; flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 4px 2px; border: 0; font-size: 12px } .menu nav a span { display: block } .menu nav a[aria-current]::after { bottom: auto; top: -3px } main { padding-bottom: 72px } .marka span { display: none } }
 @media (max-width: 420px) { .m-para { display: none } }
 /* ---------- düğmeler ---------- */

@@ -1,7 +1,7 @@
 // Sahil Mutfağı: iki şeyi tencereye at, ne çıkacağını gör. Bulduğun raflara dizilir ve kaybolmaz.
-import { YEMEK, TEMEL, TARIF, TARIFSAY } from '../yemekler.js?v=8';
-import { ESYA, parcaSvg } from '../esya.js?v=8';
-import { esc } from '../parca.js?v=8';
+import { YEMEK, TEMEL, TARIF, TARIFSAY } from '../yemekler.js?v=11';
+import { ESYA, parcaSvg } from '../esya.js?v=11';
+import { esc } from '../parca.js?v=11';
 const svg = id => { const c = YEMEK[id].c; return `<svg viewBox="-52 -52 104 104" aria-hidden="true">${parcaSvg(typeof c === 'string' ? ESYA[c] : c)}</svg>`; };
 export default function (o) {
   const { T, el } = o, k = o.c.kalici; k.b ||= []; k.d ||= []; k.b = k.b.filter(i => YEMEK[i] && !YEMEK[i].temel); const ad = i => T(...YEMEK[i].ad), hepsi = () => [...Object.keys(TEMEL), ...k.b]; let sec = [], mesgul = false, ilk = true, bosa = 0;

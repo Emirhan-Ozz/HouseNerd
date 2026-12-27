@@ -1,5 +1,5 @@
 // Yolun ve yol kenarının boyası: 14 dünyanın her biri tuvale çizilir. Tuvalin yukarısı ileri yöndür, ölçüler yol birimidir, uçları birleşir.
-import { tohumla, rastgele } from './motor.js?v=6';
+import { tohumla, rastgele } from './motor.js?v=9';
 export const YB = 480 / 13, YE = 18.4, GB = 40; const PI = Math.PI;
 class Boya {
   constructor(w, h, en, boy, ox, tohum, sar) { this.c = document.createElement('canvas'); this.c.width = w; this.c.height = h; this.k = this.c.getContext('2d', { willReadFrequently: true }); this.k.scale(w / en, h / boy); this.k.translate(ox, 0); this.E = en; this.B = boy; this.ox = ox; this.r = rastgele(tohumla(tohum)); this.sarX = sar; this.k.lineCap = this.k.lineJoin = 'round'; }

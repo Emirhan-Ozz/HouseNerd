@@ -1,5 +1,5 @@
 // Arkadaşla canlı oyunun bağlantısı. WordNerd'in Supabase projesinin anlık yayın (Realtime Broadcast) kanalını kullanır:
-// mesaj karşı tarafa uçar, hiçbir yere yazılmaz; veritabanına, hesaplara ve WordNerd'in tablolarına dokunulmaz.
+// Hamle ve oda mesajları karşı tarafa uçar. Hesaplı maçların sonuç bildirimi ayrı RPC'den gider.
 // Anahtar herkese açık istemci anahtarıdır, WordNerd'in config.js dosyasındakiyle aynıdır.
 const ADRES = 'wss://zxpyncdaylrmxkyutmkb.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=sb_publishable_ltbejgx7aGrFfGVrD829uA_D5Kx_Pbr';
 export const kodUret = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');

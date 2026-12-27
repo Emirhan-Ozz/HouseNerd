@@ -1,11 +1,11 @@
 // BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=9';
-import { T, dil } from './dil.js?v=9';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=9';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=11';
-import { ses } from './ses.js?v=9'; import { oda } from './oda.js?v=9'; import { azHareket } from './parca.js?v=9';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=12';
+import { T, dil } from './dil.js?v=12';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=12';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=18';
+import { ses } from './ses.js?v=12'; import { oda } from './oda.js?v=12'; import { azHareket } from './parca.js?v=12';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=9'), rakip: () => import('./sayfa-rakip.js?v=9'), mac: () => import('./sayfa-mac.js?v=9'), ikili: () => import('./sayfa-ikili.js?v=9'), canli: () => import('./sayfa-canli.js?v=9'), okul: () => import('./sayfa-okul.js?v=9'), gunluk: () => import('./sayfa-gunluk.js?v=9'), dakika: () => import('./sayfa-dakika.js?v=9'), dolap: () => import('./sayfa-dolap.js?v=9') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), rakip: () => import('./sayfa-rakip.js?v=12'), mac: () => import('./sayfa-mac.js?v=12'), ikili: () => import('./sayfa-ikili.js?v=12'), canli: () => import('./sayfa-canli.js?v=12'), okul: () => import('./sayfa-okul.js?v=12'), gunluk: () => import('./sayfa-gunluk.js?v=12'), dakika: () => import('./sayfa-dakika.js?v=12'), dolap: () => import('./sayfa-dolap.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -23,7 +23,7 @@ export function ayarlar() {
   p.d.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 16); sakla(); } });
   p.d.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') ses('iyi', 1); if (k === 'sakin') { kok.classList.toggle('sakin', D.ayar.sakin); oda.az = azHareket(); } eko.ayar(k); } else if (b.dataset.yardim) { D.ayar.yardim = +b.dataset.yardim; $$('[data-yardim]', p.d).forEach(q => q.setAttribute('aria-pressed', q === b)); sakla(); } else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); dilSec(b.dataset.dil); } else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Galibiyetlerin, yıldızların, rekorların ve açtığın eşyalar bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your wins, stars, records and unlocked gear are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); } });
 }
-const MENU = [['', 'Salon', 'Hall'], ['okul', 'Atış Okulu', 'Shot School'], ['gunluk', 'Günün Masası', 'Daily Table'], ['dolap', 'Dolap', 'Locker']], OYUNDA = new Set(['mac', 'dakika', 'canli']);
+const MENU = [['', 'Salon', 'Hall'], ['okul', 'Atış Okulu', 'Shot School'], ['gunluk', 'Günün Masası', 'Daily Table'], ['dolap', 'Dolap', 'Locker'], ['siralama', 'Geçmiş', 'History']], OYUNDA = new Set(['mac', 'dakika', 'canli']);
 function menu(s, tam) { const b = $('.menu'); kok.classList.toggle('oyunda', tam); if (!b.firstChild) { b.innerHTML = `<a class="atla" href="#main">${T('İçeriğe geç', 'Skip to content')}</a><div class="menu-ic"><a class="marka" href="#/" aria-label="BallNerd"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="assets/img/simge.svg#k"/></svg><span>Ball<i>Nerd</i></span></a><nav></nav>${eko.arac()}<button type="button" class="yuv" id="ayarBtn" aria-label="${T('Ayarlar', 'Settings')}" title="${T('Ayarlar', 'Settings')}">${simge('gear', 22)}</button></div>`; } $('nav', b).setAttribute('aria-label', T('Menü', 'Menu')); $('nav', b).innerHTML = MENU.map(([m, tr, en]) => `<a href="#/${m}"${m === s ? ' aria-current="page"' : ''}>${T(tr, en)}</a>`).join(''); eko.tazele(); }
 const LAF = () => [T('Tebeşiri yeme, denedim.', 'Do not eat the chalk. I checked.'), T('Sekiz numara en son. Hep en son.', 'The eight goes last. Always last.'), T('Beyazı cebe sokma, orası onun yeri değil.', 'Keep the white out of the pockets. It does not live there.'), T('Açı mı? Gelen açı, giden açı. Bir de şans.', 'Angles? In equals out. Plus luck.'), T('Çuhaya çay dökenin adını biliyorum.', 'I know who spilled tea on the cloth.'), T('Arkadaşını ekle, masayı ben kurarım.', 'Add a friend and I will rack the balls.')];
 let durtme = 0, durtS = 0;
@@ -37,7 +37,7 @@ export async function git(ayni = false) {
   const [yol, soru] = location.hash.replace(/^#\/?/, '').split('?'), [ad, ...ek] = yol.split('/'), no = ++sira, ana = $('#main'), s = SAYFA[ad] ? ad : ''; try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); menu(s, OYUNDA.has(s) || (s === 'okul' || s === 'gunluk') && ek.length > 0);
   let m; try { m = await SAYFA[s](); } catch (e) { console.error(e); ana.innerHTML = `<section class="levha dar"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; } if (no !== sira) return;
   const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s || 'ana'); kok.dataset.sayfa = s || 'ana'; if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'BallNerd'; }; baslik('');
-  const k = await m.default(ic, { yol: ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
+  const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
 }
 addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };

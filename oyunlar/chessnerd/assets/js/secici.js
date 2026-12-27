@@ -1,10 +1,9 @@
 // Rakip, süre ve renk seçimi: ana sayfada ve Oyna sayfasında aynı parça.
-import { D, sakla } from './kayit.js?v=14';
-import { T } from './dil.js?v=14';
-import { $, $$, simge, nerdy, sec, canlandir } from './parca.js?v=14';
-import { manzara } from './arena.js?v=14';
-import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=14';
-import { oyunBaslat } from './baslat.js?v=14';
+import { D, sakla } from './kayit.js?v=20';
+import { T } from './dil.js?v=20';
+import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=20';
+import { manzara } from './arena.js?v=20';
+import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=20';
 export const sureHtml = () => `<div class="sureler" role="radiogroup" aria-label="${T('Süre', 'Time')}">${SURELER.map(s => `<button type="button" role="radio" aria-checked="${D.son.sure === s}" data-sure="${s}"><b>${s || '∞'}</b><small>${sureAdi(s)}</small></button>`).join('')}</div>`;
 export const renkHtml = () => `<div class="renkler" role="radiogroup" aria-label="${T('Rengin', 'Your colour')}">${[['w', T('Beyaz', 'White')], ['r', T('Rastgele', 'Random')], ['b', T('Siyah', 'Black')]].map(([r, a]) => `<button type="button" role="radio" aria-checked="${D.son.renk === r}" data-renk="${r}" title="${a}" aria-label="${a}"><i class="renk-${r}"></i></button>`).join('')}</div>`;
 /** Seçilen rakip kendi dünyasında: büyük sahne, gücü ve bir satır tanıtımı */
@@ -21,11 +20,22 @@ export function sureBagla(kok, degisti = () => { }) {
   });
 }
 export function seciciBagla(kok) {
+  let basliyor = false;
+  async function basla() {
+    if (basliyor) return;
+    basliyor = true;
+    try {
+      const { oyunBaslat } = await import('./baslat.js?v=20');
+      if (kok.isConnected) oyunBaslat();
+    } catch {
+      if (kok.isConnected) bildir(T('Oyun açılamadı.', 'Could not start the game.'));
+    } finally { basliyor = false; }
+  }
   const yaz = () => { $$('.basla-btn span', kok).forEach(b => { b.textContent = T(`${rakipAdi(D.son.seviye)} ile oyna`, `Play ${rakipAdi(D.son.seviye)}`); }); $$('.rakip', kok).forEach(r => r.setAttribute('aria-pressed', +r.dataset.seviye === D.son.seviye)); };
   yaz(); sureBagla(kok);
   kok.addEventListener('click', e => {
     const r = e.target.closest('.rakip');
-    if (r) { const s = +r.dataset.seviye; if (D.son.seviye === s && e.detail > 1) { oyunBaslat(); return; } const a = $('[data-arena]', kok); if (D.son.seviye !== s) { D.son.seviye = s; sakla(); a.innerHTML = sahneHtml(s); a.classList.remove('degis'); void a.offsetWidth; a.classList.add('degis'); canlandir(a); } const n = $('.nerdy', a); WN.nerdyReact(n, sec(['cheer', 'wave', 'hop']), 1400); WN.nerdySay(n, T(...RAKIPLER[s - 1].selam), 2600); yaz(); }
-    else if (e.target.closest('[data-basla]')) oyunBaslat();
+    if (r) { const s = +r.dataset.seviye; if (D.son.seviye === s && e.detail > 1) { void basla(); return; } const a = $('[data-arena]', kok); if (D.son.seviye !== s) { D.son.seviye = s; sakla(); a.innerHTML = sahneHtml(s); a.classList.remove('degis'); void a.offsetWidth; a.classList.add('degis'); canlandir(a); } const n = $('.nerdy', a); WN.nerdyReact(n, sec(['cheer', 'wave', 'hop']), 1400); WN.nerdySay(n, T(...RAKIPLER[s - 1].selam), 2600); yaz(); }
+    else if (e.target.closest('[data-basla]')) void basla();
   });
 }

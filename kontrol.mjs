@@ -155,6 +155,8 @@ async function sayfalar(oyun) {
   if (yorumYok.replace(kayit, '').trim() || !yollar.includes('') || new Set(yollar).size !== yollar.length) {
     throw new Error(`${oyun}/uygulama.js: SAYFA listesi okunamadı`);
   }
+  if (!yollar.includes('siralama')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde siralama yok`);
+  if (!yollar.includes('profil')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde profil yok`);
   return yollar;
 }
 
@@ -203,6 +205,21 @@ function duzenOlc() {
     .slice(0, 4).map(({ e }) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') +
       [...e.classList].map(s => '.' + s).join(''));
   return { genislik, tasan, ornekler };
+}
+
+// Ortak sıralama sayfası çizildi, sunucu bekleyişi bitti ve üst menüden ona giden bağlantı ekranda.
+// Supabase kesik olduğu için burada "ulaşılamadı" durumu görünür; öteki durumlar test/siralama.mjs'dedir.
+function siralamaOlc() {
+  const srl = document.querySelector('#main .srl');
+  if (!srl) return 'ortak sıralama sayfası çizilmedi';
+  const sunucu = srl.querySelector('.srl-sunucu');
+  if (sunucu && (!sunucu.dataset.hal || sunucu.dataset.hal === 'yukleniyor')) return 'sıralama "yükleniyor"da kaldı';
+  if (!srl.querySelector('.srl-yerel h2')) return 'bu tarayıcıdaki sonuçlar çizilmedi';
+  const bag = [...document.querySelectorAll('header a[href="#/siralama"]')].find(a => {
+    const k = a.getBoundingClientRect();
+    return a.checkVisibility({ visibilityProperty: true }) && k.width && k.left >= -1 && k.right <= document.documentElement.clientWidth + 1;
+  });
+  return bag ? '' : 'menüde görünen sıralama bağlantısı yok';
 }
 
 function evDugmesiOlc(genislik) {
@@ -432,6 +449,14 @@ async function tara(cdp, origin, is) {
           }
         }
       }
+      if (sayfa === 'siralama' && hazir) {
+        await olc(`!!document.querySelector('#main .srl-yerel h2') && !document.querySelector('#main .srl-sunucu[aria-busy]')`, 4000);
+        const { result } = await komut('Runtime.evaluate', { expression: `(${siralamaOlc})()`, returnByValue: true });
+        if (result.value) bildir(yer, result.value);
+      }
+      if (sayfa === 'profil' && hazir && !await olc(`!!document.querySelector('#main .hn-profil [data-yerel] h2')`, 4000)) {
+        bildir(yer, 'ortak profil ve bu tarayıcıdaki sonuçlar çizilmedi');
+      }
       if (telefon && hazir) {
         const { result } = await komut('Runtime.evaluate', { expression: `(${duzenOlc})()`, returnByValue: true });
         const { genislik, tasan, ornekler } = result.value;
@@ -473,7 +498,7 @@ async function birimTestleri(oyunListesi, env) {
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
   // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
   // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs')] : [];
+  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs')] : [];
   const hesapTestleri = async () => {
     for (const dosya of ortak) await testCalistir([dosya], env);
   };

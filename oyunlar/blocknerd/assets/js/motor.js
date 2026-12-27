@@ -123,7 +123,40 @@ export class Oyun {
   yaz() { const o = {}; for (const k of SAKLA) o[k] = this[k]; o.kare = this.kare.map(c => { if (!c) return 0; const { id, ...q } = c; return q; }); o.tepsi = this.tepsi.map(p => p && { ...p, g: { ...p.g } }); o.guc = { ...this.guc }; o.ist = { ...this.ist }; return o; }
   static oku(k, tohum) { const o = new Oyun({ tohum, mod: k.mod }); for (const a of SAKLA) if (k[a] !== undefined) o[a] = k[a]; o.kare = k.kare.map(c => c ? { ...c, id: kimlik++ } : null); o.bitti = null; return o; }
   /** Kaybedince bir kez: orta alanı açar, hamle ekler, yeni tepsi verir */
-  devamEt() { this.bitti = null; this.devam++; const o = { tur: 'devam', sil: [], catla: [], topla: [], cizgi: [], puan: 0 }; this.kare.forEach((c, j) => { if (c?.b) c.b += 8; const x = j % N, y = j / N | 0; if (c && !c.tas && !c.kapi && x > 1 && x < 6 && y > 1 && y < 6 && c.g == null && !c.sandik && !c.p) { o.sil.push([j, c]); this.kare[j] = null; } }); if (o.sil.length < 8) { const l = this.kare.map((c, j) => [c, j]).filter(([c]) => c && !c.tas && !c.kapi && c.g == null && !c.sandik && !c.b).sort(() => this.r() - .5).slice(0, 12 - o.sil.length); for (const [c, j] of l) { o.sil.push([j, c]); this.kare[j] = null; } } if (this.b?.hamle) this.ekHamle = (this.ekHamle || 0) + Math.max(6, 6 - this.kalan); const e = this.zor; this.zor = 0; this.tepsi = [null, null, null]; this.tepsiDoldur(); this.zor = e; o.tepsi = true; if (this.b && this.oldu()) { this.bitti = 'kazandi'; o.bitti = 'kazandi'; } return o; }
+  devamEt() {
+    this.bitti = null;
+    this.devam++;
+    const o = { tur: 'devam', sil: [], catla: [], topla: [], cizgi: [], puan: 0 };
+    this.kare.forEach((c, j) => {
+      if (c?.b) c.b += 8;
+      const x = j % N, y = j / N | 0;
+      if (c && !c.tas && !c.kapi && x > 1 && x < 6 && y > 1 && y < 6 && c.g == null && !c.sandik && !c.p) {
+        o.sil.push([j, c]);
+        this.kare[j] = null;
+      }
+    });
+    if (o.sil.length < 8) {
+      const adaylar = this.kare.map((c, j) => [c, j]).filter(([c]) =>
+        c && !c.tas && !c.kapi && c.g == null && !c.sandik && !c.b);
+      const adet = Math.min(adaylar.length, 12 - o.sil.length);
+      for (let i = 0; i < adet; i++) {
+        const j = i + Math.floor(this.r() * (adaylar.length - i));
+        [adaylar[i], adaylar[j]] = [adaylar[j], adaylar[i]];
+        const [konum, kare] = adaylar[i];
+        o.sil.push([konum, kare]);
+        this.kare[konum] = null;
+      }
+    }
+    if (this.b?.hamle) this.ekHamle = (this.ekHamle || 0) + Math.max(6, 6 - this.kalan);
+    const eskiZorluk = this.zor;
+    this.zor = 0;
+    this.tepsi = [null, null, null];
+    this.tepsiDoldur();
+    this.zor = eskiZorluk;
+    o.tepsi = true;
+    if (this.b && this.oldu()) { this.bitti = 'kazandi'; o.bitti = 'kazandi'; }
+    return o;
+  }
 }
 
 /* ---------- bilgisayar oyuncu ---------- */

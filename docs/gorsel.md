@@ -14,6 +14,12 @@ Bekçi `gece/hesap-ve-liderlik` dalında çalışırken Claude'un ayrı klasörd
 ## Birleştirirken
 
 **27.12.2026 07:10:** Gece dalının ilk 13 görevi bu dala birleşti (1df77e3 dahil), 138 sayfa 0 sorun. Dosyalar artık gece dalının numaralarını kullanıyor, 2. maddedeki numara artırma yalnızca canlıdaki numara aynıysa gerekir. Gece dalı ilerledikçe yeniden birleştirilir.
+
+**27.12.2026 09:50:** Gece dalının ilk 25 görevi bu dala birleşti (457aa2e dahil). Bu turda düzeltilenler:
+- FastNerd ve BlockNerd'ün sıralama ve profil sayfalarının arkası siyahtı; artık Skorlar'daki 3B sahne var.
+- Üst menü TennisNerd, ChessNerd ve CandyNerd'de bazı genişliklerde sağdaki düğmeleri ekran dışına itiyordu (yeni "Sıralama" başlığı ve hesap düğmesi yüzünden).
+- CandyNerd profili tentenin altında kalıyordu. ChessNerd profilinde maç satırları baştan sona altı çiziliydi, mod adı ham "canli" yazıyordu; Defterim'de PGN düğmesi listeye yapışıktı.
+
 1. Bekçi bitince bu dalı `gece/hesap-ve-liderlik` üstüne birleştir.
 2. `?v=` numaraları burada bilerek artırılmadı (çakışmasın diye). Birleştirdikten sonra `oyunlar/` içinde `sh ortak/test/surum.sh` ve değişen oyunlarda (chess, candy, fast, block, fight, tennis) `test/surum.sh` çalıştır; `web/index.html` içindeki `?v=` numarasını da artır. Yoksa eski ziyaretçi eski dosyayı görür.
 3. `node kontrol.mjs`.

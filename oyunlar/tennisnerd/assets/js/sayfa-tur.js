@@ -1,5 +1,5 @@
 // Nerd Turu: 14 kort, 14 rakip. Sırayla açılır; yenilen rakibe istenince yine çıkılır.
-import { odaAc, vitrin } from './oda.js?v=7'; import { D, sakla, turSira, turYildiz } from './kayit.js?v=7'; import { T } from './dil.js?v=7'; import { $, $$, simge, yuzSvg, esc, yildizlar } from './parca.js?v=7'; import { DUNYA } from './dunya-ad.js?v=7'; import { RAKIP } from './rakipler.js?v=7'; import { rakipGiyim } from './esya.js?v=7'; import { BICIM } from './kural.js?v=7'; import { ses } from './ses.js?v=7'; import { bicimSec, sporSec } from './secim.js?v=7';
+import { odaAc, vitrin } from './oda.js?v=10'; import { D, sakla, turSira, turYildiz } from './kayit.js?v=10'; import { T } from './dil.js?v=10'; import { $, $$, simge, yuzSvg, esc, yildizlar } from './parca.js?v=10'; import { DUNYA } from './dunya-ad.js?v=10'; import { RAKIP } from './rakipler.js?v=10'; import { rakipGiyim } from './esya.js?v=10'; import { BICIM } from './kural.js?v=10'; import { ses } from './ses.js?v=10'; import { bicimSec, sporSec } from './secim.js?v=10';
 export default async function (ana, { yol, baslik, git }) {
   baslik(T('Nerd Turu', 'Nerd Tour')); let o = D.spor, sira = turSira(o, RAKIP), sec = Math.max(0, yol[0] ? RAKIP.findIndex(r => r.id === yol[0]) : Math.min(13, sira));
   const kart = () => {

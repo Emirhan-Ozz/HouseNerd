@@ -1,6 +1,6 @@
 // Maçın kendisi: iki oyuncu, top, servis, ralli, sayı. Ekranı ve düğmeleri bilmez; sahne ve sayfa olay() ile haberdar olur.
 // Vuruşun iyiliği (kal, 0..1) zamanlamadan, topa uzaklıktan ve gelen falsodan çıkar; kötü vuruş gerçekten sapar, fileye ya da dışarı gider.
-import { ADIM, SAHA, kis, kar, yum, rast, gauss, top, kop, adim, falso, nisanla, servisMasa, yolla, dusus, icerde } from './fizik.js?v=7'; import { Skor } from './kural.js?v=7';
+import { ADIM, SAHA, kis, kar, yum, rast, gauss, top, kop, adim, falso, nisanla, servisMasa, yolla, dusus, icerde } from './fizik.js?v=10'; import { Skor } from './kural.js?v=10';
 const OZ = { tenis: { hiz: 5.5, ivme: 24, eris: 1.2, dal: 1.65, ts: .13, yuk: 2.95 }, masa: { hiz: 2.05, ivme: 15, eris: .62, dal: .84, ts: .075, yuk: .95 } };
 export const gy = i => (i ? -1 : 1); // oyuncunun yarısının z işareti
 const bosO = () => ({ x: 0, z: 0, vx: 0, vz: 0, gir: { x: 0, z: 0 }, oto: true, sarj: -1, niyet: null, plan: null, dus: 0, bek: 0, hx: 0, hz: 0, cos: 0, sonKal: 0 });
