@@ -1,6 +1,6 @@
 // RunNerd'in iskeleti: üst çubuk, ayarlar, sayfalar arası geçiş. Sayfalar sayfa-*.js dosyalarındadır; arkadaki 3B sokak hep aynıdır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla } from './kayit.js?v=12'; import { T, dil } from './dil.js?v=12'; import { $, $$, esc, simge, simit, pencere, sor, azHareket } from './parca.js?v=12'; import { ses } from './ses.js?v=12'; import { S } from './sahnem.js?v=12'; import { gunTemizle } from './sonuc.js?v=12'; import { bugun } from './kayit.js?v=12'; import { bildir, kopyala } from './parca.js?v=12';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=21';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=22';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), kos: () => import('./sayfa-kos.js?v=12'), yaris: () => import('./sayfa-kos.js?v=12'), gunluk: () => import('./sayfa-gunluk.js?v=12'), meydan: () => import('./sayfa-meydan.js?v=12'), gorev: () => import('./sayfa-gorev.js?v=12'), dolap: () => import('./sayfa-dolap.js?v=12'), defter: () => import('./sayfa-defter.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
 /** Arkadaşlar ortak pakettendir; günün en iyi koşusu listelerinde görünür */

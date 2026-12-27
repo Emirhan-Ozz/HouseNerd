@@ -64,6 +64,7 @@
   background: var(--surface-2, #8882);
   overflow-wrap: anywhere;
 }
+.hn-eniyi-bos { opacity: .65; }
 .hn-profil-liste li > div { min-width: 0; }
 .hn-profil-liste small { display: block; color: var(--muted, inherit); }
 .hn-profil-liste strong { max-width: 42%; text-align: right; }

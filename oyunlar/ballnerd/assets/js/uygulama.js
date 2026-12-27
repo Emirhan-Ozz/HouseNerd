@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=13';
 import { T, dil } from './dil.js?v=13';
 import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=13';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=21';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=22';
 import { ses } from './ses.js?v=13'; import { oda } from './oda.js?v=13'; import { azHareket } from './parca.js?v=13';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=13'), rakip: () => import('./sayfa-rakip.js?v=13'), mac: () => import('./sayfa-mac.js?v=13'), ikili: () => import('./sayfa-ikili.js?v=13'), canli: () => import('./sayfa-canli.js?v=13'), okul: () => import('./sayfa-okul.js?v=13'), gunluk: () => import('./sayfa-gunluk.js?v=13'), dakika: () => import('./sayfa-dakika.js?v=13'), dolap: () => import('./sayfa-dolap.js?v=13'), siralama: () => import('./sayfa-siralama.js?v=13'), profil: () => import('./sayfa-siralama.js?v=13') };

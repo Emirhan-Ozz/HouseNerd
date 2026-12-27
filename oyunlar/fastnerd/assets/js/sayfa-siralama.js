@@ -5,7 +5,7 @@ import { ARABA } from './araclar.js?v=10';
 const modlar = Object.entries(MOD).map(([id, m]) => ({ id, ad: m.ad }));
 const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan), ek: [a.metre !== undefined && `${sayi(a.metre)} m`, ARABA[a.araba] && T(...ARABA[a.araba].ad)] });
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=21')
-    : await import('../../../ortak/js/siralama.js?v=21');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=22')
+    : await import('../../../ortak/js/siralama.js?v=22');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'fastnerd', T, modlar, yaz });
 };

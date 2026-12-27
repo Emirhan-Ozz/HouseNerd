@@ -1,7 +1,7 @@
 // Kazma Kürek: kazdığın yer en yakın sandığa kaç adım olduğunu söyler. Üç ada, her adada üç sandık.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik } from '../cizgi.js?v=13';
-import { esya } from '../esya.js?v=13';
-import { deniz, palmiye } from '../sahneler.js?v=13';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik } from '../cizgi.js?v=14';
+import { esya } from '../esya.js?v=14';
+import { deniz, palmiye } from '../sahneler.js?v=14';
 const ADA = [[7, 3, 20], [8, 3, 21], [9, 4, 26]], ISI = ['#ff3f3f', '#ff7a2e', '#ffb52e', '#ffe08a', '#bfe6e0', '#8fc7e6', '#7a9fd6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o; let ada = -1, N, B, X0, Y0, k = [], sandik = [], kurek = 0, bul = 0, kilit = true, im = null, giris = 0, toplam = 0, son = null;

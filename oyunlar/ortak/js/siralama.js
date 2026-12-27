@@ -1,13 +1,15 @@
 // Ortak sıralama sayfası (#/siralama; docs/plan.md bölüm 4 ve 5). Oyun yalnızca modlarını ve bir satırın nasıl yazılacağını verir:
 //   export default (ic, k) => siralama(ic, { ...k, oyun: 'runnerd', T, modlar, yaz });
 //   modlar: [{ id, ad: ['Türkçe', 'English'], yon?: 'artan', galibiyet?: true }]   galibiyet: yerel listede en iyi yerine son maçlar
+//   modlar'da resim (güvenilir HTML) varsa mod seçici resimli ızgara olur · tekil?: true → yerel listede yalnız en iyisi (biriken ölçüler)
+//   mod: açılışta seçili mod · secildi(mod): seçim değişince · altBaslik(mod) → seçicinin altına yazılacak güvenilir HTML
 //   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=21';
-import { gecmis } from './sonuc.js?v=21';
+import { uyeMi, rpc, degisince } from './hesap.js?v=22';
+import { gecmis } from './sonuc.js?v=22';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -32,7 +34,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=21', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=22', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -48,21 +50,24 @@ export default async function siralama(ic, c) {
 
   const s = secimler.get(oyun) || { mod: modlar[0].id, donem: 'tum', kapsam: 'herkes' };
   secimler.set(oyun, s);
+  if (c.mod && modlar.some(m => m.id === c.mod)) s.mod = c.mod;
   if (!modlar.some(m => m.id === s.mod)) s.mod = modlar[0].id;
   const simdikiMod = () => modlar.find(m => m.id === s.mod);
 
   // Seçim grubu: ok tuşlarıyla gezilir, sekme tuşu gruba bir kez uğrar.
-  const grup = (ad, etiket, liste) => `<div class="srl-grup srl-${ad}" role="radiogroup" data-grup="${ad}" aria-label="${esc(etiket)}">${liste.map(([v, y]) =>
-    `<button type="button" role="radio" data-v="${esc(v)}" aria-checked="${v === s[ad]}" tabindex="${v === s[ad] ? 0 : -1}">${esc(y)}</button>`).join('')}</div>`;
+  const grup = (ad, etiket, liste, sinif = 'srl-grup') => `<div class="${sinif} srl-${ad}" role="radiogroup" data-grup="${ad}" aria-label="${esc(etiket)}">${liste.map(([v, y, resim]) =>
+    `<button type="button" role="radio" data-v="${esc(v)}" aria-checked="${v === s[ad]}" tabindex="${v === s[ad] ? 0 : -1}">${resim ? `${resim}<span>${esc(y)}</span>` : esc(y)}</button>`).join('')}</div>`;
   const modEtiketi = T('Mod', 'Mode');
-  const modSecici = modlar.length < 2 ? '' : modlar.length > 6
+  const modSecici = modlar.length < 2 ? '' : modlar.some(m => m.resim)
+    ? grup('mod', modEtiketi, modlar.map(m => [m.id, T(...m.ad), m.resim]), 'srl-izgara')
+    : modlar.length > 6
     ? `<label class="srl-secici"><span>${modEtiketi}</span><select data-mod>${modlar.map(m => `<option value="${esc(m.id)}"${m.id === s.mod ? ' selected' : ''}>${esc(T(...m.ad))}</option>`).join('')}</select></label>`
     : grup('mod', modEtiketi, modlar.map(m => [m.id, T(...m.ad)]));
 
   // section değil: oyunların "section > p" kuralları içeriye karışmasın.
   const kutu = document.createElement('div');
   kutu.className = 'srl';
-  kutu.innerHTML = `<h1>${baslikYazi}</h1>${sunuculu ? `${modSecici}
+  kutu.innerHTML = `<h1>${baslikYazi}</h1>${sunuculu ? `${modSecici}${c.altBaslik ? '<div class="srl-altbaslik"></div>' : ''}
     <div class="srl-suzgec">${grup('kapsam', T('Kimler', 'Who'), KAPSAMLAR.map(([v, tr, en]) => [v, T(tr, en)]))}${donemsiz ? '' : grup('donem', T('Dönem', 'Period'), DONEMLER.map(([v, tr, en]) => [v, T(tr, en)]))}</div>
     <p class="srl-soluk" data-mod-not hidden></p>
     <p class="srl-durum" role="status"></p>
@@ -73,6 +78,8 @@ export default async function siralama(ic, c) {
   const modaUy = () => {
     const m = simdikiMod(), donem = bul('[data-grup="donem"]'), not = bul('[data-mod-not]');
     if (donem) donem.hidden = !!m.donemsiz;
+    const alt = bul('.srl-altbaslik');
+    if (alt) alt.innerHTML = c.altBaslik(s.mod);
     if (not) { not.textContent = m.not ? T(...m.not) : ''; not.hidden = !m.not; }
   };
   modaUy();
@@ -172,7 +179,7 @@ export default async function siralama(ic, c) {
       l = l.slice(0, sunuculu ? 10 : 50);
     } else {
       const yon = m.yon === 'artan' ? 1 : -1;
-      l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t).slice(0, 10);
+      l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t).slice(0, m.tekil ? 1 : 10);
     }
     const satir = (k, i) => {
       const a = anlat({ mod: k.mod, puan: k.puan, ayrinti: k.ayrinti || {}, sonuc: k.sonuc, yerel: true });
@@ -193,7 +200,7 @@ export default async function siralama(ic, c) {
     if (s[ad] === v) return;
     s[ad] = v; sayfa = 1;
     for (const b of kutu.querySelectorAll(`[data-grup="${ad}"] button`)) { const bu = b.dataset.v === v; b.setAttribute('aria-checked', bu); b.tabIndex = bu ? 0 : -1; }
-    if (ad === 'mod') { modaUy(); yerelCiz(); }
+    if (ad === 'mod') { modaUy(); yerelCiz(); c.secildi?.(v); }
     yukle();
   }
   kutu.addEventListener('click', e => {

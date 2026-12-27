@@ -1,5 +1,5 @@
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=21';
-import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=21';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=22';
+import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=22';
 import { BASLANGIC, Konum } from './satranc.js?v=23';
 import { acilisAdi } from './acilislar.js?v=23';
 import { RAKIPLER } from './rakipler.js?v=23';
