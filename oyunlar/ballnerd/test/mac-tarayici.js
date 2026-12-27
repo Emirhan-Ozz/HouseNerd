@@ -100,6 +100,18 @@ test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde',
   await tikla(a, gecmisBag);
   await metin(a, gecmisAlan, 'Burada henüz kayıtlı maç yok.');
   assert.equal(await a.al(`!!document.querySelector('.menu a[href="#/siralama"]')`), false);
+  await git(a, 'siralama');
+  await a.olana(`location.hash === '#/gecmis'`);
+  await metin(a, gecmisAlan, 'Burada henüz kayıtlı maç yok.');
+  await tikla(a, '.ek-dil');
+  await metin(a, gecmisAlan, 'No saved matches here yet.');
+  await git(a, 'profil');
+  await metin(a, profilAlan, 'No saved matches here yet.');
+  await arkadasAc();
+  await metin(a, arkadasAlan, 'No saved matches together.');
+  await arkadasKapat();
+  await tikla(a, '.ek-dil');
+  await metin(a, profilAlan, 'Burada henüz kayıtlı maç yok.');
 
   await a.al(`${paket('sonuc')}.then(async s => {
     const ornek = ${JSON.stringify(gecmisOrnegi)};
@@ -130,8 +142,12 @@ test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde',
   })()`);
   assert.deepEqual(siralanan, Array.from({ length: 500 }, (_, i) => new Date(gecmisOrnegi.t + (499 - i) * 60000).toISOString()));
   await metin(a, gecmisAlan, '20 / 20');
+  await tikla(a, '[data-mac-sayfa="-1"]');
+  await metin(a, gecmisAlan, '19 / 20');
+  assert.equal(await a.al(`document.querySelector('[data-mac-liste] time').dateTime`), siralanan[450]);
   await tikla(a, '.ek-dil');
   await metin(a, '.mac-gecmis h1', 'Match history');
+  await metin(a, gecmisAlan, 'Opponent: Deniz');
   await metin(a, gecmisAlan, 'Winner: Deniz');
   await ayrinti(gecmisAlan, true);
   await git(a, 'profil');
