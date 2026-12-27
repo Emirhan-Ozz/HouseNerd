@@ -1,0 +1,69 @@
+.hn-profil {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: flex-start;
+  pointer-events: auto;
+  gap: 16px;
+  width: min(780px, calc(100% - 16px));
+  min-width: 0;
+  margin: 8px auto 40px;
+  padding: clamp(14px, 4vw, 28px);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-l, 0 14px 40px #0004);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.hn-profil > :empty { display: none; }
+.hn-profil-kim { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.hn-profil-kim > div { min-width: 0; }
+.hn-profil-yuz {
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.hn-profil-yuz > svg { width: 100%; height: 100%; display: block; }
+.hn-profil-yuz .nerdy { width: 64px; height: 64px; }
+.hn-profil h1, .hn-profil h2, .hn-profil p { margin: 0; color: inherit; }
+.hn-profil h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.hn-profil h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.hn-profil section, .hn-profil nav { border-top: 1px solid var(--border); padding-top: 14px; }
+.hn-profil [data-takip], .hn-profil nav > div, .hn-profil-sayfa {
+  display: flex;
+  gap: 8px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hn-profil a { color: var(--accent-ink, var(--text)); text-decoration: underline; }
+.hn-profil a, .hn-profil button { border-radius: 8px; }
+.hn-profil :is(a, button):focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+.hn-profil button {
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.hn-profil button:disabled { opacity: .5; cursor: default; }
+.hn-profil section > button, .hn-profil-sayfa, [data-mac-daha] { margin-top: 8px; }
+.hn-profil-liste { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hn-profil-liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2, #8882);
+  overflow-wrap: anywhere;
+}
+.hn-profil-liste li > div { min-width: 0; }
+.hn-profil-liste small { display: block; color: var(--muted, inherit); }
+.hn-profil-liste strong { max-width: 42%; text-align: right; }

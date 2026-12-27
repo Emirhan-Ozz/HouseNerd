@@ -1,14 +1,14 @@
 // Defterim: kayıtlı oyunlar, istatistik, başarımlar. Her şey bu tarayıcıda.
-import { D, sakla, gunlukSeri } from './kayit.js?v=16';
-import { T } from './dil.js?v=16';
-import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=16';
-import { miniTahta } from './tahta.js?v=16';
-import { RAKIPLER, rakipAdi } from './rakipler.js?v=16';
-import { sonucYazi } from './ekran.js?v=16';
-import { acilisAdi } from './acilislar.js?v=16';
-import { Konum } from './satranc.js?v=16';
-import { BASARIMLAR } from './basarim.js?v=16';
-import { oyunPgn } from './baglanti.js?v=16';
+import { D, sakla, gunlukSeri } from './kayit.js?v=17';
+import { T } from './dil.js?v=17';
+import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=17';
+import { miniTahta } from './tahta.js?v=17';
+import { RAKIPLER, rakipAdi } from './rakipler.js?v=17';
+import { sonucYazi } from './ekran.js?v=17';
+import { acilisAdi } from './acilislar.js?v=17';
+import { Konum } from './satranc.js?v=17';
+import { BASARIMLAR } from './basarim.js?v=17';
+import { oyunPgn } from './baglanti.js?v=17';
 
 const durum = o => (!o.sonuc ? 'suruyor' : !o.ben ? 'yok' : o.sonuc.kazanan === null ? 'berabere' : (o.sonuc.kazanan === 0) === (o.ben === 'w') ? 'kazandi' : 'kaybetti');
 const acilis = o => { if (o.ac !== undefined) return o.ac; const k = new Konum(o.bas); let a = null; for (const u of o.hamleler.slice(0, 24)) { k.yap(k.uciOku(u)); a = acilisAdi(k.fen()) || a; } return a; };

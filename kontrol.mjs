@@ -156,6 +156,7 @@ async function sayfalar(oyun) {
     throw new Error(`${oyun}/uygulama.js: SAYFA listesi okunamadı`);
   }
   if (!yollar.includes('siralama')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde siralama yok`);
+  if (!yollar.includes('profil')) throw new Error(`${oyun}/uygulama.js: SAYFA listesinde profil yok`);
   return yollar;
 }
 
@@ -453,6 +454,9 @@ async function tara(cdp, origin, is) {
         const { result } = await komut('Runtime.evaluate', { expression: `(${siralamaOlc})()`, returnByValue: true });
         if (result.value) bildir(yer, result.value);
       }
+      if (sayfa === 'profil' && hazir && !await olc(`!!document.querySelector('#main .hn-profil [data-yerel] h2')`, 4000)) {
+        bildir(yer, 'ortak profil ve bu tarayıcıdaki sonuçlar çizilmedi');
+      }
       if (telefon && hazir) {
         const { result } = await komut('Runtime.evaluate', { expression: `(${duzenOlc})()`, returnByValue: true });
         const { genislik, tasan, ornekler } = result.value;
@@ -494,7 +498,7 @@ async function birimTestleri(oyunListesi, env) {
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
   // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
   // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs')] : [];
+  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs')] : [];
   const hesapTestleri = async () => {
     for (const dosya of ortak) await testCalistir([dosya], env);
   };

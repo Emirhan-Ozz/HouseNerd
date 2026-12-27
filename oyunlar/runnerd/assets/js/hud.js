@@ -1,5 +1,5 @@
 // Koşu sırasında ekrandaki göstergeler: puan tabelası, simit, güç süreleri, harfler, ipucu, uçuşan yazılar.
-import { T } from './dil.js?v=10'; import { D } from './kayit.js?v=10'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=10'; import { HARFLER, TOKEZ } from './motor.js?v=10'; import { SEMT } from './mekan.js?v=10'; import { gucAdi } from './guc.js?v=10';
+import { T } from './dil.js?v=11'; import { D } from './kayit.js?v=11'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=11'; import { HARFLER, TOKEZ } from './motor.js?v=11'; import { SEMT } from './mekan.js?v=11'; import { gucAdi } from './guc.js?v=11';
 const TUS = { sol: ['←', 'sol'], sag: ['→', 'sag'], zipla: ['↑', 'yukari'], kay: ['↓', 'asagi'] }, SOZ = { sag: ['Sağa geç', 'Go right'], sol: ['Sola geç', 'Go left'], zipla: ['Zıpla', 'Jump'], kay: ['Altından kay', 'Slide under'] }, DOK = { sag: ['Parmağını sağa kaydır', 'Swipe right'], sol: ['Parmağını sola kaydır', 'Swipe left'], zipla: ['Parmağını yukarı kaydır', 'Swipe up'], kay: ['Parmağını aşağı kaydır', 'Swipe down'] };
 export class Hud {
   constructor(kok, { hedef, hedefAd }) {

@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=11';
-import { T, dil } from './dil.js?v=11';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=11';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
-import { sembolSvg, seker } from './sekerler.js?v=11';
-import { cal } from './ses.js?v=11';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=12';
+import { T, dil } from './dil.js?v=12';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=12';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=15';
+import { sembolSvg, seker } from './sekerler.js?v=12';
+import { cal } from './ses.js?v=12';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=11'), harita: () => import('./sayfa-harita.js?v=11'), oyna: () => import('./sayfa-oyun.js?v=11'), gunluk: () => import('./sayfa-oyun.js?v=11'), telas: () => import('./sayfa-oyun.js?v=11'), defter: () => import('./sayfa-defter.js?v=11'), siralama: () => import('./sayfa-siralama.js?v=11') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), harita: () => import('./sayfa-harita.js?v=12'), oyna: () => import('./sayfa-oyun.js?v=12'), gunluk: () => import('./sayfa-oyun.js?v=12'), telas: () => import('./sayfa-oyun.js?v=12'), defter: () => import('./sayfa-defter.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
@@ -56,7 +56,7 @@ export async function git(ayni = false) {
   try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); tente(s);
   let m; try { m = await SAYFA[s](); } catch (e) { console.error(e); ana.innerHTML = `<section class="hata"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; }
   if (no !== sira) return;
-  const ciz = async () => { const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s || 'ana'); if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'CandyNerd'; }; baslik(''); const k = await m.default(ic, { yol: ek.map(decodeURIComponent), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); eko.sayfa(s === '' ? { kap: $('.kakao .kesit-ic', ic), onune: $('.tarifler', ic) } : s === 'defter' ? { kap: $('.defter', ic), onune: $('.defter', ic) } : {}); };
+  const ciz = async () => { const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s || 'ana'); if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'CandyNerd'; }; baslik(''); const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); eko.sayfa(s === '' ? { kap: $('.kakao .kesit-ic', ic), onune: $('.tarifler', ic) } : s === 'defter' ? { kap: $('.defter', ic), onune: $('.defter', ic) } : {}); };
   if (ayni || azHareket() || !document.startViewTransition || document.hidden || !ana.firstChild) return ciz();
   const t = document.startViewTransition(ciz);[t.ready, t.finished, t.updateCallbackDone].forEach(p => p.catch(() => { })); await t.updateCallbackDone.catch(() => { });
 }

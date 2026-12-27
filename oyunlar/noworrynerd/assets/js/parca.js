@@ -1,7 +1,7 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=10';
-import { D } from './kayit.js?v=10';
-import { ESYA, parcaSvg } from './esya.js?v=10';
+import { T } from './dil.js?v=11';
+import { D } from './kayit.js?v=11';
+import { ESYA, parcaSvg } from './esya.js?v=11';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];

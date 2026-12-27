@@ -1,5 +1,5 @@
 // Günün Masası: tarih herkes için aynı masayı kurar. Beyaz ve beş top; hepsini en az vuruşla cebe sok.
-import { UZ, EN, konur, topKur, bosluk } from './fizik.js?v=11';
+import { UZ, EN, konur, topKur, bosluk } from './fizik.js?v=12';
 export const GUN0 = Date.parse('2026-12-25T00:00:00Z'), gunNo = g => Math.round((Date.parse(g + 'T00:00:00Z') - GUN0) / 864e5) + 1;
 export function rnd(t) { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ h >>> 15, 2246822519) + 0x9e3779b9 | 0; h ^= h >>> 13; return (h >>> 0) / 4294967296; }; }
 export function gunMasa(g, say = 5) { const r = rnd('ballnerd-' + g), no = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; for (let i = 14; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [no[i], no[j]] = [no[j], no[i]]; } const l = [[0, .635, .635]], t = [topKur(0, .635, .635)]; for (const n of no.slice(0, say).sort((a, b) => a - b)) for (let k = 0; k < 200; k++) { const x = Math.round((.12 + r() * (UZ - .24)) * 1000) / 1000, y = Math.round((.12 + r() * (EN - .24)) * 1000) / 1000; if (!konur(t, x, y, n) || bosluk(x, y) < .03 || t.some(q => Math.hypot(q.x - x, q.y - y) < .13)) continue; t.push(topKur(n, x, y)); l.push([n, x, y]); break; } return l; }

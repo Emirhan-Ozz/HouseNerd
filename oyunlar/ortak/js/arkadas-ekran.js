@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=14';
-import { rastKod, kodMu } from './hat.js?v=14';
-import { ikon } from './ikon.js?v=14';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=15';
+import { rastKod, kodMu } from './hat.js?v=15';
+import { ikon } from './ikon.js?v=15';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -32,11 +32,30 @@ function skorTablo(l) {
 /* ---------- liste penceresi ---------- */
 let pen = null, acilan = '', kodAc = false;
 const baglanti = kod => (C.adres || location.href.replace(/[#?].*$/, '')) + '#/arkadas/' + kod;
+function macPencere(f) {
+  const baslik = T(`${f.ad} ile maçlar`, `Matches with ${f.ad}`);
+  const yol = '#/profil/' + (hesapAdiMi(f.hesap) ? encodeURIComponent(f.hesap) : '');
+  const oyun = C.oyun === 'housenerd' ? Object.hasOwn(OYUNLAR, f.oyun) && f.oyun !== 'wordnerd' ? f.oyun : 'chessnerd' : C.oyun;
+  const profil = C.oyun === 'wordnerd' ? WORDNERD + 'profile.html?u=' + encodeURIComponent(f.hesap)
+    : oyun === C.oyun ? yol : new URL(`../../${oyun}/${yol}`, import.meta.url).href;
+  const p = C.pencere(`<div class="ek-kutu"><h2>${esc(baslik)}</h2>
+    ${hesapAdiMi(f.hesap) ? `<div class="ek-satir"><a class="ek-dug" href="${profil}">${T('Profili aç', 'Open profile')}</a></div>` : ''}
+    <div role="region" aria-label="${T('Bu tarayıcıda', 'In this browser')}" aria-busy="true" data-ark-gecmis><p>${T('Maçlar yükleniyor…', 'Loading matches…')}</p></div></div>`, { sinif: 'ek-ark', ad: baslik });
+  const alan = $('[data-ark-gecmis]', p.d);
+  $('a', p.d)?.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    p.kapat(); pen?.kapat();
+  });
+  import('./profil.js?v=15').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+    alan.removeAttribute('aria-busy');
+    alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
+  });
+}
 function kisi(f) {
   if (f.bekliyor) return `<li class="ek-kisi"><span class="ek-yuz">${ner('think', 'classic')}</span><div><b>${T('Davet açıldı', 'Invite opened')}</b><small>${T('Seni çağıran kişi de bir Nerd oyununda olunca tamamlanır.', 'It completes when the person who invited you is in a Nerd game too.')}</small></div><div class="ek-is"><button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T('Daveti sil', 'Remove invite')}" title="${T('Daveti sil', 'Remove invite')}">${ikon('trash', 18)}</button></div></li>`;
   const a = acikMi(f), ac = acilan === f.kanal && a;
   return `<li class="ek-kisi${a ? ' acik' : ''}"><span class="ek-yuz">${ner(a ? 'idle' : 'sleep', f.tema)}</span><div><b>${esc(f.ad)}</b><small>${a ? (YER[f.oyun] ? T(`Çevrimiçi · ${YER[f.oyun]}`, `Online · ${YER[f.oyun]}`) : T('Çevrimiçi', 'Online')) : T(`Son görülme: ${gecen(f.son || f.eklendi)}`, `Last seen ${gecen(f.son || f.eklendi)}`)}</small></div>
-    <div class="ek-is">${a ? `<button type="button" class="ek-dug yuv" data-salla="${f.kanal}" aria-label="${T('El salla', 'Wave')}" title="${T('El salla', 'Wave')}">${ikon('el', 20)}</button><button type="button" class="ek-dug ince ana" data-ac="${f.kanal}" aria-expanded="${ac}">${ikon('play', 16)}${T('Çağır', 'Invite')}</button>` : ''}<button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T(`${esc(f.ad)}: arkadaşlıktan çıkar`, `Remove ${esc(f.ad)}`)}" title="${T('Arkadaşlıktan çıkar', 'Remove friend')}">${ikon('trash', 18)}</button></div>
+    <div class="ek-is"><button type="button" class="ek-dug ince" data-maclar="${f.kanal}">${T('Maçlar', 'Matches')}</button>${a ? `<button type="button" class="ek-dug yuv" data-salla="${f.kanal}" aria-label="${T('El salla', 'Wave')}" title="${T('El salla', 'Wave')}">${ikon('el', 20)}</button><button type="button" class="ek-dug ince ana" data-ac="${f.kanal}" aria-expanded="${ac}">${ikon('play', 16)}${T('Çağır', 'Invite')}</button>` : ''}<button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T(`${esc(f.ad)}: arkadaşlıktan çıkar`, `Remove ${esc(f.ad)}`)}" title="${T('Arkadaşlıktan çıkar', 'Remove friend')}">${ikon('trash', 18)}</button></div>
     ${ac ? `<div class="ek-cagir">${[...CAGRI].sort((a, b) => (b[0] === C.oyun) - (a[0] === C.oyun)).map(([o, tr, en, , , tur]) => `<button type="button" class="ek-dug" data-cagir="${o}" data-tur="${tur || ''}" data-kim="${f.kanal}">${simge(o)}<span>${T(tr, en)}<br><small>${OYUNLAR[o]}</small></span></button>`).join('')}</div>` : ''}</li>`;
 }
 function govde() {
@@ -52,7 +71,7 @@ function govde() {
   <p class="ek-soluk">${T('Liste bu tarayıcıda durur, sunucuya yazılmaz. WordNerd\'deki takip listesinden ayrıdır.', 'The list stays in this browser and is not stored on a server. It is separate from your WordNerd follow list.')}</p>`;
 }
 function ciz() {
-  if (!pen) return; const k = $('.ek-kutu', pen.d), o = document.activeElement, id = k.contains(o) ? o.id : '', yer = id && o.selectionStart, deg = id === 'ekKod' ? o.value : null, sec = k.contains(o) && !id ? ['ac', 'salla', 'sil', 'cagir'].map(a => (o.dataset[a] ? `[data-${a}="${o.dataset[a]}"]` : '')).find(Boolean) : '';
+  if (!pen) return; const k = $('.ek-kutu', pen.d), o = document.activeElement, id = k.contains(o) ? o.id : '', yer = id && o.selectionStart, deg = id === 'ekKod' ? o.value : null, sec = k.contains(o) && !id ? ['ac', 'salla', 'sil', 'cagir', 'maclar'].map(a => (o.dataset[a] ? `[data-${a}="${o.dataset[a]}"]` : '')).find(Boolean) : '';
   const kay = pen.d.scrollTop; k.innerHTML = govde(); C.canlandir(k); pen.d.scrollTop = kay; const y = id ? $('#' + id, k) : sec ? $(sec, k) : null; if (y) { if (deg !== null) y.value = deg; y.focus({ preventScroll: true }); if (typeof yer === 'number') try { y.setSelectionRange(yer, yer); } catch { /* seçilemeyen alan */ } }
 }
 export function arkadasPencere() {
@@ -61,7 +80,7 @@ export function arkadasPencere() {
   d.addEventListener('focusin', e => { if (e.target.id === 'ekBag') e.target.select(); });
   d.addEventListener('submit', e => { if (e.target.id !== 'ekKodF') return; e.preventDefault(); const v = $('#ekKod', d).value.trim().toLowerCase(), kod = v.split('/').pop().replace(/[^a-z0-9]/g, ''); if (ac(kod)) { kodAc = false; ciz(); } });
   d.addEventListener('click', async e => {
-    const b = e.target.closest('button'); if (!b) return; const s = b.dataset, f = K.ark[s.sil || s.salla || s.kim];
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset, f = K.ark[s.sil || s.salla || s.kim || s.maclar];
     if ('ekle' in s) { davetYap(); ciz(); $('#ekBag', d)?.focus(); } else if ('kopya' in s) C.kopyala($('#ekBag', d).value, T('Bağlantı kopyalandı', 'Link copied')); else if ('yolla' in s) navigator.share({ title: C.ad, text: T(`${adim()} seni Nerd oyunlarında arkadaş eklemek istiyor`, `${adim()} wants to add you as a friend in the Nerd games`), url: $('#ekBag', d).value }).catch(() => { });
     else if (s.iptal) { if (await C.sor(T('Davet bağlantısı silinsin mi?', 'Delete the invite link?'), T('Bağlantıyı yolladığın kişi artık onu kullanamaz.', 'The person you sent it to can no longer use it.'), T('Sil', 'Delete'))) davetIptal(s.iptal); ciz(); }
     else if ('kodac' in s) { kodAc = !kodAc; ciz(); if (kodAc) $('#ekKod', d)?.focus(); }
@@ -69,6 +88,7 @@ export function arkadasPencere() {
     else if (s.salla && f) { tepkiYolla(f, 'wave'); b.disabled = true; setTimeout(() => { b.disabled = false; }, 3000); C.bildir(T(`${esc(f.ad)}: el salladın`, `You waved at ${esc(f.ad)}`)); }
     else if (s.ac) { acilan = acilan === s.ac ? '' : s.ac; ciz(); }
     else if (s.cagir && f) davetEt(f, s.cagir, s.tur);
+    else if (s.maclar && f && !f.bekliyor) macPencere(f);
     else if ('gorun' in s) { gorunAyar(!K.gorun); b.setAttribute('aria-checked', K.gorun); }
   });
 }

@@ -29,8 +29,16 @@ async function tarayici(t) {
     s.esc = () => s.tus('Escape', 'Escape', 27);
     s.enter = () => s.tus('Enter', 'Enter', 13, '\r');
     s.yaz = (ad, deger) => s.al(`{ const i = document.querySelector('.ek-hp input[name="${ad}"]'); i.value = ${soz(deger)}; i.dispatchEvent(new Event('input', { bubbles: true })); }`);
-    s.ac = async () => { await s.tikla('.ek-hesap'); await s.olana(`!!document.querySelector('dialog.ek-hp[open]')`); };
-    s.kapali = () => s.olana(`!document.querySelector('dialog.ek-hp')`);
+    s.ac = async () => {
+      const profil = await s.al(`!document.querySelector('.ek-hesap').hasAttribute('aria-haspopup') && location.hash !== '#/profil'`);
+      await s.tikla('.ek-hesap');
+      if (profil) {
+        await s.olana(`!!document.querySelector('.hn-profil [data-yerel] h2') && getComputedStyle(document.querySelector('.hn-profil')).display === 'grid'`);
+        await s.tikla('.hn-profil [data-hesap-pencere]');
+      }
+      await s.olana(`!!document.querySelector('dialog.ek-hp[open]')`);
+    };
+    s.kapali = () => s.olana(`!document.querySelector('dialog.ek-hp') && !history.state?.ekHesap`);
     // Üstteki onay penceresi: oyunun kendi sor() penceresi
     s.onay = async (baslik, evet) => {
       await s.olana(`[...document.querySelectorAll('dialog[open]:not(.ek-hp)')].some(d => d.textContent.includes(${soz(baslik)}))`);

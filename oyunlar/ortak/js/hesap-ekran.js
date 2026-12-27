@@ -1,6 +1,6 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=14';
+import { ikon } from './ikon.js?v=15';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -38,7 +38,7 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
     // Menü yeniden çizilmiş olabilir: odak gövdede kalmasın.
     if (document.activeElement === document.body && (!eskiOdak?.isConnected || eskiOdak === document.body)) document.querySelector('.ek-hesap')?.focus({ preventScroll: true });
   }
-  async function iste() {
+  async function iste(sonra) {
     if (bitti || soruyor) return;
     if (kilit()) return void C.bildir(kilit());
     if (kirli()) {
@@ -47,7 +47,10 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
       soruyor = false;
       if (!evet) return;
     }
+    const geriGidecek = !!history.state?.ekHesap;
+    if (sonra && geriGidecek) addEventListener('popstate', sonra, { once: true });
     kapat();
+    if (sonra && !geriGidecek) sonra();
   }
 
   // Geri tuşu: açılışta aynı adrese bir kayıt eklenir, geri basılınca yalnızca o düşer ve oyun sayfa değiştirmez.
@@ -83,7 +86,7 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
   const ciz = (baslik, html) => {
     d.innerHTML = `<header><h2 id="ekHpBaslik">${baslik}</h2><button type="button" class="ek-hp-x" data-kapat="" aria-label="${T('Kapat', 'Close')}">${ikon('close', 18)}</button></header>${html}`;
   };
-  return { d, ciz, goster, kapat };
+  return { d, ciz, goster, kapat, iste };
 }
 
 /* ---------- giriş ve kayıt ---------- */
@@ -129,6 +132,7 @@ function girisPenceresi() {
       <label class="ek-alan" data-kayit>${T('Şifre (tekrar)', 'Password again')}<input name="sifre2" type="password" autocomplete="new-password" aria-describedby="ekHpHata"></label>
       <label class="ek-hp-onay"><input type="checkbox" name="hatirla"${hatirliyor ? ' checked' : ''}><span>${T('Beni hatırla', 'Remember me')}<small>${T('İşaretlemezsen 30 dakika işlem yapmayınca çıkış yapılır.', 'If unchecked, you are signed out after 30 idle minutes.')}</small></span></label>
       <a class="ek-hp-bag" data-giris href="${WORDNERD}forgot.html" target="_blank" rel="noopener">${T('Şifremi unuttum', 'I forgot my password')}<small>${T('WordNerd’de, yeni sekmede açılır', 'Opens WordNerd in a new tab')}</small></a>
+      ${C.oyun !== 'housenerd' && !/^#\/profil\/?$/.test(location.hash) ? `<button type="button" class="ek-dug" data-profilim>${T('Tarayıcıdaki profilim', 'My browser profile')}</button>` : ''}
     </div>
     <div class="ek-hp-alt">
       <p class="ek-hp-hata" id="ekHpHata" role="alert"></p>
@@ -136,6 +140,7 @@ function girisPenceresi() {
       <button type="button" class="ek-dug" data-kapat="misafir">${T('Misafir olarak devam et', 'Continue as a guest')}</button>
     </div></form>`);
   const d = k.d, f = d.querySelector('form'), { ad, sifre, sifre2, hatirla } = f.elements, gonder = f.querySelector('[type="submit"]'), hata = f.querySelector('.ek-hp-hata');
+  d.querySelector('[data-profilim]')?.addEventListener('click', () => k.iste(() => { location.hash = '#/profil'; }));
 
   const temizle = () => { hata.textContent = ''; for (const i of [ad, sifre, sifre2]) i.removeAttribute('aria-invalid'); };
   const yaz = () => {
@@ -227,6 +232,7 @@ function hesapPenceresi() {
   k.ciz(esc(ben.username), `<div class="ek-hp-govde">
       <p class="ek-soluk">${T('WordNerd hesabınla girdin. Bu tarayıcıda bütün Nerd oyunlarında girili görünürsün.', 'You are signed in with your WordNerd account, in every Nerd game on this browser.')}</p>
       <a class="ek-hp-bag" href="${WORDNERD}settings.html" target="_blank" rel="noopener">${T('Hesap ayarları', 'Account settings')}<small>${T('WordNerd’de, yeni sekmede açılır', 'Opens WordNerd in a new tab')}</small></a>
+      ${C.oyun === 'housenerd' ? `<a class="ek-hp-bag" href="${new URL('../../chessnerd/#/profil', import.meta.url).href}">${T('Profilim', 'My profile')}</a>` : ''}
     </div>
     <div class="ek-hp-alt"><button type="button" class="ek-dug ana" data-kapat="">${T('Oynamaya devam et', 'Keep playing')}</button><button type="button" class="ek-dug" data-cik>${T('Çıkış yap', 'Sign out')}</button></div>`);
   k.d.querySelector('[data-cik]').addEventListener('click', async () => {

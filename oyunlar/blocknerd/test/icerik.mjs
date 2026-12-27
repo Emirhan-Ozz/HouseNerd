@@ -1,7 +1,7 @@
 // İçerik denetimi: node test/icerik.mjs  — dosya yolları, simgeler, iki dil, bölüm ve dünya kayıtları
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname, join } from 'node:path';
 const K = join(dirname(fileURLToPath(import.meta.url)), '..'), oku = f => readFileSync(join(K, f), 'utf8'); let iyi = 0; const kotu = [], t = (s, ad) => { s ? iyi++ : kotu.push(ad); };
-const { BOLUMLER } = await import('../assets/js/bolumler.js?v=8'), { TEMALAR, DUNYA, RENK } = await import('../assets/js/dunya-ad.js?v=8');
+const { BOLUMLER } = await import('../assets/js/bolumler.js?v=9'), { TEMALAR, DUNYA, RENK } = await import('../assets/js/dunya-ad.js?v=9');
 const js = readdirSync(join(K, 'assets/js')).filter(f => f.endsWith('.js')), hepsi = js.map(f => [f, oku('assets/js/' + f)]), html = oku('index.html'), css = oku('assets/css/blocknerd.css');
 // dosya yolları
 const yol = new Set([...html.matchAll(/(?:src|href|content)="((?:assets\/|\.\.?\/)[^"#?]+)/g)].map(m => m[1])); for (const y of yol) t(existsSync(join(K, y)), 'index.html dosyası yok: ' + y); for (const [f, s] of hepsi) for (const m of s.matchAll(/(?:from|import\()\s*'(\.\/[^'?]+)/g)) t(existsSync(join(K, 'assets/js', m[1])), `${f} dosyası yok: ${m[1]}`);

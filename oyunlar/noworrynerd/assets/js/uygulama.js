@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=10';
-import { T, dil } from './dil.js?v=10';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=10';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
-import { ses } from './ses.js?v=10';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=11';
+import { T, dil } from './dil.js?v=11';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=11';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=15';
+import { ses } from './ses.js?v=11';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=10'), oyunlar: () => import('./sayfa-liste.js?v=10'), oyna: () => import('./sayfa-oyun.js?v=10'), yaris: () => import('./sayfa-oyun.js?v=10'), gunluk: () => import('./sayfa-gunluk.js?v=10'), defter: () => import('./sayfa-defter.js?v=10'), siralama: () => import('./sayfa-siralama.js?v=10') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=11'), oyunlar: () => import('./sayfa-liste.js?v=11'), oyna: () => import('./sayfa-oyun.js?v=11'), yaris: () => import('./sayfa-oyun.js?v=11'), gunluk: () => import('./sayfa-gunluk.js?v=11'), defter: () => import('./sayfa-defter.js?v=11'), siralama: () => import('./sayfa-siralama.js?v=11'), profil: () => import('./sayfa-siralama.js?v=11') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -34,7 +34,7 @@ let kapat = null, sira = 0;
 export async function git(ayni = false) {
   const [yol] = location.hash.replace(/^#\/?/, '').split('?'), [ad, ...ek] = yol.split('/'), no = ++sira, ana = $('#main'), s = SAYFA[ad] ? ad : ''; try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); menu(s);
   let m; try { m = await SAYFA[s](); } catch (e) { console.error(e); ana.innerHTML = `<section class="bas"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; } if (no !== sira) return;
-  const ciz = async () => { const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s === 'yaris' ? 'oyna' : s || 'ana'); if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'NoWorryNerd'; }; baslik(''); const k = await m.default(ic, { yol: ek.map(decodeURIComponent), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const [o, a] = { '': ['', '.dip'], oyunlar: ['.liste', '.ic'], gunluk: ['', '.ic'], defter: ['.sayfa-k', '.ic'] }[s] || []; eko.sayfa({ onune: o && $(o, ic), kap: a && (a === '.ic' ? ic : $(a, ic)) }); };
+  const ciz = async () => { const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s === 'yaris' ? 'oyna' : s || 'ana'); if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'NoWorryNerd'; }; baslik(''); const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const [o, a] = { '': ['', '.dip'], oyunlar: ['.liste', '.ic'], gunluk: ['', '.ic'], defter: ['.sayfa-k', '.ic'] }[s] || []; eko.sayfa({ onune: o && $(o, ic), kap: a && (a === '.ic' ? ic : $(a, ic)) }); };
   if (ayni || azHareket() || !document.startViewTransition || document.hidden || !ana.firstChild) return ciz(); const t = document.startViewTransition(ciz);[t.ready, t.finished, t.updateCallbackDone].forEach(p => p.catch(() => { })); await t.updateCallbackDone.catch(() => { });
 }
 addEventListener('hashchange', () => git());

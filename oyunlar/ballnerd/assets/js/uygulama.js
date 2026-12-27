@@ -1,11 +1,11 @@
 // BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=11';
-import { T, dil } from './dil.js?v=11';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=11';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
-import { ses } from './ses.js?v=11'; import { oda } from './oda.js?v=11'; import { azHareket } from './parca.js?v=11';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=12';
+import { T, dil } from './dil.js?v=12';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=12';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=15';
+import { ses } from './ses.js?v=12'; import { oda } from './oda.js?v=12'; import { azHareket } from './parca.js?v=12';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=11'), rakip: () => import('./sayfa-rakip.js?v=11'), mac: () => import('./sayfa-mac.js?v=11'), ikili: () => import('./sayfa-ikili.js?v=11'), canli: () => import('./sayfa-canli.js?v=11'), okul: () => import('./sayfa-okul.js?v=11'), gunluk: () => import('./sayfa-gunluk.js?v=11'), dakika: () => import('./sayfa-dakika.js?v=11'), dolap: () => import('./sayfa-dolap.js?v=11'), siralama: () => import('./sayfa-siralama.js?v=11') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), rakip: () => import('./sayfa-rakip.js?v=12'), mac: () => import('./sayfa-mac.js?v=12'), ikili: () => import('./sayfa-ikili.js?v=12'), canli: () => import('./sayfa-canli.js?v=12'), okul: () => import('./sayfa-okul.js?v=12'), gunluk: () => import('./sayfa-gunluk.js?v=12'), dakika: () => import('./sayfa-dakika.js?v=12'), dolap: () => import('./sayfa-dolap.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -37,7 +37,7 @@ export async function git(ayni = false) {
   const [yol, soru] = location.hash.replace(/^#\/?/, '').split('?'), [ad, ...ek] = yol.split('/'), no = ++sira, ana = $('#main'), s = SAYFA[ad] ? ad : ''; try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); menu(s, OYUNDA.has(s) || (s === 'okul' || s === 'gunluk') && ek.length > 0);
   let m; try { m = await SAYFA[s](); } catch (e) { console.error(e); ana.innerHTML = `<section class="levha dar"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; } if (no !== sira) return;
   const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s || 'ana'); kok.dataset.sayfa = s || 'ana'; if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'BallNerd'; }; baslik('');
-  const k = await m.default(ic, { yol: ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
+  const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
 }
 addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };

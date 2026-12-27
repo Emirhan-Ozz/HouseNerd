@@ -4,8 +4,8 @@
 // Eşleşme:  A davet kodu üretir (kanal 1) -> B bağlantıyı açıp "istek" yollar -> A yalnızca ilk geleni kabul eder ve ona yeni, gizli bir kanal verir (kanal 2).
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
-import { Hat, rastKod, kodMu } from './hat.js?v=14';
-import { temaGecerli } from './tema.js?v=14';
+import { Hat, rastKod, kodMu } from './hat.js?v=15';
+import { temaGecerli } from './tema.js?v=15';
 const AD = 'nerd-1', COK = 30, OMUR = 14 * 864e5;
 export const OYUNLAR = { wordnerd: 'WordNerd', chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: 'BallNerd', runnerd: 'RunNerd', fastnerd: 'FastNerd', blocknerd: 'BlockNerd', fightnerd: 'FightNerd', tennisnerd: 'TennisNerd' };
 /** Arkadaşın görülebileceği yerler: oyunlar ve apartmanın ana sayfası */
@@ -50,8 +50,11 @@ export const acikSayi = () => Object.values(K.ark).filter(acikMi).length;
 export const adim = () => temizAd(C?.hesapAdi?.()) || temizAd(C?.D.ad) || K.ad || C?.T('Oyuncu', 'Player') || 'Nerd';
 /** Arkadaşların listesinde Nerdy'm hangi kıyafette görünür: sayfanın teması; teması olmayan oyunda WordNerd'de seçilen */
 export const temam = () => { let w = null; try { w = localStorage.getItem('wn_theme'); } catch { /* kapalı */ } return temaGecerli(document.documentElement.dataset.theme || w); };
-const bilgi = () => (K.gorun ? { id: K.kimlik, ad: adim(), tema: temam(), oyun: C.oyun, gun: K.gun?.t === bugun() ? K.gun : undefined, y: K.yaris?.ben ? { k: K.yaris.kod, p: K.yaris.ben.p, b: K.yaris.ben.b } : undefined } : null);
-const isim = m => ({ ad: temizAd(m.ad) || C.T('Oyuncu', 'Player'), tema: temaGecerli(m.tema) });
+const kimlikBilgisi = () => ({ id: K.kimlik, ad: adim(), tema: temam(), hesap: C.hesapAdi?.() || null });
+const bilgi = () => (K.gorun ? { ...kimlikBilgisi(), oyun: C.oyun, gun: K.gun?.t === bugun() ? K.gun : undefined, y: K.yaris?.ben ? { k: K.yaris.kod, p: K.yaris.ben.p, b: K.yaris.ben.b } : undefined } : null);
+export const hesapAdiMi = ad => typeof ad === 'string' && /^[a-z0-9_]{3,20}$/i.test(ad);
+const isim = m => ({ ad: temizAd(m.ad) || C.T('Oyuncu', 'Player'), tema: temaGecerli(m.tema),
+  ...(m.hesap === null || hesapAdiMi(m.hesap) ? { hesap: m.hesap } : {}) });
 
 /** Açık kanalları kayda uydurur: her arkadaş ve bekleyen her davet için bir kanal. Hiçbiri yoksa bağlantı da yoktur */
 function esitle() {
@@ -59,15 +62,15 @@ function esitle() {
   if (!ist.size) { hat?.kapat(); hat = null; canli.clear(); return; } if (document.hidden && !hat) return;
   hat ||= new Hat({ anahtar: K.kimlik, mesaj, kimler, girdi, durum: a => haber('hat', a) }); for (const k of [...hat.kanal.keys()]) if (!ist.has(k)) { hat.cik(k); canli.delete(k); } for (const [k, b] of ist) hat.gir(k, b); hat.ac();
 }
-const girdi = kod => { const f = K.ark[kod]; if (!f) return; if (f.bekliyor) hat.gonder(kod, { t: 'istek', id: K.kimlik, ad: adim(), tema: temam() }); else if (K.gorun) hat.gonder(kod, { t: 'burada', sor: 1, ...bilgi() }); };
+const girdi = kod => { const f = K.ark[kod]; if (!f) return; if (f.bekliyor) hat.gonder(kod, { t: 'istek', ...kimlikBilgisi() }); else if (K.gorun) hat.gonder(kod, { t: 'burada', sor: 1, ...bilgi() }); };
 function tanit(kod, m) {
   const f = K.ark[kod]; if (!f || f.bekliyor || m.id !== f.id) return false; const once = acikMi(f), i = isim(m), g = gunAl(m.gun), oy = Object.hasOwn(YER, m.oyun) ? m.oyun : '';
-  if (f.ad !== i.ad || f.tema !== i.tema || f.oyun !== oy || f.eski || (g && JSON.stringify(f.gun) !== JSON.stringify(g)) || Date.now() - (f.son || 0) > 6e4) { const eski = f.eski; degis(k => { const q = k.ark[kod]; if (q) { Object.assign(q, i, { oyun: oy, son: Date.now() }); if (g) q.gun = g; delete q.eski; } }); if (eski) hat?.cik(eski); }
+  if (f.ad !== i.ad || f.tema !== i.tema || (Object.hasOwn(i, 'hesap') && f.hesap !== i.hesap) || f.oyun !== oy || f.eski || (g && JSON.stringify(f.gun) !== JSON.stringify(g)) || Date.now() - (f.son || 0) > 6e4) { const eski = f.eski; degis(k => { const q = k.ark[kod]; if (q) { Object.assign(q, i, { oyun: oy, son: Date.now() }); if (g) q.gun = g; delete q.eski; } }); if (eski) hat?.cik(eski); }
   if (m.y && typeof m.y === 'object') yarisGeldi(m.y.k, m.y.p, m.y.b); return once;
 }
 function kimler(kod, l) { const f = K.ark[kod]; if (!f) return; const c = canli.get(kod) || { p: false, b: 0 }, m = l.find(q => q && q.id === f.id); canli.set(kod, c); if (m) { tanit(kod, m); c.p = true; } else if (c.p) { c.p = false; c.b = 0; } haber('liste'); }
 function mesaj(kod, m) {
-  if (typeof m.id !== 'string' || !kodMu(m.id) || m.id === K.kimlik) return; const f = K.ark[kod], ben = { id: K.kimlik, ad: adim(), tema: temam() };
+  if (typeof m.id !== 'string' || !kodMu(m.id) || m.id === K.kimlik) return; const f = K.ark[kod], ben = kimlikBilgisi();
   /* eşleşme */
   if (m.t === 'istek') {
     yenile(); const bagli = Object.values(K.ark).find(q => q.eski === kod);

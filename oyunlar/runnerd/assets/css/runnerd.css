@@ -109,4 +109,4 @@ main { position: relative; z-index: 1; pointer-events: none } main .levha, main 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important } .h-semt.var { animation: none !important; opacity: 1 } .h-say.var, .h-ucan span { animation: none !important; opacity: 1 } }
 
 /* Ortak sıralama sayfası uzundur: sokağın altına itilmez, üst çubuğun hemen altından başlar. */
-.s-siralama .ic { align-items: flex-start; padding: calc(var(--ust) + 68px) var(--sag) calc(var(--alt) + 14px) var(--sol); }
+:is(.s-siralama, .s-profil) .ic { align-items: flex-start; padding: calc(var(--ust) + 68px) var(--sag) calc(var(--alt) + 14px) var(--sol); }

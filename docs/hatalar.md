@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## Ortak profil
+
+- RunNerd'de profil düğmesi ana içerikten gelen işaretçi kısıtlamasını devralıyordu. Telefon dokunuşu testi düğmenin merkezine erişemedi. Ortak profil işaretçi etkileşimini açıyor ve RunNerd'de sabit üst menü için sıralamayla aynı boşluğu kullanıyor. Hesap testi profilin stili ve yerel bölüm hazırken düğmeyi gerçek dokunuşla deniyor.
+
 ## Hesapta ilerleme
 
 - A hesabındaki kayıt okunurken B hesabına girildiğinde A'nın gecikmiş 401 yanıtı B'yi de çıkarıyordu. `test/bulut.mjs` içindeki geciken 401 denemesinde beklenen `veli` yerine `undefined` geldi. `hesap.js` RPC reddinde yalnız isteği yapan oturumu kapatıyor. Profil yanıtı da yalnız hâlâ aynı kullanıcı açıksa işleniyor.

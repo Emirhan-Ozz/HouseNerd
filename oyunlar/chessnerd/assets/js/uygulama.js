@@ -1,17 +1,17 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=16';
-import { T, dil } from './dil.js?v=16';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=16';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=14';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=16';
-import { Tahta, tahtalar } from './tahta.js?v=16';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=16';
-import { cal } from './ses.js?v=16';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=17';
+import { T, dil } from './dil.js?v=17';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=17';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=15';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=17';
+import { Tahta, tahtalar } from './tahta.js?v=17';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=17';
+import { cal } from './ses.js?v=17';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=16'), oyna: () => import('./sayfa-oyun.js?v=16'), canli: () => import('./sayfa-canli.js?v=16'), bulmaca: () => import('./sayfa-bulmaca.js?v=16'),
-  analiz: () => import('./sayfa-analiz.js?v=16'), kur: () => import('./sayfa-kur.js?v=16'), ogren: () => import('./sayfa-ogren.js?v=16'), defter: () => import('./sayfa-defter.js?v=16'), siralama: () => import('./sayfa-siralama.js?v=16')
+  '': () => import('./sayfa-ana.js?v=17'), oyna: () => import('./sayfa-oyun.js?v=17'), canli: () => import('./sayfa-canli.js?v=17'), bulmaca: () => import('./sayfa-bulmaca.js?v=17'),
+  analiz: () => import('./sayfa-analiz.js?v=17'), kur: () => import('./sayfa-kur.js?v=17'), ogren: () => import('./sayfa-ogren.js?v=17'), defter: () => import('./sayfa-defter.js?v=17'), siralama: () => import('./sayfa-siralama.js?v=17'), profil: () => import('./sayfa-siralama.js?v=17')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
@@ -111,8 +111,8 @@ export async function git(ayni = false) {
   if (no !== sira) return;
   const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 'sayfa s-' + (SAYFA[ad] && ad || 'ana'); if (!ayni) scrollTo(0, 0);
   const baslik = b => { document.title = (b ? b + ' · ' : '') + 'ChessNerd'; }; baslik('');
-  kapat = await m.default(ic, { yol: ek.map(decodeURIComponent), sorgu: new URLSearchParams(sorgu), baslik }) || null;
-  if (no !== sira) { kapat?.(); return; }
+  const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), sorgu: new URLSearchParams(sorgu), baslik, sayfa: ad }) || null;
+  if (no !== sira) { k?.(); return; } kapat = k;
   canlandir(ana); eko.sayfa(UST_SAYFA.has(ad) && !ek.length ? { kap: ic, onune: ad ? $('.card', ic) : null } : {});
 }
 addEventListener('hashchange', () => git());

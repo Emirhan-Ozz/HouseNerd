@@ -1,13 +1,13 @@
 // Ana sayfa: kendi kendine oynayan ünlü oyun, rakipler, süre seçimi, günün bulmacası.
-import { D, gunNo, gunlukSeri } from './kayit.js?v=16';
-import { T, figur } from './dil.js?v=16';
-import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=16';
-import { Tahta, miniTahta } from './tahta.js?v=16';
-import { Konum, uci } from './satranc.js?v=16';
-import { rakipAdi } from './rakipler.js?v=16';
-import { seciciHtml, seciciBagla } from './secici.js?v=16';
-import { UNLU } from './unlu.js?v=16';
-import { gunluk } from './gunluk.js?v=16';
+import { D, gunNo, gunlukSeri } from './kayit.js?v=17';
+import { T, figur } from './dil.js?v=17';
+import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=17';
+import { Tahta, miniTahta } from './tahta.js?v=17';
+import { Konum, uci } from './satranc.js?v=17';
+import { rakipAdi } from './rakipler.js?v=17';
+import { seciciHtml, seciciBagla } from './secici.js?v=17';
+import { UNLU } from './unlu.js?v=17';
+import { gunluk } from './gunluk.js?v=17';
 
 export default function (ana) {
   const no = gunNo(), b = gunluk(no), g = D.gunluk[no], seri = gunlukSeri(), suren = D.oyunlar.find(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length);

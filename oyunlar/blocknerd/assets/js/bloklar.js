@@ -1,8 +1,8 @@
 // Bloklar, tahtalar, tepsiler ve özel taşlar. Bir kare 1 birimdir; bloğun tabanı y=0, ortası x=z=0.
-import { M, V, doku } from './gl.js?v=8'; import { at } from './atlas.js?v=8'; import { MAT, METAL, PARLAK, ISIL, KAR, KRIS, RITIM, YAPRAK, LAKE, SIMGE, JOLE, KOYUCAM, TASM, SERAMIK, MUCEVHER, AHSAP, GALAKSI, CINI, PIKSEL, FENER, PAKET, BALON, GOZ, RAKAM, BUZ, NEONM, SEFFAF } from './malzeme.js?v=8';
+import { M, V, doku } from './gl.js?v=9'; import { at } from './atlas.js?v=9'; import { MAT, METAL, PARLAK, ISIL, KAR, KRIS, RITIM, YAPRAK, LAKE, SIMGE, JOLE, KOYUCAM, TASM, SERAMIK, MUCEVHER, AHSAP, GALAKSI, CINI, PIKSEL, FENER, PAKET, BALON, GOZ, RAKAM, BUZ, NEONM, SEFFAF } from './malzeme.js?v=9';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, B = '#ffffff', E = .468;
 /** Her temanın yedi rengi: kırmızı, turuncu, sarı, yeşil, mavi, mor, açık */
-export { RENK } from './dunya-ad.js?v=8';
+export { RENK } from './dunya-ad.js?v=9';
 /* ---------- blok örgüleri ---------- */
 const kut = (o, e, h, r, n = 3) => o.iken(M.tasi(0, h / 2, 0), q => q.kutu(e, h / 2, e, r, n));
 /** Kat kat daralan sert köşeli cisim: kat = [[yarıçap, y, köşe kesiği], ...] alttan üste */
