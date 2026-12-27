@@ -1,8 +1,8 @@
 // Tahta: taşları çizer, sürükleme ve tıklamayı alır, hamleleri canlandırır. Oyunun kendisini bilmez;
 // kimin hangi hamleyi yapabileceğini sayfa söyler (izin, yasal), oynanmak isteneni onHamle ile sayfaya bildirir.
-import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=21';
-import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=21';
-import { T, tasAdi } from './dil.js?v=21';
+import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=22';
+import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=22';
+import { T, tasAdi } from './dil.js?v=22';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2,.85,.25,1)';
@@ -44,7 +44,7 @@ export class Tahta {
 
   tasKoy(ad, p) {
     const el = document.createElement('div');
-    el.className = 'tas ' + p; el.dataset.p = p; el.innerHTML = tasSvg(p); el.style.setProperty('--d', `-${(Math.random() * 9).toFixed(1)}s`);
+    el.className = 'tas ' + p; el.dataset.p = p; el.innerHTML = tasSvg(p);
     this.yerlestir(el, ad); this.kat.append(el); this.taslar.set(ad, el);
     return el;
   }
@@ -58,6 +58,7 @@ export class Tahta {
    */
   kur(k, { son = null, animasyon = true, birak = false } = {}) {
     if (typeof k === 'string') k = new Konum(k);
+    this.kapat?.(); // konum değişti: açık terfi penceresi eski konumundu
     this.konum = new Konum(k.fen()); this.sonHamle = son; this.secili = null;
     const yeni = k.taslar(), eksik = [], fazla = [];
     for (const [ad, c] of Object.entries(yeni)) { const el = this.taslar.get(ad), p = tasKodu(c); if (!el || el.dataset.p !== p) eksik.push([ad, p]); }
@@ -199,6 +200,8 @@ export class Tahta {
       if (this.onKare) { if (!e.button) { e.preventDefault(); this.onKare(ad); } return; }
       if (e.button === 2) { okBas = ad; return; }
       if (e.button) return;
+      // Bir taş tutulurken ikinci parmak yok sayılır; yoksa ilk taş parmağın kaldığı yerde asılı kalır
+      if (tut && e.pointerId !== tut.id && this.taslar.get(tut.ad) === tut.el) return;
       if (this.cizimler.length) { this.cizimler = []; this.okCiz(); }
       if (this.onsoz) { this.onsoz = null; this.boya(); }
       if (this.secili && this.secili !== ad && this.dene(this.secili, ad)) { e.preventDefault(); return; }

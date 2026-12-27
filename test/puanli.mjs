@@ -32,6 +32,7 @@ function sahteOda() {
     constructor() { queueMicrotask(() => this.onopen?.()); }
     send(ham) {
       const m = JSON.parse(ham);
+      if (m.event === 'heartbeat') return void queueMicrotask(() => this.onmessage?.({ data: JSON.stringify({ topic: m.topic, event: 'phx_reply', ref: m.ref, payload: { status: 'ok' } }) }));
       if (!m.topic.startsWith('realtime:chessnerd-')) return;
       if (m.event === 'phx_join') {
         yerel.set(m.topic, this);

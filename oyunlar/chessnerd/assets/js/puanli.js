@@ -1,10 +1,10 @@
 // Puanlı canlı oyunun sunucu yanı (docs/plan.md bölüm 6). Hakem hn-satranc fonksiyonudur: saat, sıra, sonuç ve
 // rating oradan gelir. Anlık kanal yalnızca hamleyi hızlı göstermek ve "durum değişti" demek içindir.
 import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=19';
-import { D, sakla } from './kayit.js?v=21';
-import { T } from './dil.js?v=21';
-import { $, $$, esc } from './parca.js?v=21';
-import { sureAdi } from './rakipler.js?v=21';
+import { D, sakla } from './kayit.js?v=22';
+import { T } from './dil.js?v=22';
+import { $, $$, esc } from './parca.js?v=22';
+import { sureAdi } from './rakipler.js?v=22';
 
 const YOK = '00000000-0000-0000-0000-000000000000';
 export const turAdi = sure => sureAdi(sure);

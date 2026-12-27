@@ -1,14 +1,14 @@
 // Bulmacalar: sınırsız (puanlı), günün bulmacası, Fırtına ve Seri.
-import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina } from './kayit.js?v=21';
-import { T, dil } from './dil.js?v=21';
-import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=21';
-import { Cozucu, KONU, konuAdi } from './cozucu.js?v=21';
-import { BULMACALAR } from './bulmacalar.js?v=21';
-import { gunluk } from './gunluk.js?v=21';
-import { cal } from './ses.js?v=21';
-import { basar } from './basarim.js?v=21';
-import { analizYolu } from './baglanti.js?v=21';
-import { miniTahta } from './tahta.js?v=21';
+import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina, kapanista } from './kayit.js?v=22';
+import { T, dil } from './dil.js?v=22';
+import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=22';
+import { Cozucu, KONU, konuAdi } from './cozucu.js?v=22';
+import { BULMACALAR } from './bulmacalar.js?v=22';
+import { gunluk } from './gunluk.js?v=22';
+import { cal } from './ses.js?v=22';
+import { basar } from './basarim.js?v=22';
+import { analizYolu } from './baglanti.js?v=22';
+import { miniTahta } from './tahta.js?v=22';
 
 const dkSn = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 const S = D.bulmaca, sirada = c => (c.ben === 'w' ? T('Beyaz oynar', 'White to move') : T('Siyah oynar', 'Black to move'));
@@ -91,9 +91,12 @@ function gunlukSayfa(ana, baslik) {
   ana.addEventListener('click', e => { const is = e.target.closest('[data-is]')?.dataset.is; if (is === 'paylas') paylas(metin()); else if (is === 'ipucu' && !c.bitik && c.tahta.izin) { if (g.adim.at(-1) !== 'i') ekle('i'); c.ipucu(); } });
   ciz();
   if (g.bitti) { c.yukle(b).then(() => c.goster()); bitik(); }
-  else { g.adim = []; ciz(); c.yukle(b).then(() => { t0 = Date.now(); }); $('#gBas').textContent = sirada(c); $('#gAlt').textContent = `#${no} · ${gun}`; $('#gEylem').innerHTML = `<button type="button" class="btn small" data-is="ipucu">${simge('ampul', 18)}${T('İpucu', 'Hint')}</button>`; }
+  // Bulmaca baştan oynanır (doğru adımlar silinir) ama yanlışlar ve ipucu kalır: çıkıp girmek can tazelemez.
+  else { g.adim = g.adim.filter(a => a !== 'd'); ciz(); c.yukle(b).then(() => { if (!g.bitti) t0 = Date.now(); });$('#gBas').textContent = sirada(c); $('#gAlt').textContent = `#${no} · ${gun}`; $('#gEylem').innerHTML = `<button type="button" class="btn small" data-is="ipucu">${simge('ampul', 18)}${T('İpucu', 'Hint')}</button>`; }
   zaman = setInterval(yarinYaz, 1000);
-  return () => { clearInterval(zaman); if (t0) { g.ms += Date.now() - t0; sakla(); } c.sil(); };
+  const sureYaz = () => { if (t0) { g.ms += Date.now() - t0; t0 = Date.now(); sakla(); } };
+  const birak = kapanista(sureYaz); // yenileyince geçen süre silinmesin
+  return () => { birak(); clearInterval(zaman); sureYaz(); t0 = 0; c.sil(); };
 }
 
 /* ---------- Fırtına ve Seri ---------- */
@@ -104,7 +107,7 @@ const kacanlar = l => (l.length ? `<h3>${T('Kaçırdıkların', 'You missed')}</
 
 function firtina(ana, baslik) {
   baslik(T('Fırtına', 'Storm')); let kapali = false, basladi = false, bitti = false, kalan = 180000, son = 0, skor = 0, zincir = 0, enZincir = 0, b = null, sonraki = merdiven(500, 26), kacan = [], zaman = 0;
-  cerceve(ana, `${sekmeler('firtina')}<div class="fir-ust"><div class="fir-saat" id="fSaat" role="timer">3:00</div><div class="fir-skor"><b id="fSkor">0</b><small>${T('bulmaca', 'puzzles')}</small></div></div><div class="kombo"><div class="kombo-dolu" id="fKombo"></div><span id="fKomboYazi"></span>${[5, 12, 20, 30].map(x => `<i style="left:${x / 30 * 100}%"></i>`).join('')}</div><div class="bul-ust">${nerdy('idle')}<div><h2 id="fBas">${T('Süre ilk hamlende başlar', 'The clock starts on your first move')}</h2><p id="fAlt" class="muted">${T('Arka arkaya doğru yaptıkça süre kazanırsın. Her yanlış 10 saniye götürür.', 'Keep a streak to win extra time. Every mistake costs 10 seconds.')}</p></div></div><p class="muted small">${T('Rekorun', 'Your best')}: <b>${D.firtina.en}</b></p>`, 'firtina');
+  cerceve(ana, `${sekmeler('firtina')}<div class="fir-ust"><div class="fir-saat" id="fSaat" role="timer">3:00</div><div class="fir-skor"><b id="fSkor">0</b><small>${T('bulmaca', 'puzzles')}</small></div></div><div class="kombo"><div class="kombo-dolu" id="fKombo"></div><span id="fKomboYazi"></span>${[5, 12, 20, 30].map(x => `<i style="left:${x / 30 * 100}%"></i>`).join('')}</div><div class="bul-ust">${nerdy('idle')}<div><h2 id="fBas">${T('Süre ilk hamlende başlar', 'The clock starts on your first move')}</h2><p id="fAlt" class="muted">${T('Arka arkaya doğru yaptıkça süre kazanırsın. Her yanlış 10 saniye götürür.', 'Keep a streak to win extra time. Every mistake costs 10 seconds.')}</p></div></div><div class="eylem-dugme" id="fEylem"></div><p class="muted small">${T('Rekorun', 'Your best')}: <b>${D.firtina.en}</b></p>`, 'firtina');
   const n = $('.bul-ust .nerdy', ana), c = new Cozucu($('.tahta-yer', ana), {
     hizli: true, dogru: () => { bas(); art(); }, bitti: () => { bas(); art(); skor++; cozSay(); $('#fSkor').textContent = skor; $('#fSkor').animate([{ transform: 'scale(1.5)' }, { transform: 'none' }], 250); gec(260); },
     yanlis: () => { bas(); zincir = 0; kalan -= 10000; kacan.push(b); if (!S.hatali.includes(b.no)) S.hatali.push(b.no); ek('−10'); WN.nerdyReact(n, 'panic', 900); kombo(); gec(330); return true; },
@@ -120,10 +123,18 @@ function firtina(ana, baslik) {
     bitti = true; c.bitik = true; c.tahta.izin = null; const rekor = skor > D.firtina.en; if (rekor) D.firtina.en = skor; D.firtina.son = [{ t: Date.now(), s: skor }, ...D.firtina.son].slice(0, 30); sakla(); if (skor >= 10) basar('fir10'); if (skor >= 25) basar('fir25');
     cal(rekor && skor ? 'kazan' : 'berabere'); if (rekor && skor) konfeti();
     const p = pencere(`<div class="sonuc">${nerdy(rekor ? 'cheer' : 'clap', 'dev')}<h2>${T(`${skor} bulmaca`, `${skor} puzzles`)}</h2><p>${rekor && skor ? T('Yeni rekor!', 'New record!') : `${T('Rekorun', 'Your best')}: ${D.firtina.en}`} · ${T('En uzun zincir', 'Longest streak')}: ${enZincir}</p>${kacanlar(kacan.slice(0, 6))}<div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="yine">${simge('refresh', 20)}${T('Bir daha', 'Again')}</button><button type="button" class="btn big" data-kapat="paylas">${simge('paylas', 20)}${T('Paylaş', 'Share')}</button></div></div>`, { sinif: 'sonuc-pencere' });
-    p.d.addEventListener('click', e => { if (e.target.closest('.kacan a')) p.d.close(); }); p.soz.then(v => { if (v === 'paylas') paylas(T(`ChessNerd Fırtına: 3 dakikada ${skor} bulmaca ⚡`, `ChessNerd Storm: ${skor} puzzles in 3 minutes ⚡`) + '\n' + adresi('bulmaca/firtina')); if (v === 'yine' && !kapali) { kapat(); ana.replaceChildren(); kapat = firtina(ana, baslik); } });
+    // Pencere kapatılınca da yeniden başlanabilsin: aynı düğmeler panelde de durur
+    $('#fEylem', ana).innerHTML = `<button type="button" class="btn primary big" data-is="yine">${simge('refresh', 20)}${T('Bir daha', 'Again')}</button><button type="button" class="btn" data-is="paylas">${simge('paylas', 18)}${T('Paylaş', 'Share')}</button>`;
+    p.d.addEventListener('click', e => { if (e.target.closest('.kacan a')) p.d.close(); }); p.soz.then(v => { if (!kapali) sec_(v); });
   }
+  function sec_(v) {
+    if (v === 'paylas') paylas(T(`ChessNerd Fırtına: 3 dakikada ${skor} bulmaca ⚡`, `ChessNerd Storm: ${skor} puzzles in 3 minutes ⚡`) + '\n' + adresi('bulmaca/firtina'));
+    else if (v === 'yine') { kapat(); ana.replaceChildren(); kapat = firtina(ana, baslik); }
+  }
+  const tikla = e => { const is = e.target.closest('[data-is]')?.dataset.is; if (is) sec_(is); };
+  ana.addEventListener('click', tikla);
   zaman = setInterval(say, 100); c.yukle(b = sonraki(), { hizli: true });
-  let kapat = () => { kapali = true; clearInterval(zaman); c.sil(); };
+  let kapat = () => { kapali = true; ana.removeEventListener('click', tikla); clearInterval(zaman); c.sil(); };
   return () => kapat();
 }
 

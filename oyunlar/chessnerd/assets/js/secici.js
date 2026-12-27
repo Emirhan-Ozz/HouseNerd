@@ -1,8 +1,8 @@
 // Rakip, süre ve renk seçimi: ana sayfada ve Oyna sayfasında aynı parça.
-import { D, sakla } from './kayit.js?v=21';
-import { T } from './dil.js?v=21';
-import { $, $$, simge, nerdy, bildir, sec } from './parca.js?v=21';
-import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=21';
+import { D, sakla } from './kayit.js?v=22';
+import { T } from './dil.js?v=22';
+import { $, $$, simge, nerdy, bildir, sec } from './parca.js?v=22';
+import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=22';
 export const sureHtml = () => `<div class="sureler" role="radiogroup" aria-label="${T('Süre', 'Time')}">${SURELER.map(s => `<button type="button" role="radio" aria-checked="${D.son.sure === s}" data-sure="${s}"><b>${s || '∞'}</b><small>${sureAdi(s)}</small></button>`).join('')}</div>`;
 export const renkHtml = () => `<div class="renkler" role="radiogroup" aria-label="${T('Rengin', 'Your colour')}">${[['w', T('Beyaz', 'White')], ['r', T('Rastgele', 'Random')], ['b', T('Siyah', 'Black')]].map(([r, a]) => `<button type="button" role="radio" aria-checked="${D.son.renk === r}" data-renk="${r}" title="${a}" aria-label="${a}"><i class="renk-${r}"></i></button>`).join('')}</div>`;
 export const seciciHtml = () => `<div class="rakipler">${RAKIPLER.map((r, i) => `<button type="button" class="rakip${D.yenilen[i + 1] ? ' yenildi' : ''}" data-seviye="${i + 1}" data-kiyafet="${r.tema}" aria-pressed="${D.son.seviye === i + 1}"><span class="rakip-no">${i + 1}</span>${nerdy('idle', '', r.tema)}<b>${T(...r.ad)}</b><small>${T(...r.anlat)}</small>${D.yenilen[i + 1] ? `<span class="rozet" title="${T('Yendin', 'Beaten')}">${simge('trophy', 15)}</span>` : ''}</button>`).join('')}</div>
@@ -21,7 +21,7 @@ export function seciciBagla(kok) {
     if (basliyor) return;
     basliyor = true;
     try {
-      const { oyunBaslat } = await import('./baslat.js?v=21');
+      const { oyunBaslat } = await import('./baslat.js?v=22');
       if (kok.isConnected) oyunBaslat();
     } catch {
       if (kok.isConnected) bildir(T('Oyun açılamadı.', 'Could not start the game.'));

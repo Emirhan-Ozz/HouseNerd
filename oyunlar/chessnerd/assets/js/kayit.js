@@ -8,6 +8,12 @@ const BOS = {
   gunluk: {}, firtina: { en: 0, son: [] }, seri: { en: 0 }, koor: { en: 0 }, ders: {}, basarim: {}, yenilen: {}, canli: {}, girisler: 0,
 };
 export const oku = ad => { try { return JSON.parse(localStorage.getItem(ad)); } catch { return null; } };
+// Sayfa kapanırken, kayıt diske yazılmadan hemen önce çalışacak işler. Kayıt katmanı kendi kapanış yazmasını kayitKur içinde
+// kaydeder; dinleyiciler eklenme sırasıyla çalıştığı için bu satır ondan önce durmalı.
+const kapanis = new Set();
+globalThis.addEventListener?.('pagehide', () => kapanis.forEach(f => f()));
+/** Dönen işlev kaydı geri alır */
+export const kapanista = f => { kapanis.add(f); return () => kapanis.delete(f); };
 export const { D, sakla, hepsiniSil, silmeNotu, bulutBagla } = kayitKur(AD, () => structuredClone(BOS));
 
 /** Türkiye saatiyle bugünün numarası; 1 = 25 Aralık 2026 */

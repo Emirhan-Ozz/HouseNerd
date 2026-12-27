@@ -1,4 +1,4 @@
-import { kazanma, isabet } from './beyin.js?v=21';
+import { kazanma, isabet } from './beyin.js?v=22';
 
 export const TUR = [
   ['★', 'dogru', ['En iyi', 'Best']],

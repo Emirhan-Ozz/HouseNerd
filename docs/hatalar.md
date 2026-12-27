@@ -79,3 +79,39 @@ ChessNerd klasöründe `node test/analiz-olc.js`. Başlangıç kodu `4ded08c`, s
 - **Hata:** 1440 px civarında (kaydırma çubuklu masaüstü) ChessNerd üst çubuğunun ayar ve dil düğmeleri ekrandan taşıyor, yatay kaydırma çıkıyordu. Ana sayfa ve analiz de aynıydı.
 - **Kanıt:** `test/inceleme-tarayici.js` 1440 px: `scrollWidth` 1449, `clientWidth` 1425.
 - **Düzeltme:** `assets/css/chessnerd.css`, 1300–1520 px arasında menü simgeleri gizli. Test 1300, 1440, 1520 ve 1600 px genişlikleri de deniyor.
+
+## ChessNerd hata ve hız turu (27.12.2026, sürüm 22)
+
+Testler: `oyunlar/chessnerd` içinde `node --test test/tur-tarayici.js` (7 senaryo). Aynı dosya düzeltmeden önceki kodda (7ef67df) 7/7 kaldı, şimdi 7/7 geçiyor.
+
+### Hatalar
+
+- **Hata:** Bir taş sürüklenirken ikinci parmak tahtaya değerse (kendi başka taşına), ilk taş parmağın kaldığı yerde havada asılı kalıyor, hamle oynanmıyordu. **Kanıt:** `.tas.elde` sayısı 1, hamle listesi boş. **Düzeltme:** `tahta.js`, taş tutulurken başka işaretçinin basışı yok sayılır.
+- **Hata:** Terfi penceresi açıkken süre biterse ya da hamle geri alınırsa pencere eski konumun üstünde açık kalıyordu. **Kanıt:** oyun `sure` ile bittikten sonra `.terfi` sayısı 1. **Düzeltme:** `tahta.js` konum değişince, `ekran.js` hamle izni kalkınca pencereyi kapatır.
+- **Hata:** Saatli oyunda (Nerdy'ye karşı, aynı ekranda) sayfayı yenilemek, sırası gelenin harcadığı süreyi geri veriyordu. **Kanıt:** yenilemeden önce 0:56, sonra 1:00. **Düzeltme:** `ekran.js` kapanışta ve sekme arkaya giderken işleyen süreyi kayda yazar. Kayıt katmanının kapanış yazması önce çalıştığı için kanca `kayit.js` içinde ondan önce kaydedilir (`kapanista`). Günün bulmacasının süresi de aynı yolla korunur.
+- **Hata:** Günün bulmacasında iki yanlıştan sonra sayfadan çıkıp girmek (ya da yenilemek) üç canı geri veriyor, paylaşılan sonuç hatasız görünüyordu. **Kanıt:** giden can 2 → 0. **Düzeltme:** `sayfa-bulmaca.js` bulmacayı baştan oynatır ama yanlışları ve ipucunu saklar.
+- **Hata:** Fırtına sonucu penceresi çarpıyla kapatılınca sayfada "Bir daha" kalmıyordu; aynı sekmeye tıklamak da yeniden başlatmıyordu. **Kanıt:** kapatınca `#main` içinde hiç düğme yok. **Düzeltme:** aynı düğmeler panelde de durur. Süre, rakip hamlesi beklenirken biterse tahta yeniden açılmaz (`cozucu.js`).
+- **Hata:** Canlı oyunda ağ değişince ya da bağlantı sessizce ölünce soket "açık" sanılıyor, hamleler boşa gidiyor, yeniden bağlanılmıyordu. **Kanıt:** sahte sokette `offline` + `online` sonrası tek soket, durum hâlâ "açık". **Düzeltme:** `canli.js` kalp atışının yanıtını bekler (15 sn), `online` olayında hemen, sekme öne gelince 4 sn içinde yanıt yoksa yeniden bağlanır.
+- **Test yarışı (uygulama hatası değil):** `test/inceleme-tarayici.js` Defterim senaryosu 7ef67df'de de kalıyordu: incelemenin sonunda planlanan kayıt, testin elle yaptığı `localStorage` düzenlemesinin üstüne kapanışta yazıyordu. Test düzenlemeden önce 400 ms bekliyor; denetimleri aynı.
+
+### Hız
+
+`node test/tur-olc.js`. Telefon ekranı (390×844), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık. Gerçek telefon değil; sayılar yalnız önce/sonra karşılaştırması içindir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Defterim açılışı, 200 kayıt (ms, ortanca / 5) | 2164 | 753 |
+| Ana sayfaya dönüş, 200 kayıt (ms) | 417 | 273 |
+| Sürüklerken ortalama kare (ms) | 19,2 | 10,2 |
+| Sürüklerken en kötü %1 kare (ms) | 57,9 | 36,2 |
+| Boşta stil hesabı payı, oyun / analiz (%) | 29 / 31 | 18 / 15 |
+| Boşta ana iş parçacığı, ana / kur / defter / analiz / oyun (%) | 99 / 99 / 86 / 99 / 99 | 97 / 94 / 83 / 80 / 99 |
+| Açılış: istek / KB / ilk çizim (ms) | 55 / 687 / 112 | 55 / 684 / 104 |
+
+Düzeltilen iki pahalı şey: taş başına hiç durmayan göz kırpma animasyonu (kırpma artık yalnız kırpılan anda çalışır, görünüş aynı) ve Defterim'deki 30 küçük tahtanın ekran dışındayken de çizilmesi (`content-visibility`). Açılışta anlamlı bir fark yok.
+
+**Kalan:** boşta yük hâlâ yüksek. En büyük payı ortak maskot döngüsü (`ortak/js/nerdy.js`, saniyede 60 kare SVG yazar): ana sayfada maskot gizlenince %99 → %43, maskot ve bütün CSS animasyonları kapalıyken %0. Dokuz oyunu etkilediği için portal ve ortak paket turunda ele alınmalı.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+Bütün sayfalar 390, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce (taşma, boş sayfa, hata yok); terfi seçimi; ön hamle (tıklama ve sürükleme); ipucu, geri alma, hata uyarısı, beraberlik, terk, mat; 3B tahtada 390 ve 1280 pikselde kare eşlemesi, sürükleme ve terfi düğmeleri; bozuk kayıt (dört biçim); 3 tur bütün sayfa gezintisinde işçi, zamanlayıcı ve bellek sızıntısı (yığın 3,0 → 3,2 MB); canlı puanlı ve puansız oyun (`test/puanli.mjs`).

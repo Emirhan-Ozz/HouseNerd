@@ -1,15 +1,15 @@
 // Öğren: taş dersleri, kurallar, kare bulma, oyun sonu alıştırmaları, açılış listesi.
-import { D, sakla } from './kayit.js?v=21';
+import { D, sakla } from './kayit.js?v=22';
 import { T } from "./dil.js";
-import { $, $$, esc, simge, nerdy, canlandir, bekle, konfeti } from './parca.js?v=21';
-import { Tahta, miniTahta } from './tahta.js?v=21';
-import { Konum, uci } from './satranc.js?v=21';
-import { TASLAR, GOREVLER, ALISTIRMA } from './dersler.js?v=21';
-import { acilisListesi } from './acilislar.js?v=21';
-import { oyunBaslat } from './baslat.js?v=21';
-import { tasSvg } from './taslar.js?v=21';
-import { cal, hamleSesi } from './ses.js?v=21';
-import { basar } from './basarim.js?v=21';
+import { $, $$, esc, simge, nerdy, canlandir, bekle, konfeti } from './parca.js?v=22';
+import { Tahta, miniTahta } from './tahta.js?v=22';
+import { Konum, uci } from './satranc.js?v=22';
+import { TASLAR, GOREVLER, ALISTIRMA } from './dersler.js?v=22';
+import { acilisListesi } from './acilislar.js?v=22';
+import { oyunBaslat } from './baslat.js?v=22';
+import { tasSvg } from './taslar.js?v=22';
+import { cal, hamleSesi } from './ses.js?v=22';
+import { basar } from './basarim.js?v=22';
 
 export default function (ana, { yol, baslik }) {
   if (yol[0] === 'tas') return yildiz(ana, baslik, TASLAR.find(t => t.id === yol[1]) || TASLAR[0], +yol[2] || 0);
