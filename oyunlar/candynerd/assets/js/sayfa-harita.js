@@ -1,13 +1,13 @@
 // Pasta: on kat, her katta 20 durak. En altta liman, en tepede uzay.
-import { D, katYildiz, toplamYildiz } from './kayit.js?v=14';
-import { T } from './dil.js?v=14';
-import { $, $$, nerdy, simge, pencere, yildizlar, sayi, damla, azHareket } from './parca.js?v=14';
-import { seker, adi } from './sekerler.js?v=14';
-import { BOLUMLER } from './bolumler.js?v=14';
-import { KATLAR, katAd, katNo, TANITIM } from './katlar.js?v=14';
-import { katSeker } from './sahne.js?v=14';
-import { SEKERLER } from './sekerler.js?v=14';
-import { esikYazi } from './bolum-listesi.js?v=14';
+import { D, katYildiz, toplamYildiz } from './kayit.js?v=15';
+import { T } from './dil.js?v=15';
+import { $, $$, nerdy, simge, pencere, yildizlar, sayi, damla, azHareket } from './parca.js?v=15';
+import { seker, adi } from './sekerler.js?v=15';
+import { BOLUMLER } from './bolumler.js?v=15';
+import { KATLAR, katAd, katNo, TANITIM } from './katlar.js?v=15';
+import { katSeker } from './sahne.js?v=15';
+import { SEKERLER } from './sekerler.js?v=15';
+import { esikYazi } from './bolum-listesi.js?v=15';
 
 /** 20 durağın yeri: alttan yukarı kıvrılan yol (kutunun yüzdesi) */
 const DURAK = Array.from({ length: 20 }, (_, i) => { const s = i / 4 | 0, k = i % 4, sag = s % 2 === 0, x = 15 + (sag ? k : 3 - k) * 23.3 + (s % 2 ? 1.5 : -1.5), y = 90 - s * 17.6 - (k === 0 || k === 3 ? 0 : 4.6) - (k === 3 ? 3.4 : 0) + (k === 0 && s ? 3.4 : 0); return [x, y]; });
@@ -19,7 +19,7 @@ export const hedefSayisi = b => { const say = (f, z) => b.harita.reduce((t, s) =
 /** Bölümün sipariş fişi */
 export function bolumPencere(n, git) {
   const b = BOLUMLER[n - 1], kat = katNo(n), sek = katSeker(kat), e = D.bolum[n], y = TANITIM[n];
-  const p = pencere(`<div class="fis-ust" style="background-image:url(assets/img/kat/${kat}.svg?v=14)"><span>${T('Sipariş', 'Order')} No ${n}</span></div><div class="fis-govde"><h2>${T(`Bölüm ${n}`, `Level ${n}`)}</h2><p class="fis-ad">${T(...b.ad)} · ${katAd(kat)}</p>${e ? yildizlar(e.y, 'orta') + `<dl class="fis-re" aria-label="${T('En iyi geçiş', 'Best run')}">${[[T('Puan', 'Score'), e.p], [T('Hamle', 'Moves'), e.h], [T('Kombo', 'Chain'), e.k]].map(([a, v]) => `<div><dt>${a}</dt><dd>${v ? sayi(v) : '–'}</dd></div>`).join('')}</dl>` : ''}
+  const p = pencere(`<div class="fis-ust" style="background-image:url(assets/img/kat/${kat}.svg?v=15)"><span>${T('Sipariş', 'Order')} No ${n}</span></div><div class="fis-govde"><h2>${T(`Bölüm ${n}`, `Level ${n}`)}</h2><p class="fis-ad">${T(...b.ad)} · ${katAd(kat)}</p>${e ? yildizlar(e.y, 'orta') + `<dl class="fis-re" aria-label="${T('En iyi geçiş', 'Best run')}">${[[T('Puan', 'Score'), e.p], [T('Hamle', 'Moves'), e.h], [T('Kombo', 'Chain'), e.k]].map(([a, v]) => `<div><dt>${a}</dt><dd>${v ? sayi(v) : '–'}</dd></div>`).join('')}</dl>` : ''}
     <ul class="fis-hedef">${hedefSayisi(b).map(([t, k]) => { const [ad, isim] = hedefAd(t, sek, b); return `<li>${seker(ad)}<span>${isim}</span><b>${k}</b></li>`; }).join('')}<li class="fis-hamle">${simge('hedef', 26)}<span>${T('Hamle', 'Moves')}</span><b>${b.hamle}</b></li></ul>
     ${esikYazi(b, e?.p)}
     ${y ? `<div class="fis-yeni">${seker(y[0])}<p><b>${T('Yeni:', 'New:')} ${T(...y[1])}</b> ${T(...y[2])}</p></div>` : ''}
@@ -31,7 +31,7 @@ export default function (kok, { yol, baslik, git }) {
   baslik(T('Pasta', 'Cake')); const n0 = Math.min(D.acik, 200), hepsi = D.acik > 200, simdi = katNo(n0);
   const durak = (n, i) => { const e = D.bolum[n], ac = n <= D.acik, s = n === n0 && !hepsi, buyuk = i === 19; return `<button type="button" class="durak${e ? ' bitti' : ''}${s ? ' simdi' : ''}${ac ? '' : ' kilitli'}${buyuk ? ' patron' : ''}" data-n="${n}" style="left:${DURAK[i][0]}%;top:${DURAK[i][1]}%" ${ac ? '' : 'aria-disabled="true"'} aria-label="${T(`Bölüm ${n}`, `Level ${n}`)}${e ? T(`, ${e.y} yıldız`, `, ${e.y} stars`) : ac ? '' : T(', kilitli', ', locked')}"><span>${n}</span>${e ? yildizlar(e.y) : ''}</button>`; };
   const katHtml = k => { const K = KATLAR[k - 1], ac = D.acik > (k - 1) * 20, y = katYildiz(k), gec = Math.max(0, Math.min(19, D.acik - (k - 1) * 20 - 1)); return `<section class="kat${ac ? '' : ' kapali'}" id="kat-${k}" style="--r:${K.r};--k:${K.k};--en:${100 - (k - 1) * 4.2}%" aria-label="${katAd(k)}">
-      <div class="kat-ic"><img src="assets/img/kat/${k}.svg?v=14" alt="" loading="lazy" width="1200" height="1000">
+      <div class="kat-ic"><img src="assets/img/kat/${k}.svg?v=15" alt="" loading="lazy" width="1200" height="1000">
         <svg class="yol" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><path d="${yolD()}" class="y1"/><path d="${yolD()}" class="y2"/>${ac ? `<path d="${yolD()}" class="y3" pathLength="19" stroke-dasharray="${gec} 40"/>` : ''}</svg>
         ${DURAK.map((_, i) => durak((k - 1) * 20 + i + 1, i)).join('')}${ac && k === simdi && !hepsi ? `<div class="burada" style="left:${DURAK[(n0 - 1) % 20][0]}%;top:${DURAK[(n0 - 1) % 20][1]}%">${nerdy('wave')}</div>` : ''}
         ${ac ? '' : `<p class="kilit">${simge('lock', 20)}${T(`${(k - 1) * 20}. bölümü bitirince açılır`, `Opens after level ${(k - 1) * 20}`)}</p>`}</div>

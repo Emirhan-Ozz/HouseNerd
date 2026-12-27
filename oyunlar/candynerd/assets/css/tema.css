@@ -1,7 +1,7 @@
 /* CandyNerd'in temalarla ilişkisi. Temaların kendisi ../ortak/css/ içinde; burada yalnızca iki şey var:
    1) Oyunun kendi görünümü ("seker") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
    2) Bir tema seçilince (html:not(.kendi)) oyunun kendi renkleri tema renklerine nasıl bağlanır. Şekerler, pasta ve tepsi her temada aynı kalır. */
-:root { --klasik-desen: url("../../candynerd/assets/img/seker-deseni.svg?v=14"); }
+:root { --klasik-desen: url("../../candynerd/assets/img/seker-deseni.svg?v=15"); }
 [data-theme="seker"] {
     color-scheme: light; --surface: #fffaf0; --surface-2: #ffeaf2; --text: #3b0f30; --muted: #7d4a68; --border: #f3c3d6; --accent: #ff7eac; --on-accent: #3b0f30; --accent-ink: #c81e5f; --shade: 80, 5, 50; --shade-a: .16; --font: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
 }

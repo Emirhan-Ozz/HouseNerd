@@ -1,6 +1,6 @@
 // Kimin kaçıncı bölümde olduğu ve Telaş puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=14';
-import { bolumListesi } from './bolum-listesi.js?v=14';
+import { T } from './dil.js?v=15';
+import { bolumListesi } from './bolum-listesi.js?v=15';
 const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'], donemsiz: true,
   not: ['Bölümler sırayla sayılır: 1. bölümden başlar, sonraki bölüm bir öncekini burada geçtiysen eklenir.', 'Levels count in order: it starts at level 1, and the next one counts once you have passed the one before.'] },
 { id: 'telas', ad: ['Telaş', 'Rush'] }];

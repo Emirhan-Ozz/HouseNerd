@@ -116,4 +116,43 @@ Düzeltilen iki pahalı şey: taş başına hiç durmayan göz kırpma animasyon
 
 Bütün sayfalar 390, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce (taşma, boş sayfa, hata yok); terfi seçimi; ön hamle (tıklama ve sürükleme); ipucu, geri alma, hata uyarısı, beraberlik, terk, mat; 3B tahtada 390 ve 1280 pikselde kare eşlemesi, sürükleme ve terfi düğmeleri; bozuk kayıt (dört biçim); 3 tur bütün sayfa gezintisinde işçi, zamanlayıcı ve bellek sızıntısı (yığın 3,0 → 3,2 MB); canlı puanlı ve puansız oyun (`test/puanli.mjs`).
 
-- CandyNerd, 320 px genişlikte oyun ekranı: sipariş kâğıdının sağ kenarı 2-3 px saatin altında kalıyor (ölçüm: kâğıt 78-130, saat 128). Görünen bilgi kaybı yok, düzeltilmedi; hata turunda bakılabilir.
+- CandyNerd, 320 px genişlikte oyun ekranı: sipariş kâğıdının sağ kenarı 2-3 px saatin altında kalıyor (ölçüm: kâğıt 78-130, saat 128). Görünen bilgi kaybı yok, düzeltilmedi; hata turunda bakılabilir. **Güncelleme:** üç hedefli bölümlerde kayıp vardı, aşağıdaki turda düzeltildi.
+
+## CandyNerd hata ve hız turu (27.12.2026, sürüm 15)
+
+Testler: `oyunlar/candynerd` içinde `node --test test/tur-tarayici.js` (10 senaryo). İlk altı senaryo düzeltmeden önce 6/6 kaldı. 320 ve 390 px senaryoları da sipariş kâğıdı ve alt menü düzeltilmeden kaldı. Şimdi 10/10 geçiyor.
+
+### Hatalar
+
+- **Hata:** "Baştan başla" (ya da bitiş penceresinde Tekrar, Telaş'ta Bir daha aynı sayfada) sonrasında dokunarak iki şekeri değiştirmek çalışmıyordu; kaydırma da iki kez işleniyordu. **Kanıt:** bir kez baştan başlatıp iki kareye dokununca hamle sayısı düşmüyor. Tepsi öğesi aynı kaldığı için eski sahnenin dokunma dinleyicileri de duruyor, ilki seçiyor, ikincisi bırakıyordu. **Düzeltme:** `sahne.js`, dinleyiciler sahne kapanınca kalkar.
+- **Hata:** Günün Tepsisi'nde süren asıl tur, sayfadan çıkınca ya da yenileyince baştan başlıyordu. Aynı tepsi beğenilen puan çıkana dek denenebiliyordu (baştan başlat düğmesi bunu zaten engelliyordu). **Kanıt:** 3 hamle, 1920 puan; çıkıp girince 20 hamle, 0 puan. **Düzeltme:** hamleler kayda yazılır (`D.gunYari`), dönüşte motorda yeniden oynatılır. Bozuk kayıt yok sayılır.
+- **Hata:** Son hamleden sonra, zincir ve "Sipariş tamam!" gösterisi sürerken çıkılırsa ya da sayfa yenilenirse bölüm kazanılmamış sayılıyordu. Telaş rekoru ve Günün Tepsisi puanı da aynı yolla kayboluyordu. **Kanıt:** 9. bölüm kazanılıp haritaya dönülünce `acik` 9'da kalıyor. **Düzeltme:** `sayfa-oyun.js`, sonuç hamle motorda bittiği anda hesaplanıp kaydedilir ve gönderilir; gösteri sonra oynar.
+- **Hata:** Telaş'ta süre, eşleşmeyen bir hamlenin geri dönüş animasyonu sırasında dolarsa oyun bitmiyor, saat 0'da oynanabiliyordu. **Kanıt:** 5 sn sonra bitiş penceresi yok. **Düzeltme:** animasyon bitince süre yeniden denetlenir.
+- **Hata:** Süren oyunda ayarlardan dil değiştirmek oyunu sormadan baştan başlatıyordu. **Düzeltme:** `uygulama.js`, önce "Oyun baştan başlasın mı?" sorar. Günün Tepsisi kaldığı yerden sürdüğü için orada sormaz.
+- **Hata:** Her oyun açılışı pencereye kaldırılmayan bir `resize` dinleyicisi ve ekran boyunda bir tuval bırakıyordu. Bayram temasında arka plan gizliyken de resim yüklenip bulanıklaştırılıyordu. **Kanıt:** 4 giriş çıkışta dinleyici 3 → 7. **Düzeltme:** `parca.js`, `ResizeObserver` ile yalnız görünürken çizilir.
+- **Hata:** 390 px ve altında saat, sipariş kâğıdının üstüne biniyordu; 320 px'te ikinci hedef tamamen örtülüyordu. **Kanıt:** 390 px, 9. bölüm: kâğıt 206, saat 198. **Düzeltme:** `candynerd.css`, dar ekranda saat, kavanoz ve maskot küçülür; 370 px altında oyun maskotu gizlenir.
+- **Hata:** 320 px'te haritanın süs satırı görünüm alanını 326 px'e genişletiyor, alt menüdeki "Sıralama" kesiliyordu. Defter'de 3 px, masaüstü ana sayfada 8 px yatay kaydırma vardı. **Düzeltme:** `candynerd.css`.
+
+### Hız
+
+`node --test test/tur-olc.js`. Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık, 200 bölümü bitmiş kayıt. Gerçek telefon değil; sayılar yalnız önce/sonra karşılaştırması içindir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Haritayı kaydırırken ortalama kare (ms) | 50,8 | 32,7 |
+| Haritayı kaydırırken en kötü %1 kare (ms) | 145,8 | 117,9 |
+| 200 bölümlük harita açılışı (ms, ortanca / 5) | 494 | 410 |
+| Uzun zincir (çifte Dahi) ortalama / en kötü %1 kare (ms) | 10,9 / 44,1 | 11,1 / 45,6 |
+| Telaş yarışı, 12 sn aralıksız, ortalama / en kötü %1 (ms) | 8,4 / 30,0 | 8,4 / 30,0 |
+| Aletler (çırpıcı, kaşık), ortalama / en kötü %1 (ms) | 8,0 / 27,7 | 7,9 / 27,7 |
+| Günün Tepsisi, 6 hamle, ortalama / en kötü %1 (ms) | 8,7 / 31,0 | 8,6 / 28,4 |
+| Açılış: istek / KB / ilk çizim (ms) | 47 / 624 / 88 | 47 / 625 / 88 |
+| Boşta ana iş parçacığı, harita / tepsi (%) | 100 / 76 | 100 / 77 |
+
+Düzeltilen pahalı şey: haritada ekran dışındaki katların içi artık çizilmiyor (`content-visibility`). Tepsinin kendisi hafif: bir kareyi çizmek ortalama 1,7 ms.
+
+**Kalan:** boşta yük yüksek. Haritada ortak maskot döngüsü, kat resimlerindeki SVG animasyonları ve kış süsü, her biri tek başına ana iş parçacığını dolduruyor; tepside maskot gizlenince %77 → %39, CSS animasyonları da kapanınca %22. Maskot ve süs ortak pakette, portal ve ortak paket turunda ele alınmalı. Uçan hedef şekerlerinin ve "Tatlı!" yazısının gölgesi en kötü kareye yaklaşık 4 ms ekliyor; görünüş değişmesin diye bırakıldı.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+Bozuk kayıt (7 biçim) ana sayfa, bölüm ve Günün Tepsisi'nde; 320, 360, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce 7 sayfa; yarıştan sayfa içinden çıkış (ortak modül zaten soruyor); bölüm, Telaş ve sunucu doğrulaması (`test/bolum-tarayici.js`, `test/siralama-tarayici.js`). Ağ kesikken oyun yerel sürer (testlerde dış ağ hep kesik). Tarayıcının geri tuşuyla süren yarıştan çıkış sormaz: puan yine yazılır.
