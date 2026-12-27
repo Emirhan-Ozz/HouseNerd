@@ -216,3 +216,15 @@ Sürüm 16 açılış tekrarı aynı Chrome ayarlarıyla ana sayfada 49 istek, 5
 Oynanışta tarihsel ortalama ve en kötü %1 kare aralığı 7,0 / 11,4 ms, sürüm 16'nın ayrı koşusunda 40,7 / 639,8 ms. Güncel koşuda sahnenin ortalama çizimi 2,2 ms sürdü. Örneğin Bir Zar Daha'da en kötü %1 kare aralığı 4389,5 ms, aynı oyunda en kötü %1 çizim süresi 10,5 ms ölçüldü. Ayrı koşulardaki bu kesintiler nedeniyle oynanış farkının değişiklikten kaynaklanıp kaynaklanmadığı belirlenemedi.
 
 `test/surum.sh` içindeki dinamik oyun yolu eşleşmesi düzeltildi. Geçici depo içi kopyada 16 → 17 çalıştırıldığında `oyun/${id}.js?v=17` oluştu. Önceki betik sürüm 15'te bu yolu 14'te bırakmıştı.
+
+### Bekçi kontrolünün tekrar denetimi
+
+Önceki bekçi koşusunda CDP ve ortak hesap zaman aşımlarıyla 146,0 saniyede 11 sorun bildirildi. Sürüm 16 ile tek başına tekrarlanan `node kontrol.mjs` koşusunda FightNerd ve TennisNerd'in dört CDN kapalı başlangıcı doğrulandı. Birim testleri genel süre sınırında kesildi ve komut 145,7 saniyede 2 sorunla çıktı.
+
+NoWorryNerd'e özel kontrol 16 sayfa açılışında 0 sorunla 11,2 saniyede bitti. `tur-tarayici.js`, `tablo-tarayici.js` ve `sonuc-tarayici.js` birlikte 26/26 geçti. 18 oyun telefon ve masaüstü Chrome görünümünde oynandı. Günün Üçlüsü, çark, dört yarış senaryosu, Türkçe klavye ve ağ kapalı Demli senaryosu geçti. Dokuz dakikalık oyun simülasyonunda 12 eski tuval kaldırıldı, çöp toplama sonrası JS heap 1911 → 2167 KiB ölçüldü. Yarış sonucunun yenilenmesi yine oyun dizininden istek sayısını 2'den 1'e indirdi.
+
+Motor ve SQL grubu tek başına 59/59 geçti (72,5 sn). Genel koşuda yalnız bir kez bildirilen RunNerd profil taşması, 20 açılışlı `node kontrol.mjs runnerd` koşusunda yeniden oluşmadı (0 sorun, 11,4 sn).
+
+**Kanıt ve düzeltme.** Bir tam koşuda ortak hesapta 30 dakika senaryosu `wn_auth` silinmesini beklerken kaldı. Ayrı koşuda ortak hesapta 20 test geçti, 1 isteğe bağlı test atlandı (16,6 sn), puanlı maç 4/4 geçti (35,6 sn). Farklı Chrome seçenekleri ve test sıraları 145 saniyelik sınır içinde temiz sonuç vermedi. Bu denemeler geri alındı. `kontrol.mjs` kesilen test dosyalarını ve kesinti nedenini yazıyor. Test listesi, süre sınırı ve kontroller korunuyor.
+
+Son tam koşu 145,6 saniyede 3 sorunla çıktı. Genel süre sınırı motor/SQL grubunu ve `test/sonuc.mjs` dosyasını kesti. Ortak sonuç dosyası ayrı çalıştırıldığında 8/8 geçti (8,5 sn). Son `node kontrol.mjs noworrynerd` koşusu 16 açılışta 0 sorunla 10,9 saniyede tamamlandı.

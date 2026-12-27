@@ -503,7 +503,7 @@ async function birimTestleri(oyunListesi, env) {
     for (const dosya of ortak) await testCalistir([dosya], env);
   };
   const sonuclar = await Promise.allSettled([testCalistir(dosyalar, env), hesapTestleri()]);
-  for (const s of sonuclar) if (s.status === 'rejected') throw s.reason;
+  for (const s of sonuclar) if (s.status === 'rejected') bildir('Birim testleri', hataMetni(s.reason));
   if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
 }
 
@@ -517,7 +517,9 @@ async function testCalistir(dosyalar, env) {
     akis.setEncoding('utf8');
     akis.on('data', veri => { cikti += veri; });
   }
-  const [kod] = await once(cocuk, 'close');
+  const [kod] = await once(cocuk, 'close').catch(e => {
+    throw new Error(`${dosyalar.join(', ')}: ${sure.signal.reason?.message ?? hataMetni(e)}`, { cause: e });
+  });
   if (kod !== 0) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
 }
 
