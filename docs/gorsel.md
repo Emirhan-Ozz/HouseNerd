@@ -12,6 +12,8 @@ Bekçi `gece/hesap-ve-liderlik` dalında çalışırken Claude'un ayrı klasörd
 - **FastNerd, BlockNerd:** skor yokken boş panel küçülür.
 
 ## Birleştirirken
+
+**27.12.2026 07:10:** Gece dalının ilk 13 görevi bu dala birleşti (1df77e3 dahil), 138 sayfa 0 sorun. Dosyalar artık gece dalının numaralarını kullanıyor, 2. maddedeki numara artırma yalnızca canlıdaki numara aynıysa gerekir. Gece dalı ilerledikçe yeniden birleştirilir.
 1. Bekçi bitince bu dalı `gece/hesap-ve-liderlik` üstüne birleştir.
 2. `?v=` numaraları burada bilerek artırılmadı (çakışmasın diye). Birleştirdikten sonra `oyunlar/` içinde `sh ortak/test/surum.sh` ve değişen oyunlarda (chess, candy, fast, block, fight, tennis) `test/surum.sh` çalıştır; `web/index.html` içindeki `?v=` numarasını da artır. Yoksa eski ziyaretçi eski dosyayı görür.
 3. `node kontrol.mjs`.
