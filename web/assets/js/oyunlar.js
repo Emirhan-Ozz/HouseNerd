@@ -16,7 +16,7 @@ window.OYUNLAR = [
     slogan: 'Beş harfli gizli kelimeyi altı denemede bul.',
     anlat: 'Günlük kelime, sınırsız tur, zamana karşı yarış ve arkadaşlarla canlı düello. Türkçe ve İngilizce, 14 hareketli temayla.',
     adimlar: ['Beş harfli bir kelime yaz.', 'Yeşil harf yerinde, sarı başka yerde, gri kelimede yok.', 'Altı satır bitmeden kelimeyi bul.'],
-    sure: '2-5 dakika', kisi: 'Tek ya da 2-3 kişi', yapan: 'Emirhan Öz',
+    sure: '2-5 dakika', kisi: 'Tek ya da 2-3 kişi', yapan: 'Emirhan Öz ve Deniz Acar',
     renk: { duvar: '#23654e', lambri: '#174638', yazi: '#fffaf0', vurgu: '#f2c14b', vurguYazi: '#372700' },
     zil: [659, 523], ayakkabi: 'spor',
     laflar: ['Kapı açık, gel! Bugünün kelimesi seni bekliyor.', 'Gözlüğüm mü? Harfleri iki kere okuyorum.', 'Işığı kapatırsan sana iyi geceler derim.'],

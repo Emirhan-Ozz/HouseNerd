@@ -40,6 +40,6 @@ export default function (kok) {
     <div class="kesit-ic"><h2 class="buyuk">${T('Pastanın katları', 'The tiers of the cake')}</h2>
       <div class="kat-serit">${KATLAR.map((k, i) => `<a href="#/harita/${i + 1}" class="kat-kart" style="--r:${k.r}"><img src="assets/img/kat/${i + 1}.svg?v=5" alt="" loading="lazy" width="300" height="250"><span><b>${katAd(i + 1)}</b><small>${T(...k.soz)}</small></span></a>`).join('')}</div></div>
   </section>
-  <footer class="tabak"><div class="tabak-ic"><a href="../../web/#candynerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><a href="../chessnerd/">ChessNerd</a><span>CandyNerd · Made by Emirhan Öz</span></div></footer>`;
+  <footer class="tabak"><div class="tabak-ic"><a href="../../web/#candynerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><a href="../chessnerd/">ChessNerd</a><span>CandyNerd · Made by Emirhan Öz &amp; Deniz Acar</span></div></footer>`;
    return yigin($('.vitrin', kok));
 }

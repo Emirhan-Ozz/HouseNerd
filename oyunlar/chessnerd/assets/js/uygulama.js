@@ -64,7 +64,7 @@ function ustMenu() {
   $('.nav', b).setAttribute('aria-label', T('Menü', 'Menu'));
   $('.nav', b).innerHTML = MENU.map(([m, i, tr, en]) => `<a href="#/${m}"${aktif(m)}>${simge(i, 20)}<span>${T(tr, en)}</span></a>`).join('');
   $('.tools', b).innerHTML = `${eko.arac()}<button type="button" class="icon-btn" id="ayarBtn" title="${T('Ayarlar', 'Settings')}" aria-label="${T('Ayarlar', 'Settings')}">${simge('gear')}</button>`; eko.tazele();
-  $('.alt').innerHTML = `<a href="../../web/#chessnerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><span>ChessNerd · Made by Emirhan Öz</span>`;
+  $('.alt').innerHTML = `<a href="../../web/#chessnerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><span>ChessNerd · Made by Emirhan Öz &amp; Deniz Acar</span>`;
 }
 document.addEventListener('click', e => {
   const x = s => e.target.closest?.(s);
