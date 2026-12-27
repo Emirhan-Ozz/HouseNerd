@@ -1,9 +1,9 @@
 // Şişedeki Mektup: ıslanan mektubun harfleri karışmış. Harflere sırayla dokun, kelimeyi kur.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, ara, GOVDE } from '../cizgi.js?v=12';
-import { afis, dalga, dugmeCiz, icinde, kumsal } from '../sahneler.js?v=12';
-import { esya } from '../esya.js?v=12';
-import { dil } from '../dil.js?v=12';
-import { SISE } from '../kelimeler.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, ara, GOVDE } from '../cizgi.js?v=13';
+import { afis, dalga, dugmeCiz, icinde, kumsal } from '../sahneler.js?v=13';
+import { esya } from '../esya.js?v=13';
+import { dil } from '../dil.js?v=13';
+import { SISE } from '../kelimeler.js?v=13';
 const SURE = 90, RENK = [MERCAN, DENIZ, '#e08a12', '#7a5cd6', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, d = dil(), bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), KY = ust + (H - ust) * (dik ? .3 : .3), HY = ust + (H - ust) * (dik ? .62 : .66), BY = H - 84, BW = dik ? 170 : 180, bx = i => cx + (i - 1) * (BW + 16) - BW / 2;
@@ -23,7 +23,7 @@ export default function (o) {
   function pas() { if (kilit) return; kilit = 1; seri = 0; kalan = Math.max(.1, kalan - 5); o.uc(cx, KY - 60, s.m, { boy: 48, sn: 1.1 }); o.ses('duss'); geri3(); o.sonra(900, yeni); bilgi(); }
   const D = [[() => T('Karıştır', 'Shuffle'), karis, DENIZ], [() => T(`İpucu ${ipuc}`, `Hint ${ipuc}`), ipucu, '#e08a12'], [() => T('Geç −5', 'Skip −5'), pas, MERCAN]]; let bs = -1;
   return {
-    kare(dt) { if (ilk) { ilk = false; yeni(); bilgi(); } const e = Math.ceil(kalan); kalan -= dt; if (Math.ceil(kalan) !== e) { bilgi(); if (kalan < 5 && kalan > 0) o.ses('sayac'); } const kp = s && kart(s.m.length, KY); if (s) for (const h of s.h) { h.t += dt; if (h.t < 0) continue; const i = s.sec.indexOf(h), [tx, ty] = i >= 0 ? kp(i) : [h.ex, h.ey + Math.sin(o.t * 1.6 + h.j) * 5], q = Math.min(1, dt * 15); h.x += (tx - h.x) * q; h.y += (ty - h.y) * q; } if (kalan <= 0) o.bitir({ satir: T(`${dogru} mektup okundu. Son kelime: ${s.m}`, `${dogru} letters read. The last word was ${s.m}`) }); },
+    kare(dt) { if (ilk) { ilk = false; yeni(); bilgi(); } const e = Math.ceil(kalan); kalan -= dt; if (Math.ceil(kalan) !== e) { bilgi(); if (kalan < 5 && kalan > 0) o.ses('sayac'); } const kp = s && kart(s.m.length, KY); if (s) for (const h of s.h) { h.t += dt; if (h.t < 0) continue; const i = s.sec.indexOf(h), [tx, ty] = i >= 0 ? kp(i) : [h.ex, h.ey + Math.sin(o.t * 1.6 + h.j) * 5], q = Math.min(1, dt * 15); h.x += (tx - h.x) * q; h.y += (ty - h.y) * q; } if (kalan <= 0) o.bitir({ satir: T(`${dogru} mektup okundu. Son kelime: ${s.m}`, `${dogru} letters read. The last word was ${s.m}`), ayrinti: { kelime: dogru, son: s.m } }); },
     bas(p) { for (let i = 0; i < 3; i++) if (icinde(p, bx(i), BY, BW, 60)) { bs = i; o.ses('dugme'); return D[i][1](); } const h = s?.h.find(h => Math.abs(p.x - h.x) < B * .5 && Math.abs(p.y - h.y) < B * .55); if (!h) return; if (h.sec) { if (kilit) return; const i = s.sec.indexOf(h); while (s.sec.length > i) s.sec.pop().sec = false; o.ses('tik'); } else yaz(h); }, birak() { bs = -1; },
     tus(e) { if (e.key === 'Backspace') { e.preventDefault(); return geri(); } if (e.key === 'Escape') return geri3(); if (e.key.length === 1 && /\p{L}/u.test(e.key)) { let c = bh(e.key); if (d === 'tr' && e.key === 'i') c = 'İ'; const h = s?.h.find(h => !h.sec && h.c === c); if (h) yaz(h); } },
     bot() { if (!kilit && s && o.t - s.t > 1.2 + s.m.length * .42 * (1 + Math.random()) && Math.random() < .2) { const c = s.m[s.sec.length]; yaz(s.h.find(h => !h.sec && h.c === c)); } },

@@ -1,6 +1,6 @@
 // Yengeç Kavşağı: tabela yeşile dönünce bas, kaplumbağa geçsin. Yazıya değil renge bak.
-import { LACI, YESIL, KIRMIZI, SARI, MOR, MAVI, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, acik, sv, yildiz } from '../cizgi.js?v=12';
-import { afis, palmiye } from '../sahneler.js?v=12';
+import { LACI, YESIL, KIRMIZI, SARI, MOR, MAVI, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, acik, sv, yildiz } from '../cizgi.js?v=13';
+import { afis, palmiye } from '../sahneler.js?v=13';
 const KAP = 12, RENK = { yesil: YESIL, kirmizi: KIRMIZI, sari: '#f5b21c', mor: MOR, mavi: MAVI };
 export default function (o) {
   const { W, H, T, dik } = o, cx = W / 2, yol = H * (dik ? .76 : .78), TX = [H * (dik ? .285 : .335)][0] + (dik ? 20 : 26), R0 = dik ? 128 : 112, yazilar = { yesil: T('YEŞİL', 'GREEN'), kirmizi: T('KIRMIZI', 'RED'), sari: T('SARI', 'YELLOW'), mor: T('MOR', 'PURPLE'), mavi: T('MAVİ', 'BLUE') };
@@ -8,7 +8,7 @@ export default function (o) {
   const bilgi = () => o.bilgi([{ i: 'kap', m: `${Math.min(KAP, Math.max(1, tur + 1))}/${KAP}` }, { i: 'yildirim', m: sayi ? Math.round(toplamMs / sayi) + ' ms' : '–' }]);
   const cevir = (r, y) => { once = tabela; tabela = { renk: r, yazi: y, bas: o.t }; o.ses('tik'); };
   function yeniTur() {
-    if (++tur >= KAP) { durum = 'son'; o.sonra(700, () => o.bitir({ satir: sayi ? T(`Ortalama tepkin ${Math.round(toplamMs / sayi)} ms, en hızlısı ${Math.round(enIyi)} ms`, `Average reaction ${Math.round(toplamMs / sayi)} ms, fastest ${Math.round(enIyi)} ms`) : T('Kaplumbağalar hâlâ kaldırımda bekliyor', 'The turtles are still waiting on the kerb') })); return; }
+    if (++tur >= KAP) { durum = 'son'; o.sonra(700, () => o.bitir({ satir: sayi ? T(`Ortalama tepkin ${Math.round(toplamMs / sayi)} ms, en hızlısı ${Math.round(enIyi)} ms`, `Average reaction ${Math.round(toplamMs / sayi)} ms, fastest ${Math.round(enIyi)} ms`) : T('Kaplumbağalar hâlâ kaldırımda bekliyor', 'The turtles are still waiting on the kerb'), ayrinti: { kaplumbaga: sayi, ortalama_ms: sayi ? Math.round(toplamMs / sayi) : 0, en_iyi_ms: sayi ? Math.round(enIyi) : 0 } })); return; }
     bilgi(); sira = []; const n = tur < 2 ? 1 + tur : 1 + o.ri(4), kotu = ['kirmizi', 'sari', 'mor', 'mavi']; let son = tabela.renk;
     for (let i = 0; i < n; i++) { let r = o.sec(kotu); while (r === son) r = o.sec(kotu); son = r; const y = tur < 2 ? '' : o.r() < .45 ? 'yesil' : o.r() < .5 ? o.sec(kotu) : 'bas'; sira.push([r, y, o.rs(.5, 1.15) - tur * .02]); }
     sira.push(['yesil', tur < 3 ? '' : o.r() < .3 ? 'kirmizi' : o.r() < .4 ? 'dur' : o.r() < .5 ? o.sec(kotu) : '', 1.25]); siradaki();

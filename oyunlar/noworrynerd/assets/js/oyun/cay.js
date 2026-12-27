@@ -1,7 +1,7 @@
 // Demli: çay ocağını büyüt. Doldurdukça çay, çay oldukça tezgâh. Sen yokken de demlenir (en çok 4 saat).
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=12';
-import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=12';
-import { esya } from '../esya.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=13';
+import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=13';
+import { esya } from '../esya.js?v=13';
 const L = [ // ad, açıklama, ilk fiyat, saniyede getirdiği (0: tıklamaya eklenir), çizim
   [['Büyük tepsi', 'Bigger tray'], 15, 0, 'cay'], [['Çırak yengeç', 'Crab apprentice'], 60, 1, 'yengec'], [['Semaver', 'Samovar'], 450, 7, 'kazan'], [['Simit tezgâhı', 'Simit stand'], 3e3, 38, 'cadir'], [['Çay bahçesi', 'Tea garden'], 22e3, 210, 'semsiye'], [['Vapur büfesi', 'Ferry kiosk'], 18e4, 1300, 'yelken'], [['Fener kahvesi', 'Lighthouse café'], 15e5, 8600, 'fener'], [['Çay adası', 'Tea island'], 14e6, 62e3, 'hindistan'],
 ];
@@ -15,6 +15,7 @@ export default function (o) {
   function al(i) { const p = fiyat(i); if (k.c < p) { o.ses('tok'); return; } k.c -= p; k.u[i]++; o.ses('para'); o.titre(15); const [a, b] = satir(i); o.sac(a + 40, b + SH / 2, 10, { renk: [SARI, '#fff'] }); if (k.u[i] === 1 && i) { o.nerdy('cheer'); o.uc(cx, cy - R - 20, T('Yeni: ', 'New: ') + T(...L[i][0]), { boy: 34, sn: 1.5, renk: SARI }); o.ses('tepe'); } else if (k.u[i] % 10 === 0) o.nerdy('dance'); o.c.sakla(); bilgi(); }
   const bas = p => { if (altin && Math.hypot(p.x - altin.x, p.y - altin.y) < 60) { altin = null; bekA = 40 + Math.random() * 40; if (Math.random() < .5) { carpan = 20; o.uc(cx, cy - R, T('20 saniye ×3!', '×3 for 20 s!'), { boy: 48, renk: SARI, sn: 1.6 }); } else { const n = Math.max(50, sn() * 60); gelir(n); o.uc(p.x, p.y, '+' + f(n), { boy: 52, renk: SARI, sn: 1.6 }); } o.ses('sandik'); o.nerdy('love'); o.sac(p.x, p.y, 26, { renk: [SARI, '#fff0b0'], t: 'yildiz' }); return; } for (let i = 0; i < L.length; i++) if (icinde(p, ...satir(i), SW, SH)) return al(i); if (Math.hypot(p.x - cx, p.y - cy) < R * 1.35) doldur(p.x, p.y); };
   return {
+    ozet: () => ({ puan: Math.floor(k.t), ayrinti: { dokunus: k.el, tezgah: k.u.reduce((a, b) => a + b, 0) } }),
     kare(dt) {
       if (ilk) { ilk = false; bilgi(); const g = k.son ? Math.min(4 * 3600, (Date.now() - k.son) / 1000) : 0, n = Math.floor(g * sn() * .5); if (g > 60 && n > 0) { gelir(n); o.uc(cx, cy - R - 10, T(`Sen yokken ${f(n)} çay demlendi`, `${f(n)} teas brewed while you were away`), { boy: 28, sn: 3, yuk: 20 }); o.ses('sandik'); } o.puanYaz(k.t); }
       const g = sn() * kac() * dt; if (g) gelir(g); vur *= Math.max(0, 1 - dt * 8); if (carpan > 0) { carpan -= dt; if (carpan <= 0) bilgi(); } if (!altin) { bekA -= dt; if (bekA <= 0) altin = { x: o.sec([sahW * .16, sahW * .84]), y: cy + (Math.random() - .5) * 120, o: 9 }; } else { altin.o -= dt; if (altin.o <= 0) { altin = null; bekA = 25 + Math.random() * 30; } }

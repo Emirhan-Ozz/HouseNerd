@@ -1,7 +1,7 @@
 // Aşağı Yukarı: cetvel yok, saat yok. Sekiz tahmin, her biri en çok 1000 puan.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=12';
-import { esya } from '../esya.js?v=12';
-import { isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=13';
+import { esya } from '../esya.js?v=13';
+import { isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=13';
 const TUR = 8, not = (h, tam, us = 1.25) => Math.round(1000 * Math.max(0, 1 - Math.abs(h) / tam) ** us);
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, PY = ust + (dik ? 128 : 100), PH = H - PY - (dik ? 170 : 104), cy = PY + PH / 2, DW = 250, DH = 62, DX = cx - DW / 2, DY = H - (dik ? 116 : 82), GW = Math.min(W - 60, 780), G0 = cx - GW / 2;
@@ -40,7 +40,7 @@ export default function (o) {
       ciz(x, b) { const y = cy + 40, px = G0 + v * Math.max(0, (b ? d : o.t - t0)), R = 34; kut(x, G0 - 20, y + R, GW + 40, 16, 8, '#c98a4b'); if (px < G0 + GW * a + 10 || b) yer(x, px, y, x => esya(x, 'top', 0, 0, R / 40, px / R)); const k0 = G0 + GW * a, kw = GW * (bt - a); x.globalAlpha = b ? .45 : 1; kut(x, k0, y - 110, kw, 146, 40, '#66708a'); kut(x, k0, y - 116, kw, 140, 40, '#8a93a6'); kut(x, k0 + 26, y - 104, kw * .4, 14, 7, '#b4bccb'); x.globalAlpha = 1; if (b) cz(x, [[G0 + GW * bt, y - 130], [G0 + GW * bt, y + 50]], YESIL, 7); } }; },
   };
   const sira = o.karistir(Object.keys(SORU)).slice(0, TUR);
-  function yeni() { if (++no >= TUR) { const y = notlar.filter(n => n >= 900).length; o.bitir({ satir: y ? T(`${y} tahminin neredeyse tam isabet`, `${y} of your guesses were almost perfect`) : T('Ölçüp biçmeden bu kadar olur', 'Not bad for no ruler') }); return; } s = SORU[sira[no]](); hal = 'oyna'; sonuc = null; z0 = o.t; o.bilgi([{ i: 'goz', m: `${no + 1}/${TUR}` }]); }
+  function yeni() { if (++no >= TUR) { const y = notlar.filter(n => n >= 900).length; o.bitir({ satir: y ? T(`${y} tahminin neredeyse tam isabet`, `${y} of your guesses were almost perfect`) : T('Ölçüp biçmeden bu kadar olur', 'Not bad for no ruler'), ayrinti: { tur: TUR, tam: y } }); return; } s = SORU[sira[no]](); hal = 'oyna'; sonuc = null; z0 = o.t; o.bilgi([{ i: 'goz', m: `${no + 1}/${TUR}` }]); }
   function bitir() { if (hal !== 'oyna') return; hal = 'goster'; const [p, m] = s.olc(); sonuc = { p, m, t: o.t }; notlar.push(p); o.puanYaz(o.puan + p); o.ses(p >= 900 ? 'tepe' : p >= 500 ? 'dogru' : 'duss'); if (p >= 900) { o.sac(cx, cy, 34, { renk: [SARI, '#fff', MERCAN, DENIZ], v: 520, t: 'yildiz', b: 8 }); o.nerdy('cheer'); } else if (p < 200) o.nerdy('laugh'); o.sonra(o.hiz > 1 ? 200 : 2100, yeni); }
   const dugVar = () => hal === 'oyna' && s?.dug?.();
   return {

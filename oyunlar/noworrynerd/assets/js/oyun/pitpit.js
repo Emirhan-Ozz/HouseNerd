@@ -1,6 +1,6 @@
 // Pıt Pıt: balonlu naylon. Parmağını gezdir, hepsini patlat, naylon değişsin. Dikenlilere dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=12';
-import { esya } from '../esya.js?v=12';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=13';
+import { esya } from '../esya.js?v=13';
 const SURE = 45, FON = [['#7fd3e6', '#5cbdd6', '#c7f1fa'], ['#ff9fb2', '#f0809a', '#ffd8e0'], ['#a6dd8f', '#84c86c', '#dcf6cf'], ['#c4aef5', '#a48ce6', '#e9defd'], ['#ffc37a', '#f5a850', '#ffe6c4']], ICI = ['yelken', 'papagan', 'hindistan', 'ananas', 'fener', 'balik', 'semsiye', 'yildizi', 'dondurma', 'capa'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, R = dik ? 33 : 29, DX = R * 2.16, DY = R * 1.9, kolon = Math.floor((W - 60) / DX - .5), satir = Math.floor((H - ust - 50) / DY), X0 = (W - (kolon + .5) * DX) / 2 + DX / 2, Y0 = ust + 14 + (H - ust - 26 - satir * DY) / 2 + DY / 2;
@@ -15,7 +15,7 @@ export default function (o) {
   }
   const dene = (p, r = R * .98) => { for (const k of l) if (!k.p && Math.hypot(p.x - k.x, p.y - k.y) < (k.t === 1 ? r * .72 : r)) pit(k); };
   return {
-    kare(dt) { if (naylon < 0) { kur(); bilgi(); } const e = Math.ceil(kalan); if (!gecis) kalan -= dt; if (Math.ceil(kalan) !== e) { bilgi(); if (kalan < 5 && kalan > 0) o.ses('sayac'); } if (kalan <= 0) o.bitir({ satir: T(`${patlak} balon, ${naylon + 1}. naylon, en uzun seri ${enSeri}`, `${patlak} bubbles, sheet ${naylon + 1}, best run ${enSeri}`) }); },
+    kare(dt) { if (naylon < 0) { kur(); bilgi(); } const e = Math.ceil(kalan); if (!gecis) kalan -= dt; if (Math.ceil(kalan) !== e) { bilgi(); if (kalan < 5 && kalan > 0) o.ses('sayac'); } if (kalan <= 0) o.bitir({ satir: T(`${patlak} balon, ${naylon + 1}. naylon, en uzun seri ${enSeri}`, `${patlak} bubbles, sheet ${naylon + 1}, best run ${enSeri}`), ayrinti: { balon: patlak, naylon: naylon + 1, seri: enSeri } }); },
     bas(p) { son = p; dene(p); }, surukle(p) { if (son) { const u = Math.hypot(p.x - son.x, p.y - son.y), n = Math.max(1, Math.ceil(u / (R * .7))); for (let i = 1; i <= n; i++) dene({ x: son.x + (p.x - son.x) * i / n, y: son.y + (p.y - son.y) * i / n }, R * .8); } son = p; }, birak() { son = null; },
     bot() { if (gecis) return; if (Math.random() < .3) { const k = l.find(k => !k.p && k.t !== 1); if (k) pit(k); } },
     ciz(x) {
