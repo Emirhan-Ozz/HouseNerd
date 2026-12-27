@@ -191,7 +191,11 @@ footer p + p { margin-top: 8px; }
     .selamlama { bottom: 58%; max-width: 19.5%; padding: 8px 10px; font-size: clamp(13px, 1.7vw, 16px); }
     .iskele { width: min(84vw, 640px); height: 26px; }
     .gunes { width: 60px; height: 60px; top: 14px; right: 18px; box-shadow: 0 0 0 9px var(--hale); }
-    .kapi { left: 14px; top: 14px; gap: 8px; max-width: calc(100% - 100px); }
+    .kapi { left: 14px; top: 14px; flex-wrap: nowrap; gap: 8px; max-width: calc(100% - 100px); }
+    /* Uzun ad ikinci satıra düşüp konuşma balonunu kapatmasın: düğme daralır, ad üç noktayla biter. */
+    .gok .kapi > .arkadaslar { flex: none; }
+    .gok .kapi > .hesap, .kapi .hesap span { min-width: 0; }
+    .kapi .hesap svg, .kapi .ek-harf { flex: none; }
     .gok .kapi > button { min-height: 46px; padding: 7px 14px 7px 11px; font-size: 16px; }
     .iskele::before, .iskele::after { width: 24px; }
     .cati { width: max(100%, 760px); }
@@ -233,3 +237,4 @@ footer p + p { margin-top: 8px; }
     .bulut, .tabela .gevsek { animation: none; }
     .dugme, .gunes, .balon, .selamlama, .goz, .oda .ortu { transition: none; }
 }
+@media (max-width: 360px) { .kapi { max-width: calc(100% - 24px); } }
