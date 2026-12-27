@@ -83,7 +83,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 ## TennisNerd
 
 - [!] TennisNerd'in bütün maçlarını kaydet ve göster: bilgisayara karşı (tur, kupa, serbest), aynı ekranda ve canlı 1v1; tenis ve masa tenisi. Set ve oyun skoru, rakip, kazanan, as, en uzun ralli, en hızlı vuruş, süre. Maç geçmişi sayfası, süzgeç (spor, bot / 1v1), ayrıntı; profilde ve arkadaşın "Maçlar" ekranında da görünsün. Canlı maç iki_taraf olarak bildirilsin.
-- [ ] TennisNerd sıralamasını yap: her modda en çok kazananlar. Modlar: tenis bilgisayara karşı, tenis 1v1, masa tenisi bilgisayara karşı, masa tenisi 1v1. Kazanma sayısı, oynanan maç ve oran görünsün; 1v1'de yalnızca iki tarafın onayladığı maçlar sayılsın, aynı iki kişinin aynı gün art arda maçlarına makul bir sınır konsun ve plana yazılsın. Test: sahte sunucuyla iki sekmede canlı maç iki profilde de görünür.
+- [!] TennisNerd sıralamasını yap: her modda en çok kazananlar. Modlar: tenis bilgisayara karşı, tenis 1v1, masa tenisi bilgisayara karşı, masa tenisi 1v1. Kazanma sayısı, oynanan maç ve oran görünsün; 1v1'de yalnızca iki tarafın onayladığı maçlar sayılsın, aynı iki kişinin aynı gün art arda maçlarına makul bir sınır konsun ve plana yazılsın. Test: sahte sunucuyla iki sekmede canlı maç iki profilde de görünür.
 - [ ] TennisNerd hata ve hız turu (bölüm 8): iki spor, bütün biçimler, kupa, antrenman, canlı maçta kopma, tekrarlar, 14 kort, kare süresi ve bellek. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## Bitirme
