@@ -1,4 +1,4 @@
-// Tema seçimi. Oyunun kendi görünümü ("kendi") listenin ilk sırasında durur; ChessNerd'de öyle bir görünüm yoktur, o doğrudan temalarla açılır.
+// Tema seçimi. Oyunun kendi görünümü ("kendi") varsa listenin ilk sırasında durur.
 import { ikon } from './ikon.js?v=9';
 const kok = document.documentElement, surum = new URL(import.meta.url).search, IMG = new URL('../img/', import.meta.url).href;
 export const TEMALAR = [['classic', 'Klasik', 'Classic'], ['classic-dark', 'Klasik Koyu', 'Classic Dark'], ['aqua', 'Okyanus', 'Ocean'], ['neon', 'Neon', 'Neon'], ['granite', 'Granit', 'Granite'], ['chill', 'Toprak', 'Earth'], ['ruby', 'Yakut', 'Ruby'],

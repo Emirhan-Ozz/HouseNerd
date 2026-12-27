@@ -1,12 +1,12 @@
 // Oyun ekranı: tahta, iki oyuncunun şeridi, saatler, hamle listesi. Bilgisayara karşı, aynı ekranda ve canlı oyun bunu paylaşır.
-import { Konum, uci } from './satranc.js?v=8';
-import { Tahta } from './tahta.js?v=8';
-import { acilisAdi } from './acilislar.js?v=8';
-import { oyunEkle, sakla } from './kayit.js?v=8';
-import { T, figur, oku } from './dil.js?v=8';
-import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=8';
-import { hamleSesi, cal, titre } from './ses.js?v=8';
-import { tasSvg } from './taslar.js?v=8';
+import { Konum, uci } from './satranc.js?v=9';
+import { Tahta } from './tahta.js?v=9';
+import { acilisAdi } from './acilislar.js?v=9';
+import { oyunEkle, sakla } from './kayit.js?v=9';
+import { T, figur, oku } from './dil.js?v=9';
+import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=9';
+import { hamleSesi, cal, titre } from './ses.js?v=9';
+import { tasSvg } from './taslar.js?v=9';
 
 const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, r01 = r => (r === 'w' ? 0 : 1), harf = i => (i ? 'b' : 'w');
 /** Bitiş yazısı: [başlık, neden] */

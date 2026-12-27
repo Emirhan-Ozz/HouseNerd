@@ -1,5 +1,5 @@
 // Sesler dosyadan gelmez, tarayıcıda üretilir: ahşaba vuran taş, alış, şah, zafer.
-import { D } from './kayit.js?v=8';
+import { D } from './kayit.js?v=9';
 let ac = null, ana = null, gurultu = null;
 function hazirla() {
   if (!ac) {

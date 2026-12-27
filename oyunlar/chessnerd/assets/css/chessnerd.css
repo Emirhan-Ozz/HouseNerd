@@ -1,6 +1,23 @@
 /* ChessNerd'e özgü görünüm. Ortak tema renkleri klasik satranç paletleriyle genişletilir. */
 :root { --font: Rubik, ui-rounded, "Segoe UI", system-ui, sans-serif; --acik: #f0ead6; --koyu: #7fae6a; --son: 255, 214, 64; --bas: 700; }
-:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=8"); }
+:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=9"); }
+[data-theme="salon"] {
+  --bg-top: #eee4d0; --bg: #e9dfca; --bg-bottom: #dbccb1;
+  --surface: #fffdf6; --surface-2: #f3ebdb; --text: #232d27; --muted: #4e5750; --border: #cfbea0;
+  --accent: #2c5a4c; --on-accent: #fffdf6; --accent-ink: #264e42; --ok-ink: #264e42;
+  --shade: 71, 51, 27;
+  --acik: #f4e3bd; --koyu: #496c5c; --son: 255, 207, 76;
+  --koor-koyu: #263b32; --koor-acik: #fff8e7;
+}
+[data-theme="salon"].kendi .theme-fx {
+  display: block;
+  background: url("../img/salon.svg?v=9") center / cover no-repeat;
+}
+[data-theme="salon"] :is(.kahraman-yazi, .vitrin-alt) {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), 0 4px 0 var(--border), var(--shadow);
+}
+[data-theme="salon"] .serit { background: var(--surface); }
 [data-theme="classic"] {
   --bg-top: #f6ecda; --bg: #efe1cb; --bg-bottom: #e6d4b9;
   --surface: #fff9ee; --surface-2: #f4e8d6; --text: #2e231b; --muted: #665144; --border: #d9c4a8;
@@ -38,7 +55,7 @@
 [data-tahta="mavi"] { --acik: #dee3e6 !important; --koyu: #8ca2ad !important; --son: 120, 200, 255; }
 [data-tahta="gri"] { --acik: #dedede !important; --koyu: #8d8d8d !important; --son: 255, 214, 64; }
 
-:root:is([data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) {
+:root:is([data-theme="salon"], [data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) {
   --tahta-isik: .04;
 }
 
@@ -109,8 +126,8 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 .ok.iyi { fill: #2f9e58; } .ok.iyi2 { fill: #2f7f9e; opacity: .45; } .ok.kotu { fill: #d64545; }
 .koor { pointer-events: none; font-size: clamp(8px, 1.5vmin, 13px); font-weight: 700; line-height: 1; }
 .koor b { position: absolute; color: var(--koyu); font-weight: 750; } .koor .k { color: var(--acik); }
-:root:is([data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) .koor b { color: var(--koor-koyu); }
-:root:is([data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) .koor .k { color: var(--koor-acik); }
+:root:is([data-theme="salon"], [data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) .koor b { color: var(--koor-koyu); }
+:root:is([data-theme="salon"], [data-theme="classic"], [data-theme="classic-dark"]):is(:not([data-tahta]), [data-tahta="tema"]) .koor .k { color: var(--koor-acik); }
 .koor .y { left: .35em; margin-top: .35em; } .koor .x { bottom: .3em; width: 12.5%; text-align: right; padding-right: .35em; }
 .koorsuz .koor, .koorsuz-tahta .koor { display: none; }
 .kose { position: absolute; width: 0; height: 0; } .kose:nth-of-type(1) { left: 0; top: 0; } .kose:nth-of-type(2) { left: 100%; top: 0; } .kose:nth-of-type(3) { left: 100%; top: 100%; } .kose:nth-of-type(4) { left: 0; top: 100%; }

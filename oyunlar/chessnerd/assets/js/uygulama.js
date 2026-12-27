@@ -1,16 +1,16 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=8';
-import { T, dil } from './dil.js?v=8';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=8';
+import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=9';
+import { T, dil } from './dil.js?v=9';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=9';
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=9';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=8';
-import { tahtalar } from './tahta.js?v=8';
-import { cal } from './ses.js?v=8';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=9';
+import { tahtalar } from './tahta.js?v=9';
+import { cal } from './ses.js?v=9';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=8'), oyna: () => import('./sayfa-oyun.js?v=8'), canli: () => import('./sayfa-canli.js?v=8'), bulmaca: () => import('./sayfa-bulmaca.js?v=8'),
-  analiz: () => import('./sayfa-analiz.js?v=8'), kur: () => import('./sayfa-kur.js?v=8'), ogren: () => import('./sayfa-ogren.js?v=8'), defter: () => import('./sayfa-defter.js?v=8'),
+  '': () => import('./sayfa-ana.js?v=9'), oyna: () => import('./sayfa-oyun.js?v=9'), canli: () => import('./sayfa-canli.js?v=9'), bulmaca: () => import('./sayfa-bulmaca.js?v=9'),
+  analiz: () => import('./sayfa-analiz.js?v=9'), kur: () => import('./sayfa-kur.js?v=9'), ogren: () => import('./sayfa-ogren.js?v=9'), defter: () => import('./sayfa-defter.js?v=9'),
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
@@ -18,6 +18,7 @@ const SAYFA = {
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
   oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun'), ipucu: () => LAF().slice(2),
+  kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/salon-simge.svg?v=9' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });
 
