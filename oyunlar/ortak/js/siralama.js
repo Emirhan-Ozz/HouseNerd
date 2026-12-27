@@ -4,8 +4,8 @@
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=17';
-import { gecmis } from './sonuc.js?v=17';
+import { uyeMi, rpc, degisince } from './hesap.js?v=18';
+import { gecmis } from './sonuc.js?v=18';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -30,7 +30,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=17', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=18', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);

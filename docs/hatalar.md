@@ -73,3 +73,9 @@ ChessNerd klasöründe `node test/analiz-olc.js`. Başlangıç kodu `4ded08c`, s
 | **Ortalama** | | **13,85** | **14,05** | **3031,2** | **2992,4** | **133,1** | **33,7** |
 
 İşçi ilk ara sonucu artık derinlik 3'te gönderiyor. Önceden en az 6 gerekiyordu ve zaman eşiği vardı. Böylece ilk öneri daha erken ve daha sığ geliyor. Arama algoritması aynı kaldı. Bütçenin sonuna yakın yeni derinliğe başlanmadığından süreler değişiyor. Tek turdaki küçük derinlik ve toplam süre farkı motorun güçlendiğini göstermez.
+
+## ChessNerd oyun incelemesi (27.12.2026)
+
+- **Hata:** 1440 px civarında (kaydırma çubuklu masaüstü) ChessNerd üst çubuğunun ayar ve dil düğmeleri ekrandan taşıyor, yatay kaydırma çıkıyordu. Ana sayfa ve analiz de aynıydı.
+- **Kanıt:** `test/inceleme-tarayici.js` 1440 px: `scrollWidth` 1449, `clientWidth` 1425.
+- **Düzeltme:** `assets/css/chessnerd.css`, 1300–1520 px arasında menü simgeleri gizli. Test 1300, 1440, 1520 ve 1600 px genişlikleri de deniyor.

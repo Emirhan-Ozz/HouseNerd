@@ -48,9 +48,9 @@ test('Defter, alıştırma, yalnız arşivde kalan oyun ve uzak profil', async t
   assert.ok(await al("!!bul('.oklar .iyi')"));
   await tik('[data-c=cik]');
   assert.equal(await al("bul('#agac .simdi').textContent"), 'g4??');
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 1300, 1440, 1520, 1600]) {
     await komut('Emulation.setDeviceMetricsOverride', { ...ekran, width, deviceScaleFactor: 1, mobile: width <= 768 });
-    assert.ok(await al('document.documentElement.scrollWidth <= innerWidth'));
+    assert.ok(await al('document.documentElement.scrollWidth <= innerWidth'), 'yatay taşma: ' + width);
   }
   await al(`const veri = JSON.parse(localStorage.getItem('chessnerd-1'));
     veri.oyunlar = []; localStorage.setItem('chessnerd-1', JSON.stringify(veri));`);
@@ -72,6 +72,7 @@ test('Defter, alıştırma, yalnız arşivde kalan oyun ve uzak profil', async t
   await olana("!!bul('.rapor')");
   assert.equal(await al("bul('.ra-acilis').textContent"), 'Çoban Matı');
   assert.ok(await al("!!bul('#cubuk.ters') && isler > 0"));
+  assert.match(await al('location.hash'), /ben=b/);
   await yenile();
   await olana("!!bul('.rapor')");
   assert.equal(await al('isler'), 0);

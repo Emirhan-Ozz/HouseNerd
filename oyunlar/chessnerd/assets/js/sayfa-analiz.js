@@ -1,23 +1,23 @@
 // Analiz tahtası: hamle ağacı, motorun önerdiği yollar, bilgisayar incelemesi, hatalarını çözme.
-import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=19';
-import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=19';
-import { Tahta } from './tahta.js?v=19';
-import { D, sakla, oyunBul } from './kayit.js?v=19';
-import { T, figur } from './dil.js?v=19';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=19';
-import { Beyin, kazanma, puanYaz } from './beyin.js?v=19';
-import { acilisAdi, acilisListesi } from './acilislar.js?v=19';
-import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=19';
-import { rakipAdi } from './rakipler.js?v=19';
-import { sonucYazi } from './ekran.js?v=19';
-import { oyunBaslat } from './baslat.js?v=19';
-import { UNLU } from './unlu.js?v=19';
-import { hamleSesi, cal } from './ses.js?v=19';
-import { basar } from './basarim.js?v=19';
-import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=19';
+import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=20';
+import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=20';
+import { Tahta } from './tahta.js?v=20';
+import { D, sakla, oyunBul } from './kayit.js?v=20';
+import { T, figur } from './dil.js?v=20';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=20';
+import { Beyin, kazanma, puanYaz } from './beyin.js?v=20';
+import { acilisAdi, acilisListesi } from './acilislar.js?v=20';
+import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=20';
+import { rakipAdi } from './rakipler.js?v=20';
+import { sonucYazi } from './ekran.js?v=20';
+import { oyunBaslat } from './baslat.js?v=20';
+import { UNLU } from './unlu.js?v=20';
+import { hamleSesi, cal } from './ses.js?v=20';
+import { basar } from './basarim.js?v=20';
+import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=20';
 
-import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=19';
-import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=19';
+import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=20';
+import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=20';
 
 const ISARETLER = [null, ['!', 'dogru', ['İyi hamle', 'Good move']], TUR[3], ['!!', 'dogru', ['Harika hamle', 'Brilliant move']], TUR[4], ['!?', 'dogru', ['İlginç hamle', 'Interesting move']], ['?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
@@ -335,7 +335,8 @@ export default async function (ana, { yol, sorgu, baslik }) {
       d.otomatik = TUR[tur];
       d.kayip = puan;
     }
-    const renk = oyun?.ben;
+    // Arşivde satırı olmayan (sunucudaki) maçta oyuncunun rengi bağlantıdan gelir.
+    const renk = oyun?.ben || (orijinal() && ['w', 'b'].find(r => r === sorgu.get('ben')));
     if (oyun && orijinal() && oyunBul(oyun.id) === oyun) {
       const isabet = rapor.ozet.map(s => s.isabet);
       if (String(oyun.isabet) !== String(isabet)) {

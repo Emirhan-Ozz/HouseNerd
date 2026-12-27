@@ -1,10 +1,10 @@
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=17';
-import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=17';
-import { BASLANGIC, Konum } from './satranc.js?v=19';
-import { acilisAdi } from './acilislar.js?v=19';
-import { RAKIPLER } from './rakipler.js?v=19';
-import { miniTahta } from './tahta.js?v=19';
-import { analizYolu } from './analiz-yolu.js?v=19';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=18';
+import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=18';
+import { BASLANGIC, Konum } from './satranc.js?v=20';
+import { acilisAdi } from './acilislar.js?v=20';
+import { RAKIPLER } from './rakipler.js?v=20';
+import { miniTahta } from './tahta.js?v=20';
+import { analizYolu } from './analiz-yolu.js?v=20';
 
 const OYUN = 'chessnerd', ANAHTAR = OYUN + '-1';
 export const sahipKim = () => uyeMi() ? ben().id : null;
@@ -158,7 +158,7 @@ export function satirIci(k, T, { arkadas = false } = {}) {
   ].filter(Boolean);
   const yol = devam ? (tip === 'canli' ? '#/canli/' + a.id.split('-')[1] : '#/oyna/' + encodeURIComponent(a.id))
     : !sunucu && a.id ? '#/analiz/oyun/' + encodeURIComponent(a.id)
-      : hamleler ? '#/' + analizYolu(a.bas, hamleler, renk) + '&incele=1' : '';
+      : hamleler ? '#/' + analizYolu(a.bas, hamleler, renk) + '&incele=1' + (renk ? '&ben=' + renk : '') : '';
   const adres = yol && new URL('../../', import.meta.url);
   if (adres) adres.hash = yol.slice(1);
   const icerik = `${typeof a.fen === 'string' ? miniTahta(a.fen, { yon: renk || 'w', son: hamleler?.at(-1), tekBasina: !document.querySelector('#semboller #dama') }) : ''}

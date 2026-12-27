@@ -5,7 +5,7 @@ const yaz = ({ mod, puan, ayrinti: a }, { sayi }) => mod === 'bolum'
   ? { deger: `${T('Bölüm', 'Level')} ${sayi(puan)}`, ek: [a.yildiz !== undefined && `${sayi(a.yildiz)} ★`] }
   : { deger: sayi(puan) };
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=17')
-    : await import('../../../ortak/js/siralama.js?v=17');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=18')
+    : await import('../../../ortak/js/siralama.js?v=18');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'candynerd', T, modlar, yaz });
 };
