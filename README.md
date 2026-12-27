@@ -78,6 +78,7 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 | `js/tema.js`, `js/themefx.js`, `css/temalar.css`, `css/scenery.css`, `css/holidays.css` | Tema seçimi, manzaralar, özel günlerde kendiliğinden açılan temalar |
 | `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
+| `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
 | `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
 | `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
@@ -98,6 +99,7 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır. Bu yüzden `ortak/` içe aktarması kendi satırında durur.
 
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
+- `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 

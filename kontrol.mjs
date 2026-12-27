@@ -464,6 +464,8 @@ async function birimTestleri(oyunListesi, env) {
     });
     dosyalar.push(...adlar.filter(a => a.endsWith('.mjs') && !haric.test(a)).sort().map(a => join(dizin, a)));
   }
+  // Depo kökündeki ortak testler yalnızca tam kontrolde.
+  if (oyunListesi.length > 1) dosyalar.push(join('test', 'hesap.mjs'));
   if (!dosyalar.length) return;
   const cocuk = spawn(process.execPath, ['--test', '--test-concurrency=2', '--test-timeout=25000', ...dosyalar], {
     cwd: kok, env, stdio: ['ignore', 'pipe', 'pipe'], signal: sure.signal,

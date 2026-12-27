@@ -10,6 +10,10 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 (SQL dosyaları ve sırası görevler bittikçe buraya eklenir.)
 
+- Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
+
 ## Canlıda denenecekler
 
 (Görevler bittikçe eklenir.)
+
+- Ortak oturum: WordNerd'de gir, aynı tarayıcıda bir oyun aç; iki sitede girili görünmeli, birinde çıkınca öbüründen de çıkmalı. Yayınlanmamış bir Edge Function çağrısının "fonksiyon yok" mu "sunucu yok" mu döndüğüne bak (CORS yüzünden ikincisi olabilir).
