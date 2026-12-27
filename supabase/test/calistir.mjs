@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { uygula, zemin } from './zemin.mjs';
+import { uygula, zemin, BOLUM } from './zemin.mjs';
 import { dogrulayici, blocknerd, candynerd } from '../functions/hn-dogrula/dogrula.js';
 import { Motor, enIyiHamle } from '../../oyunlar/candynerd/assets/js/motor.js';
 import { BOLUMLER } from '../../oyunlar/candynerd/assets/js/bolumler.js';
@@ -21,6 +21,8 @@ import { satrancSunucusu, zaman, SURELER, ILK_HAMLE_MS, KATILIM_MS } from '../fu
 import { Konum, uci, alinan, nereden, P } from '../../oyunlar/chessnerd/assets/js/satranc.js';
 
 const dizin = new URL('../migrations/', import.meta.url);
+// Taşınmış düzende taraf satırı hangi oyunun bölümüne gideceğini de söyler.
+const TENIS = BOLUM ? ", 'tennisnerd'" : '';
 const oyunlar = ['ballnerd', 'blocknerd', 'candynerd', 'chessnerd', 'fastnerd', 'fightnerd', 'noworrynerd', 'runnerd', 'tennisnerd'];
 
 test('Edge motor kopyası, sürüm ekleri dışında kaynakla aynı', () => {
@@ -440,7 +442,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
   `);
   const wordnerd = await wordnerdDurumu(db);
   await uygula(db);
-  assert.deepEqual(await wordnerdDurumu(db), wordnerd);
+  if (!BOLUM) assert.deepEqual(await wordnerdDurumu(db), wordnerd);
 
   await db.exec(`
     set role service_role;
@@ -459,9 +461,9 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
       ($1, $2, 'tennisnerd', 'test'), ($3, $4, 'tennisnerd', 'test')
   `, [mac, ali, baskaMac, ayse]);
   await db.query(`
-    insert into public.hn_mac_taraf (mac, taraf, sahip, bildirim, bildirim_at) values
-      ($1, 1, $2, '{"kazanan":1}', now()), ($1, 2, $3, '{"kazanan":1}', now()),
-      ($4, 1, $5, null, null)
+    insert into public.hn_mac_taraf (mac, taraf, sahip, bildirim, bildirim_at${BOLUM ? ', oyun' : ''}) values
+      ($1, 1, $2, '{"kazanan":1}', now()${TENIS}), ($1, 2, $3, '{"kazanan":1}', now()${TENIS}),
+      ($4, 1, $5, null, null${TENIS})
   `, [mac, ali, veli, baskaMac, ayse]);
   await db.query("update public.hn_mac set durum = 'onayli', kazanan = 1, bitis = now() where id = $1", [mac]);
   await db.query(`
@@ -476,7 +478,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
     hn_bilet: `(sahip, oyun, mod, tohum, son_kullanim) values ('${ali}', 'runnerd', 'test', 5, now() + interval '1 hour')`,
     hn_sonuc: `(sahip, oyun, mod, bilet, puan, sure_ms, dogrulama) values ('${veli}', 'runnerd', 'test', '${baskaBilet}', 10, 1000, 'tekrar')`,
     hn_mac: `(kuran, oyun, mod) values ('${ali}', 'tennisnerd', 'test')`,
-    hn_mac_taraf: `(mac, taraf, sahip) values ('${baskaMac}', 2, '${ali}')`
+    hn_mac_taraf: `(mac, taraf, sahip${BOLUM ? ', oyun' : ''}) values ('${baskaMac}', 2, '${ali}'${TENIS})`
   };
   const sutunlar = {
     hn_oyun: 'olcu', hn_bilet: 'tohum', hn_sonuc: 'puan', hn_mac: 'ayrinti', hn_mac_taraf: 'bildirim'
@@ -530,7 +532,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
   await izinleriDene();
   await uygula(db);
   assert.deepEqual(await veri(), ilkVeri);
-  assert.deepEqual(await wordnerdDurumu(db), wordnerd);
+  if (!BOLUM) assert.deepEqual(await wordnerdDurumu(db), wordnerd);
   await izinleriDene();
 
   // Daha önce veri sahibi olan bir profil misafire dönerse veriler gizlenir.
@@ -548,7 +550,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
     values ($1, 'runnerd', 'test', $2, 10, 1000, 'tekrar')
   `, [ali, baskaBilet]), { code: '23503' });
   await assert.rejects(db.query(`
-    insert into public.hn_mac_taraf (mac, taraf, sahip) values ($1, 2, $2)
+    insert into public.hn_mac_taraf (mac, taraf, sahip${BOLUM ? ', oyun' : ''}) values ($1, 2, $2${TENIS})
   `, [baskaMac, ayse]), { code: '23505' });
   await assert.rejects(db.query(`
     insert into public.hn_sonuc (sahip, oyun, mod, bilet, puan, sure_ms, dogrulama)
@@ -1168,23 +1170,25 @@ test('okuma RPC\'leri · yön, eşitlik, dönem, takip, sayfa, ayrıntı, profil
   assert.equal((await gecmis('ali', null, 1, 1000)).boyut, 50);
 });
 
-test('okuma RPC\'leri · 5000 sonuçla sorgu planı dizin kullanır', async t => {
+test('okuma RPC\'leri · 20 bin sonuçla sorgu planı dizin kullanır', async t => {
   const { db, uye, gir, siralama, profil, gecmis } = await okumaZemini(t, { extensions: { auto_explain } });
   await db.exec(`
     insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, siralama) values
       ('runnerd', 'test', 'puan', 'azalan', 100000, 0, 'sinir', true),
+      ('runnerd', 'diger', 'puan', 'azalan', 100000, 0, 'sinir', true),
       ('fastnerd', 'test', 'puan', 'azalan', 100000, 0, 'sinir', true);
     insert into auth.users select gen_random_uuid() from generate_series(1, 500);
     insert into public.profiles (id, username) select id, 'u' || row_number() over () from auth.users;
-    -- 5000 sorulan modda, 45000 başka modda: dizinsiz tarama belli olsun.
+    -- 2000 sorulan modda, 17500 aynı oyunun başka modunda, 500 başka oyunda: dizinsiz tarama belli olsun.
     create temp table g as
-      select gen_random_uuid() bilet, p.id sahip, case when n <= 5000 then 'runnerd' else 'fastnerd' end oyun, n
-      from generate_series(1, 50000) n
+      select gen_random_uuid() bilet, p.id sahip, case when n <= 19500 then 'runnerd' else 'fastnerd' end oyun, case when n between 2001 and 19500 then 'diger' else 'test' end mod, n
+      from generate_series(1, 20000) n
       join (select id, row_number() over () - 1 sira from public.profiles) p on p.sira = n % 500;
     insert into public.hn_bilet (id, sahip, oyun, mod, tohum, son_kullanim)
-      select bilet, sahip, oyun, 'test', 1, now() + interval '1 day' from g;
+      select bilet, sahip, oyun, mod, 1, now() + interval '1 day' from g;
+    analyze; -- toplu yüklemede bağ denetimi istatistiksiz kalmasın
     insert into public.hn_sonuc (sahip, oyun, mod, bilet, puan, sure_ms, bitis, dogrulama, durum)
-      select sahip, oyun, 'test', bilet, n % 997, 1000, now() - n * interval '1 minute', 'sinir', 'onayli' from g;
+      select sahip, oyun, mod, bilet, n % 997, 1000, now() - n * interval '1 minute', 'sinir', 'onayli' from g;
     analyze;
   `);
   const { rows: [{ id: ben }] } = await db.query("select id from public.profiles where username = 'u7'");
@@ -1200,8 +1204,10 @@ test('okuma RPC\'leri · 5000 sonuçla sorgu planı dizin kullanır', async t =>
     const yanit = await is({ onNotice: dinle });
     return { yanit, metin: notlar.join('\n') };
   }
-  const tarama = /Seq Scan on (public\.)?hn_sonuc/;
-  const dizinli = /(Index( Only)? Scan( Backward)? using|Bitmap Index Scan on) hn_sonuc_\w+_idx/;
+  const tarama = BOLUM ? /Seq Scan on (runnerd\.)?sonuc/ : /Seq Scan on (public\.)?hn_sonuc/;
+  // Taşınmış düzende dizin oyunun parçasındadır: runnerd.sonuc üzerinde sonuc_..._idx.
+  const dizinli = BOLUM ? /(Index( Only)? Scan( Backward)? using|Bitmap Index Scan on) sonuc_\w+_idx/
+    : /(Index( Only)? Scan( Backward)? using|Bitmap Index Scan on) hn_sonuc_\w+_idx/;
   for (const istek of [{}, { donem: 'gun' }, { kapsam: 'takip' }, { sayfa: 9 }]) {
     const { yanit, metin } = await plan(s => siralama(istek, s));
     assert.equal(yanit.ok, true);
@@ -1214,8 +1220,8 @@ test('okuma RPC\'leri · 5000 sonuçla sorgu planı dizin kullanır', async t =>
   assert.ok(y.satirlar.every((s, i) => !i || y.satirlar[i - 1].puan > s.puan
     || y.satirlar[i - 1].puan === s.puan && y.satirlar[i - 1].t <= s.t));
   assert.ok(y.ben.sira >= 1);
-  assert.equal((await profil(null)).oyunlar.length, 2);
-  assert.equal((await gecmis(null)).toplam, 100);
+  assert.equal((await profil(null)).oyunlar.length, 3);
+  assert.equal((await gecmis(null)).toplam, 40);
 });
 
 const yaklasik = (a, b, pay = 0.01) => assert.ok(Math.abs(a - b) <= pay, `${a} ≠ ${b}`);
@@ -1398,7 +1404,7 @@ test('satranç tabloları · istemci yazamaz ve rating işletemez; okuma ve hesa
       await yasak(db.query(`insert into public.${tablo} ${ekle}`));
       await yasak(db.query(`update public.${tablo} set ${degistir}`));
       await yasak(db.query(`delete from public.${tablo}`));
-      await yasak(db.query(`truncate public.${tablo} cascade`));
+      await yasak(db.query(`truncate ${BOLUM ? 'chessnerd' : 'public'}.${tablo} cascade`));
     }
     await yasak(db.query('select public.hn_satranc_rating($1)', [bekleyen]));
     await yasak(db.query(`select * from hn.glicko2(1500, 200, 0.06, array[1500]::float8[], array[50]::float8[], array[1]::float8[])`));

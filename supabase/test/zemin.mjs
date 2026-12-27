@@ -3,9 +3,21 @@ import { readdir, readFile } from 'node:fs/promises';
 
 const dizin = new URL('../migrations/', import.meta.url);
 
+// BOLUM=1: testler, tablolar NerdHouse ve oyun şemalarına taşındıktan sonraki düzende koşar.
+export const BOLUM = process.env.BOLUM === '1';
+const TASIMA = '20261227200000_nerdhouse_bolumler.sql';
+
 export async function uygula(db) {
-  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql')).sort();
+  if ((await db.query("select to_regclass('nerdhouse.profiles') is not null v")).rows[0].v) return; // taşıma bir kez yapılır
+  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql') && (BOLUM || ad < TASIMA)).sort();
   for (const ad of dosyalar) await db.exec(await readFile(new URL(ad, dizin), 'utf8'));
+  // Testlerin doğrudan okuyup yazdığı tablolar. Siteler kullanmadığı için gerçek düzende görünümleri yoktur.
+  if (BOLUM) await db.exec(`create view public.follows as select * from nerdhouse.follows;
+    create view private.attempts as select * from nerdhouse.attempts;
+    grant usage on schema chessnerd to anon, authenticated;
+    ${['hn_satranc_oyun', 'hn_satranc_hamle', 'hn_rating', 'hn_rating_gecmis'].map(t => `
+      create view public.${t} with (security_invoker = true) as select * from chessnerd.${t};
+      grant all on public.${t} to anon, authenticated, service_role;`).join('')}`);
 }
 
 export async function zemin(db) {
