@@ -207,7 +207,18 @@ for (const n of [8, 9]) test(`canlı ${n} Top: iki hesap eş sonuç bildirir ve 
   await vur(a, ilk);
   await aktar(a, b);
   await b.olana(`D.canli.testmasa.m.n === 1`);
-  if (n === 8) { await vur(a, []); await aktar(a, b); }
+  if (n === 8) {
+    // Konuk maçtan ayrılıp aynı odaya döndüğünde yarım maç geçmişe yazılmaz.
+    await git(b, '');
+    await b.olana(`document.documentElement.dataset.sayfa === 'ana'`);
+    assert.deepEqual(await liste(b), []);
+    await git(b, 'canli/testmasa');
+    await b.olana(`cikan.some(m => m.payload.payload.t === 'merhaba')`);
+    await aktar(b, a);
+    await aktar(a, b);
+    await vur(a, []);
+    await aktar(a, b);
+  }
   const son = n === 8 ? [temas(9), ...cep(8)] : [temas(1), ...cep(2, 1, 9)];
   await vur(b, son);
   if (n === 8) await aktar(b, a);

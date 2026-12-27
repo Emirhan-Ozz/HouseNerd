@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BallNerd maç kaydı yeniden denetimi (27.12.2026)** Bekçinin kaydettiği `07a8849` sürümü altı maç biçimini kapsıyor. Canlı 8 Top testine yarım maçtan ayrılma ve aynı odaya dönme eklendi. Yerel Chrome ve sahte Supabase ile maç testleri 7/7 geçti. Gerçek fizik olaylarıyla vuruş, faul ve top sırası eşleşti. Yarım maç geçmişe erken yazılmadı, biten maç yenilemede çoğalmadı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 sayfa açılışında 0 sorun (10,4 sn).
+
+**Kontrol ve dikkat** Yerel PGlite ile `node supabase/test/calistir.mjs` 24/24 geçti (84 sn). Tam `node kontrol.mjs` 145,4 saniyede 7 sorunla döndü. Portal ve BallNerd’in telefon/masaüstü CDP komutları zaman aşımına uğradı. Depo geneli motor/SQL grubu ve `test/hesap-ekran.mjs` 145 saniyelik sınırda kesildi. Bekçi tam depo kontrolünü yeniden deneyebilir. Canlı SQL yayın adımı `docs/emirhan.md` adım 15.
+
 **BallNerd maç geçmişi (27.12.2026)** Sürüm 14. Bilgisayara karşı, aynı ekranda ve canlı 8 Top/9 Top maçları bitişte ortak IndexedDB geçmişine yazılıyor. Geçmişte kazanan, bitiş nedeni, süre ve iki tarafın vuruş, faul, cebe giren ve kurala göre sayılan topları görülüyor. Yarım yerel maçın kimliği ve başlangıcı saklanıyor. Canlı maçta iki üyenin eş bildirimi `iki_taraf` olarak onaylanıyor. Yerel kayıt bağlantıdan bağımsız çalışıyor. Eksik eski kayıtta önceden sokulan topların sırası bilinmiyor ve süre, devam anından itibaren gösteriliyor.
 
 **Kontrol ve dikkat** `node --test oyunlar/ballnerd/test/mac-tarayici.js` 7/7. Altı maç biçimi, fizik motorundan gelen gerçek olaylarla kayıt karşılaştırması, yarım maçtan dönüş, yenilemede tek kayıt ve kaybolan son vuruş deneniyor. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 sayfa açılışıyla 0 sorun. `node supabase/test/calistir.mjs` 24/24, iki canlı modda eş bildirimlerin onayı ve yeniden bildirimin tek sonuç üretmesi dahil. Tam `node kontrol.mjs` iki koşuda 145 saniye sınırında kesildi. Ortak hesap/bulut ve toplu motor/SQL grupları tamamlanamadı. İkinci koşuda FastNerd telefon ana sayfası da süre aşımına uğradı. Canlı SQL uygulanması `docs/emirhan.md` adım 15. Commit, push ve görevi işaretleme bekçide.
