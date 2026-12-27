@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=12';
 import { T, dil } from './dil.js?v=12';
 import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=12';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=18';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=19';
 import { sembolSvg, seker } from './sekerler.js?v=12';
 import { cal } from './ses.js?v=12';
 

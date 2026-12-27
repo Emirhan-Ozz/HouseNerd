@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { uygula, zemin } from './zemin.mjs';
 import { dogrulayici, blocknerd } from '../functions/hn-dogrula/dogrula.js';
 import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
 import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
@@ -134,52 +135,6 @@ test('hn-dogrula · 20 bitmiş BlockNerd oyunu, kurcalama ve servis yetkisi', as
     assert.deepEqual(veri, { puan: oyun.puan, durum, ayrinti: i < 20 ? oyun.beklenen : {} });
   }
 });
-
-async function uygula(db) {
-  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql')).sort();
-  for (const ad of dosyalar) await db.exec(await readFile(new URL(ad, dizin), 'utf8'));
-}
-
-async function zemin(db) {
-  await db.exec(`
-    create role anon;
-    create role authenticated;
-    create role service_role bypassrls;
-    create schema auth;
-    create table auth.users(id uuid primary key);
-    create function auth.uid() returns uuid language sql stable set search_path = ''
-      as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-    grant usage on schema auth to anon, authenticated;
-    create table public.profiles(
-      id uuid primary key references auth.users on delete cascade, username text unique,
-      role text not null default 'user', is_demo boolean default false, avatar jsonb);
-    create table public.follows(
-      follower uuid references public.profiles on delete cascade,
-      followee uuid references public.profiles on delete cascade,
-      created_at timestamptz default now(), primary key(follower, followee));
-    grant select on public.profiles, public.follows to anon, authenticated;
-    -- WordNerd'deki sayacın aynısı: hız sınırları gerçekten denensin.
-    create schema private;
-    create table private.attempts(kind text, key text, at timestamptz not null default now());
-    create function public.take_attempt(kind text, key text, max_count integer, window_seconds integer)
-      returns boolean language plpgsql security definer set search_path = '' as $$
-      begin
-        delete from private.attempts a where a.at < now() - interval '1 day';
-        if (select count(*) from private.attempts a
-            where a.kind = take_attempt.kind and a.key = take_attempt.key
-              and a.at > now() - make_interval(secs => window_seconds)) >= max_count then
-          return false;
-        end if;
-        insert into private.attempts (kind, key) values (take_attempt.kind, take_attempt.key);
-        return true;
-      end $$;
-    revoke execute on function public.take_attempt(text,text,integer,integer) from public;
-    grant execute on function public.take_attempt(text,text,integer,integer) to service_role;
-    -- Supabase varsayılanları gibi geniş başla. Migration'ın geri aldığını da sına.
-    alter default privileges in schema public grant all on tables to anon, authenticated;
-    alter default privileges in schema public grant execute on functions to anon, authenticated;
-  `);
-}
 
 test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t => {
   const db = new PGlite();
@@ -1456,7 +1411,7 @@ test('hn-satranc · tam bir puanlı oyun: açma, katılma, 33 hamle, mat ve rati
   // Rakip güncel durumu ister; biten oyunda ikinci kez rating işlenmez.
   const gor = await z.yap('veli', { is: 'sure', oyun: id });
   assert.deepEqual(gor.oyun.hamleler, OPERA);
-  assert.equal(gor.rating, undefined);
+  assert.deepEqual(gor.rating, son.rating); // öteki oyuncu da değişimi görür
   assert.equal((await z.yap('veli', { is: 'hamle', oyun: id, no: 34, uci: 'e8d8' })).error, 'err_bitti');
   assert.equal((await z.yap('veli', { is: 'terk', oyun: id })).error, 'err_bitti');
   assert.equal(await z.ratingler(id), 2);
@@ -1673,4 +1628,35 @@ test('hn-satranc · pat, üç tekrar, 50 hamle, yetersiz taş ve terfiyi sunucu 
   await z.oyna(id, ['h7h8'], 8);
   assert.equal((await z.hamleler(id)).at(-1).uci, 'h7h8q');
   assert.equal((await z.yap('ali', { is: 'hamle', oyun: id, no: 9, uci: 'h7h8' })).tekrar, true);
+});
+
+test('rating sıralaması ve seyri · sıra, takip, misafir ve yanıt biçimi', async t => {
+  const { db, uye, gir, tek, sahip, oyun, isle } = await satrancZemini(t);
+  const ali = await uye('ali'), veli = await uye('veli'), ayse = await uye('ayse'), konuk = await uye('konuk', 'guest');
+  await isle(await oyun(ali, veli, { once: 60 }));
+  await isle(await oyun(ali, ayse));
+  await sahip();
+  await uygula(db);
+  const sirala = (tur = 'blitz', kapsam = 'herkes') => tek('select public.hn_rating_siralama($1, $2) r', [tur, kapsam]);
+  const seyir = ad => tek('select public.hn_rating_seyri($1) r', [ad]);
+
+  await gir(null);
+  let r = await sirala();
+  assert.deepEqual([r.ok, r.toplam, r.ben], [true, 3, null]);
+  assert.equal(r.satirlar[0].ad, 'ali');
+  assert.deepEqual([r.satirlar[0].ayrinti.oyun, r.satirlar[0].ayrinti.sapma > 110, Number.isInteger(r.satirlar[0].puan)], [2, true, true]);
+  assert.equal((await sirala('bullet')).toplam, 0);
+  assert.equal((await sirala('atom')).error, 'err_bad_request');
+  await assert.rejects(sirala('blitz', 'takip'), { code: '42501' });
+  const s = await seyir('ALI');
+  assert.equal(s.turler.blitz.length, 2);
+  assert.ok(s.turler.blitz[0][0] < s.turler.blitz[1][0] && s.turler.blitz[0][1] < s.turler.blitz[1][1]);
+  assert.equal((await seyir('konuk')).error, 'err_yok');
+  assert.equal((await seyir(null)).error, 'err_yok');
+
+  await gir(veli);
+  r = await sirala('blitz', 'takip');
+  assert.deepEqual([r.toplam, r.ben.ad], [1, 'veli']);
+  await gir(konuk);
+  await assert.rejects(sirala('blitz', 'takip'), { code: '42501' });
 });

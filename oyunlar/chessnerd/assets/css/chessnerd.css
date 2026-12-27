@@ -1,6 +1,6 @@
 /* ChessNerd'e özgü görünüm. Ortak tema renkleri klasik satranç paletleriyle genişletilir. */
 :root { --font: Rubik, ui-rounded, "Segoe UI", system-ui, sans-serif; --acik: #f0ead6; --koyu: #7fae6a; --son: 255, 214, 64; --bas: 700; }
-:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=20"); }
+:root { --klasik-desen: url("../../chessnerd/assets/img/tas-deseni.svg?v=21"); }
 [data-theme="salon"] {
   --bg-top: #eee4d0; --bg: #e9dfca; --bg-bottom: #dbccb1;
   --surface: #fffdf6; --surface-2: #f3ebdb; --text: #232d27; --muted: #4e5750; --border: #cfbea0;
@@ -11,7 +11,7 @@
 }
 [data-theme="salon"].kendi .theme-fx {
   display: block;
-  background: url("../img/salon.svg?v=20") center / cover no-repeat;
+  background: url("../img/salon.svg?v=21") center / cover no-repeat;
 }
 [data-theme="salon"] :is(.kahraman-yazi, .vitrin-alt) {
   background: var(--surface);
@@ -205,6 +205,11 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 .teklif { grid-template-columns: 1fr auto auto; align-items: center; margin-bottom: 10px; }
 .tepkiler { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; } .tepkiler .chip { background: var(--surface); min-height: 36px; border-radius: 99px; } .tepkiler .chip:hover { color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .canli-durum { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .9rem; font-weight: 600; } .canli-durum .nokta { width: 10px; height: 10px; border-radius: 50%; background: #e0a020; } .canli-durum.iyi .nokta { background: #3fbf5f; box-shadow: 0 0 0 4px rgba(63, 191, 95, .25); } .canli-durum.yok .nokta { background: #d5303e; }
+.puanli-kutu { display: grid; gap: 6px; justify-items: center; } .puanli-kutu p { margin: 0; }
+.puanli-sec { display: inline-flex; gap: 4px; padding: 4px; border-radius: 15px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .puanli-sec button { min-width: 104px; min-height: 36px; border: 0; border-radius: 11px; background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; } .puanli-sec [aria-checked="true"] { background: var(--accent); color: var(--on-accent); } .puanli-sec button:disabled { color: var(--muted); cursor: default; }
+.konuk-kutu:empty { display: none; } .teklif.konuk { grid-template-columns: 1fr auto; text-align: left; margin: 0; }
+.davet-kimler { display: grid; gap: 6px; width: 100%; max-width: 320px; margin: 0; padding: 0; list-style: none; } .davet-kimler li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 13px; border-radius: 13px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); overflow-wrap: anywhere; } .davet-dugme { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+.puanli-etiket { margin: 0; text-align: center; font-weight: 800; color: var(--accent-ink); } .ilk-sure { margin: 0; text-align: center; font-weight: 700; } .hakem-sorun { margin: 0; text-align: center; font-weight: 700; color: var(--accent-ink); } .puan-degisim { font-weight: 800; font-size: 1.1rem; } .puan-degisim:empty { display: none; }
 .noktalar i { animation: sah .6s infinite alternate; font-style: normal; } .noktalar i:nth-child(2) { animation-delay: .2s; } .noktalar i:nth-child(3) { animation-delay: .4s; }
 .bag-satir { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; } .bag-satir input { flex: 1 1 240px; max-width: 400px; text-align: center; } .ikili-nerdy { display: flex; gap: 6px; } .ikili-nerdy .nerdy { width: 104px; } .ikili-nerdy .nerdy + .nerdy { transform: scaleX(-1); }
 
@@ -374,15 +379,17 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
    Manzaranın önünde, yazının ve tahtanın arkasında durur. Durağandır; yalnızca seçili temanın SVG'si iner. */
 .satranc-manzara { position: fixed; left: 0; right: 0; bottom: 0; height: min(42vh, 420px); z-index: -1; pointer-events: none; background: none 0 0 / 100% 100% no-repeat; }
 @media (max-width: 760px) { .satranc-manzara { bottom: calc(44px + env(safe-area-inset-bottom)); } } /* alt gezinti çubuğu taşları örtmesin */
-[data-theme="aqua"] .satranc-manzara { background-image: url("../img/manzara/aqua.svg?v=20"); }
-[data-theme="neon"] .satranc-manzara { background-image: url("../img/manzara/neon.svg?v=20"); }
-[data-theme="granite"] .satranc-manzara { background-image: url("../img/manzara/granite.svg?v=20"); }
-[data-theme="chill"] .satranc-manzara { background-image: url("../img/manzara/chill.svg?v=20"); }
-[data-theme="ruby"] .satranc-manzara { background-image: url("../img/manzara/ruby.svg?v=20"); }
-[data-theme="forest"] .satranc-manzara { background-image: url("../img/manzara/forest.svg?v=20"); }
-[data-theme="retro"] .satranc-manzara { background-image: url("../img/manzara/retro.svg?v=20"); }
-[data-theme="gold"] .satranc-manzara { background-image: url("../img/manzara/gold.svg?v=20"); }
-[data-theme="stardust"] .satranc-manzara { background-image: url("../img/manzara/stardust.svg?v=20"); }
-[data-theme="ekim29"] .satranc-manzara { background-image: url("../img/manzara/ekim29.svg?v=20"); }
-[data-theme="nisan23"] .satranc-manzara { background-image: url("../img/manzara/nisan23.svg?v=20"); }
-[data-theme="xmas"] .satranc-manzara { background-image: url("../img/manzara/xmas.svg?v=20"); }
+[data-theme="aqua"] .satranc-manzara { background-image: url("../img/manzara/aqua.svg?v=21"); }
+[data-theme="neon"] .satranc-manzara { background-image: url("../img/manzara/neon.svg?v=21"); }
+[data-theme="granite"] .satranc-manzara { background-image: url("../img/manzara/granite.svg?v=21"); }
+[data-theme="chill"] .satranc-manzara { background-image: url("../img/manzara/chill.svg?v=21"); }
+[data-theme="ruby"] .satranc-manzara { background-image: url("../img/manzara/ruby.svg?v=21"); }
+[data-theme="forest"] .satranc-manzara { background-image: url("../img/manzara/forest.svg?v=21"); }
+[data-theme="retro"] .satranc-manzara { background-image: url("../img/manzara/retro.svg?v=21"); }
+[data-theme="gold"] .satranc-manzara { background-image: url("../img/manzara/gold.svg?v=21"); }
+[data-theme="stardust"] .satranc-manzara { background-image: url("../img/manzara/stardust.svg?v=21"); }
+[data-theme="ekim29"] .satranc-manzara { background-image: url("../img/manzara/ekim29.svg?v=21"); }
+[data-theme="nisan23"] .satranc-manzara { background-image: url("../img/manzara/nisan23.svg?v=21"); }
+[data-theme="xmas"] .satranc-manzara { background-image: url("../img/manzara/xmas.svg?v=21"); }
+.hn-rating { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; } .hn-rating li { display: grid; gap: 4px; align-content: start; min-width: 0; padding: 11px 13px; border-radius: 14px; background: var(--surface-2); } .hn-rating h3 { margin: 0; font-size: .85rem; color: var(--muted); } .hn-rating strong { font-size: 1.55rem; line-height: 1.1; } .hn-rating small { color: var(--muted); }
+.hn-rating svg { width: 100%; height: 56px; cursor: crosshair; touch-action: pan-y; } .hn-rating polyline { fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } .hn-rating .iz { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; } .hn-rating-aralik { display: grid; font-size: .75rem; color: var(--muted); } .hn-rating output { min-height: 1.3em; color: var(--text); font-weight: 700; } .hn-profil .hn-rating-not { font-size: .8rem; color: var(--muted); margin-top: 7px; }

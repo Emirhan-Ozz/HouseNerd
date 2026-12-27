@@ -19,6 +19,7 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 9. `supabase/migrations/20261227040700_hn_satranc.sql` dosyasını uygula. Puanlı satranç tablolarını (`hn_satranc_oyun`, `hn_satranc_hamle`, `hn_rating`, `hn_rating_gecmis`), Glicko-2 hesabını, yalnız `service_role` çağırabilen `hn_satranc_rating` ile herkese açık `hn_rating_oku` işlevlerini ekler. `hn-satranc` fonksiyonu yayınlanana kadar puanlı oyun oynanamaz.
 10. `supabase/migrations/20261227040800_hn_satranc_yaz.sql` dosyasını uygula (9. adımdan sonra). `hn_satranc_oyun` tablosuna `surum` sütununu ve yalnız `service_role` çağırabilen `hn_satranc_oku`, `hn_satranc_ac`, `hn_satranc_yaz`, `hn_satranc_bekleyen` işlevlerini ekler.
 11. HouseNerd kökünde `node supabase/motor-kopyala.mjs --kontrol` ve `node supabase/test/calistir.mjs` çalıştır. Ardından `supabase functions deploy hn-satranc --project-ref <WordNerd-proje-ref> --no-verify-jwt` ile puanlı satranç fonksiyonunu yayınla. Fonksiyon oturumu Supabase Auth'a kendisi doğrulatır ve Edge ortamındaki `SUPABASE_URL` ile `SUPABASE_SERVICE_ROLE_KEY` değerlerini kullanır; elle anahtar eklenmez. `_shared/istek.js` artık `hn-dogrula` ile ortaktır: `hn-dogrula` daha önce yayınlandıysa onu da yeniden yayınlamak gerekmez, davranışı aynıdır.
+12. `supabase/migrations/20261227040900_hn_rating_siralama.sql` dosyasını uygula. Rating sıralaması (`hn_rating_siralama`) ve profildeki rating grafiği (`hn_rating_seyri`) işlevlerini ekler. Uygulanmadan sıralama "henüz açılmadı" der. `hn-satranc` daha önce yayınlandıysa 11. adımdaki komutla yeniden yayınla (yanıta `ilk_ms` eklendi ve biten oyunda rating iki oyuncuya da dönüyor).
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
@@ -30,4 +31,4 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 - Ortak oturum: WordNerd'de gir, aynı tarayıcıda bir oyun aç; iki sitede girili görünmeli, birinde çıkınca öbüründen de çıkmalı. Yayınlanmamış bir Edge Function çağrısının "fonksiyon yok" mu "sunucu yok" mu döndüğüne bak (CORS yüzünden ikincisi olabilir).
 
-- Puanlı satranç (ChessNerd'de "Puanlı" seçeneği eklendikten sonra): iki üye hesapla iki tarayıcıda 1+0 oyna. Mat, süre bitmesi ve terk sonrası iki rating de değişmeli. İlk hamleden önce ayrılınca rating değişmemeli. Fonksiyon günlüğünde hata olmamalı.
+- Puanlı satranç ("Arkadaşınla oyna" sayfasında "Puanlı" seçilir): iki üye hesapla iki tarayıcıda 1+0 oyna. Mat, süre bitmesi ve terk sonrası iki rating de değişmeli. İlk hamleden önce ayrılınca rating değişmemeli. Fonksiyon günlüğünde hata olmamalı.

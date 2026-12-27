@@ -126,7 +126,8 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve yedi taş takımı: `taslar.js` içinde canlı, klasik, harf; `taslar-ek.js` içinde turnuva, cam, ahşap oyma, piksel (hepsi burada çizildi; `test/icerik.mjs` eksiksizliği ve tahtalarda seçilmeyi denetler) |
 | `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
-| `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır, veritabanına yazmaz |
+| `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır; puansız oyunda hamleler veritabanına yazılmaz |
+| `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Uçtan uca denemesi `test/puanli.mjs` |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
 | `sayfa-analiz.js`, `sayfa-kur.js`, `sayfa-ogren.js`, `sayfa-defter.js` | Oyun incelemesi, konum kurma, dersler, kayıtlı oyunlar |
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |
