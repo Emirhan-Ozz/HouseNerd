@@ -1,5 +1,5 @@
 // Masanın 3D çizeri. Dünya: X uzunluk, Z en, Y yukarı; masanın ortası (0,0,0), çuha y=0.
-import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=14'; import { GOLGE } from './golge.js?v=14'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=14'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=14';
+import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=15'; import { GOLGE } from './golge.js?v=15'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=15'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=15';
 export const dx = x => x - UZ / 2, dz = y => y - EN / 2, LAMY = 1.04, RAY = .19;
 const tuvalYap = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return [c, c.getContext('2d')]; };
 

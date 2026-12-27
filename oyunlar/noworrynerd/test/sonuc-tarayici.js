@@ -53,7 +53,7 @@ describe('NoWorryNerd sonuçları', () => {
     await s.al(`location.hash = '#/siralama'`);
     await s.olana(`!!document.querySelector('.srl-yerel-l')`);
     assert.match(await s.al(`document.querySelector('.srl-yerel-l').textContent`), /kaplumbağa.*[0-9] puan/s);
-    await s.al(`(() => { const m = document.querySelector('[data-mod]'); m.value = 'zar'; m.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await s.al(`document.querySelector('.srl-izgara [data-v="zar"]').click()`);
     await s.olana(`/galibiyet · [0-9]+ mağlubiyet/.test(document.querySelector('.srl-yerel').textContent)`);
   });
 

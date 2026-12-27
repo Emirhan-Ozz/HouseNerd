@@ -1,5 +1,5 @@
 // Bütün sesler tarayıcıda üretilir: efektler, motor uğultusu ve her dünyanın kendi müziği. Dosya indirilmez.
-import { D } from './kayit.js?v=11'; import { rastgele, tohumla } from './motor.js?v=11';
+import { D } from './kayit.js?v=12'; import { rastgele, tohumla } from './motor.js?v=12';
 let ac = null, ana = null, hisi = null, muz = null, mak = null, cikis = null; const son = {};
 export function sesHazirla() {
   if (!ac) {

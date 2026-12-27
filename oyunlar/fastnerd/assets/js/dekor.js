@@ -1,6 +1,6 @@
 // Yol kenarındaki her şeyin örgüsü: evler, ağaçlar, tabelalar, kemerler ve her dünyanın kendine özgü yapıları. Yerleri dunyalar.js söyler.
-import { M, V } from './gl.js?v=11'; import { at } from './atlas.js?v=11';
-import { MAT, BOYA, CAM, METAL, PARLAK, FAR, STOP, ISIL, PENC, YAPRAK, BAYRAK, RMAT, ATL, ATLI, KAR, KRIS, YANSON, KUMAS, RITIM } from './kasa.js?v=11';
+import { M, V } from './gl.js?v=12'; import { at } from './atlas.js?v=12';
+import { MAT, BOYA, CAM, METAL, PARLAK, FAR, STOP, ISIL, PENC, YAPRAK, BAYRAK, RMAT, ATL, ATLI, KAR, KRIS, YANSON, KUMAS, RITIM } from './kasa.js?v=12';
 const B = '#ffffff', PI = Math.PI, sin = Math.sin, cos = Math.cos;
 const hs = (a, b = 0) => { const v = sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 /** Girintili çıkıntılı küre: kaya, kar yığını, bulut */

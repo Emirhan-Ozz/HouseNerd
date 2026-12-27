@@ -1,6 +1,6 @@
 // Açılış adları. Konuma göre aranır; hamle sırası farklı olsa da aynı konuma gelen oyun aynı adı alır.
 // Satır: Türkçe ad | İngilizce ad | hamleler. * ile başlayanlar rakibin açılış kitabıdır (yalnızca sağlam ana yollar).
-import { Konum } from './satranc.js?v=24';
+import { Konum } from './satranc.js?v=25';
 
 const METIN = `
 Şah Piyonu Açılışı|King's Pawn Opening|e4

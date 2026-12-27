@@ -1,5 +1,5 @@
 // Ana sayfa: menü bir kortun kuş bakışı çizimidir. File sporu değiştirir, kendi yarın oynatır.
-import { odaAc, vitrin, tema } from './oda.js?v=12'; import { D, sakla, bugun, turSira, turYildiz } from './kayit.js?v=12'; import { T } from './dil.js?v=12'; import { $, simge, yuzSvg, esc } from './parca.js?v=12'; import { DUNYA } from './dunya-ad.js?v=12'; import { RAKIP } from './rakipler.js?v=12'; import { rakipGiyim } from './esya.js?v=12'; import { ses, muzik, sesHazirla } from './ses.js?v=12'; import { gunSpor } from './dril.js?v=12';
+import { odaAc, vitrin, tema } from './oda.js?v=13'; import { D, sakla, bugun, turSira, turYildiz } from './kayit.js?v=13'; import { T } from './dil.js?v=13'; import { $, simge, yuzSvg, esc } from './parca.js?v=13'; import { DUNYA } from './dunya-ad.js?v=13'; import { RAKIP } from './rakipler.js?v=13'; import { rakipGiyim } from './esya.js?v=13'; import { ses, muzik, sesHazirla } from './ses.js?v=13'; import { gunSpor } from './dril.js?v=13';
 export default async function (ana, { git, baslik }) {
   baslik(''); const ciz = () => {
     const o = D.spor, tn = o === 'tenis', i = turSira(o, RAKIP), r = RAKIP[Math.min(i, 13)], g = D.gun[bugun()], K = DUNYA[tema()]; ana.innerHTML = `<div class="ana-duz"><h1 class="dev"><span>Tennis</span><i>Nerd</i></h1>

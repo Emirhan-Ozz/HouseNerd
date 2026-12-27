@@ -1,14 +1,14 @@
 // Ana sayfa: kendi kendine oynayan ünlü oyun, rakipler, süre seçimi, günün bulmacası.
-import { tasSvg } from './taslar.js?v=24';
-import { D, gunNo, gunlukSeri } from './kayit.js?v=24';
-import { T, figur } from './dil.js?v=24';
-import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=24';
-import { Tahta, miniTahta } from './tahta.js?v=24';
-import { Konum, uci } from './satranc.js?v=24';
-import { rakipAdi } from './rakipler.js?v=24';
-import { seciciHtml, seciciBagla } from './secici.js?v=24';
-import { UNLU } from './unlu.js?v=24';
-import { gunluk } from './gunluk.js?v=24';
+import { tasSvg } from './taslar.js?v=25';
+import { D, gunNo, gunlukSeri } from './kayit.js?v=25';
+import { T, figur } from './dil.js?v=25';
+import { $, esc, simge, bekle, sakin, tarih } from './parca.js?v=25';
+import { Tahta, miniTahta } from './tahta.js?v=25';
+import { Konum, uci } from './satranc.js?v=25';
+import { rakipAdi } from './rakipler.js?v=25';
+import { seciciHtml, seciciBagla } from './secici.js?v=25';
+import { UNLU } from './unlu.js?v=25';
+import { gunluk } from './gunluk.js?v=25';
 
 export default function (ana) {
   const no = gunNo(), b = gunluk(no), g = D.gunluk[no], seri = gunlukSeri(), suren = D.oyunlar.find(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length);

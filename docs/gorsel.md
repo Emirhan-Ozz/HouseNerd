@@ -54,7 +54,7 @@ Bu iş görsel dalda yapılır, bekçinin listesinde değildir. İkisi aynı CSS
 
 **Bitti sayılması için:** 320, 390, 768, 1024, 1280, 1440 ve 1920 pikselde taşma ve üst üste binme yok, 20 harfli kullanıcı adıyla da. Dokunma alanı en az 44 piksel, yazı karşıtlığı en az 4,5. Bütün temalarda ve bayram kıyafetlerinde bakılır, önce/sonra görüntüsü alınır, `kontrol.mjs` 0 sorun.
 
-**Durum (27.12.2026):** On menü görsel dalda bitti, **yayınlanmadı**; Deniz görüntüleri onaylayınca `main`e gider.
+**Durum (27.12.2026):** On menü bitti ve aynı gün yayınlandı.
 - Her oyunun menüsü kendi `assets/css/menu.css` dosyasındadır; portalınki `web/assets/css/apartman.css` sonundadır. Düğmelerin ortak ölçüsü (en az 44 piksel) `ortak/css/ekosistem.css` içindedir.
 - Tema, göz ve dil Ayarlar'a taşındı: `eko.gorunum(sinif, dil)`. Göz düğmesi pencereyi kapatır, geri dönüş düğmeleri sayfanın köşesinde kalır (`.ek-yalniz`).
 - Ölçüldü: 14 genişlik (320–1920), kısa ve 20 harfli ad, 14 tema; taşma, çakışma ya da küçük düğme yok. Küçük yazıların karşıtlığı en az 4,5; büyük logolarda 3 ya da koyu çerçeve.

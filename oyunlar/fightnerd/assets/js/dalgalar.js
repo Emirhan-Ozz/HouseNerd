@@ -1,5 +1,5 @@
 // Dalgaların planı. İlk 70 dalganın her biri kütükten yeni bir düşman getirir; her beşinci dalga patrondur. 70'ten sonra "ikinci baskı" başlar: aynı dünyalar, karışık ve daha sert ekipler.
-import { TEMALAR, DUSMAN, KUTUK, HUYLAR } from './dusmanlar.js?v=12';
+import { TEMALAR, DUSMAN, KUTUK, HUYLAR } from './dusmanlar.js?v=13';
 export const rastgele = t => () => { t |= 0; t = t + 0x6D2B79F5 | 0; let s = Math.imul(t ^ t >>> 15, 1 | t); s = s + Math.imul(s ^ s >>> 7, 61 | s) ^ s; return ((s ^ s >>> 14) >>> 0) / 4294967296; };
 const sec = (l, r) => l[Math.floor(r() * l.length)];
 /** Dalganın sayıları: can ve hasar çarpanı. Oyuncu güçlendikçe can ondan biraz hızlı büyür */

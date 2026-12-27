@@ -1,9 +1,9 @@
 // TennisNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D kort hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=12'; import { T, dil } from './dil.js?v=12'; import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala, azHareket, para } from './parca.js?v=12';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=22';
-import { ses, muzik } from './ses.js?v=12'; import { oda, ayarKur, kaliteKur, tema, odaAc } from './oda.js?v=12';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=13'; import { T, dil } from './dil.js?v=13'; import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala, azHareket, para } from './parca.js?v=13';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=23';
+import { ses, muzik } from './ses.js?v=13'; import { oda, ayarKur, kaliteKur, tema, odaAc } from './oda.js?v=13';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), tur: () => import('./sayfa-tur.js?v=12'), mac: () => import('./sayfa-mac.js?v=12'), kupa: () => import('./sayfa-kupa.js?v=12'), antrenman: () => import('./sayfa-antrenman.js?v=12'), gun: () => import('./sayfa-gun.js?v=12'), dolap: () => import('./sayfa-dolap.js?v=12'), karne: () => import('./sayfa-karne.js?v=12'), iki: () => import('./sayfa-iki.js?v=12'), canli: () => import('./sayfa-canli.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=13'), tur: () => import('./sayfa-tur.js?v=13'), mac: () => import('./sayfa-mac.js?v=13'), kupa: () => import('./sayfa-kupa.js?v=13'), antrenman: () => import('./sayfa-antrenman.js?v=13'), gun: () => import('./sayfa-gun.js?v=13'), dolap: () => import('./sayfa-dolap.js?v=13'), karne: () => import('./sayfa-karne.js?v=13'), iki: () => import('./sayfa-iki.js?v=13'), canli: () => import('./sayfa-canli.js?v=13'), siralama: () => import('./sayfa-siralama.js?v=13'), profil: () => import('./sayfa-siralama.js?v=13') };
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 // Ortak paket. Temalar burada renk değil, kortun kendisidir: tema değişince 3D arena değişir
 export const eko = ekosistem({ oyun: 'tennisnerd', ad: 'TennisNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec, sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF() });

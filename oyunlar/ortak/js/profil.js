@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=22';
-import { gecmis } from './sonuc.js?v=22';
-import { OYUNLAR } from './arkadas.js?v=22';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=23';
+import { gecmis } from './sonuc.js?v=23';
+import { OYUNLAR } from './arkadas.js?v=23';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=22', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=23', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -65,7 +65,8 @@ const liste = (satirlar, satir, bos) => satirlar.length
   ? `<ol class="hn-profil-liste">${satirlar.map(satir).join('')}</ol>` : `<p>${bos}</p>`;
 
 // ek(alan, { ad, T, gecerli }): oyunun profile eklediği bölüm (ChessNerd'de rating). Sunucu profili gelince çağrılır.
-export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek }) {
+// enIyi: her modun en iyi sonucu ayrı bölümde, hiç oynanmamışlar da. { baglanti(mod) → adres, kayit?() → { mod: puan } (bu oyuncunun eski rekorları) }
+export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi }) {
   stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
@@ -77,7 +78,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
   kutu.className = 'hn-profil';
   kutu.innerHTML = `<header class="hn-profil-kim"><span class="hn-profil-yuz" aria-hidden="true"></span><div><h1></h1><p data-takip></p></div></header>
     <div data-hesap-eylem></div><p role="status" data-profil-durum></p>
-    <section data-ek></section><section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
+    <section data-ek></section><section data-eniyi></section><section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
     <section data-gecmis></section><section data-yerel></section>
     <nav aria-label="${T('Diğer oyunlar', 'Other games')}" data-oyunlar></nav>`;
   ic.replaceChildren(kutu);
@@ -95,6 +96,30 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
       ${yerelAdet < y.length ? `<button type="button" data-yerel-daha>${T('Daha fazla', 'Show more')}</button>` : ''}` : '';
   };
 
+  let sunucuOzet = null;
+  function enIyiCiz() {
+    if (!enIyi) return;
+    const alan = bul('[data-eniyi]');
+    if (!sunucuOzet && !(kendi && hazir)) { alan.replaceChildren(); return; }
+    const kayit = kendi ? enIyi.kayit?.() || {} : {};
+    const satirlar = modlar.map(m => {
+      const yon = m.yon === 'artan' ? 1 : -1, sunucu = sunucuOzet?.find(s => s.mod === m.id);
+      const adaylar = kendi ? yerelListe.filter(k => k.mod === m.id && Number.isFinite(k.puan)) : [];
+      if (Number.isFinite(kayit[m.id])) adaylar.push({ puan: kayit[m.id], ayrinti: {} });
+      const yerelde = adaylar.sort((a, b) => yon * (a.puan - b.puan))[0];
+      const hesapta = sunucu && !sunucu.galibiyet ? Number(sunucu.puan) : null;
+      // Tarayıcıdaki daha iyiyse o gösterilir; hesaptaki yanında yazılır.
+      const yerelUstun = yerelde && (hesapta === null || yon * (yerelde.puan - hesapta) < 0);
+      const secilen = yerelUstun ? yerelde : sunucu;
+      if (!secilen) return `<li class="hn-eniyi-bos" data-mod="${esc(m.id)}"><div><b><a href="${enIyi.baglanti(m.id)}">${esc(T(...m.ad))}</a></b><small>${T('Henüz oynanmadı', 'Not played yet')}</small></div><strong>–</strong></li>`;
+      const a = olcu({ mod: m.id, puan: Number(secilen.puan), ayrinti: secilen.ayrinti || {} });
+      const notlar = [...(a.ek || []), yerelUstun ? T('bu tarayıcıda', 'in this browser') : T('hesapta', 'on your account')];
+      if (yerelUstun && hesapta !== null) notlar.push(T('hesapta ', 'on your account ') + (olcu({ mod: m.id, puan: hesapta, ayrinti: {} }).deger ?? sayi(hesapta)));
+      return `<li data-mod="${esc(m.id)}"><div><b><a href="${enIyi.baglanti(m.id)}">${esc(T(...m.ad))}</a></b><small>${esc(notlar.join(' · '))}</small></div><strong>${esc(a.deger ?? sayi(Number(secilen.puan)))}</strong></li>`;
+    });
+    alan.innerHTML = `<h2>${T('Oyun başına en iyi', 'Best in each game')}</h2><ol class="hn-profil-liste">${satirlar.join('')}</ol>`;
+  }
+
   function kim(ad, avatar, no) {
     bul('h1').textContent = ad;
     const yuz = bul('.hn-profil-yuz');
@@ -102,7 +127,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=22').then(() => {
+    import('./wordnerd-avatar.js?v=23').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -165,6 +190,8 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     kendi = !ad && !gecersiz || !!uye && uye.username.toLowerCase() === ad?.toLowerCase();
     hazir = false; yerelAdet = BOYUT; yerelListe = [];
     uzak = []; uzakSayfa = 1; uzakDaha = uzakHazir = uzakHata = false;
+    sunucuOzet = null;
+    bul('[data-eniyi]').replaceChildren();
     if (satranc) bul('[data-satranc-suz]').hidden = !kendi;
     bul('[data-ozet]').replaceChildren();
     bul('[data-ek]').replaceChildren();
@@ -176,7 +203,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     kim(kendi ? uye?.username ? '@' + uye.username : T('Misafir', 'Guest') : gecersiz ? T('Profil', 'Profile') : '@' + ad, kendi ? uye?.avatar : null, no);
     oyunlar(!gecersiz && ad);
     const yerelYuklendi = kendi ? (satranc ? satranc.satrancGecmisi(uye?.id) : yerel(oyun, uye?.id)).then(s => {
-      if (gecerli(no)) { yerelListe = s; hazir = true; yerelCiz(); }
+      if (gecerli(no)) { yerelListe = s; hazir = true; yerelCiz(); enIyiCiz(); }
     }) : Promise.resolve();
     durum.textContent = '';
     if (gecersiz) { durum.textContent = T('Kullanıcı bulunamadı.', 'User not found.'); return; }
@@ -197,7 +224,9 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     kim('@' + veri.ad, veri.avatar, no);
     void ek?.(bul('[data-ek]'), { ad: veri.ad, T, gecerli: () => gecerli(no) });
     const ozet = (veri.oyunlar || []).filter(s => s.oyun === oyun);
-    bul('[data-ozet]').innerHTML = `<h2>${OYUNLAR[oyun]} · ${T('Özet', 'Summary')}</h2>${liste(ozet, s => {
+    sunucuOzet = ozet;
+    enIyiCiz();
+    if (!enIyi) bul('[data-ozet]').innerHTML = `<h2>${OYUNLAR[oyun]} · ${T('Özet', 'Summary')}</h2>${liste(ozet, s => {
       const a = s.galibiyet ? {} : olcu(s);
       const notlar = [T(`${sayi(s.adet)} sonuç`, `${sayi(s.adet)} results`), ...(a.ek || [])];
       if (s.galibiyet) notlar.push(T(`${sayi(s.puan)} galibiyet · ${sayi(s.maglubiyet)} mağlubiyet · ${sayi(s.beraberlik)} beraberlik`,

@@ -1,5 +1,5 @@
 // Sürüş motoru: yol, trafik, çarpışma, puan, güçler ve yol olayları. Ekrandan habersizdir; adım süresi sabittir, aynı tohum aynı yolu verir.
-import { TRAFIK, ARABA, METRE, KMS } from './araclar.js?v=11';
+import { TRAFIK, ARABA, METRE, KMS } from './araclar.js?v=12';
 export const SER = 3.5, SAYI = 4, GOR = 104, ARKA = 26, ADIM = 1 / 120;
 export const seritX = i => (i - (SAYI - 1) / 2) * SER;
 const { abs, min, max, sign, exp } = Math, kis = (v, a, b) => min(b, max(a, v)), ara = (a, b, t) => a + (b - a) * t;

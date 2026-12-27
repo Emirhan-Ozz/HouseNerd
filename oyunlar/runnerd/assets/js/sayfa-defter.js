@@ -1,5 +1,5 @@
 // Defter: rekorlar, sayılar ve çıkartmalar.
-import { D, carpan } from './kayit.js?v=13'; import { T, dil } from './dil.js?v=13'; import { simge, cizim, sayi } from './parca.js?v=13'; import { yerles } from './sahnem.js?v=13'; import { CIKARTMA } from './cikartma.js?v=13';
+import { D, carpan } from './kayit.js?v=14'; import { T, dil } from './dil.js?v=14'; import { simge, cizim, sayi } from './parca.js?v=14'; import { yerles } from './sahnem.js?v=14'; import { CIKARTMA } from './cikartma.js?v=14';
 const ESYA = new Set(['simit', 'miknatis', 'zipzip', 'cift', 'baret', 'marti', 'kitap']);
 export default function (ana, { baslik }) {
   baslik(T('Defter', 'Logbook')); const I = D.ist, km = m => m >= 1e4 ? `${(m / 1000).toLocaleString(dil() === 'en' ? 'en-GB' : 'tr-TR', { maximumFractionDigits: 1 })} km` : `${sayi(m)} m`, S = [[T('En yüksek puan', 'Best score'), sayi(D.rekor)], [T('En uzun koşu', 'Longest run'), km(D.uzak)], [T('Çarpan', 'Multiplier'), '×' + carpan()], [T('Koşu', 'Runs'), sayi(I.kosu)], [T('Toplam yol', 'Total distance'), km(I.metre)], [T('Toplanan simit', 'Simit collected'), sayi(I.simit)], [T('Kıl payı', 'Close calls'), sayi(I.kilpayi)], [T('Kitaba yakalanma', 'Caught by the book'), sayi(I.yakalandi)]], n = Object.keys(D.cikartma).length;

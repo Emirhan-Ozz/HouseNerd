@@ -1,5 +1,5 @@
 // Sekiz rakip: hepsi Nerdy, her biri başka bir temanın kıyafetinde. Güçleri motor.js'teki SEVIYELER ile aynı sıradadır.
-import { T } from './dil.js?v=24';
+import { T } from './dil.js?v=25';
 export const RAKIPLER = [
   { ad: ['Çaylak', 'Rookie'], tema: 'classic', anlat: ['Taşların nasıl gittiğini yeni öğrendi.', 'Just learned how the pieces move.'], selam: ['Bu at neden zıplıyor?', 'Why does the horse jump?'] },
   { ad: ['Yüzücü', 'Swimmer'], tema: 'aqua', anlat: ['Taş kaptırır ama yılmaz.', 'Loses pieces, never loses heart.'], selam: ['Derin sularda oynayalım!', "Let's play in deep water!"] },

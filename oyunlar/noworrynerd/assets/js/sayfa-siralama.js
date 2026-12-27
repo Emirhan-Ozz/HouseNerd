@@ -1,24 +1,23 @@
-// Her mini oyunun kendi sıralaması. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=14';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=14';
-import { kisalt } from './oyun/cay.js?v=14';
-const modlar = OYUNLAR.map(o => ({ id: o.id, ad: o.ad, yon: o.tablo.yon, ozet: o.id === 'zar' }));
-// Sonuç ayrıntısındaki sayılar, satırın altında bu sırayla yazılır.
-const EK = [['kat', 'kat', 'floors'], ['kelime', 'kelime', 'words'], ['tur', 'tur', 'rounds'], ['toplam_galibiyet', 'galibiyet', 'wins'],
-  ['tam', 'tam isabet', 'spot on'], ['kaplumbaga', 'kaplumbağa', 'turtles'], ['ortalama_ms', 'ms ortalama', 'ms on average'], ['parca', 'parça', 'items'], ['tezgah', 'tezgâh', 'stands'],
-  ['sinek', 'sinek', 'flies'], ['zincir', 'zincir', 'chain'], ['meyve', 'meyve', 'fruits'], ['bahce', 'bahçe', 'gardens'], ['hamle', 'hamle', 'moves'], ['yanlis', 'yanlış', 'misses'],
-  ['sandik', 'sandık', 'chests'], ['balon', 'balon', 'bubbles'], ['naylon', 'naylon', 'sheets'], ['basis', 'basış', 'presses'], ['dogru', 'doğru', 'right'], ['seri', 'seri', 'streak'], ['altin', 'altın', 'coins']];
-const yaz = ({ mod, puan, ayrinti: a }, { sayi }) => ({
-  // Çay sayısı çok büyür: ocaktaki gibi kısaltılır.
-  deger: `${mod === 'cay' && Number.isFinite(puan) ? kisalt(puan, T(true, false)) : sayi(puan)} ${T(...(OYUN[mod]?.tablo.birim || ['puan', 'points']))}`,
-  ek: EK.filter(([ad]) => Number.isFinite(a[ad])).map(([ad, tr, en]) => `${sayi(a[ad])} ${T(tr, en)}`),
-});
+// Her mini oyunun kendi sıralaması (#/siralama/<oyun>) ve profil. Sayfaların kendisi ortak/js/siralama.js ve profil.js'tedir.
+import { T } from './dil.js?v=15';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=15';
+import { yerSvg } from './yerler.js?v=15';
+import { D } from './kayit.js?v=15';
+import { esc } from './parca.js?v=15';
+import { yaz } from './skor.js?v=15';
+const modlar = () => OYUNLAR.map(o => ({ id: o.id, ad: o.ad, yon: o.tablo.yon, ozet: o.id === 'zar', tekil: !!o.kalici, resim: yerSvg(o.id) }));
 // Zarda kazanma sayısı da görünür: aynı yanıtı veren, galibiyetleri ekleyen ayrı okuma.
 const cagri = (s, sayfa, boyut) => (s.mod === 'zar'
   ? ['hn_noworry_zar', { p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]
   : ['hn_siralama', { p_oyun: 'noworrynerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]);
+const altBaslik = id => `<h2>${esc(T(...OYUN[id].ad))}</h2><span><a href="#/oyna/${id}">${T('Oyna', 'Play')}</a> · <a href="#/profil">${T('En iyilerim', 'My bests')}</a></span>`;
+const enIyi = {
+  baglanti: id => '#/oyna/' + id,
+  kayit: () => Object.fromEntries(Object.entries(D.rekor).filter(([, r]) => r.p > 0).map(([id, r]) => [id, r.p])),
+};
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=22')
-    : await import('../../../ortak/js/siralama.js?v=22');
-  if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar, yaz, cagri });
+  const profil = k.sayfa === 'profil';
+  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=23') : await import('../../../ortak/js/siralama.js?v=23');
+  if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar: modlar(), yaz, cagri,
+    ...(profil ? { enIyi } : { mod: k.yol[0], altBaslik, secildi: id => history.replaceState(history.state, '', '#/siralama/' + id) }) });
 };

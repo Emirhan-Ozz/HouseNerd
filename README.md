@@ -170,6 +170,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `sayfa-*.js`, `uygulama.js` | Ana sayfa, liste, oyun, Günün Üçlüsü, defter; menü ve ayarlar |
 | `oyunlar.js` `tablo` alanı | Her mini oyunun sıralama ölçüsü, birimi, tavanı ve en az süresi. Değişince `node supabase/noworry-uret.mjs` |
 | `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`noworrynerd-1`), Türkçe/İngilizce, çıkartmalar |
+| `skor.js`, `sayfa-siralama.js` | Oyun girişinde ve sonunda ilk beş ile kendi sıran; `#/siralama/<oyun>` seçicisi ve profilde oyun başına en iyi. Tarayıcı testi: `node --test test/tablo-tarayici.js` |
 
 - `node test/icerik.mjs` bütün içeriği denetler; `test/surucu.js` tarayıcıda oyunları kendi kendine oynar.
 - Madalya eşikleri bilgisayar denemesine göre seçildi, gerçek oyuncu verisi değildir.

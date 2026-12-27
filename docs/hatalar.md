@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## NoWorryNerd oyun modülleri eski sürümle yükleniyordu (27.12.2026)
+
+**Hata:** `sayfa-oyun.js` oyunları `./oyun/<id>.js?v=12` ile yüklüyordu, sürüm 13 olduğu halde. Satırda `ortak/` yolu da geçtiği için `test/surum.sh` bütün satırı atlıyordu; oyun dosyasını değiştirmek önbellekteki eskisini yenilemezdi. **Düzeltme:** betik bu yolu ayrıca günceller.
+
 ## ChessNerd maç geçmişi
 
 - Defterim’in oyun listesi 200 kayıtla sınırlıydı. Profildeki eski oyun özeti ayrı bir kaynaktan geldiği için o satırlardan analiz açılamıyordu. Tamamlanan maçlar şimdi ortak arşivde duruyor ve analiz, çalışma listesinden çıkan oyunu arşivden açıyor.
