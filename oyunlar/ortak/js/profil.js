@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=15';
-import { gecmis } from './sonuc.js?v=15';
-import { OYUNLAR } from './arkadas.js?v=15';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=16';
+import { gecmis } from './sonuc.js?v=16';
+import { OYUNLAR } from './arkadas.js?v=16';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=15', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=16', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -73,7 +73,7 @@ function satirArac({ T, modlar = [], yaz }) {
   const satir = (s, arkadas = false) => {
     const rakip = rakipAdi(s), sonuc = cevir(SONUC, s.sonuc);
     const a = !s.eski && !arkadas ? olcu(s) : {};
-    const durum = s.durum === 'gonderildi' && s.sunucu === 'bekliyor' ? 'dogrulaniyor'
+    const durum = s.sunucu === 'bekliyor' ? 'dogrulaniyor'
       : s.tur === 'sonuc' && s.durum === 'bekliyor' ? 'dogrulaniyor' : s.durum;
     const detay = [tarih(s.t), arkadas && modAdi(s.mod), !arkadas && rakip ? modAdi(s.mod) : '',
       cevir(DURUM, durum), s.hamle ? T(`${sayi(s.hamle)} hamle`, `${sayi(s.hamle)} moves`) : '', ...(a.ek || [])].filter(Boolean);
@@ -121,7 +121,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz }) {
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=15').then(() => {
+    import('./wordnerd-avatar.js?v=16').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});

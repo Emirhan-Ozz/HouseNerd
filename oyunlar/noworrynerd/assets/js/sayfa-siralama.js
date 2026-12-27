@@ -8,7 +8,7 @@ const yaz = ({ mod, puan, ayrinti: a }, { sayi }) => ({
   ek: EK.filter(([ad]) => a[ad] !== undefined).map(([ad, tr, en]) => `${sayi(a[ad])} ${T(tr, en)}`),
 });
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=15')
-    : await import('../../../ortak/js/siralama.js?v=15');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=16')
+    : await import('../../../ortak/js/siralama.js?v=16');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar, yaz });
 };

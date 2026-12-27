@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { setTimeout as bekle } from 'node:timers/promises';
 import { duzenek, kok } from './tarayici.mjs';
+import { blocknerd } from '../supabase/functions/hn-dogrula/dogrula.js';
 
 // Sayfa modülleri sonuc.js'in istediği sürümle almalı, yoksa hesap.js iki kez yüklenir.
 const v = (await readFile(join(kok, 'oyunlar/ortak/js/sonuc.js'), 'utf8')).match(/hesap\.js\?v=(\d+)/)[1];
@@ -195,5 +196,65 @@ describe('yerel geçmiş ve gönderme kuyruğu', { concurrency: 3 }, () => {
     await bekle(5);
     await a.al(`S.sil('runnerd')`);
     assert.equal((await liste(a)).length, 0);
+  });
+});
+
+describe('BlockNerd tekrar kaydı', () => {
+  before(D.ac);
+  after(D.kapat);
+  test('BlockNerd Sonsuz: sunucu tohumu, yarım oyuna dönüş ve bekleyen sonucun yeniden gönderimi', async t => {
+    const { s, ac, a, biletler } = await kur(t);
+    await gir(a);
+    const kayitlar = new Map();
+    s.rpc.hn_bitir = ({ p_bilet, p_puan, p_ayrinti }, u) => {
+      if (biletler.get(p_bilet) !== u?.id) return { ok: false, error: 'err_bilet' };
+      biletler.delete(p_bilet);
+      kayitlar.set(p_bilet, { puan: p_puan, ayrinti: p_ayrinti, tohum: 42 });
+      return { ok: true, durum: 'bekliyor' };
+    };
+    const oyun = '/oyunlar/blocknerd/';
+    const b = await ac(oyun);
+    await b.al(`import('/oyunlar/ortak/js/hesap.js?v=${v}').then(m => m.hazir())`);
+    await b.al("location.hash = '#/oyna/sonsuz'; true");
+    await b.olana('!!window.__bn');
+    const hamle = `async (n) => {
+      const sayfa = await (await fetch('${oyun}assets/js/sayfa-oyun.js')).text();
+      const surum = sayfa.match(/motor\\.js\\?v=(\\d+)/)[1];
+      const { Bot } = await import('${oyun}assets/js/motor.js?v=' + surum);
+      const { g, oynat } = window.__bn;
+      const bot = new Bot(g);
+      for (let i = 0; i < n && !g.bitti; i++) {
+        const h = n <= 5 ? bot.hamle() : bot.hamle2();
+        if (!h) break;
+        oynat(h, false);
+      }
+      return g.yaz();
+    }`;
+    const yarim = await b.al(`(${hamle})(5)`);
+    assert.equal(await b.al('__bn.D.yarim?.tekrar?.tohum'), 42);
+    assert.equal(yarim.hamle, 5);
+    await b.al("location.hash = '#/oyna/sonsuz/devam'; true");
+    await b.yenile();
+    await b.olana('!!window.__bn');
+    assert.deepEqual(await b.al('__bn.g.yaz()'), yarim);
+    assert.equal(s.sayi('/rest/v1/rpc/hn_basla'), 1);
+
+    // Fonksiyon geçici olarak erişilemezken SQL sonucu beklemede saklar.
+    s.edge['hn-dogrula'] = () => ({ ok: false, kod: 'err_motor' });
+    await b.al(`(${hamle})(300)`);
+    await b.olana('!!document.querySelector("[data-pes]") || __bn.bitti');
+    await b.al('document.querySelector("[data-pes]")?.click()');
+    await b.olana('!!document.querySelector("dialog [data-kapat=son]")');
+    await b.al('document.querySelector("dialog [data-kapat=son]").click()');
+    await durumlar(a, 'bekliyor', 'blocknerd');
+    await b.olana(`import('/oyunlar/ortak/js/sonuc.js?v=${v}').then(async m => (await m.gecmis('blocknerd'))[0]?.sunucu === 'bekliyor')`);
+    assert.equal(kayitlar.size, 1);
+    s.edge['hn-dogrula'] = ({ bilet }) => {
+      assert.ok(blocknerd(kayitlar.get(bilet)), 'tarayıcıdaki hamleler Edge motorunda aynı skoru vermeli');
+      return { ok: true, durum: 'onayli' };
+    };
+    await a.al('S.gonder()');
+    await durumlar(a, 'gonderildi', 'blocknerd');
+    assert.equal(s.sayi('/rest/v1/rpc/hn_bitir'), 1);
   });
 });

@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=15';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=16';
 import { MASA, MASALAR } from './masa.js?v=10'; import { SILAH, SILAHLAR } from './silahlar.js?v=10'; import { KUTUK } from './dusmanlar.js?v=10';
 const ANAHTAR = 'fightnerd-1';
 /** masa: { can: 2 } · olen: { yazim: 14 } yenilen düşmanlar · dost: { word: 3 } konuklardan alınan güçler · skor: en iyi on koşu [{ n, p, s, k, w, t }] · gun: { '2026-12-25': { n, p, d } } · yarim: yarım kalan koşu */

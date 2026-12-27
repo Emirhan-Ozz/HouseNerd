@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=15';
-import { rastKod, kodMu } from './hat.js?v=15';
-import { ikon } from './ikon.js?v=15';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=16';
+import { rastKod, kodMu } from './hat.js?v=16';
+import { ikon } from './ikon.js?v=16';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -46,7 +46,7 @@ function macPencere(f) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     p.kapat(); pen?.kapat();
   });
-  import('./profil.js?v=15').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+  import('./profil.js?v=16').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
     alan.removeAttribute('aria-busy');
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });

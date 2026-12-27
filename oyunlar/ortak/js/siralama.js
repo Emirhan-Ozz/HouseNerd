@@ -4,8 +4,8 @@
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=15';
-import { gecmis } from './sonuc.js?v=15';
+import { uyeMi, rpc, degisince } from './hesap.js?v=16';
+import { gecmis } from './sonuc.js?v=16';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -30,7 +30,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=15', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=16', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -165,7 +165,7 @@ export default async function siralama(ic, c) {
     }
     const satir = (k, i) => {
       const a = anlat({ mod: k.mod, puan: k.puan, ayrinti: k.ayrinti || {}, sonuc: k.sonuc, yerel: true });
-      const d = k.durum === 'gonderildi' ? (k.sunucu === 'bekliyor' ? 'dogrulaniyor' : '') : k.durum === 'yerel' ? '' : k.durum;
+      const d = k.sunucu === 'bekliyor' ? 'dogrulaniyor' : ['gonderildi', 'yerel'].includes(k.durum) ? '' : k.durum;
       const rakip = typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad, sonuc = SONUC[k.sonuc] ? T(...SONUC[k.sonuc]) : '';
       const modAdi = !sunuculu && modlar.length > 1 ? modlar.find(x => x.id === k.mod)?.ad : null;
       const ust = macli ? [sonuc, rakip].filter(Boolean).join(' · ') || tarih(k.t) : tarih(k.t);

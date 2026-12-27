@@ -1,12 +1,12 @@
 // HouseNerd ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, giriş düğmesi, arkadaşlar, HouseNerd'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=15';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=15';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=15';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=15';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=15';
-import { evKoy } from './ev.js?v=15';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=15';
+import { ikon, BAYRAK } from './ikon.js?v=16';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=16';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=16';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=16';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=16';
+import { evKoy } from './ev.js?v=16';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=16';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili

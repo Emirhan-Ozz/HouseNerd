@@ -6,7 +6,7 @@
 // Sonuç: { id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }
 // durum: 'yerel' hiç gönderilmeyecek · 'bekliyor' sırada · 'gonderildi' sunucu aldı ('sunucu' alanı onun durumu) · 'ret'
 // Geçmiş IndexedDB'dedir (nerd-sonuc); açılamazsa bellekte durur. Hiçbir işlev oyuna hata fırlatmaz.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=15';
+import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=16';
 
 const DB = 'nerd-sonuc', TABLO = 'sonuc';
 // bitir() anında eşzamanlı yazılır, IndexedDB'ye geçince silinir: kapanan sayfada işlem yarım kalabilir.
@@ -120,11 +120,17 @@ async function temizle() {
 let kapaliKadar = 0; // sunucuda hn_basla yokken her oyunda yeniden sorulmaz
 
 /** Oyunu bekletmez. Üyeyse tek kullanımlık bilet arkada istenir; misafirin oyunu baştan sona yereldir. */
-export function basla(oyun, mod, { bilet = true } = {}) {
+export function basla(oyun, mod, { bilet = true, tekrar = false, onceki = null } = {}) {
   const el = { oyun, mod, sahip: simdikiSahip(), tohum: null, kayit: null };
   let gelen = null, yerel = false;
+  if (onceki && onceki.sahip === el.sahip && el.sahip && onceki.son > Date.now()) {
+    gelen = { bilet: onceki.bilet, son: onceki.son };
+    el.tohum = onceki.tohum;
+  }
+  el.tekrar = tekrar;
   /** Bilet gelince { bilet, tohum, son } olur, alınamazsa null. */
-  el.bilet = !bilet || !el.sahip || Date.now() < kapaliKadar ? Promise.resolve(null)
+  el.bilet = gelen ? Promise.resolve({ ...gelen, tohum: el.tohum })
+    : !bilet || !el.sahip || Date.now() < kapaliKadar ? Promise.resolve(null)
     : rpc('hn_basla', { p_oyun: oyun, p_mod: mod, p_sahip: el.sahip }).then(r => {
       if (r.hata === 'fonksiyon') kapaliKadar = Date.now() + 5 * 60_000;
       // Oyun bittikten sonra gelen bilet sayılmaz: sunucunun ölçeceği süre oyunun süresi olmaz.
@@ -140,15 +146,15 @@ export function basla(oyun, mod, { bilet = true } = {}) {
 }
 
 /** Sonucu geçmişe yazar ve biletliyse sıraya koyar. Aynı oyun için ikinci çağrı yeni sonuç üretmez. */
-export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = null } = {}) {
+export function bitir(el, { sonuc = null, puan = null, ayrinti = {}, rakip = null, yerel = false } = {}) {
   if (el.kayit) return el.kayit;
-  const b = el.biletAl();
+  const b = yerel ? null : el.biletAl();
   const sayi = Number.isFinite(puan) ? Math.round(puan * 1000) / 1000 : null;
   const k = el.kayit = {
     id: crypto.randomUUID(), oyun: el.oyun, mod: el.mod, t: Date.now(), sahip: el.sahip,
     rakip, sonuc, puan: sayi, ayrinti: kopya(ayrinti), durum: b && sayi !== null ? 'bekliyor' : 'yerel',
   };
-  if (k.durum === 'bekliyor') Object.assign(k, { bilet: b.bilet, son: b.son, deneme: 0 });
+  if (k.durum === 'bekliyor') Object.assign(k, { bilet: b.bilet, son: b.son, deneme: 0, tekrar: el.tekrar });
   try { yaz(YEDEK + k.id, JSON.stringify(k)); } catch { /* serileştirilemeyen alan */ }
   yazSirada(() => ekle(k));
   if (k.durum === 'bekliyor') gonder();
@@ -189,11 +195,31 @@ async function bosalt() {
   for (const k of await bekleyenler()) {
     // Yalnız sahibinin oturumunda gider. Misafirin sonucu hiç 'bekliyor' olmaz.
     if (k.sahip !== simdikiSahip() || silinmis(k)) continue;
-    if (k.son && k.son < Date.now()) { await guncelle({ ...k, durum: 'yerel' }); continue; }
+    if (!k.sunucu && !(k.tekrar && k.deneme) && k.son && k.son < Date.now()) {
+      await guncelle({ ...k, durum: 'yerel' }); continue;
+    }
+    const dogrulamaBekliyor = k.sunucu === 'bekliyor';
     const onceki = k.deneme || 0;
-    k.deneme = onceki + 1;
-    await guncelle(k); // istek yoldayken sayfa kapanırsa sonraki deneme bunu bilsin
-    const r = await rpc('hn_bitir', { p_bilet: k.bilet, p_puan: k.puan, p_ayrinti: k.ayrinti });
+    if (!dogrulamaBekliyor) {
+      k.deneme = onceki + 1;
+      await guncelle(k); // istek yoldayken sayfa kapanırsa sonraki deneme bunu bilsin
+    }
+    let r = dogrulamaBekliyor ? null
+      : await rpc('hn_bitir', { p_bilet: k.bilet, p_puan: k.puan, p_ayrinti: k.ayrinti });
+    if (k.sahip !== simdikiSahip()) return;
+    if (dogrulamaBekliyor || r.veri?.durum === 'bekliyor' || (k.tekrar && onceki && r.veri?.error === 'err_bilet')) {
+      k.sunucu = 'bekliyor';
+      await guncelle(k);
+      r = await fonksiyon('hn-dogrula', { bilet: k.bilet });
+      if (k.sahip !== simdikiSahip()) return;
+      if (r.veri?.ok) await guncelle({ ...k, durum: r.veri.durum === 'onayli' ? 'gonderildi' : 'ret', sunucu: r.veri.durum });
+      else if (r.veri?.kod === 'err_bilet' || r.veri?.kod === 'err_uye') {
+        await guncelle({ ...k, durum: 'ret', sunucu: null, hata: r.veri.kod });
+      } else {
+        yenidenDene();
+      }
+      continue;
+    }
     if (k.sahip !== simdikiSahip()) return; // hesap değişti: yanıt bu sonuca sayılmaz
     if (r.veri?.ok) await guncelle({ ...k, durum: 'gonderildi', sunucu: r.veri.durum });
     else if (r.veri && r.veri.error !== 'err_rate_limit') {
@@ -203,11 +229,15 @@ async function bosalt() {
     } else if (r.hata === 'hata') await guncelle({ ...k, durum: 'ret', hata: r.kod });
     else {
       // Sunucu, SQL ya da oturum yok: sonuç sırada kalır.
-      clearTimeout(yeniden);
-      yeniden = setTimeout(gonder, 60_000);
+      yenidenDene();
       return;
     }
   }
+}
+
+function yenidenDene() {
+  clearTimeout(yeniden);
+  yeniden = setTimeout(gonder, 60_000);
 }
 
 /** Sıradakileri gönderir. Sekmeler arası kilit, aynı sonucun iki sekmeden birden gitmesini önler. */

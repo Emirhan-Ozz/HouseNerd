@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## BlockNerd tekrar doğrulaması
+
+- Ek şansın temizleyeceği kareler rastgele bir sıralama karşılaştırıcısıyla seçiliyordu. Karşılaştırma çağrı sırası tarayıcı motoruna göre değişebildiği için aynı tohumla aynı kareler garanti edilemiyordu. `motor.js` sabit sırayla örnek alıyor. Çizgi ödülü de oyun tohumunu kullanıyor. PGlite ve Chrome denemeleri güçleri ve yeniden oynatmayı kapsıyor.
+
 ## Ortak profil
 
 - RunNerd'de profil düğmesi ana içerikten gelen işaretçi kısıtlamasını devralıyordu. Telefon dokunuşu testi düğmenin merkezine erişemedi. Ortak profil işaretçi etkileşimini açıyor ve RunNerd'de sabit üst menü için sıralamayla aynı boşluğu kullanıyor. Hesap testi profilin stili ve yerel bölüm hazırken düğmeyi gerçek dokunuşla deniyor.

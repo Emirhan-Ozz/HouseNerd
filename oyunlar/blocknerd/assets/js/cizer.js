@@ -1,6 +1,6 @@
 // WebGL2 çizici: örnekli örgüler, gölge haritası, zemin, ışık lekeleri, parçacık, hava ve son işlem. Oyunu tanımaz; ne verilirse onu çizer.
 // Örgü adı '*' ile başlarsa gölge düşürmez, '~' ile başlarsa saydam çizilir.
-import { M, V, Orgu, yukle, doku, dogrusal, program } from './gl.js?v=9'; import { GOLGE as G } from './golge.js?v=9';
+import { M, V, Orgu, yukle, doku, dogrusal, program } from './gl.js?v=10'; import { GOLGE as G } from './golge.js?v=10';
 const ORN = 24; // örnek başına sayı: matris 16, renk+tohum 4, ek 4
 export const renk3 = h => typeof h === 'string' ? dogrusal(h) : h;
 export class Cizer {

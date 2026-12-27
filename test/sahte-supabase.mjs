@@ -26,6 +26,7 @@ export function sahteSupabase({ omur = 3600 } = {}) {
     kapali: false,
     istekler: [], // { yontem, yol, sorgu, govde }
     rpc: {},      // ad → (args, kullanici | null) => veri | { hataDurumu, code, message }
+    edge: {},     // RPC ile aynı sözleşme
     kullanicilar,
     uye(ad, sifre, { role = 'user', avatar = null } = {}) {
       const u = { id: randomUUID(), ad, sifre, role, avatar, is_demo: false };
@@ -89,7 +90,11 @@ export function sahteSupabase({ omur = 3600 } = {}) {
     return cevap(404, { msg: 'yok' });
   }
 
-  function fonksiyon(ad, govde, oturum) {
+  async function fonksiyon(ad, govde, oturum) {
+    if (Object.hasOwn(s.edge, ad)) {
+      const veri = await s.edge[ad](govde, oturum?.u ?? null);
+      return cevap(veri.hataDurumu || 200, veri);
+    }
     if (ad === 'register') {
       const kullaniciAdi = (govde.username ?? '').trim();
       if (!/^[A-Za-z0-9_]{3,20}$/.test(kullaniciAdi)) return cevap(200, { error: 'err_username_format' });

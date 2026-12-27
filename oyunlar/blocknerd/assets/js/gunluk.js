@@ -1,5 +1,5 @@
 // Günün Tahtası: herkese aynı resim, aynı dünya, aynı parçalar. Madalya sınırları, aynı parçalarla oynayan bilgisayar oyuncunun puanından gelir.
-import { rastgele, tohumla, gunDizisi, Oyun, Bot } from './motor.js?v=9'; import { BOLUMLER } from './bolumler.js?v=9'; import { TEMALAR } from './dunya-ad.js?v=9'; import { bugun } from './kayit.js?v=9';
+import { rastgele, tohumla, gunDizisi, Oyun, Bot } from './motor.js?v=10'; import { BOLUMLER } from './bolumler.js?v=10'; import { TEMALAR } from './dunya-ad.js?v=10'; import { bugun } from './kayit.js?v=10';
 export const HAMLE = 36, HAK = 3, MADAD = [['', ''], ['Bronz', 'Bronze'], ['Gümüş', 'Silver'], ['Altın', 'Gold']]; const bellek = new Map();
 export function gunTahta(gun = bugun()) {
   if (bellek.has(gun)) return bellek.get(gun); const r = rastgele(tohumla('blocknerd' + gun)), no = 1 + Math.floor(r() * BOLUMLER.length), dunya = TEMALAR[Math.floor(r() * TEMALAR.length)], q = BOLUMLER[no - 1], tohum = Math.floor(r() * 1e9), b = { resim: q.resim, hedef: {}, hamle: HAMLE }, dizi = gunDizisi(tohum, b, HAMLE / 3 + 1);

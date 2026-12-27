@@ -5,9 +5,132 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { dogrulayici, blocknerd } from '../functions/hn-dogrula/dogrula.js';
+import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
+import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
 
 const dizin = new URL('../migrations/', import.meta.url);
 const oyunlar = ['ballnerd', 'blocknerd', 'candynerd', 'chessnerd', 'fastnerd', 'fightnerd', 'noworrynerd', 'runnerd', 'tennisnerd'];
+
+test('Edge motor kopyası, sürüm ekleri dışında kaynakla aynı', () => {
+  execFileSync(process.execPath, [fileURLToPath(new URL('../motor-kopyala.mjs', import.meta.url)), '--kontrol']);
+});
+
+// Gerçek istemci motorunu oynatır. Aynı kayıt, Edge'in kopyasında yeniden yürütülür.
+function sonsuzOyna(tohum, i) {
+  const g = sonsuzOyun(tohum), bot = new Bot(g, { en: 4, gur: 1, tohum: i + 10 });
+  const hamleler = [];
+  const ekle = o => {
+    assert.ok(o);
+    hamleler.push(hamleKaydi(o));
+    cizgiOdulu(g);
+  };
+  for (let j = 0; j < HAMLE_SINIRI && !g.bitti; j++) {
+    if (j === 2 && i % 2 === 0) { ekle(g.yenile()); continue; }
+    const h = j < 45 ? bot.hamle() : bot.hamle2();
+    if (h) {
+      if (j === 45 && i % 2 === 0) {
+        const o = g.dondur(h[0]);
+        if (o) { ekle(o); continue; }
+      }
+      ekle(g.oyna(...h));
+    } else if (g.guc.cekic) {
+      ekle(g.cekic(g.kare.findIndex(Boolean)));
+    } else {
+      assert.ok(g.sikisti());
+      g.bitti = 'sikisti';
+      hamleler.push(['pes']);
+      if (!g.devam && i % 2 === 0) ekle(g.devamEt());
+    }
+    if (g.bitti && !g.devam && i % 2 === 0) ekle(g.devamEt());
+  }
+  assert.equal(g.bitti, 'sikisti');
+  return { tohum, puan: g.puan, ayrinti: { tohum, surum: SURUM, hamleler },
+    beklenen: { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo, sonuc: g.bitti } };
+}
+
+const edgeBilet = (bilet, token = 'uye') => new Request('https://edge.test/hn-dogrula', {
+  method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify({ bilet }),
+});
+
+test('hn-dogrula · oturum, istek boyutu ve süre sınırı', async () => {
+  const yasak = () => assert.fail('RPC çağrılmamalı');
+  const edge = dogrulayici({ oturum: async () => null, rpc: yasak }, 100);
+  const url = 'https://edge.test/hn-dogrula';
+  assert.equal((await edge(new Request(url, { method: 'OPTIONS' }))).status, 204);
+  assert.equal((await edge(new Request(url))).status, 405);
+  assert.equal((await edge(new Request(url, { method: 'POST' }))).status, 401);
+  assert.equal((await edge(edgeBilet(randomUUID()))).status, 401);
+  assert.equal((await edge(edgeBilet('uuid-degil'))).status, 400);
+  const headers = { Authorization: 'Bearer uye' };
+  assert.equal((await edge(new Request(url, { method: 'POST', headers, body: 'x'.repeat(1025) }))).status, 413);
+  const govde = new ReadableStream({ start(c) { c.enqueue(new Uint8Array(5)); } });
+  const zamanTut = setInterval(() => {}, 1000);
+  try {
+    assert.equal((await edge(new Request(url, { method: 'POST', headers, body: govde, duplex: 'half' }))).status, 408);
+  } finally { clearInterval(zamanTut); }
+  const oyun = sonsuzOyna(0, 0);
+  assert.equal(blocknerd(oyun, performance.now() - 1), null);
+  assert.equal(blocknerd({ ...oyun, ayrinti: { ...oyun.ayrinti, hamleler: Array(HAMLE_SINIRI + 1).fill(['pes']) } }), null);
+});
+
+test('hn-dogrula · 20 bitmiş BlockNerd oyunu, kurcalama ve servis yetkisi', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const kisiler = { uye: randomUUID(), baskasi: randomUUID(), konuk: randomUUID() };
+  for (const [ad, id] of Object.entries(kisiler)) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [id, ad, ad === 'konuk' ? 'guest' : 'user']);
+  }
+  const sql = async (s, p) => (await db.query(s, p)).rows[0]?.r;
+  const gir = async ad => {
+    await db.exec(ad === 'servis' ? 'set role service_role' : ad ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [kisiler[ad] ?? '']);
+  };
+  const oku = (id, bilet) => sql('select public.hn_tekrar_oku($1,$2) r', [id, bilet]);
+  const kesinlestir = (id, bilet, puan, ayrinti) => sql(
+    'select public.hn_tekrar_kesinlestir($1,$2,$3,$4) r', [id, bilet, puan, ayrinti]);
+  for (const rol of [null, ...Object.keys(kisiler)]) {
+    await gir(rol);
+    await assert.rejects(oku(kisiler.uye, randomUUID()), { code: '42501' });
+    await assert.rejects(kesinlestir(kisiler.uye, randomUUID(), 1, '{}'), { code: '42501' });
+  }
+  const edge = dogrulayici({
+    oturum: async baslik => ({ id: kisiler[baslik.slice(7)] }),
+    rpc: async (ad, p) => {
+      await gir('servis');
+      return ad === 'hn_tekrar_oku' ? oku(p.p_sahip, p.p_bilet)
+        : kesinlestir(p.p_sahip, p.p_bilet, p.p_puan, p.p_ayrinti ? JSON.stringify(p.p_ayrinti) : null);
+    },
+  });
+  for (let i = 0; i < 23; i++) {
+    await gir('uye');
+    const b = await sql("select public.hn_basla('blocknerd','sonsuz',$1) r", [kisiler.uye]);
+    assert.ok(b.ok);
+    const oyun = sonsuzOyna(b.tohum, i);
+    if (i === 20) oyun.ayrinti.hamleler[0][2] = -1; // Tahta dışına yerleştirme.
+    if (i === 21) oyun.puan++;
+    if (i === 22) oyun.ayrinti.tohum = (b.tohum + 1) >>> 0;
+    const s = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, oyun.puan, JSON.stringify(oyun.ayrinti)]);
+    assert.equal(s.durum, 'bekliyor');
+    if (i === 0) {
+      assert.equal((await (await edge(edgeBilet(b.bilet, 'baskasi'))).json()).kod, 'err_bilet');
+      assert.equal((await (await edge(edgeBilet(b.bilet, 'konuk'))).json()).kod, 'err_uye');
+    }
+    const durum = i < 20 ? 'onayli' : 'reddedildi';
+    assert.deepEqual(await (await edge(edgeBilet(b.bilet))).json(), { ok: true, durum }, `oyun ${i + 1}`);
+    if (i === 0 || i === 22) {
+      assert.deepEqual(await (await edge(edgeBilet(b.bilet))).json(), { ok: true, durum });
+    }
+    await gir('uye');
+    const veri = await sql("select jsonb_build_object('puan',puan,'durum',durum,'ayrinti',ayrinti) r from public.hn_sonuc where id = $1", [s.sonuc]);
+    assert.deepEqual(veri, { puan: oyun.puan, durum, ayrinti: i < 20 ? oyun.beklenen : {} });
+  }
+});
 
 async function uygula(db) {
   const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql')).sort();
@@ -239,7 +362,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), [{ oyun: 'runnerd' }, { oyun: 'tennisnerd' }]);
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), [{ oyun: 'blocknerd' }, { oyun: 'runnerd' }, { oyun: 'tennisnerd' }]);
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });

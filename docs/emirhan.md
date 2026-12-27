@@ -13,10 +13,14 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 3. Sonra `supabase/migrations/20261227040200_hn_bilet.sql` dosyasını çalıştır. `hn_basla` ve `hn_bitir` işlevlerini ve `hn_oyun` tablosuna `puan_hizi` ile `ayrinti_sinir` sütunlarını ekler. WordNerd'in `take_attempt` işlevini kullanır.
 4. Ardından `supabase/migrations/20261227040300_hn_mac.sql` dosyasını çalıştır. 1v1 maç işlevlerini (`hn_mac_ac`, `hn_mac_katil`, `hn_mac_bildir`) ve `hn_mac.katilim_at` sütununu ekler.
 5. Sonra `supabase/migrations/20261227040400_hn_oku.sql` dosyasını çalıştır. Sıralama, profil ve geçmiş işlevlerini (`hn_siralama`, `hn_profil`, `hn_gecmis`) ve `hn_oyun` tablosuna `goster` ile `birlesim` sütunlarını ekler.
+6. Ardından `supabase/migrations/20261227040500_hn_tekrar.sql` dosyasını çalıştır. BlockNerd Sonsuz biletlerini açar. `hn_tekrar_oku` ve `hn_tekrar_kesinlestir` çağrılarını yalnız `service_role` çalıştırabilir. Sıralamayı BlockNerd’in sıralama görevi açacak.
+7. HouseNerd kökünde `node supabase/motor-kopyala.mjs --kontrol` ve `node supabase/test/calistir.mjs` çalıştır. Ardından `supabase functions deploy hn-dogrula --project-ref <WordNerd-proje-ref> --no-verify-jwt` komutuyla fonksiyonu aynı projeye yayınla. Fonksiyon oturum anahtarını Supabase Auth'a doğrulatır ve Supabase'in Edge ortamında sağladığı `SUPABASE_URL` ile `SUPABASE_SERVICE_ROLE_KEY` değerlerini kullanır. [Supabase yayın kılavuzu](https://supabase.com/kb/troubleshooting/edge-function-401-error-response)
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
 ## Canlıda denenecekler
+
+- Üye olarak BlockNerd Sonsuz oyunu başlat, birkaç hamle yapıp menüye dön, yarım oyunu sürdür ve bitir. Üye geçmişindeki puan ekrandakiyle aynı, sonuç `onayli`, doğrulama türü `tekrar` olmalı. Başka bir hesap aynı bileti doğrulayamamalı. Misafirin sonucu tarayıcı geçmişinde görünmeli.
 
 - İlerleme için iki tarayıcıda aynı hesapla gir. Birinde bağlantı yokken oyna, diğerinde ilerle. İlkini bağlayınca iki özetle seçim sorulmalı. Çıkışta eski misafir kaydı geri gelmeli.
 
