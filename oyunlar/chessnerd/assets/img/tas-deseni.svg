@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="396" viewBox="0 0 480 396">
+  <!-- Piece silhouettes from GOVDE in ../js/taslar.js. Pieces crossing an edge recur at the opposite edge. -->
+  <defs>
+    <g id="P"><path d="M41 50C41 62 34 69 30 79H70C66 69 59 62 59 50Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/><rect x="34" y="46" width="32" height="7" rx="3.5"/><circle cx="50" cy="32" r="16.500"/></g>
+    <g id="R"><path d="M35 42L32 79H68L65 42Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/><path d="M26 20Q26 17 29 17H37Q39 17 39 19V25H45V19Q45 17 47 17H53Q55 17 55 19V25H61V19Q61 17 63 17H71Q74 17 74 20V36Q74 38 72 39.500L66 44H34L28 39.500Q26 38 26 36Z"/></g>
+    <g id="N"><path d="M31 79C29 64 43 59 46 47C40 51 35 52 31 56C27 60 17 57 17 49C17 42 27 36 30 28C31 23 34 19 38 17L39 8Q40 5 43 8L50 15C68 16 80 31 79 54C78.500 66 74 71 72 79Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/></g>
+    <g id="B"><path d="M42 62C41 70 34 74 31 79H69C66 74 59 70 58 62Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/><path d="M50 15C65 26 71 37 69 47C68 54 63 58 60 61H40C37 58 32 54 31 47C29 37 35 26 50 15Z"/><rect x="33" y="58" width="34" height="7" rx="3.5"/><circle cx="50" cy="12" r="5.500"/></g>
+    <g id="Q"><path d="M29 66C34 71 31 75 28 79H72C69 75 66 71 71 66Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/><path d="M27 67L13 33L31 47L33 21L45 42L50 16L55 42L67 21L69 47L87 33L73 67Q50 60 27 67Z"/><circle cx="13" cy="30" r="4.800"/><circle cx="33" cy="18" r="4.800"/><circle cx="50" cy="13" r="4.800"/><circle cx="67" cy="18" r="4.800"/><circle cx="87" cy="30" r="4.800"/></g>
+    <g id="K"><path d="M46.500 21V16H41V9.500H46.500V4H53.500V9.500H59V16H53.500V21Z"/><path d="M30 67C33 71 31 75 28 79H72C69 75 67 71 70 67Z"/><path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/><path d="M30 68C11 58 11 33 32 32C38 32 43 35 46 40C40 30 43 20 50 20C57 20 60 30 54 40C57 35 62 32 68 32C89 33 89 58 70 68Q50 61 30 68Z"/></g>
+  </defs>
+  <use href="#N" transform="translate(0 6) rotate(-22) scale(0.48) translate(-50 -50)"/>
+  <use href="#N" transform="translate(0 402) rotate(-22) scale(0.48) translate(-50 -50)"/>
+  <use href="#N" transform="translate(480 6) rotate(-22) scale(0.48) translate(-50 -50)"/>
+  <use href="#N" transform="translate(480 402) rotate(-22) scale(0.48) translate(-50 -50)"/>
+  <use href="#R" transform="translate(118 17) rotate(18) scale(0.4) translate(-50 -50)"/>
+  <use href="#Q" transform="translate(242 -6) rotate(-14) scale(0.45) translate(-50 -50)"/>
+  <use href="#Q" transform="translate(242 390) rotate(-14) scale(0.45) translate(-50 -50)"/>
+  <use href="#P" transform="translate(365 12) rotate(26) scale(0.35) translate(-50 -50)"/>
+  <use href="#B" transform="translate(62 99) rotate(18) scale(0.47) translate(-50 -50)"/>
+  <use href="#K" transform="translate(189 119) rotate(-15) scale(0.49) translate(-50 -50)"/>
+  <use href="#N" transform="translate(304 91) rotate(21) scale(0.52) translate(-50 -50)"/>
+  <use href="#R" transform="translate(423 112) rotate(-21) scale(0.42) translate(-50 -50)"/>
+  <use href="#P" transform="translate(8 196) rotate(24) scale(0.39) translate(-50 -50)"/>
+  <use href="#P" transform="translate(488 196) rotate(24) scale(0.39) translate(-50 -50)"/>
+  <use href="#Q" transform="translate(114 209) rotate(12) scale(0.52) translate(-50 -50)"/>
+  <use href="#B" transform="translate(246 193) rotate(-18) scale(0.45) translate(-50 -50)"/>
+  <use href="#K" transform="translate(356 217) rotate(16) scale(0.48) translate(-50 -50)"/>
+  <use href="#R" transform="translate(58 302) rotate(-16) scale(0.48) translate(-50 -50)"/>
+  <use href="#N" transform="translate(178 322) rotate(14) scale(0.45) translate(-50 -50)"/>
+  <use href="#P" transform="translate(309 309) rotate(-22) scale(0.36) translate(-50 -50)"/>
+  <use href="#B" transform="translate(416 289) rotate(21) scale(0.46) translate(-50 -50)"/>
+</svg>

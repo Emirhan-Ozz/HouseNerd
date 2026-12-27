@@ -29,6 +29,21 @@ WordNerd ayrı bir depodadır (`WordNerdRevolution`); portal ona yalnızca bağl
 
 (Portal dosyaya çift tıklayınca da açılır ama gözler, zil ve ışık çalışmaz. Oyunlar sunucu olmadan açılmaz.)
 
+## Otomatik kontrol
+
+Node.js 24 ve kurulu Chrome ile depo kökünde çalıştır:
+
+```sh
+node kontrol.mjs
+node kontrol.mjs chessnerd
+```
+
+İlk komut portalı ve dokuz oyunu, ikincisi yalnızca seçilen oyunu denetler. Betik kendi yerel sunucusunu açar, `uygulama.js` içindeki `SAYFA` yollarını 390 × 844 dokunmatik telefon ve 1440 × 900 masaüstü boyutlarında ziyaret eder. JavaScript hatalarını, işlenmemiş Promise retlerini, `console.error` çağrılarını, yerel kaynak hatalarını ve telefondaki yatay taşmayı oyun ve sayfa adıyla yazar. Seçilen oyunların birim ve içerik testlerini de çalıştırır. Üretim, fotoğraf ve denge betikleri kapsam dışındadır.
+
+Chrome standart konumunda değilse `CHROME_PATH` ile çalıştırılabilir dosyanın yolunu belirt. Geçici profil `.ekip/` altında oluşturulur ve çıkışta temizlenir. Supabase ve WebSocket trafiği kesilir. Başarısız dış kaynak isteği bir kez tekrar denenir. Sorun bulunursa çıkış kodu **1**, tüm kontroller geçerse **0** olur.
+
+FightNerd ve TennisNerd, `oyunlar/ortak/js/vendor/three/` altındaki Three.js 0.180.0 dosyalarını kullanır. İki oyun da ortak WebGL modüllerini yükler. FightNerd ayrıca görüntü efektleri için gereken modülleri yükler. Dosyalar resmi `three` npm paketinden alınmıştır. MIT lisansı aynı klasördedir.
+
 ## Yayınlamak
 
 Portaldaki oyun bağlantıları `../oyunlar/chessnerd/` biçimindedir; `web/` ve `oyunlar/` yan yana yayınlanmalı, yani GitHub Pages'te kaynak olarak `main` dalının kökü (`/`) seçilmeli. Kökteki `index.html` ziyaretçiyi `web/` klasörüne götürür. Yalnızca `web/` yayınlanacaksa bağlantıları oyunların tam adresiyle değiştir.
@@ -54,7 +69,7 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 
 ## Ortak paket (`oyunlar/ortak/`)
 
-ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: temalar ve manzaraları, özel gün temaları, Nerdy, dil ve göz düğmesi, arkadaşlar. Kendi dünyası olan RunNerd, FastNerd, BlockNerd ve FightNerd ile portal bundan yalnızca arkadaşları kullanır. WordNerd'den alındı, düzeltme burada yapılır; oyunların içinde kopyası yoktur. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
+Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd ayrıca temaları, manzaraları, Nerdy'yi, dil ve göz düğmelerini paylaşır. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
 
 | Dosya | İşi |
 | --- | --- |
@@ -63,12 +78,16 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 | `js/tema.js`, `js/themefx.js`, `css/temalar.css`, `css/scenery.css`, `css/holidays.css` | Tema seçimi, manzaralar, özel günlerde kendiliğinden açılan temalar |
 | `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
+| `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
+| `js/hesap-menu.js`, `js/hesap-ekran.js` | Hesap düğmesi, giriş, kayıt, kurtarma kodu ve çıkış onayı. Pencere ilk tıklamada yüklenir. Oyun sürerken açılmaz. |
 | `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
 | `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
 | `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 
-**Arkadaşlar nasıl çalışır:** Hesap yok. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır (hepsi aynı adreste durur); WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
+**Oturum** aynı tarayıcı ve adreste WordNerd ile paylaşılır. Misafirler doğrudan oynayabilir. Üye girişi ve çıkışı açık sekmelere de yansır. Kayıtta kurtarma kodu yalnızca bir kez gösterilir. Şifre yenileme ve hesap ayarları WordNerd'de açılır.
+
+**Arkadaşlık** için hesap gerekmez. Arkadaşlar giriş yapınca hesap adını, çıkınca yerel takma adı görür. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır. WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
 
 **Arkadaşla ne oynanır:** ChessNerd, BallNerd ve TennisNerd'de (tenis, masa tenisi) canlı maç. Ötekilerde yarış: ikisi aynı anda, kendi ekranında, aynı kodla kurulan aynı oyunu oynar, puanlar çubukta karşılaşır (`#/yaris/<kod>`, CandyNerd'de `#/telas/<kod>`). Yarış sayfası `eko.yaris(kod)` alır, `puan(p)`, `bitti(p)` ve `kapat()` çağırır. Yarış, tek kişilik kayıtları (FightNerd'de yarım kalan koşu gibi) değiştirmez.
 
@@ -83,6 +102,8 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır. Bu yüzden `ortak/` içe aktarması kendi satırında durur.
 
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
+- `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
+- `node --test test/hesap-ekran.mjs` portal ve dokuz oyunda hesap penceresini aynı sahte sunucuyla sınar. Tam kontrole dahildir.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 
@@ -90,10 +111,15 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 
 WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.
 
+WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur: alt köşelerde o temanın malzemesinden iki büyük taş (`assets/img/manzara/<tema>.svg`, `.satranc-manzara`). Durağandır, tahtanın ve yazının arkasında kalır; yalnızca seçili temanın dosyası iner.
+
+Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (ceviz, akçaağaç, kiraz, mermer, arduvaz, kâğıt, buz, zümrüt, gece mavisi, mercan, kum, neon ızgara). Dokuların çizimini ve renklerini `test/tahta-uret.mjs` yazar (`assets/img/tahta/`, `assets/css/tahta.css`); elle düzenlenmez. Renk körü modu ayarlardan açılır, seçilmemişse WordNerd'deki seçime uyar; işaretleri renk yanında biçimle de ayırır.
+
 | Dosya (`oyunlar/chessnerd/assets/js/`) | İşi |
 | --- | --- |
 | `satranc.js`, `motor.js` | Kurallar ve bilgisayar rakip; motor `isci.js` içinde ayrı iş parçacığında çalışır, `beyin.js` onu çağırır |
-| `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve üç taş takımı |
+| `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve yedi taş takımı: `taslar.js` içinde canlı, klasik, harf; `taslar-ek.js` içinde turnuva, cam, ahşap oyma, piksel (hepsi burada çizildi; `test/icerik.mjs` eksiksizliği ve tahtalarda seçilmeyi denetler) |
+| `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
 | `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır, veritabanına yazmaz |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
@@ -101,6 +127,7 @@ WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa 
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |
 
 - `node test/kural.mjs`, `node test/motor.mjs`, `node test/icerik.mjs`: kurallar, motor ve bütün içerik (bulmaca, ders, açılış). Bu dosyalardan biri değişince çalıştır.
+- Tahta rengi ya da çizimi değişince `node test/tahta-uret.mjs`, ardından `node --test test/tahta.mjs`.
 - `node test/bulmaca-uret.mjs` yeni bulmaca üretir; `test/surucu.js` tarayıcıda oyunu kendi kendine oynar.
 - CSS ya da betik değişince `sh test/surum.sh 3` gibi bir komutla bütün `?v=` sayılarını birlikte artır.
 
@@ -216,7 +243,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 
 ## FightNerd
 
-Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, konuklardan güçler, koşu bitince mürekkeple kalıcı geliştirme. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, konuklardan güçler, koşu bitince mürekkeple kalıcı geliştirme. Üç boyutlu çizim için gereken Three.js dosyaları oyunla birlikte aynı sunucudan yüklenir.
 
 | Dosya (`oyunlar/fightnerd/assets/js/`) | İşi |
 | --- | --- |
@@ -236,7 +263,7 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 
 ## TennisNerd
 
-Üç boyutlu tenis ve masa tenisi. On dört temanın her biri bir kort ve bir masadır. Üç boyut için `three.js` kullanır; kitaplık `index.html` içindeki adresten (jsdelivr) gelir, yani oyun internet ister.
+Üç boyutlu tenis ve masa tenisi. On dört temanın her biri bir kort ve bir masadır. Üç boyutlu çizim için gereken Three.js dosyaları oyunla birlikte aynı sunucudan yüklenir. Arkadaşla canlı maç için internet bağlantısı gerekir.
 
 | Dosya (`oyunlar/tennisnerd/assets/js/`) | İşi |
 | --- | --- |

@@ -4,8 +4,8 @@
 // Eşleşme:  A davet kodu üretir (kanal 1) -> B bağlantıyı açıp "istek" yollar -> A yalnızca ilk geleni kabul eder ve ona yeni, gizli bir kanal verir (kanal 2).
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
-import { Hat, rastKod, kodMu } from './hat.js?v=7';
-import { temaGecerli } from './tema.js?v=7';
+import { Hat, rastKod, kodMu } from './hat.js?v=10';
+import { temaGecerli } from './tema.js?v=10';
 const AD = 'nerd-1', COK = 30, OMUR = 14 * 864e5;
 export const OYUNLAR = { wordnerd: 'WordNerd', chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: 'BallNerd', runnerd: 'RunNerd', fastnerd: 'FastNerd', blocknerd: 'BlockNerd', fightnerd: 'FightNerd', tennisnerd: 'TennisNerd' };
 /** Arkadaşın görülebileceği yerler: oyunlar ve apartmanın ana sayfası */
@@ -46,7 +46,8 @@ let C = null, hat = null, gizliS = 0; const canli = new Map(), tepkiZ = new Map(
 export const arkadaslar = () => Object.values(K.ark).sort((a, b) => acikMi(b) - acikMi(a) || (b.son || b.eklendi) - (a.son || a.eklendi));
 export const acikMi = f => { const c = canli.get(f.kanal); return !!c && !f.bekliyor && (c.p || Date.now() - c.b < 9e5); };
 export const acikSayi = () => Object.values(K.ark).filter(acikMi).length;
-export const adim = () => temizAd(C?.D.ad) || K.ad || C?.T('Oyuncu', 'Player') || 'Nerd';
+// Hesap adı yalnızca oturum açıkken görünür. Misafirin kayıtlı adı değişmez.
+export const adim = () => temizAd(C?.hesapAdi?.()) || temizAd(C?.D.ad) || K.ad || C?.T('Oyuncu', 'Player') || 'Nerd';
 /** Arkadaşların listesinde Nerdy'm hangi kıyafette görünür: sayfanın teması; teması olmayan oyunda WordNerd'de seçilen */
 export const temam = () => { let w = null; try { w = localStorage.getItem('wn_theme'); } catch { /* kapalı */ } return temaGecerli(document.documentElement.dataset.theme || w); };
 const bilgi = () => (K.gorun ? { id: K.kimlik, ad: adim(), tema: temam(), oyun: C.oyun, gun: K.gun?.t === bugun() ? K.gun : undefined, y: K.yaris?.ben ? { k: K.yaris.kod, p: K.yaris.ben.p, b: K.yaris.ben.b } : undefined } : null);

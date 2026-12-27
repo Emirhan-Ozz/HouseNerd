@@ -1,5 +1,5 @@
 // Sokaktaki her şeyin biçimi. Engellerin oyuncuya bakan yüzü z=0'dadır, gövdesi -z'ye uzanır. Ölçüler parkur.js'teki TUR ile aynıdır.
-import { M } from './gl.js?v=5'; import { MAL as L } from './cizer.js?v=5'; import { O } from './orgu.js?v=5'; import { CATI, TUR } from './parkur.js?v=5';
+import { M } from './gl.js?v=7'; import { MAL as L } from './cizer.js?v=7'; import { O } from './orgu.js?v=7'; import { CATI, TUR } from './parkur.js?v=7';
 const { sin, cos, PI } = Math, KOYU = '#1b1c22', KREM = '#fff3dc', AHSAP = '#b9793e', AHSAPK = '#8a5427', DEMIR = '#3a4150', KIR = '#d8322c', SARI = '#ffc21f', YAPRAK = '#4fa64a', YAPRAKA = '#7cc95a', BEYAZ = '#ffffff';
 let g = 11; const r = (a = 0, b = 1) => a + (b - a) * ((g = g * 16807 % 2147483647) / 2147483647), sec = l => l[Math.floor(r() * l.length)];
 const yesil = (o, x, y, z, b, renk = YAPRAK) => { o.renk(renk, L.yaprak).yr(M.tasi(x, y, z), M.dy(r(0, 6)), M.olc(1, r(.78, .95), 1)).kure(b, 10, 7); }, tac = (o, x, y, z, b, n = 7, a = YAPRAK, c = YAPRAKA) => { yesil(o, x, y, z, b, a); for (let i = 0; i < n; i++) { const q = i / n * 6.283 + r(0, .5), k = r(.55, .8); yesil(o, x + cos(q) * b * .75, y + r(-.15, .5) * b, z + sin(q) * b * .75, b * k, i % 2 ? a : c); } };

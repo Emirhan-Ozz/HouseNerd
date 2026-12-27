@@ -75,7 +75,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .filters :is(input, select) { min-height: 38px !important; }
 .filters .btn { min-height: 38px; }
 /* ---------- Üst menü ---------- */
-.topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; height: var(--bar); padding: 0 max(18px, calc((100vw - 1240px) / 2)); background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 1px 0 var(--border); view-transition-name: topbar; }
+.topbar { --ek-ev-kenar: max(18px, calc((100vw - 1240px) / 2)); position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; height: var(--bar); padding: 0 var(--ek-ev-kenar); background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 1px 0 var(--border); view-transition-name: topbar; }
 .brand { display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; font-weight: 850; font-size: 1.35rem; letter-spacing: -.03em; }
 .brand-text > span { color: var(--accent-ink); }
 .brand .nerdy { width: 42px; }

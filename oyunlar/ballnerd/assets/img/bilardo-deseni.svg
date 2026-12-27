@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396">
+  <defs>
+    <g id="top" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+      <circle r="29"/>
+      <circle r="14"/>
+      <path d="M-18-15q-5 4-6 10"/>
+      <ellipse cy="-5" rx="4.5" ry="4"/>
+      <ellipse cy="4" rx="5.5" ry="5"/>
+    </g>
+    <g id="tebesir" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-27 25-15 0-3-25-15zM-25-15v26L0 24l25-13v-26M0-3v27M-25 2 0 15 25 2"/>
+      <ellipse cy="-15" rx="9" ry="4"/>
+    </g>
+  </defs>
+  <use href="#top" transform="translate(58 58) rotate(-16)"/>
+  <use href="#tebesir" transform="translate(194 104) rotate(15)"/>
+  <use href="#top" transform="translate(358 57) rotate(23) scale(.9)"/>
+  <use href="#tebesir" transform="translate(414 195) rotate(-19)"/>
+  <use href="#top" transform="translate(110 208) rotate(18) scale(.88)"/>
+  <use href="#top" transform="translate(274 253) rotate(-14)"/>
+  <use href="#tebesir" transform="translate(48 326) rotate(16) scale(.85)"/>
+  <use href="#tebesir" transform="translate(376 340) rotate(-10) scale(.88)"/>
+  <use href="#top" transform="translate(191 355) rotate(8) scale(.76)"/>
+</svg>

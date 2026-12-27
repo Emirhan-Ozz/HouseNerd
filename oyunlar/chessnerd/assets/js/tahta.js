@@ -1,8 +1,8 @@
 // Tahta: taşları çizer, sürükleme ve tıklamayı alır, hamleleri canlandırır. Oyunun kendisini bilmez;
 // kimin hangi hamleyi yapabileceğini sayfa söyler (izin, yasal), oynanmak isteneni onHamle ile sayfaya bildirir.
-import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=5';
-import { tasSvg, tasKodu, damaSvg } from './taslar.js?v=5';
-import { T, tasAdi } from './dil.js?v=5';
+import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=13';
+import { tasSvg, tasKodu, damaSvg } from './taslar.js?v=13';
+import { T, tasAdi } from './dil.js?v=13';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2,.85,.25,1)';
@@ -13,17 +13,18 @@ export class Tahta {
    * @param {HTMLElement} yer
    * @param {{ yon?: 'w'|'b', kucuk?: boolean, onHamle?: (uci: string, m: number) => void, onCiz?: Function, onsoz?: boolean }} o
    */
-  constructor(yer, { yon = 'w', kucuk = false, onHamle = null, onsoz = true, serbest = null, kural = null, onKare = null } = {}) {
+  constructor(yer, { yon = 'w', kucuk = false, onHamle = null, onsoz = true, serbest = null, kural = null, onKare = null, onizleme = false } = {}) {
     this.yon = yon; this.kucuk = kucuk; this.onHamle = onHamle; this.onsozAcik = onsoz; this.serbest = serbest; this.kural = kural; this.onKare = onKare;
     // serbest: konum kurarken (nereden, nereye). kural: derslerde satranç kuralı yerine { hedefler(kare), oyna(a, b, birak) }. onKare: yalnızca kareye basmak yeter
     this.izin = null; this.konum = new Konum(); this.taslar = new Map(); this.secili = null; this.onsoz = null; this.cizimler = []; this.oneri = []; this.sonHamle = null;
     this.kok = document.createElement('div');
-    this.kok.className = 'tahta' + (kucuk ? ' kucuk' : '');
+    this.kok.className = 'tahta' + (kucuk ? ' kucuk' : '') + (onizleme ? ' onizleme' : '');
     this.kok.innerHTML = `<div class="tahta-ic"><div class="zemin">${damaSvg}</div><div class="izler"></div><div class="tas-kat"></div><svg class="oklar" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="koor" aria-hidden="true"></div><i class="kose"></i><i class="kose"></i><i class="kose"></i><i class="kose"></i></div>`;
     this.ic = this.kok.firstChild; this.izler = this.kok.querySelector('.izler'); this.kat = this.kok.querySelector('.tas-kat'); this.okSvg = this.kok.querySelector('.oklar'); this.koseler = [...this.kok.querySelectorAll('.kose')];
     yer.append(this.kok);
     this.koordinat();
-    if (!kucuk) this.dinle();
+    if (onizleme) this.kok.setAttribute('aria-hidden', 'true'); // ayarlardaki örnek: görünür, oynanmaz
+    else if (!kucuk) this.dinle();
     tahtalar.add(this);
     this.kur(this.konum, { animasyon: false });
   }

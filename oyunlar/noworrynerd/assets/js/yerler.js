@@ -1,5 +1,5 @@
 // Adadaki yerlerin küçük maketleri. Eşyalardan kurulur; haritada, kartlarda ve oyun girişinde aynısı durur.
-import { ESYA, parcaSvg, C, E, R, Y } from './esya.js?v=4';
+import { ESYA, parcaSvg, C, E, R, Y } from './esya.js?v=7';
 const L = '#14304a', es = (ad, x, y, s = 1, d = 0) => `<g transform="translate(${x} ${y})${d ? ` rotate(${d})` : ''} scale(${s})">${parcaSvg(ESYA[ad])}</g>`, p = (...l) => parcaSvg(l), golge = (x, y, a) => p([E(x, y, a, a * .28), '#14304a26']);
 const agac = (x, y, s = 1, c = '#4fb35a') => `<g transform="translate(${x} ${y}) scale(${s})">${p([R(-4, -16, 8, 18, 3), '#8a5a34'], [C(0, -34, 20) + C(-14, -24, 14) + C(14, -24, 14), c], [C(-7, -40, 7), '#ffffff44'])}</g>`;
 const palm = (x, y, s = 1, yon = 1) => `<g transform="translate(${x} ${y}) scale(${s * yon} ${s})">${p(['M-5 0Q-3 -34 12 -62L18 -60Q6 -32 6 0Z', '#8a5a34'], ['M15 -61C-4 -86 -28 -76 -30 -58C-16 -70 0 -68 15 -61ZM15 -61C20 -88 48 -88 54 -68C40 -76 26 -72 15 -61Z', '#3fa655'], ['M15 -61C-10 -64 -22 -46 -18 -32C-8 -48 2 -56 15 -61ZM15 -61C38 -66 52 -50 48 -36C40 -48 28 -58 15 -61Z', '#2f8f4e'], [C(12, -56, 4) + C(20, -56, 4), '#6e4420'])}</g>`;

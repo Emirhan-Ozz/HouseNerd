@@ -1,11 +1,11 @@
 // Defter: çıkartmalar, rekorlar, sayılar.
-import { OYUNLAR } from './oyunlar.js?v=4';
-import { YER, yerSvg } from './yerler.js?v=4';
-import { CIKARTMA, cikartmaBak } from './cikartma.js?v=4';
-import { esyaSvg } from './esya.js?v=4';
-import { D, toplamMadalya, madalya, gunSeri } from './kayit.js?v=4';
-import { T } from './dil.js?v=4';
-import { esc, uclu, kisa, sayi, nerdy } from './parca.js?v=4';
+import { OYUNLAR } from './oyunlar.js?v=7';
+import { YER, yerSvg } from './yerler.js?v=7';
+import { CIKARTMA, cikartmaBak } from './cikartma.js?v=7';
+import { esyaSvg } from './esya.js?v=7';
+import { D, toplamMadalya, madalya, gunSeri } from './kayit.js?v=7';
+import { T } from './dil.js?v=7';
+import { esc, uclu, kisa, sayi, nerdy } from './parca.js?v=7';
 export default function (kok, { baslik }) {
   baslik(T('Defter', 'Notebook')); cikartmaBak(); const al = CIKARTMA.filter(c => D.cikartma[c[0]]).length, dk = Math.round(D.ist.sure / 60);
   kok.innerHTML = `<header class="bas gun-bas"><div><h1>${D.ad ? esc(T(`${D.ad} buradaydı`, `${D.ad} was here`)) : T('Tatil defteri', 'Holiday notebook')}</h1><p>${T(`${toplamMadalya()} madalya, ${sayi(D.ist.oyun)} oyun, ${sayi(dk)} dakika. Günlük seri ${gunSeri()}.`, `${toplamMadalya()} medals, ${sayi(D.ist.oyun)} games, ${sayi(dk)} minutes. Daily streak ${gunSeri()}.`)}</p></div>${nerdy('read', 'gun-nerdy')}</header>

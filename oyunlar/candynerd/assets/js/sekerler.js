@@ -1,6 +1,6 @@
 // Bütün şeker, alet ve engel çizimleri. Her biri 100x100'lük kutudadır (kâse 200x200).
 // sahne.js bunları resme çevirip tuvale basar; sayfalar <use href="#sk-ad"> ile gösterir.
-import { dil } from './dil.js?v=5';
+import { dil } from './dil.js?v=8';
 
 const lin = (id, l, x1 = 0, y1 = 0, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${l.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
 const rad = (id, l, cx = .5, cy = .5, r = .5) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${l.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</radialGradient>`;

@@ -1,7 +1,7 @@
 // Kaypak Kartlar: eşleri bul. Üç yanlışta bir iki kapalı kart gözünün önünde yer değiştirir.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=4';
-import { esya } from '../esya.js?v=4';
-import { tahta } from '../sahneler.js?v=4';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=7';
+import { esya } from '../esya.js?v=7';
+import { tahta } from '../sahneler.js?v=7';
 const RESIM = ['karpuz', 'yildizi', 'dondurma', 'yelken', 'papagan', 'capa', 'hindistan', 'semsiye', 'balik', 'fener', 'cicek', 'top', 'kabuk', 'ananas', 'yengec', 'limon'], FON = ['#ffd8dc', '#cfeef2', '#fff0b8', '#d9ebff', '#dcf3cf', '#e6dcff', '#ffe0c2', '#d3f4e6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, AS = dik ? [[4, 4], [4, 5], [4, 6]] : [[6, 3], [7, 4], [8, 4]]; const EL = dik ? [[4, 3], [4, 4], [4, 5]] : [[4, 3], [6, 3], [6, 4]];

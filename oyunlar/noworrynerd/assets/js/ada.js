@@ -1,10 +1,10 @@
 // Ada haritası: on sekiz yerin çevresine çizilen dairelerin birleşimi kıyıyı oluşturur. Geniş ekranda enine, telefonda boyuna.
-import { YER, yerSvg, palm } from './yerler.js?v=4';
-import { OYUNLAR } from './oyunlar.js?v=4';
-import { esyaSvg } from './esya.js?v=4';
-import { D, madalya } from './kayit.js?v=4';
-import { uclu, esc, nerdy } from './parca.js?v=4';
-import { T } from './dil.js?v=4';
+import { YER, yerSvg, palm } from './yerler.js?v=7';
+import { OYUNLAR } from './oyunlar.js?v=7';
+import { esyaSvg } from './esya.js?v=7';
+import { D, madalya } from './kayit.js?v=7';
+import { uclu, esc, nerdy } from './parca.js?v=7';
+import { T } from './dil.js?v=7';
 const EN = { W: 1600, H: 900, r: 176, l: [[385, 150], [662, 128], [938, 140], [1214, 160], [1368, 342], [1092, 326], [815, 318], [540, 322], [262, 344], [246, 542], [528, 520], [808, 516], [1084, 524], [1364, 540], [1216, 730], [940, 714], [664, 712], [392, 730]], palm: [[118, 470, 1.2, -1], [1500, 480, 1.25, 1], [1080, 250, .7, 1], [410, 460, .7, -1], [950, 640, .65, 1], [520, 690, .7, -1]] };
 const BOY = { W: 780, H: 1650, r: 148, l: [[150, 150], [390, 200], [632, 152], [634, 420], [392, 466], [148, 422], [150, 692], [392, 736], [632, 694], [634, 962], [390, 1006], [148, 964], [150, 1232], [392, 1276], [632, 1234], [632, 1496], [390, 1530], [148, 1498]], palm: [[270, 110, .7, 1], [520, 350, .6, -1], [270, 640, .65, 1], [516, 900, .65, 1], [262, 1180, .7, -1], [508, 1440, .65, 1]] };
 const da = (l, r, f, ek = '') => `<g fill="${f}"${ek}>${l.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;

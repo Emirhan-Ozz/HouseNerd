@@ -1,19 +1,19 @@
 // Bulmacalar: sınırsız (puanlı), günün bulmacası, Fırtına ve Seri.
-import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina } from './kayit.js?v=5';
-import { T, dil } from './dil.js?v=5';
-import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=5';
-import { Cozucu, KONU, konuAdi } from './cozucu.js?v=5';
-import { BULMACALAR } from './bulmacalar.js?v=5';
-import { gunluk } from './gunluk.js?v=5';
-import { cal } from './ses.js?v=5';
-import { basar } from './basarim.js?v=5';
-import { analizYolu } from './baglanti.js?v=5';
-import { miniTahta } from './tahta.js?v=5';
+import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina } from './kayit.js?v=13';
+import { T, dil } from './dil.js?v=13';
+import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=13';
+import { Cozucu, KONU, konuAdi } from './cozucu.js?v=13';
+import { BULMACALAR } from './bulmacalar.js?v=13';
+import { gunluk } from './gunluk.js?v=13';
+import { cal } from './ses.js?v=13';
+import { basar } from './basarim.js?v=13';
+import { analizYolu } from './baglanti.js?v=13';
+import { miniTahta } from './tahta.js?v=13';
 
 const dkSn = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 const S = D.bulmaca, sirada = c => (c.ben === 'w' ? T('Beyaz oynar', 'White to move') : T('Siyah oynar', 'Black to move'));
 const cozSay = () => { S.cozulen++; if (S.cozulen >= 100) basar('yuz'); sakla(); };
-const cerceve = (ana, yan, sinif = '') => { ana.innerHTML = `<div class="bulmaca ${sinif}"><div class="orta"><div class="tahta-yer"></div></div><section class="panel card">${yan}</section></div>`; canlandir(ana); };
+const cerceve = (ana, yan, sinif = '') => { ana.innerHTML = `<div class="bulmaca ${sinif}" data-suruyor><div class="orta"><div class="tahta-yer"></div></div><section class="panel card">${yan}</section></div>`; canlandir(ana); };
 
 export default function (ana, { yol, baslik }) {
   if (yol[0] === 'gunluk') return gunlukSayfa(ana, baslik);
@@ -45,10 +45,10 @@ function sinirsiz(ana, baslik, konu, tek, hatali) {
     S.gorulen = [...S.gorulen.filter(x => x !== b.no), b.no].slice(-600); sonuclar.push(dogru); sakla(); ust();
   }
   const ust = () => { $('#bPuan').textContent = Math.round(S.puan); $('#bSon').innerHTML = sonuclar.slice(-12).map(d => `<i class="${d ? 'd' : 'y'}">${simge(d ? 'plus' : 'close', 12)}</i>`).join(''); };
-  function son(cozdu) { bitti = true; $('#bBas').textContent = cozdu ? (yanildi ? T('Sonunda buldun', 'Got there in the end') : sec([T('Harika!', 'Excellent!'), T('Tam isabet!', 'Spot on!'), T('Nefis!', 'Lovely!')])) : T('Çözüm buydu', 'That was the solution'); $('#bAlt').textContent = T(`Zorluk: ${b.puan}`, `Difficulty: ${b.puan}`); $('#bKonu').innerHTML = b.konular.map(k => `<a class="chip" href="#/bulmaca/konu/${k}">${konuAdi(k)}</a>`).join(''); if (cozdu && !yanildi) WN.nerdyReact(n, sec(['cheer', 'dance', 'clap', 'spin']), 1800); dugme(); }
+  function son(cozdu) { bitti = true; ana.firstChild.removeAttribute('data-suruyor'); $('#bBas').textContent = cozdu ? (yanildi ? T('Sonunda buldun', 'Got there in the end') : sec([T('Harika!', 'Excellent!'), T('Tam isabet!', 'Spot on!'), T('Nefis!', 'Lovely!')])) : T('Çözüm buydu', 'That was the solution'); $('#bAlt').textContent = T(`Zorluk: ${b.puan}`, `Difficulty: ${b.puan}`); $('#bKonu').innerHTML = b.konular.map(k => `<a class="chip" href="#/bulmaca/konu/${k}">${konuAdi(k)}</a>`).join(''); if (cozdu && !yanildi) WN.nerdyReact(n, sec(['cheer', 'dance', 'clap', 'spin']), 1800); dugme(); }
   function dugme() { const d = (is, i, tr, en, s = '') => `<button type="button" class="btn ${s}" data-is="${is}">${simge(i, 18)}<span>${T(tr, en)}</span></button>`; $('#bEylem').innerHTML = bitti ? d('sonraki', 'sonraki', 'Sıradaki', 'Next', 'primary big') + `<a class="btn small" href="#/${analizYolu(b.fen, b.hamleler, c.ben)}">${simge('chart', 18)}<span>${T('Analiz et', 'Analyse')}</span></a>` : d('ipucu', 'ampul', 'İpucu', 'Hint', 'small') + d('goster', 'eye', 'Çözümü göster', 'Show solution', 'small'); }
   function yeni(x) {
-    b = x || siradaki(konu, hatali); yanildi = bitti = false; $('#bFark').textContent = ''; $('#bKonu').innerHTML = konu ? `<span class="badge">${konuAdi(konu)}</span>` : '';
+    b = x || siradaki(konu, hatali); yanildi = bitti = false; ana.firstChild.toggleAttribute('data-suruyor', !!b); $('#bFark').textContent = ''; $('#bKonu').innerHTML = konu ? `<span class="badge">${konuAdi(konu)}</span>` : '';
     if (!b) { $('#bBas').textContent = T('Kaçırdığın bulmaca kalmadı!', 'No missed puzzles left!'); $('#bAlt').textContent = ''; $('#bEylem').innerHTML = `<a class="btn primary" href="#/bulmaca">${T('Yeni bulmacalar', 'New puzzles')}</a>`; return; }
     c.yukle(b); $('#bBas').textContent = sirada(c); $('#bAlt').textContent = T('En iyi hamleyi bul.', 'Find the best move.'); ust(); dugme();
   }
@@ -82,6 +82,7 @@ function gunlukSayfa(ana, baslik) {
     g.ms += t0 ? Date.now() - t0 : 0; t0 = 0; g.bitti = true; g.kaldi = !cozdu; sakla(); if (cozdu) { cozSay(); konfeti(); cal('kazan'); WN.nerdyReact(n, 'dance', 4000); const s = gunlukSeri(no); if (s >= 3) basar('gun3'); if (s >= 7) basar('gun7'); if (s >= 30) basar('gun30'); } else { cal('kaybet'); WN.nerdyReact(n, 'sad', 3000); setTimeout(() => c.goster(), 700); } bitik();
   }
   function bitik() {
+    ana.firstChild.removeAttribute('data-suruyor');
     const s = gunlukSeri(no); $('#gBas').textContent = g.kaldi ? T('Bugünkü zordu', 'A tough one today') : T('Günün bulmacası tamam!', 'Daily puzzle solved!');
     $('#gAlt').innerHTML = `${T('Süre', 'Time')}: <b>${dkSn(g.ms)}</b>${s ? ` · ${T(`${s} gün üst üste`, `${s} day streak`)}` : ''} · ${T('Zorluk', 'Difficulty')}: ${b.puan}`;
     $('#gEylem').innerHTML = `<button type="button" class="btn primary big" data-is="paylas">${simge('paylas', 20)}${T('Sonucu paylaş', 'Share result')}</button><a class="btn" href="#/${analizYolu(b.fen, b.hamleler, b.fen.split(' ')[1] === 'w' ? 'b' : 'w')}">${simge('chart', 18)}${T('Analiz et', 'Analyse')}</a><a class="btn" href="#/bulmaca">${simge('infinity', 18)}${T('Başka bulmaca', 'More puzzles')}</a><p class="muted small yarin"></p>`; yarinYaz();
@@ -115,6 +116,7 @@ function firtina(ana, baslik) {
   const gec = ms => setTimeout(() => { if (!kapali && !bitti) c.yukle(b = sonraki(), { hizli: true }); }, ms);
   const say = () => { if (!basladi || bitti) return; const t = Date.now(); kalan -= t - son; son = t; const s = $('#fSaat'); s.textContent = saatYaz(kalan); s.classList.toggle('az', kalan < 20000); if (kalan <= 0) dur(); };
   function dur() {
+    ana.firstChild.removeAttribute('data-suruyor');
     bitti = true; c.bitik = true; c.tahta.izin = null; const rekor = skor > D.firtina.en; if (rekor) D.firtina.en = skor; D.firtina.son = [{ t: Date.now(), s: skor }, ...D.firtina.son].slice(0, 30); sakla(); if (skor >= 10) basar('fir10'); if (skor >= 25) basar('fir25');
     cal(rekor && skor ? 'kazan' : 'berabere'); if (rekor && skor) konfeti();
     const p = pencere(`<div class="sonuc">${nerdy(rekor ? 'cheer' : 'clap', 'dev')}<h2>${T(`${skor} bulmaca`, `${skor} puzzles`)}</h2><p>${rekor && skor ? T('Yeni rekor!', 'New record!') : `${T('Rekorun', 'Your best')}: ${D.firtina.en}`} · ${T('En uzun zincir', 'Longest streak')}: ${enZincir}</p>${kacanlar(kacan.slice(0, 6))}<div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="yine">${simge('refresh', 20)}${T('Bir daha', 'Again')}</button><button type="button" class="btn big" data-kapat="paylas">${simge('paylas', 20)}${T('Paylaş', 'Share')}</button></div></div>`, { sinif: 'sonuc-pencere' });
@@ -130,7 +132,7 @@ function seri(ana, baslik) {
   cerceve(ana, `${sekmeler('seri')}<div class="fir-ust"><div class="fir-skor"><b id="sSkor">0</b><small>${T('üst üste', 'in a row')}</small></div></div><div class="bul-ust">${nerdy('idle')}<div><h2 id="sBas">${T('Tek yanlışta biter', 'One mistake ends it')}</h2><p id="sAlt" class="muted">${T('Süre yok. Bulmacalar gittikçe zorlaşır, bir kez pas geçebilirsin.', 'No clock. Puzzles get harder and harder. You can skip once.')}</p></div></div><div class="eylem-dugme" id="sEylem"><button type="button" class="btn" data-is="atla">${simge('sonraki', 18)}${T('Pas geç (1)', 'Skip (1)')}</button></div><p class="muted small">${T('Rekorun', 'Your best')}: <b>${D.seri.en}</b></p>`, 'seri');
   const n = $('.bul-ust .nerdy', ana), c = new Cozucu($('.tahta-yer', ana), {
     dogru: () => WN.nerdyReact(n, 'hop', 800), bitti: () => { skor++; cozSay(); $('#sSkor').textContent = skor; $('#sBas').textContent = T(`Sıradaki zorluk: ${Math.min(2300, b.puan + 34)}`, `Next difficulty: ${Math.min(2300, b.puan + 34)}`); $('#sAlt').textContent = ''; if (skor >= 15) basar('seri15'); if (skor % 5 === 0) { WN.nerdyReact(n, 'dance', 1500); cal('kombo'); } gec(600); },
-    yanlis: () => { bitti = true; if (!S.hatali.includes(b.no)) S.hatali.push(b.no); const rekor = skor > D.seri.en; if (rekor) D.seri.en = skor; sakla(); WN.nerdyReact(n, 'sad', 2500); setTimeout(() => !kapali && c.goster(), 700); if (rekor && skor) konfeti(); cal(rekor && skor ? 'kazan' : 'kaybet'); $('#sBas').textContent = T(`Seri bitti: ${skor}`, `Streak over: ${skor}`) + (rekor && skor ? ' · ' + T('Yeni rekor!', 'New record!') : ''); $('#sAlt').textContent = T('Doğrusu tahtada oynatılıyor.', 'The solution is playing on the board.'); $('#sEylem').innerHTML = `<button type="button" class="btn primary big" data-is="yine">${simge('refresh', 20)}${T('Bir daha', 'Again')}</button>${skor ? `<button type="button" class="btn" data-is="paylas">${simge('paylas', 18)}${T('Paylaş', 'Share')}</button>` : ''}`; return true; },
+    yanlis: () => { bitti = true; ana.firstChild.removeAttribute('data-suruyor'); if (!S.hatali.includes(b.no)) S.hatali.push(b.no); const rekor = skor > D.seri.en; if (rekor) D.seri.en = skor; sakla(); WN.nerdyReact(n, 'sad', 2500); setTimeout(() => !kapali && c.goster(), 700); if (rekor && skor) konfeti(); cal(rekor && skor ? 'kazan' : 'kaybet'); $('#sBas').textContent = T(`Seri bitti: ${skor}`, `Streak over: ${skor}`) + (rekor && skor ? ' · ' + T('Yeni rekor!', 'New record!') : ''); $('#sAlt').textContent = T('Doğrusu tahtada oynatılıyor.', 'The solution is playing on the board.'); $('#sEylem').innerHTML = `<button type="button" class="btn primary big" data-is="yine">${simge('refresh', 20)}${T('Bir daha', 'Again')}</button>${skor ? `<button type="button" class="btn" data-is="paylas">${simge('paylas', 18)}${T('Paylaş', 'Share')}</button>` : ''}`; return true; },
   });
   const gec = ms => setTimeout(() => { if (!kapali && !bitti) c.yukle(b = sonraki(), { hizli: true }); }, ms);
   ana.addEventListener('click', tikla); function tikla(e) { const is = e.target.closest('[data-is]')?.dataset.is; if (is === 'atla' && atla) { atla = 0; e.target.closest('button').remove(); gec(0); } else if (is === 'paylas') paylas(T(`ChessNerd Seri: üst üste ${skor} bulmaca 🔥`, `ChessNerd Streak: ${skor} puzzles in a row 🔥`) + '\n' + adresi('bulmaca/seri')); else if (is === 'yine') { kapat(); ana.replaceChildren(); kapat = seri(ana, baslik); } }

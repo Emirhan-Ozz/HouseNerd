@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e3d4b9"/><stop offset="1" stop-color="#f3e8d3"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#c3d1c4"/><stop offset="1" stop-color="#f7edd2"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#ddc4a0"/><stop offset="1" stop-color="#eee0c4"/>
+    </linearGradient>
+    <g id="window">
+      <path d="M-138 482V238a138 138 0 0 1 276 0v244z" fill="#f9eed9" stroke="#cbbb9e" stroke-width="3"/>
+      <path d="M-119 464V238a119 119 0 0 1 238 0v226z" fill="url(#glass)" stroke="#acb5a0" stroke-width="4"/>
+      <path d="M0 119v345M-60 135v329m120-329v329M-119 245h238m-238 76h238m-238 76h238" fill="none" stroke="#faf1de" stroke-width="5"/>
+      <path d="M-148 481h296v12h-296z" fill="#d9c6a9"/>
+    </g>
+    <g id="banner">
+      <path d="M-36 150h72v152l-36 21-36-21z" fill="#839889"/>
+      <path d="M-30 156h60v142l-30 17-30-17z" fill="none" stroke="#ddc9a2" stroke-width="2"/>
+      <path d="M-44 149h88" fill="none" stroke="#af9468" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-12 221v-13h6v6h3v-6h6v6h3v-6h6v13l-5 5 2 10 4 5v6h-26v-6l4-5 2-10z" fill="#f7e7c7"/>
+    </g>
+  </defs>
+  <!-- Kemerler, taş silmeler ve salonun bayrakları -->
+  <path fill="url(#wall)" d="M0 0h1440v690H0z"/>
+  <path fill="#efe4ce" d="M0 0h1440v57H0z"/>
+  <path fill="#cdbb9c" d="M0 59h1440v4H0zm0 22h1440v2H0z"/>
+  <use href="#window" x="185" y="47"/>
+  <use href="#window" transform="translate(720 -65) scale(1.28)"/>
+  <use href="#window" x="1255" y="47"/>
+  <path fill="#f7edd9" stroke="#d4c4a8" stroke-width="3" d="M352 83h54v529h-54zm682 0h54v529h-54z"/>
+  <path stroke="#e2d3b8" stroke-width="2" d="M367 101v461m12-461v461m12-461v461m658-461v461m12-461v461m12-461v461"/>
+  <path fill="#e4d5b9" d="M340 83h78v15h-78zm682 0h78v15h-78z"/>
+  <use href="#banner" x="468"/>
+  <use href="#banner" x="972"/>
+  <path fill="#e8dac0" d="M0 592h1440v98H0z"/>
+  <path d="M0 592h1440M0 607h1440m0 72H0" fill="none" stroke="#cbb696" stroke-width="3"/>
+  <!-- Parke, orta halı ve üç basamaklı kürsü -->
+  <path fill="url(#wood)" d="M0 690h1440v210H0z"/>
+  <path d="M88 690 0 759m250-69L34 900m377-210L272 900m285-210L492 900m228-210v210m163-210 65 210m81-210 139 210m22-210 216 210m-54-210 88 69M0 722h1440M0 765h1440M0 825h1440" fill="none" stroke="#bea27e" stroke-opacity=".54" stroke-width="2"/>
+  <path d="M589 714h262l128 186H461z" fill="#96a395"/>
+  <path d="M599 721h242l114 179H485z" fill="none" stroke="#e4cba0" stroke-width="3"/>
+  <path d="M564 635h312l65 92H499z" fill="#ae9574"/>
+  <path d="M564 632h312l16 28H548z" fill="#f6e6c8"/>
+  <path d="M548 660h344v14H548z" fill="#b79a74"/>
+  <path d="M548 674h344l20 15H528z" fill="#ede0c2"/>
+  <path d="M528 689h384v13H528z" fill="#b79a74"/>
+  <path d="M528 702h384l29 17H499z" fill="#ede0c2"/>
+  <path d="M499 719h442v12H499z" fill="#b79a74"/>
+  <!-- Ceviz kürsü ve şah kabartması -->
+  <path d="M664 563h112l-10 69h-92z" fill="#765a43"/>
+  <path d="M657 551h126v13H657zm10 78h106v12H667z" fill="#9a7856"/>
+  <path d="M682 572h76l-5 50h-66z" fill="#8d6d51" stroke="#c9aa79" stroke-width="2"/>
+  <path d="M715 580h10m-5-5v10m-13 29h26m-21-5h16l4-11c-3-4-7-5-12-2-5-3-9-2-12 2z" fill="none" stroke="#f4ddb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,5 +1,5 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Kort, sitenin temasıdır: tema değişince arena değişir. Sayfa oda.kare'ye kendi işini koyar.
-import { D, sakla } from './kayit.js?v=3'; import { DUNYA } from './dunya-ad.js?v=3'; import { giyim, rakipGiyim } from './esya.js?v=3'; import { RAKIP } from './rakipler.js?v=3'; import { azHareket } from './parca.js?v=3';
+import { D, sakla } from './kayit.js?v=6'; import { DUNYA } from './dunya-ad.js?v=6'; import { giyim, rakipGiyim } from './esya.js?v=6'; import { RAKIP } from './rakipler.js?v=6'; import { azHareket } from './parca.js?v=6';
 export const oda = { sahne: null, kare: null, hata: null, dunya: '', spor: '', kilit: false };
 let soz = null, once = 0; const yaziTipi = () => Promise.race([Promise.all(['italic 900 40px Anybody', '600 20px "Albert Sans"'].map(f => document.fonts.load(f, 'NĞŞİnerd0123').catch(() => 0))), new Promise(r => setTimeout(r, 1800))]);
 const dokunma = () => matchMedia('(pointer: coarse)').matches; const sev = () => (D.ayar.kalite === 'oto' ? D.oto ?? (dokunma() ? 1 : 2) : +D.ayar.kalite);
@@ -8,7 +8,7 @@ export function kaliteKur() { const s = oda.sahne; if (!s) return; s.otomatik = 
 export const ayarKur = () => { const s = oda.sahne; if (!s) return; s.yardim = D.ayar.yardim; s.sarsG = azHareket() ? 0 : 1; };
 export function odaAc() {
   return soz ||= (async () => {
-    const [{ Sahne }] = await Promise.all([import('./sahne.js?v=3'), yaziTipi()]), t = document.getElementById('saha'), s = oda.sahne = new Sahne(t, { derece: sev(), otomatik: D.ayar.kalite === 'oto' }); ayarKur(); s.azaldi = d => { D.oto = d; sakla(); };
+    const [{ Sahne }] = await Promise.all([import('./sahne.js?v=6'), yaziTipi()]), t = document.getElementById('saha'), s = oda.sahne = new Sahne(t, { derece: sev(), otomatik: D.ayar.kalite === 'oto' }); ayarKur(); s.azaldi = d => { D.oto = d; sakla(); };
     new ResizeObserver(() => { s.boyut(); try { oda.kare?.(.001); } catch { } }).observe(t); /* boyu değişen tuval boşalır; aynı karede yeniden çizilmezse ekran bir an kararır */ t.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 500); }); requestAnimationFrame(dongu); return s;
   })();
 }

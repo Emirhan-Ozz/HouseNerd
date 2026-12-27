@@ -1,8 +1,8 @@
 // RunNerd'in iskeleti: üst çubuk, ayarlar, sayfalar arası geçiş. Sayfalar sayfa-*.js dosyalarındadır; arkadaki 3B sokak hep aynıdır.
-import { D, sakla, hepsiniSil } from './kayit.js?v=5'; import { T, dil } from './dil.js?v=5'; import { $, $$, esc, simge, simit, pencere, sor, azHareket } from './parca.js?v=5'; import { ses } from './ses.js?v=5'; import { S } from './sahnem.js?v=5'; import { gunTemizle } from './sonuc.js?v=5'; import { bugun } from './kayit.js?v=5'; import { bildir, kopyala } from './parca.js?v=5';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=7';
+import { D, sakla, hepsiniSil } from './kayit.js?v=7'; import { T, dil } from './dil.js?v=7'; import { $, $$, esc, simge, simit, pencere, sor, azHareket } from './parca.js?v=7'; import { ses } from './ses.js?v=7'; import { S } from './sahnem.js?v=7'; import { gunTemizle } from './sonuc.js?v=7'; import { bugun } from './kayit.js?v=7'; import { bildir, kopyala } from './parca.js?v=7';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=10';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=5'), kos: () => import('./sayfa-kos.js?v=5'), yaris: () => import('./sayfa-kos.js?v=5'), gunluk: () => import('./sayfa-gunluk.js?v=5'), meydan: () => import('./sayfa-meydan.js?v=5'), gorev: () => import('./sayfa-gorev.js?v=5'), dolap: () => import('./sayfa-dolap.js?v=5'), defter: () => import('./sayfa-defter.js?v=5') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=7'), kos: () => import('./sayfa-kos.js?v=7'), yaris: () => import('./sayfa-kos.js?v=7'), gunluk: () => import('./sayfa-gunluk.js?v=7'), meydan: () => import('./sayfa-meydan.js?v=7'), gorev: () => import('./sayfa-gorev.js?v=7'), dolap: () => import('./sayfa-dolap.js?v=7'), defter: () => import('./sayfa-defter.js?v=7') };
 /** Arkadaşlar ortak pakettendir; günün en iyi koşusu listelerinde görünür */
 export const eko = arkadaslik({ oyun: 'runnerd', ad: 'RunNerd', D, sakla, T, pencere, sor, bildir, kopyala, sonuc: () => { const p = D.gun[bugun()]?.p; return p ? { p } : null; }, mesgul: () => !!kapat?.suruyor?.() });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['muzik', 'muzik', 'Koşu müziği', 'Running music'], ['sakin', 'eye', 'Az hareket', 'Reduce motion']];

@@ -1,13 +1,13 @@
 // Konum kurma: taşları tahtaya diz, oradan oyna ya da analiz et.
-import { Konum, BASLANGIC } from './satranc.js?v=5';
-import { Tahta } from './tahta.js?v=5';
-import { tasSvg, tasKodu } from './taslar.js?v=5';
-import { T, tasAdi } from './dil.js?v=5';
-import { $, $$, simge, bildir, kopyala } from './parca.js?v=5';
-import { analizYolu } from './baglanti.js?v=5';
-import { oyunBaslat } from './baslat.js?v=5';
-import { seciciHtml, seciciBagla } from './secici.js?v=5';
-import { cal } from './ses.js?v=5';
+import { Konum, BASLANGIC } from './satranc.js?v=13';
+import { Tahta } from './tahta.js?v=13';
+import { tasSvg, tasKodu } from './taslar.js?v=13';
+import { T, tasAdi } from './dil.js?v=13';
+import { $, $$, simge, bildir, kopyala } from './parca.js?v=13';
+import { analizYolu } from './baglanti.js?v=13';
+import { oyunBaslat } from './baslat.js?v=13';
+import { seciciHtml, seciciBagla } from './secici.js?v=13';
+import { cal } from './ses.js?v=13';
 
 export default function (ana, { sorgu, baslik }) {
   baslik(T('Konum kur', 'Set up a position'));

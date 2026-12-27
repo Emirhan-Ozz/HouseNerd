@@ -1,5 +1,5 @@
 // Raketli Nerdy: gövde, gözlük, topu izleyen gözler, iki kemikli kollar, raket. Vuruş anında raketin ortası topun tam üstündedir.
-import * as U from 'three'; import { yont } from './yontu.js?v=3'; import { vinil, ag } from './malzeme.js?v=3'; import { SAPKA } from './sapka.js?v=3'; import { raketGeo } from './raket.js?v=3';
+import * as U from 'three'; import { yont } from './yontu.js?v=6'; import { vinil, ag } from './malzeme.js?v=6'; import { SAPKA } from './sapka.js?v=6'; import { raketGeo } from './raket.js?v=6';
 const K = '#17161f', PI = Math.PI, kis = (v, a, b) => (v < a ? a : v > b ? b : v), kar = (a, b, t) => a + (b - a) * t, yum = t => { t = kis(t, 0, 1); return t * t * (3 - 2 * t); }, V = (x = 0, y = 0, z = 0) => new U.Vector3(x, y, z);
 export const OLC = { tenis: 1.26, masa: .95 };
 const acik = (c, t) => '#' + new U.Color(c).lerp(new U.Color('#ffffff'), t).getHexString(), koy = (c, t) => '#' + new U.Color(c).lerp(new U.Color('#000000'), t).getHexString();

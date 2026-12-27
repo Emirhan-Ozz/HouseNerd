@@ -9,7 +9,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="HouseNerd">
     <meta property="og:description" content="Her dairede başka bir oyun, her oyunda başka bir komşu.">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/gecis.css?v=7">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/gecis.css?v=10">
     <link rel="icon" type="image/svg+xml" href="assets/img/bina/simge.svg">
     <script>
         // Vakit çizimden önce belli olsun ki gökyüzü sonradan renk değiştirmesin.
@@ -18,15 +18,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400..900&display=swap">
-    <link rel="stylesheet" href="assets/css/apartman.css?v=13">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/arkadas.css?v=7">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/ekosistem.css?v=7">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/pencere.css?v=7">
+    <link rel="stylesheet" href="assets/css/apartman.css?v=14">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/arkadas.css?v=10">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/ekosistem.css?v=10">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/pencere.css?v=10">
     <script>window.WN = {}; // ortak/js/nerdy.js buraya yazar</script>
-    <script defer src="../oyunlar/ortak/js/nerdy.js?v=7"></script>
-    <script defer src="assets/js/oyunlar.js?v=13"></script>
-    <script defer src="assets/js/apartman.js?v=13"></script>
-    <script type="module" src="assets/js/arkadas.js?v=13"></script>
+    <script defer src="../oyunlar/ortak/js/nerdy.js?v=10"></script>
+    <script defer src="assets/js/oyunlar.js?v=14"></script>
+    <script defer src="assets/js/apartman.js?v=14"></script>
+    <script type="module" src="assets/js/arkadas.js?v=14"></script>
 </head>
 <body>
 <a class="atla" href="#daireler">Dairelere geç</a>
@@ -34,7 +34,10 @@
 <header class="gok">
     <div class="yildizlar" aria-hidden="true"></div>
     <button type="button" class="gunes" id="vakit" aria-label="Vakti değiştir"><span></span></button>
-    <button type="button" class="arkadaslar ek-ark-d" id="arkadaslar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.500 20c.4-4 3-6.200 6.500-6.200s6.100 2.200 6.500 6.200M15.500 4.700a3.500 3.500 0 0 1 0 6.700M17.600 14.200c2.300.7 3.700 2.700 4 5.800"/></svg><span>Arkadaşlar</span><span class="ek-rozet" hidden></span></button>
+    <div class="kapi">
+        <button type="button" class="arkadaslar ek-ark-d" id="arkadaslar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.500 20c.4-4 3-6.200 6.500-6.200s6.100 2.200 6.500 6.200M15.500 4.700a3.500 3.500 0 0 1 0 6.700M17.600 14.200c2.300.7 3.700 2.700 4 5.800"/></svg><span>Arkadaşlar</span><span class="ek-rozet" hidden></span></button>
+        <button type="button" class="hesap ek-hesap" id="hesap" aria-haspopup="dialog" hidden></button>
+    </div>
     <div class="bulut b1" aria-hidden="true"></div>
     <div class="bulut b2" aria-hidden="true"></div>
     <div class="bulut b3" aria-hidden="true"></div>

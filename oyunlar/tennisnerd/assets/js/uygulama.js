@@ -1,9 +1,9 @@
 // TennisNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D kort hep aynıdır.
-import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=3'; import { T, dil } from './dil.js?v=3'; import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala, azHareket, para } from './parca.js?v=3';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=7';
-import { ses, muzik } from './ses.js?v=3'; import { oda, ayarKur, kaliteKur, tema, odaAc } from './oda.js?v=3';
+import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=6'; import { T, dil } from './dil.js?v=6'; import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala, azHareket, para } from './parca.js?v=6';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
+import { ses, muzik } from './ses.js?v=6'; import { oda, ayarKur, kaliteKur, tema, odaAc } from './oda.js?v=6';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=3'), tur: () => import('./sayfa-tur.js?v=3'), mac: () => import('./sayfa-mac.js?v=3'), kupa: () => import('./sayfa-kupa.js?v=3'), antrenman: () => import('./sayfa-antrenman.js?v=3'), gun: () => import('./sayfa-gun.js?v=3'), dolap: () => import('./sayfa-dolap.js?v=3'), karne: () => import('./sayfa-karne.js?v=3'), iki: () => import('./sayfa-iki.js?v=3'), canli: () => import('./sayfa-canli.js?v=3') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=6'), tur: () => import('./sayfa-tur.js?v=6'), mac: () => import('./sayfa-mac.js?v=6'), kupa: () => import('./sayfa-kupa.js?v=6'), antrenman: () => import('./sayfa-antrenman.js?v=6'), gun: () => import('./sayfa-gun.js?v=6'), dolap: () => import('./sayfa-dolap.js?v=6'), karne: () => import('./sayfa-karne.js?v=6'), iki: () => import('./sayfa-iki.js?v=6'), canli: () => import('./sayfa-canli.js?v=6') };
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 // Ortak paket. Temalar burada renk değil, kortun kendisidir: tema değişince 3D arena değişir
 export const eko = ekosistem({ oyun: 'tennisnerd', ad: 'TennisNerd', D, sakla, T, dil, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec, sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF() });

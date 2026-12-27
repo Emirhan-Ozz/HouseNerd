@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396">
+  <defs>
+    <g id="top" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <circle r="24"/>
+      <path d="M-19-14q19 14 0 28m38-28q-19 14 0 28"/>
+    </g>
+    <g id="raket" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cy="-16" rx="22" ry="27"/>
+      <path d="M-14 5-4 23m18-18L4 23"/>
+      <rect x="-4.5" y="23" width="9" height="22" rx="2"/>
+      <path stroke-width="2.4" d="M-11-32V0M0-36V4m11-36V0m-28-25h34m-35 9h36m-35 9h34"/>
+    </g>
+  </defs>
+  <use href="#top" transform="translate(56 55) rotate(-25)"/>
+  <use href="#raket" transform="translate(181 109) rotate(33)"/>
+  <use href="#top" transform="translate(350 62) rotate(36) scale(.9)"/>
+  <use href="#raket" transform="translate(416 199) rotate(-26) scale(.9)"/>
+  <use href="#top" transform="translate(113 217) rotate(17) scale(.86)"/>
+  <use href="#top" transform="translate(280 219) rotate(-30)"/>
+  <use href="#raket" transform="translate(55 328) rotate(-23) scale(.85)"/>
+  <use href="#raket" transform="translate(325 340) rotate(31) scale(.85)"/>
+  <use href="#top" transform="translate(178 350) rotate(29) scale(.8)"/>
+  <use href="#top" transform="translate(431 322) rotate(-15) scale(.82)"/>
+</svg>

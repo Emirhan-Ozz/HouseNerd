@@ -1,6 +1,6 @@
 // Her oyunun <head>'inde, sayfa çizilmeden önce çalışır: tema, dil, özel gün ve az hareket. Böylece sayfa yanlış renkle açılıp sonra değişmez.
 //   <script src="../ortak/js/basla.js?v=1" data-kayit="candynerd-1" data-kendi="seker"></script>
-//   data-kayit: oyunun localStorage adı     data-kendi: oyunun kendi görünümünün adı (ChessNerd'de yok, o WordNerd'in temasıyla açılır)
+//   data-kayit: oyunun localStorage adı     data-kendi: oyunun kendi görünümünün adı (isteğe bağlı)
 window.WN = {};
 (function (d, s) {
   var yazi = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } };

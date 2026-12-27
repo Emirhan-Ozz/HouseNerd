@@ -105,7 +105,14 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
-- 27.12.2026: İşi yalnızca Codex yapar (`ekip.json` `isciler`); limite takılınca bekçi 30 dakikada bir yeniden dener. Claude'a devredilmez.
+- 27.12.2026: Ortak menü `hesap-menu.js` ile gelir. Pencere ilk tıklamada, `hesap.js` ilk tıklamada ya da kayıtlı oturum görülünce yüklenir. Misafir olarak devam edilirse Supabase kitaplığı inmez. Hesap adı arkadaşlara gösterilirken yerel takma ad korunur.
+
+- 27.12.2026: İşi önce Codex yapar; limite takılınca görevi Claude (Sonnet) devralır, bekçi yarım saatte bir Codex'i yeniden dener (`ekip.json` `isciler`). İlk karar "yalnızca Codex" idi, Deniz gece 02:50'de değiştirdi.
 - 27.12.2026: Tur süresi 90 dakika. Kontrol komutu bekçide en çok 10 dakika sürebilir; hedef 2 dakikanın altı.
 - 27.12.2026: Kontrol, istenenlere ek olarak oyunların birim testlerini de çalıştırır (hepsi birkaç saniye).
 - 27.12.2026: `three.js` (MIT) CDN yerine repodan yüklenecek; CDN'e ulaşılamayınca FightNerd ve TennisNerd hiç açılmıyor.
+- 27.12.2026: Klasik temaların deseni ortak CSS'teki `--klasik-desen` değişkeninden gelir. SVG yolu ortak CSS dosyasına göre yazılır. ChessNerd mevcut taş desenini aynı değişkene bağlar.
+- 27.12.2026: Dokulu ChessNerd tahtaları betikle üretilen durağan SVG'dir (SVG süzgeci yok). Son hamle, şah ve hedef işaretlerine eklenen kenar bütün tahtalarda geçerlidir. Renk körü modu ChessNerd ayarından da açılır, WordNerd'ün kaydına yazmaz.
+- 27.12.2026: Yeni taş takımları (Turnuva, Cam, Ahşap oyma, Piksel) kodla çizilen SVG'dir. Koyu taşlarda kenarın dışında açık bir hâle vardır; denetim her dokulu tahtada dolgu ya da kenar için en az 3:1 ister. Varsayılan takım Canlı kalır.
+- 27.12.2026: Bölüm 3'teki "kitaplığın sekmeler arası kilidi" supabase-js 2.121'de artık varsayılan değil (istemci kilitsiz çalışır). WordNerd de kilit vermediği için biz de vermedik: iki sekme aynı anda yenilerse iki istek gider, oturumu sunucunun yenileme anahtarını yeniden kullanma süresi (Supabase'de varsayılan 10 sn) korur.
+- 27.12.2026: `hesap.js` oturumu yalnızca sunucu reddederse kapatır (401 ya da `err_session`). Üyeyken gelen 42501, WordNerd'den farklı olarak `yetki` hatasıdır: bizim SQL'deki bir yetki eksiği oyuncuyu iki siteden birden atmasın.
