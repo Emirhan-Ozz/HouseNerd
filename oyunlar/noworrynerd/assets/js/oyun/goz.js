@@ -1,7 +1,7 @@
 // Aşağı Yukarı: cetvel yok, saat yok. Sekiz tahmin, her biri en çok 1000 puan.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=15';
-import { esya } from '../esya.js?v=15';
-import { isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=15';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=16';
+import { esya } from '../esya.js?v=16';
+import { isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=16';
 const TUR = 8, not = (h, tam, us = 1.25) => Math.round(1000 * Math.max(0, 1 - Math.abs(h) / tam) ** us);
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, PY = ust + (dik ? 128 : 100), PH = H - PY - (dik ? 170 : 104), cy = PY + PH / 2, DW = 250, DH = 62, DX = cx - DW / 2, DY = H - (dik ? 116 : 82), GW = Math.min(W - 60, 780), G0 = cx - GW / 2;

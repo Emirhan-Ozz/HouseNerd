@@ -1,22 +1,36 @@
 // Oyunun oynandığı yer: giriş kartı, geri sayım, üst çubuk, duraklatma, sonuç ve madalya.
 // Arkadaşla yarış da burada (#/yaris/<kod>): kod iki tarafa da aynı oyunu ve aynı tohumu verir.
-import { Sahne, karma } from './cekirdek.js?v=15';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=15';
-import { YER, yerSvg } from './yerler.js?v=15';
-import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=15';
-import { cikartmaBak } from './cikartma.js?v=15';
-import { esyaSvg } from './esya.js?v=15';
-import { T } from './dil.js?v=15';
-import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=15';
-import { ses, titre } from './ses.js?v=15';
-import { eko } from './uygulama.js?v=15';
-import { skorKutusu } from './skor.js?v=15';
+import { Sahne, karma } from './cekirdek.js?v=16';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=16';
+import { YER, yerSvg } from './yerler.js?v=16';
+import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=16';
+import { cikartmaBak } from './cikartma.js?v=16';
+import { esyaSvg } from './esya.js?v=16';
+import { T } from './dil.js?v=16';
+import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=16';
+import { ses, titre } from './ses.js?v=16';
+import { eko } from './uygulama.js?v=16';
+import { skorKutusu } from './skor.js?v=16';
+import { yarisim } from '../../../ortak/js/arkadas.js?v=22';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
-  const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null; if (!og) { git(''); return; } if (gun && D.gun[gun]?.[id]) { git('gunluk'); return; } const [m, depo] = await Promise.all([import(`./oyun/${id}.js?v=14`), import('../../../ortak/js/sonuc.js?v=22').catch(() => null)]); baslik(T(...og.ad));
-  const birim = og.kalici ? ' ' + T(...og.tablo.birim) : '', dokunmatik = matchMedia('(pointer: coarse)').matches; kok.innerHTML = `<div class="oy" style="--c:${YER[id][0]}"><div class="oy-sahne${og.dom ? ' dom' : ''}"></div><div class="oy-ust"><a class="yuv" href="#/${gun ? 'gunluk' : ''}" aria-label="${T('Adaya dön', 'Back to the island')}">${simge('ilk', 22)}</a>${nerdy('idle', 'oy-nerdy')}<ul class="oy-bilgi"></ul><div class="oy-puan" aria-live="off"><b>0</b><i><u></u></i></div><button type="button" class="yuv" data-dur aria-label="${T('Duraklat', 'Pause')}">${simge('gear', 22)}</button></div><div class="oy-perde"></div></div>`; canlandir(kok);
-  const kutu = $('.oy-sahne', kok), perde = $('.oy-perde', kok), pEl = $('.oy-puan b', kok), cub = $('.oy-puan u', kok), bEl = $('.oy-bilgi', kok), nEl = $('.oy-nerdy', kok), rek = () => (D.rekor[id] ||= { p: 0, m: 0, n: 0 }), derece = p => og.esik.filter(e => p >= e).length;
+  const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null;
+  if (!og) { git(''); return; }
+  if (gun && D.gun[gun]?.[id]) { git('gunluk'); return; }
+  const davet = kod && yarisim(kod);
+  if (kod && !davet) { git(''); bildir(T('Yarış daveti bulunamadı.', 'Race invitation not found.')); return; }
+  baslik(T(...og.ad));
+  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=16`), import('../../../ortak/js/sonuc.js?v=22').catch(() => null)]);
+  if (!kok.isConnected) return;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;
+  if (kod && !yaris) { git(''); return; }
+  if (yaris?.bittiMi) return () => yaris.kapat();
+  const geriEtiket = T('Adaya dön', 'Back to the island');
+  const geri = yaris
+    ? `<button type="button" class="yuv" data-geri aria-label="${geriEtiket}">${simge('ilk', 22)}</button>`
+    : `<a class="yuv" href="#/${gun ? 'gunluk' : ''}" aria-label="${geriEtiket}">${simge('ilk', 22)}</a>`;
+  const birim = og.kalici ? ' ' + T(...og.tablo.birim) : '', dokunmatik = matchMedia('(pointer: coarse)').matches; kok.innerHTML = `<div class="oy" style="--c:${YER[id][0]}"><div class="oy-sahne${og.dom ? ' dom' : ''}"></div><div class="oy-ust">${geri}${nerdy('idle', 'oy-nerdy')}<ul class="oy-bilgi"></ul><div class="oy-puan" aria-live="off"><b>0</b><i><u></u></i></div><button type="button" class="yuv" data-dur aria-label="${T('Duraklat', 'Pause')}">${simge('gear', 22)}</button></div><div class="oy-perde"></div></div>`; canlandir(kok);
+  const kutu = $('.oy-sahne', kok), perde = $('.oy-perde', kok), pEl = $('.oy-puan b', kok), cub = $('.oy-puan u', kok), bEl = $('.oy-bilgi', kok), nEl = $('.oy-nerdy', kok), rek = () => (D.rekor[id] ||= { p: 0, m: 0, n: 0 }), derece = p => og.esik.filter(e => p >= e).length;
   let s = null, hal = 'giris', mad = 0, bas = 0, eskiP = 0, kapali = false, kayitS = 0, el = null, ilkPuan = 0, araS = 0, skorBirak = null;
   const skor = once => { skorBirak?.(); skorBirak = skorKutusu($('.ot', perde), id, depo, { once, baglanti: !yaris }); };
   const gecmiseBasla = () => { el = depo?.basla('noworrynerd', id) || null; ilkPuan = og.kalici ? Math.floor(s.oyun.ozet().puan) : 0; araS = Date.now(); };
@@ -59,17 +73,24 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
     const h = $('.sk-puan b', perde), ms = azHareket() ? 1 : 900, t0 = performance.now(); (function sayac(t) { const q = Math.min(1, Math.max(0, t - t0) / ms); h.textContent = kisa(Math.round(p * (1 - (1 - q) ** 3))); if (q < 1 && h.isConnected) requestAnimationFrame(sayac); })(t0); for (let i = 1; i <= md; i++) setTimeout(() => { if (!kapali && h.isConnected) { ses('madalya', i); titre(20); } }, 500 + i * 280); if (!md) ses('bitti'); if (md === 3 || (rekor && md > eskiM)) setTimeout(() => !kapali && konfeti(), 1300);
     $('[data-pay]', perde).addEventListener('click', () => paylas(`NoWorryNerd · ${T(...og.ad)}\n${['▫️', '🥉', '🥈', '🥇'][md]} ${kisa(p)}${birim}\n${adresi('oyna/' + id)}`));
   }
-  let pn = null; async function duraklat() { if (hal !== 'oyun' || pn) return; s.dur = true; sureYaz(); araErken(); pn = pencere(`<h2>${T('Mola', 'Break')}</h2><ol class="mola">${og.nasil.map(n => `<li>${esc(T(...n))}</li>`).join('')}</ol><div class="ayar-s">${simge('sound', 20)}<span id="ms">${T('Ses ve titreşim', 'Sound and vibration')}</span><button type="button" class="anahtar" role="switch" aria-checked="${D.ayar.ses}" aria-labelledby="ms" data-ses></button></div><div class="pencere-alt"><button type="button" class="dug" data-kapat="cik">${yaris ? T('Yarıştan çık', 'Leave the race') : T('Çık', 'Leave')}</button>${og.sonsuz || og.kalici || gun || yaris ? '' : `<button type="button" class="dug" data-kapat="bas">${T('Baştan', 'Restart')}</button>`}<button type="button" class="dug ana" data-kapat="">${T('Devam', 'Resume')}</button></div>`, { ad: T('Mola', 'Break') }); $('[data-ses]', pn.d).addEventListener('click', e => { D.ayar.ses = !D.ayar.ses; e.currentTarget.setAttribute('aria-checked', D.ayar.ses); sakla(); }); $('.ana', pn.d).focus(); const v = await pn.soz; pn = null; if (kapali) return; if (v === 'cik') { if (gun) return cikSor(); return git(''); } if (v === 'bas') { kur(); return basla(); } bas = Date.now(); s.dur = false; }
+  let pn = null; async function duraklat() { if (hal !== 'oyun' || pn) return; s.dur = true; sureYaz(); araErken(); pn = pencere(`<h2>${T('Mola', 'Break')}</h2><ol class="mola">${og.nasil.map(n => `<li>${esc(T(...n))}</li>`).join('')}</ol><div class="ayar-s">${simge('sound', 20)}<span id="ms">${T('Ses ve titreşim', 'Sound and vibration')}</span><button type="button" class="anahtar" role="switch" aria-checked="${D.ayar.ses}" aria-labelledby="ms" data-ses></button></div><div class="pencere-alt"><button type="button" class="dug" data-kapat="cik">${yaris ? T('Yarıştan çık', 'Leave the race') : T('Çık', 'Leave')}</button>${og.sonsuz || og.kalici || gun || yaris ? '' : `<button type="button" class="dug" data-kapat="bas">${T('Baştan', 'Restart')}</button>`}<button type="button" class="dug ana" data-kapat="">${T('Devam', 'Resume')}</button></div>`, { ad: T('Mola', 'Break') }); $('[data-ses]', pn.d).addEventListener('click', e => { D.ayar.ses = !D.ayar.ses; e.currentTarget.setAttribute('aria-checked', D.ayar.ses); sakla(); }); $('.ana', pn.d).focus(); const v = await pn.soz; pn = null; if (kapali) return; if (v === 'cik') { if (!og.kalici) return cikSor(); return git(''); } if (v === 'bas') { kur(); return basla(); } bas = Date.now(); s.dur = false; }
   // Süren turdan çıkış: kaydı saklanmayan oyunda önce sorulur.
   async function cikSor() {
     if (hal !== 'oyun' || pn) return; pn = true; s.dur = true; sureYaz();
-    const evet = await sor(T('Oyundan çıkılsın mı?', 'Leave the game?'), gun ? T(`Günün Üçlüsü'nde bir hakkın var: puanın ${sayi(s.puan)} olarak kalır.`, `You have one try in the Daily Trio: your score stays at ${sayi(s.puan)}.`) : T('Bu tur kaydedilmez.', 'This round will not be saved.'), T('Çık', 'Leave'));
+    const baslik = yaris ? T('Yarıştan çıkılsın mı?', 'Leave the race?') : T('Oyundan çıkılsın mı?', 'Leave the game?');
+    const evet = await sor(baslik, yaris ? T(`Puanın ${sayi(s.puan)} olarak yazılır ve tur kapanır.`, `Your score is recorded as ${sayi(s.puan)} and the round ends.`) : gun ? T(`Günün Üçlüsü'nde bir hakkın var: puanın ${sayi(s.puan)} olarak kalır.`, `You have one try in the Daily Trio: your score stays at ${sayi(s.puan)}.`) : T('Bu tur kaydedilmez.', 'This round will not be saved.'), T('Çık', 'Leave'));
     pn = null; if (kapali) return; if (evet) return git(gun ? 'gunluk' : ''); bas = Date.now(); s.dur = false;
   }
   const tus = e => { if (e.key === 'Escape' && hal === 'oyun' && !document.querySelector('dialog[open]') && id !== 'yagmur' && id !== 'sise') { e.preventDefault(); duraklat(); } }, gizli = () => { if (!document.hidden || hal !== 'oyun') return; araErken(); if (!og.sonsuz) duraklat(); };
-  const ayril = () => { araYaz(true); if (gun) sakla(); }, don = e => { if (e.persisted && hal === 'oyun' && !el) gecmiseBasla(); };
+  const yarisBitir = () => { if (yaris && hal === 'oyun') yaris.bitti(s.puan); };
+  const ayril = () => { araYaz(true); yarisBitir(); if (gun) sakla(); };
+  const don = e => {
+    if (!e.persisted || hal !== 'oyun') return;
+    if (yaris?.bittiMi) git('yaris/' + kod);
+    else if (!el) gecmiseBasla();
+  };
   addEventListener('pagehide', ayril); addEventListener('pageshow', don);
-  document.addEventListener('keydown', tus); document.addEventListener('visibilitychange', gizli); kok.addEventListener('click', e => { if (e.target.closest('.oy-ust a') && hal === 'oyun' && !og.kalici && !yaris) { e.preventDefault(); cikSor(); } else if (e.target.closest('[data-dur]')) duraklat(); else if (e.target.closest('[data-basla]')) basla(); else if (e.target.closest('[data-tekrar]')) { kur(); basla(); } });
+  document.addEventListener('keydown', tus); document.addEventListener('visibilitychange', gizli); kok.addEventListener('click', e => { if (e.target.closest('[data-geri]')) { if (hal === 'oyun') cikSor(); else git(''); } else if (e.target.closest('.oy-ust a') && hal === 'oyun' && !og.kalici) { e.preventDefault(); cikSor(); } else if (e.target.closest('[data-dur]')) duraklat(); else if (e.target.closest('[data-basla]')) basla(); else if (e.target.closest('[data-tekrar]')) { kur(); basla(); } });
   kur(); giris(); WN.oyunT = { basla, get s() { return s; }, get hal() { return hal; } };
-  return () => { araYaz(true); clearInterval(araSaati); skorBirak?.(); kapali = true; removeEventListener('pagehide', ayril); removeEventListener('pageshow', don); yaris?.kapat(); sureYaz(); s?.kapat(); sakla(); document.removeEventListener('keydown', tus); document.removeEventListener('visibilitychange', gizli); };
+  return () => { araYaz(true); clearInterval(araSaati); skorBirak?.(); kapali = true; removeEventListener('pagehide', ayril); removeEventListener('pageshow', don); yarisBitir(); yaris?.kapat(); sureYaz(); s?.kapat(); sakla(); document.removeEventListener('keydown', tus); document.removeEventListener('visibilitychange', gizli); };
 }

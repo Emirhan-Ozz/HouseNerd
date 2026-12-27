@@ -31,7 +31,12 @@ test('açılış', async t => {
     await s.al(`location.hash = '${yol}'`);
     const fcp = [];
     for (let i = 0; i < 5; i++) { await s.yenile(); await s.olana("performance.getEntriesByName('first-contentful-paint').length > 0", 20_000); await bekle(1500); fcp.push(await s.al("performance.getEntriesByName('first-contentful-paint')[0].startTime")); }
-    const inen = await s.al("(()=>{const l=[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')].filter(e=>e.name.startsWith(location.origin));return{istek:l.length,kb:Math.round(l.reduce((a,e)=>a+e.decodedBodySize,0)/1024)}})()");
+    const inen = await s.al(`(() => {
+      const yerel = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]
+        .filter(e => new URL(e.name).origin === location.origin);
+      const kib = alan => Math.round(yerel.reduce((toplam, e) => toplam + e[alan], 0) / 1024);
+      return { istek: yerel.length, aktarimKiB: kib('transferSize'), govdeKiB: kib('decodedBodySize') };
+    })()`);
     console.log('açılış', yol || 'ana sayfa', JSON.stringify({ ...inen, ilkCizimMs: Math.round(orta(fcp)) }));
   }
 });

@@ -159,3 +159,5 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 27.12.2026: NoWorryNerd sıralama ekranları. Oyun girişi ve sonundaki ilk beş bütün zamanlar, herkes listesidir; misafir de sunucuya sorar (oyun sayfasında da supabase-js iner). Sunucu kapalı ya da ulaşılamazsa bu tarayıcıdaki ilk beş gösterilir. Süren oyunlar (Demli, Düğme, Mutfak) ara durumu 2 dakikada bir, duraklatınca ve sekme arkaya gidince (en az 30 sn arayla) ve çıkınca yazar; yalnız o oturumda ilerleme varsa ve sunucuya en son giden değer (`D.ara`) geçildiyse.
 
 - 27.12.2026: NoWorryNerd hata turu. Günün Üçlüsü'nde hak oyun başladığı anda (geri sayım bitince) harcanır; yarıda kalan tur o anki puanla Üçlü'ye yazılır, genel rekora ve sıralamaya girmez. CandyNerd'deki gibi kaldığı yerden sürdürmek 18 ayrı oyun durumunu saklamayı gerektirirdi. Geri oku yalnız kaydı saklanmayan oyunlarda ve Günün Üçlüsü'nde sorar.
+
+- 27.12.2026: NoWorryNerd yarışında oynanmaya başlanmış turdan çıkış o anki puanı, sıfır dahil, yarış sonucu olarak kaydeder. Tamamlanmış yarış adresi puan çubuğunu açar. Geçerli davet yoksa adres adaya döner.

@@ -180,7 +180,7 @@ Testler: `oyunlar/noworrynerd` içinde `node --test test/tur-tarayici.js` (13 se
 
 ### Hız
 
-`node --test test/tur-olc.js`. Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık. Gerçek telefon değil.
+`node --test test/tur-olc.js`. Telefon ekranı (390×844, 2x), CPU 4 kat yavaş, başsız Chrome, yazılım çizimi, yılbaşı süsü açık. KB değeri yerel yanıt gövdelerinin açılmış boyutunu, ilk çizim FCP'yi gösterir.
 
 | Ölçüm | Önce | Sonra |
 | --- | ---: | ---: |
@@ -197,4 +197,22 @@ Düzeltilen pahalı şey: giriş kartı ve mola açıkken donmuş sahne her kare
 
 ### Ayrıca denenip sorun çıkmayanlar
 
-18 oyunun her biri telefon ve masaüstünde botla baştan sona (`test/tablo-tarayici.js`, `test/sonuc-tarayici.js`); Günün Üçlüsü'nün üç oyunu, çark, yarış; Türkçe klavyenin bütün harfleri (ı, i, ğ, ü, ş, ö, ç) Kelime Yağmuru'nda; ekran döndürme; bozuk kayıt (5 biçim). Gerçek telefon, gerçek dokunmatik klavye ve ses denenmedi. Tarayıcının geri tuşu süren turdan sormadan çıkar (Günün Üçlüsü'nde puan yine yazılır). Oyun bitmeden önceki son gösteri sırasında (1-2 sn) geri tuşuyla çıkılırsa genel rekora yazılmaz.
+18 oyunun her biri telefon ve masaüstünde botla baştan sona (`test/tablo-tarayici.js`, `test/sonuc-tarayici.js`); Günün Üçlüsü'nün üç oyunu, çark; Türkçe klavyenin bütün harfleri (ı, i, ğ, ü, ş, ö, ç) Kelime Yağmuru'nda; ekran döndürme; bozuk kayıt (5 biçim). Gerçek telefon, gerçek dokunmatik klavye ve ses denenmedi. Tarayıcının geri tuşu süren turdan sormadan çıkar (Günün Üçlüsü'nde puan yine yazılır). Oyun bitmeden önceki son gösteri sırasında (1-2 sn) geri tuşuyla çıkılırsa genel rekora yazılmaz.
+
+### Yarışın tekrar denetimi (sürüm 16)
+
+| Hata | Kanıt (`test/tur-tarayici.js`, sürüm 15) | Düzeltme (`sayfa-oyun.js`) |
+| --- | --- | --- |
+| Tamamlanan yarışın adresi yenilendiğinde puan tablosuyla birlikte yeniden “Başla” çıkıyordu. | Yerel rakip sonucu ile yarış bitirildikten sonra yenileme başlangıç düğmesini gösterdi. | Tamamlanan adres sonuç çubuğunu gösterir ve kayıtlı puanı korur. Oyun sahnesinin yüklenmesini atlar. |
+| Sıfır puanda geri oku doğrudan çıkıyordu. Moladaki çıkış da onaysızdı. | Sıfır puanda geri okuna basınca yarıştan çıkış onayı açılmadı. | Her iki düğme puanı gösterip onay alır. Sıfır puan da yarış sonucu olarak yazılır. Kayıtsız normal oyunların mola çıkışı da geri okuyla aynı onayı kullanır. |
+| Geçerli daveti olmayan yarış adresi normal bir tur başlatabiliyordu. | Geçersiz adreste başlangıç kartı açıldı. | Oyuncu adaya döner ve davetin bulunamadığı bildirilir. |
+
+Üç yarış regresyonu sürüm 15'te 0/3 geçti. Sürüm 16'da devam eden yarışı yenileme kontrolüyle birlikte 4/4 geçti. Yarışı açarken mini oyun dizininden iki istek yapıldı. Tamamlanan sonuç yeniden açılınca yalnız ortak puan biçimleyicisinin kullandığı Demli modülü istendi. Yarış, kayda yerleştirilen rakip sonucu ile tarayıcıda oynandı. Bağlantı üzerinden davet ve karşılıklı puan aktarımı bu koşuda denenmedi.
+
+Ek kontrollerde Chrome ağ bağlantısı kapalıyken Demli bir saatlik kazancı bir kez ekledi. İngilizce ve Klasik tema yenilemede kaldı. Hesap oyununda 12 yeniden başlatma ile dokuz dakika simüle edildi. Her eski sahne kapandı ve tuvali DOM'dan ayrıldı. Çöp toplama sonrası JS heap iki koşuda 1932 → 2165 KiB ve 1908 → 2173 KiB ölçüldü. Bunlar aynı sürümde oturumun başı ve sonudur.
+
+Sürüm 16 açılış tekrarı aynı Chrome ayarlarıyla ana sayfada 49 istek, 568 KiB aktarım, 553 KiB açılmış gövde ve 156 ms FCP verdi. Kelime Yağmuru'nda 57 istek, 865 KiB aktarım, 848 KiB açılmış gövde ve 152 ms FCP ölçüldü. FCP ölçülürken tarayıcı testleri de çalışıyordu. Aynı koşuda 18 oyunun giriş kartında eski çizim yolu tekrar etkinleştirildiğinde ortalama çizim yükü 94 ms/sn, güncel yolda 0 ms/sn ölçüldü.
+
+Oynanışta tarihsel ortalama ve en kötü %1 kare aralığı 7,0 / 11,4 ms, sürüm 16'nın ayrı koşusunda 40,7 / 639,8 ms. Güncel koşuda sahnenin ortalama çizimi 2,2 ms sürdü. Örneğin Bir Zar Daha'da en kötü %1 kare aralığı 4389,5 ms, aynı oyunda en kötü %1 çizim süresi 10,5 ms ölçüldü. Ayrı koşulardaki bu kesintiler nedeniyle oynanış farkının değişiklikten kaynaklanıp kaynaklanmadığı belirlenemedi.
+
+`test/surum.sh` içindeki dinamik oyun yolu eşleşmesi düzeltildi. Geçici depo içi kopyada 16 → 17 çalıştırıldığında `oyun/${id}.js?v=17` oluştu. Önceki betik sürüm 15'te bu yolu 14'te bırakmıştı.

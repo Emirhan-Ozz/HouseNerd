@@ -13,9 +13,10 @@ const KAYIT = { dil: 'tr', ayar: { ses: false, sakin: true, bayram: false, gezin
 const bugun = () => new Date(Date.now() + 108e5).toISOString().slice(0, 10);
 const uclu = () => gunluk(bugun(), k => tohumla(karma('noworry' + k)));
 
-async function ac(t, { ekran = TELEFON, kayit = {}, ham } = {}) {
+async function ac(t, { ekran = TELEFON, kayit = {}, ham, arkadas } = {}) {
   const { ac } = await D.tarayici(t), bos = await ac('/bos.html');
   await bos.al(`localStorage.setItem('noworrynerd-1', ${JSON.stringify(ham ?? JSON.stringify({ ...KAYIT, ...kayit }))})`);
+  if (arkadas) await bos.al(`localStorage.setItem('nerd-1', ${JSON.stringify(JSON.stringify(arkadas))})`);
   return ac(OYUN, { ekran });
 }
 async function git(a, yol, hazir) {
@@ -51,6 +52,8 @@ describe('NoWorryNerd hata turu', () => {
     await basla(a);
     // İlk kare çizilmiş olsun (puan sahneye ilk karede yazılır).
     await a.olana(`WN.oyunT.s.puan >= 100`);
+    await a.komut('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+    await a.olana('!navigator.onLine');
     const once = await a.al(`WN.oyunT.s.oyun.ozet().puan`);
     // Arkadaki sekmede kare çizilmez; dönüşte saat bir saat ileridedir.
     await a.al(`(() => { const s = Date.now.bind(Date); Date.now = () => s() + 36e5; })()`);
@@ -195,7 +198,44 @@ describe('NoWorryNerd hata turu', () => {
     }
   });
 
-  test('Günün Üçlüsü, çark ve yarış baştan sona', { timeout: 300_000 }, async t => {
+  test('dil ve tema yenilemede kalır, oyun ayara uyum sağlar', async t => {
+    const a = await ac(t);
+    await tikla(a, '.ek-dil');
+    await a.olana(`document.documentElement.lang === 'en' && !!document.querySelector('.ek-tema-d')`);
+    await tikla(a, '.ek-tema-d');
+    await tikla(a, '.ek-menu [data-tema="classic"]');
+    await a.olana(`document.documentElement.dataset.theme === 'classic'`);
+    await a.yenile();
+    await git(a, 'oyna/yagmur');
+    assert.equal(await a.al('document.documentElement.lang'), 'en');
+    assert.equal(await a.al('document.documentElement.dataset.theme'), 'classic');
+    assert.equal(await a.al(`document.querySelector('.gk h1').textContent`), OYUNLAR.find(o => o.id === 'yagmur').ad[1]);
+  });
+
+  test('uzun oturumda eski sahneler ve tuvaller kapanır', { timeout: 60_000 }, async t => {
+    const a = await ac(t, { ekran: MASAUSTU });
+    await git(a, 'oyna/hesap');
+    await basla(a);
+    const bellek = async () => {
+      await a.komut('HeapProfiler.collectGarbage');
+      return Math.round((await a.komut('Runtime.getHeapUsage')).usedSize / 1024);
+    };
+    await botla(a, 45);
+    const once = await bellek();
+    for (let tur = 0; tur < 12; tur++) {
+      await a.al('window.oncekiSahne = WN.oyunT.s');
+      await tikla(a, '[data-dur]');
+      await a.olana(`!!document.querySelector('dialog[open] [data-kapat="bas"]')`);
+      await tikla(a, 'dialog[open] [data-kapat="bas"]');
+      await a.olana('WN.oyunT.hal === "oyun" && WN.oyunT.s !== oncekiSahne');
+      assert.equal(await a.al('oncekiSahne.kapali && !oncekiSahne.tuval.isConnected'), true);
+      await a.al('delete window.oncekiSahne');
+      await botla(a, 45);
+    }
+    t.diagnostic(`Çöp toplama sonrası JS heap: ${once} → ${await bellek()} KiB (9 dakika simülasyon, 12 yeniden başlatma)`);
+  });
+
+  test('Günün Üçlüsü ve çark baştan sona', { timeout: 300_000 }, async t => {
     const a = await ac(t);
     await git(a, 'gunluk');
     for (const id of uclu()) {
@@ -218,5 +258,68 @@ describe('NoWorryNerd hata turu', () => {
     await a.olana('!!WN.oyunT');
     assert.equal(await a.al(`document.querySelector('.gk h1').textContent`), ad);
     assert.ok(OYUNLAR.some(o => o.ad[0] === ad));
+  });
+
+  const kod = 'abcdef0123456789', kanal = '12345678901234567890';
+  const arkadas = () => ({ gorun: false, ark: { [kanal]: { kanal, ad: 'Deniz', tema: 'classic' } },
+    yaris: { kod, kanal, oyun: 'noworrynerd', z: Date.now(), ben: null, o: { p: 0, b: 1 } } });
+
+  test('yarış: sonuç kartı ve puan yenilemede kalır, yeni tur açılmaz', { timeout: 60_000 }, async t => {
+    const a = await ac(t, { arkadas: arkadas() });
+    await git(a, `yaris/${kod}`);
+    assert.match(await a.al(`document.querySelector('.gk-gun').textContent`), /Deniz ile yarışıyorsun/);
+    await tikla(a, '[data-basla]');
+    await a.olana(`WN.oyunT.hal === 'oyun'`);
+    await botla(a, 1500);
+    await a.olana(`!!document.querySelector('.sk [data-pay]')`);
+    const puan = await a.al(`JSON.parse(localStorage.getItem('nerd-1')).yaris.ben.p`);
+    assert.equal(puan, await a.al('WN.sonuc.puan'));
+    assert.equal(await a.al(`document.querySelector('.ek-yaris').dataset.an`), 'bitti');
+    const oyunModulleri = `performance.getEntriesByType('resource').map(e => new URL(e.name).pathname).filter(yol => yol.includes('/assets/js/oyun/'))`;
+    const oynarken = await a.al(oyunModulleri);
+    const yarisModulu = oynarken.find(yol => !yol.endsWith('/cay.js'));
+    assert.ok(yarisModulu);
+    await a.yenile();
+    await a.olana(`document.querySelector('.ek-yaris')?.dataset.an === 'bitti'`);
+    assert.equal(await a.al(`!!document.querySelector('[data-basla]')`), false);
+    const sonucta = await a.al(oyunModulleri);
+    assert.ok(!sonucta.includes(yarisModulu));
+    assert.equal(await a.al(`JSON.parse(localStorage.getItem('nerd-1')).yaris.ben.p`), puan);
+    t.diagnostic(`Mini oyun dizininden istek: oynarken ${oynarken.length}, sonuç yeniden açılınca ${sonucta.length}`);
+  });
+
+  test('yarış: sıfır puanda geri çıkışı sorar ve sonucu kaydeder', async t => {
+    const a = await ac(t, { arkadas: arkadas() });
+    await git(a, `yaris/${kod}`);
+    await basla(a);
+    await tikla(a, '.oy-ust .yuv');
+    await a.olana(`/Yarıştan çıkılsın mı/.test(document.querySelector('dialog[open]')?.textContent)`);
+    await tikla(a, 'dialog[open] [data-kapat=""]');
+    await a.olana(`!document.querySelector('dialog[open]') && !WN.oyunT.s.dur`);
+    await tikla(a, '[data-dur]');
+    await a.olana(`!!document.querySelector('dialog[open] [data-kapat="cik"]')`);
+    await tikla(a, 'dialog[open] [data-kapat="cik"]');
+    await a.olana(`/Yarıştan çıkılsın mı/.test(document.querySelector('dialog[open]')?.textContent)`);
+    await tikla(a, 'dialog[open] [data-kapat="evet"]');
+    await a.olana(`location.hash === '#/'`);
+    assert.deepEqual(await a.al(`JSON.parse(localStorage.getItem('nerd-1')).yaris.ben`), { p: 0, b: 1 });
+  });
+
+  test('yarış: daveti olmayan adres oyun başlatmaz', async t => {
+    const a = await ac(t);
+    await a.al(`location.hash = '#/yaris/${kod}'`);
+    await a.olana(`location.hash === '#/'`);
+    assert.equal(await a.al(`!!document.querySelector('[data-basla]')`), false);
+  });
+
+  test('yarış: oyun sırasında yenileme o anki puanla turu kapatır', async t => {
+    const a = await ac(t, { arkadas: arkadas() });
+    await git(a, `yaris/${kod}`);
+    await basla(a);
+    await a.al('WN.oyunT.s.puanYaz(123)');
+    await a.yenile();
+    await a.olana(`document.querySelector('.ek-yaris')?.dataset.an === 'bitti'`);
+    assert.equal(await a.al(`document.querySelector('.ek-yaris [data-b]').textContent`), '123');
+    assert.equal(await a.al(`!!document.querySelector('[data-basla]')`), false);
   });
 });
