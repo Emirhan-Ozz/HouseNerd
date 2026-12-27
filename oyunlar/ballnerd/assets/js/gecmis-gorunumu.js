@@ -1,4 +1,4 @@
-import { TAKIM } from './mekan.js?v=18';
+import { TAKIM } from './mekan.js?v=19';
 
 const TUR = { bot: ['Bilgisayara karşı', 'Against the computer'], ikili: ['Aynı ekranda', 'Same screen'], canli: ['Canlı', 'Live'] };
 const NEDEN = { sekiz: ['8 numarayla bitti', 'Finished on the 8 ball'], dokuz: ['9 numarayla bitti', 'Finished on the 9 ball'],
@@ -34,7 +34,7 @@ function satir(k, T, { arkadas = false } = {}) {
   const digerTaraf = [1, 2].includes(k.taraf) ? a.adlar[2 - k.taraf] : '';
   const rakip = (typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad) || digerTaraf || a.adlar.join(' / ');
   const rakipEtiket = a.tur === 'ikili' ? T('Oyuncular', 'Players') : T('Rakip', 'Opponent');
-  const mod = [arkadas && 'BallNerd', T(`${a.oyun} Top`, `${a.oyun}-Ball`), cevir(T, TUR, a.tur)].filter(Boolean).join(' · ');
+  const mod = [arkadas && '8BallNerd', T(`${a.oyun} Top`, `${a.oyun}-Ball`), cevir(T, TUR, a.tur)].filter(Boolean).join(' · ');
   const durum = k.bildirim || k.tur === 'mac' ? cevir(T, BILDIRIM, k.sunucu || k.durum) : '';
   const bitis = [cevir(T, NEDEN, a.neden), sureYazi(a, T), durum].filter(Boolean).join(' · ');
   const taraflar = a.taraflar.map((s, i) => {
@@ -58,7 +58,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/gecmis.css?v=18', import.meta.url).href;
+  stil.href = new URL('../css/gecmis.css?v=19', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }

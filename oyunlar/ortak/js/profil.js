@@ -1,8 +1,8 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=26';
-import { sor } from './hesap-menu.js?v=26';
-import { gecmis } from './sonuc.js?v=26';
-import { OYUNLAR } from './arkadas.js?v=26';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=27';
+import { sor } from './hesap-menu.js?v=27';
+import { gecmis } from './sonuc.js?v=27';
+import { OYUNLAR } from './arkadas.js?v=27';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -23,7 +23,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=26', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=27', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -133,7 +133,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=26').then(() => {
+    import('./wordnerd-avatar.js?v=27').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -310,7 +310,7 @@ export async function arkadasMaclari(alan, f, { T }) {
     return typeof ad === 'string' && adlar.has(ad.toLocaleLowerCase('tr'));
   }).sort((a, b) => b.t - a.t);
   const bilardo = maclar.some(m => m.oyun === 'ballnerd')
-    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=26')).macGorunumu : null;
+    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=27')).macGorunumu : null;
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   bilardo?.stilYukle();
   const { satir } = satirArac({ T });

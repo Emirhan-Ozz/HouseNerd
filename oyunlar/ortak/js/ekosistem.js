@@ -1,12 +1,12 @@
 // NerdHouse ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, giriş düğmesi, arkadaşlar, NerdHouse'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=26';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=26';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=26';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=26';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=26';
-import { evKoy } from './ev.js?v=26';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=26';
+import { ikon, BAYRAK } from './ikon.js?v=27';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=27';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=27';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=27';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=27';
+import { evKoy } from './ev.js?v=27';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=27';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili

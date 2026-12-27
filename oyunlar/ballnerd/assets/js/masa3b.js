@@ -1,5 +1,5 @@
 // Masanın 3D çizeri. Dünya: X uzunluk, Z en, Y yukarı; masanın ortası (0,0,0), çuha y=0.
-import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=18'; import { GOLGE } from './golge.js?v=18'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=18'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=18';
+import { M, V, Orgu, yukle, doku, program, dogrusal } from './gl.js?v=19'; import { GOLGE } from './golge.js?v=19'; import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=19'; import { R, UZ, EN, BANTLAR, CEPLER, BASX, AYAK } from './fizik.js?v=19';
 export const dx = x => x - UZ / 2, dz = y => y - EN / 2, LAMY = 1.04, RAY = .19;
 const tuvalYap = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return [c, c.getContext('2d')]; };
 
@@ -80,6 +80,13 @@ export class Cizer {
     const p = this.top; u = this.ortak(p); gl.uniform1i(u.uSayi, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.sayiD); gl.uniform3fv(u.uTaban, this.renk.taban); gl.uniform1f(u.uDesen, this.ts.desen ? 1 : 0); for (const [t, i] of ust) { gl.uniform3f(u.uMer, t.X, t.Y, t.Z); gl.uniform3fv(u.uRenk, this.renkler[t.no]); gl.uniformMatrix3fv(u.uYon, false, t.m); gl.uniform1i(u.uBen, i); gl.uniform1i(u.uNo, t.no); gl.uniform1f(u.uCiz, t.no > 8 ? 1 : 0); gl.uniform1f(u.uParlak, t.no ? .35 : .1); this.cizG(this.kureG); }
     u = this.ortak(this.hl ? this.odalar.tema ||= program(gl, GOLGE.TAM, GOLGE.odaKur('tema'), 'oda tema') : this.oda); gl.uniformMatrix4fv(u.uTers, false, this.kamera.ters); if (this.hl) { gl.uniform3fv(u.uHali, this.hl[0]); gl.uniform3fv(u.uKenar, this.hl[1]); } this.cizG(this.tam);
     if (d.noktalar?.length) { const o = { v: [], i: [] }; for (const q of d.noktalar) { o.i.push(o.v.length / 12); o.v.push(q.x, q.y, q.z, q.b, 0, 0, 0, 0, ...q.c); } this.nokG = yukle(gl, o, true, this.nokG); u = this.ortak(this.nokP); gl.uniform1f(u.uOl, this.tuval.height * pr[5]); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindVertexArray(this.nokG.vao); gl.drawElements(gl.POINTS, this.nokG.n, gl.UNSIGNED_INT, 0); gl.depthMask(true); gl.disable(gl.BLEND); }
+  }
+  /** Bir karakteri tek başına, saydam zeminde çizip küçük tuvale kopyalar. Ana tuvalin köşesini kullanır: ardından aynı karede ciz() çağrılıp üstüne yazılmalı */
+  portre(hedef, { kam: k, ekler, ista }) {
+    if (this.kayip) return false; const gl = this.gl; this.boyut(); const w = Math.min(hedef.width, this.tuval.width), h = Math.min(hedef.height, this.tuval.height); if (w < 8 || h < 8) return false;
+    const eski = this.kamera, v = M.bak(k.g, k.h, k.u), pr = M.perspektif(k.f, w / h, .03, 40); this.kamera = { g: k.g, vp: M.carp(pr, v), v, pr }; gl.viewport(0, 0, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
+    const u = this.ortak(this.genel); gl.uniform1f(u.uSoluk, 1); gl.uniform1i(u.uYuz, 2); gl.uniform1i(u.uDes, 1); for (const e of ekler) { if (e.yuz) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, e.yuz); } gl.uniformMatrix4fv(u.uM, false, e.m); this.cizG(e.g); } if (ista) { gl.uniformMatrix4fv(u.uM, false, ista); this.cizG(this.istG); }
+    gl.disable(gl.SCISSOR_TEST); this.kamera = eski; const x = hedef.getContext('2d'); x.clearRect(0, 0, hedef.width, hedef.height); x.drawImage(this.tuval, 0, this.tuval.height - h, w, h, 0, 0, hedef.width, hedef.height); return true;
   }
   /** Dünya noktası → ekran (css pikseli); arkadaysa null */
   ekrana(p) { const q = M.uygula(this.kamera.vp, p); if (q[3] <= 0) return null; return [(q[0] / q[3] * .5 + .5) * this.tuval.clientWidth, (.5 - q[1] / q[3] * .5) * this.tuval.clientHeight, q[3]]; }

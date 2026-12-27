@@ -1,5 +1,5 @@
 // Sesler ve müzik dosyadan gelmez, tarayıcıda üretilir. ses('simit', sıra)   muzik(true)
-import { D } from './kayit.js?v=17';
+import { D } from './kayit.js?v=18'; import { Muzik } from './muzik.js?v=18';
 let ac = null, ana = null, muzikK = null, hisi = null, cikis = null; const son = {};
 function hazirla() {
   if (!ac) {
@@ -28,25 +28,10 @@ const CAL = {
 export function ses(ad, x, bek = 0) { if (!D.ayar.ses || document.hidden) return; const s = performance.now(); if (s - (son[ad] || 0) < 22 && !bek) return; son[ad] = s; try { if (hazirla()) { cikis = ana; CAL[ad]?.(ac.currentTime + bek, x); } } catch { /* ses yoksa oyun sessiz sürer */ } }
 export const titre = d => { if (D.ayar.ses && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.(d); } catch { /* yok */ } };
 
-/* ---------- müzik: dokuz sekizlik (2+2+2+3), darbuka, bas ve klarnet benzeri bir ezgi ---------- */
-// Notalar re hicaz dizisinin basamakları (0 = re). Her satır bir ölçü: 9 sekizlik, '-' uzat, '.' sus
-const DIZI = [0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19], EZGI = [
-  ['4-5-4-321', '2-3-2-1-.', '4-5-6-765', '4-3-2-1-0', '0-1-2-3-2', '4-3-2-1-.', '7-6-5-4-5', '4-3-1-0-.'],
-  ['7-7-6-567', '8-7-6-5-.', '6-6-5-456', '7-6-5-4-.', '4-5-6-765', '6-5-4-3-2', '3-4-3-2-1', '1-2-1-0-.'],
-  ['0-4-4-5-4', '3-4-3-2-.', '1-3-3-4-3', '2-3-2-1-.', '0-4-4-567', '8-7-6-5-4', '5-4-3-2-1', '0-0-1-0-.'],
-  ['9-8-7-876', '7-6-5-4-.', '8-7-6-765', '6-5-4-3-.', '4-4-5-6-7', '8-9-8-7-6', '7-6-5-4-3', '4-2-1-0-.'],
-], BAS = [0, 0, 5, 0, 5, 0, 1, 0], DARBUKA = ['D.k.T.D.T', 'D.kkT.DkT'];
-let calan = 0, sekizlik = 0, sonraki = 0, parca = 0, hiz = 0; const f0 = 146.83, fr = (b, ok = 1) => f0 * ok * 2 ** (DIZI[b] / 12);
-function dum(t, g) { const o = ac.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(58, t + .13); o.connect(zarf(t, g, .2, .003, muzikK)); o.start(t); o.stop(t + .24); }
-function klarnet(t, f, s) { const o = ac.createOscillator(), a = ac.createBiquadFilter(), k = ac.createGain(), v = ac.createOscillator(), vg = ac.createGain(); o.type = 'square'; o.frequency.setValueAtTime(f * .97, t); o.frequency.exponentialRampToValueAtTime(f, t + .035); v.frequency.value = 5.6; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * .011, t + s); v.connect(vg); vg.connect(o.frequency); a.type = 'lowpass'; a.frequency.value = 1500; a.Q.value = 1.2; k.gain.setValueAtTime(.0001, t); k.gain.exponentialRampToValueAtTime(.085, t + .022); k.gain.setValueAtTime(.08, t + s * .72); k.gain.exponentialRampToValueAtTime(.0001, t + s); o.connect(a); a.connect(k); k.connect(muzikK); for (const q of [o, v]) { q.start(t); q.stop(t + s + .03); } }
-function bas(t, f, s) { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(zarf(t, .26, s, .008, muzikK)); o.start(t); o.stop(t + s + .05); }
-function kur() {
-  if (!calan || !ac) return; const uz = .152 - .038 * hiz; if (sonraki < ac.currentTime) sonraki = ac.currentTime + .05; while (sonraki < ac.currentTime + .26) {
-    const t = sonraki, olcu = Math.floor(sekizlik / 9), i = sekizlik % 9, e = EZGI[parca % EZGI.length][olcu % 8], v = DARBUKA[olcu % 4 === 3 ? 1 : 0][i]; if (v === 'D') dum(t, .5); else if (v === 'T') { hisir(t, 2700, .055, .26, 1.3, 0, 'bandpass', muzikK); } else if (v === 'k') hisir(t, 4200, .03, .1, 1.6, 0, 'bandpass', muzikK); hisir(t, 8500, .02, i % 2 ? .025 : .045, .8, 0, 'highpass', muzikK);
-    if (i === 0 || i === 4 || i === 6) bas(t, fr(BAS[olcu % 8], .5) * (i === 4 ? 1.5 : 1), uz * (i === 6 ? 2.6 : 1.7)); const n = e[i]; if (olcu % 16 < 8 || olcu % 2 === 0) if (n >= '0' && n <= '9') { let u = 1; while (i + u < 9 && e[i + u] === '-') u++; klarnet(t, fr(+n, 2), uz * u * .94); } sekizlik++; sonraki += uz;
-  }
-}
-/** Koşu müziği. no: semt (ezgiyi seçer) */
-export function muzik(ac_, no) { if (no !== undefined) parca = no; if (!ac_ || !D.ayar.muzik) { if (calan) { clearInterval(calan); calan = 0; if (ac) { muzikK.gain.cancelScheduledValues(ac.currentTime); muzikK.gain.setTargetAtTime(0, ac.currentTime, .12); } } return; } try { if (!hazirla()) return; muzikK.gain.cancelScheduledValues(ac.currentTime); muzikK.gain.setTargetAtTime(.34, ac.currentTime, .3); if (!calan) { sekizlik = 0; sonraki = ac.currentTime + .15; calan = setInterval(kur, 60); } } catch { /* müzik yoksa sessiz sürer */ } }
-/** h: 0-1, koşu hızlandıkça tempo artar */
-export const tempo = h => { hiz = h; };
+/* ---------- müzik: çalan muzik.js, nota sarkilar.js ---------- */
+let calan = 0, motor = null, istek = ['istanbul', 0];
+const kur = () => { try { motor.planla(ac.currentTime + .28); } catch { /* müzik yoksa sessiz sürer */ } };
+/** Koşu müziği. no: mekân, tema: temanın adı; verilmezse kaldığı şarkıdan sürer */
+export function muzik(ac_, no, tema) { if (no !== undefined) istek = [tema || istek[0], no]; if (!ac_ || !D.ayar.muzik) { if (calan) { clearInterval(calan); calan = 0; motor.cal_(true); muzikK.gain.cancelScheduledValues(ac.currentTime); muzikK.gain.setTargetAtTime(0, ac.currentTime, .1); } return; } try { if (!hazirla()) return; motor ||= new Muzik(ac, muzikK); motor.basla(...istek); muzikK.gain.cancelScheduledValues(ac.currentTime); muzikK.gain.setTargetAtTime(.165, ac.currentTime, .12); if (!calan) { motor.cal_(); calan = setInterval(kur, 60); kur(); } } catch { /* müzik yoksa sessiz sürer */ } }
+/** h: 0-1, koşu hızlandıkça tempo artar ve yeni çalgılar girer. uc: martıyla uçarken davul susar */
+export const tempo = (h, uc = false) => { if (motor) { motor.hiz = h; motor.uc = uc; } };

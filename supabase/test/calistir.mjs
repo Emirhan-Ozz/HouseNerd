@@ -332,8 +332,8 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
 });
 
 // Gerçek istemci motoru: rotayı izleyen sürücü, arada rastgele tuşlar, kalıcı çarpan ve yükseltmelerle.
-function kosuOyna(tohum, i, { kademe = i % 5, enCok = 120 * (20 + i * 4) } = {}) {
-  const kd = { miknatis: kademe, zipzip: (kademe + 1) % 5, cift: (kademe + 2) % 5, baret: kademe, marti: (kademe + 3) % 5 };
+function kosuOyna(tohum, i, { kademe = i % 7, enCok = 120 * (20 + i * 4) } = {}) {
+  const kd = { miknatis: kademe, zipzip: (kademe + 1) % 7, cift: (kademe + 2) % 7, baret: kademe, marti: (kademe + 3) % 7 };
   if (kademe === 0) for (const g in kd) kd[g] = 0;
   const k = new Kosu({ tohum, kademe: kd, carpan: 1 + i }), surucu = new Surucu(k), r = rng(i + 99);
   while (!k.bitti && k.n < enCok) {
@@ -414,8 +414,8 @@ test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt re
     adim: o => ({ ayrinti: { adim: o.ayrinti.adim - 120 } }),
     girdi: o => ({ ayrinti: { girdi: '' } }),
     bozukGirdi: o => ({ ayrinti: { girdi: o.ayrinti.girdi + 'X' } }),
-    fazlaKademe: () => ({ ayrinti: { kademe: '55555' } }),
-    baskaKademe: o => ({ ayrinti: { kademe: o.ayrinti.kademe === '00000' ? '44444' : '00000' } }),
+    fazlaKademe: () => ({ ayrinti: { kademe: '77777' } }), // en yükseği 6
+    baskaKademe: o => ({ ayrinti: { kademe: o.ayrinti.kademe === '00000' ? '66666' : '00000' } }),
     surum: () => ({ ayrinti: { surum: 0 } }),
     carpanli: o => ({ puan: o.carpanli }),
   };

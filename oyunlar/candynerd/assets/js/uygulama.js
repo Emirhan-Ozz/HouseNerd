@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=21';
 import { T, dil } from './dil.js?v=21';
 import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=21';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=26';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=27';
 import { sembolSvg, seker } from './sekerler.js?v=21';
 import { cal } from './ses.js?v=21';
 
@@ -65,4 +65,4 @@ export const git2 = yol => { if (location.hash === '#/' + yol) git(); else locat
 
 $('#semboller').innerHTML = sembolSvg(); git();
 // Sırada bekleyen sonuçlar oyun açılınca gönderilir.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=26').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=27').catch(() => {});

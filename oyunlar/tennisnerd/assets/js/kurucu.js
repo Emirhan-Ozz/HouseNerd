@@ -1,9 +1,9 @@
 // Kort kurma takımı: sabit yontular, çoğaltılmış eşyalar, tribün ve seyirci, panolar, su, ışık huzmesi, parıltı, boyalı zemin.
 // A: oyun alanının yarı eni ve boyu (dünya birimi). Dünyalar her şeyi A'ya göre dizer; böylece aynı dünya hem korta hem masaya kurulur.
-import * as U from 'three'; import { yont } from './yontu.js?v=16'; import { vinil, ORTAK } from './malzeme.js?v=16';
+import * as U from 'three'; import { yont } from './yontu.js?v=17'; import { vinil, ORTAK } from './malzeme.js?v=17';
 const M = new U.Matrix4(), P = new U.Vector3(), Q = new U.Quaternion(), S = new U.Vector3(), Y = new U.Vector3(0, 1, 0), TAU = Math.PI * 2, PI = Math.PI;
 const ek = o => Object.assign({ transparent: true, depthWrite: false }, o); export const dizi = (n, f) => Array.from({ length: n }, (_, i) => f(i)), sec = (r, l) => l[Math.floor(r() * l.length)], K = '#17161f', B = '#ffffff', AK = '#f3f3f0';
-export const YAZI = 'Anybody', NERD = ['WordNerd', 'ChessNerd', 'CandyNerd', 'NoWorryNerd', 'BallNerd', 'RunNerd', 'FastNerd', 'BlockNerd', 'FightNerd'];
+export const YAZI = 'Anybody', NERD = ['WordNerd', 'ChessNerd', 'CandyNerd', 'NoWorryNerd', '8BallNerd', 'RunNerd', 'FastNerd', 'BlockNerd', 'FightNerd'];
 /* seyirci: gövde tek renk (beyaz köşeler kişinin rengini alır), kollar kol payıyla kalkar */
 const izleyici = tur => q => { q.k(0, .62, 0, .56, .56, .44, B, { r: .14 }).k(0, .3, .03, .5, .22, .46, tur & 1 ? '#3a4a78' : '#7a3b52', { r: .06 }).iki(s => q.o(s * .13, .7, .215, .1, .1, .04, AK, { n: 8, e: .1 }).o(s * .13, .7, .245, .045, .05, .025, K, { n: 6 }).h(s * .13, .7, .235, .11, .018, K, { n: 12, m: 4 }).b(s * .29, .5, .04, s * .36, .28, .16, .055, B, { n: 6, k: .9 }).o(s * .37, .24, .18, .07, .07, .07, AK, { n: 7, k: 1.1 })); q.k(0, .56, .225, .12, .03, .02, K, { r: 0 }); if (tur === 1) q.s(0, .93, 0, .2, .3, .12, '#e8404a', { n: 12 }).k(0, .89, .3, .34, .04, .2, '#e8404a', { r: .015 }); if (tur === 2) q.k(0, .84, 0, .6, .07, .48, '#ffd23f', { r: .02 }); if (tur === 3) q.iki(s => q.o(s * .12, .95, 0, .11, .08, .06, '#ff5fa8', { n: 8 })).o(0, .95, .02, .05, .05, .05, '#ffd23f', { n: 6 }); if (tur === 4) q.iki(s => q.o(s * .18, .88, .02, .12, .12, .1, B, { n: 8 })); };
 /** Hakem ve top toplayıcı */

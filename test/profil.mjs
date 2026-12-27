@@ -122,10 +122,10 @@ describe('ortak profil', () => {
     await tikla(a, '.ek-ark-d');
     await tikla(a, '[data-maclar="aaaaaaaaaaaaaaaaaaaaaaaa"]');
     await metin(a, '[data-ark-gecmis]', 'ChessNerd');
-    await metin(a, '[data-ark-gecmis]', 'BallNerd');
+    await metin(a, '[data-ark-gecmis]', '8BallNerd');
     await a.olana(`!!document.querySelector('[data-ark-gecmis] a.hn-satranc-satir .mini-bagimsiz svg path')`);
     await suz(a, '[data-ark-gecmis]', 'tur', 'canli');
-    assert.doesNotMatch(await a.al(`document.querySelector('[data-ark-gecmis]').textContent`), /BallNerd/);
+    assert.doesNotMatch(await a.al(`document.querySelector('[data-ark-gecmis]').textContent`), /8BallNerd/);
     assert.doesNotMatch(await a.al(`document.querySelector('[data-ark-gecmis]').textContent`), /TennisNerd/);
     assert.equal(await a.al(`!!document.querySelector('dialog[open]:last-of-type a[href*="profil"]')`), false);
     await a.al(`document.querySelector('dialog[open]:last-of-type').close()`);

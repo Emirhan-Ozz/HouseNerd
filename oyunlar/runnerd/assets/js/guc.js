@@ -1,5 +1,5 @@
 // Güçlerin adları, anlatımı ve yükseltme fiyatları.
-import { SURE } from './motor.js?v=17'; import { D } from './kayit.js?v=17'; import { T } from './dil.js?v=17'; import { sure } from './parca.js?v=17';
+import { SURE, KADEME } from './motor.js?v=18'; import { D } from './kayit.js?v=18'; import { T } from './dil.js?v=18'; import { sure } from './parca.js?v=18';
 export const GUC = {
   miknatis: { ad: ['Mıknatıs', 'Magnet'], ne: ['Yakındaki bütün simitleri çeker.', 'Pulls in every simit nearby.'] },
   zipzip: { ad: ['Zıpzıp Pabuç', 'Spring Shoes'], ne: ['Tramvayın tepesine rampasız çıkarsın.', 'Jump onto a tram without a ramp.'] },
@@ -7,6 +7,6 @@ export const GUC = {
   baret: { ad: ['Baret', 'Hard Hat'], ne: ['Bir çarpmayı atlatırsın.', 'Survive one crash.'] },
   marti: { ad: ['Martı Taksi', 'Seagull Taxi'], ne: ['Sokağın üstünden uçurur, gökte simit dizili.', 'Flies you over the street. The sky is full of simit.'] },
 };
-export const ENYUKSEK = 4, FIYAT = [150, 400, 900, 1800];
+export const ENYUKSEK = KADEME, FIYAT = [150, 400, 900, 1800, 4500, 9000];
 export const gucAdi = g => T(...GUC[g].ad), gucSure = (g, k = D.kademe[g]) => SURE[g][0] + SURE[g][1] * k;
 export const gucSureYazi = (g, k) => `${sure(gucSure(g, k))} ${T('sn', 's')}`;

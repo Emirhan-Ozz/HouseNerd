@@ -27,9 +27,9 @@ export class Skor {
   setBitti(i, skor, l) { this.gecmis.push(skor); this.s[i]++; if (this.oyun === 'tenis' && this.tb) this.oyunNo++; this.p = [0, 0]; this.o = [0, 0]; l.push('set'); if (this.s[i] >= this.k.setS) { this.kazanan = i; l.push('mac'); } }
   /** Tabelada görünen sayı */
   yaz(i) { if (this.oyun === 'masa' || this.tb) return String(this.p[i]); const a = this.p[i], b = this.p[1 - i]; if (a >= 3 && b >= 3) return this.k.altin ? '40' : a > b ? 'Av' : '40'; return AD[Math.min(3, a)]; }
-  /** Hakemin söylediği: servis atanın sayısı önce gelir */
-  soyle(T, ad) {
-    const s = this.servis, a = this.p[s], b = this.p[1 - s]; if (this.oyun === 'masa' || this.tb) return `${a} – ${b}`;
-    if (a >= 3 && b >= 3) return a === b ? (this.k.altin ? T('Altın sayı!', 'Deciding point!') : T('Berabere', 'Deuce')) : T(`Avantaj ${ad(a > b ? s : 1 - s)}`, `Advantage ${ad(a > b ? s : 1 - s)}`); if (a === b) return a ? T(`${AD[a]} eşit`, `${AD[a]} all`) : ''; return `${AD[a]} – ${AD[b]}`;
+  /** Hakemin söyleyeceği, hakem-ses.js'teki sözlerle; servis atanın sayısı önce gelir. i5 "beş,", s3 "üç.", e5 "beş eşit." Yirmiden sonrası kayıtta yok, hakem susar */
+  sozler() {
+    const s = this.servis, a = this.p[s], b = this.p[1 - s]; if (this.oyun === 'masa' || this.tb) return a > 20 || b > 20 || !(a + b) ? [] : a === b ? [`e${a}`] : [`i${a}`, `s${b}`];
+    if (a >= 3 && b >= 3) return [a === b ? (this.k.altin ? 'altin' : 'berabere') : a > b ? 'avS' : 'avK']; return a + b ? [`${AD[a]}-${AD[b]}`] : [];
   }
 }

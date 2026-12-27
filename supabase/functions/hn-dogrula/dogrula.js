@@ -38,7 +38,7 @@ export function candynerd({ mod, tohum, ayrinti, puan }, sonZaman = performance.
     : { puan: s.puan, ayrinti: { hamle: s.hamle, kombo: s.kombo } };
 }
 
-// RunNerd: puan kalıcı çarpansız sayılır. Güç yükseltmeleri (0-4) istemcinin söylediğidir, kayıtta sınırlanır;
+// RunNerd: puan kalıcı çarpansız sayılır. Güç yükseltmeleri (0-6) istemcinin söylediğidir, kayıtta sınırlanır;
 // Günün Koşusu'nda hiç yoktur ve tohum biletin gününden gelir.
 export function runnerd({ mod, tohum, gun, ayrinti, puan }, sonZaman = performance.now() + 2 * TEKRAR_MS) {
   if (ayrinti?.surum !== KOSU_SURUM || !Number.isSafeInteger(puan)) return null;

@@ -6,10 +6,10 @@
 //   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
-//   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
+//   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (8BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=26';
-import { gecmis } from './sonuc.js?v=26';
+import { uyeMi, rpc, degisince } from './hesap.js?v=27';
+import { gecmis } from './sonuc.js?v=27';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -34,7 +34,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=26', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=27', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);

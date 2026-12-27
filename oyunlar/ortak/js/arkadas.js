@@ -4,13 +4,13 @@
 // Eşleşme:  A davet kodu üretir (kanal 1) -> B bağlantıyı açıp "istek" yollar -> A yalnızca ilk geleni kabul eder ve ona yeni, gizli bir kanal verir (kanal 2).
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
-import { Hat, rastKod, kodMu } from './hat.js?v=26';
-import { temaGecerli } from './tema.js?v=26';
+import { Hat, rastKod, kodMu } from './hat.js?v=27';
+import { temaGecerli } from './tema.js?v=27';
 // Dil bir oyunda değiştirilince ortak kayda da yazılır: portal ve öbür oyunlar aynı dilde açılır.
 export const dilSec = d => { try { localStorage.setItem('wn_ui_lang', d); } catch { /* depo kapalı */ } };
 if (typeof MutationObserver === 'function') new MutationObserver(() => dilSec(document.documentElement.lang)).observe(document.documentElement, { attributeFilter: ['lang'] });
 const AD = 'nerd-1', COK = 30, OMUR = 14 * 864e5;
-export const OYUNLAR = { wordnerd: 'WordNerd', chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: 'BallNerd', runnerd: 'RunNerd', fastnerd: 'FastNerd', blocknerd: 'BlockNerd', fightnerd: 'FightNerd', tennisnerd: 'TennisNerd' };
+export const OYUNLAR = { wordnerd: 'WordNerd', chessnerd: 'ChessNerd', candynerd: 'CandyNerd', noworrynerd: 'NoWorryNerd', ballnerd: '8BallNerd', runnerd: 'RunNerd', fastnerd: 'FastNerd', blocknerd: 'BlockNerd', fightnerd: 'FightNerd', tennisnerd: 'TennisNerd' };
 /** Arkadaşın görülebileceği yerler: oyunlar ve apartmanın ana sayfası */
 export const YER = { ...OYUNLAR, housenerd: 'NerdHouse' };
 export const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Helal olsun!', 'Well played!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['love', 'Çok iyisin!', 'You are great!'], ['dance', 'Bugün keyfim yerinde!', 'I am in a great mood!'], ['think', 'Sıra sende.', 'Your move.'], ['surprise', 'Yok artık!', 'No way!'], ['cheer', 'Hadi oynayalım!', 'Let us play!']];

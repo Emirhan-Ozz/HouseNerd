@@ -8,7 +8,7 @@ export const KONUK = {
   chess: { ad: 'ChessNerd', renk: '#d02c4a', koyu: '#7c1027', simge: 'at', soz: [['Üç hamle sonrasını gördüm. Kazanıyoruz.', 'I saw three moves ahead. We win.'], ['Piyonlardan başla, şaha sonra bakarız.', 'Start with the pawns. The king can wait.']] },
   candy: { ad: 'CandyNerd', renk: '#9a4fe0', koyu: '#54208c', simge: 'seker', soz: [['Hepsini şekere bularsak kaçamazlar.', 'If we coat them in sugar they cannot run.'], ['Zincirleme patlama, en sevdiğim tatlı.', 'Chain reactions are my favourite dessert.']] },
   noworry: { ad: 'NoWorryNerd', renk: '#12a59b', koyu: '#0a5c5e', simge: 'dalga', soz: [['Acele yok. Dalga nasılsa gelir.', 'No rush. The wave comes anyway.'], ['Birini denize itersen sorun çözülür.', 'Push it into the sea, problem solved.']] },
-  ball: { ad: 'BallNerd', renk: '#2f7fd6', koyu: '#143f7d', simge: 'top', soz: [['Açı doğruysa hepsi düşer.', 'With the right angle they all drop.'], ['Bir vuruş, dört bant, beş düşman.', 'One shot, four cushions, five enemies.']] },
+  ball: { ad: '8BallNerd', renk: '#2f7fd6', koyu: '#143f7d', simge: 'top', soz: [['Açı doğruysa hepsi düşer.', 'With the right angle they all drop.'], ['Bir vuruş, dört bant, beş düşman.', 'One shot, four cushions, five enemies.']] },
   fast: { ad: 'FastNerd', renk: '#f0a312', koyu: '#8a5200', simge: 'hiz', soz: [['Fren mi? Ne freni?', 'Brakes? What brakes?'], ['Vurmadan önce geçmiş ol.', 'Be past them before you hit them.']] },
   block: { ad: 'BlockNerd', renk: '#e2408f', koyu: '#8a1650', simge: 'blok', soz: [['Yukarı bakma, blok geliyor.', 'Do not look up. A block is coming.'], ['Boşluk bırakma, düşman sızar.', 'Leave no gaps, enemies leak in.']] },
 };

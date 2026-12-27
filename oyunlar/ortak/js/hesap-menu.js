@@ -34,7 +34,7 @@ export function hesapTazele() {
 /* ---------- kurulum ---------- */
 
 function yukle() {
-  return yukleme ||= import('./hesap.js?v=26').then(m => {
+  return yukleme ||= import('./hesap.js?v=27').then(m => {
     H = m;
     H.degisince(degisti);
     C.bulutBagla?.(H, C);
@@ -102,7 +102,7 @@ export function hesapKur(c) {
 async function ac() {
   if (C.mesgul?.()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
-  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=26'), yukle()]); }
+  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=27'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
   if (!C.mesgul?.()) ekran.hesapAc(C, H);
 }

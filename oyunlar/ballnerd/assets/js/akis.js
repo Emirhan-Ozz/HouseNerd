@@ -1,15 +1,17 @@
 // Bir maçın akışı: sıra kimde, vuruş, yargı, toplar yerine, sıradaki. Bilgisayara, yanındakine ve bağlantıdaki arkadaşa karşı aynı akış.
-import { oda } from './oda.js?v=18'; import { IPTAL } from './sahne.js?v=18'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=18'; import { geriKoy, beyazKoy } from './fizik.js?v=18'; import { T } from './dil.js?v=18'; import { ses } from './ses.js?v=18'; import { laf } from './rakipler.js?v=18'; import { esc } from './parca.js?v=18';
+import { oda } from './oda.js?v=19'; import { IPTAL } from './sahne.js?v=19'; import { hedefler, yargila, grupOf, sekizde } from './kural.js?v=19'; import { geriKoy, beyazKoy } from './fizik.js?v=19'; import { T } from './dil.js?v=19'; import { ses } from './ses.js?v=19'; import { laf } from './rakipler.js?v=19'; import { esc } from './parca.js?v=19';
 export const masadakiler = () => oda.l.filter(t => !t.cep).map(t => t.no);
 export const FAUL = { beyaz: () => T('Beyaz cebe girdi', 'Cue ball potted'), bos: () => T('Hiçbir topa değmedi', 'No ball hit'), yanlis: () => T('Önce yanlış topa değdi', 'Wrong ball hit first'), bant: () => T('Hiçbir top banta değmedi', 'No ball reached a cushion') };
-/** kim: [{ ad, tur: 'ben'|'rakip'|'uzak', r, al }]   once/sonra: vuruş öncesi ve sonrası kancalar */
+/** Oyuncunun odadaki karakteri */
+const kisi = k => (k.tur === 'rakip' || k.kisi === 'n' ? oda.n : oda.ben);
+/** kim: [{ ad, tur: 'ben'|'rakip'|'uzak', kisi: 'ben'|'n', r, al }]   once/sonra: vuruş öncesi ve sonrası kancalar */
 export async function macOyna({ hud, d, kim, ciz, sonra, yolla }) {
   const kritik = m => ol => { const y = yargila(d, m, ol); return y.d.kazanan === null ? null : ol.find(e => e.t === 'cep' && e.a === (d.oyun === 9 ? 9 : 8)) ? (d.oyun === 9 ? 9 : 8) : null; }; let ilk = true;
   while (d.kazanan === null) {
     const o = d.sira, k = kim[o], masa = masadakiler(), h = hedefler(d, masa); ciz(d, masa); let v, ol, yer = null;
     if (k.tur === 'ben') {
-      const b0 = oda.beyaz, tek = kim[1 - o].tur !== 'ben', el = d.el, yazi = d.acilis ? T(`${tek ? 'Açılış sende' : esc(k.ad) + ' açıyor'}. Beyazı çizginin gerisinde sürükleyebilirsin.`, `${tek ? 'Your break' : esc(k.ad) + ' to break'}. You can drag the cue ball behind the line.`) : el ? T(`${tek ? 'Beyaz sende' : 'Beyaz: ' + esc(k.ad)}. Sürükleyip istediğin yere koy.`, `${tek ? 'Ball in hand' : 'Ball in hand for ' + esc(k.ad)}: drag it anywhere.`) : sekizde(d, o, masa) && d.oyun === 8 ? T('Sıra 8 numarada!', 'Only the 8 ball left!') : tek ? (ilk || kim[1 - o].son ? T('Sıra sende', 'Your turn') : '') : T(`Sıra: ${esc(k.ad)}`, `${esc(k.ad)} to play`);
-      if (yazi) hud.mesaj(yazi, el ? 'el' : '', el ? 5 : 1.7); if (kim[1 - o].son) ses('sira', 0); v = await oda.nisan({ hedef: h, el, a: d.acilis ? 0 : undefined, b0 }); hud.mesaj(''); v.yol0 = [oda.beyaz.x, oda.beyaz.y]; if (el) yer = v.yol0; const on = oda.onHesap(v); yolla?.({ v, yer, on }); if (oda.n) oda.n.yap('kiz', 3); ol = await oda.oynat(v, { on, kritik: kritik(masa)(on.ol) });
+      const b0 = oda.beyaz, tek = kim[1 - o].tur !== 'ben', el = d.el, yazi = d.acilis ? T(`${tek ? 'Açılış sende' : esc(k.ad) + ' açıyor'}. Beyazı çizginin gerisinde taşıyabilirsin.`, `${tek ? 'Your break' : esc(k.ad) + ' to break'}. You can move the cue ball behind the line.`) : el ? T(`${tek ? 'Beyaz sende' : 'Beyaz: ' + esc(k.ad)}. İstediğin yere koy.`, `${tek ? 'Ball in hand' : 'Ball in hand for ' + esc(k.ad)}: place it anywhere.`) : sekizde(d, o, masa) && d.oyun === 8 ? T('Sıra 8 numarada!', 'Only the 8 ball left!') : tek ? (ilk || kim[1 - o].son ? T('Sıra sende', 'Your turn') : '') : T(`Sıra: ${esc(k.ad)}`, `${esc(k.ad)} to play`);
+      if (yazi) hud.mesaj(yazi, el ? 'el' : '', el ? 3 : 1.7); if (kim[1 - o].son) ses('sira', 0); const bkl = kisi(kim[1 - o]), soz = oda.nisan({ hedef: h, el, a: d.acilis ? 0 : undefined, b0, kisi: kisi(k) }); if (tek ? 0 : bkl) oda.kenardaDur(oda.a, bkl); v = await soz; hud.mesaj(''); v.yol0 = [oda.beyaz.x, oda.beyaz.y]; if (el) yer = v.yol0; const on = oda.onHesap(v); yolla?.({ v, yer, on }); bkl?.yap('kiz', 3); ol = await oda.oynat(v, { on, kritik: kritik(masa)(on.ol) });
       // Canlı maçta iki taraf da ağdan iletilen fizik olaylarını yargılar.
       if (yolla) {
         ol = on.ol;
@@ -26,5 +28,12 @@ export async function macOyna({ hud, d, kim, ciz, sonra, yolla }) {
   } return d;
 }
 let sonLaf = 0;
-function tepki(kim, o, y, seri) { const i = kim.findIndex(k => k.tur === 'rakip'); if (i < 0 || !oda.n) return; const r = kim[i].r, n = oda.n, s = Math.random; let ne = null; if (o === i) { if (y.faul) { n.yap('uz', 2); if (s() < .5) ne = 'kacti'; } else if (y.iyi.length) { n.yap('sevin', 1.3); if (s() < .3) ne = 'soktu'; } else { n.yap('uz', 1.6); if (s() < .35) ne = 'kacti'; } } else if (y.faul) { n.yap('sevin', 1.5); if (s() < .6) ne = 'faul'; } else if (y.iyi.length > 1 || seri >= 3) { n.yap('sas', 1.6); ne = 'sen'; } else if (y.iyi.length) { n.yap(s() < .5 ? 'alkis' : 'sas', 1.5); if (s() < .3) ne = 'sen'; } if (ne && oda.z - sonLaf > 6) { sonLaf = oda.z; oda.konus(laf(r, ne), 2.8); } }
+/** Vuruştan sonra iki karakterin yüzü; bilgisayar rakibi ara sıra konuşur da */
+function tepki(kim, o, y, seri) {
+  const V = kisi(kim[o]), B = kisi(kim[1 - o]), r = kim.find(k => k.tur === 'rakip')?.r, s = Math.random, onun = kim[o].tur === 'rakip'; let ne = null;
+  if (y.faul) { V?.yap('uz', 2); B?.yap('sevin', 1.5); if (s() < (onun ? .5 : .6)) ne = onun ? 'kacti' : 'faul'; }
+  else if (y.iyi.length) { const cok = y.iyi.length > 1 || seri >= 3; V?.yap('sevin', cok ? 2 : 1.4); if (onun) { B?.yap('kiz', 1.4); if (s() < .3) ne = 'soktu'; } else if (cok) { B?.yap('sas', 1.6); ne = 'sen'; } else { B?.yap(s() < .5 ? 'alkis' : 'sas', 1.5); if (s() < .3) ne = 'sen'; } }
+  else { V?.yap('uz', 1.6); if (onun && s() < .35) ne = 'kacti'; }
+  if (r && oda.n && ne && oda.z - sonLaf > 6) { sonLaf = oda.z; oda.konus(laf(r, ne), 2.8); }
+}
 export { IPTAL, grupOf };

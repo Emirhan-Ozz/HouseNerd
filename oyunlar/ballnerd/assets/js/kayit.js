@@ -1,8 +1,9 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=26';
-import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=18';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=27';
+import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=19';
+import { ILK_KARAKTER, karakterDuzelt } from './karakter.js?v=19';
 const ANAHTAR = 'ballnerd-1';
 /** rakip: { '8-3': { g: galibiyet, m: mağlubiyet } }   okul: { atisId: { y: yıldız 1-3, d: deneme } }   gun: { '2026-12-25': { v: vuruş, iz } }   mac: yarım kalan maç */
-const ILK = () => ({ ad: '', dil: '', secim: { masa: 'kahve', ista: 'akca', takim: 'klasik' }, rakip: {}, okul: {}, gun: {}, dakika: { p: 0, n: 0 }, cikartma: {}, gordu: {}, mac: null, ikiSira: 0, gunYari: null, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sokus: 0, vurus: 0, faul: 0, enSokus: 0, paylas: 0 }, ayar: { ses: true, sakin: false, yardim: 2, bakis: 'vurus', canli: true, bayram: false, gezin: true } });
+const ILK = () => ({ ad: '', dil: '', secim: { masa: 'kahve', ista: 'akca', takim: 'klasik' }, karakter: ILK_KARAKTER(), rakip: {}, okul: {}, gun: {}, dakika: { p: 0, n: 0 }, cikartma: {}, gordu: {}, mac: null, ikiSira: 0, gunYari: null, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sokus: 0, vurus: 0, faul: 0, enSokus: 0, paylas: 0 }, ayar: { ses: true, sakin: false, yardim: 2, bakis: 'vurus', canli: true, bayram: false, gezin: true } });
 const nesne = x => x !== null && typeof x === 'object' && !Array.isArray(x), say = Number.isFinite;
 const izMi = l => Array.isArray(l) && l.every(v => v === 'f' || Array.isArray(v));
 const toplarMi = l => Array.isArray(l) && l.every(t => Array.isArray(t) && t.length === 4 && t.every(say)) && l.some(t => t[0] === 0);
@@ -13,6 +14,7 @@ function duzelt(d) {
   const ilk = ILK();
   if (typeof d.ad !== 'string') d.ad = '';
   for (const [k, liste] of [['masa', MEKAN], ['ista', ISTAKA], ['takim', TAKIM]]) if (!Object.hasOwn(liste, d.secim[k])) d.secim[k] = ilk.secim[k];
+  d.karakter = karakterDuzelt(d.karakter);
   if (d.mac !== null && !macMi(d.mac)) d.mac = null;
   if (d.gunYari !== null && !(nesne(d.gunYari) && typeof d.gunYari.g === 'string' && izMi(d.gunYari.iz) && toplarMi(d.gunYari.l) && say(d.gunYari.ceza))) d.gunYari = null;
   for (const [g, k] of Object.entries(d.gun)) if (!(nesne(k) && say(k.v) && izMi(k.iz))) delete d.gun[g];

@@ -1,5 +1,5 @@
 // Görevler: üçerli takımlar. Üçü bitince puan çarpanı kalıcı olarak bir artar, sıradaki takım gelir.
-import { D, sakla, carpan, AZAMI } from './kayit.js?v=17'; import { T } from './dil.js?v=17'; import { sayi } from './parca.js?v=17'; import { SEMT_BOY } from './mekan.js?v=17'; import { gucAdi } from './guc.js?v=17'; import { rng } from './parkur.js?v=17';
+import { D, sakla, carpan, AZAMI } from './kayit.js?v=18'; import { T } from './dil.js?v=18'; import { sayi } from './parca.js?v=18'; import { SEMT_BOY } from './mekan.js?v=18'; import { gucAdi } from './guc.js?v=18'; import { rng } from './parkur.js?v=18';
 const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
 /** tip → [koşudan ölçülen değer, türkçe metin, ingilizce metin, simge] ; metinler (yazıyla sayı, tek koşuda mı, sayı) alır */
 const TIP = {
@@ -7,10 +7,10 @@ const TIP = {
   zipla: [k => k.ist.zipla, n => `${n} kere zıpla`, n => `jump ${n} times`, 'yukari'], kay: [k => k.ist.kay, n => `${n} kere kay`, n => `slide ${n} times`, 'asagi'], serit: [k => k.ist.serit, n => `${n} kere şerit değiştir`, n => `change lanes ${n} times`, 'sag'],
   kilpayi: [k => k.ist.kilpayi, n => `${n} kere kıl payı kaç`, n => `make ${n} close calls`, 'ates'], cati: [k => Math.floor(k.ist.cati), n => `araçların tepesinde ${n} metre koş`, n => `run ${n} m on top of vehicles`, 'yildirim'], guc: [k => topla(k.ist.guc), n => `${n} güç topla`, n => `pick up ${n} power-ups`, 'spark'],
   simitsiz: [k => Math.floor(k.ist.simitsiz), n => `hiç simit almadan ${n} metre koş`, n => `run ${n} m without touching a simit`, 'close'], temiz: [k => Math.floor(k.ist.temiz), n => `hiç sendelemeden ${n} metre koş`, n => `run ${n} m without a stumble`, 'tik'],
-  harf: [k => k.ist.harf, n => `${n} NERDY harfi topla`, n => `collect ${n} NERDY letters`, 'book'], kelime: [k => k.kelime || 0, n => n === '1' ? 'NERDY kelimesini tamamla' : `NERDY kelimesini ${n} kere tamamla`, n => n === '1' ? 'complete the word NERDY' : `complete the word NERDY ${n} times`, 'book'],
+  harf: [k => k.ist.harf, n => `${n} harf topla`, n => `collect ${n} letters`, 'book'], kelime: [k => k.kelime || 0, n => n === '1' ? 'bir kelime tamamla' : `${n} kelime tamamla`, n => n === '1' ? 'complete a word' : `complete ${n} words`, 'book'],
   ucus: [k => Math.floor(k.ist.ucus), n => `martıyla ${n} metre uç`, n => `fly ${n} m with the seagull`, 'ucus'], kirdi: [k => k.ist.kirdi, n => n === '1' ? 'baretle bir çarpmayı atlat' : `baretle ${n} çarpmayı atlat`, n => n === '1' ? 'survive a crash with the hard hat' : `survive ${n} crashes with the hard hat`, 'baret'],
   gunluk: [k => k.gunluk ? 1 : 0, n => n === '1' ? 'Günün Koşusu’na çık' : `${n} kere Günün Koşusu’na çık`, n => n === '1' ? 'do a Daily Run' : `do ${n} Daily Runs`, 'calendar'],
-  semt: [k => k.ilk ? 0 : Math.floor(k.s / SEMT_BOY), (n, t, x) => ['', 'Cadde’ye ulaş', 'Sahil’e ulaş', 'Gece Çarşısı’na ulaş', 'bütün semtleri geçip Mahalle’ye dön'][x], (n, t, x) => ['', 'reach the Avenue', 'reach the Seafront', 'reach the Night Bazaar', 'pass every district and get back to the Neighbourhood'][x], 'flag'],
+  semt: [k => k.ilk ? 0 : Math.floor(k.s / SEMT_BOY), (n, t, x) => `${x + 1}. mekâna ulaş`, (n, t, x) => `reach the ${['', '2nd', '3rd', '4th', '5th'][x]} place`, 'flag'],
   ...Object.fromEntries(['miknatis', 'zipzip', 'cift', 'baret', 'marti'].map(g => [g, [k => k.ist.guc[g] || 0, n => `${n} kere ${gucAdi(g)} al`, n => `pick up ${n} × ${gucAdi(g)}`, g]])),
 };
 /** [tip, sayı, tek koşuda mı] */

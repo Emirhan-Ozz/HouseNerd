@@ -1,5 +1,5 @@
 // Alıştırmalar: karşıda Koç Rana top atar, sen hedefe vurursun. Günün antrenmanı da bunun tohumlu hâlidir: herkese aynı toplar.
-import { oda } from './oda.js?v=16'; import { Akis } from './akis.js?v=16'; import { SAHA, rast, kis, kar } from './fizik.js?v=16'; import { D } from './kayit.js?v=16'; import { T } from './dil.js?v=16'; import { giyim, rakipGiyim } from './esya.js?v=16'; import { rakipOf } from './rakipler.js?v=16'; import { ses, alkis } from './ses.js?v=16';
+import { oda } from './oda.js?v=17'; import { Akis } from './akis.js?v=17'; import { SAHA, rast, kis, kar } from './fizik.js?v=17'; import { D } from './kayit.js?v=17'; import { T } from './dil.js?v=17'; import { giyim, rakipGiyim } from './esya.js?v=17'; import { rakipOf } from './rakipler.js?v=17'; import { ses, alkis } from './ses.js?v=17';
 /** esik: yıldız sınırları [tenis, masa] */
 export const DRIL = {
   hedef: { simge: 'hedef', ad: ['Hedef', 'Targets'], ne: ['Halkaların ortasını vur. Üst üste isabet çarpan verir.', 'Hit the middle of the rings. Hits in a row multiply.'], n: 16, esik: { tenis: [14, 28, 44], masa: [14, 28, 44] } },

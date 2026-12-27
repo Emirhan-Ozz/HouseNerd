@@ -1,5 +1,5 @@
 // Görevler: her an üç görev açıktır, bitenin yerine sıradaki gelir. Üç görev bir Nerd seviyesi, her seviye puan çarpanına +0,1 ekler.
-import { D, sakla } from './kayit.js?v=15'; import { T } from './dil.js?v=15';
+import { D, sakla } from './kayit.js?v=16'; import { T } from './dil.js?v=16';
 const s = n => n.toLocaleString(typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
 /** tek: tek sürüşte sayılır, değilse sürüşler toplanır · h: seviye seviye hedef · o: motordan okunan sayı */
 export const GOREV = [
@@ -8,7 +8,7 @@ export const GOREV = [
   { id: 'para', ik: 'para', h: [60, 300, 800, 1600, 3000, 6000], y: h => [`Toplam ${s(h)} para topla`, `Collect ${s(h)} coins in total`], o: m => m.para },
   { id: 'nitro', ik: 'nitro', tek: 1, h: [1, 3, 5, 7, 9, 12], y: h => [`Tek sürüşte ${h} kez nitro bas`, `Fire nitro ${h === 1 ? 'once' : h + ' times'} in one run`], o: m => m.ist.nitro },
   { id: 'hiz', ik: 'hiz', tek: 1, h: [140, 190, 240, 290, 340, 400], y: h => [`Göstergede ${h} km/sa gör`, `Reach ${h} km/h`], o: m => m.ist.enHiz },
-  { id: 'harf', ik: 'harf', h: [1, 2, 4, 7, 11, 16], y: h => [`${h} kez N, E, R, D harflerini tamamla`, `Complete the letters N, E, R, D ${h === 1 ? 'once' : h + ' times'}`], o: m => m.ist.nerd },
+  { id: 'harf', ik: 'harf', h: [1, 2, 4, 7, 11, 16], y: h => [`Yoldan harf toplayıp ${h} kelime tamamla`, `Collect letters to complete ${h === 1 ? 'a word' : h + ' words'}`], o: m => m.ist.nerd },
   { id: 'jilet', ik: 'jilet', tek: 1, h: [1, 3, 5, 8, 12, 16], y: h => [`Tek sürüşte ${h} kez kıl payı geç`, `Make ${h} razor-thin pass${h > 1 ? 'es' : ''} in one run`], o: m => m.ist.jilet },
   { id: 'rampa', ik: 'rampa', h: [2, 6, 14, 25, 40, 60], y: h => [`Toplam ${h} rampadan uç`, `Fly off ${h} ramps in total`], o: m => m.ist.rampa },
   { id: 'kombo', ik: 'kombo', tek: 1, h: [4, 7, 11, 15, 20, 26], y: h => [`${h} kombo yap`, `Reach a ${h} combo`], o: m => m.enKombo },

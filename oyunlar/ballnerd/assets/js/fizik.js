@@ -117,6 +117,8 @@ export function onGor(l, a, enCok = 3.2) {
 export const bosMu = (l, x, y, no) => l.every(t => t.no === no || t.cep || uzak(t.x, t.y, x, y) >= 2 * R);
 export const konur = (l, x, y, no, mutfak) => (!mutfak || x <= BASX) && masada(x, y) && CEPLER.every(c => uzak(c.x, c.y, x, y) >= c.r + R) && bosMu(l, x, y, no);
 export const alana = (x, y, mutfak) => [AZ(R, x, mutfak ? BASX : UZ - R), AZ(R, y, EN - R)];
+/** (x, y)'ye en yakın, beyazın konabileceği yer */
+export function enYakinYer(l, x, y, mutfak) { [x, y] = alana(x, y, mutfak); if (konur(l, x, y, 0, mutfak)) return [x, y]; for (let r = R / 5; r < .8; r += R / 5) for (let i = 0; i < 36; i++) { const q = [x + Math.cos(i * Math.PI / 18) * r, y + Math.sin(i * Math.PI / 18) * r]; if (konur(l, ...q, 0, mutfak)) return q; } return null; }
 /** Bir topu ayak noktasına, doluysa çizgi üstünde en yakın boş yere koyar */
 export function geriKoy(l, no) { const t = l.find(q => q.no === no); for (const s of [1, -1]) for (let x = AYAK[0]; masada(x, AYAK[1]); x += s * R / 2) if (bosMu(l, x, AYAK[1], no)) { Object.assign(t, topKur(no, x, AYAK[1])); return t; } }
 /** Beyazı uygun bir yere koyar: önce baş noktası, olmazsa çevresi */

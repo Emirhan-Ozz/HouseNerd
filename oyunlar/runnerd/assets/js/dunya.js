@@ -1,25 +1,67 @@
-// Yolun iki yanı: binalar, ağaçlar, lambalar, deniz. Parkurdan bağımsız, tohumlu; oyuna etkisi yoktur.
-import { M } from './gl.js?v=17'; import { SEMT, SEMT_BOY, semtNo } from './mekan.js?v=17'; import { renk } from './cizer.js?v=17'; import { rng } from './parkur.js?v=17';
-const ILERI = 150, SOLA = M.dy(Math.PI / 2), SAGA = M.dy(-Math.PI / 2);
+// Yolun iki yanı: binalar, arka sıra, uzak manzara, ağaçlar, lambalar, deniz, hava. Parkurdan bağımsız, tohumlu; oyuna etkisi yoktur.
+import { M } from './gl.js?v=18'; import { SEMT_BOY, TEMA, semtNo } from './mekan.js?v=18'; import { renk } from './cizer.js?v=18'; import { rng } from './parkur.js?v=18';
+const { sin, cos, PI, floor, max, min } = Math, ILERI = 150, SOLA = M.dy(PI / 2), SAGA = M.dy(-PI / 2), BIR = M.bir(), AYNA = M.olc(-1, 1, 1), kaydir = (m, dz) => { const o = m.slice(); o[14] += dz; return o; }, mod = (a, b) => ((a % b) + b) % b, kar_ = i => mod(sin(i * 127.1) * 43758.5453, 1);
+const TEKNE = ['#e23b2e', '#ffffff', '#2f7fd6', '#ffcf3d'].map(renk), UCAN = ['#ff5a7a', '#ffd23f', '#35ffa8', '#7fd8ff', '#c77bff'].map(renk), YAPRAKR = ['#ff9cc9', '#ffd0e2', '#ff7fbb', '#fff0f6'].map(renk);
+const AGAC = new Set(['agac', 'cam', 'palmiye', 'koknar', 'erguvan', 'agacYil']), YARIM = new Set(['neonOk', 'robot', 'kardanAdam', 'otomat', 'atari', 'inek', 'holoSimit', 'pamukSeker', 'hediye', 'cesme', 'kizak', 'sekerBaston']);
+/** Dönen parçalar: eşyanın içindeki yeri */
+const DONEN = { atliKarinca: ['karincaUst', z => M.zincir(M.tasi(0, 0, -4.6), M.dy(z * .5))], donmeDolap: ['dolapCark', z => M.zincir(M.tasi(0, 10.5, -10), M.dz(z * .22))], holoSimit: ['holoHalka', z => M.zincir(M.tasi(0, 2.25 + sin(z * 1.7) * .08, 0), M.dy(z * 1.3))] };
+/** Bir temanın istediği bütün örgüler; tema seçilince yüklenir */
+export const temaOrguleri = t => { const l = new Set([t.kapi, 'lamba']); for (const S of t.semt) { for (const q of [...S.bina, ...S.esya, ...(S.arka || []), ...(S.uzak || [])]) { l.add(q[0]); if (DONEN[q[0]]) l.add(DONEN[q[0]][0]); } if (S.ip) l.add(S.ip); if (S.direk) l.add(S.direk); if (S.kopru) l.add('kopruKule'); if (S.balon) l.add('sicakBalon'); if (S.ucan) l.add('ucanAraba'); if (S.buz) l.add('buzul'); if (S.hava) l.add(HAVA[S.hava].ad); if (S.deniz && !S.buz) for (const a of ['kayik', 'vapur', 'kizkulesi']) l.add(a); } return [...l]; };
+/** n: tane, h: kapladığı yükseklik, dus: düşme hızı, sav: savrulma, b: boy */
+const HAVA = { kar: { ad: 'karT', n: 170, h: 13, dus: 1.5, sav: .5, b: .032 }, yagmur: { ad: 'damla', n: 150, h: 13, dus: 17, sav: 0, b: .036 }, yaprak: { ad: 'yaprakP', n: 110, h: 11, dus: .8, sav: 1.1, b: .1 }, ates: { ad: 'atesB', n: 46, h: 5, dus: .12, sav: 1.2, b: .035 } };
+
 export class Dunya {
-  constructor(c, tohum = 1, ilk = 0) { this.c = c; this.ilk = ilk; this.r = rng(tohum ^ 0x5bd1e995); this.l = []; this.uc = [-14, -14]; this.esyaS = [-10, -7]; this.uret(ILERI); }
+  constructor(c, tohum = 1, ilk = 0, tema = TEMA.istanbul) { this.c = c; this.ilk = ilk; this.tema = tema; this.r = rng(tohum ^ 0x5bd1e995); this.l = []; this.uc = [-14, -14]; this.arka = [-14, -14]; this.uzakS = [-10, -10]; this.esyaS = [-10, -7]; this.uret(ILERI); }
   sec(l) { let t = l.reduce((a, q) => a + q.at(-1), 0) * this.r(); for (const q of l) if ((t -= q.at(-1)) < 0) return q; return l[0]; }
+  yer(s) { return this.tema.semt[semtNo(s, this.ilk, this.tema)]; }
   uret(kadar) {
+    const r = this.r;
     for (const y of [0, 1]) while (this.uc[y] < kadar) {
-      const s = this.uc[y], S = SEMT[semtNo(s + 4, this.ilk)], kalan = SEMT_BOY - (((s % SEMT_BOY) + SEMT_BOY) % SEMT_BOY); if (y && S.deniz) { this.uc[y] = s + 10; if (kalan < 14) this.uc[y] = s + kalan + 4; continue; } if (kalan < 11) { this.uc[y] = s + kalan + 4; continue; }
+      const s = this.uc[y], S = this.yer(s + 4), kalan = SEMT_BOY - mod(s, SEMT_BOY); if (y && S.deniz || !S.bina.length) { this.uc[y] = s + 10; if (kalan < 14) this.uc[y] = s + kalan + 4; continue; } if (kalan < 11) { this.uc[y] = s + kalan + 4; continue; }
       let b = this.sec(S.bina); for (let i = 0; i < 5 && (b[0] === this.sonB || b[0] === 'kutuphane' && s < 60); i++) b = this.sec(S.bina); if (y && s < -10 && !S.deniz) b = S.bina.find(q => q[0] === 'kutuphane') || b; this.sonB = b[0]; // Nerdy kütüphanenin önünden kaçar
-      const w = b[1] + this.r() * .5; this.l.push({ ad: b[0], s: s + w / 2, m: M.zincir(M.tasi(y ? 7.3 : -7.3, .1, 0), y ? SAGA : SOLA), renk: renk(S.boya[Math.floor(this.r() * S.boya.length)]), ek: this.r(), boy: w }); this.uc[y] = s + w;
+      const w = b[1] + r() * .5; if (w > kalan - 2) { this.uc[y] = s + kalan + 4; continue; } this.l.push({ ad: b[0], s: s + w / 2, m: M.zincir(M.tasi(y ? 7.3 : -7.3, .1, 0), y ? SAGA : SOLA), renk: renk(S.boya[floor(r() * S.boya.length)]), ek: r(), boy: w, don: DONEN[b[0]] }); this.uc[y] = s + w;
     }
-    for (const y of [0, 1]) while (this.esyaS[y] < kadar) { const s = this.esyaS[y], S = SEMT[semtNo(s, this.ilk)], yon = y ? 1 : -1; this.esyaS[y] = s + 14; this.l.push({ ad: 'lamba', s, m: M.zincir(M.tasi(yon * 4.72, .16, 0), y ? M.dy(Math.PI) : M.bir()), boy: 1 }); for (const d of [3.6, 7, 10.4]) if (this.r() < .74) { let [ad] = this.sec(S.esya); if (ad === 'elektrik' && s < 14) ad = 'agac'; const x = ad === 'elektrik' ? 4.7 : ad === 'agac' || ad === 'cam' ? 5.7 : 5.6 + this.r() * .7; const don = ad === 'kedi' ? (y ? -1 : 1) * (.4 + this.r()) : ad === 'elektrik' ? 0 : ad === 'cayMasa' ? this.r() * 3 : y ? -Math.PI / 2 : Math.PI / 2; this.l.push({ ad, s: s + d + this.r() * .8, m: M.zincir(M.tasi(yon * x, .16, 0), M.dy(don), M.olc(ad === 'kedi' ? 1.25 : 1)), boy: 2 }); if (ad.startsWith('semsiye')) this.l.push({ ad: 'cayMasa', s: this.l.at(-1).s, m: M.tasi(yon * x, .16, 0), boy: 2 }); } }
+    // arka sıra: ön binaların üstünden görünen damlar
+    for (const y of [0, 1]) while (this.arka[y] < kadar) { const s = this.arka[y], S = this.yer(s + 4), kalan = SEMT_BOY - mod(s, SEMT_BOY); if (!S.arka || y && S.deniz || kalan < 11) { this.arka[y] = s + min(10, kalan + 5); continue; } const [ad] = this.sec(S.arka); this.l.push({ ad, s: s + 4.6, m: M.zincir(M.tasi((y ? 1 : -1) * (15.4 + r() * 1.6), .1, 0), y ? SAGA : SOLA), renk: renk(S.boya[floor(r() * S.boya.length)]), ek: r(), boy: 9 }); this.arka[y] = s + 9 + r() * 2.2; }
+    // uzak manzara: kayalar, ağaçlar, tepeler
+    for (const y of [0, 1]) while (this.uzakS[y] < kadar) { const s = this.uzakS[y], S = this.yer(s), kalan = SEMT_BOY - mod(s, SEMT_BOY); this.uzakS[y] = s + 3.4 + r() * 2.6; if (!S.uzak || y && S.deniz || kalan < 14 || SEMT_BOY - kalan < 10 && s > 20) continue; let t = S.uzak.reduce((a, q) => a + q[1], 0) * r(), b = S.uzak[0]; for (const q of S.uzak) if ((t -= q[1]) < 0) { b = q; break; } const b0 = 1 + (r() - .35) * b[4]; this.l.push({ ad: b[0], s, m: M.zincir(M.tasi((y ? 1 : -1) * (b[2] + r() * (b[3] - b[2])), .05, 0), M.dy(b[0] === 'yaylaEvi' ? (y ? -1 : 1) * 1.2 : r() * 6.28), M.olc(b0)), renk: renk(S.boya[floor(r() * S.boya.length)]), ek: r(), boy: b[0] === 'dag' ? 26 : 9 }); }
+    for (const y of [0, 1]) while (this.esyaS[y] < kadar) {
+      const s = this.esyaS[y], S = this.yer(s), yon = y ? 1 : -1; this.esyaS[y] = s + 14; this.l.push({ ad: S.direk || 'lamba', s, m: M.zincir(M.tasi(yon * 4.72, .16, 0), y ? M.dy(PI) : BIR), boy: 1 });
+      for (const d of [3.6, 7, 10.4]) if (r() < .74) {
+        let [ad] = this.sec(S.esya); if (ad === 'elektrik' && s < 14) ad = 'agac'; if (ad === 'araba80' && d !== 7) ad = S.esya[0][0]; const x = ad === 'elektrik' ? 4.7 : AGAC.has(ad) ? 5.7 : ad === 'lale' ? 5.2 : 5.6 + r() * .7, don = ad === 'kedi' ? (y ? -1 : 1) * (.4 + r()) : ad === 'elektrik' ? 0 : ad === 'cayMasa' || ad === 'koknar' || ad === 'agacYil' ? r() * 3 : (y ? -1 : 1) * (YARIM.has(ad) ? .85 : PI / 2);
+        this.l.push({ ad, s: s + d + r() * .8, m: M.zincir(M.tasi(yon * x, .16, 0), M.dy(don), M.olc(ad === 'kedi' ? 1.25 : ad === 'koknar' || ad === 'agacYil' ? .8 : 1)), boy: 2, don: DONEN[ad] }); if (ad.startsWith('semsiye') && ad !== 'semsiyeN') this.l.push({ ad: 'cayMasa', s: this.l.at(-1).s, m: M.tasi(yon * x, .16, 0), boy: 2 });
+      }
+    }
   }
-  ciz(s, z) {
+  /** s: koşucunun yeri, z: saat, kamY: kameranın yerden ne kadar yükseldiği, az: az hareket isteniyor */
+  ciz(s, z, { kamY = 0, az = false } = {}) {
     const c = this.c, son = s + ILERI, bas = s - 13; this.uret(son + 20); this.l = this.l.filter(o => o.s + o.boy > bas - 4); const koy = (ad, os, m, rk, ek) => c.koy(ad, kaydir(m, s - os), rk, ek);
-    for (const o of this.l) if (o.s - o.boy < son) koy(o.ad, o.s, o.m, o.renk, o.ek);
-    for (let k = Math.floor(bas / 10); k * 10 < son; k++) { const o = k * 10 + 5, S = SEMT[semtNo(o, this.ilk)]; koy('yol', o, BIR, S.yol, S.yolTip / 8); koy('kaldirim', o, BIR, S.kaldirim); if (S.deniz) { koy('yanSahil', o, BIR, S.zemin); koy('rihtim', o, BIR); koy('deniz', o, BIR, DENIZ); } else koy('yan', o, BIR, S.zemin); }
-    for (let k = Math.max(1, Math.floor(bas / SEMT_BOY)); k * SEMT_BOY < son; k++) if (k * SEMT_BOY > bas - 4) koy('kemer', k * SEMT_BOY, BIR);
-    for (let k = Math.floor(bas / 28); k * 28 < son; k++) { const o = k * 28 + 10, S = SEMT[semtNo(o, this.ilk)], b = o % SEMT_BOY; if (S.ip && b > 12 && b < SEMT_BOY - 12) koy(S.ip, o, M.zincir(M.tasi(0, .1 + Math.sin(z * 1.3 + k) * .05, 0), M.dx(Math.sin(z * 1.7 + k * 2) * .06), M.dy(k % 2 ? .12 : -.12))); }
-    // denizdekiler: semtin içinde sabit yerleri vardır
-    const n = Math.floor((s + 60) / SEMT_BOY), S = SEMT[(Math.max(0, n) + this.ilk) % 4]; if (S.deniz) { const b = n * SEMT_BOY, dal = q => Math.sin(z * 1.1 + q) * .1; for (let i = 0; i < 26; i++) { const o = b + 20 + i * 24; if (o > bas && o < son) koy('kayik', o, M.zincir(M.tasi(12 + i * 7 % 13, -.85 + dal(i), 0), M.dy(i * 1.3), M.dz(dal(i * 2) * .6)), TEKNE[i % 4]); } for (const [o, x] of [[190, 58], [470, 64]]) { const q = b + o - (s - b - o) * .55; if (q > bas - 30 && q < s + 230) koy('kizkulesi', Math.min(q, s + 148), M.tasi(x, 1, 0)); } const v = b + 330 - (s - b - 330) * .7; if (v > bas - 40 && v < s + 230) koy('vapur', Math.min(v, s + 146), M.zincir(M.tasi(44, .4 + dal(0), 0), M.dy(1.25))); }
+    for (const o of this.l) if (o.s - o.boy < son) { koy(o.ad, o.s, o.m, o.renk, o.ek); if (o.don) koy(o.don[0], o.s, M.carp(o.m, o.don[1](az ? 0 : z)), o.renk, o.ek); }
+    for (let k = floor(bas / 10); k * 10 < son; k++) {
+      const o = k * 10 + 5, S = this.yer(o), t = S.zeminTip || 0; koy('yol', o, BIR, S.yol, S.yolTip); koy('kaldirim', o, BIR, S.kaldirim);
+      if (S.kopru) for (const m of [BIR, AYNA]) { koy('rihtim', o, m); koy('deniz', o, M.carp(M.tasi(0, KOPRU_Y, 0), m), S.deniz); } else if (S.deniz) { koy('yanSahil', o, BIR, S.zemin, t); koy('rihtim', o, BIR); koy('deniz', o, BIR, S.deniz); } else koy('yan', o, BIR, S.zemin, t);
+    }
+    for (let k = max(1, floor(bas / SEMT_BOY)); k * SEMT_BOY < son; k++) if (k * SEMT_BOY > bas - 4) koy(this.tema.kapi, k * SEMT_BOY, BIR);
+    for (let k = floor(bas / 28); k * 28 < son; k++) { const o = k * 28 + 10, S = this.yer(o), b = mod(o, SEMT_BOY); if (S.ip && b > 12 && b < SEMT_BOY - 12) koy(S.ip, o, M.zincir(M.tasi(0, .1 + sin(z * 1.3 + k) * .05, 0), M.dx(sin(z * 1.7 + k * 2) * .06), M.dy(k % 2 ? .12 : -.12))); }
+    // mekânın içinde yeri belli olanlar: gemiler, köprü ayakları, balonlar
+    for (const n of new Set([floor(max(0, bas) / SEMT_BOY), floor((s + 60) / SEMT_BOY), floor(max(0, son - 1) / SEMT_BOY)])) this.ozel(this.tema.semt[(max(0, n) + this.ilk) % this.tema.semt.length], max(0, n) * SEMT_BOY, s, z, bas, son, koy, az);
+    if (!az) this.hava(s, z, kamY);
+  }
+  ozel(S, b, s, z, bas, son, koy, az) {
+    const dal = q => az ? 0 : sin(z * 1.1 + q) * .1;
+    if (S.deniz) { const Y = S.kopru ? KOPRU_Y : 0, yan = S.kopru ? [1, -1] : [1];
+      if (S.buz) for (let i = 0; i < 46; i++) { const o = b + 12 + i * 11.5; if (o > bas - 6 && o < son) koy('buzul', o, M.zincir(M.tasi(10 + kar_(i) * 52, -.74 + dal(i) * .3, 0), M.dy(i * 2.1), M.olc(.7 + kar_(i + 9) * 1.5))); }
+      else for (const q of yan) { for (let i = 0; i < 22; i++) { const o = b + 20 + i * 24 + (q < 0 ? 11 : 0); if (o > bas && o < son) koy('kayik', o, M.zincir(M.tasi(q * (12 + i * 7 % 13 + (Y ? 8 : 0)), Y - .85 + dal(i), 0), M.dy(i * 1.3), M.dz(dal(i * 2) * .6)), TEKNE[i % 4]); } const v = b + (q > 0 ? 330 : 210) - (s - b - (q > 0 ? 330 : 210)) * .7; if (v > bas - 40 && v < s + 230 && this.tema !== TEMA.retro && this.tema !== TEMA.neon) koy('vapur', min(v, s + 146), M.zincir(M.tasi(q * 44, Y + .4 + dal(0), 0), M.dy(q * 1.25))); }
+      if (!S.buz && (this.tema === TEMA.istanbul || this.tema === TEMA.bahar)) for (const [o, x] of [[150, 58], [430, 64]]) { const q = b + o - (s - b - o) * .55; if (q > bas - 30 && q < s + 230) koy('kizkulesi', min(q, s + 148), M.tasi(x, Y + 1, 0)); } }
+    if (S.kopru) for (const o of [142, 408]) if (b + o > bas - 130 && b + o < son + 126) koy('kopruKule', b + o, BIR);
+    if (S.balon) for (let i = 0; i < 16; i++) { const o = b + 30 + i * 33, x = (i % 2 ? 1 : -1) * (17 + kar_(i + 3) * 30), y = 11 + kar_(i + 5) * 20; if (o > bas - 4 && o < son) koy('sicakBalon', o, M.zincir(M.tasi(x + dal(i) * 6, y + dal(i * 1.7) * 8, 0), M.dy((i % 2 ? -.4 : .4) + dal(i)), M.olc(1 + kar_(i) * .5))); }
+    // uçan arabalar sokağın iki yanından geçer; martının yolu (|x| < 3,4) boş kalır
+    if (S.ucan) for (let i = 0; i < 9; i++) { const yon = i % 2 ? 1 : -1, hizi = yon > 0 ? 34 : 9, o = b + mod(i * 61 + (az ? 0 : z) * (yon > 0 ? hizi : -hizi), SEMT_BOY); if (o > bas && o < son) koy('ucanAraba', o, M.zincir(M.tasi(yon * 4.95, 9.2 + (i % 3) * .95 + dal(i) * 1.2, 0), M.dy(yon > 0 ? 0 : PI)), UCAN[i % 5]); }
+  }
+  /** Kar, yağmur, yaprak, ateşböceği: tanelerin dünyadaki yeri sabittir, kamera içlerinden geçer */
+  hava(s, z, kamY) {
+    const S = this.yer(s + 6), H = HAVA[S.hava]; if (!H) return; const L = 46, taban = max(0, kamY - 4), n = this.c.golgeB > 1024 ? H.n : floor(H.n * .55);
+    for (let i = 0; i < n; i++) { const a = kar_(i + 1), b = kar_(i + 301), d = kar_(i + 701), zz = mod(d * L + s, L) - 40, y = taban + mod(b * H.h - z * H.dus * (.75 + a * .5) - taban, H.h), x = (a - .5) * 26 + sin(z * (.6 + b) + i) * H.sav, u = H.b * (.7 + d * .7); this.c.koy(H.ad, S.hava === 'yagmur' ? M.zincir(M.tasi(x, y, zz), M.dz(.05), M.olc(u)) : S.hava === 'yaprak' ? M.zincir(M.tasi(x, y, zz), M.dy(z * 1.3 + i), M.dx(z * (1 + a) + i * 2), M.olc(u)) : M.zincir(M.tasi(x, y + (S.hava === 'ates' ? .4 : 0), zz), M.olc(u * (S.hava === 'ates' ? .35 + .65 * max(0, sin(z * (1.5 + a) + i * 3)) : 1))), S.hava === 'yaprak' ? YAPRAKR[i % 4] : undefined, -1); }
   }
 }
-const BIR = M.bir(), DENIZ = renk('#1f9fb8'), TEKNE = ['#e23b2e', '#ffffff', '#2f7fd6', '#ffcf3d'].map(renk), kaydir = (m, dz) => { const o = m.slice(); o[14] += dz; return o; };
+const KOPRU_Y = -8;

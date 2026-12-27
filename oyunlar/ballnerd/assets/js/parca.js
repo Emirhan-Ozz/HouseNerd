@@ -1,7 +1,7 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=18';
-import { D } from './kayit.js?v=18';
-import { TAKIM } from './mekan.js?v=18';
+import { T } from './dil.js?v=19';
+import { D } from './kayit.js?v=19';
+import { TAKIM } from './mekan.js?v=19';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
@@ -14,8 +14,7 @@ export const sayi = n => Math.round(n).toLocaleString(document.documentElement.l
 /** Bilardo topu: arayüzdeki bütün küçük toplar bununla çizilir */
 export function topSvg(no, sinif = '') {
   const r = no ? TAKIM[D.secim.takim].renk[no < 9 ? no - 1 : no - 9] : '#fbf5e6', c = no > 8; return `<svg class="tp ${sinif}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${c || !no ? '#fbf5e6' : r}"/>${c ? `<path d="M4.5 14A22 22 0 0 0 4.5 34H43.5A22 22 0 0 0 43.5 14Z" fill="${r}"/>` : ''}<path d="M3 29A22 22 0 0 0 45 29A24 20 0 0 1 3 29Z" fill="#000" opacity=".22"/>${no ? `<circle cx="24" cy="24" r="10.5" fill="#fbf5e6"/><text x="24" y="28.6" text-anchor="middle" font-size="${no > 9 ? 11.5 : 13.5}" font-weight="800" fill="#14151a" style="font-family:var(--bf)">${no}</text>` : '<circle cx="28" cy="28" r="2.2" fill="#dd1f1f"/>'}<ellipse cx="16" cy="12" rx="6.5" ry="3.6" transform="rotate(-32 16 12)" fill="#fff" opacity=".85"/></svg>`; }
-/** Rakibin iki boyutlu yüzü: kendi renginde karo, gözlük, yelek */
-export const yuzSvg = (r, sinif = '') => { const u = 'y' + r.sev; return `<svg class="yuz ${sinif}" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r.acik}"/><stop offset="1" stop-color="${r.renk}"/></linearGradient><clipPath id="${u}c"><rect x="4" y="6" width="52" height="50" rx="14"/></clipPath></defs><g clip-path="url(#${u}c)"><rect x="4" y="6" width="52" height="50" fill="url(#${u})"/><rect x="4" y="43" width="52" height="14" fill="${r.yelek}"/><path d="M22 43H38L30 55Z" fill="#fffaf0"/></g><path d="M30 45L22 40.5V49.5ZM30 45L38 40.5V49.5Z" fill="${r.papyon}"/><g fill="#fff" stroke="#15161a" stroke-width="2.8"><circle cx="20" cy="25" r="8.6"/><circle cx="40" cy="25" r="8.6"/></g><path d="M28.5 24.5q1.5-1.4 3 0" fill="none" stroke="#15161a" stroke-width="2.4"/><circle cx="21.5" cy="26" r="3.4" fill="#15161a"/><circle cx="41.5" cy="26" r="3.4" fill="#15161a"/><circle cx="20.3" cy="24.8" r="1.2" fill="#fff"/><circle cx="40.3" cy="24.8" r="1.2" fill="#fff"/><path d="M25.5 36.5q4.5 3.4 9 0" fill="none" stroke="#15161a" stroke-width="2.2" stroke-linecap="round"/></svg>`; };
+export { yuzSvg } from './yuz.js?v=19';
 export const yildizlar = (y, n = 3) => `<span class="yildizlar" role="img" aria-label="${T(`${n} yıldızdan ${y}`, `${y} of ${n} stars`)}">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < y ? 'dolu' : ''}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.900-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>`).join('')}</span>`;
 
 let bEl = null, bS = 0;

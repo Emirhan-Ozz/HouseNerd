@@ -50,7 +50,7 @@ window.OYUNLAR = [
     laflar: [['Hoş geldin! Ayakkabını çıkar, her yer kum.', 'Welcome! Shoes off, it’s all sand.'], ['Yönetici sordu, “tadilat” dedim. Deniz getirdim.', 'I told the landlord “renovation” and brought the sea.'], ['Kararsızsan çark karar versin, o hiç yorulmuyor.', 'Can’t decide? Let the wheel do it, it never gets tired.'], ['Işığı kapat, ay da gözlük takıyor.', 'Turn off the light, the moon wears glasses too.']],
   },
   {
-    id: 'ballnerd', ad: 'BallNerd', sakin: ['Istakacı Nerdy', 'Cue Nerdy'], durum: 'acik',
+    id: 'ballnerd', ad: '8BallNerd', sakin: ['Istakacı Nerdy', 'Cue Nerdy'], durum: 'acik',
     tek: ['Gözlüklü rakiplerle üç boyutlu bilardo.', '3D pool against bespectacled rivals.'],
     link: '../oyunlar/ballnerd/',
     kisi: '1 2 c',

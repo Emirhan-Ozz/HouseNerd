@@ -1,5 +1,5 @@
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=26';
-import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=26';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=27';
+import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=27';
 
 export const sahipKim = () => uyeMi() ? ben().id : null;
 export const dogal = n => Number.isSafeInteger(n) && n >= 0;

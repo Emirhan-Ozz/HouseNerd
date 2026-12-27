@@ -1,6 +1,6 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, piksel tablo, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=16';
-import { D } from './kayit.js?v=16';
+import { T } from './dil.js?v=17';
+import { D } from './kayit.js?v=17';
 
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');

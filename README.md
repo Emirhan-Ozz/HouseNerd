@@ -18,7 +18,7 @@ Komutu deponun kökünde çalıştır, sonra:
 - ChessNerd: `http://localhost:5180/oyunlar/chessnerd/`
 - CandyNerd: `http://localhost:5180/oyunlar/candynerd/`
 - NoWorryNerd: `http://localhost:5180/oyunlar/noworrynerd/`
-- BallNerd: `http://localhost:5180/oyunlar/ballnerd/`
+- 8BallNerd: `http://localhost:5180/oyunlar/ballnerd/`
 - RunNerd: `http://localhost:5180/oyunlar/runnerd/`
 - FastNerd: `http://localhost:5180/oyunlar/fastnerd/`
 - BlockNerd: `http://localhost:5180/oyunlar/blocknerd/`
@@ -70,7 +70,7 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 
 ## Ortak paket (`oyunlar/ortak/`)
 
-Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd ayrıca temaları, manzaraları, Nerdy'yi, dil ve göz düğmelerini paylaşır. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
+Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. ChessNerd, CandyNerd, NoWorryNerd, 8BallNerd ve TennisNerd ayrıca temaları, manzaraları, Nerdy'yi, dil ve göz düğmelerini paylaşır. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
 
 | Dosya | İşi |
 | --- | --- |
@@ -93,7 +93,7 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 
 **Arkadaşlık** için hesap gerekmez. Arkadaşlar giriş yapınca hesap adını, çıkınca yerel takma adı görür. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır. WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
 
-**Arkadaşla ne oynanır:** ChessNerd, BallNerd ve TennisNerd'de (tenis, masa tenisi) canlı maç. Ötekilerde yarış: ikisi aynı anda, kendi ekranında, aynı kodla kurulan aynı oyunu oynar, puanlar çubukta karşılaşır (`#/yaris/<kod>`, CandyNerd'de `#/telas/<kod>`). Yarış sayfası `eko.yaris(kod)` alır, `puan(p)`, `bitti(p)` ve `kapat()` çağırır. Yarış, tek kişilik kayıtları (FightNerd'de yarım kalan koşu gibi) değiştirmez.
+**Arkadaşla ne oynanır:** ChessNerd, 8BallNerd ve TennisNerd'de (tenis, masa tenisi) canlı maç. Ötekilerde yarış: ikisi aynı anda, kendi ekranında, aynı kodla kurulan aynı oyunu oynar, puanlar çubukta karşılaşır (`#/yaris/<kod>`, CandyNerd'de `#/telas/<kod>`). Yarış sayfası `eko.yaris(kod)` alır, `puan(p)`, `bitti(p)` ve `kapat()` çağırır. Yarış, tek kişilik kayıtları (FightNerd'de yarım kalan koşu gibi) değiştirmez.
 
 **WordNerd bağlantısı:** WordNerd'in `web/assets/js/layout.js` dosyasındaki tek satır `/HouseNerd/oyunlar/ortak/js/wordnerd.js` dosyasını yükler. Köprü sayfayı yalnızca okur; hesaplara, kayıtlara ve sunucuya dokunmaz. O satır yoksa WordNerd eskisi gibi çalışır, yalnızca arkadaş düğmesi görünmez.
 
@@ -176,21 +176,24 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - Madalya eşikleri bilgisayar denemesine göre seçildi, gerçek oyuncu verisi değildir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
-## BallNerd
+## 8BallNerd
 
-Üç boyutlu bilardo. Fizik ve kurallar CueStrike (React Native) projesinden taşındı; çizim motoru, oda, karakterler ve kipler burada yazıldı. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
+Üç boyutlu bilardo. Oyuncunun gördüğü ad 8BallNerd'dir; klasör, adres ve kayıt adı `ballnerd` olarak kaldı. Fizik ve kurallar CueStrike (React Native) projesinden taşındı; çizim motoru, oda, karakterler ve kipler burada yazıldı. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
 
 | Dosya (`oyunlar/ballnerd/assets/js/`) | İşi |
 | --- | --- |
 | `fizik.js`, `kural.js`, `rakip.js` | Top fiziği (falso, kayma, bant), 8 Top ve 9 Top kuralları, bilgisayar rakip. Ekranı bilmezler |
 | `masa3b.js`, `golge.js`, `gl.js` | WebGL2 çizici ve gölgelendiriciler; WebGL2 yoksa `masa2b.js` düz masa çizer (`index.html?duz` ile denenir) |
-| `sahne.js`, `nerdy3b.js`, `oda.js` | Tek 3B oda: kamera, ıstaka, vuruşun oynatılması, masanın çevresinde yürüyen rakip |
+| `sahne.js`, `nerdy3b.js`, `oda.js` | Tek 3B oda: kamera, ıstaka, vuruşun oynatılması, masanın çevresinde yürüyen rakip ve oyuncunun kendisi |
+| `karakter.js`, `kostum.js`, `vitrin.js`, `kendim.js`, `yuz.js` | Oyuncunun karakteri: on bölümde 96 parça, üç boyutlu parçalar, dolaptaki önizleme ve "Karakterim" bölümü, iki boyutlu yüz |
 | `mekan.js`, `rakipler.js` | Altı salon, altı ıstaka, dört top takımı; on rakip ve kilitler |
 | `akis.js`, `hud.js` | Bir maçın akışı; güç, falso, ince ayar ve klavye |
 | `sayfa-*.js` | Maç, Atış Okulu (48 atış), Günün Masası, Doksan Saniye, iki kişi, canlı maç, Dolap |
 | `canli.js` | WordNerd'in Supabase projesinin anlık yayın kanalı; veritabanına yazmaz. Vuran hesaplar, karşı taraf aynı vuruşu oynatır |
 | `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`ballnerd-1`), Türkçe/İngilizce, 32 çıkartma |
 
+- Beyaz eldeyken önce koyma aşaması gelir: masaya tepeden bakılır. Fareyle top imleci izler ve tıklanan yere konur; telefonda dokunulan yere gelir, "Buraya koy" ile nişana geçilir. Dolu yere konmaz, en yakın boş yere kayar. Nişandayken "Beyazı taşı" geri döndürür. Denemesi: `node --test test/koyma-tarayici.js`.
+- Karakterin denemesi `node --test test/karakter-tarayici.js` (dolap, her mod, maç sonu ekranı, canlı maç); bütün parçaların resmi `test/karakter.html`.
 - `node test/fizik.mjs`, `node test/icerik.mjs`, `node test/ana.mjs`: fizik ve kurallar, bütün içerik (48 atışın çözümü, 400 günün masası, çıkartmalar), ana sayfadaki menü topları.
 - `node test/rakip.mjs 40 8 3-5` iki seviyeyi 40 maç kapıştırır. `node test/atis-uret.mjs <kurs>` yeni atış üretir.
 - `test/surucu.js` tarayıcıda maçı kendi kendine oynar; `test/masa.html` salonları, ıstakaları ve karakterleri tek tek gösterir.
@@ -204,20 +207,21 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | --- | --- |
 | `motor.js`, `parkur.js` | Koşunun kuralları ve parkur üreticisi. Ekranı bilmezler; aynı tohum herkese aynı sokağı verir. `Surucu` parkuru kendi kendine koşar |
 | `gl.js`, `cizer.js`, `orgu.js`, `atlas.js` | WebGL2 çizici, gölge, 3B modelleri kuran araçlar, tabela ve yüz dokuları |
-| `mekan.js`, `esyalar.js`, `dunya.js`, `kosan.js` | Dört semt, araçlar ve engeller, sokağın dizilişi, Nerdy'nin 3B hâli |
+| `mekan.js`, `esyalar.js`, `esyalar2.js`, `dunya.js`, `kosan.js`, `kilik.js` | Beş tema ve mekânları, araçlar ve engeller, sokağın dizilişi, Nerdy'nin 3B hâli |
 | `sahne.js`, `sahnem.js` | Kamera, koşunun oynatılması, sayfa değişince aynı kalan tek tuval |
 | `sayfa-*.js`, `hud.js`, `uygulama.js` | Ana sayfa, koşu, Günün Koşusu, görevler, dolap, defter, meydan okuma; göstergeler; menü ve ayarlar |
-| `gorevler.js`, `guc.js`, `kiyafet.js`, `cikartma.js` | 40 görev takımı ve kalıcı çarpan, güçler, 10 kıyafet, 32 çıkartma |
-| `kayit.js`, `dil.js`, `ses.js` | Tarayıcıdaki kayıt (`runnerd-1`), Türkçe/İngilizce, kodla üretilen ses ve müzik |
+| `gorevler.js`, `guc.js`, `kiyafet.js`, `cikartma.js` | 40 görev takımı ve kalıcı çarpan, güçler (altı kademe), 62 kıyafet, 36 çıkartma |
+| `kelime.js`, `meydan.js` | Sokakta harf harf toplanan kelimeler; meydan okuma bağlantısı |
+| `kayit.js`, `dil.js`, `ses.js`, `muzik.js`, `sarkilar.js` | Tarayıcıdaki kayıt (`runnerd-1`), Türkçe/İngilizce, kodla üretilen ses; müzik motoru ve 16 şarkı |
 
-- `node test/parkur.mjs 40 3000` 40 sokağın 3000 metreye kadar koşulabildiğini, `node test/icerik.mjs 1` görev, çıkartma ve kıyafetleri, `node test/orgu.mjs` 3B modelleri denetler. Kural, parkur ya da model değişince çalıştır.
+- `node test/parkur.mjs 40 3000` 40 sokağın 3000 metreye kadar koşulabildiğini, `node test/icerik.mjs 1` görev, çıkartma ve kıyafetleri, `node test/orgu.mjs` 3B modelleri ve martının yolunun boş olduğunu, `node test/muzik.mjs` şarkıları denetler; `node test/zorluk.mjs` bilgisayar koşucuyla zorluğu ölçer. Kural, parkur ya da model değişince çalıştır.
 - `test/surucu.js` tarayıcıda koşuyu kendi kendine sürer; `test/sahne.html` 3B sahneyi tek başına açar.
 - Zorluk bilgisayar koşucusuyla ayarlandı, gerçek oyuncu verisi değildir.
 - Portaldaki daire `node cizim/runnerd.mjs` ile çizilir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 - Kendi teması ve kendi Nerdy'si var; ortak paketten yalnızca arkadaşları kullanır. Arkadaşla yarış: `sayfa-kos.js`.
 
-- Sıralama: serbest koşu sunucunun tohumuyla, Günün Koşusu tarihin tohumuyla oynanır; `tekrar.js` girdi kaydını tutar, `hn-dogrula` aynı `motor.js` ile yeniden oynatıp puanı kendisi hesaplar. Sıralama puanında kalıcı çarpan yoktur ve gecikme cezasıyla sürdürülen kısım sayılmaz. Güç yükseltmeleri koşuyu değiştirdiği için sayılır ama 0-4 ile sınırlıdır (sunucu neyin satın alındığını bilmez). Günün Koşusu yükseltmesizdir, günde ilk üç bilet sayılır. Hamleleri bilgisayarın seçmesi engellenemez. `motor.js`, `parkur.js` ya da `tekrar.js` değişince `node supabase/motor-kopyala.mjs` çalıştır, fonksiyonu yeniden yayınla ve kural değiştiyse `SURUM`'u artır. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
+- Sıralama: serbest koşu sunucunun tohumuyla, Günün Koşusu tarihin tohumuyla oynanır; `tekrar.js` girdi kaydını tutar, `hn-dogrula` aynı `motor.js` ile yeniden oynatıp puanı kendisi hesaplar. Sıralama puanında kalıcı çarpan yoktur ve gecikme cezasıyla sürdürülen kısım sayılmaz. Güç yükseltmeleri koşuyu değiştirdiği için sayılır ama 0-6 ile sınırlıdır (sunucu neyin satın alındığını bilmez). Günün Koşusu yükseltmesizdir, günde ilk üç bilet sayılır. Hamleleri bilgisayarın seçmesi engellenemez. `motor.js`, `parkur.js` ya da `tekrar.js` değişince `node supabase/motor-kopyala.mjs` çalıştır, fonksiyonu yeniden yayınla ve kural değiştiyse `SURUM`'u artır. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
 
 ## FastNerd
 
@@ -226,6 +230,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | Dosya (`oyunlar/fastnerd/assets/js/`) | İşi |
 | --- | --- |
 | `motor.js`, `modlar.js`, `gorev.js` | Yol, trafik, çarpışma, puan ve güçler; beş sürüş biçimi, günün yolu, görevler. Ekranı bilmezler |
+| `kelime.js` | Yolda harf harf toplanan 40 kelime; aynı sıradaki Türkçe ve İngilizce kelime aynı uzunlukta |
 | `araclar.js`, `kasa.js`, `araba3b.js` | Trafik modelleri ve Nerdy'nin on dört arabası: sayıları ve üç boyutlu gövdeleri |
 | `dunyalar.js`, `dekor.js`, `yuzey.js` | On dört dünya, yol kenarı ve yolun boyası |
 | `cizer.js`, `golge.js`, `gl.js`, `sahne.js`, `oda.js` | WebGL2 çizici, gölgelendiriciler ve bütün sayfaların arkasında duran tek sahne |
@@ -269,8 +274,9 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`fightnerd-1`), Türkçe/İngilizce, rozetler |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `node test/denge.mjs 3` bilgisayar oyuncuyla kaçıncı sayfaya varıldığını ölçer.
+- Güdümlü mermi (Soru İşareti, Fısıltı ve dört patron): oyuncu kaçarak mermiyi 60 derece döndürürse mermi mavileşir ve atanın kendisine de çarpar. Kural `motor.js` içindeki `dondur`.
 - Arkadaşla yarış (`#/yaris/<kod>`) günün sayısı gibi kurulur, yarım kalan koşuyu bozmaz.
-- `test/surucu.js` tarayıcıda kendi kendine oynar; `test/dunya.html?d=<dünya>` bir dünyayı, `test/model.html` modelleri gösterir. Paylaşım resmi: `node test/foto-al.mjs`, sonra `test/foto.html`.
+- `test/surucu.js` tarayıcıda kendi kendine oynar; `test/dunya.html?d=<dünya>` bir dünyayı, `test/model.html` modelleri gösterir (`?d=0..13` bir dünyanın beşlisini, `?n=0..2` oyuncu kılıklarını dört yönden). Paylaşım resmi: `node test/foto-al.mjs`, sonra `test/foto.html`.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
 ## TennisNerd
@@ -287,8 +293,10 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `akis.js`, `hud.js`, `girdi.js`, `dril.js` | Maçın akışı (ağır çekim, tekrar, çizgi incelemesi), göstergeler, fare/dokunma/klavye/oyun kolu, antrenmanlar |
 | `canli.js`, `sayfa-canli.js` | Arkadaşla canlı maç. WordNerd'in Supabase projesinin anlık yayın kanalı; veritabanına yazmaz |
 | `sayfa-*.js`, `uygulama.js` | Ana sayfa, tur, kupa, antrenman, günün antrenmanı, dolap, karne; menü ve ayarlar |
-| `kayit.js`, `dil.js`, `ses.js`, `cikartma.js` | Tarayıcıdaki kayıt (`tennisnerd-1`), Türkçe/İngilizce, kodla üretilen sesler, 24 madalya |
+| `kayit.js`, `dil.js`, `ses.js`, `cikartma.js` | Tarayıcıdaki kayıt (`tennisnerd-1`), Türkçe/İngilizce, sesler, 24 madalya |
+| `../ses/`, `hakem-ses.js` | Hakem, alkış ve tribün kayıtları, hakem sözlerinin yerleri. `cizim/tennis-ses.py` üretir |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: fizik ve kurallar, bütün içerik. `node test/denge.mjs 10` rakipleri birbirine karşı oynatıp zorluk sırasını ölçer.
 - `test/oto.js` tarayıcıda maçı kendi kendine oynar, `test/cift.html` iki oyuncuyu yan yana canlı maça sokar, `test/foto.html` kortları tek tek gösterir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
+- **Kayıtların kaynağı:** Alkış, BigSoundBank'in 3518, 3521 ve 3523 numaralı "Applause from 40 people" kayıtlarından kesildi (CC0). Hakemin sesi yapay zekâ ile üretildi (Supertonic 3'ün hazır M2 sesi, OpenRAIL-M). Tribünün "ooo" sesi kodla kuruldu. Hakem yalnız kayıttaki sözleri söyler, oyuncu adlarını söylemez.

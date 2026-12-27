@@ -1,4 +1,4 @@
-// Arkadaşların anlık hattı. WordNerd'in Supabase projesinin Realtime servisini kullanır (ChessNerd ve BallNerd'in canlı maçlarıyla aynı yol):
+// Arkadaşların anlık hattı. WordNerd'in Supabase projesinin Realtime servisini kullanır (ChessNerd ve 8BallNerd'in canlı maçlarıyla aynı yol):
 // tek bağlantı üstünde her arkadaşlık için ayrı bir kanal. "Kim açık" bilgisi (presence) ve kısa mesajlar uçar, hiçbir yere yazılmaz;
 // veritabanına, hesaplara ve WordNerd'in tablolarına dokunulmaz. Anahtar herkese açık istemci anahtarıdır.
 const ADRES = 'wss://zxpyncdaylrmxkyutmkb.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=sb_publishable_ltbejgx7aGrFfGVrD829uA_D5Kx_Pbr';

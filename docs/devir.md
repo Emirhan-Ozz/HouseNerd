@@ -8,6 +8,32 @@
   - Sırada `docs/gorevler.md`'deki 15 açık görev (RunNerd hata turundan başlar). Başlamadan gece dalını `main`e eşitle, yoksa aynı `?v=` çakışmaları yeniden çıkar; menü ve dil düğmesi değiştiği için eski testler de buradakiyle gelmeli. Bekçi: `C:\GitHub\ekip\gece.cmd C:\GitHub\HouseNerd --bitis yok --tur 200 --push`.
   - Aynı anda üç tarayıcılı test koşunca `test/hesap-ekran.mjs` süre aşımına düşebiliyor; tek başına 22/22.
 
+**Altı oyun birlikte yayında (27.12.2026)** Aşağıdaki 8BallNerd, RunNerd, FastNerd, FightNerd ve TennisNerd işleri tek yayında `main`e alındı; geri dönüş noktası `1d49c4f`. SQL ve Edge Function kurulmadı. **Sürümler:** ortak 27, web 24; TennisNerd 17, 8BallNerd 19, FightNerd 17, FastNerd 16, RunNerd 18, BlockNerd 17. `supabase/test/calistir.mjs` RunNerd koşularını artık 0-6 kademeyle dener (eski sınır 4 iken yazılan denetim yarı yarıya düşüyordu).
+
+**8BallNerd: ad, maç sonu, kendi karakterin (27.12.2026, sürüm 19)** Emirhan'ın isteği. Görünen ad 8BallNerd oldu; klasör, adres (`oyunlar/ballnerd/`), kayıt adı (`ballnerd-1`) ve veritabanındaki ad aynı kaldı, değiştirilirse bağlantılar ve ilerlemeler kopar.
+  - Maç sonunda ekranın büyüyüp küçülmesi: `sahne.js` içindeki `'kutla'` bakışı masanın çevresinde dönerken uzaklığı her karede yeniden hesaplıyordu. Şimdi bir kez hesaplanıyor ve kamera duruyor (`oda.kutla()`); üç ekranda ölçülen oynama 0 piksel. Beş mod da bunu kullanır, `gozEt('kutla')` doğrudan çağrılmaz.
+  - Karakter: `oda.ben` (oyuncu) ve `oda.n` (rakip ya da arkadaş). `oda.vuran` nişan alan, `oda.elde` ıstakayı tutan. Nişan alırken gövdesi çizilmez, eldivenli eli ve kolu görünür; yüzü köşedeki aynada (`.ayna`, `Cizer.portre`) durur. Vuruştan sonra `cekil()` ile masanın kenarına geçer, yeri `yerBul()` seçer.
+  - Dolapta "Karakterim": renk, şapka, gözlük, yüz, boyun, yelek, eldiven, ayakkabı, sırt, sevinç; 96 parça, 14’ü oynadıkça açılır (`rakipler.js`, `KILIT`). Kayıt alanı `D.karakter`.
+  - Canlı maçta görünüm `karakterKod` yazısıyla gider, `karakterOku` yalnız bilinen parçaları kabul eder. Eski sayfası açık kalan arkadaş yeşil görünür. Yeni parça eklenince `karakter.js` + `kostum.js`, sonra `test/icerik.mjs`.
+
+**RunNerd: zorluk, temalar, kıyafetler, müzik (27.12.2026, sürüm 18)** Emirhan'ın isteği.
+  - Hız daha çabuk artıyor, engeller sıklaştı. Bilgisayar koşucu: acemi 28→27 sn, orta 152→88 sn, usta 388→261 sn (`test/zorluk.mjs`). Gerçek oyuncu verisi değil.
+  - Martı 13,5 metrede uçuyor (`UCUS`), sokağın üstünden geçen hiçbir şey o yolda değil; simitler de orada. `test/orgu.mjs` bakar.
+  - Beş tema (İstanbul, Yılbaşı, Retrowave, Neon Şehir, Bahar) ve karışık; seçimi Dolap > Temalar, ücretsiz. 52 yeni kıyafet (toplam 62), güçlere iki kademe daha (4.500 ve 9.000 simit). Kelimeler `kelime.js`, ilki NERDY.
+  - Müzik baştan yazıldı: 16 şarkı, mekân değişince şarkı değişir, tempo yine hızla artar.
+  - Sokağın dizilişi değişti: `tekrar.js` `SURUM` 2, meydan okuma bağlantıları 2. sürüm (eskileri açılmaz, uyarı çıkar). `hn-dogrula` kurulurken bu depodaki yeni hâli kurulmalı.
+
+**FastNerd: kelimeler, mıknatıs, hız, uyarılar (27.12.2026, sürüm 16)** NERD'den sonra başka kelimeler geliyor (`kelime.js`, 40 kelime; iki dilde aynı uzunluk, günün yolunda dil üstünlük vermesin). Mıknatısın çekişi yeni animasyonlu. Hız her anda yaklaşık %5 arttı. Şerit uyarısı artık "Önde" / "Arkada" diye yazıyor, ok ve renk ayrı.
+
+**BallNerd: beyazı koyma (27.12.2026, sürüm 19)** Faulden sonra top düşük kamerada sürükleniyordu; kamera topu izlediği için top elden kaçıyor, dolu yere bırakınca eski yerine dönüyordu. Şimdi `sahne.js` içinde ayrı bir koyma aşaması var (`yerles`, `beyazGit`, `beyazKay`), en yakın boş yeri `fizik.js` içindeki `enYakinYer` bulur, düğmeler `hud.js` içindeki `koyma`. Açılış vuruşunda aşama kendiliğinden açılmaz, "Beyazı taşı" düğmesiyle açılır. `oda.at()` koyma sırasında da çalışır.
+
+**FightNerd: eksik modeller ve güdümlü mermi (27.12.2026, sürüm 17)** Yetmiş kötünün hepsi dört yönden incelendi; eksik ya da kopuk görünen on dört model düzeltildi (Yazım Hatası, Virgül, Ünlem, Soru İşareti, Terlik, Ayna, Skarabe, Kobra, Sfenks, Uçan Tabak, Sis, Kara Perde, Kurabiye Adam, Cam Süs). `yontu.js` içine boru (`yol`) eklendi, yarım halkaların uçları kapandı. Güdümlü mermi artık döndürülüp atana çarptırılabilir: `motor.js` içindeki `dondur` ve `atana`. Sıradan kötü canının %45'ini, patron %3,5'ini kaybeder. Bilgisayar oyuncuyla ölçülen denge değişmedi.
+
+**TennisNerd: hakem, alkış ve kamera (27.12.2026, sürüm 17)** Emirhan alkışı ve hakemi kötü buldu, masa tenisinde geri çekilince de topu göremiyordu.
+  - Hakem artık tarayıcının konuşma sesini kullanmıyor; `assets/ses/hakem-tr.mp3` ve `hakem-en.mp3` içindeki sözleri `hakem-ses.js`'teki yerlerden art arda çalıyor (`Skor.sozler()`). Oyuncu adı söylemez, 20'den büyük sayıda ve kayıt inmediyse susar. Alkış gerçek kayıt (CC0), tribünün "ooo" sesi kodla kuruldu; hakem konuşurken tribün kısılıyor. Kayıtlar maça girince iner.
+  - Kayıtları `cizim/tennis-ses.py` üretir; model, araçlar ve ham alkış depoda değil, kaynakları dosyanın başında yazılı. Yeni söz eklenirse iki dile de eklenir, `test/icerik.mjs` eksik sözü yakalar.
+  - Kamera: oyuncu masadan ya da korttan uzaklaştıkça geri çekilip yükseliyor (`sahne.js`, `oyunKam`, `this.ger`). En geri noktada top iki sporda da ekranda; masa başında görüntü eskisiyle aynı.
+
 **NerdHouse veritabanı ayrıldı, CANLIDA (27.12.2026 16:40)** Deniz'in onayıyla Emirhan'ın Supabase projesinde (WordNerdRevolution) taşıma çalıştırıldı. Hesaplar `nerdhouse`, WordNerd verisi `wordnerd`, dokuz oyunun verisi kendi şemasında (`<oyun>.kural/bilet/mac/mac_taraf/sonuc/kayit`, satranç ek tabloları `chessnerd.hn_*`); hepsi üyeye `nerdhouse.profiles` numarasıyla bağlı. Aynı proje içinde ayrı bölümler, ayrı proje değil. Sitelerin çağırdığı işlevlerin adı ve yanıtı değişmedi.
   - Canlıda bakıldı: bütün dolu tabloların satır parmak izi taşımadan hemen önceki yedekle aynı (22 hesap dahil), işlev, yetki, kısıt, indeks ve satır kuralı kopyadakiyle aynı. 19 üye gözüyle okuma ile not, takip ve oyun başlatma, geri alınan tek bir işlemde denendi; iz kalmadı. Misafir olarak portal, WordNerd ve dört sıralama açıldı, hata kaydı yok.
   - Denenmedi: gerçek bir üye girişi ve iki kişilik canlı düello (anlık kanal). Düellonun SQL'i kopyada kurma, katılma, tahmin, çekilme olarak iki düzende aynı.

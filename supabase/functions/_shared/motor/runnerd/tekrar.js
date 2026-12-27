@@ -1,10 +1,10 @@
 // Koşunun girdi kaydı ve yeniden oynatılması. Sunucu (hn-dogrula) bu dosyanın kopyasını çalıştırır.
 // Kayıt: her tuş "önceki tuştan bu yana geçen adım (36'lık)" + L R Z K (sol, sağ, zıpla, kay).
-// Puan kalıcı çarpansızdır (motor.js "ham"). Güç yükseltmeleri koşuyu değiştirdiği için kayda yazılır, 0-4 dışı kabul edilmez.
+// Puan kalıcı çarpansızdır (motor.js "ham"). Güç yükseltmeleri koşuyu değiştirdiği için kayda yazılır, 0-6 dışı kabul edilmez.
 import { Kosu, ADIM, SURE } from './motor.js';
 import { karma } from './parkur.js';
 
-export const SURUM = 1, ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika
+export const SURUM = 2, ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika
 const HARF = { sol: 'L', sag: 'R', zipla: 'Z', kay: 'K' }, IS = { L: 'sol', R: 'sag', Z: 'zipla', K: 'kay' };
 const GUCLER = Object.keys(SURE);
 
@@ -25,7 +25,7 @@ export function girdiYaz(kayit, n) {
 /** { puan, metre, sureMs } ya da kayıt bozuk, kurala aykırı ya da süre dolduysa null. */
 export function yenidenOyna(tohum, kademe, adim, girdi, sonZaman = Infinity) {
   if (!Number.isInteger(tohum) || tohum < 0 || tohum > 0xffffffff) return null;
-  if (typeof kademe !== 'string' || !/^[0-4]{5}$/.test(kademe)) return null;
+  if (typeof kademe !== 'string' || !/^[0-6]{5}$/.test(kademe)) return null;
   if (!Number.isInteger(adim) || adim < 1 || adim > ADIM_SINIRI) return null;
   if (typeof girdi !== 'string' || girdi.length > KAYIT_SINIRI || !/^([0-9a-z]{1,4}[LRZK])*$/.test(girdi)) return null;
   const tuslar = [];
