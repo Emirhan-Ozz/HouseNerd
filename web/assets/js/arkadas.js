@@ -3,4 +3,4 @@
 import { arkadaslik } from '../../../oyunlar/ortak/js/arkadaslik.js?v=9';
 import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=9';
 const T = tr => tr, eko = arkadaslik({ oyun: 'housenerd', ad: 'HouseNerd', D: { ad: '' }, sakla() { }, T, ...pencereKur(T) });
-document.getElementById('arkadaslar').hidden = false; eko.tazele();
+document.getElementById('arkadaslar').hidden = false; document.getElementById('hesap').hidden = false; eko.tazele();

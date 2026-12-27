@@ -3,18 +3,12 @@
 // WordNerd yalnızca okunur; yeri WORDNERD ortam değişkeniyle verilebilir. Yoksa testler atlanır.
 // HESAP_UZUN=1: süresi dolmuş anahtarla çevrimdışı açılış da denenir (supabase-js 30 saniye yeniden dener).
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import { extname, join, resolve, sep } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import { after, before, describe, test } from 'node:test';
-import { setTimeout as bekle } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
-import { sahteSupabase } from './sahte-supabase.mjs';
+import { duzenek, kok } from './tarayici.mjs';
 
-const kok = fileURLToPath(new URL('..', import.meta.url));
 const wn = resolve(process.env.WORDNERD ?? join(kok, '..', 'DencoreX', 'urunler', 'wordnerd'), 'web');
 const atla = existsSync(join(wn, 'assets', 'js', 'auth.js')) ? false : `WordNerd bulunamadı: ${wn} (WORDNERD ile ver)`;
 const DK = 60_000;
@@ -31,120 +25,13 @@ const sayfalar = {
     <script defer src="assets/js/auth.js"></script></head><body></body></html>`,
 };
 
-async function sun(q, y) {
-  const yol = decodeURIComponent(new URL(q.url, 'http://x').pathname);
-  const [dizin, kalan] = yol.startsWith('/wn/') ? [wn, yol.slice(4)] : [join(kok, 'oyunlar'), yol.replace(/^\/oyunlar\//, '')];
-  const dosya = resolve(dizin, kalan);
-  const icerik = sayfalar[yol] ?? (dosya.startsWith(dizin + sep) ? await readFile(dosya).catch(() => null) : null);
-  if (icerik === null) return y.writeHead(404).end();
-  const tur = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' }[extname(yol)];
-  y.writeHead(200, { 'Content-Type': tur ?? 'application/octet-stream', 'Cache-Control': 'no-store' }).end(icerik);
-}
-
-let sunucu, adres, chrome, profil, kimlik = 0;
-const bekleyen = new Map(), dinleyen = new Map();
-
-function gonder(method, params = {}, sessionId) {
-  const id = ++kimlik;
-  return new Promise((tamam, hata) => {
-    bekleyen.set(id, { tamam, hata });
-    chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0');
-  });
-}
-
-async function chromeAc() {
-  const yol = [process.env.CHROME_PATH,
-    ...[process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean)
-      .map(d => join(d, 'Google', 'Chrome', 'Application', 'chrome.exe')),
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium',
-  ].find(y => y && existsSync(y));
-  assert.ok(yol, 'Chrome bulunamadı; CHROME_PATH verin');
-  await mkdir(join(kok, '.ekip'), { recursive: true });
-  profil = await mkdtemp(join(kok, '.ekip', 'hesap-'));
-  chrome = spawn(yol, ['--headless', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
-    '--disable-component-update', '--disable-sync', '--remote-debugging-pipe', `--user-data-dir=${profil}`, '--no-startup-window'],
-    { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'], windowsHide: true });
-  let tampon = '';
-  chrome.stdio[4].setEncoding('utf8').on('data', veri => {
-    tampon += veri;
-    for (let son; (son = tampon.indexOf('\0')) !== -1;) {
-      const m = JSON.parse(tampon.slice(0, son));
-      tampon = tampon.slice(son + 1);
-      if (!m.id) { dinleyen.get(m.sessionId)?.(m.method, m.params); continue; }
-      const b = bekleyen.get(m.id);
-      bekleyen.delete(m.id);
-      if (m.error) b.hata(new Error(m.error.message)); else b.tamam(m.result);
-    }
-  });
-}
-
-/** Bir "tarayıcı": kendi deposu, kendi sahte sunucusu; ac() ile sekme açılır. */
+// konsol: false, çünkü supabase-js bozuk wn_auth'u kendisi console.error ile bildirir.
+const D = duzenek({ sayfalar, dizinler: [['/wn/', wn], ['/', kok]], konsol: false });
+// WordNerd sayfası kullanıcı değişince kendini bir kez yeniler; durulana kadar beklenir.
+const HAZIR = yol => ({ hazir: yol.startsWith('/wn/') ? `document.readyState === 'complete' && window.WN?.ready?.then(yeniliyor => !yeniliyor)` : `!!window.H` });
 async function tarayici(t, ayar) {
-  const s = sahteSupabase(ayar), hatalar = [];
-  const { browserContextId } = await gonder('Target.createBrowserContext');
-  t.after(async () => {
-    await gonder('Target.disposeBrowserContext', { browserContextId });
-    assert.deepEqual(hatalar, [], 'sayfada yakalanmamış hata');
-  });
-
-  async function ac(yol) {
-    const { targetId } = await gonder('Target.createTarget', { url: 'about:blank', browserContextId });
-    const { sessionId } = await gonder('Target.attachToTarget', { targetId, flatten: true });
-    const komut = (m, p) => gonder(m, p, sessionId);
-    const sekme = { engelli: null, istekler: [] };
-    dinleyen.set(sessionId, async (olay, p) => {
-      if (olay === 'Runtime.exceptionThrown') hatalar.push(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text);
-      if (olay !== 'Fetch.requestPaused') return;
-      const { requestId, request } = p, url = new URL(request.url);
-      sekme.istekler.push(url.href);
-      try {
-        if (url.origin === adres && !sekme.engelli?.test(url.pathname)) return void await komut('Fetch.continueRequest', { requestId });
-        const r = url.hostname.endsWith('.supabase.co')
-          ? await s.yanitla({ method: request.method, url: url.href, headers: request.headers, body: request.postData }) : null;
-        if (!r) return void await komut('Fetch.failRequest', { requestId, errorReason: 'InternetDisconnected' });
-        await komut('Fetch.fulfillRequest', {
-          requestId, responseCode: r.status, body: Buffer.from(r.body).toString('base64'),
-          responseHeaders: Object.entries(r.headers).map(([name, value]) => ({ name, value })),
-        });
-      } catch { /* sekme kapandı ya da sayfa yenilendi */ }
-    });
-    await komut('Runtime.enable');
-    await komut('Page.enable');
-    await komut('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
-    await komut('Network.enable');
-    await komut('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] });
-
-    sekme.al = async ifade => {
-      const r = await komut('Runtime.evaluate', { expression: ifade, awaitPromise: true, returnByValue: true });
-      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
-      return r.result.value;
-    };
-    sekme.olana = async (ifade, ms = 10_000) => {
-      const son = Date.now() + ms;
-      for (;;) {
-        const v = await sekme.al(ifade).catch(e => { if (Date.now() > son) throw e; return false; });
-        if (v) return v;
-        assert.ok(Date.now() < son, `beklenen olmadı: ${ifade}`);
-        await bekle(30);
-      }
-    };
-    sekme.yukle = async () => {
-      await komut('Page.navigate', { url: adres + yol });
-      await sekme.hazir();
-    };
-    // WordNerd sayfası kullanıcı değişince kendini bir kez yeniler; durulana kadar beklenir.
-    sekme.hazir = () => sekme.olana(yol.startsWith('/wn/')
-      ? `document.readyState === 'complete' && window.WN?.ready?.then(yeniliyor => !yeniliyor)` : `!!window.H`);
-    sekme.yenile = async () => {
-      await sekme.al('window.eski = true');
-      await komut('Page.reload');
-      await sekme.olana('!window.eski');
-      await sekme.hazir();
-    };
-    await sekme.yukle();
-    return sekme;
-  }
-  return { s, ac };
+  const o = await D.tarayici(t, ayar);
+  return { s: o.s, ac: yol => o.ac(yol, HAZIR(yol)) };
 }
 
 const depo = (sekme, anahtar) => sekme.al(`JSON.parse(localStorage.getItem('${anahtar}'))`);
@@ -168,25 +55,8 @@ const anahtariEskit = sekme => sekme.al(`{ const o = JSON.parse(localStorage.get
   localStorage.setItem('wn_auth', JSON.stringify(o)); }`);
 
 describe('ortak hesap', { skip: atla }, () => {
-  before(async () => {
-    if (atla) return;
-    sunucu = createServer(sun).listen(0, '127.0.0.1');
-    await once(sunucu, 'listening');
-    adres = `http://127.0.0.1:${sunucu.address().port}`;
-    await chromeAc();
-    await gonder('Browser.getVersion');
-  });
-  after(async () => {
-    if (chrome) {
-      const kapandi = once(chrome, 'close');
-      await Promise.race([gonder('Browser.close').catch(() => { }), bekle(1500)]);
-      await Promise.race([kapandi, bekle(1500)]);
-      if (chrome.exitCode === null) chrome.kill();
-    }
-    sunucu?.closeAllConnections();
-    sunucu?.close();
-    if (profil) await rm(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  });
+  before(async () => { if (!atla) await D.ac(); });
+  after(D.kapat);
 
   test('kitaplık WordNerd\'ünkiyle aynı', async () => {
     const yazi = async y => (await readFile(y, 'utf8')).replace(/\r\n/g, '\n');

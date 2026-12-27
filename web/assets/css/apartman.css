@@ -56,11 +56,15 @@ svg { display: block; }
 [data-vakit="aksam"] .yildizlar { opacity: .4; }
 .gunes { position: absolute; z-index: 2; right: max(4vw, 20px); top: 34px; width: 78px; height: 78px; padding: 0; border: 0; border-radius: 50%; background: var(--gunes); box-shadow: 0 0 0 16px var(--hale), 0 0 0 38px color-mix(in srgb, var(--hale) 45%, transparent); cursor: pointer; transition: transform .35s var(--yay); }
 .gunes:hover { transform: rotate(18deg) scale(1.07); }
-.gok .arkadaslar { position: absolute; z-index: 3; left: max(24px, env(safe-area-inset-left)); top: 24px; display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 8px 18px 8px 14px; border: 0; border-radius: 14px; background: var(--tabela); color: var(--murekkep); font: 700 17px/1.2 var(--govde); cursor: pointer; box-shadow: 0 4px 0 var(--tabela-yan); }
-.gok .arkadaslar[hidden] { display: none; }
-.arkadaslar:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--tabela-yan); }
-.arkadaslar:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tabela-yan); }
-.arkadaslar svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.kapi { position: absolute; z-index: 3; left: max(24px, env(safe-area-inset-left)); top: 24px; display: flex; flex-wrap: wrap; gap: 12px; max-width: calc(100% - 140px); }
+.gok .kapi > button { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 8px 18px 8px 14px; border: 0; border-radius: 14px; background: var(--tabela); color: var(--murekkep); font: 700 17px/1.2 var(--govde); cursor: pointer; box-shadow: 0 4px 0 var(--tabela-yan); }
+.gok .kapi > button[hidden] { display: none; }
+.kapi .hesap { padding-inline: 16px 18px; }
+.kapi .hesap span { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kapi .ek-harf { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--murekkep); color: var(--tabela); font-style: normal; font-size: 15px; }
+.kapi > button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--tabela-yan); }
+.kapi > button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tabela-yan); }
+.kapi > button svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .arkadaslar .ek-rozet { right: -8px; top: -8px; min-width: 24px; height: 24px; font-size: .88rem; line-height: 24px; }
 .gunes span { display: none; }
 [data-vakit="gece"] .gunes span { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 32% 34%, #d9d3b8 0 11%, transparent 12%), radial-gradient(circle at 64% 60%, #d9d3b8 0 15%, transparent 16%), radial-gradient(circle at 68% 24%, #d9d3b8 0 7%, transparent 8%); }
@@ -187,7 +191,8 @@ footer p + p { margin-top: 8px; }
     .selamlama { right: 66%; bottom: 72%; max-width: min(31vw, 240px); padding: 9px 12px; font-size: clamp(14px, 2.2vw, 17px); }
     .iskele { width: min(84vw, 640px); height: 26px; }
     .gunes { width: 60px; height: 60px; top: 14px; right: 18px; box-shadow: 0 0 0 9px var(--hale); }
-    .gok .arkadaslar { left: 14px; top: 14px; min-height: 46px; padding: 7px 14px 7px 11px; font-size: 16px; }
+    .kapi { left: 14px; top: 14px; gap: 8px; max-width: calc(100% - 100px); }
+    .gok .kapi > button { min-height: 46px; padding: 7px 14px 7px 11px; font-size: 16px; }
     .iskele::before, .iskele::after { width: 24px; }
     .cati { width: max(100%, 760px); }
     .bina { width: 100%; padding: 0 8px; box-shadow: none; }

@@ -18,7 +18,7 @@ const SAYFA = {
 
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
-  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun'), ipucu: () => LAF().slice(2),
+  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti)'), ipucu: () => LAF().slice(2),
   kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/salon-simge.svg?v=9' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });

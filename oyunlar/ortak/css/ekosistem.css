@@ -91,6 +91,42 @@ html.yalniz-tema .theme-fx { --bar: 0px; }
 .ek-anahtar button[aria-checked="true"] { background: var(--accent); } .ek-anahtar button[aria-checked="true"]::after { transform: translateX(20px); }
 .ek-anahtar button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
 
+/* ---------- giriş düğmesi ve penceresi (js/hesap-ekran.js) ---------- */
+.ek-hesap span { display: none; }
+.ek-hesap svg { border-radius: 0; }
+.ek-hesap .ek-harf { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-style: normal; font-size: .9rem; font-weight: 850; line-height: 1; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-accent) 35%, transparent); }
+.kapi .ek-hesap span { display: block; }
+@media (min-width: 1300px) { .ek-hesap.ek-hesap:not(.hesap) { width: auto; display: inline-flex; align-items: center; gap: 7px; padding-inline: 10px 12px; } .ek-hesap span { display: block; max-width: 10ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; font-weight: 750; } }
+.ek-hp { box-sizing: border-box; position: fixed; inset: 0; width: min(430px, calc(100vw - 16px)); max-width: none; height: fit-content; max-height: calc(var(--ek-vh, 100dvh) - 16px); margin: auto; padding: 0; border: 0; border-radius: 24px; overflow: hidden; overscroll-behavior: contain; background: var(--surface); color: var(--text); font: 500 1rem/1.45 var(--font); letter-spacing: normal; text-align: left; text-transform: none; box-shadow: var(--shadow-l), 0 0 0 1px var(--border); }
+.ek-hp[open] { display: flex; flex-direction: column; }
+.ek-hp::backdrop { background: rgba(10, 12, 24, .6); }
+.ek-hp.klavye { top: calc(var(--ek-vt, 0px) + 8px); bottom: auto; margin-block: 0; }
+.ek-hp header { display: flex; flex: none; align-items: center; gap: 10px; padding: 14px 14px 6px 20px; }
+.ek-hp h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.ek-hp p { margin: 0; }
+.ek-hp form { display: flex; flex-direction: column; min-height: 0; margin: 0; }
+.ek-hp-govde { display: grid; flex: 0 1 auto; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 11px; min-height: 0; padding: 8px 20px 12px; overflow: auto; overscroll-behavior: contain; }
+.ek-hp-govde [hidden] { display: none; }
+.ek-hp-alt { display: grid; flex: none; gap: 8px; padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+.ek-hp-alt .ek-dug { width: 100%; margin: 0; }
+.ek-hp-x { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.ek-hp-sek { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 15px; background: var(--surface-2); }
+.ek-hp-sek button { min-height: 40px; border: 0; border-radius: 11px; background: none; color: var(--text); font: inherit; font-weight: 750; cursor: pointer; }
+.ek-hp-sek button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.ek-hp :is(button, a, input):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.ek-hp .ek-alan input { box-sizing: border-box; margin: 0; background: var(--surface-2); color: var(--text); }
+.ek-hp .ek-alan input[aria-invalid] { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+.ek-hp-onay { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; font-weight: 700; cursor: pointer; }
+.ek-hp-onay input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
+.ek-hp-onay small, .ek-hp-bag small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.ek-hp-bag { display: block; min-height: 44px; color: var(--accent-ink); font-weight: 750; text-decoration: underline; }
+.ek-hp-bag small { text-decoration: none; }
+.ek-hp-hata { color: var(--text); font-weight: 750; font-size: .92rem; }
+.ek-hp-hata:not(:empty) { padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, #e5484d 18%, var(--surface)); box-shadow: inset 4px 0 0 #e5484d; }
+.ek-hp-kod { display: block; padding: 14px; border-radius: 14px; background: var(--surface-2); font: 800 1.4rem/1.3 ui-monospace, Consolas, monospace; text-align: center; overflow-wrap: anywhere; user-select: all; }
+/* klavyeyle çok kısalan ekranda (yan telefon) pencerenin tamamı kayar */
+.ek-hp.kisa { overflow: auto; } .ek-hp.kisa form { display: block; } .ek-hp.kisa .ek-hp-govde { overflow: visible; }
+
 /* ---------- gelen davet ve selam ---------- */
 .ek-davet { position: fixed; z-index: 96; top: 14px; left: 50%; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; align-items: center; width: min(430px, calc(100vw - 20px)); padding: 12px 16px 14px 12px; border-radius: 22px; background: var(--surface); color: var(--text); font-family: var(--font); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); transform: translateX(-50%); animation: ek-in .4s var(--spring); }
 @keyframes ek-in { from { opacity: 0; transform: translate(-50%, -30px) scale(.94); } }
