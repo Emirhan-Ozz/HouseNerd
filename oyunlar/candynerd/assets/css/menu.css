@@ -26,3 +26,5 @@ html:not(.kendi) .tente :is(.ek-d:not(.ek-ev), .yuv) { background: var(--surface
   .tente nav a, html:not(.kendi) .tente nav a:hover { margin: 0; padding: 4px 1px 3px; min-height: 52px; border-radius: 13px; line-height: 1.15; justify-content: center; rotate: none !important; } .tente nav a::before, .tente nav a::after { display: none; }
   .tente nav a[aria-current], html:not(.kendi) .tente nav a[aria-current]:hover { translate: 0 -7px !important; }
 }
+@media (max-width: 480px) { .tente nav a, html:not(.kendi) .tente nav a:hover { flex: 1 1 auto; padding-inline: 5px; font-size: .74rem; } }
+@media (max-width: 370px) { .tente nav a, html:not(.kendi) .tente nav a:hover { padding-inline: 2px; font-size: .68rem; } .tente nav { gap: 3px; } }

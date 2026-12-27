@@ -20,3 +20,5 @@
 @media (min-width: 761px) and (max-width: 1180px) { .menu .menu-ic { gap: 8px; } .menu nav a { padding-inline: 10px; font-size: 14px; } }
 @media (max-width: 760px) { .menu .menu-ic { gap: 9px 7px; padding: calc(max(0px, env(safe-area-inset-top)) + 24px) 12px 6px; }  .menu nav::before { display: none; } .menu nav a { padding: 0 3px; font-size: 14px; } .menu nav a::after { top: calc(100% - 5px); width: 26px; height: 20px; } .menu .marka { padding-right: 9px; } .menu .kese b { font-size: 14px; } }
 @media (max-width: 400px) { .menu .menu-ic { gap: 9px 5px; padding-inline: 9px; } .menu .ek-ev.yuv { padding-inline: 7px; } .menu .marka { display: none; } .menu .kese { padding-inline: 7px; gap: 5px; margin-right: auto; } .menu nav a { padding-inline: 0; font-size: 13px; } }
+@media (max-width: 480px) { .menu nav a, .menu nav a[aria-current] { flex: 1 1 auto; padding-inline: 4px; font-size: 13px; } }
+@media (max-width: 350px) { .menu nav a, .menu nav a[aria-current] { padding-inline: 1px; font-size: 12px; } }
