@@ -112,6 +112,9 @@ test('telefon: boş geçmiş, 500 maç, profil ve arkadaş kartları iki dilde',
   await arkadasKapat();
   await tikla(a, '.ek-dil');
   await metin(a, profilAlan, 'Burada henüz kayıtlı maç yok.');
+  // Profil açıkken yazılan kayıt ekranı yeniden çizmez: önce ayrıl, sonra dön.
+  await git(a, '');
+  await a.olana(`document.documentElement.dataset.sayfa === 'ana'`);
 
   await a.al(`${paket('sonuc')}.then(async s => {
     const ornek = ${JSON.stringify(gecmisOrnegi)};

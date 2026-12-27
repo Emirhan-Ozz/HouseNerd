@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BallNerd Maç geçmişi, Claude denetimi (27.12.2026)** Görev tamam. Codex'in ekranı yerindeydi; limitte yarım kalan yalnız testti (500 maç profil açıkken yazıldığı için ekran yeniden çizilmiyordu). Ayrıca dar telefonda menünün son düğmesi taşıyordu: `ballnerd.css`'te menü yazıları artık iki satıra kırılıyor. `mac-tarayici.js` 9/9, `node kontrol.mjs ballnerd` 0 sorun; 320 px'te boş durum, liste, ayrıntı ve profil ekran görüntüsüyle bakıldı.
+
+**Dikkat: tam kontrol yeşil değil.** `node kontrol.mjs` iki denemede de 145 sn sınırında kesildi (3 ve 5 sorun; ikincide `hesap.mjs` testleri 25 sn'yi de aştı). Kesilen ya da düşen dosyalar ayrı koşulunca geçiyor: SQL 24/24 (59 sn), `hesap-ekran` 17/17 (52 sn), `hesap` 20 geçti 1 atlandı, `puanli` 4/4 (46 sn), `siralama` hatasız. Sınır gevşetilmedi. Gerçek telefon ve canlı Supabase denenmedi.
+
 **BallNerd Maç geçmişi ekranı (27.12.2026)** Menü `#/gecmis` yolunu açıyor. Eski `#/siralama` adresi geçmişe dönüyor. Geçmiş, profil ve arkadaş penceresi tarih, rakip, kazanan, iki tarafın vuruş/faul sayısı ve numaralı top çizimleri için aynı açılır kartı kullanıyor. Geçmişte sayfa başına 25 maç var. Profil, bu tarayıcıdaki ve hesapta görülebilen geçmişi ayrı bölümlerde sunuyor. Arkadaş penceresi var olan rakip eşleştirmesini kullanıyor. BallNerd 15, ortak paket 23.
 
 **Kontrol ve dikkat** Yerel Chrome ve sahte Supabase ile maç ve ortak profil testleri 14/14 geçti. 320 piksel telefon görünümünde boş durum, 500 maçın tamamı, Türkçe/İngilizce, profil ve arkadaş ayrıntıları doğrulandı. `node kontrol.mjs ballnerd` 3 test dosyası ve 22 açılışta 0 sorun. Tam `node kontrol.mjs` 145,5 saniyede 7 sorunla kapandı. BlockNerd'in üç açılışı ve ortak hesap testlerinin ikisi zaman aşımına uğradı, motor/SQL grubu ile hesap ekranı genel sınırda kesildi. Gerçek telefon ve canlı Supabase kullanılmadı. Bu ekran için yeni migration veya bekleyen onay yok. Görevi işaretleme, commit ve push bekçide.
