@@ -1,5 +1,6 @@
 // node supabase/test/calistir.mjs · yalnız bellekte, WordNerd'e bağlanmaz.
 import { PGlite } from '@electric-sql/pglite';
+import { auto_explain } from '@electric-sql/pglite/contrib/auto_explain';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -693,4 +694,239 @@ test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek tar
   assert.deepEqual(await katil(yok), ret('err_rate_limit'));
   for (let i = 0; i < 30; i++) assert.deepEqual(await bildir(yok), ret('err_mac'));
   assert.deepEqual(await bildir(yok), ret('err_rate_limit'));
+});
+
+async function okumaZemini(t, secenek) {
+  const db = new PGlite(secenek);
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const uye = async (ad, rol = 'user') => {
+    const id = randomUUID();
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles (id, username, role) values ($1, $2, $3)', [id, ad, rol]);
+    return id;
+  };
+  const gir = async id => {
+    await db.exec(id ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id ?? '']);
+  };
+  const tek = async (sql, p, s) => (await db.query(sql, p, s)).rows[0].r;
+  const siralama = ({ oyun = 'runnerd', mod = 'test', donem = 'tum', kapsam = 'herkes', sayfa = 1, boyut = 50 } = {}, s) =>
+    tek('select public.hn_siralama($1, $2, $3, $4, $5, $6) r', [oyun, mod, donem, kapsam, sayfa, boyut], s);
+  const profil = ad => tek('select public.hn_profil($1) r', [ad]);
+  const gecmis = (ad, oyun = null, sayfa = 1, boyut = 20) =>
+    tek('select public.hn_gecmis($1, $2, $3, $4) r', [ad, oyun, sayfa, boyut]);
+  // Biletli sonuç, sahip gözüyle doğrudan yazılır. "once": kaç saniye önce bittiği.
+  const sonuc = async (sahip, puan, { oyun = 'runnerd', mod = 'test', once = 100, durum = 'onayli', ayrinti = {} } = {}) => {
+    const { rows: [b] } = await db.query(`insert into public.hn_bilet (sahip, oyun, mod, tohum, baslangic, son_kullanim)
+      values ($1, $2, $3, 1, now() - interval '400 days', now() + interval '1 day') returning id`, [sahip, oyun, mod]);
+    const dogrulama = 'sinir';
+    await db.query(`insert into public.hn_sonuc (sahip, oyun, mod, bilet, puan, sure_ms, bitis, ayrinti, dogrulama, durum)
+      values ($1, $2, $3, $4, $5, 1000, now() - $6 * interval '1 second', $7::jsonb, $8, $9)`,
+      [sahip, oyun, mod, b.id, puan, once, JSON.stringify(ayrinti), dogrulama, durum]);
+  };
+  return { db, uye, gir, tek, siralama, profil, gecmis, sonuc };
+}
+const adlar = y => y.satirlar.map(s => s.ad);
+
+test('okuma RPC\'leri · yön, eşitlik, dönem, takip, sayfa, ayrıntı, profil ve geçmiş', async t => {
+  const { db, uye, gir, siralama, profil, gecmis, sonuc, tek } = await okumaZemini(t);
+  const ali = await uye('Ali'), veli = await uye('veli'), ayse = await uye('ayse', 'admin'),
+    can = await uye('cans'), misafir = await uye('konuk', 'guest');
+  await db.exec(`
+    insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, siralama, goster, birlesim) values
+      ('runnerd', 'test', 'puan', 'azalan', 100000, 0, 'sinir', true, '{seviye}', 'en_iyi'),
+      ('blocknerd', 'test', 'hamle', 'artan', 100000, 0, 'sinir', true, '{}', 'en_iyi'),
+      ('tennisnerd', 'test', 'galibiyet', 'azalan', 1, 0, 'iki_taraf', true, '{skor}', 'en_iyi'),
+      ('tennisnerd', 'bot', 'galibiyet', 'azalan', 1, 0, 'sinir', true, '{}', 'galibiyet'),
+      ('fightnerd', 'gizli', 'puan', 'azalan', 100, 0, 'sinir', false, '{}', 'en_iyi');
+  `);
+  await uygula(db); // ikinci uygulama mod satırlarını bozmamalı
+
+  await sonuc(ali, 50, { once: 300, ayrinti: { seviye: 3, sir: 'x' } });
+  await sonuc(ali, 40);
+  await sonuc(veli, 50, { once: 500, ayrinti: { seviye: 2, sir: 'y' } }); // Ali ile eşit, daha önce yaptı
+  await sonuc(ayse, 70, { once: 400 * 86400 }); // eski dönem
+  await sonuc(can, 10);
+  await sonuc(misafir, 999);
+  await sonuc(can, 999, { durum: 'bekliyor' });
+  await sonuc(can, 998, { durum: 'reddedildi' });
+  for (const [kim, puan, once] of [[ali, 30, 100], [ali, 20, 90], [veli, 20, 200], [ayse, 25, 100]]) {
+    await sonuc(kim, puan, { oyun: 'blocknerd', once });
+  }
+  for (const [kim, puan, once] of [[ali, 1, 300], [ali, 1, 100], [veli, 1, 500], [veli, 1, 200], [ayse, 1, 50], [can, 0, 10], [can, 0.5, 9]]) {
+    await sonuc(kim, puan, { oyun: 'tennisnerd', mod: 'bot', once });
+  }
+  await db.query('insert into public.follows values ($1, $2), ($1, $3), ($4, $1)', [ali, can, misafir, veli]);
+
+  // Girişsiz okur; misafir, bekleyen ve reddedilen satır yok; eşitlikte önce yapan üstte.
+  await gir(null);
+  let y = await siralama();
+  assert.deepEqual(adlar(y), ['ayse', 'veli', 'Ali', 'cans']);
+  assert.deepEqual(y.satirlar.map(s => [s.sira, s.puan]), [[1, 70], [2, 50], [3, 50], [4, 10]]);
+  assert.equal(y.toplam, 4);
+  assert.equal(y.ben, null);
+  assert.ok(y.satirlar.every(s => s.ben === false));
+  // Ayrıntıdan yalnızca "goster" alanları; kimlik dönmez.
+  assert.deepEqual(y.satirlar[2].ayrinti, { seviye: 3 });
+  assert.deepEqual(Object.keys(y.satirlar[2]).sort(), ['ad', 'avatar', 'ayrinti', 'ben', 'dogrulama', 'puan', 'sira', 't']);
+  // Artan yön: küçük üstte, eşitlikte önce yapan.
+  y = await siralama({ oyun: 'blocknerd' });
+  assert.deepEqual(y.satirlar.map(s => [s.ad, s.puan]), [['veli', 20], ['Ali', 20], ['ayse', 25]]);
+  // Galibiyet sayısı: mağlubiyet ve beraberlik sayılmaz; eşitlikte o sayıya önce ulaşan.
+  y = await siralama({ oyun: 'tennisnerd', mod: 'bot' });
+  assert.deepEqual(y.satirlar.map(s => [s.ad, s.puan]), [['veli', 2], ['Ali', 2], ['ayse', 1]]);
+  assert.equal(y.galibiyet, true);
+  // Dönem.
+  assert.deepEqual(adlar(await siralama({ donem: 'ay' })).includes('ayse'), false);
+  await db.exec('reset role');
+  await db.query(`update public.hn_sonuc set bitis = date_trunc('day', now() at time zone 'Europe/Istanbul')
+    at time zone 'Europe/Istanbul' - interval '1 second' where sahip = $1 and oyun = 'runnerd' and durum = 'onayli'`, [veli]);
+  await gir(null);
+  assert.equal(adlar(await siralama({ donem: 'gun' })).includes('veli'), false);
+  assert.equal(adlar(await siralama()).includes('veli'), true);
+
+  // Sayfa sınırı ve kendi sıran.
+  await gir(can);
+  y = await siralama({ boyut: 2 });
+  assert.deepEqual(adlar(y), ['ayse', 'veli']);
+  assert.deepEqual([y.ben.ad, y.ben.sira, y.ben.ben, y.toplam], ['cans', 4, true, 4]);
+  assert.deepEqual(adlar(await siralama({ boyut: 2, sayfa: 2 })), ['Ali', 'cans']);
+  assert.deepEqual(adlar(await siralama({ boyut: 3, sayfa: 2 })), ['cans']);
+  y = await siralama({ boyut: 2, sayfa: 3 });
+  assert.deepEqual([y.satirlar, y.toplam, y.ben.sira], [[], 4, 4]);
+  y = await siralama({ boyut: 0, sayfa: -5 });
+  assert.deepEqual([y.boyut, y.sayfa, y.satirlar.length], [1, 1, 1]);
+  y = await siralama({ boyut: 1e6, sayfa: 2147483647 });
+  assert.deepEqual([y.boyut, y.sayfa, y.satirlar.length], [100, 100000, 0]);
+  assert.equal((await siralama({ boyut: null, sayfa: null })).boyut, 50);
+
+  // Takip ettiklerim: ben ve takip ettiklerim; misafir takibi görünmez, beni takip eden sayılmaz.
+  await gir(ali);
+  y = await siralama({ kapsam: 'takip' });
+  assert.deepEqual(y.satirlar.map(s => [s.ad, s.sira]), [['Ali', 1], ['cans', 2]]);
+  assert.equal(y.toplam, 2);
+  for (const id of [null, misafir]) {
+    await gir(id);
+    await assert.rejects(siralama({ kapsam: 'takip' }), { code: '42501' });
+  }
+
+  // Bozuk istek ve sıralaması kapalı mod.
+  for (const istek of [{ mod: 'yok' }, { oyun: null }, { oyun: 'fightnerd', mod: 'gizli' },
+    { donem: 'yil' }, { donem: null }, { kapsam: 'x' }, { kapsam: null }]) {
+    assert.deepEqual(await siralama(istek), { ok: false, error: 'err_bad_request' }, JSON.stringify(istek));
+  }
+
+  // 1v1: Ali iki maç kazanır, bir berabere; ayrıca süren ve anlaşmazlıkla biten maç.
+  const mac = async (kazanan, veliKazanan = kazanan) => {
+    await gir(ali);
+    const { mac: id } = await tek("select public.hn_mac_ac('tennisnerd', 'test', $1) r", [ali]);
+    await gir(veli);
+    await tek('select public.hn_mac_katil($1, $2) r', [id, veli]);
+    for (const [kim, k] of [[ali, kazanan], [veli, veliKazanan]]) {
+      if (k === null) continue;
+      await gir(kim);
+      await tek(`select public.hn_mac_bildir($1, $2, $3, '{"skor":"6-4","sir":1}') r`, [id, kim, k]);
+    }
+    return id;
+  };
+  await mac(1); await mac(1); await mac(0);
+  const anlasmaz = await mac(1, 2), suren = await mac(null);
+  await gir(null);
+  y = await siralama({ oyun: 'tennisnerd' });
+  assert.deepEqual(y.satirlar.map(s => [s.ad, s.puan, s.dogrulama]), [['Ali', 2, 'iki_taraf']]);
+
+  // Profil: büyük/küçük harf farksız; misafir ve bilinmeyen aynı yanıt.
+  let p = await profil('ALI');
+  assert.deepEqual([p.ok, p.ad, p.ben], [true, 'Ali', false]);
+  assert.deepEqual(p.oyunlar.map(o => `${o.oyun}/${o.mod}`),
+    ['blocknerd/test', 'runnerd/test', 'tennisnerd/bot', 'tennisnerd/test']);
+  const [blok, kos, bot, tenis] = p.oyunlar;
+  assert.deepEqual([blok.puan, blok.adet], [20, 2]);
+  assert.deepEqual([kos.puan, kos.adet, kos.ayrinti], [50, 2, { seviye: 3 }]);
+  assert.deepEqual([bot.puan, bot.maglubiyet, bot.galibiyet], [2, 0, true]);
+  assert.deepEqual([tenis.puan, tenis.maglubiyet, tenis.beraberlik], [2, 0, 1]);
+  for (const ad of ['konuk', 'yok', '', null]) assert.deepEqual(await profil(ad), { ok: false, error: 'err_yok' });
+  for (const ad of ['konuk', 'yok', null]) assert.deepEqual(await gecmis(ad), { ok: false, error: 'err_yok' });
+  await gir(misafir);
+  assert.deepEqual(await profil(null), { ok: false, error: 'err_yok' });
+  await gir(ali);
+  assert.deepEqual([(await profil(null)).ad, (await profil('ali')).ben], ['Ali', true]);
+
+  // Geçmiş: sahibi her durumu görür, başkası yalnızca onaylıyı.
+  const kendi = await gecmis(null, null, 1, 50);
+  assert.equal(kendi.toplam, 6 + 5); // 2 runnerd, 2 blocknerd, 2 bot sonucu ve 5 maç
+  assert.equal(kendi.satirlar.length, kendi.toplam);
+  assert.ok(kendi.satirlar.some(s => s.id === anlasmaz && s.durum === 'anlasmazlik' && s.sonuc === null));
+  assert.ok(kendi.satirlar.some(s => s.id === suren && s.durum === 'bekliyor'));
+  await gir(null);
+  const disari = await gecmis('ali', null, 1, 50);
+  assert.equal(disari.toplam, 6 + 3);
+  assert.ok(disari.satirlar.every(s => s.durum === 'onayli'));
+  const zaman = disari.satirlar.map(s => Date.parse(s.t));
+  assert.deepEqual(zaman, [...zaman].sort((a, b) => b - a));
+  const maclar = await gecmis('ali', 'tennisnerd', 1, 50);
+  const m = maclar.satirlar.filter(s => s.tur === 'mac');
+  assert.deepEqual(m.map(s => s.sonuc), ['berabere', 'kazandi', 'kazandi']);
+  assert.deepEqual([m[0].rakip.ad, m[0].taraf, m[0].ayrinti], ['veli', 1, { skor: '6-4' }]);
+  assert.equal(maclar.toplam, 5); // 2 bot sonucu + 3 maç; maçın hn_sonuc satırı yinelenmez
+  assert.deepEqual((await gecmis('veli', 'tennisnerd')).satirlar.filter(s => s.tur === 'mac').map(s => s.sonuc),
+    ['berabere', 'kaybetti', 'kaybetti']);
+  assert.equal(JSON.stringify(disari).includes('sir'), false);
+  // Sayfalar çakışmaz, birleşince bütünü verir.
+  const parcalar = [];
+  for (let s = 1; s <= 4; s++) parcalar.push(...(await gecmis('ali', null, s, 4)).satirlar.map(x => x.id));
+  assert.deepEqual(parcalar, disari.satirlar.map(x => x.id));
+  assert.equal((await gecmis('ali', null, 1, 1000)).boyut, 50);
+});
+
+test('okuma RPC\'leri · 5000 sonuçla sorgu planı dizin kullanır', async t => {
+  const { db, uye, gir, siralama, profil, gecmis } = await okumaZemini(t, { extensions: { auto_explain } });
+  await db.exec(`
+    insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, siralama) values
+      ('runnerd', 'test', 'puan', 'azalan', 100000, 0, 'sinir', true),
+      ('fastnerd', 'test', 'puan', 'azalan', 100000, 0, 'sinir', true);
+    insert into auth.users select gen_random_uuid() from generate_series(1, 500);
+    insert into public.profiles (id, username) select id, 'u' || row_number() over () from auth.users;
+    -- 5000 sorulan modda, 45000 başka modda: dizinsiz tarama belli olsun.
+    create temp table g as
+      select gen_random_uuid() bilet, p.id sahip, case when n <= 5000 then 'runnerd' else 'fastnerd' end oyun, n
+      from generate_series(1, 50000) n
+      join (select id, row_number() over () - 1 sira from public.profiles) p on p.sira = n % 500;
+    insert into public.hn_bilet (id, sahip, oyun, mod, tohum, son_kullanim)
+      select bilet, sahip, oyun, 'test', 1, now() + interval '1 day' from g;
+    insert into public.hn_sonuc (sahip, oyun, mod, bilet, puan, sure_ms, bitis, dogrulama, durum)
+      select sahip, oyun, 'test', bilet, n % 997, 1000, now() - n * interval '1 minute', 'sinir', 'onayli' from g;
+    analyze;
+  `);
+  const { rows: [{ id: ben }] } = await db.query("select id from public.profiles where username = 'u7'");
+  await db.query('insert into public.follows select $1, id from public.profiles where id <> $1 limit 5', [ben]);
+  await db.exec(`load 'auto_explain';
+    set auto_explain.log_min_duration = 0; set auto_explain.log_nested_statements = on;
+    set auto_explain.log_level = notice;`);
+  await gir(ben);
+  async function plan(is) {
+    const notlar = [];
+    const dinle = n => notlar.push(n.message);
+    await db.exec('set client_min_messages = notice');
+    const yanit = await is({ onNotice: dinle });
+    return { yanit, metin: notlar.join('\n') };
+  }
+  const tarama = /Seq Scan on (public\.)?hn_sonuc/;
+  const dizinli = /(Index( Only)? Scan( Backward)? using|Bitmap Index Scan on) hn_sonuc_\w+_idx/;
+  for (const istek of [{}, { donem: 'gun' }, { kapsam: 'takip' }, { sayfa: 9 }]) {
+    const { yanit, metin } = await plan(s => siralama(istek, s));
+    assert.equal(yanit.ok, true);
+    assert.match(metin, dizinli, `${JSON.stringify(istek)}\n${metin}`);
+    assert.doesNotMatch(metin, tarama, JSON.stringify(istek));
+  }
+  const y = await siralama();
+  assert.equal(y.toplam, 500);
+  assert.equal(y.satirlar.length, 50);
+  assert.ok(y.satirlar.every((s, i) => !i || y.satirlar[i - 1].puan > s.puan
+    || y.satirlar[i - 1].puan === s.puan && y.satirlar[i - 1].t <= s.t));
+  assert.ok(y.ben.sira >= 1);
+  assert.equal((await profil(null)).oyunlar.length, 2);
+  assert.equal((await gecmis(null)).toplam, 100);
 });

@@ -12,6 +12,7 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 2. Ardından `supabase/migrations/20261227040100_hn_sonuc.sql` dosyasını çalıştır. Oyun kuralları, biletler, sonuçlar ve maç tablolarını oluşturur. Çevrimiçi sonuç akışı için sonraki migration'lar ve ilgili oyun kuralları da gerekir.
 3. Sonra `supabase/migrations/20261227040200_hn_bilet.sql` dosyasını çalıştır. `hn_basla` ve `hn_bitir` işlevlerini ve `hn_oyun` tablosuna `puan_hizi` ile `ayrinti_sinir` sütunlarını ekler. WordNerd'in `take_attempt` işlevini kullanır.
 4. Ardından `supabase/migrations/20261227040300_hn_mac.sql` dosyasını çalıştır. 1v1 maç işlevlerini (`hn_mac_ac`, `hn_mac_katil`, `hn_mac_bildir`) ve `hn_mac.katilim_at` sütununu ekler.
+5. Sonra `supabase/migrations/20261227040400_hn_oku.sql` dosyasını çalıştır. Sıralama, profil ve geçmiş işlevlerini (`hn_siralama`, `hn_profil`, `hn_gecmis`) ve `hn_oyun` tablosuna `goster` ile `birlesim` sütunlarını ekler.
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
