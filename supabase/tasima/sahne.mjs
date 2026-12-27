@@ -85,9 +85,9 @@ export async function yazmalar(db) {
   await yap('zamanli', a, U, `select timed_start('tr', 1)`); await yap('zamanli tahmin', a, U, `select timed_guess('kalem')`); await yap('zamanli bitir', a, U, `select timed_finish()`);
   await yap('not', a, U, `select note_save('kalem', 'yazar')`); await yap('defter', a, U, `select word, meaning from public.notebook_entries`);
   await yap('sohbet', a, U, `select chat_post('general', 'merhaba')`); await yap('fisilti', a, U, `select whisper_send('TasimaUc', 'selam')`); await yap('sohbet oku', b, U, `select chat_view('general')`);
-  const d = await yap('duello', a, U, `select challenge_create('duel', 'tr', 'bo1', false, array['TasimaUc'])`), did = d?.id ?? d?.challenge_id ?? d?.challenge?.id;
-  await yap('duello kabul', b, U, `select challenge_action($1, 'accept')`, [did]); await yap('duello basla', a, U, `select challenge_start($1)`, [did]);
-  await yap('duello tahmin', a, U, `select challenge_guess($1, 0, 'kalem')`, [did]); await yap('duello bak', b, U, `select challenge_view($1)`, [did]); await yap('duello cekil', b, U, `select challenge_action($1, 'forfeit')`, [did]);
+  const d = await yap('duello', a, U, `select challenge_create('friend', 'tr', 'bo1', false, array['TasimaUc'])`), did = d?.id ?? d?.challenge_id ?? d?.challenge?.id;
+  await yap('duello kabul', b, U, `select challenge_action($1, 'join')`, [did]); await yap('duello basla', a, U, `select challenge_start($1)`, [did]);
+  await yap('duello tahmin', a, U, `select challenge_guess($1, 1, 'kalem')`, [did]); await yap('duello bak', b, U, `select challenge_view($1)`, [did]); await yap('duello cekil', b, U, `select challenge_action($1, 'forfeit')`, [did]);
   await yap('kayit yaz', a, U, `select hn_kayit_yaz('candynerd', $1, 0, '{"x":1}')`, [a]); await yap('kayit yine', a, U, `select hn_kayit_yaz('candynerd', $1, 0, '{"x":2}')`, [a]); await yap('kayit 1', a, U, `select hn_kayit_yaz('candynerd', $1, 1, '{"x":2}')`, [a]);
   for (const { oyun, mod, dogrulama } of (await db.query(`select oyun, mod, dogrulama from public.hn_oyun order by 1, 2`)).rows) {
     if (dogrulama === 'iki_taraf') {
