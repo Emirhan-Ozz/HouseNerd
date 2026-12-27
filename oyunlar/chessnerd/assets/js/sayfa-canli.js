@@ -1,19 +1,19 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // İki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
-import { D, sakla, oyunBul } from './kayit.js?v=18';
-import { T } from './dil.js?v=18';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=18';
-import { Ekran, sonucYazi } from './ekran.js?v=18';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=18';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=18';
-import { SURELER } from './rakipler.js?v=18';
-import { BASLANGIC, Konum } from './satranc.js?v=18';
-import { pgnKopyala } from './baglanti.js?v=18';
-import { cal } from './ses.js?v=18';
-import { basar } from './basarim.js?v=18';
+import { D, sakla, oyunBul } from './kayit.js?v=19';
+import { T } from './dil.js?v=19';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=19';
+import { Ekran, sonucYazi } from './ekran.js?v=19';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=19';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=19';
+import { SURELER } from './rakipler.js?v=19';
+import { BASLANGIC, Konum } from './satranc.js?v=19';
+import { pgnKopyala } from './baglanti.js?v=19';
+import { cal } from './ses.js?v=19';
+import { basar } from './basarim.js?v=19';
 import { ben as hesap, rpc } from '../../../ortak/js/hesap.js?v=17';
 import { K } from '../../../ortak/js/arkadas.js?v=17';
-import { arsivle, sahipKim } from './gecmis.js?v=18';
+import { arsivle, sahipKim } from './gecmis.js?v=19';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);

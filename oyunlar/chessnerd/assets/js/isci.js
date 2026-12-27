@@ -1,7 +1,7 @@
 // Motorun işçisi: sayfa donmasın diye ayrı iş parçacığında düşünür. Bitmeden yeni iş gelirse beyin.js bu işçiyi kapatıp yenisini açar.
-import { Konum, uci } from './satranc.js?v=18';
-import { Motor, rakipHamlesi, matMi, matHamle } from './motor.js?v=18';
-import { kitapHamlesi } from './acilislar.js?v=18';
+import { Konum, uci } from './satranc.js?v=19';
+import { Motor, rakipHamlesi, matMi, matHamle } from './motor.js?v=19';
+import { kitapHamlesi } from './acilislar.js?v=19';
 const motor = new Motor(19);
 const paket = (o, sira) => ({ derinlik: o.derinlik, dugum: o.dugum, yollar: o.yollar.map(y => ({ puan: sira ? -y.puan : y.puan, mat: matMi(y.puan) ? matHamle(y.puan) * (sira ? -1 : 1) : null, pv: y.pv.map(uci) })) });
 onmessage = ({ data: d }) => {
@@ -12,6 +12,6 @@ onmessage = ({ data: d }) => {
     return;
   }
   let gitti = 0;
-  const o = motor.ara(k, { ...d.sec, bilgi: s => { const t = performance.now(); if (d.canli && s.derinlik > 5 && t - gitti > 90) { gitti = t; postMessage({ no: d.no, ...paket(s, k.sira) }); } } });
+  const o = motor.ara(k, { ...d.sec, bilgi: s => { const t = performance.now(); if (d.canli && (!gitti && s.derinlik >= 3 || gitti && t - gitti > 100)) { gitti = t; postMessage({ no: d.no, ...paket(s, k.sira) }); } } });
   postMessage({ no: d.no, son: true, ...paket(o, k.sira) });
 };

@@ -1,19 +1,24 @@
 // Bir oyunun ya da konumun başka yere taşınması: bağlantı ve PGN.
-import { pgnYaz, Konum } from './satranc.js?v=18';
-import { T } from './dil.js?v=18';
-import { D } from './kayit.js?v=18';
-import { adresi, kopyala } from './parca.js?v=18';
-import { rakipAdi } from './rakipler.js?v=18';
-import { analizYolu } from './analiz-yolu.js?v=18';
+import { pgnYaz, Konum } from './satranc.js?v=19';
+import { T } from './dil.js?v=19';
+import { D } from './kayit.js?v=19';
+import { adresi, kopyala } from './parca.js?v=19';
+import { rakipAdi } from './rakipler.js?v=19';
+import { analizYolu } from './analiz-yolu.js?v=19';
 export { analizYolu };
 export const analizBag = (...a) => adresi(analizYolu(...a));
 /** "e2e4e7e8q" gibi bitişik yazılmış hamleler */
 export const hamleAyir = h => (h || '').match(/[a-h][1-8][a-h][1-8][nbrq]?(?![1-8])/g) || [];
 export function oyunPgn(o) {
-  const k = new Konum(o.bas), s = o.hamleler.map(u => { const m = k.uciOku(u), y = k.san(m); k.yap(m); return y; }), ben = D.ad || T('Oyuncu', 'Player'), rakip = o.tur === 'bot' ? rakipAdi(o.seviye) : o.ad || T('Oyuncu 2', 'Player 2'), t = new Date(o.zaman);
+  const k = new Konum(o.bas), s = o.hamleler.map(u => { const m = k.uciOku(u), y = k.san(m); k.yap(m); return y; });
+  const { etiket, sonuc } = oyunEtiket(o);
+  return pgnYaz(etiket, s, o.bas, sonuc);
+}
+export function oyunEtiket(o) {
+  const ben = D.ad || T('Oyuncu', 'Player'), rakip = o.tur === 'bot' ? rakipAdi(o.seviye) : o.ad || T('Oyuncu 2', 'Player 2'), t = new Date(o.zaman);
   const [w, b] = o.ben === 'b' ? [rakip, ben] : [ben, rakip], r = !o.sonuc ? '*' : o.sonuc.kazanan === null ? '1/2-1/2' : o.sonuc.kazanan === 0 ? '1-0' : '0-1';
   const tc = o.sure ? o.sure.split('+').map(Number) : null;
-  return pgnYaz({ Event: 'ChessNerd', Site: location.origin === 'null' ? '?' : location.host, Date: `${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, '0')}.${String(t.getDate()).padStart(2, '0')}`, Round: '-', White: w, Black: b, TimeControl: tc ? `${tc[0] * 60}${tc[1] ? '+' + tc[1] : ''}` : '-' }, s, o.bas, r);
+  return { sonuc: r, etiket: { Event: 'ChessNerd', Site: location.origin === 'null' ? '?' : location.host, Date: `${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, '0')}.${String(t.getDate()).padStart(2, '0')}`, Round: '-', White: w, Black: b, TimeControl: tc ? `${tc[0] * 60}${tc[1] ? '+' + tc[1] : ''}` : '-' } };
 }
 export const pgnKopyala = o => kopyala(oyunPgn(o), T('PGN kopyalandı', 'PGN copied'));
 export const konumKur = fen => 'kur?' + new URLSearchParams({ fen });

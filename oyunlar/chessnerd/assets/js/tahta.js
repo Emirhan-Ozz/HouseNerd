@@ -1,8 +1,8 @@
 // Tahta: taşları çizer, sürükleme ve tıklamayı alır, hamleleri canlandırır. Oyunun kendisini bilmez;
 // kimin hangi hamleyi yapabileceğini sayfa söyler (izin, yasal), oynanmak isteneni onHamle ile sayfaya bildirir.
-import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=18';
-import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=18';
-import { T, tasAdi } from './dil.js?v=18';
+import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=19';
+import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=19';
+import { T, tasAdi } from './dil.js?v=19';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2,.85,.25,1)';
