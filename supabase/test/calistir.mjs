@@ -11,6 +11,9 @@ import { dogrulayici, blocknerd } from '../functions/hn-dogrula/dogrula.js';
 import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
 import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
 
+import { satrancSunucusu, zaman, SURELER, ILK_HAMLE_MS, KATILIM_MS } from '../functions/hn-satranc/oyun.js';
+import { Konum, uci, alinan, nereden, P } from '../../oyunlar/chessnerd/assets/js/satranc.js';
+
 const dizin = new URL('../migrations/', import.meta.url);
 const oyunlar = ['ballnerd', 'blocknerd', 'candynerd', 'chessnerd', 'fastnerd', 'fightnerd', 'noworrynerd', 'runnerd', 'tennisnerd'];
 
@@ -1285,4 +1288,389 @@ test('satranç tabloları · istemci yazamaz ve rating işletemez; okuma ve hesa
   await sahip();
   await db.query('delete from auth.users where id = $1', [veli]);
   assert.deepEqual(await Promise.all(tablolar.map(say)), [0, 0, 0, 0]);
+});
+
+/* ---------- hn-satranc: istekler gerçek fonksiyondan geçip PGlite'taki RPC'lere gider ---------- */
+
+async function sunucuZemini(t) {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  await uygula(db); // yeniden çalıştırmak zarar vermez
+  const kisiler = {};
+  for (const ad of ['ali', 'veli', 'ayse', 'konuk']) {
+    kisiler[ad] = randomUUID();
+    await db.query('insert into auth.users values ($1)', [kisiler[ad]]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [kisiler[ad], ad, ad === 'konuk' ? 'guest' : 'user']);
+  }
+  await db.exec('set role service_role');
+  const durum = { bozuk: new Set(), cagrilar: [] };
+  const rpc = async (ad, args) => {
+    durum.cagrilar.push(ad);
+    if (durum.bozuk.has(ad)) throw new Error('RPC yanıtı alınamadı');
+    const adlar = Object.keys(args);
+    const r = await db.query(`select public.${ad}(${adlar.map((a, i) => `${a} => $${i + 1}`).join(', ')}) r`,
+      adlar.map(a => (a === 'p_yeni' ? JSON.stringify(args[a]) : args[a])));
+    return r.rows[0].r;
+  };
+  const oturum = async k => (kisiler[k.slice(7)] ? { id: kisiler[k.slice(7)] } : null);
+  let zar = 0;
+  const edge = satrancSunucusu({ oturum, rpc }, { rastgele: () => zar });
+  const istek = (kim, govde) => edge(new Request('https://edge.test/hn-satranc', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + kim }, body: JSON.stringify(govde),
+  }));
+  const yap = async (kim, govde) => {
+    const r = await istek(kim, govde);
+    assert.equal(r.status, 200, JSON.stringify(govde));
+    return r.json();
+  };
+  // Doğrudan okuma ve saati geri alma: yönetici olarak.
+  const yonetici = async (sql, p) => {
+    await db.exec('reset role');
+    const r = await db.query(sql, p);
+    await db.exec('set role service_role');
+    return r.rows;
+  };
+  const eskit = (id, ms) => yonetici(`update public.hn_satranc_oyun set olusturma = olusturma - $2 * interval '1 ms',
+    son_hamle_at = son_hamle_at - $2 * interval '1 ms' where id = $1`, [id, ms]);
+  const satir = async id => (await yonetici('select * from public.hn_satranc_oyun where id = $1', [id]))[0];
+  const hamleler = id => yonetici('select no, uci, fen from public.hn_satranc_hamle where oyun = $1 order by no', [id]);
+  const ratingler = async id => (await yonetici('select count(*)::int n from public.hn_rating_gecmis where oyun = $1', [id]))[0].n;
+  const sayacSil = () => yonetici('delete from private.attempts');
+  // ali beyaz kurar, veli katılır.
+  const kur = async (sure = '5+3') => {
+    await sayacSil();
+    const a = await yap('ali', { is: 'ac', sure, renk: 'w' });
+    assert.equal(a.ok, true);
+    const k = await yap('veli', { is: 'katil', oyun: a.oyun.id });
+    assert.equal(k.ok, true);
+    return a.oyun.id;
+  };
+  const oyna = async (id, liste, bas = 0) => {
+    let son;
+    for (let i = 0; i < liste.length; i++) {
+      const no = bas + i + 1;
+      if (!(i % 100)) await sayacSil();
+      son = await yap(no % 2 ? 'ali' : 'veli', { is: 'hamle', oyun: id, no, uci: liste[i] });
+      assert.equal(son.ok, true, `${no}. ${liste[i]} ${son.error}`);
+    }
+    return son;
+  };
+  return { db, kisiler, durum, edge, istek, yap, yonetici, eskit, satir, hamleler, ratingler, sayacSil, kur, oyna };
+}
+
+// Morphy, Opera oyunu: rok, alışlar ve mat.
+const OPERA = ('e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 '
+  + 'c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8').split(' ');
+
+// Belirli tohumla rastgele oyun; kosul sağlanınca hamle listesini döner.
+function uret(secim, kosul, sinir = 1200) {
+  for (let tohum = 1; tohum < 200; tohum++) {
+    const k = new Konum(), liste = [], gorulen = new Set([k.fen().split(' ')[0]]);
+    let s = tohum;
+    while (liste.length < sinir) {
+      const adaylar = k.hamleler().filter(m => secim(k, m, gorulen));
+      if (!adaylar.length) break;
+      s = (Math.imul(s, 48271) >>> 0) % 2147483647 || 1;
+      const m = adaylar[s % adaylar.length];
+      liste.push(uci(m));
+      k.yap(m);
+      gorulen.add(k.fen().split(' ')[0]);
+      const sonuc = k.sonuc();
+      if (sonuc) { if (kosul(sonuc)) return liste; break; }
+    }
+  }
+  throw new Error('uygun oyun bulunamadı');
+}
+
+test('hn-satranc · süreler istemcinin listesiyle aynı', async () => {
+  const kaynak = await readFile(new URL('../../oyunlar/chessnerd/assets/js/rakipler.js', import.meta.url), 'utf8');
+  const [, liste] = /SURELER = (\[[^\]]*\])/.exec(kaynak);
+  assert.deepEqual(SURELER, JSON.parse(liste.replaceAll("'", '"')).filter(Boolean));
+});
+
+test('hn-satranc · oturum, istek biçimi, misafir ve doğrudan RPC yasağı', async t => {
+  const z = await sunucuZemini(t);
+  const url = 'https://edge.test/hn-satranc';
+  assert.equal((await z.edge(new Request(url, { method: 'OPTIONS' }))).status, 204);
+  assert.equal((await z.edge(new Request(url))).status, 405);
+  assert.equal((await z.edge(new Request(url, { method: 'POST' }))).status, 401);
+  assert.equal((await z.istek('yabanci', { is: 'ac', sure: '5+3', renk: 'w' })).status, 401);
+  const headers = { Authorization: 'Bearer ali' };
+  assert.equal((await z.edge(new Request(url, { method: 'POST', headers, body: 'x'.repeat(1025) }))).status, 413);
+  assert.equal((await z.edge(new Request(url, { method: 'POST', headers, body: '{' }))).status, 400);
+  const oyun = randomUUID();
+  for (const govde of [null, {}, { is: 'ac', sure: '', renk: 'w' }, { is: 'ac', sure: '0+0', renk: 'w' },
+    { is: 'ac', sure: '5+3', renk: 'x' }, { is: 'katil', oyun: '1' }, { is: 'bitir', oyun },
+    { is: 'hamle', oyun, no: 0, uci: 'e2e4' }, { is: 'hamle', oyun, no: 1, uci: 'e4' }, { is: 'teklif', oyun, v: 1 }]) {
+    assert.equal((await z.istek('ali', govde)).status, 400, JSON.stringify(govde));
+  }
+  assert.deepEqual(await z.yap('konuk', { is: 'ac', sure: '5+3', renk: 'w' }), { ok: false, error: 'err_uye' });
+  assert.deepEqual(await z.yap('ali', { is: 'sure', oyun }), { ok: false, error: 'err_oyun' });
+
+  for (const rol of ['anon', 'authenticated']) {
+    await z.db.exec('set role ' + rol);
+    for (const sql of [`select public.hn_satranc_oku('${oyun}','${oyun}')`, `select public.hn_satranc_ac('${oyun}','5+3','w')`,
+      `select public.hn_satranc_yaz('${oyun}',0,'{}')`, `select public.hn_satranc_bekleyen('${oyun}')`]) {
+      await assert.rejects(z.db.query(sql), { code: '42501' });
+    }
+  }
+  await z.db.exec('set role service_role');
+
+  for (let i = 0; i < 10; i++) assert.equal((await z.yap('ayse', { is: 'ac', sure: '1+0', renk: 'r' })).ok, true);
+  assert.deepEqual(await z.yap('ayse', { is: 'ac', sure: '1+0', renk: 'r' }), { ok: false, error: 'err_rate_limit' });
+});
+
+test('hn-satranc · tam bir puanlı oyun: açma, katılma, 33 hamle, mat ve rating', async t => {
+  const z = await sunucuZemini(t);
+  const acilan = await z.yap('ali', { is: 'ac', sure: '5+3', renk: 'r' }); // zar 0: siyah
+  assert.equal(acilan.oyun.sen, 'b');
+  assert.equal(acilan.oyun.durum, 'bekliyor');
+  const a = await z.yap('ali', { is: 'ac', sure: '5+3', renk: 'w' });
+  const { id } = a.oyun;
+  assert.equal(a.oyun.tur, 'blitz');
+  assert.equal(a.oyun.puanli, true);
+  assert.equal(a.oyun.sen, 'w');
+  assert.deepEqual(await z.yap('ali', { is: 'hamle', oyun: id, no: 1, uci: 'e2e4' }).then(r => r.error), 'err_bekliyor');
+  const k = await z.yap('veli', { is: 'katil', oyun: id });
+  assert.deepEqual([k.ok, k.oyun.sen, k.oyun.durum, k.oyun.beyaz_ad, k.oyun.siyah_ad], [true, 'b', 'suruyor', 'ali', 'veli']);
+  assert.deepEqual([k.oyun.beyaz_ms, k.oyun.siyah_ms], [300000, 300000]);
+  assert.equal((await z.yap('veli', { is: 'katil', oyun: id })).tekrar, true);
+  assert.equal((await z.yap('ali', { is: 'katil', oyun: id })).tekrar, true);
+  assert.deepEqual(await z.yap('ayse', { is: 'katil', oyun: id }), { ok: false, error: 'err_dolu' });
+
+  const son = await z.oyna(id, OPERA);
+  assert.deepEqual([son.oyun.durum, son.oyun.neden, son.oyun.kazanan], ['bitti', 'mat', 'w']);
+  assert.ok(son.rating.beyaz.puan > 1500 && son.rating.siyah.puan < 1500);
+  assert.equal(await z.ratingler(id), 2);
+  const kayit = await z.satir(id);
+  assert.equal(kayit.hamle_sayisi, 33);
+  assert.ok(kayit.rating_at && kayit.bitis);
+  const liste = await z.hamleler(id);
+  assert.deepEqual(liste.map(h => h.uci), OPERA);
+  assert.equal(liste.at(-1).fen, kayit.fen);
+  // Saat: ilk iki yarım hamlede işlemez ve artış yoktur, sonrasında 3 sn eklenir.
+  assert.ok(Number(kayit.beyaz_ms) > 300000 && Number(kayit.beyaz_ms) <= 300000 + 16 * 3000);
+
+  // Rakip güncel durumu ister; biten oyunda ikinci kez rating işlenmez.
+  const gor = await z.yap('veli', { is: 'sure', oyun: id });
+  assert.deepEqual(gor.oyun.hamleler, OPERA);
+  assert.equal(gor.rating, undefined);
+  assert.equal((await z.yap('veli', { is: 'hamle', oyun: id, no: 34, uci: 'e8d8' })).error, 'err_bitti');
+  assert.equal((await z.yap('veli', { is: 'terk', oyun: id })).error, 'err_bitti');
+  assert.equal(await z.ratingler(id), 2);
+});
+
+test('hn-satranc · kuralsız, sıra dışı, başkasının oyunu ve iki kez gelen hamle', async t => {
+  const z = await sunucuZemini(t);
+  const id = await z.kur();
+  const hamle = (kim, no, u) => z.yap(kim, { is: 'hamle', oyun: id, no, uci: u });
+  for (const u of ['e2e5', 'e1e2', 'e7e5', 'd1h5', 'a3a4']) assert.equal((await hamle('ali', 1, u)).error, 'err_kural', u);
+  assert.equal((await hamle('veli', 1, 'e2e4')).error, 'err_sira');
+  assert.equal((await hamle('veli', 2, 'e7e5')).error, 'err_sira');
+  assert.equal((await hamle('ali', 3, 'e2e4')).error, 'err_sira');
+  for (const govde of [{ is: 'hamle', no: 1, uci: 'e2e4' }, { is: 'terk' }, { is: 'sure' }, { is: 'teklif', v: 'kabul' }]) {
+    assert.deepEqual(await z.yap('ayse', { ...govde, oyun: id }), { ok: false, error: 'err_oyun' });
+  }
+  assert.equal((await z.satir(id)).surum, 1); // yalnız katılım yazıldı
+
+  assert.equal((await hamle('ali', 1, 'e2e4')).ok, true);
+  const tekrar = await hamle('ali', 1, 'e2e4');
+  assert.deepEqual([tekrar.ok, tekrar.tekrar], [true, true]);
+  assert.equal((await hamle('ali', 1, 'd2d4')).error, 'err_sira');
+  assert.equal((await hamle('veli', 1, 'e2e4')).error, 'err_sira'); // rakibin hamlesi onun tekrarı sayılmaz
+  assert.equal((await z.hamleler(id)).length, 1);
+
+  // Aynı anda iki kez: biri yazar, öteki tekrar sayılır.
+  await hamle('veli', 2, 'e7e5');
+  const ikisi = await Promise.all([hamle('ali', 3, 'g1f3'), hamle('ali', 3, 'g1f3')]);
+  assert.deepEqual(ikisi.map(r => r.ok), [true, true]);
+  assert.equal(ikisi.filter(r => r.tekrar).length, 1);
+  assert.deepEqual((await z.hamleler(id)).map(h => h.uci), ['e2e4', 'e7e5', 'g1f3']);
+
+  // Aynı anda iki farklı hamle: yalnız biri.
+  const farkli = await Promise.all([hamle('veli', 4, 'b8c6'), hamle('veli', 4, 'g8f6')]);
+  assert.equal(farkli.filter(r => r.ok).length, 1);
+  assert.equal((await z.hamleler(id)).length, 4);
+
+  // Boş koltuğa aynı anda iki kişi: biri oturur.
+  await z.sayacSil();
+  const bos = (await z.yap('ali', { is: 'ac', sure: '5+0', renk: 'b' })).oyun.id;
+  const gelen = await Promise.all(['veli', 'ayse'].map(k => z.yap(k, { is: 'katil', oyun: bos })));
+  assert.equal(gelen.filter(r => r.ok).length, 1);
+  assert.equal(gelen.find(r => !r.ok).error, 'err_dolu');
+});
+
+test('hn-satranc · süre aşımı: hamleyle, saat sorusuyla ve sonraki oyunda', async t => {
+  const z = await sunucuZemini(t);
+  // Sırası gelenin süresi bitmişse hamlesi kabul edilmez.
+  let id = await z.kur('1+0');
+  await z.oyna(id, ['e2e4', 'e7e5']);
+  await z.eskit(id, 20_000);
+  let r = await z.yap('veli', { is: 'sure', oyun: id });
+  assert.equal(r.oyun.durum, 'suruyor');
+  assert.ok(r.oyun.beyaz_ms <= 40_000 && r.oyun.beyaz_ms > 30_000);
+  assert.equal(r.oyun.siyah_ms, 60_000);
+  await z.eskit(id, 41_000);
+  r = await z.yap('ali', { is: 'hamle', oyun: id, no: 3, uci: 'g1f3' });
+  assert.deepEqual([r.ok, r.error, r.oyun.neden, r.oyun.kazanan, r.oyun.beyaz_ms], [false, 'err_bitti', 'sure', 'b', 0]);
+  assert.equal((await z.hamleler(id)).length, 2);
+  assert.equal(await z.ratingler(id), 2);
+
+  // Harcanan süre düşer; rakip süre bitti der.
+  id = await z.kur('3+2');
+  await z.oyna(id, ['e2e4', 'e7e5']);
+  await z.eskit(id, 50_000);
+  await z.oyna(id, ['g1f3'], 2);
+  const beyaz = Number((await z.satir(id)).beyaz_ms);
+  assert.ok(beyaz <= 132_000 && beyaz > 122_000, String(beyaz));
+  await z.eskit(id, 181_000);
+  r = await z.yap('ali', { is: 'sure', oyun: id });
+  assert.deepEqual([r.ok, r.oyun.neden, r.oyun.kazanan, r.oyun.siyah_ms], [true, 'sure', 'w', 0]);
+  assert.ok(r.rating);
+
+  // İki taraf da sayfayı kapatırsa oyun, üyenin sonraki oyununda kapanır.
+  id = await z.kur('1+0');
+  await z.oyna(id, ['e2e4', 'e7e5']);
+  await z.eskit(id, 61_000);
+  await z.sayacSil();
+  await z.yap('veli', { is: 'ac', sure: '1+0', renk: 'w' });
+  const kayit = await z.satir(id);
+  assert.deepEqual([kayit.durum, kayit.neden, kayit.kazanan], ['bitti', 'sure', 'b']);
+  assert.equal(await z.ratingler(id), 2);
+
+  // Mat edecek taşı olmayana süre galibiyeti yazılmaz.
+  const temel = { durum: 'suruyor', hamle_sayisi: 40, beyaz_ms: 1000, siyah_ms: 1000, son_hamle_at: 0 };
+  const son = zaman({ ...temel, fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 21' }, 1000);
+  assert.deepEqual([son.neden, son.kazanan], ['sure', null]);
+  assert.equal(zaman({ ...temel, fen: '4k3/4p3/8/8/8/8/8/4K3 w - - 0 21' }, 1000).kazanan, 'b');
+  assert.equal(zaman({ ...temel, fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 21' }, 999), null);
+});
+
+test('hn-satranc · ilk hamleden önce ayrılma oyunu iptal eder, rating değişmez', async t => {
+  const z = await sunucuZemini(t);
+  const iptalMi = async id => {
+    const k = await z.satir(id);
+    assert.deepEqual([k.durum, k.neden, k.kazanan], ['iptal', null, null]);
+    assert.equal(await z.ratingler(id), 0);
+  };
+  // Kimse katılmadan kuran çıkar.
+  let id = (await z.yap('ali', { is: 'ac', sure: '5+3', renk: 'w' })).oyun.id;
+  assert.equal((await z.yap('ali', { is: 'terk', oyun: id })).ok, true);
+  await iptalMi(id);
+  assert.deepEqual(await z.yap('veli', { is: 'katil', oyun: id }), { ok: false, error: 'err_sure' });
+
+  // Hiç hamle yokken ve yalnız beyaz oynamışken terk.
+  for (const [hamleler, kim] of [[[], 'veli'], [[], 'ali'], [['e2e4'], 'ali'], [['e2e4'], 'veli']]) {
+    id = await z.kur();
+    await z.oyna(id, hamleler);
+    const r = await z.yap(kim, { is: 'terk', oyun: id });
+    assert.deepEqual([r.ok, r.oyun.durum], [true, 'iptal']);
+    assert.equal((await z.yap(kim, { is: 'terk', oyun: id })).tekrar, true);
+    await iptalMi(id);
+  }
+
+  // İlk hamlesini yapmadan kaybolan: süre dolunca iptal (saat bu sırada işlemez).
+  id = await z.kur('1+0');
+  await z.eskit(id, ILK_HAMLE_MS - 5000);
+  assert.equal((await z.yap('veli', { is: 'sure', oyun: id })).oyun.durum, 'suruyor');
+  await z.eskit(id, 6000);
+  assert.equal((await z.yap('ali', { is: 'hamle', oyun: id, no: 1, uci: 'e2e4' })).error, 'err_bitti');
+  await iptalMi(id);
+  id = await z.kur();
+  await z.oyna(id, ['e2e4']);
+  await z.eskit(id, ILK_HAMLE_MS);
+  assert.equal((await z.yap('ali', { is: 'sure', oyun: id })).oyun.durum, 'iptal');
+  await iptalMi(id);
+
+  // Katılım süresi.
+  await z.sayacSil();
+  id = (await z.yap('ali', { is: 'ac', sure: '5+3', renk: 'w' })).oyun.id;
+  await z.eskit(id, KATILIM_MS);
+  assert.equal((await z.yap('veli', { is: 'katil', oyun: id })).error, 'err_sure');
+  await iptalMi(id);
+});
+
+test('hn-satranc · terk, beraberlik teklifi ve yarım kalan rating', async t => {
+  const z = await sunucuZemini(t);
+  let id = await z.kur();
+  const teklif = (kim, v) => z.yap(kim, { is: 'teklif', oyun: id, v });
+  assert.equal((await teklif('ali', 'teklif')).error, 'err_teklif'); // ilk hamlelerden önce
+  await z.oyna(id, ['e2e4', 'e7e5']);
+  assert.equal((await teklif('veli', 'kabul')).error, 'err_teklif');
+  assert.equal((await teklif('ali', 'teklif')).oyun.teklif, 'w');
+  assert.equal((await teklif('ali', 'teklif')).tekrar, true);
+  assert.equal((await teklif('ali', 'kabul')).error, 'err_teklif'); // kendi teklifi
+  assert.equal((await teklif('veli', 'ret')).oyun.teklif, null);
+  await teklif('veli', 'teklif');
+  assert.equal((await z.oyna(id, ['g1f3'], 2)).oyun.teklif, null); // hamle teklifi düşürür
+  assert.equal((await teklif('ali', 'kabul')).error, 'err_teklif');
+  await teklif('veli', 'teklif');
+  let r = await teklif('ali', 'kabul');
+  assert.deepEqual([r.oyun.durum, r.oyun.neden, r.oyun.kazanan], ['bitti', 'anlasma', null]);
+  assert.equal((await teklif('ali', 'kabul')).tekrar, true);
+  assert.equal(await z.ratingler(id), 2);
+
+  // Terk: rating çağrısı başarısız olsa da oyun biter, sonraki istekte işlenir.
+  id = await z.kur();
+  await z.oyna(id, ['e2e4', 'e7e5']);
+  z.durum.bozuk.add('hn_satranc_rating');
+  r = await z.yap('veli', { is: 'terk', oyun: id });
+  assert.deepEqual([r.ok, r.oyun.neden, r.oyun.kazanan, r.rating], [true, 'terk', 'w', undefined]);
+  assert.equal(await z.ratingler(id), 0);
+  z.durum.bozuk.clear();
+  const sonraki = await z.kur();
+  assert.equal(await z.ratingler(id), 2);
+  assert.equal((await z.yap('veli', { is: 'terk', oyun: id })).tekrar, true);
+  assert.equal((await z.satir(sonraki)).durum, 'suruyor');
+
+  // Yazma yanıt vermezse 503, hiçbir şey yarım kalmaz.
+  z.durum.bozuk.add('hn_satranc_yaz');
+  assert.equal((await z.istek('ali', { is: 'hamle', oyun: sonraki, no: 1, uci: 'e2e4' })).status, 503);
+  assert.equal((await z.hamleler(sonraki)).length, 0);
+});
+
+test('hn-satranc · pat, üç tekrar, 50 hamle, yetersiz taş ve terfiyi sunucu bulur', async t => {
+  const z = await sunucuZemini(t);
+  async function bitir(liste) {
+    const id = await z.kur('30+0');
+    const r = await z.oyna(id, liste);
+    assert.equal(await z.ratingler(id), 2);
+    return r.oyun;
+  }
+  const sonucu = o => [o.durum, o.neden, o.kazanan];
+  const k = new Konum();
+  const pat = 'e3 a5 Qh5 Ra6 Qxa5 h5 h4 Rah6 Qxc7 f6 Qxd7+ Kf7 Qxb7 Qd3 Qxb8 Qh7 Qxc8 Kg6 Qe6'.split(' ').map(s => {
+    const m = k.sanOku(s);
+    assert.ok(m, s);
+    k.yap(m);
+    return uci(m);
+  });
+  assert.deepEqual(sonucu(await bitir(pat)), ['bitti', 'pat', null]);
+
+  const don = 'g1f3 g8f6 f3g1 f6g8'.split(' ');
+  assert.deepEqual(sonucu(await bitir([...don, ...don])), ['bitti', 'tekrar', null]);
+
+  // Piyon sürmeden ve taş almadan 100 yarım hamle; hiçbir konum yinelenmez.
+  const elli = uret((konum, m, gorulen) => {
+    if (alinan(m) || (konum.t[nereden(m)] & 7) === P) return false;
+    konum.yap(m);
+    const yeni = !gorulen.has(konum.fen().split(' ')[0]) && !konum.sahta();
+    konum.geri();
+    return yeni;
+  }, s => s.tur === 'elli');
+  assert.equal(elli.length, 100);
+  assert.deepEqual(sonucu(await bitir(elli)), ['bitti', 'elli', null]);
+
+  // Fırsat buldukça taş alan rastgele oyun, yalnız şahlar ve hafif taş kalana dek.
+  const yetersiz = uret((konum, m) => !!alinan(m) || !konum.hamleler().some(x => alinan(x)), s => s.tur === 'yetersiz');
+  assert.deepEqual(sonucu(await bitir(yetersiz)), ['bitti', 'yetersiz', null]);
+
+  // Terfi: harfsiz gelen hamle vezir olur ve yeniden gönderilebilir.
+  const id = await z.kur('10+0');
+  await z.oyna(id, 'h2h4 g7g5 h4g5 g8f6 g5g6 f8g7 g6h7 h8f8'.split(' '));
+  await z.oyna(id, ['h7h8'], 8);
+  assert.equal((await z.hamleler(id)).at(-1).uci, 'h7h8q');
+  assert.equal((await z.yap('ali', { is: 'hamle', oyun: id, no: 9, uci: 'h7h8' })).tekrar, true);
 });
