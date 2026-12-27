@@ -1,7 +1,7 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=8';
-import { D } from './kayit.js?v=8';
-import { seker } from './sekerler.js?v=8';
+import { T } from './dil.js?v=9';
+import { D } from './kayit.js?v=9';
+import { seker } from './sekerler.js?v=9';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -54,5 +54,5 @@ export function damla(renk, tohum = 1, sinif = '') {
 
 /** Oyunun arkasındaki kat resmi: bir kez çizilir, hafif bulanık ve hareketsiz (şekerler öne çıksın, telefon yorulmasın) */
 export function arkaCiz(el, kat) {
-  const i = new Image(); i.onload = () => { const ciz = () => { if (!el.isConnected) return removeEventListener('resize', ciz); const o = Math.min(1.5, devicePixelRatio || 1), W = Math.round(innerWidth * o), H = Math.round(innerHeight * o), c = document.createElement('canvas'), k = Math.max(W / 1200, H / 1000) * 1.03; c.width = W; c.height = H; const x = c.getContext('2d'); x.filter = `blur(${(2.2 * o).toFixed(1)}px)`; x.drawImage(i, (W - 1200 * k) / 2, (H - 1000 * k) / 2, 1200 * k, 1000 * k); el.replaceChildren(c); }; ciz(); addEventListener('resize', ciz); }; i.src = `assets/img/kat/${kat}.svg?v=8`;
+  const i = new Image(); i.onload = () => { const ciz = () => { if (!el.isConnected) return removeEventListener('resize', ciz); const o = Math.min(1.5, devicePixelRatio || 1), W = Math.round(innerWidth * o), H = Math.round(innerHeight * o), c = document.createElement('canvas'), k = Math.max(W / 1200, H / 1000) * 1.03; c.width = W; c.height = H; const x = c.getContext('2d'); x.filter = `blur(${(2.2 * o).toFixed(1)}px)`; x.drawImage(i, (W - 1200 * k) / 2, (H - 1000 * k) / 2, 1200 * k, 1000 * k); el.replaceChildren(c); }; ciz(); addEventListener('resize', ciz); }; i.src = `assets/img/kat/${kat}.svg?v=9`;
 }

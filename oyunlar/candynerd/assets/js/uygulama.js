@@ -1,18 +1,18 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=8';
-import { T, dil } from './dil.js?v=8';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=8';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
-import { sembolSvg, seker } from './sekerler.js?v=8';
-import { cal } from './ses.js?v=8';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=9';
+import { T, dil } from './dil.js?v=9';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=9';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=11';
+import { sembolSvg, seker } from './sekerler.js?v=9';
+import { cal } from './ses.js?v=9';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=8'), harita: () => import('./sayfa-harita.js?v=8'), oyna: () => import('./sayfa-oyun.js?v=8'), gunluk: () => import('./sayfa-oyun.js?v=8'), telas: () => import('./sayfa-oyun.js?v=8'), defter: () => import('./sayfa-defter.js?v=8') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=9'), harita: () => import('./sayfa-harita.js?v=9'), oyna: () => import('./sayfa-oyun.js?v=9'), gunluk: () => import('./sayfa-oyun.js?v=9'), telas: () => import('./sayfa-oyun.js?v=9'), defter: () => import('./sayfa-defter.js?v=9') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
 export const eko = ekosistem({
-  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
+  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
   sonuc: () => { const g = D.gun[bugun()]; return g ? { p: g.p } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF().slice(1),
 });
 
@@ -22,13 +22,13 @@ export function ayarlar() {
   const p = pencere(`<h2>${T('Ayarlar', 'Settings')}</h2><label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="20" value="${esc(D.ad)}" placeholder="${T('Şekerci', 'Confectioner')}" autocomplete="nickname"></label>
     <div class="ayar-l">${ANAHTAR.map(([k, s, tr, en]) => `<div class="ayar-s">${s[0] === '<' ? s : simge(s, 20)}<span id="a-${k}">${T(tr, en)}</span><button type="button" class="anahtar" role="switch" data-a="${k}" aria-checked="${!!D.ayar[k]}" aria-labelledby="a-${k}"></button></div>`).join('')}
     <div class="ayar-s">${simge('globe', 20)}<span id="a-dil">${T('Dil', 'Language')}</span><div class="dil-sec" role="group" aria-labelledby="a-dil"><button type="button" data-dil="tr" aria-pressed="${dil() === 'tr'}">Türkçe</button><button type="button" data-dil="en" aria-pressed="${dil() === 'en'}">English</button></div></div></div>
-    <button type="button" class="dug ince" id="aySil">${simge('trash', 16)}${T('Bu tarayıcıdaki ilerlememi sil', 'Erase my progress in this browser')}</button>`, { sinif: 'ayar', ad: T('Ayarlar', 'Settings') });
+    <button type="button" class="dug ince" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button>`, { sinif: 'ayar', ad: T('Ayarlar', 'Settings') });
   p.d.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 20); sakla(); } });
   p.d.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') { cal('yeni'); document.dispatchEvent(new Event('candy:ses')); } if (k === 'sakin') { kok.classList.toggle('sakin', D.ayar.sakin); if (WN.oyun?.s) WN.oyun.s.sakin = azHareket(); } eko.ayar(k); }
     else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); dilSec(b.dataset.dil); }
-    else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Bölümlerin, yıldızların, aletlerin ve çıkartmaların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your levels, stars, helpers and stickers are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.'), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); }
+    else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Bölümlerin, yıldızların, aletlerin ve çıkartmaların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your levels, stars, helpers and stickers are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); }
   });
 }
 

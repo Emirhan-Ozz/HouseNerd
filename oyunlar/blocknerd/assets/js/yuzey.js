@@ -1,5 +1,5 @@
 // Zemin boyası: 14 dünyanın her biri tuvale çizilir, uçları birleşir. Ölçüler 40 birimlik karoya göredir.
-import { rastgele } from './motor.js?v=5';
+import { rastgele } from './motor.js?v=6';
 export const GB = 40; const PI = Math.PI;
 class Boya {
   constructor(w, h, en, boy, ox, tohum, sar) { this.c = document.createElement('canvas'); this.c.width = w; this.c.height = h; this.k = this.c.getContext('2d', { willReadFrequently: true }); this.k.scale(w / en, h / boy); this.k.translate(ox, 0); this.E = en; this.B = boy; this.ox = ox; this.r = rastgele(tohum * 7919); this.sarX = sar; this.k.lineCap = this.k.lineJoin = 'round'; }

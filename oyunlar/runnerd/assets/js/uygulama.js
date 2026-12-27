@@ -1,10 +1,10 @@
 // RunNerd'in iskeleti: üst çubuk, ayarlar, sayfalar arası geçiş. Sayfalar sayfa-*.js dosyalarındadır; arkadaki 3B sokak hep aynıdır.
-import { D, sakla, hepsiniSil } from './kayit.js?v=7'; import { T, dil } from './dil.js?v=7'; import { $, $$, esc, simge, simit, pencere, sor, azHareket } from './parca.js?v=7'; import { ses } from './ses.js?v=7'; import { S } from './sahnem.js?v=7'; import { gunTemizle } from './sonuc.js?v=7'; import { bugun } from './kayit.js?v=7'; import { bildir, kopyala } from './parca.js?v=7';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=10';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla } from './kayit.js?v=8'; import { T, dil } from './dil.js?v=8'; import { $, $$, esc, simge, simit, pencere, sor, azHareket } from './parca.js?v=8'; import { ses } from './ses.js?v=8'; import { S } from './sahnem.js?v=8'; import { gunTemizle } from './sonuc.js?v=8'; import { bugun } from './kayit.js?v=8'; import { bildir, kopyala } from './parca.js?v=8';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=11';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=7'), kos: () => import('./sayfa-kos.js?v=7'), yaris: () => import('./sayfa-kos.js?v=7'), gunluk: () => import('./sayfa-gunluk.js?v=7'), meydan: () => import('./sayfa-meydan.js?v=7'), gorev: () => import('./sayfa-gorev.js?v=7'), dolap: () => import('./sayfa-dolap.js?v=7'), defter: () => import('./sayfa-defter.js?v=7') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=8'), kos: () => import('./sayfa-kos.js?v=8'), yaris: () => import('./sayfa-kos.js?v=8'), gunluk: () => import('./sayfa-gunluk.js?v=8'), meydan: () => import('./sayfa-meydan.js?v=8'), gorev: () => import('./sayfa-gorev.js?v=8'), dolap: () => import('./sayfa-dolap.js?v=8'), defter: () => import('./sayfa-defter.js?v=8') };
 /** Arkadaşlar ortak pakettendir; günün en iyi koşusu listelerinde görünür */
-export const eko = arkadaslik({ oyun: 'runnerd', ad: 'RunNerd', D, sakla, T, pencere, sor, bildir, kopyala, sonuc: () => { const p = D.gun[bugun()]?.p; return p ? { p } : null; }, mesgul: () => !!kapat?.suruyor?.() });
+export const eko = arkadaslik({ oyun: 'runnerd', ad: 'RunNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, pencere, sor, bildir, kopyala, sonuc: () => { const p = D.gun[bugun()]?.p; return p ? { p } : null; }, mesgul: () => !!kapat?.suruyor?.() });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['muzik', 'muzik', 'Koşu müziği', 'Running music'], ['sakin', 'eye', 'Az hareket', 'Reduce motion']];
 export function ayarlar() {
   const p = pencere(`<h2>${T('Ayarlar', 'Settings')}</h2><label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="16" value="${esc(D.ad)}" placeholder="${T('Meydan okurken görünür', 'Shown when you challenge a friend')}" autocomplete="nickname"></label>
@@ -18,7 +18,7 @@ export function ayarlar() {
     if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') ses('simit', 4); if (k === 'sakin') { kok.classList.toggle('sakin', D.ayar.sakin); if (S) S.az = azHareket(); } }
     else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); D.dil = kok.lang = b.dataset.dil; sakla(); git(true); }
     else if (b.id === 'ayDers') { p.kapat(); D.ogrendi = false; sakla(); git2('kos'); }
-    else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Simitlerin, rekorların, çarpanın, kıyafetlerin ve çıkartmaların bu tarayıcıdan silinir. Geri alınamaz.', 'Your simit, records, multiplier, outfits and stickers are removed from this browser. This cannot be undone.'), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); }
+    else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Simitlerin, rekorların, çarpanın, kıyafetlerin ve çıkartmaların bu tarayıcıdan silinir. Geri alınamaz.', 'Your simit, records, multiplier, outfits and stickers are removed from this browser. This cannot be undone.') + silmeNotu(T), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); }
   });
 }
 /** Üst çubuk: solda marka, sağda cüzdan ve ayarlar */

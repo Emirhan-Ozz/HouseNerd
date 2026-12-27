@@ -1,16 +1,16 @@
 // Oyna: rakip seçme, Nerdy'ye karşı oyun ve aynı ekranda iki kişilik oyun.
-import { D, sakla, oyunBul } from './kayit.js?v=13';
-import { T, figur } from './dil.js?v=13';
-import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=13';
-import { Ekran, sonucYazi } from './ekran.js?v=13';
-import { Beyin, kazanma } from './beyin.js?v=13';
-import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=13';
-import { oyunBaslat } from './baslat.js?v=13';
-import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=13';
-import { miniTahta } from './tahta.js?v=13';
-import { cal } from './ses.js?v=13';
-import { basar } from './basarim.js?v=13';
-import { pgnKopyala } from './baglanti.js?v=13';
+import { D, sakla, oyunBul } from './kayit.js?v=14';
+import { T, figur } from './dil.js?v=14';
+import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=14';
+import { Ekran, sonucYazi } from './ekran.js?v=14';
+import { Beyin, kazanma } from './beyin.js?v=14';
+import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=14';
+import { oyunBaslat } from './baslat.js?v=14';
+import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=14';
+import { miniTahta } from './tahta.js?v=14';
+import { cal } from './ses.js?v=14';
+import { basar } from './basarim.js?v=14';
+import { pgnKopyala } from './baglanti.js?v=14';
 
 const h01 = r => (r === 'w' ? 0 : 1);
 

@@ -105,6 +105,9 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 27.12.2026: İlerleme üst sınırı her üye ve oyun için 512 KiB (JSONB'nin metin biçimi). RPC'lerde `p_sahip` oturumla karşılaştırılır. Sürüm 0 ilk yazmadır. Aynı sürümün yerelde değişmesi çevrimdışı ilerleme sayılır. Farklı sürümde farklı ilerleme varsa seçim sorulur.
+- 27.12.2026: Eski `<oyun>-1` misafire aittir. İlk üye bir kopyayla başlar. Her üyenin adı, ilerlemesi ve sürümü `:uye:<id>` ekli anahtarda durur. Hesaptaki seçilirse eski yerel ilerleme `:yedek:<zaman>` ekiyle korunur. Dil, takma ad ve cihaz ayarları ortak kalır. ChessNerd bulmacaları ve canlı oda kimlikleri hesaba gönderilmez. Üye ilerlemesini silme onayı, bağlantı geldiğinde hesaba da yansıyacak sıfırlamayı belirtir.
+
 - 27.12.2026: Ortak menü `hesap-menu.js` ile gelir. Pencere ilk tıklamada, `hesap.js` ilk tıklamada ya da kayıtlı oturum görülünce yüklenir. Misafir olarak devam edilirse Supabase kitaplığı inmez. Hesap adı arkadaşlara gösterilirken yerel takma ad korunur.
 
 - 27.12.2026: İşi önce Codex yapar; limite takılınca görevi Claude (Sonnet) devralır, bekçi yarım saatte bir Codex'i yeniden dener (`ekip.json` `isciler`). İlk karar "yalnızca Codex" idi, Deniz gece 02:50'de değiştirdi.

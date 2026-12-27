@@ -8,12 +8,12 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 ## Supabase
 
-(SQL dosyaları ve sırası görevler bittikçe buraya eklenir.)
+1. WordNerd projesinde `supabase/migrations/20261227040000_hn_kayit.sql` dosyasını çalıştır. Üyelerin kişisel ilerlemesini saklar. Uygulanana kadar oyunlar yerelde kaydeder.
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
 ## Canlıda denenecekler
 
-(Görevler bittikçe eklenir.)
+- İlerleme için iki tarayıcıda aynı hesapla gir. Birinde bağlantı yokken oyna, diğerinde ilerle. İlkini bağlayınca iki özetle seçim sorulmalı. Çıkışta eski misafir kaydı geri gelmeli.
 
 - Ortak oturum: WordNerd'de gir, aynı tarayıcıda bir oyun aç; iki sitede girili görünmeli, birinde çıkınca öbüründen de çıkmalı. Yayınlanmamış bir Edge Function çağrısının "fonksiyon yok" mu "sunucu yok" mu döndüğüne bak (CORS yüzünden ikincisi olabilir).

@@ -1,5 +1,5 @@
 // Gök kubbesi: renk geçişi, güneş ya da ay, bulut, yıldız, kutup ışığı. Aynı kubbeden ortam ışığı ve yansımalar da üretilir.
-import * as U from 'three'; import { ORTAK } from './malzeme.js?v=6';
+import * as U from 'three'; import { ORTAK } from './malzeme.js?v=7';
 export class Gok {
   constructor(sahne, r) {
     this.r = r; const u = this.u = { ust: { value: new U.Color() }, orta: { value: new U.Color() }, alt: { value: new U.Color() }, gunR: { value: new U.Color() }, gunY: { value: new U.Vector3(0, .3, -1) }, gunB: { value: .03 }, hale: { value: .5 }, bulut: { value: 0 }, bulR: { value: new U.Color('#ffffff') }, yildiz: { value: 0 }, kutup: { value: 0 }, kutR: { value: new U.Color('#3dffb0') }, kutR2: { value: new U.Color('#8f6bff') }, serit: { value: 0 }, ay: { value: 0 }, zaman: ORTAK.zaman };

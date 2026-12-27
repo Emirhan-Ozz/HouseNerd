@@ -44,7 +44,7 @@ function kitaplik() {
   if (globalThis.supabase?.createClient) return Promise.resolve();
   return new Promise((tamam, hata) => {
     const s = document.createElement('script');
-    s.src = new URL('./vendor/supabase.js?v=10', import.meta.url).href;
+    s.src = new URL('./vendor/supabase.js?v=11', import.meta.url).href;
     s.onload = () => tamam();
     s.onerror = () => { s.remove(); hata(new Error('supabase-js yüklenemedi')); };
     document.head.append(s);
@@ -111,7 +111,7 @@ async function profilOku() {
   if (kopuk) return;
   if (!session) { yaz('wn_me', null); return; }
   const { data, error } = await sb.from('profiles').select(ALANLAR).eq('id', session.user.id).maybeSingle();
-  if (!error && ham('wn_auth') !== null) yaz('wn_me', data); // ağ hatasında eldeki özet kalır
+  if (!error && oku('wn_auth')?.user?.id === session.user.id) yaz('wn_me', data); // hesap değişmişse eski yanıtı at
 }
 
 /** Profil özetini sunucudan tazeler; ulaşılamazsa eldeki kalır. */
@@ -184,8 +184,12 @@ export function cik() {
 // ---------------------------------------------------------------- sunucu çağrıları
 
 // Sunucu oturumu reddetti: iki sitede de düşmüş sayılır.
-async function oturumDustu() {
-  await siraya(async () => { await yerelCikis(); yaz('wn_keep', null); haber(); });
+async function oturumDustu(oturum) {
+  await siraya(async () => {
+    // Önceki hesabın gecikmiş RPC yanıtı yeni oturumu kapatmasın.
+    if (oturum && oturum.access_token !== oku('wn_auth')?.access_token) return;
+    await yerelCikis(); yaz('wn_keep', null); haber();
+  });
   return { hata: 'oturum' };
 }
 
@@ -216,12 +220,12 @@ export async function rpc(ad, args) {
     const sb = await istemci(), { session, kopuk } = await oturumAl(sb);
     if (kopuk) return { hata: 'sunucu' };
     const { data, error, status } = await sb.rpc(ad, args);
-    if (!error) return data?.error === 'err_session' ? (session ? oturumDustu() : { hata: 'oturum' }) : { veri: data };
+    if (!error) return data?.error === 'err_session' ? (session ? oturumDustu(session) : { hata: 'oturum' }) : { veri: data };
     if (status === 404 || error.code === 'PGRST202') return { hata: 'fonksiyon' };
     if (status === 429) return { hata: 'sinir' };
     if (!status || status >= 500) return { hata: 'sunucu' };
     if (!session && (status === 401 || status === 403 || error.code === '42501')) return { hata: 'oturum' };
-    if (status === 401) return oturumDustu();
+    if (status === 401) return oturumDustu(session);
     // Üyeyken 42501 bir yetki ayarıdır; oturumu kapatıp oyuncuyu iki siteden de atmaz.
     return { hata: status === 403 || error.code === '42501' ? 'yetki' : 'hata', kod: error.code };
   } catch { return { hata: 'sunucu' }; }

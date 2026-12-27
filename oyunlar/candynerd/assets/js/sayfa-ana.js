@@ -1,10 +1,10 @@
 // Vitrin: şeker yığını, oyna düğmesi, sonra aşağı doğru pastanın kesiti (her bölüm bir kat).
-import { D, toplamYildiz, bugun, gunSeri } from './kayit.js?v=8';
-import { T } from './dil.js?v=8';
-import { $, nerdy, sayi, damla } from './parca.js?v=8';
-import { seker } from './sekerler.js?v=8';
-import { KATLAR, katNo, katAd } from './katlar.js?v=8';
-import { yigin } from './yigin.js?v=8';
+import { D, toplamYildiz, bugun, gunSeri } from './kayit.js?v=9';
+import { T } from './dil.js?v=9';
+import { $, nerdy, sayi, damla } from './parca.js?v=9';
+import { seker } from './sekerler.js?v=9';
+import { KATLAR, katNo, katAd } from './katlar.js?v=9';
+import { yigin } from './yigin.js?v=9';
 
 const TARIF = [
   ['oklava-yat', ['Oklava', 'Rolling pin'], ['Dördü yan yana', 'Four in a line'], ['Bütün sırayı ezer geçer.', 'Flattens the whole line.'], 'horoz', ['1111']],
@@ -38,7 +38,7 @@ export default function (kok) {
   </section>
   <section class="kesit kakao">${damla('#c5ecb0', 11)}
     <div class="kesit-ic"><h2 class="buyuk">${T('Pastanın katları', 'The tiers of the cake')}</h2>
-      <div class="kat-serit">${KATLAR.map((k, i) => `<a href="#/harita/${i + 1}" class="kat-kart" style="--r:${k.r}"><img src="assets/img/kat/${i + 1}.svg?v=8" alt="" loading="lazy" width="300" height="250"><span><b>${katAd(i + 1)}</b><small>${T(...k.soz)}</small></span></a>`).join('')}</div></div>
+      <div class="kat-serit">${KATLAR.map((k, i) => `<a href="#/harita/${i + 1}" class="kat-kart" style="--r:${k.r}"><img src="assets/img/kat/${i + 1}.svg?v=9" alt="" loading="lazy" width="300" height="250"><span><b>${katAd(i + 1)}</b><small>${T(...k.soz)}</small></span></a>`).join('')}</div></div>
   </section>
   <footer class="tabak"><div class="tabak-ic"><a href="../../web/#candynerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><a href="../chessnerd/">ChessNerd</a><span>CandyNerd · Made by Emirhan Öz</span></div></footer>`;
    return yigin($('.vitrin', kok));

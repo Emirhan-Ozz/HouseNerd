@@ -1,16 +1,10 @@
-// Oyuncunun kaydı yalnızca bu tarayıcıda durur (localStorage, "fightnerd-1"). Öteki Nerd sitelerinin kayıtlarına dokunmaz.
-import { MASA, MASALAR } from './masa.js?v=6'; import { SILAH, SILAHLAR } from './silahlar.js?v=6'; import { KUTUK } from './dusmanlar.js?v=6';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=11';
+import { MASA, MASALAR } from './masa.js?v=7'; import { SILAH, SILAHLAR } from './silahlar.js?v=7'; import { KUTUK } from './dusmanlar.js?v=7';
 const ANAHTAR = 'fightnerd-1';
-const oku = a => { try { return JSON.parse(localStorage.getItem(a)); } catch { return null; } };
 /** masa: { can: 2 } · olen: { yazim: 14 } yenilen düşmanlar · dost: { word: 3 } konuklardan alınan güçler · skor: en iyi on koşu [{ n, p, s, k, w, t }] · gun: { '2026-12-25': { n, p, d } } · yarim: yarım kalan koşu */
 const ILK = () => ({ dil: '', silah: 'kalem', silahlar: { kalem: 1 }, ayrac: '', murekkep: 0, masa: {}, olen: {}, olum: {}, dost: {}, guc: {}, skor: [], gun: {}, rozet: {}, gordu: {}, yarim: null,
   ist: { kosu: 0, dalga: 0, enDalga: 0, enPuan: 0, olu: 0, patron: 0, sure: 0, murekkep: 0, kelime: 0, kritik: 0, kusursuz: 0, kapak: 0, atil: 0, gecis: 0, enVurus: 0, gunluk: 0, paylas: 0, alis: 0, seri: 0 }, ayar: { ses: true, muzik: true, titre: true, sarsinti: true, sayilar: true, yardim: false, sakin: false, kalite: 'oto' }, oto: null });
-const birlestir = (a, b) => { for (const k in b || {}) a[k] = a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && b[k] && typeof b[k] === 'object' ? birlestir(a[k], b[k]) : b[k]; return a; };
-export const D = birlestir(ILK(), oku(ANAHTAR));
-let s = 0; const yaz = () => { s = 0; try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch { /* kayıt kapalıysa oyun yine oynanır */ } };
-export const sakla = () => { if (!s) s = setTimeout(yaz, 120); };
-if (typeof addEventListener === 'function') addEventListener('pagehide', () => { if (s > 0) { clearTimeout(s); yaz(); } });
-export const hepsiniSil = () => { clearTimeout(s); s = -1; try { localStorage.removeItem(ANAHTAR); } catch { /* yok */ } };
+export const { D, sakla, hepsiniSil, silmeNotu, bulutBagla } = kayitKur(ANAHTAR, ILK);
 /** Günler Türkiye saatine göre değişir */
 export const bugun = (kay = 0) => new Date(Date.now() + 108e5 + kay * 864e5).toISOString().slice(0, 10);
 export const gunSeri = () => { let i = D.gun[bugun()]?.n ? 0 : -1, n = 0; while (D.gun[bugun(i)]?.n) { n++; i--; } return n; };

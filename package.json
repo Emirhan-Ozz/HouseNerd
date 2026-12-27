@@ -1,0 +1,12 @@
+{
+  "name": "housenerd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node kontrol.mjs",
+    "test:sql": "node supabase/test/calistir.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

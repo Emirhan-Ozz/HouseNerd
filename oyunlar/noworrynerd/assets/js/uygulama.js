@@ -1,15 +1,15 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, bugun, gunBitti } from './kayit.js?v=7';
-import { T, dil } from './dil.js?v=7';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=7';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
-import { ses } from './ses.js?v=7';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=8';
+import { T, dil } from './dil.js?v=8';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=8';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=11';
+import { ses } from './ses.js?v=8';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=7'), oyunlar: () => import('./sayfa-liste.js?v=7'), oyna: () => import('./sayfa-oyun.js?v=7'), yaris: () => import('./sayfa-oyun.js?v=7'), gunluk: () => import('./sayfa-gunluk.js?v=7'), defter: () => import('./sayfa-defter.js?v=7') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=8'), oyunlar: () => import('./sayfa-liste.js?v=8'), oyna: () => import('./sayfa-oyun.js?v=8'), yaris: () => import('./sayfa-oyun.js?v=8'), gunluk: () => import('./sayfa-gunluk.js?v=8'), defter: () => import('./sayfa-defter.js?v=8') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
-  oyun: 'noworrynerd', ad: 'NoWorryNerd', D, sakla, T, dil, kendi: { ad: ['Tatil adası', 'Holiday island'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
+  oyun: 'noworrynerd', ad: 'NoWorryNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Tatil adası', 'Holiday island'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
   sonuc: () => { const g = bugun(); if (!gunBitti(g)) return null; const l = Object.values(D.gun[g]).slice(0, 3); return { m: l.map(x => x.m || 0), p: l.reduce((a, x) => a + (x.p || 0), 0) }; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(),
 });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion'], ...eko.ayarlar];
@@ -17,9 +17,9 @@ export function ayarlar() {
   const p = pencere(`<h2>${T('Ayarlar', 'Settings')}</h2><label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="16" value="${esc(D.ad)}" placeholder="${T('Tatilci', 'Holidaymaker')}" autocomplete="nickname"></label>
     <div class="ayar-l">${ANAHTAR.map(([k, s, tr, en]) => `<div class="ayar-s">${s[0] === '<' ? s : simge(s, 20)}<span id="a-${k}">${T(tr, en)}</span><button type="button" class="anahtar" role="switch" data-a="${k}" aria-checked="${!!D.ayar[k]}" aria-labelledby="a-${k}"></button></div>`).join('')}
     <div class="ayar-s">${simge('globe', 20)}<span id="a-dil">${T('Dil', 'Language')}</span><div class="dil-sec" role="group" aria-labelledby="a-dil"><button type="button" data-dil="tr" aria-pressed="${dil() === 'tr'}">Türkçe</button><button type="button" data-dil="en" aria-pressed="${dil() === 'en'}">English</button></div></div></div>
-    <button type="button" class="dug ince" id="aySil">${simge('trash', 16)}${T('Bu tarayıcıdaki ilerlememi sil', 'Erase my progress in this browser')}</button>`, { sinif: 'ayar', ad: T('Ayarlar', 'Settings') });
+    <button type="button" class="dug ince" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button>`, { sinif: 'ayar', ad: T('Ayarlar', 'Settings') });
   p.d.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 16); sakla(); } });
-  p.d.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') ses('dogru'); if (k === 'sakin') kok.classList.toggle('sakin', D.ayar.sakin); eko.ayar(k); } else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); dilSec(b.dataset.dil); } else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Madalyaların, rekorların, tariflerin ve çay ocağın bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your medals, records, recipes and tea house are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.'), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); } });
+  p.d.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !D.ayar[k]; b.setAttribute('aria-checked', D.ayar[k]); sakla(); if (k === 'ses') ses('dogru'); if (k === 'sakin') kok.classList.toggle('sakin', D.ayar.sakin); eko.ayar(k); } else if (b.dataset.dil && b.dataset.dil !== dil()) { p.kapat(); dilSec(b.dataset.dil); } else if (b.id === 'aySil' && await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Madalyaların, rekorların, tariflerin ve çay ocağın bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your medals, records, recipes and tea house are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'))) { hepsiniSil(); location.hash = '#/'; location.reload(); } });
 }
 const MENU = [['', 'Ada', 'Island'], ['oyunlar', 'Oyunlar', 'Games'], ['gunluk', 'Günün Üçlüsü', 'Daily Trio'], ['defter', 'Defter', 'Notebook']];
 function menu(s) { const b = $('.menu'); kok.classList.toggle('oyunda', s === 'oyna' || s === 'yaris'); if (!b.firstChild) { b.innerHTML = `<a class="atla" href="#main">${T('İçeriğe geç', 'Skip to content')}</a><div class="menu-ic"><a class="marka" href="#/" aria-label="NoWorryNerd">NoWorry<i>Nerd</i></a><nav></nav>${eko.arac()}<button type="button" class="yuv" id="ayarBtn" aria-label="${T('Ayarlar', 'Settings')}" title="${T('Ayarlar', 'Settings')}">${simge('gear', 22)}</button></div>`; } $('nav', b).setAttribute('aria-label', T('Menü', 'Menu')); $('nav', b).innerHTML = MENU.map(([m, tr, en]) => `<a href="#/${m}"${m === s ? ' aria-current="page"' : ''}>${T(tr, en)}</a>`).join(''); eko.tazele(); }

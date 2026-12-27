@@ -470,9 +470,10 @@ async function birimTestleri(oyunListesi, env) {
     });
     dosyalar.push(...adlar.filter(a => a.endsWith('.mjs') && !haric.test(a)).sort().map(a => join(dizin, a)));
   }
-  // İki hesap testi ayrı Chrome açar. Oyun testleri sürerken birbirlerini
+  if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
+  // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
   // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs')] : [];
+  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs')] : [];
   const hesapTestleri = async () => {
     for (const dosya of ortak) await testCalistir([dosya], env);
   };
@@ -499,6 +500,11 @@ let sunucu, chrome, cdp, profil, chromeCikis;
 try {
   const oyunListesi = secim ? [secim] : oyunlar;
   const siteler = await Promise.all(oyunListesi.map(async oyun => ({ oyun, yollar: await sayfalar(oyun) })));
+  // Three.js açılışlarını ilk birim testleriyle ve sondaki hesap ekranlarıyla
+  // çakıştırmamak için BallNerd ile BlockNerd'den sonra, sırayla çalıştır.
+  const agir = site => ['tennisnerd', 'fightnerd'].includes(site.oyun);
+  const oncelik = site => ['ballnerd', 'blocknerd'].includes(site.oyun) ? 0 : agir(site) ? 1 : 2;
+  siteler.sort((a, b) => oncelik(a) - oncelik(b));
   if (!secim) siteler.unshift({ oyun: null, yollar: [''] });
   const isler = siteler.flatMap(site => [true, false].map(telefon => ({ ...site, telefon })));
   const ekip = join(kok, '.ekip');
@@ -531,11 +537,16 @@ try {
   });
 
   const sayi = isler.reduce((toplam, is) => toplam + is.yollar.length, 0);
+  let agirCalisiyor = false;
   const calisan = async () => {
     while (isler.length && !sure.signal.aborted) {
-      const is = isler.shift();
+      const i = agirCalisiyor ? isler.findIndex(is => !agir(is)) : 0;
+      if (i < 0) return; // kalanları ağır sahneyi çalıştıran işçi alır
+      const [is] = isler.splice(i, 1);
+      if (agir(is)) agirCalisiyor = true;
       try { await tara(cdp, origin, is); }
       catch (e) { bildir(`${is.oyun || 'portal'} ${is.telefon ? 'telefon' : 'masaüstü'}`, hataMetni(e)); }
+      finally { if (agir(is)) agirCalisiyor = false; }
     }
   };
   await Promise.all([
