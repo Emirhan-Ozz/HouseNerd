@@ -31,8 +31,21 @@ async function zemin(db) {
       followee uuid references public.profiles on delete cascade,
       created_at timestamptz default now(), primary key(follower, followee));
     grant select on public.profiles, public.follows to anon, authenticated;
+    -- WordNerd'deki sayacın aynısı: hız sınırları gerçekten denensin.
+    create schema private;
+    create table private.attempts(kind text, key text, at timestamptz not null default now());
     create function public.take_attempt(kind text, key text, max_count integer, window_seconds integer)
-      returns boolean language sql set search_path = '' as $$ select true $$;
+      returns boolean language plpgsql security definer set search_path = '' as $$
+      begin
+        delete from private.attempts a where a.at < now() - interval '1 day';
+        if (select count(*) from private.attempts a
+            where a.kind = take_attempt.kind and a.key = take_attempt.key
+              and a.at > now() - make_interval(secs => window_seconds)) >= max_count then
+          return false;
+        end if;
+        insert into private.attempts (kind, key) values (take_attempt.kind, take_attempt.key);
+        return true;
+      end $$;
     revoke execute on function public.take_attempt(text,text,integer,integer) from public;
     grant execute on function public.take_attempt(text,text,integer,integer) to service_role;
     -- Supabase varsayılanları gibi geniş başla. Migration'ın geri aldığını da sına.
@@ -295,4 +308,162 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
   assert.deepEqual(await oku('hn_bilet'), []);
   assert.deepEqual(await oku('hn_mac', 'id'), [{ id: baskaMac }]);
   assert.deepEqual(await oku('hn_mac_taraf', 'sahip'), [{ sahip: ayse }]);
+});
+
+test('hn_basla ve hn_bitir · bilet, sınırlar, hız sınırı ve yetkiler', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+
+  const [ali, veli, misafir] = Array.from({ length: 3 }, randomUUID);
+  for (const [id, ad, rol] of [[ali, 'ali', 'user'], [veli, 'veli', 'admin'], [misafir, 'konuk', 'guest']]) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles (id, username, role) values ($1, $2, $3)', [id, ad, rol]);
+  }
+  await db.exec(`
+    insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, puan_hizi, ayrinti_sinir) values
+      ('fightnerd', 'test', 'puan', 'azalan', 1000, 5000, 'sinir', 10, 4096),
+      ('runnerd', 'test', 'puan', 'azalan', 1000, 5000, 'tekrar', null, 20000),
+      ('tennisnerd', 'test', 'galibiyet', 'azalan', 1, 0, 'iki_taraf', null, 4096);
+  `);
+  await uygula(db); // ikinci uygulama mod satırlarını bozmamalı
+
+  let kim = null;
+  async function gir(id) {
+    kim = id;
+    await db.exec(id ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id ?? '']);
+  }
+  // Sahip gözüyle (RLS'siz) iş yapar, sonra aynı kullanıcıya döner.
+  async function yonetici(sql, p) {
+    await db.exec('reset role');
+    const r = (await db.query(sql, p)).rows;
+    await gir(kim);
+    return r;
+  }
+  const sayacSil = () => yonetici('delete from private.attempts');
+  const tek = async (sql, p) => (await db.query(sql, p)).rows[0].r;
+  const basla = (oyun = 'fightnerd', mod = 'test', sahip = kim) =>
+    tek('select public.hn_basla($1, $2, $3) r', [oyun, mod, sahip]);
+  const bitir = (bilet, puan = 50, ayrinti = '{}') =>
+    tek('select public.hn_bitir($1, $2::numeric, $3::jsonb) r', [bilet, puan === null ? null : String(puan), ayrinti]);
+  const eskit = (bilet, aralik = '10 seconds') =>
+    yonetici('update public.hn_bilet set baslangic = baslangic - $2::interval where id = $1', [bilet, aralik]);
+  async function bilet(oyun) {
+    await sayacSil();
+    const b = await basla(oyun);
+    assert.equal(b.ok, true);
+    await eskit(b.bilet);
+    return b.bilet;
+  }
+  const ret = error => ({ ok: false, error });
+  const sonucSayisi = async () => (await yonetici('select count(*)::int n from public.hn_sonuc'))[0].n;
+  const yasak = p => assert.rejects(p, { code: '42501' });
+  const yok = randomUUID();
+
+  // Girişsiz, misafir ve başkası adına.
+  await gir(null);
+  await yasak(basla('fightnerd', 'test', ali));
+  await yasak(bitir(yok));
+  await gir(misafir);
+  await yasak(basla());
+  await yasak(bitir(yok));
+  await gir(veli);
+  await yasak(basla('fightnerd', 'test', ali));
+  await yasak(basla('fightnerd', 'test', null));
+  await yasak(db.query("select public.take_attempt('hn_basla', 'x', 1, 60)"));
+
+  // Bilet: tohumu sunucu üretir, 1v1 ve bilinmeyen mod bilet almaz.
+  await gir(ali);
+  const tohumlar = new Set();
+  for (let i = 0; i < 20; i++) {
+    const b = await basla();
+    assert.ok(Number.isInteger(b.tohum) && b.tohum >= 0 && b.tohum <= 4294967295);
+    tohumlar.add(b.tohum);
+  }
+  assert.equal(tohumlar.size, 20);
+  for (const [oyun, mod] of [['tennisnerd', 'test'], ['fightnerd', 'yok'], ['wordnerd', 'test'], [null, null]]) {
+    assert.deepEqual(await basla(oyun, mod), ret('err_bad_request'));
+  }
+
+  // Biletsiz ve başkasının bileti. Başkasının denemesi sahibinin biletini harcamaz.
+  assert.deepEqual(await bitir(null), ret('err_bilet'));
+  assert.deepEqual(await bitir(yok), ret('err_bilet'));
+  const alininki = await bilet('fightnerd');
+  await gir(veli);
+  assert.deepEqual(await bitir(alininki), ret('err_bilet'));
+  await gir(ali);
+  assert.equal(await sonucSayisi(), 0);
+
+  // Geçerli sonuç, süreyi sunucu ölçer; ikinci kullanım reddedilir.
+  const r = await bitir(alininki, '50.500', '{"sayfa":3,"silah":"kalem"}');
+  assert.equal(r.ok, true);
+  assert.equal(r.durum, 'onayli');
+  assert.ok(r.sure_ms >= 10000 && r.sure_ms < 60000);
+  assert.deepEqual(await bitir(alininki), ret('err_bilet'));
+  assert.deepEqual(
+    await yonetici('select sahip, oyun, mod, puan::text puan, sure_ms::int sure, ayrinti, durum, dogrulama from public.hn_sonuc'),
+    [{ sahip: ali, oyun: 'fightnerd', mod: 'test', puan: '50.5', sure: r.sure_ms,
+      ayrinti: { sayfa: 3, silah: 'kalem' }, durum: 'onayli', dogrulama: 'sinir' }]);
+
+  // "tekrar" doğrulanmayı bekler ve büyük girdi kaydı taşıyabilir.
+  const t2 = await bitir(await bilet('runnerd'), 900, JSON.stringify({ girdi: 'a'.repeat(15000) }));
+  assert.equal(t2.durum, 'bekliyor');
+
+  // Süresi geçmiş bilet.
+  const eski = await bilet('fightnerd');
+  await yonetici("update public.hn_bilet set baslangic = now() - interval '2 days', son_kullanim = now() - interval '1 day' where id = $1", [eski]);
+  assert.deepEqual(await bitir(eski), ret('err_bilet'));
+
+  // Reddedilen her sonuç bileti harcar ve satır bırakmaz.
+  const once = await sonucSayisi();
+  const retler = [
+    ...[1001, 'NaN', 'Infinity', '-Infinity', -1, '1e1000', '99999999999999999999', 1.0001, null]
+      .map(puan => ['err_score', puan, '{}']),
+    ['err_too_fast', 500, '{}'], // 10 saniyede en çok 100 puan
+    ...[null, '[]', '1', '"x"', 'null', '{"Ad":1}', '{"a b":1}',
+      JSON.stringify(Object.fromEntries(Array.from({ length: 33 }, (_, i) => ['a' + i, 1]))),
+      JSON.stringify({ x: 'ü'.repeat(2048) })].map(a => ['err_detail', 50, a])
+  ];
+  for (const [error, puan, ayrinti] of retler) {
+    const b = await bilet('fightnerd');
+    assert.deepEqual(await bitir(b, puan, ayrinti), ret(error), `${puan} ${ayrinti?.slice(0, 30)}`);
+    assert.deepEqual(await bitir(b), ret('err_bilet'));
+  }
+  // En az süreden önce biten oyun.
+  await sayacSil();
+  const hizli = (await basla()).bilet;
+  assert.deepEqual(await bitir(hizli, 0), ret('err_too_fast'));
+  assert.deepEqual(await bitir(hizli, 0), ret('err_bilet'));
+  assert.equal(await sonucSayisi(), once);
+  // Sınır değerleri kabul edilir: 100 saniyede tam tavan, sıfır puan.
+  const tam = await bilet('fightnerd');
+  await eskit(tam, '90 seconds');
+  assert.equal((await bitir(tam, 1000)).ok, true);
+  assert.equal((await bitir(await bilet('fightnerd'), 0)).ok, true);
+
+  // Dakikada 30 bilet; başka üyenin sayacı ayrı.
+  await sayacSil();
+  const biletler = [];
+  for (let i = 0; i < 30; i++) biletler.push((await basla()).bilet);
+  assert.ok(biletler.every(Boolean));
+  assert.deepEqual(await basla(), ret('err_rate_limit'));
+  await gir(veli);
+  assert.equal((await basla()).ok, true);
+  await gir(ali);
+  // Günde 1000 bilet.
+  await sayacSil();
+  await yonetici(`insert into private.attempts (kind, key, at)
+    select 'hn_basla_gun', $1, now() - interval '1 hour' from generate_series(1, 1000)`, [ali]);
+  assert.deepEqual(await basla(), ret('err_rate_limit'));
+
+  // Dakikada 30 bildirim; sınıra takılan bilet harcanmaz.
+  await sayacSil();
+  for (let i = 0; i < 30; i++) assert.deepEqual(await bitir(yok), ret('err_bilet'));
+  const son = biletler[0];
+  await eskit(son);
+  assert.deepEqual(await bitir(son), ret('err_rate_limit'));
+  await sayacSil();
+  assert.equal((await bitir(son)).ok, true);
 });

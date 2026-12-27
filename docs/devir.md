@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**Bilet ve sonuç RPC'leri (27.12.2026)** tamamlandı. `supabase/migrations/20261227040200_hn_bilet.sql` içinde `hn_basla(p_oyun, p_mod, p_sahip)` ve `hn_bitir(p_bilet, p_puan, p_ayrinti)` var; dönüşler ve sınırlar `docs/plan.md` karar günlüğünde. `supabase/test/calistir.mjs` 3/3 geçiyor; testteki `take_attempt` taklidi artık WordNerd gibi gerçekten sayıyor. Canlı SQL adımı `docs/emirhan.md` içinde.
+
+**Dikkat** `sonuc.js` yazılırken: ret `rpc(...)` sonucunda `{ veri: { ok:false, error } }` olarak gelir, `hata` alanında değil. Yanıtı kaybolan `hn_bitir` yeniden gönderilirse `err_bilet` döner, kuyruk bunu son durum saymalı. Tam kurallı mod satırı henüz yok; oyun görevleri `tavan`, `az_sure_ms`, `puan_hizi` ve gerekirse `ayrinti_sinir` değerlerini motorlarından çıkarıp eklemeli. `ayrinti` içeriği oyuna özel denetlenmiyor. `sinir` düzeyi hileyi yalnızca zorlaştırır.
+
 **Sonuç tabloları (27.12.2026)** tamamlandı. `supabase/migrations/20261227040100_hn_sonuc.sql` içinde `hn_oyun`, `hn_bilet`, `hn_sonuc`, `hn_mac` ve `hn_mac_taraf`, RLS, yetkiler ve geçmiş/sıralama dizinleri var. Herkes oyun kurallarını okur. Üye kendi biletini, sonucunu, maç bildirimini ve katıldığı maçları okur. PGlite'da doğrudan yazma retleri, hesap silme, ikinci uygulama ve WordNerd örnek nesneleri/verileri doğrulandı. Kısıtlı oturumda Chrome bağlantısı kapandı. Yükseltilmiş oturumda `node kontrol.mjs` 25 test dosyası ve 138 sayfa açılışını 90,3 saniyede 0 sorunla tamamladı.
 
 **Sıradaki adım ve dikkat** Bilet ve sonuç RPC'leri sonraki görevde eklenecek. Üretim mod satırlarının tavan ve asgari süreleri ilgili oyun motorlarından çıkarılacak. Hesap silinince yalnızca o hesabın tarafı ve sonucu silinir. Kurucu silinirse `hn_mac.kuran` boşalır (RPC'ler boş kurucuya dayanmalı); tarafı kalmayan kurucusuz maç `hn.bos_maci_sil` tetikleyicisiyle silinir. Claude, Codex'ten yarım görünen görevi denetleyip bu kaybı düzeltti; SQL testleri 2/2 geçiyor. Canlı SQL adımı `docs/emirhan.md` içinde.
