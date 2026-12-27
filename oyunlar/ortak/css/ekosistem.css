@@ -6,7 +6,7 @@
 .ek-d:hover, .ek-d[aria-expanded="true"] { background: color-mix(in srgb, currentColor 15%, transparent); }
 .ek-d:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }
 .ek-d svg { border-radius: 3px; }
-/* HouseNerd'e dönüş düğmesi (js/ev.js) */
+/* NerdHouse'e dönüş düğmesi (js/ev.js) */
 .ek-ev { flex: none; text-decoration: none; color: inherit; background: color-mix(in srgb, currentColor 13%, transparent); } .ek-ev svg { flex: none; border-radius: 0; } .ek-ev span { display: none; }
 /* Düğmenin menüde kapladığı yeri koru, geniş sol boşluklarda düğmeyi kenara yaklaştır. */
 .ek-ev:not(.wn) { position: relative; left: min(0px, calc(20px - var(--ek-ev-kenar, 20px))); }

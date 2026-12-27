@@ -1,5 +1,5 @@
 // Tarayıcı içi deneme sürücüsü. Konsoldan: await import('/oyunlar/fightnerd/test/surucu.js'); sonra await surucu.oyna(20), await surucu.atla(12), await surucu.hepsi()
-import { Bot } from '../assets/js/bot.js?v=13'; import { Oyun } from '../assets/js/motor.js?v=13'; import { D, sakla } from '../assets/js/kayit.js?v=13'; import { KUTUK, TEMALAR } from '../assets/js/dusmanlar.js?v=13'; import { SIMGE } from '../assets/js/simge.js?v=13';
+import { Bot } from '../assets/js/bot.js?v=14'; import { Oyun } from '../assets/js/motor.js?v=14'; import { D, sakla } from '../assets/js/kayit.js?v=14'; import { KUTUK, TEMALAR } from '../assets/js/dusmanlar.js?v=14'; import { SIMGE } from '../assets/js/simge.js?v=14';
 const bek = ms => new Promise(r => setTimeout(r, ms)), F = () => window.__fn; let bot = null;
 const hazir = async () => { for (let i = 0; i < 150 && !(F() && !F().dur); i++) await bek(100); return F(); };
 /** Açık oyunda bilgisayar oyuncuyu sn saniye oynatır. secim: seçim ekranlarını da geçer */

@@ -396,7 +396,7 @@ test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t =
   assert.deepEqual(await tumu(), [{ sahip: veli, oyun: 'runnerd', surum: 1, veri: { para: 42 } }]);
 });
 
-// Dahili FK tetikleyicileri yeni HouseNerd tablolarına ait referansları uygular.
+// Dahili FK tetikleyicileri yeni NerdHouse tablolarına ait referansları uygular.
 // WordNerd'in kendi tablo ayarlarını, fonksiyonlarını, policy'lerini ve verisini karşılaştır.
 async function wordnerdDurumu(db) {
   const { rows } = await db.query(`

@@ -1,22 +1,22 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Puansız oyunda iki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
 // Puanlı oyunda hakem sunucudur (puanli.js): saat, sonuç ve rating oradan gelir, bağlantı kopunca oyun oradan yüklenir.
-import { kartSahne } from './arena.js?v=25';
-import { D, sakla, oyunBul } from './kayit.js?v=25';
-import { T } from './dil.js?v=25';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=25';
-import { Ekran, sonucYazi } from './ekran.js?v=25';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=25';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=25';
-import { SURELER } from './rakipler.js?v=25';
-import { BASLANGIC, Konum } from './satranc.js?v=25';
-import { pgnKopyala } from './baglanti.js?v=25';
-import { cal } from './ses.js?v=25';
-import { basar } from './basarim.js?v=25';
-import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=23';
-import { K } from '../../../ortak/js/arkadas.js?v=23';
-import { arsivle, sahipKim } from './gecmis.js?v=25';
-import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=25';
+import { kartSahne } from './arena.js?v=26';
+import { D, sakla, oyunBul } from './kayit.js?v=26';
+import { T } from './dil.js?v=26';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=26';
+import { Ekran, sonucYazi } from './ekran.js?v=26';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=26';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=26';
+import { SURELER } from './rakipler.js?v=26';
+import { BASLANGIC, Konum } from './satranc.js?v=26';
+import { pgnKopyala } from './baglanti.js?v=26';
+import { cal } from './ses.js?v=26';
+import { basar } from './basarim.js?v=26';
+import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=24';
+import { K } from '../../../ortak/js/arkadas.js?v=24';
+import { arsivle, sahipKim } from './gecmis.js?v=26';
+import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=26';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
@@ -42,7 +42,7 @@ export default function (ana, { yol, sorgu, baslik }) {
 
 function kurSayfasi(ana) {
   ana.innerHTML = `<section class="card orta-kart genis-kart">${kartSahne('ruby', nerdy('wave') + nerdy('hop', '', 'ruby'))}<h1>${T('Arkadaşınla canlı oyna', 'Play a friend live')}</h1>
-    <p>${T('Bir bağlantı oluştur, arkadaşına yolla. Açtığı anda oyun başlar. İkinizin de hesap açması gerekmez.', 'Create a link and send it to your friend. The game starts the moment they open it. Neither of you needs an account.')}</p>
+    
     <label class="alan">${T('Adın', 'Your name')}<input id="cAd" maxlength="20" autocomplete="nickname" value="${esc(D.ad)}" placeholder="${T('Oyuncu', 'Player')}"></label>
     <h3>${T('Süre', 'Time')}</h3>${sureHtml()}<h3>${T('Rengin', 'Your colour')}</h3>${renkHtml()}
     <h3>${T('Oyun türü', 'Game type')}</h3>${secimHtml()}

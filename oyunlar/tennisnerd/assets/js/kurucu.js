@@ -1,6 +1,6 @@
 // Kort kurma takımı: sabit yontular, çoğaltılmış eşyalar, tribün ve seyirci, panolar, su, ışık huzmesi, parıltı, boyalı zemin.
 // A: oyun alanının yarı eni ve boyu (dünya birimi). Dünyalar her şeyi A'ya göre dizer; böylece aynı dünya hem korta hem masaya kurulur.
-import * as U from 'three'; import { yont } from './yontu.js?v=13'; import { vinil, ORTAK } from './malzeme.js?v=13';
+import * as U from 'three'; import { yont } from './yontu.js?v=14'; import { vinil, ORTAK } from './malzeme.js?v=14';
 const M = new U.Matrix4(), P = new U.Vector3(), Q = new U.Quaternion(), S = new U.Vector3(), Y = new U.Vector3(0, 1, 0), TAU = Math.PI * 2, PI = Math.PI;
 const ek = o => Object.assign({ transparent: true, depthWrite: false }, o); export const dizi = (n, f) => Array.from({ length: n }, (_, i) => f(i)), sec = (r, l) => l[Math.floor(r() * l.length)], K = '#17161f', B = '#ffffff', AK = '#f3f3f0';
 export const YAZI = 'Anybody', NERD = ['WordNerd', 'ChessNerd', 'CandyNerd', 'NoWorryNerd', 'BallNerd', 'RunNerd', 'FastNerd', 'BlockNerd', 'FightNerd'];

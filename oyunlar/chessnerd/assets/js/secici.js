@@ -1,13 +1,13 @@
 // Rakip, süre ve renk seçimi: ana sayfada ve Oyna sayfasında aynı parça.
-import { D, sakla } from './kayit.js?v=25';
-import { T } from './dil.js?v=25';
-import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=25';
-import { manzara } from './arena.js?v=25';
-import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=25';
+import { D, sakla } from './kayit.js?v=26';
+import { T } from './dil.js?v=26';
+import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=26';
+import { manzara } from './arena.js?v=26';
+import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=26';
 export const sureHtml = () => `<div class="sureler" role="radiogroup" aria-label="${T('Süre', 'Time')}">${SURELER.map(s => `<button type="button" role="radio" aria-checked="${D.son.sure === s}" data-sure="${s}"><b>${s || '∞'}</b><small>${sureAdi(s)}</small></button>`).join('')}</div>`;
 export const renkHtml = () => `<div class="renkler" role="radiogroup" aria-label="${T('Rengin', 'Your colour')}">${[['w', T('Beyaz', 'White')], ['r', T('Rastgele', 'Random')], ['b', T('Siyah', 'Black')]].map(([r, a]) => `<button type="button" role="radio" aria-checked="${D.son.renk === r}" data-renk="${r}" title="${a}" aria-label="${a}"><i class="renk-${r}"></i></button>`).join('')}</div>`;
 /** Seçilen rakip kendi dünyasında: büyük sahne, gücü ve bir satır tanıtımı */
-const sahneHtml = s => { const r = RAKIPLER[s - 1], yendi = D.yenilen[s]; return `${manzara(r.tema)}<div class="arena-yazi"><small>${T(`${s}. seviye`, `Level ${s}`)}${yendi ? ` · ${simge('trophy', 14)}${T('Yendin', 'Beaten')}` : ''}</small><h3>${rakipAdi(s)}</h3><p>${T(...r.anlat)}</p><span class="arena-guc" role="img" aria-label="${T(`Güç: 8 üzerinden ${s}`, `Strength: ${s} out of 8`)}">${RAKIPLER.map((_, i) => `<i${i < s ? ' class="dolu"' : ''} style="--i:${i}"></i>`).join('')}</span></div>${nerdy('idle', 'arena-n', r.tema)}`; };
+const sahneHtml = s => { const r = RAKIPLER[s - 1], yendi = D.yenilen[s]; return `${manzara(r.tema)}<div class="arena-yazi"><small>${T(`${s}. seviye`, `Level ${s}`)}${yendi ? ` · ${simge('trophy', 14)}${T('Yendin', 'Beaten')}` : ''}</small><h3>${rakipAdi(s)}</h3><span class="arena-guc" role="img" aria-label="${T(`Güç: 8 üzerinden ${s}`, `Strength: ${s} out of 8`)}">${RAKIPLER.map((_, i) => `<i${i < s ? ' class="dolu"' : ''} style="--i:${i}"></i>`).join('')}</span></div>${nerdy('idle', 'arena-n', r.tema)}`; };
 export const seciciHtml = () => `<div class="karsi"><div class="arena" data-arena>${sahneHtml(D.son.seviye)}</div>
   <div class="rakipler">${RAKIPLER.map((r, i) => `<button type="button" class="rakip${D.yenilen[i + 1] ? ' yenildi' : ''}" data-seviye="${i + 1}" data-kiyafet="${r.tema}" aria-pressed="${D.son.seviye === i + 1}"><span class="rakip-r">${manzara(r.tema)}${nerdy('idle', '', r.tema)}</span><span class="rakip-no">${i + 1}</span><b>${T(...r.ad)}</b>${D.yenilen[i + 1] ? `<span class="rozet" title="${T('Yendin', 'Beaten')}">${simge('trophy', 15)}</span>` : ''}</button>`).join('')}</div>
   <div class="sure-satir"><h3>${T('Süre', 'Time')}</h3>${sureHtml()}<h3>${T('Rengin', 'Your colour')}</h3>${renkHtml()}<button type="button" class="btn primary big basla-btn" data-basla>${simge('play', 20)}<span></span></button></div></div>`;
@@ -25,7 +25,7 @@ export function seciciBagla(kok) {
     if (basliyor) return;
     basliyor = true;
     try {
-      const { oyunBaslat } = await import('./baslat.js?v=25');
+      const { oyunBaslat } = await import('./baslat.js?v=26');
       if (kok.isConnected) oyunBaslat();
     } catch {
       if (kok.isConnected) bildir(T('Oyun açılamadı.', 'Could not start the game.'));

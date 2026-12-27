@@ -88,8 +88,8 @@ describe('ortak sıralama sayfası', { concurrency: 3 }, () => {
     await a.al('ac()');
     await a.olana(hal('liste'));
     assert.equal(await a.al(`document.querySelectorAll('.srl-sunucu li').length`), 25);
-    assert.match(await metin(a), /Sıralamaya girmek için giriş yap/);
-    assert.match(await metin(a), /yalnızca süre ve üst sınır/);
+    assert.equal(await a.al(`document.querySelectorAll('.srl-not [data-giris]').length`), 1);
+    assert.match(await a.al(`document.querySelector('.srl-bilgi')?.getAttribute('aria-label') || ''`), /yalnızca süre ve üst sınır/);
     await tikla(a, '[data-giris]');
     assert.equal(await a.al('window.girisAcildi'), true);
     await tikla(a, '[data-sayfa="1"]');

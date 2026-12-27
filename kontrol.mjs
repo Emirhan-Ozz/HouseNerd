@@ -230,11 +230,11 @@ function evDugmesiOlc(genislik) {
   if (!gorunur(menu)) return [];
 
   const dugme = menu.querySelector('.ek-ev');
-  if (!gorunur(dugme)) return ['HouseNerd düğmesi görünmüyor'];
+  if (!gorunur(dugme)) return ['NerdHouse düğmesi görünmüyor'];
   const kutu = dugme.getBoundingClientRect();
   const hatalar = [];
   if (!kutu.width || !kutu.height || kutu.left < 0 || kutu.left > 24) {
-    hatalar.push(`HouseNerd düğmesinin sol kenarı ${kutu.left.toFixed(2)} px (beklenen 0–24 px)`);
+    hatalar.push(`NerdHouse düğmesinin sol kenarı ${kutu.left.toFixed(2)} px (beklenen 0–24 px)`);
   }
   for (const oge of menu.querySelectorAll('.marka, .brand, nav, .nav, .tools, .ek-arac, .kese, a, button')) {
     if (oge === dugme || dugme.contains(oge) || oge.contains(dugme) || !gorunur(oge)) continue;
@@ -242,7 +242,7 @@ function evDugmesiOlc(genislik) {
     const yatay = Math.min(kutu.right, diger.right) - Math.max(kutu.left, diger.left);
     const dikey = Math.min(kutu.bottom, diger.bottom) - Math.max(kutu.top, diger.top);
     if (yatay > 0 && dikey > 0) {
-      hatalar.push(`HouseNerd düğmesi üst üste biniyor · ${oge.getAttribute('aria-label') || oge.id || oge.className || oge.localName}`);
+      hatalar.push(`NerdHouse düğmesi üst üste biniyor · ${oge.getAttribute('aria-label') || oge.id || oge.className || oge.localName}`);
     }
   }
   return hatalar;

@@ -1,14 +1,14 @@
 // Bulmacalar: sınırsız (puanlı), günün bulmacası, Fırtına ve Seri.
-import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina, kapanista } from './kayit.js?v=25';
-import { T, dil } from './dil.js?v=25';
-import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=25';
-import { Cozucu, KONU, konuAdi } from './cozucu.js?v=25';
-import { BULMACALAR } from './bulmacalar.js?v=25';
-import { gunluk } from './gunluk.js?v=25';
-import { cal } from './ses.js?v=25';
-import { basar } from './basarim.js?v=25';
-import { analizYolu } from './baglanti.js?v=25';
-import { miniTahta } from './tahta.js?v=25';
+import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina, kapanista } from './kayit.js?v=26';
+import { T, dil } from './dil.js?v=26';
+import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=26';
+import { Cozucu, KONU, konuAdi } from './cozucu.js?v=26';
+import { BULMACALAR } from './bulmacalar.js?v=26';
+import { gunluk } from './gunluk.js?v=26';
+import { cal } from './ses.js?v=26';
+import { basar } from './basarim.js?v=26';
+import { analizYolu } from './baglanti.js?v=26';
+import { miniTahta } from './tahta.js?v=26';
 
 const dkSn = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 const S = D.bulmaca, sirada = c => (c.ben === 'w' ? T('Beyaz oynar', 'White to move') : T('Siyah oynar', 'Black to move'));
@@ -107,7 +107,7 @@ const kacanlar = l => (l.length ? `<h3>${T('Kaçırdıkların', 'You missed')}</
 
 function firtina(ana, baslik) {
   baslik(T('Fırtına', 'Storm')); let kapali = false, basladi = false, bitti = false, kalan = 180000, son = 0, skor = 0, zincir = 0, enZincir = 0, b = null, sonraki = merdiven(500, 26), kacan = [], zaman = 0;
-  cerceve(ana, `${sekmeler('firtina')}<div class="fir-ust"><div class="fir-saat" id="fSaat" role="timer">3:00</div><div class="fir-skor"><b id="fSkor">0</b><small>${T('bulmaca', 'puzzles')}</small></div></div><div class="kombo"><div class="kombo-dolu" id="fKombo"></div><span id="fKomboYazi"></span>${[5, 12, 20, 30].map(x => `<i style="left:${x / 30 * 100}%"></i>`).join('')}</div><div class="bul-ust">${nerdy('idle')}<div><h2 id="fBas">${T('Süre ilk hamlende başlar', 'The clock starts on your first move')}</h2><p id="fAlt" class="muted">${T('Arka arkaya doğru yaptıkça süre kazanırsın. Her yanlış 10 saniye götürür.', 'Keep a streak to win extra time. Every mistake costs 10 seconds.')}</p></div></div><div class="eylem-dugme" id="fEylem"></div><p class="muted small">${T('Rekorun', 'Your best')}: <b>${D.firtina.en}</b></p>`, 'firtina');
+  cerceve(ana, `${sekmeler('firtina')}<div class="fir-ust"><div class="fir-saat" id="fSaat" role="timer">3:00</div><div class="fir-skor"><b id="fSkor">0</b><small>${T('bulmaca', 'puzzles')}</small></div></div><div class="kombo"><div class="kombo-dolu" id="fKombo"></div><span id="fKomboYazi"></span>${[5, 12, 20, 30].map(x => `<i style="left:${x / 30 * 100}%"></i>`).join('')}</div><div class="bul-ust">${nerdy('idle')}<div><h2 id="fBas">${T('Süre ilk hamlende başlar', 'The clock starts on your first move')}</h2><p id="fAlt" class="muted">${T('Seri: +süre · Yanlış: −10 sn', 'Streak: +time · Mistake: −10 s')}</p></div></div><div class="eylem-dugme" id="fEylem"></div><p class="muted small">${T('Rekorun', 'Your best')}: <b>${D.firtina.en}</b></p>`, 'firtina');
   const n = $('.bul-ust .nerdy', ana), c = new Cozucu($('.tahta-yer', ana), {
     hizli: true, dogru: () => { bas(); art(); }, bitti: () => { bas(); art(); skor++; cozSay(); $('#fSkor').textContent = skor; $('#fSkor').animate([{ transform: 'scale(1.5)' }, { transform: 'none' }], 250); gec(260); },
     yanlis: () => { bas(); zincir = 0; kalan -= 10000; kacan.push(b); if (!S.hatali.includes(b.no)) S.hatali.push(b.no); ek('−10'); WN.nerdyReact(n, 'panic', 900); kombo(); gec(330); return true; },

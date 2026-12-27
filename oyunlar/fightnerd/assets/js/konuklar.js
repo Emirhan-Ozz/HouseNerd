@@ -1,4 +1,4 @@
-// Konuk oyuncular: HouseNerd'deki öbür Nerd'ler çizgi romana konuk olur ve güç verir.
+// Konuk oyuncular: NerdHouse'deki öbür Nerd'ler çizgi romana konuk olur ve güç verir.
 // Her konuğun dört yuva gücü (vur, ozel, fikir, atil) ve pasifleri vardır. d: [common, rare, epic, legendary] değerleri; güç kendi nadirliğinin değerini kullanır.
 /** Dört nadirlik. Adları iki dilde de aynıdır */
 export const NADIR = ['Common', 'Rare', 'Epic', 'Legendary'];

@@ -1,6 +1,6 @@
 // Tek 3B sahne: sokak, Nerdy, kitap ve kamera. Sayfalar değişse de tuval aynı kalır; koşuyu da burası oynatır.
-import { M, V } from './gl.js?v=14'; import { Cizer, renk } from './cizer.js?v=14'; import { atlasCiz, ufukCiz } from './atlas.js?v=14'; import { hepsiniYukle, ORGULER } from './esyalar.js?v=14'; import { Kosan, BUYUK } from './kosan.js?v=14'; import { KIYAFET } from './kiyafet.js?v=14'; import { Dunya } from './dunya.js?v=14'; import { isik, semtNo, SEMT_BOY } from './mekan.js?v=14';
-import { Kosu, ADIM, HARFLER, TOKEZ, UCUS } from './motor.js?v=14'; import { TUR, X, KAYMA, nesneYeri } from './parkur.js?v=14';
+import { M, V } from './gl.js?v=15'; import { Cizer, renk } from './cizer.js?v=15'; import { atlasCiz, ufukCiz } from './atlas.js?v=15'; import { hepsiniYukle, ORGULER } from './esyalar.js?v=15'; import { Kosan, BUYUK } from './kosan.js?v=15'; import { KIYAFET } from './kiyafet.js?v=15'; import { Dunya } from './dunya.js?v=15'; import { isik, semtNo, SEMT_BOY } from './mekan.js?v=15';
+import { Kosu, ADIM, HARFLER, TOKEZ, UCUS } from './motor.js?v=15'; import { TUR, X, KAYMA, nesneYeri } from './parkur.js?v=15';
 const { sin, cos, PI, abs, min, max } = Math, yum = t => t * t * (3 - 2 * t), AZ = (a, v, b) => min(b, max(a, v)), RNK = ['#e23b2e', '#ffcf3d', '#2f9ed8', '#5cb85c', '#ff8a3d', '#ffffff'].map(renk), SARI = renk('#ffd23f'), TOZ = renk('#d9c8ab'), BEYAZ = [1, 1, 1];
 
 export class Sahne {

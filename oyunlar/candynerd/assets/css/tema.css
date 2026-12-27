@@ -1,7 +1,7 @@
 /* CandyNerd'in temalarla ilişkisi. Temaların kendisi ../ortak/css/ içinde; burada yalnızca iki şey var:
    1) Oyunun kendi görünümü ("seker") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
    2) Bir tema seçilince (html:not(.kendi)) oyunun kendi renkleri tema renklerine nasıl bağlanır. Şekerler, pasta ve tepsi her temada aynı kalır. */
-:root { --klasik-desen: url("../../candynerd/assets/img/seker-deseni.svg?v=17"); }
+:root { --klasik-desen: url("../../candynerd/assets/img/seker-deseni.svg?v=18"); }
 [data-theme="seker"] {
     color-scheme: light; --surface: #fffaf0; --surface-2: #ffeaf2; --text: #3b0f30; --muted: #7d4a68; --border: #f3c3d6; --accent: #ff7eac; --on-accent: #3b0f30; --accent-ink: #c81e5f; --shade: 80, 5, 50; --shade-a: .16; --font: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
 }
@@ -31,13 +31,12 @@ html:not(.kendi) .ambalaj:focus-visible span { outline-color: var(--accent-ink);
 html:not(.kendi) .vitrin { background: none; }
 html:not(.kendi) .logo span { text-shadow: 0 .018em 0 #fff, 0 .05em 0 color-mix(in srgb, var(--accent) 40%, #fff), 0 .075em 0 var(--accent), 0 .13em 0 color-mix(in srgb, var(--accent) 45%, #000), 0 .2em .12em rgba(0, 0, 0, .4); }
 html:not(.kendi) .logo .n { color: #ffe25e; text-shadow: 0 .018em 0 #fff3b3, 0 .05em 0 #f0b01c, 0 .075em 0 #c8700a, 0 .13em 0 #8a3f05, 0 .2em .12em rgba(0, 0, 0, .4); }
-html:not(.kendi) .vitrin-soz { padding: 10px 22px; border-radius: 20px; background: var(--cam); color: var(--text); text-shadow: none; }
 html:not(.kendi) .vitrin-alt { padding: 3px 16px; border-radius: 99px; background: var(--cam); color: var(--text); text-shadow: none; } html:not(.kendi) .vitrin-alt:has(a) { padding: 0; background: none; } html:not(.kendi) .vitrin-alt a { background: var(--cam); }
 html:not(.kendi) .damla { display: none; } html:not(.kendi) .kesit { background: none; color: var(--text); } html:not(.kendi) .kesit-ic { padding-top: 64px; }
 html:not(.kendi) :is(.buyuk, .not) { width: fit-content; max-width: 100%; padding: 8px 20px 10px; border-radius: 20px; background: var(--cam); }
 html:not(.kendi) .kutu { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border), 0 8px 0 color-mix(in srgb, var(--border) 65%, #000), var(--shadow-l); } html:not(.kendi) .kutu p { color: var(--muted); } html:not(.kendi) .kutu b { background: var(--accent); color: var(--on-accent); }
 html:not(.kendi) .tarif { box-shadow: inset 0 0 0 1px var(--border), var(--shadow); } html:not(.kendi) .tarif:nth-child(n)::before { background: color-mix(in srgb, var(--accent) 72%, transparent); }
-html:not(.kendi) .kat-serit { scrollbar-color: var(--accent) transparent; } html:not(.kendi) .kat-kart { box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
+html:not(.kendi) .tarif-ok { stroke: var(--accent-ink); }
 html:not(.kendi) .tabak { background: none; } html:not(.kendi) .tabak-ic { background: var(--surface); }
 
 /* pasta */

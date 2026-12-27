@@ -104,3 +104,4 @@ body:has(.s-oyunlar, .s-gunluk, .s-defter) .menu { background: var(--deniz); } b
 .oy:has(:is(.giris, .son)) .oy-ust { background: linear-gradient(#0b3f48 65%, #0b3f4800); }
 .ot-not { font-weight: 700; }
 .ot-tumu { display: inline-block; padding: 6px 0; font-weight: 800; text-decoration: underline; }
+.kars-yazi .ada-say { font-weight: 900; font-size: clamp(22px, 2.4vw, 32px); }

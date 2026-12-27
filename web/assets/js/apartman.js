@@ -6,7 +6,19 @@
   const oyunlar = window.OYUNLAR;
   const surum = (document.currentScript.src.match(/\?.*$/) || [''])[0];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DURUM = { acik: 'Oynanıyor', fikir: 'Henüz oynanmıyor', bos: 'Kiralık' };
+  const en = root.lang === 'en', T = (tr, e) => (en ? e : tr);
+  const DURUM = { fikir: T('Yakında', 'Soon'), bos: T('Kiralık', 'For rent') };
+
+  /* ---------- dil: seçilmediyse tarayıcının dili (index.html); seçilince bütün oyunlarda geçerli olur ---------- */
+
+  document.querySelectorAll('[data-en]').forEach(e => { if (en) e.textContent = e.dataset.en; });
+  document.querySelectorAll('[data-en-ad]').forEach(e => { if (en) e.setAttribute('aria-label', e.dataset.enAd); });
+  $('dil').querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', b.lang === root.lang);
+    b.onclick = () => { if (b.lang === root.lang) return; try { localStorage.setItem('wn_ui_lang', b.lang); } catch (e) { } location.reload(); };
+  });
+  addEventListener('languagechange', () => { let sec = null; try { sec = localStorage.getItem('wn_ui_lang'); } catch (e) { } if (!sec && (/^tr/i.test(navigator.language) ? 'tr' : 'en') !== root.lang) location.reload(); });
+  addEventListener('storage', e => { if (e.key === 'wn_ui_lang' && e.newValue && e.newValue !== root.lang) location.reload(); });
 
   /* ---------- çizimler: svg sayfanın içine alınır ki gözler, ışık ve zil çalışsın ---------- */
 
@@ -24,7 +36,11 @@
       kutu.prepend(img);
     }
   }
-  document.querySelectorAll('[data-cizim]').forEach(k => ciz(k, k.dataset.cizim));
+  document.querySelectorAll('[data-cizim]').forEach(k => ciz(k, k.dataset.cizim).then(() => {
+    if (!en || k.dataset.cizim !== 'bina/cati') return;
+    const y = [...k.querySelectorAll('text')], yeni = ['H₂O', 'P', 'L', 'A', 'Y']; // çatıdaki depo ve çamaşır ipindeki harfler: SU, OYUN
+    if (y.length === yeni.length) y.forEach((t, i) => { t.textContent = yeni[i]; });
+  }));
 
   const maskot = $('maskot');
 
@@ -44,24 +60,25 @@
   };
 
   const katNo = i => oyunlar.length - i;
+  // Kaç kişiyle oynandığı yazıyla değil simgeyle: tek, yan yana iki kişi, çevrimiçi
+  const KIS = x => `<circle cx="${x}" cy="7.500" r="4"/><path d="M${x - 7} 21q0-8 7-8t7 8z"/>`;
+  const KISI = { 1: `<svg viewBox="0 0 24 24">${KIS(12)}</svg>`, 2: `<svg viewBox="0 0 34 24">${KIS(9)}${KIS(25)}</svg>`, c: '<svg class="hat" viewBox="0 0 26 24"><path d="M3 10a14 14 0 0 1 20 0M7 14.500a8.500 8.500 0 0 1 12 0"/><circle cx="13" cy="19" r="2.200"/></svg>' };
+  const KISI_AD = k => k.split(' ').map(x => ({ 1: T('Tek kişi', 'Single player'), 2: T('iki kişi', 'two players'), c: T('çevrimiçi', 'online') }[x])).join(', ');
   $('liste').innerHTML = oyunlar.map((o, i) => `
     <li class="kat" id="${o.id}" style="--duvar:${o.renk.duvar};--lambri:${o.renk.lambri};--yazi:${o.renk.yazi};--vurgu:${o.renk.vurgu};--vurgu-yazi:${o.renk.vurguYazi}">
       <article class="sahanlik" aria-labelledby="${o.id}-ad">
-        <p class="no"><b>${katNo(i)}</b> <span>${o.durum === 'bos' ? 'Anahtar güvercinde' : `Zil: ${esc(o.sakin)}`}</span>
-          <button type="button" class="anahtar" role="switch" aria-checked="true" data-isik="${i}" aria-label="${esc(o.ad)} odasının ışığı"><span>Işık</span><i></i></button></p>
+        <p class="no"><b>${katNo(i)}</b><span class="kisiler" role="img" aria-label="${o.kisi ? KISI_AD(o.kisi) : ''}">${(o.kisi || '').split(' ').map(k => KISI[k] || '').join('')}</span>
+          <button type="button" class="anahtar" role="switch" aria-checked="true" data-isik="${i}" title="${T('Işık', 'Light')}" aria-label="${T(`${esc(o.ad)} odasının ışığı`, `Light in the ${esc(o.ad)} room`)}"><i></i></button></p>
         <h2 id="${o.id}-ad"${o.ad.length > 10 ? ' class="uzun"' : ''}>${esc(o.ad)}</h2>
-        <p class="slogan">${esc(o.slogan)}</p>
-        <p class="anlat">${esc(o.anlat)}</p>
-        ${o.adimlar.length ? `<ol class="adimlar">${o.adimlar.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}
-        ${o.sure ? `<p class="bilgi">${esc(o.kisi)}. Bir tur ${esc(o.sure)}.${o.yapan ? ` Yapan: ${esc(o.yapan)}.` : ''}</p>` : ''}
+        ${o.durum === 'acik' && o.link ? `<a class="cerceve oyna" href="${esc(o.link)}" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/oyun/${o.id}.webp${surum}" data-src="assets/oyun/${o.id}.webm${surum}" width="560" height="350"></video><span class="cerceve-ok"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a>` : ''}
         <div class="isler">
-          ${o.durum === 'acik' && o.link ? `<a class="dugme ana oyna" href="${esc(o.link)}">Oyna</a>` : ''}
-          <button type="button" class="dugme zil${o.durum === 'acik' ? '' : ' ana'}" data-zil="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 0-2 2v.6A7 7 0 0 0 5 11v5l-2 3h18l-2-3v-5a7 7 0 0 0-5-6.400V4a2 2 0 0 0-2-2zm-2.500 18a2.500 2.500 0 0 0 5 0z"/></svg>Zili çal</button>
+          ${o.durum === 'acik' && o.link ? `<a class="dugme ana oyna" href="${esc(o.link)}" aria-label="${T(`${esc(o.ad)} oyna`, `Play ${esc(o.ad)}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>${T('Oyna', 'Play')}</a>` : ''}
+          <button type="button" class="dugme zil${o.durum === 'acik' ? '' : ' ana'}" data-zil="${i}" title="${T('Zili çal', 'Ring the bell')}" aria-label="${T(`${esc(o.ad)} zilini çal`, `Ring the ${esc(o.ad)} bell`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 0-2 2v.6A7 7 0 0 0 5 11v5l-2 3h18l-2-3v-5a7 7 0 0 0-5-6.400V4a2 2 0 0 0-2-2zm-2.500 18a2.500 2.500 0 0 0 5 0z"/></svg></button>
         </div>
         <div class="paspas" aria-hidden="true">${paspas(o)}</div>
       </article>
-      <div class="oda durgun" data-i="${i}" role="img" aria-label="${esc(o.sakin)} adlı karakterin odası">
-        <span class="durum ${o.durum}">${DURUM[o.durum]}</span>
+      <div class="oda durgun" data-i="${i}" role="img" aria-label="${T(`${esc(o.sakin[0])} adlı karakterin odası`, `The room of ${esc(o.sakin[1])}`)}">
+        ${DURUM[o.durum] ? `<span class="durum ${o.durum}">${DURUM[o.durum]}</span>` : ''}
         <p class="balon" role="status"></p>
       </div>
     </li>`).join('');
@@ -78,6 +95,14 @@
   const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting)), { rootMargin: '80px 0px' });
   odalar.forEach(o => { yukleyici.observe(o); izleyici.observe(o); });
   izleyici.observe(maskot);
+  // Oyun görüntüsü yalnızca ekrandayken indirilir ve oynar; az hareket isteyende resmi kalır.
+  const videolar = new IntersectionObserver(list => list.forEach(e => {
+    const v = e.target;
+    if (!e.isIntersecting || calm.matches) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.play().catch(() => { });
+  }), { rootMargin: '60px 0px' });
+  document.querySelectorAll('.cerceve video').forEach(v => videolar.observe(v));
 
   /* ---------- ses ---------- */
 
@@ -98,7 +123,7 @@
   function zil(i) {
     const o = oyunlar[i], oda = odalar[i], balon = oda.querySelector('.balon');
     cal(t => o.zil.forEach((f, k) => { nota(f, t + k * .26); nota(f * 2.01, t + k * .26, .5, 'triangle', .05); }));
-    balon.textContent = o.laflar[sira[i]++ % o.laflar.length];
+    balon.textContent = T(...o.laflar[sira[i]++ % o.laflar.length]);
     // balonun ucu karakterin başında, kendisi odanın içinde kalsın (sahne kırpılsa da)
     const kisi = oda.querySelector('.kisi'), k = oda.getBoundingClientRect(), sahne = oda.querySelector('svg');
     if (kisi) {
@@ -131,11 +156,11 @@
 
   /* ---------- maskot: Nerdy selam verir; komşusuna dokunan o kata iner (çizimdeki bağlantılar) ---------- */
 
-  const SELAM = ['Hoş geldin! Hangi kapıyı açalım?', 'Bu anahtarların her biri bir oyunun kapısı.', 'Şapkam çatı, bacam da tütüyor.', 'Komşulardan birine dokun, seni katına indirsin.'];
+  const SELAM = [['Hangi kapı?', 'Which door?'], ['Her anahtar bir oyun.', 'Every key is a game.'], ['Şapkam çatı!', 'My hat’s a roof!'], ['Bir komşuya dokun.', 'Tap a neighbour.']];
   let selamNo = 0, selamSure;
   function selam(sesli) {
     const s = $('selamlama');
-    s.textContent = SELAM[selamNo++ % SELAM.length];
+    s.textContent = T(...SELAM[selamNo++ % SELAM.length]);
     s.classList.add('acik');
     maskot.classList.remove('selam'); void maskot.offsetWidth; maskot.classList.add('selam');
     if (sesli) cal(t => [523, 659, 784, 1047].forEach((f, k) => nota(f, t + k * .09, .5, 'triangle', .1)));
@@ -193,14 +218,15 @@
 
   /* ---------- zil paneli ---------- */
 
-  const acik = oyunlar.filter(o => o.durum === 'acik').length, fikir = oyunlar.filter(o => o.durum === 'fikir').length;
-  $('ozet').textContent = `${acik} oyunun kapısı açık${fikir ? `, ${fikir} oyun şimdilik fikir` : ''}. Bir zile bas, asansör seni kapıya götürsün.`;
-  $('ziller').innerHTML = oyunlar.map((o, i) => `<li><a href="#${o.id}" style="--vurgu:${o.renk.vurgu}"><span class="no2">${katNo(i)}</span>${esc(o.ad)}<small>${o.durum === 'acik' ? 'Oynanıyor' : o.durum === 'fikir' ? 'Fikir' : 'Boş'}</small><i></i></a></li>`).join('');
+  // Çatının altındaki kapı numaraları ve sokaktaki zil paneli aynı listedir
+  const ziller = oyunlar.map((o, i) => `<li><a href="#${o.id}" style="--vurgu:${o.renk.vurgu}"><span class="no2">${katNo(i)}</span>${esc(o.ad)}<i></i></a></li>`).join('');
+  $('ziller').innerHTML = ziller;
+  $('kisayol').innerHTML = oyunlar.map(o => `<li><a href="#${o.id}" title="${esc(o.ad)}" aria-label="${esc(o.ad)}"><img src="assets/img/simge/${o.id}.svg${surum}" alt="" width="64" height="64"></a></li>`).join('');
 
   /* ---------- vakit: güneşe (ya da aya) basınca sıradaki vakte geçer ---------- */
 
-  const VAKIT = { sabah: 'sabah', gunduz: 'gündüz', aksam: 'akşam', gece: 'gece' }, adlar = Object.keys(VAKIT);
-  const vakit = v => { root.dataset.vakit = v; $('vakit').setAttribute('aria-label', `Vakti değiştir, şu an ${VAKIT[v]}`); $('vakit').title = 'Vakti değiştir'; };
+  const VAKIT = { sabah: T('sabah', 'morning'), gunduz: T('gündüz', 'day'), aksam: T('akşam', 'evening'), gece: T('gece', 'night') }, adlar = Object.keys(VAKIT);
+  const vakit = v => { root.dataset.vakit = v; $('vakit').setAttribute('aria-label', T(`Vakti değiştir, şu an ${VAKIT[v]}`, `Change the time of day, now ${VAKIT[v]}`)); $('vakit').title = VAKIT[v]; };
   vakit(root.dataset.vakit);
   $('vakit').onclick = () => vakit(adlar[(adlar.indexOf(root.dataset.vakit) + 1) % 4]);
 

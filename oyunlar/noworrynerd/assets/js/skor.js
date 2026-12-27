@@ -1,9 +1,9 @@
 // Sonuç satırının yazımı (sıralama ve profil) ile oyun sayfasının girişinde ve sonunda duran kutu: o oyunun ilk beşi ve kendi sıran.
-import { T } from './dil.js?v=15';
-import { OYUN } from './oyunlar.js?v=15';
-import { D } from './kayit.js?v=15';
-import { esc } from './parca.js?v=15';
-import { kisalt } from './oyun/cay.js?v=15';
+import { T } from './dil.js?v=16';
+import { OYUN } from './oyunlar.js?v=16';
+import { D } from './kayit.js?v=16';
+import { esc } from './parca.js?v=16';
+import { kisalt } from './oyun/cay.js?v=16';
 // Sonuç ayrıntısındaki sayılar, satırın altında bu sırayla yazılır.
 const EK = [['kat', 'kat', 'floors'], ['kelime', 'kelime', 'words'], ['tur', 'tur', 'rounds'], ['toplam_galibiyet', 'galibiyet', 'wins'],
   ['tam', 'tam isabet', 'spot on'], ['kaplumbaga', 'kaplumbağa', 'turtles'], ['ortalama_ms', 'ms ortalama', 'ms on average'], ['parca', 'parça', 'items'], ['tezgah', 'tezgâh', 'stands'],
@@ -50,7 +50,7 @@ export function skorKutusu(alan, id, depo, { once = null, baglanti = true } = {}
     const no = ++sira, guncel = () => !kapali && no === sira && alan.isConnected;
     if (!alan.dataset.hal) goster('yukleniyor', baslik(T('İlk beş', 'Top five')) + `<p>${T('Sıralama yükleniyor…', 'Loading the leaderboard…')}</p>`);
     let H = null;
-    try { H = await import('../../../ortak/js/hesap.js?v=23'); } catch { /* yalnız bu tarayıcıdakiler */ }
+    try { H = await import('../../../ortak/js/hesap.js?v=24'); } catch { /* yalnız bu tarayıcıdakiler */ }
     if (!guncel()) return;
     birak ||= H?.degisince(ciz);
     await once;

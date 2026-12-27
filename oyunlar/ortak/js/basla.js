@@ -15,6 +15,6 @@ window.WN = {};
   var acik = function (t) { return t && (t === kendi || (bilinen.indexOf(t) >= 0 && (!(t in G) || t === b || (k.ayar && k.ayar.bayram)))); };
   var t = b && k.bayramAtla !== window.BAYRAM.atla ? b : acik(k.tema) ? k.tema : kendi || (acik(wn) ? wn : matchMedia('(prefers-color-scheme: dark)').matches ? 'classic-dark' : 'classic');
   d.dataset.theme = t; d.classList.toggle('kendi', t === kendi);
-  d.lang = k.dil || (yazi('wn_ui_lang') === 'en' ? 'en' : 'tr');
+  var l = yazi('wn_ui_lang') || k.dil || navigator.language; d.lang = /^tr/i.test(l) ? 'tr' : 'en'; // elle seçilen dil, yoksa tarayıcının dili
   if (k.ayar && k.ayar.sakin) d.classList.add('sakin');
 })(document.documentElement, document.currentScript);

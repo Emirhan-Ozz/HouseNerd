@@ -3,33 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>HouseNerd</title>
-    <meta name="description" content="Her dairede bir Nerd, her Nerd’de bir oyun: WordNerd, ChessNerd, CandyNerd, NoWorryNerd, BallNerd, RunNerd, FastNerd, BlockNerd, FightNerd ve TennisNerd. Asansöre bin, zilleri çal, kapısı açık olanla oyna.">
+    <title>NerdHouse</title>
+    <meta name="description" content="Her dairede bir Nerd, her Nerd’de bir oyun. On oyun, tek apartman.">
     <meta name="theme-color" content="#2c2a66">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="HouseNerd">
-    <meta property="og:description" content="Her dairede başka bir oyun, her oyunda başka bir komşu.">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/gecis.css?v=23">
+    <meta property="og:title" content="NerdHouse">
+    <meta property="og:description" content="Her kapı ayrı bir oyun. Every door is a game.">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/gecis.css?v=24">
     <link rel="icon" type="image/svg+xml" href="assets/img/bina/simge.svg">
     <script>
+        // Dil: elle seçilen (bütün Nerd siteleriyle ortak), yoksa tarayıcının dili
+        (function (d, l) { try { l = localStorage.getItem('wn_ui_lang') || l; } catch (e) { } d.lang = /^tr/i.test(l) ? 'tr' : 'en'; })(document.documentElement, navigator.language);
         // Vakit çizimden önce belli olsun ki gökyüzü sonradan renk değiştirmesin.
         (function (s) { document.documentElement.dataset.vakit = s < 6 || s >= 20 ? 'gece' : s < 10 ? 'sabah' : s < 17 ? 'gunduz' : 'aksam'; })(new Date().getHours());
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400..900&display=swap">
-    <link rel="stylesheet" href="assets/css/apartman.css?v=19">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/arkadas.css?v=23">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/ekosistem.css?v=23">
-    <link rel="stylesheet" href="../oyunlar/ortak/css/pencere.css?v=23">
+    <link rel="stylesheet" href="assets/css/apartman.css?v=20">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/arkadas.css?v=24">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/ekosistem.css?v=24">
+    <link rel="stylesheet" href="../oyunlar/ortak/css/pencere.css?v=24">
     <script>window.WN = {}; // ortak/js/nerdy.js buraya yazar</script>
-    <script defer src="../oyunlar/ortak/js/nerdy.js?v=23"></script>
-    <script defer src="assets/js/oyunlar.js?v=19"></script>
-    <script defer src="assets/js/apartman.js?v=19"></script>
-    <script type="module" src="assets/js/arkadas.js?v=19"></script>
+    <script defer src="../oyunlar/ortak/js/nerdy.js?v=24"></script>
+    <script defer src="assets/js/oyunlar.js?v=20"></script>
+    <script defer src="assets/js/apartman.js?v=20"></script>
+    <script type="module" src="assets/js/arkadas.js?v=20"></script>
 </head>
 <body>
-<a class="atla" href="#daireler">Dairelere geç</a>
+<a class="atla" href="#daireler" data-en="Skip to the games">Dairelere geç</a>
 
 <header class="gok">
     <div class="yildizlar" aria-hidden="true"></div>
@@ -37,6 +39,7 @@
     <div class="kapi">
         <button type="button" class="arkadaslar ek-ark-d" id="arkadaslar" hidden><svg class="posta" viewBox="0 0 44 40" aria-hidden="true"><path class="bayrak" d="M36 20V7h7v6h-4.500v7z" fill="#ffcf3a" stroke="#3a1420" stroke-width="1.800" stroke-linejoin="round"/><path d="M2 36V17A11 11 0 0 1 13 6h16a11 11 0 0 1 11 11v19z" fill="#d8323f" stroke="#3a1420" stroke-width="2.200" stroke-linejoin="round"/><path d="M2 36V17a11 11 0 0 1 22 0v19z" fill="#f0525a" stroke="#3a1420" stroke-width="2.200" stroke-linejoin="round"/><g fill="#fff" stroke="#3a1420" stroke-width="1.700"><circle cx="8.700" cy="18" r="4"/><circle cx="17.500" cy="18" r="4"/></g><circle cx="9.300" cy="18.300" r="1.600" fill="#3a1420"/><circle cx="16.900" cy="18.300" r="1.600" fill="#3a1420"/><path d="M7 27.500h12" stroke="#3a1420" stroke-width="3" stroke-linecap="round"/></svg><span>Arkadaşlar</span><span class="ek-rozet" hidden></span></button>
         <button type="button" class="hesap ek-hesap" id="hesap" aria-haspopup="dialog" hidden></button>
+        <div class="dil" id="dil" role="group" aria-label="Dil / Language"><button type="button" lang="tr" aria-label="Türkçe">TR</button><button type="button" lang="en" aria-label="English">EN</button></div>
     </div>
     <div class="bulut b1" aria-hidden="true"></div>
     <div class="bulut b2" aria-hidden="true"></div>
@@ -49,44 +52,37 @@
             <p class="selamlama" id="selamlama" role="status"></p>
         </div>
         <div class="raf" aria-hidden="true"></div>
-        <h1 aria-label="HouseNerd"><span aria-hidden="true"><i>H</i><i>o</i><i>u</i><i>s</i><i>e</i><i class="n">N</i><i class="n">e</i><i class="n">r</i><i class="n gevsek">d</i></span></h1>
+        <h1 aria-label="NerdHouse"><span aria-hidden="true"><i class="n">N</i><i class="n">e</i><i class="n">r</i><i class="n">d</i><i>H</i><i>o</i><i>u</i><i>s</i><i class="gevsek">e</i></span></h1>
         <div class="iskele" aria-hidden="true"></div>
     </div>
     <div class="cati" data-cizim="bina/cati" aria-hidden="true"></div>
 </header>
 
 <main class="bina">
-    <section class="alinlik">
-        <p>Her dairede başka bir oyun, her oyunda başka bir komşu. Asansöre bin, zilleri çal, kapısı açık olanla oyna.</p>
-        <a class="dugme ana" id="ilkOyun" href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd’i oyna</a>
-        <a class="dugme" href="#giris">Zil paneli</a>
-    </section>
+    <nav class="alinlik" aria-label="Oyunlar" data-en-ad="Games"><ul id="kisayol"></ul></nav>
 
     <div class="katlar" id="daireler">
-        <nav class="asansor" aria-label="Asansör">
+        <nav class="asansor" aria-label="Asansör" data-en-ad="Lift">
             <div class="kabin">
-                <button type="button" id="yukari" aria-label="Üst kata çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l8 11H4z"/></svg></button>
+                <button type="button" id="yukari" aria-label="Üst kata çık" data-en-ad="Go up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l8 11H4z"/></svg></button>
                 <output id="gosterge" aria-live="off"><b>1</b><small></small></output>
-                <button type="button" id="asagi" aria-label="Alt kata in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18L4 7h16z"/></svg></button>
+                <button type="button" id="asagi" aria-label="Alt kata in" data-en-ad="Go down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18L4 7h16z"/></svg></button>
             </div>
         </nav>
         <ol id="liste"></ol>
     </div>
 
-    <section class="giris" id="giris" aria-labelledby="zilBaslik">
+    <section class="giris" id="giris" aria-label="Zil paneli" data-en-ad="Doorbells">
         <div class="sokak" data-cizim="bina/giris" aria-hidden="true"></div>
         <div class="zilpaneli">
-            <h2 id="zilBaslik">Zil paneli</h2>
-            <p id="ozet"></p>
             <ul id="ziller"></ul>
         </div>
     </section>
 </main>
 
 <footer>
-    <p>HouseNerd seni oyunların kapısına götürür; her oyun kendi sayfasında açılır.</p>
-    <p><a href="https://emirhan-ozz.github.io/WordNerdRevolution/about.html">WordNerd hakkında</a></p>
+    <p>Emirhan Öz &amp; Deniz Acar</p>
 </footer>
-<noscript><p class="nojs">Daireleri görmek için JavaScript gerekiyor. <a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd’i doğrudan oyna</a>.</p></noscript>
+<noscript><p class="nojs">JavaScript gerekiyor / JavaScript is required. <a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a></p></noscript>
 </body>
 </html>

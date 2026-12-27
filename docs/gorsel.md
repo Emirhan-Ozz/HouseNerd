@@ -32,11 +32,11 @@ güvenlik için okundu, açık bulunmadı. SQL testi 24/24, `kontrol.mjs` 174 sa
 
 Bu iş görsel dalda yapılır, bekçinin listesinde değildir. İkisi aynı CSS'e dokunmasın.
 
-**Sorun:** Sekiz oyunda aynı "HouseNerd" hapı, aynı ince çizgi simgeler, sağda eşit ağırlıkta 5-6 düğme. BallNerd, FastNerd ve BlockNerd'de menü sahnenin üstünde yüzen koyu ya da beyaz haplar. Hiçbiri oyunun dünyasından bir nesne gibi durmuyor.
+**Sorun:** Sekiz oyunda aynı "NerdHouse" hapı, aynı ince çizgi simgeler, sağda eşit ağırlıkta 5-6 düğme. BallNerd, FastNerd ve BlockNerd'de menü sahnenin üstünde yüzen koyu ya da beyaz haplar. Hiçbiri oyunun dünyasından bir nesne gibi durmuyor.
 
 **Ortak kurallar**
 - [x] Sağ taraf sadeleşir: hesap, arkadaşlar ve ayarlar kalır. Tema, göz ve dil Ayarlar'a taşınır; Ayarlar'da yoksa önce oraya eklenir, hiçbir özellik kaybolmaz.
-- [x] HouseNerd düğmesi her oyunda aynı kapı fikridir ama o oyunun malzemesinden yapılır. Yeri değişmez: sol kenardan en çok 24 piksel.
+- [x] NerdHouse düğmesi her oyunda aynı kapı fikridir ama o oyunun malzemesinden yapılır. Yeri değişmez: sol kenardan en çok 24 piksel.
 - [x] Seçili sayfa beyaz hapla değil, oyunun kendi işaretiyle belli olur.
 - [x] Bütün düğmelerin üzerine gelme, basma ve klavye odağı hâli vardır; "az hareket" ayarında kıpırdamaz.
 

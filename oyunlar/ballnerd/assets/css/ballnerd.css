@@ -115,3 +115,5 @@ main { position: relative; z-index: 1; pointer-events: none } main > .ic > *:not
 }
 html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .01ms !important; transition-duration: .01ms !important } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important } }
 @supports not (translate: 0 0) { .hud-mesaj, .hud-alt { transform: translateX(-50%) } }
+/* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
+.ana-sol h1 { margin-bottom: 20px; }

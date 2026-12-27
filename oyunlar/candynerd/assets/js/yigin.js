@@ -1,15 +1,15 @@
 // Vitrindeki şeker yığını: gerçekten düşer, çarpışır, tutulup fırlatılır, dokununca patlar.
-import { resim } from './sahne.js?v=17';
-import { SEKERLER, RENKLER } from './sekerler.js?v=17';
-import { azHareket } from './parca.js?v=17';
-import { cal } from './ses.js?v=17';
+import { resim } from './sahne.js?v=18';
+import { SEKERLER, RENKLER } from './sekerler.js?v=18';
+import { azHareket } from './parca.js?v=18';
+import { cal } from './ses.js?v=18';
 const EK = ['biskuvi2', 'yumurta', 'karamel', 'dahi', 'ari', 'kazan'];
 export function yigin(kutu) {
   const t = document.createElement('canvas'), x = t.getContext('2d'); t.className = 'yigin'; t.setAttribute('aria-hidden', 'true'); kutu.prepend(t);
-  let W = 0, H = 0, o = 1, top = [], im = {}, acik = true, tut = null, uyku = 0, son = 0, r0 = 30, parca = [], gorunur = true; const sakin = azHareket();
+  let W = 0, H = 0, Z = 0, o = 1, top = [], im = {}, acik = true, tut = null, uyku = 0, son = 0, r0 = 30, parca = [], gorunur = true; const sakin = azHareket();
   const yeni = (y = -r0 - Math.random() * H) => { const ad = Math.random() < .86 ? SEKERLER[Math.floor(Math.random() * 6)] : EK[Math.floor(Math.random() * EK.length)], r = r0 * (.86 + Math.random() * .34); return { x: r + Math.random() * (W - r * 2), y, vx: Math.random() * 60 - 30, vy: 0, r, a: Math.random() * 7, w: Math.random() * 2 - 1, ad }; };
   async function boyut() {
-    const b = kutu.getBoundingClientRect(), eW = W; if (!b.width) return; W = b.width; H = b.height; o = Math.min(devicePixelRatio || 1, 2); t.width = W * o; t.height = H * o; r0 = W < 600 ? 21 : 33; const n = Math.round(Math.min(W < 600 ? 44 : 84, W * H * .3 / (Math.PI * r0 * r0) * .8));
+    const b = kutu.getBoundingClientRect(), eW = W; if (!b.width) return; W = b.width; H = b.height; Z = H - (kutu.querySelector('.tezgah')?.offsetHeight || 0) * .8; /* şekerler tezgâhın kremasına oturur */ o = Math.min(devicePixelRatio || 1, 2); t.width = W * o; t.height = H * o; r0 = W < 600 ? 21 : 33; const n = Math.round(Math.min(W < 600 ? 44 : 84, W * H * .3 / (Math.PI * r0 * r0) * .8));
     if (Math.abs(eW - W) > 40) { top = Array.from({ length: n }, () => yeni()); im = {}; await Promise.all([...SEKERLER, ...EK].map(async a => { im[a] = await resim(a + '!', Math.round(r0 * 2.5 * o)); })); if (sakin) for (let i = 0; i < 500; i++) adim(1 / 60); } uyku = 0; don();
   }
   function adim(dt) {
@@ -20,7 +20,7 @@ export function yigin(kutu) {
         const a = top[i], b = top[j], dx = b.x - a.x, dy = b.y - a.y, R = (a.r + b.r) * .9; if (Math.abs(dx) > R || Math.abs(dy) > R) continue; const u = Math.hypot(dx, dy) || .01; if (u >= R) continue; const nx = dx / u, ny = dy / u, e = (R - u) * .5; const am = tut?.p === a ? 0 : tut?.p === b ? 2 : 1, bm = 2 - am;
         a.x -= nx * e * am; a.y -= ny * e * am; b.x += nx * e * bm; b.y += ny * e * bm; const v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; if (v < 0) { const q = -v * .58; a.vx -= nx * q * am; a.vy -= ny * q * am; b.vx += nx * q * bm; b.vy += ny * q * bm; const te = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx; a.vx += -ny * te * .04; a.vy += nx * te * .04; b.vx -= -ny * te * .04; b.vy -= nx * te * .04; a.w += te / a.r * .03; b.w += te / b.r * .03; if (v < -340 && !sakin) cal('carp', Math.min(.16, -v / 7000)); }
       }
-      for (const p of top) { const r = p.r * .9; if (p.y > H - r) { p.y = H - r; if (p.vy > 0) p.vy *= -.25; p.vx *= .97; p.w += (p.vx / p.r - p.w) * .2; } if (p.x < r) { p.x = r; p.vx = Math.abs(p.vx) * .5; } if (p.x > W - r) { p.x = W - r; p.vx = -Math.abs(p.vx) * .5; } }
+      for (const p of top) { const r = p.r * .9; if (p.y > Z - r) { p.y = Z - r; if (p.vy > 0) p.vy *= -.25; p.vx *= .97; p.w += (p.vx / p.r - p.w) * .2; } if (p.x < r) { p.x = r; p.vx = Math.abs(p.vx) * .5; } if (p.x > W - r) { p.x = W - r; p.vx = -Math.abs(p.vx) * .5; } }
     }
   }
   function kare(z) {

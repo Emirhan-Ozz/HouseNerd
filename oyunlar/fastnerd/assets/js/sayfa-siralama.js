@@ -1,10 +1,10 @@
 // Sürüş biçimi başına en yüksek skor, yanında metre ve araba. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { D } from './kayit.js?v=12';
-import { T } from './dil.js?v=12';
-import { oda, odaAc } from './oda.js?v=12';
-import { vurguKur } from './uygulama.js?v=12';
-import { MOD } from './modlar.js?v=12';
-import { ARABA } from './araclar.js?v=12';
+import { D } from './kayit.js?v=13';
+import { T } from './dil.js?v=13';
+import { oda, odaAc } from './oda.js?v=13';
+import { vurguKur } from './uygulama.js?v=13';
+import { MOD } from './modlar.js?v=13';
+import { ARABA } from './araclar.js?v=13';
 const modlar = Object.entries(MOD).map(([id, m]) => ({ id, ad: m.ad }));
 const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan), ek: [a.metre !== undefined && `${sayi(a.metre)} m`, ARABA[a.araba] && T(...ARABA[a.araba].ad)] });
 // Arkadaki yol, Skorlar'daki gibi. Sahne açılamasa da liste okunur.
@@ -16,8 +16,8 @@ async function sahne(ic) {
   oda.kare = dt => { t += dt; s.kare(dt, dt, 0, { dunya: D.secim.dunya, duz: 1, vitrin: { aci: 2.5 + Math.sin(t * .12) * .5, yuk: .3, uzak: 15, dx: innerWidth < 900 ? 0 : -5, fov: .7 } }); };
 }
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=23')
-    : await import('../../../ortak/js/siralama.js?v=23');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=24')
+    : await import('../../../ortak/js/siralama.js?v=24');
   if (!ic.isConnected) return;
   vurguKur(D.secim.dunya);
   const kapat = await ac(ic, { ...k, oyun: 'fastnerd', T, modlar, yaz });

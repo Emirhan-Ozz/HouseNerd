@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**NerdHouse: ad, dil, az yazı (27.12.2026)** Görünen ad HouseNerd'den NerdHouse'a döndü; depo, klasör ve adres (`/HouseNerd/`) aynı kaldı, çünkü WordNerd ve paylaşılmış bağlantılar o adresi kullanıyor. Portala İngilizce eklendi. Dil sırası bütün sitelerde aynı: elle seçilen (`wn_ui_lang`), oyunun kendi kaydı, tarayıcının dili (Türkçe değilse İngilizce). Oyun kodu bu anahtara doğrudan yazmaz, `ortak/js/arkadas.js` içindeki `dilSec` yazar. Tanıtım ve açıklama cümleleri kaldırıldı; sayı, ödül ve başarım koşulu, onay ve hata yazıları kaldı. **Yeni sayfaya açıklama cümlesi ekleme, göster.** Portaldaki oyun görüntüleri `cizim/oyun-kaydi.mjs` ile yeniden çekilir. CandyNerd'de şekerler tezgahın üstüne dökülür, on kat `ada-harita.js` haritasında. Sürümler: ortak 24, web 20. Geri dönüş noktası `dc9203b`. WordNerd'ün aynı işi kendi deposunda `az-yazi` dalında, yayına alınmadı.
+
+**Dikkat** Gece dalı (`gece/hesap-ve-liderlik`) birleştirilirken eski ad ve eski cümleler geri gelmesin; sürüm numaraları yeniden eşitlensin.
+
 **İkinci yayın (27.12.2026)** On sitenin yeni menüsü ve NoWorryNerd sıralaması `main`e alındı (geri dönüş noktası `86e7c7a`). Emirhan SQL dosyalarını ve `hn-dogrula`, `hn-satranc` fonksiyonlarını kurdu, WordNerd'in giriş penceresi de yayında. Gece dalının `ab1a767` ve `55d5672` commit'leri kontrolden geçmediği için alınmadı; bekçi listenin kalanını sürdürüyor. Birleştirirken `?v=` sayıları her oyunda tek değere çekilir.
 
 **NoWorryNerd oyun başına sıralama (27.12.2026)** Tamamlandı, NoWorryNerd sürümü 14, ortak 22 (`siralama.js` ve `profil.js` değiştiği için bütün oyunlar ve portal da arttı). `#/siralama` 18 resimli oyun düğmesi (`#/siralama/<oyun>` doğrudan açar); oyun girişinde ve sonunda ilk beş ve kendi sıran (`assets/js/skor.js`); profilde "Oyun başına en iyi" (18 satır); Demli, Düğme ve Mutfak sürerken ara durum gönderiyor. Yeni SQL yok. Kararlar `docs/plan.md` sonunda.

@@ -1,5 +1,5 @@
 // Sesler dosyadan gelmez, tarayıcıda üretilir: patlayan şeker, yuvarlanan oklava, fokurdayan kazan, vızıldayan arı.
-import { D } from './kayit.js?v=17';
+import { D } from './kayit.js?v=18';
 let ac = null, ana = null, gurultu = null; const son = {};
 function hazirla() {
   if (!ac) {

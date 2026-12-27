@@ -93,3 +93,6 @@ html[data-sayfa=garaj] body { overflow: hidden } .s-garaj .ic { height: calc(100
   .s-garaj .ic { display: grid; grid-template-columns: 118px 1fr 330px; height: calc(100dvh - 62px); min-height: 0; padding: 0 10px 8px; gap: 8px } html[data-sayfa=garaj] body { overflow: hidden } .gr-don { height: auto } .gr-liste, .gr-bilgi { order: 0 } .gr-l { display: grid; overflow: auto; padding: 0 } .gr-l button { width: auto } .gr-bilgi { margin: 0; max-height: 100%; padding: 14px 16px } .gr-ic { min-height: 0 } .s-gunluk .ic { padding: 0 14px 10px } .gn h1 { font-size: 28px } .gn-tak { display: none } .gn-m { margin: 10px 0 }
 }
 html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } html.sakin .teklif .buyuk i { animation-duration: 5.2s !important } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } .teklif .buyuk i { animation-duration: 5.2s !important } }
+/* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
+.ana-sol h1 { margin-bottom: 18px; }
+.modlar + .mod-soz:empty + .gaz { margin-top: 16px; }

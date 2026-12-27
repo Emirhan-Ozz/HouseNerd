@@ -13,19 +13,19 @@
     <script>
         // Sayfa çizilmeden önce dil: önce kendi kaydı, yoksa WordNerd'de seçilen
         window.WN = {}; // ortak/js/nerdy.js buraya yazar
-        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('runnerd-1')) || {}; } catch (e) { } d.lang = k.dil || (o('wn_ui_lang') === 'en' ? 'en' : 'tr'); if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); })(document.documentElement);
+        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('runnerd-1')) || {}; } catch (e) { } d.lang = /^tr/i.test(o('wn_ui_lang') || k.dil || navigator.language) ? 'tr' : 'en'; if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="../ortak/css/gecis.css?v=23">
+    <link rel="stylesheet" href="../ortak/css/gecis.css?v=24">
     <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@500..900&display=swap">
-    <link rel="stylesheet" href="../ortak/css/arkadas.css?v=23">
-    <link rel="stylesheet" href="../ortak/css/ekosistem.css?v=23">
-    <link rel="stylesheet" href="assets/css/runnerd.css?v=14">
-    <link rel="stylesheet" href="assets/css/menu.css?v=14">
-    <script defer src="../ortak/js/nerdy.js?v=23"></script>
-    <script type="module" src="assets/js/uygulama.js?v=14"></script>
+    <link rel="stylesheet" href="../ortak/css/arkadas.css?v=24">
+    <link rel="stylesheet" href="../ortak/css/ekosistem.css?v=24">
+    <link rel="stylesheet" href="assets/css/runnerd.css?v=15">
+    <link rel="stylesheet" href="assets/css/menu.css?v=15">
+    <script defer src="../ortak/js/nerdy.js?v=24"></script>
+    <script type="module" src="assets/js/uygulama.js?v=15"></script>
 </head>
 <body>
 <canvas id="sahne" aria-hidden="true"></canvas>

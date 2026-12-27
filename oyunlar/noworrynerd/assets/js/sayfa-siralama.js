@@ -1,10 +1,10 @@
 // Her mini oyunun kendi sıralaması (#/siralama/<oyun>) ve profil. Sayfaların kendisi ortak/js/siralama.js ve profil.js'tedir.
-import { T } from './dil.js?v=15';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=15';
-import { yerSvg } from './yerler.js?v=15';
-import { D } from './kayit.js?v=15';
-import { esc } from './parca.js?v=15';
-import { yaz } from './skor.js?v=15';
+import { T } from './dil.js?v=16';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=16';
+import { yerSvg } from './yerler.js?v=16';
+import { D } from './kayit.js?v=16';
+import { esc } from './parca.js?v=16';
+import { yaz } from './skor.js?v=16';
 const modlar = () => OYUNLAR.map(o => ({ id: o.id, ad: o.ad, yon: o.tablo.yon, ozet: o.id === 'zar', tekil: !!o.kalici, resim: yerSvg(o.id) }));
 // Zarda kazanma sayısı da görünür: aynı yanıtı veren, galibiyetleri ekleyen ayrı okuma.
 const cagri = (s, sayfa, boyut) => (s.mod === 'zar'
@@ -17,7 +17,7 @@ const enIyi = {
 };
 export default async (ic, k) => {
   const profil = k.sayfa === 'profil';
-  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=23') : await import('../../../ortak/js/siralama.js?v=23');
+  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=24') : await import('../../../ortak/js/siralama.js?v=24');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar: modlar(), yaz, cagri,
     ...(profil ? { enIyi } : { mod: k.yol[0], altBaslik, secildi: id => history.replaceState(history.state, '', '#/siralama/' + id) }) });
 };

@@ -106,3 +106,5 @@ main { position: relative; z-index: 1; pointer-events: none } main > .ic > *, ma
 }
 html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important } }
 html.sakin .h-ucan span { animation-duration: .9s !important; animation-name: ucS !important } @keyframes ucS { 0%, 80% { opacity: 1 } 100% { opacity: 0 } } @media (prefers-reduced-motion: reduce) { .h-ucan span { animation-duration: .9s !important; animation-name: ucS !important } }
+/* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
+.s-ana h1 { margin-bottom: 12px; }

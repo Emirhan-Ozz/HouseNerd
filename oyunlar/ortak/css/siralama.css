@@ -54,3 +54,4 @@
   .srl-liste li { gap: 7px; padding-inline: 4px 8px; }
   .srl-harf { width: 28px; height: 28px; }
 }
+.srl-bilgi { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: 10px; border-radius: 50%; background: var(--line, #8883); color: var(--ink); font-weight: 800; font-style: italic; cursor: help; }

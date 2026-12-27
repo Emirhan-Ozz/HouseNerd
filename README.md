@@ -1,4 +1,4 @@
-# HouseNerd
+# NerdHouse
 
 **Hemen oyna: https://emirhan-ozz.github.io/HouseNerd/**
 
@@ -82,8 +82,8 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 | `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
 | `js/hesap-menu.js`, `js/hesap-ekran.js` | Hesap düğmesi, giriş, kayıt, kurtarma kodu ve çıkış onayı. Pencere ilk tıklamada yüklenir. Oyun sürerken açılmaz. |
 | `js/bulut.js` | Dokuz oyunun yerel kaydı, üye değişimi ve hesaptaki ilerlemeyle eşitleme |
-| `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
-| `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
+| `js/ev.js` | NerdHouse'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
+| `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve NerdHouse'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
 | `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 

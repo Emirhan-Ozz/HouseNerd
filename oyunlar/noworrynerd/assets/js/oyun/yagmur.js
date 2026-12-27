@@ -1,9 +1,9 @@
 // Kelime Yağmuru: bulutlardan kelime yağıyor, suya düşmeden yaz. Telefonda kendi klavyesi var.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, bulut, gec } from '../cizgi.js?v=15';
-import { dalga } from '../sahneler.js?v=15';
-import { esya } from '../esya.js?v=15';
-import { dil } from '../dil.js?v=15';
-import { YAGMUR } from '../kelimeler.js?v=15';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, bulut, gec } from '../cizgi.js?v=16';
+import { dalga } from '../sahneler.js?v=16';
+import { esya } from '../esya.js?v=16';
+import { dil } from '../dil.js?v=16';
+import { YAGMUR } from '../kelimeler.js?v=16';
 const TUSLAR = { tr: ['ERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZCVBNMÖÇ⌫'], en: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫'] }, RENK = [MERCAN, DENIZ, MOR, '#e08a12', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, d = dil(), L = YAGMUR[d], bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), KH = dik ? Math.min(330, H * .32) : 0, SU = H - KH - (dik ? 46 : 74); let kel = [], sonra = .3, can = 5, yazilan = 0, hedef = null, g = 0, sev = 1, yanlis = 0, torba = [], harf = 0, bitti = false, tusB = {}, ilk = true; const bilgi = () => o.bilgi([{ i: 'kalp', m: can + '', r: can < 2 }, { i: 'yagmur', m: yazilan + '' }]);

@@ -8,8 +8,8 @@
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=23';
-import { gecmis } from './sonuc.js?v=23';
+import { uyeMi, rpc, degisince } from './hesap.js?v=24';
+import { gecmis } from './sonuc.js?v=24';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -34,7 +34,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=23', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=24', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -146,11 +146,11 @@ export default async function siralama(ic, c) {
     if (sayfa > sayfaSayisi) { sayfa = sayfaSayisi; return void yukle(); }
     const uye = uyeMi(), satir = r => sunucuSatiri(r, v.galibiyet);
     let altNot = '';
-    if (!uye) altNot = `<div class="srl-not"><p>${T('Sıralamaya girmek için giriş yap. Misafir sonuçları yalnızca bu tarayıcıda kalır.', 'Sign in to appear here. Guest results stay in this browser.')}</p>${girisDugmesi()}</div>`;
+    if (!uye) altNot = `<div class="srl-not">${girisDugmesi()}</div>`;
     else if (!v.ben) altNot = `<div class="srl-not"><p>${T('Bu listede henüz sonucun yok.', 'You have no result on this list yet.')}</p></div>`;
     else if (!v.satirlar.some(r => r.ben)) altNot = `<div class="srl-kendi"><h2>${T('Senin sıran', 'Your rank')}</h2><ol class="srl-liste">${satir(v.ben)}</ol></div>`;
-    const takipNotu = s.kapsam === 'takip' && toplam <= 1 ? `<p class="srl-soluk">${T('Takip ettiklerin burada görünür. Oyuncu takibi WordNerd’deki profillerden yapılır.', 'Players you follow show up here. You can follow players from their WordNerd profiles.')}</p>` : '';
-    const sinirNotu = v.satirlar.some(r => r.dogrulama === 'sinir') ? `<p class="srl-soluk">${T('Bu puanlar tarayıcıdan gelir; sunucu yalnızca süre ve üst sınır denetler.', 'These scores come from the browser; the server only checks time and upper limits.')}</p>` : '';
+    const takipNotu = s.kapsam === 'takip' && toplam <= 1 ? `<p class="srl-soluk">${T('Oyuncuları WordNerd profillerinden takip edebilirsin.', 'Follow players from their WordNerd profiles.')}</p>` : '';
+    const sinirNotu = v.satirlar.some(r => r.dogrulama === 'sinir') ? `<span class="srl-bilgi" tabindex="0" role="note" title="${T('Bu puanlar tarayıcıdan gelir; sunucu yalnızca süre ve üst sınır denetler.', 'These scores come from the browser; the server only checks time and upper limits.')}" aria-label="${T('Bu puanlar tarayıcıdan gelir; sunucu yalnızca süre ve üst sınır denetler.', 'These scores come from the browser; the server only checks time and upper limits.')}">i</span>` : '';
     const liste = v.satirlar.length
       ? `<ol class="srl-liste" aria-label="${T('Sıralama', 'Leaderboard')}">${v.satirlar.map(satir).join('')}</ol>`
       : `<div class="srl-ileti"><h2>${T('Henüz sonuç yok', 'No results yet')}</h2><p>${s.donem === 'tum' ? T('İlk sırayı sen al.', 'Be the first on the list.') : T('Bu dönemde henüz kimse oynamadı.', 'Nobody has played in this period yet.')}</p></div>`;

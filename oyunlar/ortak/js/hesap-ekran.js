@@ -1,6 +1,6 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=23';
+import { ikon } from './ikon.js?v=24';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -146,8 +146,8 @@ function girisPenceresi() {
   const yaz = () => {
     d.querySelector('#ekHpBaslik').textContent = kayit ? T('Hesap aç', 'Create an account') : T('Giriş yap', 'Sign in');
     d.querySelector('#ekHpNot').textContent = kayit
-      ? T('E-posta istenmez. Sana bir kurtarma kodu verilir; şifreni unutursan onunla yenilersin.', 'No email needed. You get a recovery code; use it if you forget your password.')
-      : T('WordNerd hesabın burada da geçerli. Hesap açmadan da oynayabilirsin.', 'Your WordNerd account works here too. You can also play without one.');
+      ? T('E-posta yok, kurtarma kodu var.', 'No email, just a recovery code.')
+      : '';
     for (const e of d.querySelectorAll('[data-kayit]')) e.hidden = !kayit;
     sifre2.disabled = !kayit;
     for (const i of [ad, sifre, sifre2]) { i.required = !i.disabled; i.readOnly = gonderiliyor; }
@@ -230,7 +230,7 @@ function hesapPenceresi() {
   const k = kutu(), ben = H.ben();
   pen = { degisti: () => { if (H.ben()?.id !== ben.id) k.kapat(); } };
   k.ciz(esc(ben.username), `<div class="ek-hp-govde">
-      <p class="ek-soluk">${T('WordNerd hesabınla girdin. Bu tarayıcıda bütün Nerd oyunlarında girili görünürsün.', 'You are signed in with your WordNerd account, in every Nerd game on this browser.')}</p>
+      
       <a class="ek-hp-bag" href="${WORDNERD}settings.html" target="_blank" rel="noopener">${T('Hesap ayarları', 'Account settings')}<small>${T('WordNerd’de, yeni sekmede açılır', 'Opens WordNerd in a new tab')}</small></a>
       ${C.oyun === 'housenerd' ? `<a class="ek-hp-bag" href="${new URL('../../chessnerd/#/profil', import.meta.url).href}">${T('Profilim', 'My profile')}</a>` : ''}
     </div>
