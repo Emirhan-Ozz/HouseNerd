@@ -1,7 +1,7 @@
 // Vızıltı: piknik örtüsüne konan sinekleri kovala. Arılar komşumuz, onlara dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=6';
-import { ESYA, parca, esya } from '../esya.js?v=6';
-import { palmiye } from '../sahneler.js?v=6';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=7';
+import { ESYA, parca, esya } from '../esya.js?v=7';
+import { palmiye } from '../sahneler.js?v=7';
 const SURE = 45;
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, cy = (H + ust) / 2 + 6, TW = dik ? 520 : Math.min(W - 160, 860), TH = dik ? H - ust - 120 : H - ust - 70, X0 = cx - TW / 2, Y0 = cy - TH / 2;

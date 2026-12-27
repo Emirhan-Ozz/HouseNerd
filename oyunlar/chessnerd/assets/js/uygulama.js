@@ -1,24 +1,24 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=12';
-import { T, dil } from './dil.js?v=12';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=12';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=9';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=12';
-import { Tahta, tahtalar } from './tahta.js?v=12';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=12';
-import { cal } from './ses.js?v=12';
+import { D, sakla, hepsiniSil, oku, gunNo } from './kayit.js?v=13';
+import { T, dil } from './dil.js?v=13';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=13';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=13';
+import { Tahta, tahtalar } from './tahta.js?v=13';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=13';
+import { cal } from './ses.js?v=13';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=12'), oyna: () => import('./sayfa-oyun.js?v=12'), canli: () => import('./sayfa-canli.js?v=12'), bulmaca: () => import('./sayfa-bulmaca.js?v=12'),
-  analiz: () => import('./sayfa-analiz.js?v=12'), kur: () => import('./sayfa-kur.js?v=12'), ogren: () => import('./sayfa-ogren.js?v=12'), defter: () => import('./sayfa-defter.js?v=12'),
+  '': () => import('./sayfa-ana.js?v=13'), oyna: () => import('./sayfa-oyun.js?v=13'), canli: () => import('./sayfa-canli.js?v=13'), bulmaca: () => import('./sayfa-bulmaca.js?v=13'),
+  analiz: () => import('./sayfa-analiz.js?v=13'), kur: () => import('./sayfa-kur.js?v=13'), ogren: () => import('./sayfa-ogren.js?v=13'), defter: () => import('./sayfa-defter.js?v=13'),
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
-  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti)'), ipucu: () => LAF().slice(2),
+  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
   kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/salon-simge.svg?v=9' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });

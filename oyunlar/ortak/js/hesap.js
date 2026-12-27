@@ -44,7 +44,7 @@ function kitaplik() {
   if (globalThis.supabase?.createClient) return Promise.resolve();
   return new Promise((tamam, hata) => {
     const s = document.createElement('script');
-    s.src = new URL('./vendor/supabase.js?v=9', import.meta.url).href;
+    s.src = new URL('./vendor/supabase.js?v=10', import.meta.url).href;
     s.onload = () => tamam();
     s.onerror = () => { s.remove(); hata(new Error('supabase-js yüklenemedi')); };
     document.head.append(s);
@@ -235,6 +235,8 @@ sonHal = JSON.stringify(ben());
 
 addEventListener('storage', e => { if (e.key === null || e.key === 'wn_auth' || e.key === 'wn_me') haber(); });
 addEventListener('pageshow', e => { if (e.persisted) { denetle(); haber(); } });
+// Mobil tarayıcı askıya aldığı sekmenin storage olayını geciktirebilir.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { denetle(); haber(); } });
 for (const olay of ['pointerdown', 'keydown', 'scroll', 'touchstart']) {
   document.addEventListener(olay, () => { if (Date.now() - sonDokunus > 5000) dokun(); }, { passive: true, capture: true });
 }

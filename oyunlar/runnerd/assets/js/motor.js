@@ -1,5 +1,5 @@
 // Koşunun kuralları: hareket, çarpışma, simit, güçler, puan. Ekranı bilmez; olan biteni olay listesi olarak döndürür.
-import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, hiz, nesneYeri, rng } from './parkur.js?v=6';
+import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, hiz, nesneYeri, rng } from './parkur.js?v=7';
 export const ADIM = 1 / 120, UCUS = 7.4, TOKEZ = 6, KILPAYI = 25, HARFLER = 'NERDY';
 const BOY = 1.5, EGIK = .78, EN = .36, ON = .28, SAGA = SERIT / .165;
 /** Güçlerin süresi (sn): başlangıç ve her yükseltmede eklenen */

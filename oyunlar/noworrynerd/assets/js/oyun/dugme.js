@@ -1,7 +1,7 @@
 // O Düğmeye Basma! Kırk basış, kırk bahane. Kayıt tutulur, kaldığın yerden sürer.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, gozluk, ara, yildiz, GOVDE } from '../cizgi.js?v=6';
-import { esya } from '../esya.js?v=6';
-import { isinlar, icinde } from '../sahneler.js?v=6';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, gozluk, ara, yildiz, GOVDE } from '../cizgi.js?v=7';
+import { esya } from '../esya.js?v=7';
+import { isinlar, icinde } from '../sahneler.js?v=7';
 const SON = 40;
 export default function (o) {
   const { W, H, T, dik, ust } = o, k = o.c.kalici; k.n ||= 0; if (k.n >= SON) k.n = 0; const cx = W / 2, cy = ust + (H - ust) * (dik ? .56 : .62), R0 = dik ? 128 : 112;

@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=9';
-import { rastKod, kodMu } from './hat.js?v=9';
-import { ikon } from './ikon.js?v=9';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=10';
+import { rastKod, kodMu } from './hat.js?v=10';
+import { ikon } from './ikon.js?v=10';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -42,7 +42,7 @@ function kisi(f) {
 function govde() {
   const l = arkadaslar(), d = Object.keys(K.davet)[0];
   return `<h2>${T('Arkadaşlar', 'Friends')}</h2>
-  <div class="ek-ben">${ner('wave')}<label class="ek-alan">${T('Arkadaşların seni bu adla görür', 'Friends see you by this name')}<input id="ekAd" maxlength="20" autocomplete="nickname" value="${esc(temizAd(C.D.ad))}" placeholder="${T('Oyuncu', 'Player')}"></label></div>
+  <div class="ek-ben">${ner('wave')}<label class="ek-alan">${T('Arkadaşların seni bu adla görür', 'Friends see you by this name')}<input id="ekAd" maxlength="20" autocomplete="nickname" value="${esc(temizAd(C.hesapAdi?.() || C.D.ad))}" ${C.hesapAdi?.() ? 'readonly' : ''} placeholder="${T('Oyuncu', 'Player')}"></label></div>
   ${l.length ? `<ul class="ek-liste">${l.map(kisi).join('')}</ul>` : `<div class="ek-bos">${ner('peek')}<p class="ek-soluk">${T('Henüz arkadaşın yok. Bir bağlantı yolla; açtığı anda bütün Nerd oyunlarında listene girer. Hesap gerekmez.', 'No friends yet. Send a link; the moment they open it they join your list in every Nerd game. No account needed.')}</p></div>`}
   ${d ? `<div class="ek-kutu" style="gap:8px"><p class="ek-soluk">${T('Bu bağlantı tek kişiliktir. Arkadaşın açınca, ikiniz de oyundayken tamamlanır.', 'This link is for one person. It completes once your friend opens it while you are both in a game.')}</p><div class="ek-satir"><input readonly id="ekBag" value="${esc(baglanti(d))}" aria-label="${T('Davet bağlantısı', 'Invite link')}"><button type="button" class="ek-dug ana" data-kopya>${ikon('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="ek-dug" data-yolla>${ikon('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}<button type="button" class="ek-dug yuv" data-iptal="${d}" aria-label="${T('Bağlantıyı iptal et', 'Cancel link')}" title="${T('Bağlantıyı iptal et', 'Cancel link')}">${ikon('trash', 18)}</button></div></div>` : ''}
   <div class="ek-satir">${d ? '' : `<button type="button" class="ek-dug ana" data-ekle>${ikon('plus', 18)}${T('Arkadaş ekle', 'Add a friend')}</button>`}<button type="button" class="ek-dug" data-kodac aria-expanded="${kodAc}">${ikon('link', 18)}${T('Bana bağlantı geldi', 'I have a link')}</button></div>

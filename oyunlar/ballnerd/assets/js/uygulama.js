@@ -1,11 +1,11 @@
 // BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=7';
-import { T, dil } from './dil.js?v=7';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=7';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=9';
-import { ses } from './ses.js?v=7'; import { oda } from './oda.js?v=7'; import { azHareket } from './parca.js?v=7';
+import { D, sakla, hepsiniSil, bugun } from './kayit.js?v=8';
+import { T, dil } from './dil.js?v=8';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=8';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=10';
+import { ses } from './ses.js?v=8'; import { oda } from './oda.js?v=8'; import { azHareket } from './parca.js?v=8';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=7'), rakip: () => import('./sayfa-rakip.js?v=7'), mac: () => import('./sayfa-mac.js?v=7'), ikili: () => import('./sayfa-ikili.js?v=7'), canli: () => import('./sayfa-canli.js?v=7'), okul: () => import('./sayfa-okul.js?v=7'), gunluk: () => import('./sayfa-gunluk.js?v=7'), dakika: () => import('./sayfa-dakika.js?v=7'), dolap: () => import('./sayfa-dolap.js?v=7') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=8'), rakip: () => import('./sayfa-rakip.js?v=8'), mac: () => import('./sayfa-mac.js?v=8'), ikili: () => import('./sayfa-ikili.js?v=8'), canli: () => import('./sayfa-canli.js?v=8'), okul: () => import('./sayfa-okul.js?v=8'), gunluk: () => import('./sayfa-gunluk.js?v=8'), dakika: () => import('./sayfa-dakika.js?v=8'), dolap: () => import('./sayfa-dolap.js?v=8') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({

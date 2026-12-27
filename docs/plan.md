@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 27.12.2026: Ortak menü `hesap-menu.js` ile gelir. Pencere ilk tıklamada, `hesap.js` ilk tıklamada ya da kayıtlı oturum görülünce yüklenir. Misafir olarak devam edilirse Supabase kitaplığı inmez. Hesap adı arkadaşlara gösterilirken yerel takma ad korunur.
+
 - 27.12.2026: İşi önce Codex yapar; limite takılınca görevi Claude (Sonnet) devralır, bekçi yarım saatte bir Codex'i yeniden dener (`ekip.json` `isciler`). İlk karar "yalnızca Codex" idi, Deniz gece 02:50'de değiştirdi.
 - 27.12.2026: Tur süresi 90 dakika. Kontrol komutu bekçide en çok 10 dakika sürebilir; hedef 2 dakikanın altı.
 - 27.12.2026: Kontrol, istenenlere ek olarak oyunların birim testlerini de çalıştırır (hepsi birkaç saniye).

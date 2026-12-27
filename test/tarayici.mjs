@@ -30,6 +30,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
   }
 
   function gonder(method, params = {}, sessionId) {
+    if (chrome.exitCode !== null || chrome.stdio[3].destroyed) return Promise.reject(new Error('Chrome kapandı'));
     const id = ++kimlik;
     return new Promise((tamam, hata) => {
       bekleyen.set(id, { tamam, hata });
@@ -39,6 +40,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
 
   async function ac() {
     sunucu = createServer(sun).listen(0, '127.0.0.1');
+    for (const olay of ['connect', 'upgrade']) sunucu.on(olay, (_, soket) => soket.destroy());
     await once(sunucu, 'listening');
     adres = `http://127.0.0.1:${sunucu.address().port}`;
     const yol = [process.env.CHROME_PATH,
@@ -50,8 +52,16 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
     await mkdir(join(kok, '.ekip'), { recursive: true });
     profil = await mkdtemp(join(kok, '.ekip', 'hesap-'));
     chrome = spawn(yol, ['--headless', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
-      '--disable-component-update', '--disable-sync', '--mute-audio', '--enable-unsafe-swiftshader', '--remote-debugging-pipe', `--user-data-dir=${profil}`, '--no-startup-window'],
-      { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'], windowsHide: true });
+      '--disable-component-update', '--disable-sync', '--mute-audio', '--enable-unsafe-swiftshader', '--remote-debugging-pipe', `--user-data-dir=${profil}`, '--no-startup-window',
+      `--proxy-server=${adres}`, '--proxy-bypass-list=<-loopback>;127.0.0.1'],
+      { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'], windowsHide: true, env: { ...process.env, TEMP: profil, TMP: profil, TMPDIR: profil } });
+    // Chrome örneğin GPU başlatılamadığı için kapanırsa testler süresiz yanıt beklemesin.
+    function kes() {
+      for (const b of bekleyen.values()) b.hata(new Error('Chrome bağlantısı kesildi'));
+      bekleyen.clear();
+    }
+    chrome.stdio[3].on('error', kes);
+    chrome.stdio[4].on('close', kes);
     let tampon = '';
     chrome.stdio[4].setEncoding('utf8').on('data', veri => {
       tampon += veri;
@@ -68,7 +78,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
   }
 
   async function kapat() {
-    if (chrome) {
+    if (chrome && chrome.exitCode === null) {
       const kapandi = once(chrome, 'close');
       await Promise.race([gonder('Browser.close').catch(() => { }), bekle(1500)]);
       await Promise.race([kapandi, bekle(1500)]);
@@ -97,9 +107,9 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       dinleyen.set(sessionId, async (olay, p) => {
         if (olay === 'Runtime.exceptionThrown') hatalar.push(`${yol}: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
         if (konsol && olay === 'Runtime.consoleAPICalled' && p.type === 'error') hatalar.push(`${yol}: console.error ${p.args.map(a => a.description ?? a.value).join(' ')}`);
+        if (olay === 'Network.requestWillBeSent') sekme.istekler.push(p.request.url);
         if (olay !== 'Fetch.requestPaused') return;
         const { requestId, request } = p, url = new URL(request.url);
-        sekme.istekler.push(url.href);
         try {
           if (url.origin === adres && !sekme.engelli?.test(url.pathname)) return void await komut('Fetch.continueRequest', { requestId });
           const r = url.hostname.endsWith('.supabase.co')
@@ -113,7 +123,9 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       });
       await komut('Runtime.enable');
       await komut('Page.enable');
-      await komut('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
+      // Yerel resim, stil ve modülleri tek tek bekletme. HTTP dış bağlantılarını
+      // da yerel vekil durdurur. İstemci dosyası çevrimdışı testte engellenebilir.
+      await komut('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }, { urlPattern: '*vendor/supabase.js*' }] });
       await komut('Network.enable');
       await komut('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] });
       if (ekran) {

@@ -409,6 +409,12 @@ async function tara(cdp, origin, is) {
                 await new Promise(requestAnimationFrame);
                 const stil = getComputedStyle(document.body, '::before');
                 desenler[tema] = stil.maskImage.match(/^url\\("([^"]+)"\\)$/)?.[1] ?? stil.maskImage;
+                // Yoğun yükte iki çizim karesi SVG'nin inmesi için yetmeyebilir.
+                // Tema değişip istek iptal edilmeden, CSS'in başlattığı yüklemeyi bekle.
+                const son = performance.now() + 2000;
+                while (performance.now() < son && !performance.getEntriesByName(desenler[tema]).length) {
+                  await new Promise(ok => setTimeout(ok, 30));
+                }
               }
             } finally {
               kok.dataset.theme = eski;
@@ -464,8 +470,18 @@ async function birimTestleri(oyunListesi, env) {
     });
     dosyalar.push(...adlar.filter(a => a.endsWith('.mjs') && !haric.test(a)).sort().map(a => join(dizin, a)));
   }
-  // Depo kökündeki ortak testler yalnızca tam kontrolde.
-  if (oyunListesi.length > 1) dosyalar.push(join('test', 'hesap.mjs'));
+  // İki hesap testi ayrı Chrome açar. Oyun testleri sürerken birbirlerini
+  // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
+  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs')] : [];
+  const hesapTestleri = async () => {
+    for (const dosya of ortak) await testCalistir([dosya], env);
+  };
+  const sonuclar = await Promise.allSettled([testCalistir(dosyalar, env), hesapTestleri()]);
+  for (const s of sonuclar) if (s.status === 'rejected') throw s.reason;
+  if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
+}
+
+async function testCalistir(dosyalar, env) {
   if (!dosyalar.length) return;
   const cocuk = spawn(process.execPath, ['--test', '--test-concurrency=2', '--test-timeout=25000', ...dosyalar], {
     cwd: kok, env, stdio: ['ignore', 'pipe', 'pipe'], signal: sure.signal,
@@ -477,7 +493,6 @@ async function birimTestleri(oyunListesi, env) {
   }
   const [kod] = await once(cocuk, 'close');
   if (kod !== 0) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
-  else console.log(`Birim testleri: ${dosyalar.length} dosya geçti.`);
 }
 
 let sunucu, chrome, cdp, profil, chromeCikis;

@@ -69,7 +69,7 @@ CSS ya da betik değişince `web/index.html` içindeki `?v=` sayısını artır;
 
 ## Ortak paket (`oyunlar/ortak/`)
 
-ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: temalar ve manzaraları, özel gün temaları, Nerdy, dil ve göz düğmesi, arkadaşlar. Kendi dünyası olan RunNerd, FastNerd, BlockNerd ve FightNerd ile portal bundan yalnızca arkadaşları kullanır. WordNerd'den alındı, düzeltme burada yapılır; oyunların içinde kopyası yoktur. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
+Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd ayrıca temaları, manzaraları, Nerdy'yi, dil ve göz düğmelerini paylaşır. Oyunlar yayınlanırken `ortak/` da yanlarında olmalı.
 
 | Dosya | İşi |
 | --- | --- |
@@ -79,12 +79,15 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 | `js/nerdy.js`, `js/hayat.js` | Nerdy'nin çizimi ve sayfada gezmesi, konuşması |
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
 | `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
+| `js/hesap-menu.js`, `js/hesap-ekran.js` | Hesap düğmesi, giriş, kayıt, kurtarma kodu ve çıkış onayı. Pencere ilk tıklamada yüklenir. Oyun sürerken açılmaz. |
 | `js/ev.js` | HouseNerd'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
 | `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve HouseNerd'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
 | `js/pencere.js`, `css/pencere.css` | Kendi penceresi olmayan sayfalar (portal, WordNerd) için pencere, soru, bildirim |
 | `js/wordnerd.js` | WordNerd köprüsü: orada arkadaş düğmesi, davet kartı ve günün kelimesinin sonucu |
 
-**Arkadaşlar nasıl çalışır:** Hesap yok. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır (hepsi aynı adreste durur); WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
+**Oturum** aynı tarayıcı ve adreste WordNerd ile paylaşılır. Misafirler doğrudan oynayabilir. Üye girişi ve çıkışı açık sekmelere de yansır. Kayıtta kurtarma kodu yalnızca bir kez gösterilir. Şifre yenileme ve hesap ayarları WordNerd'de açılır.
+
+**Arkadaşlık** için hesap gerekmez. Arkadaşlar giriş yapınca hesap adını, çıkınca yerel takma adı görür. Bağlantıyı açan kişi iki tarafın da listesine girer. Liste tarayıcıda durur (`nerd-1`, en çok 30 kişi) ve bütün oyunlarda, portalda ve WordNerd'de ortaktır. WordNerd'deki takip listesiyle birleşmez. Çevrimiçi bilgisi, selam ve çağrı WordNerd'in Supabase projesinin anlık yayın kanalından geçer, veritabanına yazılmaz ama o projenin kotasını kullanır.
 
 **Arkadaşla ne oynanır:** ChessNerd, BallNerd ve TennisNerd'de (tenis, masa tenisi) canlı maç. Ötekilerde yarış: ikisi aynı anda, kendi ekranında, aynı kodla kurulan aynı oyunu oynar, puanlar çubukta karşılaşır (`#/yaris/<kod>`, CandyNerd'de `#/telas/<kod>`). Yarış sayfası `eko.yaris(kod)` alır, `puan(p)`, `bitti(p)` ve `kapat()` çağırır. Yarış, tek kişilik kayıtları (FightNerd'de yarım kalan koşu gibi) değiştirmez.
 
@@ -100,6 +103,7 @@ ChessNerd, CandyNerd, NoWorryNerd, BallNerd ve TennisNerd'in ortak parçası: te
 
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
 - `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
+- `node --test test/hesap-ekran.mjs` portal ve dokuz oyunda hesap penceresini aynı sahte sunucuyla sınar. Tam kontrole dahildir.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 
