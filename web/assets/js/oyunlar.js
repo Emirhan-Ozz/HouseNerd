@@ -4,6 +4,7 @@
 // BİR FİKİR OYUN OLUNCA: durum: 'acik' yap ve link yaz; "Oyna" düğmesi çıkar. Bu depodaki oyunlar için '../oyunlar/<id>/', başka yerdekiler için 'https://...'.
 //
 //   kisi    kaç kişi, simge olarak: 1 tek başına, 2 aynı ekranda iki kişi, c çevrimiçi
+//   tek     oyunun ne olduğunu söyleyen tek kısa cümle, iki dilde
 //   sakin, laflar: iki dilde, [türkçe, ingilizce]. Kapıda başka yazı yok: oyunu assets/oyun/<id>.webm (ve .webp) kendisi gösterir.
 //   durum   'acik'  oynanıyor (link ister)   'fikir'  henüz oynanmıyor   'bos'  kiralık daire
 //   renk    duvar, lambri: sahanlığın üst ve alt boyası   yazi: metin   vurgu, vurguYazi: düğme
@@ -14,6 +15,7 @@
 window.OYUNLAR = [
   {
     id: 'wordnerd', ad: 'WordNerd', sakin: ['Nerdy', 'Nerdy'], durum: 'acik',
+    tek: ['Gizli kelimeyi altı denemede bul.', 'Find the hidden word in six tries.'],
     link: 'https://emirhan-ozz.github.io/WordNerdRevolution/',
     kisi: '1 2 c',
     renk: { duvar: '#23654e', lambri: '#174638', yazi: '#fffaf0', vurgu: '#f2c14b', vurguYazi: '#372700' },
@@ -22,6 +24,7 @@ window.OYUNLAR = [
   },
   {
     id: 'chessnerd', ad: 'ChessNerd', sakin: ['Şah Nerdy', 'King Nerdy'], durum: 'acik',
+    tek: ['Sekiz Nerdy’yi ya da arkadaşını mat et.', 'Checkmate eight Nerdys or a friend.'],
     link: '../oyunlar/chessnerd/',
     kisi: '1 2 c',
     renk: { duvar: '#4d3685', lambri: '#35245f', yazi: '#fff6df', vurgu: '#ffcf3d', vurguYazi: '#2f2000' },
@@ -30,6 +33,7 @@ window.OYUNLAR = [
   },
   {
     id: 'candynerd', ad: 'CandyNerd', sakin: ['Şekerci Nerdy', 'Confectioner Nerdy'], durum: 'acik',
+    tek: ['Şekerleri eşleştir, pastanın tepesine çık.', 'Match candies, climb to the top of the cake.'],
     link: '../oyunlar/candynerd/',
     kisi: '1',
     renk: { duvar: '#ff9dbf', lambri: '#ff7aa8', yazi: '#4a1238', vurgu: '#7b3fd6', vurguYazi: '#ffffff' },
@@ -38,6 +42,7 @@ window.OYUNLAR = [
   },
   {
     id: 'noworrynerd', ad: 'NoWorryNerd', sakin: ['Tatilci Nerdy', 'Holiday Nerdy'], durum: 'acik',
+    tek: ['Canın sıkılınca on sekiz mini oyunluk ada.', 'An island of eighteen mini games for bored days.'],
     link: '../oyunlar/noworrynerd/',
     kisi: '1',
     renk: { duvar: '#ffdc94', lambri: '#f8c56c', yazi: '#14304a', vurgu: '#0b6f78', vurguYazi: '#ffffff' },
@@ -46,6 +51,7 @@ window.OYUNLAR = [
   },
   {
     id: 'ballnerd', ad: 'BallNerd', sakin: ['Istakacı Nerdy', 'Cue Nerdy'], durum: 'acik',
+    tek: ['Gözlüklü rakiplerle üç boyutlu bilardo.', '3D pool against bespectacled rivals.'],
     link: '../oyunlar/ballnerd/',
     kisi: '1 2 c',
     renk: { duvar: '#7c2f1a', lambri: '#581d0f', yazi: '#fff4dc', vurgu: '#f6b40e', vurguYazi: '#2b1a00' },
@@ -54,6 +60,7 @@ window.OYUNLAR = [
   },
   {
     id: 'runnerd', ad: 'RunNerd', sakin: ['Koşucu Nerdy', 'Runner Nerdy'], durum: 'acik',
+    tek: ['Peşindeki kitaptan koşarak kaç.', 'Outrun the library book on your heels.'],
     link: '../oyunlar/runnerd/',
     kisi: '1',
     renk: { duvar: '#1b49b8', lambri: '#12337f', yazi: '#fff8e6', vurgu: '#ff7a1c', vurguYazi: '#2b1200' },
@@ -62,6 +69,7 @@ window.OYUNLAR = [
   },
   {
     id: 'fastnerd', ad: 'FastNerd', sakin: ['Pilot Nerdy', 'Driver Nerdy'], durum: 'acik',
+    tek: ['Fren yok, trafiğin arasından sıyrıl.', 'No brakes, just weave through traffic.'],
     link: '../oyunlar/fastnerd/',
     kisi: '1',
     renk: { duvar: '#2b3040', lambri: '#1a1d28', yazi: '#f7f6f1', vurgu: '#ffc91f', vurguYazi: '#201800' },
@@ -70,6 +78,7 @@ window.OYUNLAR = [
   },
   {
     id: 'blocknerd', ad: 'BlockNerd', sakin: ['Usta Nerdy', 'Builder Nerdy'], durum: 'acik',
+    tek: ['Blokları diz, altındaki resmi ortaya çıkar.', 'Place blocks, reveal the picture underneath.'],
     link: '../oyunlar/blocknerd/',
     kisi: '1',
     renk: { duvar: '#dfeafb', lambri: '#bcd0ee', yazi: '#1b2a63', vurgu: '#d0284a', vurguYazi: '#ffffff' },
@@ -78,6 +87,7 @@ window.OYUNLAR = [
   },
   {
     id: 'fightnerd', ad: 'FightNerd', sakin: ['Süper Nerdy', 'Super Nerdy'], durum: 'acik',
+    tek: ['Çizgi romanın içinde kötülerle dövüş.', 'Fight villains inside a comic book.'],
     link: '../oyunlar/fightnerd/',
     kisi: '1',
     renk: { duvar: '#ecdcbc', lambri: '#d3bd8e', yazi: '#14121f', vurgu: '#d81f28', vurguYazi: '#ffffff' },
@@ -86,6 +96,7 @@ window.OYUNLAR = [
   },
   {
     id: 'tennisnerd', ad: 'TennisNerd', sakin: ['Raketçi Nerdy', 'Racket Nerdy'], durum: 'acik',
+    tek: ['Tenis ya da masa tenisinde kupayı kap.', 'Win the cup in tennis or table tennis.'],
     link: '../oyunlar/tennisnerd/',
     kisi: '1 2 c',
     renk: { duvar: '#0b7378', lambri: '#074b50', yazi: '#f4fff0', vurgu: '#dfff3f', vurguYazi: '#1c2b00' },

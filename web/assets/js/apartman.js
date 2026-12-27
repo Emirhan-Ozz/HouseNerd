@@ -70,6 +70,7 @@
         <p class="no"><b>${katNo(i)}</b><span class="kisiler" role="img" aria-label="${o.kisi ? KISI_AD(o.kisi) : ''}">${(o.kisi || '').split(' ').map(k => KISI[k] || '').join('')}</span>
           <button type="button" class="anahtar" role="switch" aria-checked="true" data-isik="${i}" title="${T('Işık', 'Light')}" aria-label="${T(`${esc(o.ad)} odasının ışığı`, `Light in the ${esc(o.ad)} room`)}"><i></i></button></p>
         <h2 id="${o.id}-ad"${o.ad.length > 10 ? ' class="uzun"' : ''}>${esc(o.ad)}</h2>
+        ${o.tek ? `<p class="tek">${esc(T(...o.tek))}</p>` : ''}
         ${o.durum === 'acik' && o.link ? `<a class="cerceve oyna" href="${esc(o.link)}" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/oyun/${o.id}.webp${surum}" data-src="assets/oyun/${o.id}.webm${surum}" width="560" height="350"></video><span class="cerceve-ok"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a>` : ''}
         <div class="isler">
           ${o.durum === 'acik' && o.link ? `<a class="dugme ana oyna" href="${esc(o.link)}" aria-label="${T(`${esc(o.ad)} oyna`, `Play ${esc(o.ad)}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>${T('Oyna', 'Play')}</a>` : ''}
