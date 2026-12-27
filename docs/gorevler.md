@@ -77,7 +77,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 
 ## FightNerd
 
-- [ ] FightNerd sıralamasını yap: ulaşılan en yüksek sayfa (seviye) ve o koşunun build'i: silah, kalemtıraşlar, konuklardan alınan güçler ve kademeleri, kalıcı geliştirmeler. Satır açılınca build simgeleri ve adlarıyla görünsün; profilde en iyi koşular ve build'leri. Doğrulama "sinir" düzeyindedir: sayfa başına en az süre dalgalar.js'ten hesaplanır, build oyunda alınabilecek bir bileşim mi diye denetlenir. Yardımcı mod ayrı işaretlensin. Test: 10 bot koşusu kabul edilir, olanaksız build ve süre reddedilir.
+- [!] FightNerd sıralamasını yap: ulaşılan en yüksek sayfa (seviye) ve o koşunun build'i: silah, kalemtıraşlar, konuklardan alınan güçler ve kademeleri, kalıcı geliştirmeler. Satır açılınca build simgeleri ve adlarıyla görünsün; profilde en iyi koşular ve build'leri. Doğrulama "sinir" düzeyindedir: sayfa başına en az süre dalgalar.js'ten hesaplanır, build oyunda alınabilecek bir bileşim mi diye denetlenir. Yardımcı mod ayrı işaretlensin. Test: 10 bot koşusu kabul edilir, olanaksız build ve süre reddedilir.
 - [ ] FightNerd hata ve hız turu (bölüm 8): altı silah, patronlar, yarım kalan koşu, oyun kolu ve dokunma, günün sayısı, yarış, 30. sayfadan sonra kare süresi ve bellek (three.js kaynaklarının bırakılması). Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## TennisNerd
