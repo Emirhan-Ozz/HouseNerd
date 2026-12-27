@@ -146,7 +146,7 @@ const COBAN = ['e2e4', 'e7e5', 'f1c4', 'b8c6', 'd1h5', 'g8f6', 'h5f7'];
 const ratingler = z => z.sql(`select p.username ad, round(r.puan)::int puan, r.oyun_sayisi n from public.hn_rating r
   join public.profiles p on p.id = r.sahip order by 1`);
 
-describe('puanlı canlı satranç', { concurrency: 2 }, () => {
+describe('puanlı canlı satranç', () => {
   before(D.ac);
   after(D.kapat);
 

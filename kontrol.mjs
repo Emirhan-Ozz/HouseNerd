@@ -33,7 +33,8 @@ const bildir = (yer, neden) => {
 const hataMetni = e => e?.message ?? String(e);
 const baslangic = performance.now();
 const sure = new AbortController();
-const sinir = setTimeout(() => sure.abort(new Error('145 saniyelik kontrol süresi doldu')), 145_000);
+// Bekçi kontrole en çok 10 dakika tanır; takılan bir koşu bundan önce kendi raporunu yazıp kapansın.
+const sinir = setTimeout(() => sure.abort(new Error('480 saniyelik kontrol süresi doldu')), 480_000);
 for (const sinyal of ['SIGINT', 'SIGTERM']) process.on(sinyal, () => sure.abort(new Error(sinyal)));
 
 const turler = {
@@ -504,15 +505,17 @@ async function birimTestleri(oyunListesi, env) {
     dosyalar.push(...adlar.filter(a => a.endsWith('.mjs') && !haric.test(a)).sort().map(a => join(dizin, a)));
   }
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
-  // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
-  // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs'), join('test', 'puanli.mjs')] : [];
-  const hesapTestleri = async () => {
-    for (const dosya of ortak) await testCalistir([dosya], env);
+  // Ortak testler ayrı Chrome açar ve süreye duyarlıdır (25 sn test sınırı, oturum süreleri).
+  // Sayfa taraması ve oyun testleriyle aynı anda koşunca birkaç kat yavaşlayıp düşüyorlar:
+  // önce onlar biter, sonra bunlar tek tek koşar.
+  const ortak = oyunListesi.length > 1 ? ['hesap', 'hesap-ekran', 'bulut', 'sonuc', 'siralama', 'profil', 'puanli'].map(ad => join('test', `${ad}.mjs`)) : [];
+  return {
+    oyunlar: () => testCalistir(dosyalar, env),
+    async ortaklar() {
+      for (const dosya of ortak) await testCalistir([dosya], env);
+      if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
+    },
   };
-  const sonuclar = await Promise.allSettled([testCalistir(dosyalar, env), hesapTestleri()]);
-  for (const s of sonuclar) if (s.status === 'rejected') bildir('Birim testleri', hataMetni(s.reason));
-  if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
 }
 
 async function testCalistir(dosyalar, env) {
@@ -584,10 +587,14 @@ try {
       finally { if (agir(is)) agirCalisiyor = false; }
     }
   };
+  const testler = await birimTestleri(oyunListesi, env);
+  const testHatasi = e => bildir('Birim testleri', hataMetni(e));
   await Promise.all([
     ...Array.from({ length: Math.min(2, isler.length) }, calisan),
-    birimTestleri(oyunListesi, env).catch(e => bildir('Birim testleri', hataMetni(e))),
+    testler.oyunlar().catch(testHatasi),
   ]);
+  sure.signal.throwIfAborted();
+  await testler.ortaklar().catch(testHatasi);
   sure.signal.throwIfAborted();
   console.log(`Tarayıcı: ${sayi} sayfa açılışı denetlendi.`);
 } catch (e) {
