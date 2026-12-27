@@ -1,13 +1,13 @@
 // Oyun ekranı: tahta, iki oyuncunun şeridi, saatler, hamle listesi. Bilgisayara karşı, aynı ekranda ve canlı oyun bunu paylaşır.
-import { Konum, uci } from './satranc.js?v=20';
-import { Tahta } from './tahta.js?v=20';
-import { acilisAdi } from './acilislar.js?v=20';
-import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=20';
-import { oyunEkle, sakla } from './kayit.js?v=20';
-import { T, figur, oku } from './dil.js?v=20';
-import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=20';
-import { hamleSesi, cal, titre } from './ses.js?v=20';
-import { tasSvg } from './taslar.js?v=20';
+import { Konum, uci } from './satranc.js?v=23';
+import { Tahta } from './tahta.js?v=23';
+import { acilisAdi } from './acilislar.js?v=23';
+import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=23';
+import { oyunEkle, sakla, kapanista } from './kayit.js?v=23';
+import { T, figur, oku } from './dil.js?v=23';
+import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=23';
+import { hamleSesi, cal, titre } from './ses.js?v=23';
+import { tasSvg } from './taslar.js?v=23';
 
 const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, harf = i => (i ? 'b' : 'w');
 /** Bitiş yazısı: [başlık, neden] */
@@ -45,8 +45,11 @@ export class Ekran {
       if (h !== undefined) { e.preventDefault(); this.goster(h); } else if (e.key === 'f' || e.key === 'F') this.cevir();
     });
     this.sayac = setInterval(() => this.tik(), 100);
+    // Sayfa yenilenir ya da kapanırsa sil() çağrılmaz: işleyen süre o anda kayda yazılır, yoksa yenilemek süreyi geri verir.
+    this.sabitle = () => this.saatSabitle();
+    this.birakKapanis = kapanista(this.sabitle); document.addEventListener('visibilitychange', this.sabitle);
   }
-  sil() { clearInterval(this.sayac); document.removeEventListener('keydown', this.tus); this.ana.removeEventListener('click', this.tikla); this.dondur(); this.tahta.sil(); }
+  sil() { this.birakKapanis(); document.removeEventListener('visibilitychange', this.sabitle); clearInterval(this.sayac);document.removeEventListener('keydown', this.tus); this.ana.removeEventListener('click', this.tikla); this.dondur(); this.tahta.sil(); }
 
   kisiYaz(r, p) { this.kisi[r] = p; const el = this.serit[r]; $('b', el).textContent = p.ad; $('small', el).textContent = p.alt || ''; const y = $('.yuz', el); if (y.dataset.k !== (p.tema || '-')) { y.dataset.k = p.tema || '-'; y.innerHTML = nerdy('idle', '', p.tema || ''); if (el.isConnected) WN.nerdy(y.firstChild, 'idle'); } }
   seritKoy() { const y = this.tahta.yon; $('.ust', this.ana).append(this.serit[y === 'w' ? 'b' : 'w']); $('.alt-yer', this.ana).append(this.serit[y]); }
@@ -74,7 +77,7 @@ export class Ekran {
     o.fen = this.k.fen(); this.bakilan = this.fenler.length - 1; this.tahta.onsoz = null; this.tahta.oklar([]); this.tahta.isaretle([]); this.tahta.kur(this.k, { son: o.hamleler.at(-1) }); cal('hamle');
     this.listele(); this.malzeme(); this.saatBaslat(); this.sakla();
   }
-  izinVer(i) { this.izin = i; this.tahta.izin = this.bakilan === this.fenler.length - 1 ? i : null; }
+  izinVer(i) { if (!i) this.tahta.kapat?.(); this.izin = i;this.tahta.izin = this.bakilan === this.fenler.length - 1 ? i : null; }
   goster(p) {
     p = Math.max(0, Math.min(this.fenler.length - 1, p)); if (p === this.bakilan) return;
     const yakin = Math.abs(p - this.bakilan) === 1; this.bakilan = p; const son = this.o.hamleler[p - 1];
@@ -111,7 +114,12 @@ export class Ekran {
 
   kalan(r) { return Math.max(0, this.o.kalan[r] - (this.isler === r ? Date.now() - this.t0 : 0)); }
   saatBaslat(gecen = 0) { const o = this.o; this.isler = o.kalan && !o.sonuc && this.sanlar.length >= 2 ? this.k.sira : null; this.t0 = Date.now() - gecen; this.saatYaz(); }
-  /** Sayfadan ayrılırken: çalışan saati durdur, kalan süreyi kaydet */
+  /** Saat işlemeyi sürdürür; yalnızca o ana kadar harcanan süre kayda geçer. Canlı oyunun saati odanın kaydındadır. */
+  saatSabitle() {
+    if (this.isler === null || this.s.kayit === false || this.o.tur === 'canli') return;
+    this.o.kalan[this.isler] = this.kalan(this.isler); this.t0 = Date.now(); this.sakla();
+  }
+  /** Sayfadan ayrılırken:çalışan saati durdur, kalan süreyi kaydet */
   dondur() { if (this.isler !== null && this.s.kayit !== false) { this.o.kalan[this.isler] = this.kalan(this.isler); this.isler = null; this.sakla(); } }
   tik() { if (this.isler === null) return; this.saatYaz(); const r = this.isler; if (this.kalan(r) <= 0) { this.s.onSure?.(r); } }
   saatYaz() {

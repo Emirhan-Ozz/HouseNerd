@@ -1,5 +1,5 @@
 // Bütün sesler tarayıcıda üretilir: her dünyanın kendi blok sesi, kendi kırılma sesi ve kendi müziği. Dosya indirilmez.
-import { D } from './kayit.js?v=10'; import { rastgele, tohumla } from './motor.js?v=10';
+import { D } from './kayit.js?v=11'; import { rastgele, tohumla } from './motor.js?v=11';
 let ac = null, ana = null, hisi = null, muz = null, cikis = null; const son = {};
 export function sesHazirla() {
   if (!ac) {

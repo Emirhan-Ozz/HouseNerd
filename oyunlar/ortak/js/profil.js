@@ -1,7 +1,7 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=18';
-import { gecmis } from './sonuc.js?v=18';
-import { OYUNLAR } from './arkadas.js?v=18';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=20';
+import { gecmis } from './sonuc.js?v=20';
+import { OYUNLAR } from './arkadas.js?v=20';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +22,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=18', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=20', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -64,7 +64,8 @@ function satirArac({ T, modlar = [], yaz }) {
 const liste = (satirlar, satir, bos) => satirlar.length
   ? `<ol class="hn-profil-liste">${satirlar.map(satir).join('')}</ol>` : `<p>${bos}</p>`;
 
-export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc }) {
+// ek(alan, { ad, T, gecerli }): oyunun profile eklediği bölüm (ChessNerd'de rating). Sunucu profili gelince çağrılır.
+export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek }) {
   stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
@@ -76,7 +77,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc 
   kutu.className = 'hn-profil';
   kutu.innerHTML = `<header class="hn-profil-kim"><span class="hn-profil-yuz" aria-hidden="true"></span><div><h1></h1><p data-takip></p></div></header>
     <div data-hesap-eylem></div><p role="status" data-profil-durum></p>
-    <section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
+    <section data-ek></section><section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
     <section data-gecmis></section><section data-yerel></section>
     <nav aria-label="${T('Diğer oyunlar', 'Other games')}" data-oyunlar></nav>`;
   ic.replaceChildren(kutu);
@@ -101,7 +102,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc 
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=18').then(() => {
+    import('./wordnerd-avatar.js?v=20').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -166,6 +167,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc 
     uzak = []; uzakSayfa = 1; uzakDaha = uzakHazir = uzakHata = false;
     if (satranc) bul('[data-satranc-suz]').hidden = !kendi;
     bul('[data-ozet]').replaceChildren();
+    bul('[data-ek]').replaceChildren();
     bul('[data-gecmis]').replaceChildren();
     bul('[data-gecmis]').removeAttribute('aria-busy');
     bul('[data-takip]').replaceChildren();
@@ -193,6 +195,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc 
     }
     durum.textContent = '';
     kim('@' + veri.ad, veri.avatar, no);
+    void ek?.(bul('[data-ek]'), { ad: veri.ad, T, gecerli: () => gecerli(no) });
     const ozet = (veri.oyunlar || []).filter(s => s.oyun === oyun);
     bul('[data-ozet]').innerHTML = `<h2>${OYUNLAR[oyun]} · ${T('Özet', 'Summary')}</h2>${liste(ozet, s => {
       const a = s.galibiyet ? {} : olcu(s);
@@ -242,7 +245,7 @@ export async function arkadasMaclari(alan, f, { T }) {
   stilYukle();
   const sahip = uyeMi() ? ben().id : null;
   const adlar = new Set([f.ad, f.hesap].filter(Boolean).map(ad => ad.toLocaleLowerCase('tr')));
-  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=20');
+  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=23');
   const hepsi = await Promise.all(OYUN.map(o => o === 'chessnerd' ? satranc.satrancGecmisi(sahip) : yerel(o, sahip)));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   const maclar = hepsi.flat().filter(s => {

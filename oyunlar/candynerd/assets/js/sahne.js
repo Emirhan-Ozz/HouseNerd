@@ -1,8 +1,8 @@
 // Tepsiyi tuvale çizen ve motorun olay listesini canlandıran sahne. Kural bilmez; motor ne dediyse onu gösterir.
-import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=12';
-import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=12';
-import { cal, titre } from './ses.js?v=12';
-import { azHareket } from './parca.js?v=12';
+import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=15';
+import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=15';
+import { cal, titre } from './ses.js?v=15';
+import { azHareket } from './parca.js?v=15';
 
 const TIK = 40, PI2 = Math.PI * 2, YON = [[0, 1], [-1, 0], [0, -1], [1, 0]], YAZI = '"Bagel Fat One", "Baloo 2", system-ui, sans-serif';
 const OZEL_AD = { [YATAY]: 'oklava-yat', [DIKEY]: 'oklava-dik', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi', [YUMURTA]: 'yumurta' };
@@ -29,7 +29,7 @@ export class Sahne {
     this.secili = -1; this.imlec = -1; this.ipucu = null; this.hedefKare = null; this.surukle = null; this.sonK = 0; this.parilti = 0; this.yonAci = 0; this.acik = true;
     this.kare = this.kare.bind(this); this.don(); this.gor = () => { if (!document.hidden) { this.sonK = 0; this.don(); } }; document.addEventListener('visibilitychange', this.gor); this.girdi();
   }
-  kapat() { this.acik = false; document.removeEventListener('visibilitychange', this.gor); }
+  kapat() { this.acik = false; this.iptal.abort(); document.removeEventListener('visibilitychange', this.gor); }
   don() { clearTimeout(this.zs); cancelAnimationFrame(this.zr); if (!this.acik) return; if (document.hidden) this.zs = setTimeout(() => this.kare(performance.now()), 60); else this.zr = requestAnimationFrame(this.kare); }
 
   /** Yeni bölüm: motorun o anki hâlini al */
@@ -271,14 +271,14 @@ export class Sahne {
   /* ---------- dokunma ve sürükleme ---------- */
   kareBul(e) { const r = this.kutu.getBoundingClientRect(), k = r.width / this.gen || 1, x = Math.floor(((e.clientX - r.left) / k - this.k) / this.s), y = Math.floor(((e.clientY - r.top) / k - this.k) / this.s); return x >= 0 && y >= 0 && x < this.w && y < this.h && this.v[y * this.w + x] ? y * this.w + x : -1; }
   girdi() {
-    const k = this.kutu; let d = null;
-    k.addEventListener('pointerdown', e => { if (e.button) return; const c = this.kareBul(e); if (c < 0) return; e.preventDefault(); k.focus({ preventScroll: true }); this.imlec = -1; d = { c, x: e.clientX, y: e.clientY, no: e.pointerId }; try { k.setPointerCapture(e.pointerId); } catch { /* yapay olay */ } this.c.bas?.(c); });
+    const k = this.kutu, signal = (this.iptal = new AbortController()).signal; let d = null; // tepsi baştan başlatmada aynı kalır: eski sahnenin dinleyicileri kapat() ile kalkar
+    k.addEventListener('pointerdown', e => { if (e.button) return; const c = this.kareBul(e); if (c < 0) return; e.preventDefault(); k.focus({ preventScroll: true }); this.imlec = -1; d = { c, x: e.clientX, y: e.clientY, no: e.pointerId }; try { k.setPointerCapture(e.pointerId); } catch { /* yapay olay */ } this.c.bas?.(c); }, { signal });
     k.addEventListener('pointermove', e => {
       if (!d || d.no !== e.pointerId) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, yat = Math.abs(dx) > Math.abs(dy), n = yat ? dx : dy, x = d.c % this.w, y = d.c / this.w | 0;
       if (Math.abs(n) > this.s * .42) { const nx = x + (yat ? Math.sign(n) : 0), ny = y + (yat ? 0 : Math.sign(n)), c = d.c; d = null; if (nx >= 0 && ny >= 0 && nx < this.w && ny < this.h && this.v[ny * this.w + nx]) this.c.kaydir?.(c, ny * this.w + nx); else this.birak(c); }
       else if (!this.mesgul && !this.e[d.c]) { const q = this.tas.get(this.m.id[d.c]); if (q) { q.x = x + (yat ? dx / this.s : 0) * .7; q.y = y + (yat ? 0 : dy / this.s) * .7; q.z = 1; } }
-    });
-    const bit = e => { if (!d || d.no !== e.pointerId) return; const c = d.c; d = null; this.birak(c); if (e.type === 'pointerup') this.c.dokun?.(c); }; k.addEventListener('pointerup', bit); k.addEventListener('pointercancel', bit);
+    }, { signal });
+    const bit = e => { if (!d || d.no !== e.pointerId) return; const c = d.c; d = null; this.birak(c); if (e.type === 'pointerup') this.c.dokun?.(c); }; k.addEventListener('pointerup', bit, { signal }); k.addEventListener('pointercancel', bit, { signal });
   }
   birak(c) { if (this.mesgul) return; const q = this.tas.get(this.m.id[c]); if (!q) return; const x = q.x, y = q.y, hx = c % this.w, hy = c / this.w | 0; q.z = 0; if (x !== hx || y !== hy) this.oyn(120, z => { q.x = ara(x, hx, z); q.y = ara(y, hy, z); }, { yum: YUM.cik }); }
 }

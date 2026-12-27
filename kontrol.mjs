@@ -498,7 +498,7 @@ async function birimTestleri(oyunListesi, env) {
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
   // Hesap testleri ayrı Chrome açar. Oyun testleri sürerken birbirlerini
   // beklesinler ki aynı anda üç tarayıcı makineyi zorlamasın.
-  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs')] : [];
+  const ortak = oyunListesi.length > 1 ? [join('test', 'hesap.mjs'), join('test', 'hesap-ekran.mjs'), join('test', 'bulut.mjs'), join('test', 'sonuc.mjs'), join('test', 'siralama.mjs'), join('test', 'profil.mjs'), join('test', 'puanli.mjs')] : [];
   const hesapTestleri = async () => {
     for (const dosya of ortak) await testCalistir([dosya], env);
   };

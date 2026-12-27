@@ -1,4 +1,4 @@
-import { Oyun, GUC, N } from './motor.js?v=10';
+import { Oyun, GUC, N } from './motor.js?v=11';
 
 export const SURUM = 1, HAMLE_SINIRI = 2048;
 export const tohumMu = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff;

@@ -120,6 +120,8 @@ function gorunum(o, uid, simdi) {
     id: o.id, sen: renk(o, uid), beyaz_ad: o.beyaz_ad, siyah_ad: o.siyah_ad, sure: o.sure, tur: o.tur, puanli: o.puanli,
     durum: o.durum, fen: o.fen, hamleler: o.hamleler, beyaz_ms: kalan('w'), siyah_ms: kalan('b'),
     teklif: o.teklif, kazanan: o.kazanan, neden: o.neden,
+    // İlk hamleler için kalan süre; ekran geri sayımı bununla gösterir.
+    ilk_ms: o.durum === 'suruyor' && o.hamle_sayisi < 2 ? Math.max(0, ILK_HAMLE_MS - (simdi - o.son_hamle_at)) : null,
   };
 }
 
@@ -147,8 +149,9 @@ export function satrancSunucusu({ oturum, rpc }, { istekMs = ISTEK_MS, rastgele 
       const sonuc = s.error ? { ok: false, error: s.error } : { ok: true, ...(s.tekrar && { tekrar: true }) };
       if (!benim) return sonuc;
       sonuc.oyun = gorunum(o, uid, k.simdi);
-      if (o.durum === 'bitti' && o.puanli && !o.islendi && o.hamle_sayisi >= 2) {
+      if (o.durum === 'bitti' && o.puanli && o.hamle_sayisi >= 2) {
         // Oyun yazıldı; rating gecikirse istek yine başarılıdır, sonraki istekte yeniden denenir.
+        // Çağrı yinelenebilir ve ilk sonucu döndürür: iki oyuncu da kendi isteğinde değişimi görür.
         try {
           const r = await rpc('hn_satranc_rating', { p_oyun: id }, signal);
           if (r.ok) sonuc.rating = { beyaz: r.beyaz, siyah: r.siyah };

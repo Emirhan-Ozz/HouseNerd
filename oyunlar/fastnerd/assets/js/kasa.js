@@ -1,5 +1,5 @@
 // Trafikteki araçların üç boyutlu gövdeleri. Her model bir işlevdir: ön -z, zemin y=0. Kameranın gördüğü yer en çok tavanlar olduğu için ayrıntı oradadır.
-import { M } from './gl.js?v=9'; import { at } from './atlas.js?v=9'; import { TRAFIK } from './araclar.js?v=9';
+import { M } from './gl.js?v=10'; import { at } from './atlas.js?v=10'; import { TRAFIK } from './araclar.js?v=10';
 export const MAT = 0, BOYA = 1, CAM = 2, METAL = 3, PARLAK = 4, FAR = 5, STOP = 6, SOL = 7, SAG = 8, SIRA = 9, SIRB = 10, ISIL = 11, PENC = 12, YAPRAK = 13, BAYRAK = 14, RMAT = 15, ATL = 16, ATLI = 17, KAR = 18, KRIS = 20, YANSON = 21, KUMAS = 22, YUZ = 23, RITIM = 24;
 const KARA = '#141519', LAS = '#17181c', B = '#ffffff', PI = Math.PI;
 export const teker = (o, x, z, r = .34, w = .28, jant = '#aab2bb') => { o.renk(LAS, MAT).yat(x, r, z, r, w, 'x', 14); o.renk(jant, METAL).yat(x, r, z, r * .56, w + .03, 'x', 10); };

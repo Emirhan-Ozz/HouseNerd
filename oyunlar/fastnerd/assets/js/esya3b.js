@@ -1,5 +1,5 @@
 // Yoldan toplananlar: para, elmas, harf, güç küreleri; bir de rampa ve koni.
-import { M } from './gl.js?v=9'; import { at } from './atlas.js?v=9'; import { MAT, METAL, PARLAK, ISIL, ATL, KRIS, YANSON, KUMAS, RITIM } from './kasa.js?v=9';
+import { M } from './gl.js?v=10'; import { at } from './atlas.js?v=10'; import { MAT, METAL, PARLAK, ISIL, ATL, KRIS, YANSON, KUMAS, RITIM } from './kasa.js?v=10';
 const B = '#ffffff', PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const GUCR = { miknatis: '#ff4d5e', kalkan: '#3fc8ff', yavas: '#b27bff', iki: '#ffb52e', dev: '#5fdc6a', yakit: '#ff7a2e' };
 const G = {

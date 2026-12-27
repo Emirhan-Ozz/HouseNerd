@@ -1,5 +1,5 @@
 // Bilgisayar oyuncu: menünün arkasında dövüşür, testlerde dengeyi ölçer. us: 0 acemi, 1 usta.
-import { rastgele } from './dalgalar.js?v=10'; import { LUTUF } from './konuklar.js?v=10';
+import { rastgele } from './dalgalar.js?v=11'; import { LUTUF } from './konuklar.js?v=11';
 const TAU = Math.PI * 2, hyp = Math.hypot;
 export class Bot {
   constructor(o, { us = .6, tohum = 1 } = {}) { this.o = o; this.us = us; this.r = rastgele(tohum); this.gor = new Map(); this.yan = 1; this.yanT = 0; this.g = { x: 0, z: 0, nis: null, vur: false, ozel: false, fikir: false, atil: false, kapak: false }; this.bek = 0; this.basT = 0; }

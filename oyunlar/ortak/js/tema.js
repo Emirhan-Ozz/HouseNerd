@@ -1,5 +1,5 @@
 // Tema seçimi. Oyunun kendi görünümü ("kendi") varsa listenin ilk sırasında durur.
-import { ikon } from './ikon.js?v=18';
+import { ikon } from './ikon.js?v=20';
 const kok = document.documentElement, surum = new URL(import.meta.url).search, IMG = new URL('../img/', import.meta.url).href;
 export const TEMALAR = [['classic', 'Klasik', 'Classic'], ['classic-dark', 'Klasik Koyu', 'Classic Dark'], ['aqua', 'Okyanus', 'Ocean'], ['neon', 'Neon', 'Neon'], ['granite', 'Granit', 'Granite'], ['chill', 'Toprak', 'Earth'], ['ruby', 'Yakut', 'Ruby'],
   ['forest', 'Orman', 'Forest'], ['retro', 'Retro Dalga', 'Retro Wave'], ['gold', 'Altın', 'Gold'], ['stardust', 'Yıldız Tozu', 'Stardust'], ['ekim29', '29 Ekim', 'Republic Day'], ['nisan23', '23 Nisan', "Children's Day"], ['xmas', 'X-mas', 'X-mas']];

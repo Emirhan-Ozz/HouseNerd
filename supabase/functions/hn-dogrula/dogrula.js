@@ -1,4 +1,5 @@
 import { yenidenOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
+import { yenidenOyna as candyOyna, SURUM as CANDY_SURUM } from '../_shared/motor/candynerd/tekrar.js';
 
 import { CORS, yanit, govdeOku } from '../_shared/istek.js';
 
@@ -23,7 +24,20 @@ export function blocknerd({ tohum, ayrinti, puan }, sonZaman = performance.now()
   return { puan: g.puan, ayrinti: { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo, sonuc: g.bitti } };
 }
 
-const motorlar = new Map([['blocknerd/sonsuz', blocknerd]]);
+// Bölümde puan bölüm numarasıdır (sıralama "kaçıncı bölümde"), bölümün puanı ayrıntıdaki "skor"dur.
+// Öncekini geçmiş olma şartı SQL'dedir (hn_tekrar_kesinlestir).
+export function candynerd({ mod, tohum, ayrinti, puan }, sonZaman = performance.now() + TEKRAR_MS) {
+  if (ayrinti?.surum !== CANDY_SURUM || ayrinti.tohum !== tohum || !Number.isSafeInteger(puan)) return null;
+  const bolum = mod === 'bolum';
+  if (bolum && ayrinti.bolum !== puan) return null;
+  const s = candyOyna(mod, bolum ? puan : null, tohum, ayrinti.hamleler, sonZaman);
+  if (!s || !bolum && s.puan !== puan) return null;
+  return bolum
+    ? { puan, ayrinti: { bolum: puan, skor: s.puan, yildiz: s.yildiz, hamle: s.hamle, kombo: s.kombo } }
+    : { puan: s.puan, ayrinti: { hamle: s.hamle, kombo: s.kombo } };
+}
+
+const motorlar = new Map([['blocknerd/sonsuz', blocknerd], ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd]]);
 
 export function dogrulayici({ oturum, rpc }, istekMs = ISTEK_MS) {
   return async istek => {

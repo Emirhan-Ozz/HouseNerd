@@ -7,7 +7,11 @@ import { test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { dogrulayici, blocknerd } from '../functions/hn-dogrula/dogrula.js';
+import { uygula, zemin } from './zemin.mjs';
+import { dogrulayici, blocknerd, candynerd } from '../functions/hn-dogrula/dogrula.js';
+import { Motor, enIyiHamle } from '../../oyunlar/candynerd/assets/js/motor.js';
+import { BOLUMLER } from '../../oyunlar/candynerd/assets/js/bolumler.js';
+import * as candy from '../../oyunlar/candynerd/assets/js/tekrar.js';
 import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
 import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
 
@@ -135,51 +139,189 @@ test('hn-dogrula · 20 bitmiş BlockNerd oyunu, kurcalama ve servis yetkisi', as
   }
 });
 
-async function uygula(db) {
-  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql')).sort();
-  for (const ad of dosyalar) await db.exec(await readFile(new URL(ad, dizin), 'utf8'));
+// Oyun ekranının yaptığı gibi oynar: hamleler, 8. bölümden sonra aletler, hamle bitince bir kez ikram.
+// oyala: hedefe az kala ilerletmeyen hamle seçer; hamle biter, ikram istenir.
+function candyOyna(no, tohum, tur = 0, oyala = 0) {
+  const b = BOLUMLER[no - 1], m = new Motor(b, tohum), hamleler = [];
+  let z = tohum ^ tur, kombo = 1, ikram = false;
+  const rast = () => (z = Math.imul(z ^ z >>> 15, 2246822519) + 7 | 0, (z >>> 0) / 4294967296);
+  const isle = (kayit, olay) => {
+    assert.ok(olay, JSON.stringify(kayit));
+    hamleler.push(kayit);
+    for (const o of olay) if (o.tur === 'patla') kombo = Math.max(kombo, o.zincir);
+  };
+  if (no >= 8) {
+    isle(['c'], m.arac('cirpici'));
+    const [a, c] = m.hamleler().find(h => h[0] !== h[1]);
+    isle(['m', a, c], m.arac('masa', a, c));
+    if (!m.durum) { const k = m.t.findIndex((t, i) => t > 0 && t <= 6 && !m.e[i]); isle(['k', k], m.arac('kasik', k)); }
+  }
+  while (m.durum !== 'kazandi') {
+    if (m.durum === 'kaybetti') {
+      if (ikram) return null;
+      ikram = true;
+      isle(['i'], candy.ikramVer(m));
+    } else {
+      let h = enIyiHamle(m, rast, 0);
+      const kalan = x => x.hedef.reduce((a, q) => a + q.kalan, 0);
+      if (!ikram && kalan(m) <= oyala) {
+        const sonra = a => { const k = m.kopya(); k.oyna(a[0], a[1]); return kalan(k) || 1e6; }; // bitiren hamle en sona
+        h = m.hamleler().map(a => [sonra(a) < 1e6 ? sonra(a) + rast() : -1, a]).sort((a, b) => b[0] - a[0])[0][1];
+      }
+      if (rast() < .2) enIyiHamle(m, rast, .25); // ipucu motoru değiştirmemeli
+      isle([h[0], h[1]], m.oyna(h[0], h[1]));
+    }
+  }
+  const hamle = b.hamle + (ikram ? 5 : 0) - m.hamle;
+  m.solen();
+  return { bolum: no, skor: m.puan, yildiz: candy.yildizSay(b, m.puan), hamle, kombo, surum: candy.SURUM, tohum, hamleler };
 }
+const sonucAlanlari = ({ bolum, skor, yildiz, hamle, kombo }) => ({ bolum, skor, yildiz, hamle, kombo });
 
-async function zemin(db) {
-  await db.exec(`
-    create role anon;
-    create role authenticated;
-    create role service_role bypassrls;
-    create schema auth;
-    create table auth.users(id uuid primary key);
-    create function auth.uid() returns uuid language sql stable set search_path = ''
-      as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-    grant usage on schema auth to anon, authenticated;
-    create table public.profiles(
-      id uuid primary key references auth.users on delete cascade, username text unique,
-      role text not null default 'user', is_demo boolean default false, avatar jsonb);
-    create table public.follows(
-      follower uuid references public.profiles on delete cascade,
-      followee uuid references public.profiles on delete cascade,
-      created_at timestamptz default now(), primary key(follower, followee));
-    grant select on public.profiles, public.follows to anon, authenticated;
-    -- WordNerd'deki sayacın aynısı: hız sınırları gerçekten denensin.
-    create schema private;
-    create table private.attempts(kind text, key text, at timestamptz not null default now());
-    create function public.take_attempt(kind text, key text, max_count integer, window_seconds integer)
-      returns boolean language plpgsql security definer set search_path = '' as $$
-      begin
-        delete from private.attempts a where a.at < now() - interval '1 day';
-        if (select count(*) from private.attempts a
-            where a.kind = take_attempt.kind and a.key = take_attempt.key
-              and a.at > now() - make_interval(secs => window_seconds)) >= max_count then
-          return false;
-        end if;
-        insert into private.attempts (kind, key) values (take_attempt.kind, take_attempt.key);
-        return true;
-      end $$;
-    revoke execute on function public.take_attempt(text,text,integer,integer) from public;
-    grant execute on function public.take_attempt(text,text,integer,integer) to service_role;
-    -- Supabase varsayılanları gibi geniş başla. Migration'ın geri aldığını da sına.
-    alter default privileges in schema public grant all on tables to anon, authenticated;
-    alter default privileges in schema public grant execute on functions to anon, authenticated;
-  `);
-}
+test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlanan bölüm ve değiştirilmiş kayıt reddedilir', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const kisiler = { uye: randomUUID(), baskasi: randomUUID(), konuk: randomUUID() };
+  for (const [ad, id] of Object.entries(kisiler)) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [id, ad, ad === 'konuk' ? 'guest' : 'user']);
+  }
+  await db.query('insert into public.follows(follower,followee) values ($1,$2)', [kisiler.baskasi, kisiler.uye]);
+  const sql = async (s, p) => (await db.query(s, p)).rows[0]?.r;
+  const gir = async ad => {
+    await db.exec('reset role');
+    await db.exec('delete from private.attempts'); // hız sınırları kendi testinde
+    await db.exec(ad === 'servis' ? 'set role service_role' : ad ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [kisiler[ad] ?? '']);
+  };
+  const edge = dogrulayici({
+    oturum: async baslik => ({ id: kisiler[baslik.slice(7)] }),
+    rpc: async (ad, p) => {
+      await gir('servis');
+      return ad === 'hn_tekrar_oku' ? sql('select public.hn_tekrar_oku($1,$2) r', [p.p_sahip, p.p_bilet])
+        : sql('select public.hn_tekrar_kesinlestir($1,$2,$3,$4) r', [p.p_sahip, p.p_bilet, p.p_puan, p.p_ayrinti ? JSON.stringify(p.p_ayrinti) : null]);
+    },
+  });
+  // Biletle oynar, kaydı (istenirse kurcalayıp) gönderir, doğrulatır.
+  async function gonder(mod, oyna, { kim = 'uye', boz, gecen = 0 } = {}) {
+    await gir(kim);
+    const b = await sql("select public.hn_basla('candynerd',$1,$2) r", [mod, kisiler[kim]]);
+    assert.ok(b.ok, JSON.stringify(b));
+    const oyun = oyna(b.tohum);
+    const g = { puan: mod === 'bolum' ? oyun.bolum : oyun.skor, ayrinti: structuredClone(oyun) };
+    boz?.(g);
+    if (gecen) {
+      await db.exec('reset role');
+      await db.query("update public.hn_bilet set baslangic = now() - make_interval(secs => $1) where id = $2", [gecen, b.bilet]);
+      await gir(kim);
+    }
+    const s = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, g.puan, JSON.stringify(g.ayrinti)]);
+    if (!s.ok) return { durum: s.error, oyun };
+    const y = await (await edge(edgeBilet(b.bilet, kim))).json();
+    await db.exec('reset role');
+    const satir = await sql("select jsonb_build_object('puan',puan,'durum',durum,'ayrinti',ayrinti) r from public.hn_sonuc where id = $1", [s.sonuc]);
+    assert.equal(satir.durum, y.durum);
+    return { durum: y.durum, oyun, satir };
+  }
+  const kazanan = (no, tur = 0) => tohum => {
+    for (let i = 0; i < 40; i++) { const o = candyOyna(no, tohum, tur + i); if (o) return o; }
+    assert.fail(`bölüm ${no} bu tohumda geçilemedi`);
+  };
+  const bolum = (no, secenek) => gonder('bolum', kazanan(no), secenek);
+
+  assert.equal((await bolum(2)).durum, 'reddedildi', '1. bölüm geçilmeden 2. bölüm');
+  let yildiz = 0, aletli = 0;
+  const kayitlar = [];
+  for (let no = 1; no <= 10; no++) {
+    const r = await bolum(no);
+    assert.equal(r.durum, 'onayli', `bölüm ${no}`);
+    assert.deepEqual(r.satir, { puan: no, durum: 'onayli', ayrinti: sonucAlanlari(r.oyun) }, `bölüm ${no}`);
+    yildiz += r.oyun.yildiz;
+    aletli += r.oyun.hamleler.some(h => typeof h[0] === 'string') ? 1 : 0;
+    kayitlar.push(r.oyun);
+  }
+  assert.ok(aletli >= 3, 'alet kaydı denenmedi');
+
+  // Hamlesi bitip 5 hamlelik ikramla kazanılan geçiş de aynı sonucu verir.
+  const ikramli = await gonder('bolum', tohum => {
+    for (let i = 0; i < 400; i++) { const o = candyOyna(1, tohum, i, 4 + i % 24); if (o?.hamleler.some(h => h[0] === 'i')) return o; }
+    assert.fail('ikramlı geçiş üretilemedi');
+  });
+  assert.equal(ikramli.durum, 'onayli', 'ikramlı geçiş');
+  assert.deepEqual(ikramli.satir.ayrinti, sonucAlanlari(ikramli.oyun));
+  assert.ok(ikramli.oyun.hamle > BOLUMLER[0].hamle);
+  yildiz += Math.max(0, ikramli.oyun.yildiz - kayitlar[0].yildiz);
+
+  assert.equal((await bolum(12)).durum, 'reddedildi', 'atlanan bölüm');
+  assert.equal((await bolum(2, { kim: 'baskasi' })).durum, 'reddedildi', 'başkasının ilerlemesi sayılmaz');
+  const bozuklar = {
+    'eksik hamle': g => { g.ayrinti.hamleler.pop(); },
+    'fazla hamle': g => { g.ayrinti.hamleler.push(g.ayrinti.hamleler.at(-1)); },
+    'değişen kare': g => { const h = g.ayrinti.hamleler.find(x => typeof x[0] === 'number'); h[0] = h[1] = 0; },
+    'tahta dışı': g => { g.ayrinti.hamleler[0] = [-1, 500]; },
+    'başka tohum': g => { g.ayrinti.tohum = (g.ayrinti.tohum + 1) >>> 0; },
+    'başka bölüm numarası': g => { g.puan = g.ayrinti.bolum = 10; },
+    'puanla uyuşmayan bölüm': g => { g.puan = 10; },
+    'açılmamış alet': g => { g.ayrinti.hamleler.unshift(['c']); },
+    'haksız ikram': g => { g.ayrinti.hamleler.unshift(['i']); },
+    'kayıt yok': g => { delete g.ayrinti.hamleler; },
+    'eski sürüm': g => { g.ayrinti.surum = 0; },
+  };
+  for (const [ad, boz] of Object.entries(bozuklar)) {
+    assert.equal((await bolum(ad === 'açılmamış alet' ? 2 : 11, { boz })).durum, 'reddedildi', ad);
+  }
+  // Başka tohumla oynanmış gerçek bir kayıt bu bilete geçmez.
+  assert.equal((await gonder('bolum', tohum => ({ ...kayitlar[9], tohum }))).durum, 'reddedildi', 'eski kaydı yineleme');
+  // İstemcinin söylediği skor ve yıldız sayılmaz, sunucu kendisi hesaplar.
+  const sisirme = await bolum(3, { boz: g => Object.assign(g.ayrinti, { skor: 999999, yildiz: 3, kombo: 99 }) });
+  assert.deepEqual(sisirme.satir.ayrinti, sonucAlanlari(sisirme.oyun));
+  yildiz += Math.max(0, sisirme.oyun.yildiz - kayitlar[2].yildiz);
+
+  // Telaş: puanı sunucu hesaplar, 90 saniyeden kısa süren tur alınmaz.
+  const telas = tohum => {
+    const m = new Motor(candy.telasTepsisi(), tohum), hamleler = [];
+    let kombo = 1;
+    for (let i = 0; i < 40; i++) {
+      const [a, c] = m.hamleler()[0];
+      for (const o of m.oyna(a, c, { serbest: true })) if (o.tur === 'patla') kombo = Math.max(kombo, o.zincir);
+      hamleler.push([a, c]);
+    }
+    m.hamle = 0;
+    m.solen();
+    return { skor: m.puan, kombo, surum: candy.SURUM, tohum, hamleler };
+  };
+  assert.equal((await gonder('telas', telas)).durum, 'err_too_fast');
+  const tur = await gonder('telas', telas, { gecen: 95 });
+  assert.deepEqual(tur.satir, { puan: tur.oyun.skor, durum: 'onayli', ayrinti: { hamle: 40, kombo: tur.oyun.kombo } });
+  assert.equal((await gonder('telas', telas, { gecen: 95, boz: g => { g.puan += 20; } })).durum, 'reddedildi');
+  assert.equal((await gonder('telas', telas, { gecen: 95, boz: g => { g.ayrinti.hamleler.splice(5, 1); } })).durum, 'reddedildi');
+  const k = kayitlar[0];
+  assert.equal(candynerd({ mod: 'bolum', tohum: k.tohum, ayrinti: k, puan: 1 }, performance.now() - 1), null, 'süre sınırı');
+
+  // Sıralama ve profil listesi; migration ikinci kez uygulanınca bozulmaz.
+  await db.exec('reset role');
+  await uygula(db);
+  await bolum(1, { kim: 'baskasi' });
+  const sirala = kapsam => sql('select public.hn_candy_siralama($1) r', [kapsam]);
+  await gir(null);
+  let r = await sirala('herkes');
+  assert.deepEqual([r.ok, r.toplam, r.ben, r.satirlar.map(x => [x.ad, x.puan])], [true, 2, null, [['uye', 10], ['baskasi', 1]]]);
+  assert.deepEqual(r.satirlar[0].ayrinti, { toplam: yildiz });
+  await assert.rejects(sirala('takip'), { code: '42501' });
+  assert.equal((await sirala('x')).error, 'err_bad_request');
+  const liste = await sql("select public.hn_candy_bolumler('UYE') r");
+  assert.deepEqual(liste.satirlar.map(x => x.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  const ucuncu = [kayitlar[2], sisirme.oyun].sort((a, b) => b.skor - a.skor)[0];
+  assert.deepEqual([liste.satirlar[2].skor, liste.satirlar[2].hamle, liste.satirlar[2].yildiz], [ucuncu.skor, ucuncu.hamle, Math.max(kayitlar[2].yildiz, sisirme.oyun.yildiz)]);
+  assert.equal((await sql("select public.hn_candy_bolumler('konuk') r")).error, 'err_yok');
+  const rush = await sql("select public.hn_siralama('candynerd','telas') r");
+  assert.deepEqual([rush.toplam, rush.satirlar[0].puan], [1, tur.oyun.skor]);
+  await gir('baskasi');
+  r = await sirala('takip');
+  assert.deepEqual([r.toplam, r.ben.ad, r.ben.sira], [2, 'baskasi', 2]);
+});
 
 test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t => {
   const db = new PGlite();
@@ -365,7 +507,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'chessnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'candynerd', 'candynerd', 'chessnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
@@ -1456,7 +1598,7 @@ test('hn-satranc · tam bir puanlı oyun: açma, katılma, 33 hamle, mat ve rati
   // Rakip güncel durumu ister; biten oyunda ikinci kez rating işlenmez.
   const gor = await z.yap('veli', { is: 'sure', oyun: id });
   assert.deepEqual(gor.oyun.hamleler, OPERA);
-  assert.equal(gor.rating, undefined);
+  assert.deepEqual(gor.rating, son.rating); // öteki oyuncu da değişimi görür
   assert.equal((await z.yap('veli', { is: 'hamle', oyun: id, no: 34, uci: 'e8d8' })).error, 'err_bitti');
   assert.equal((await z.yap('veli', { is: 'terk', oyun: id })).error, 'err_bitti');
   assert.equal(await z.ratingler(id), 2);
@@ -1673,4 +1815,35 @@ test('hn-satranc · pat, üç tekrar, 50 hamle, yetersiz taş ve terfiyi sunucu 
   await z.oyna(id, ['h7h8'], 8);
   assert.equal((await z.hamleler(id)).at(-1).uci, 'h7h8q');
   assert.equal((await z.yap('ali', { is: 'hamle', oyun: id, no: 9, uci: 'h7h8' })).tekrar, true);
+});
+
+test('rating sıralaması ve seyri · sıra, takip, misafir ve yanıt biçimi', async t => {
+  const { db, uye, gir, tek, sahip, oyun, isle } = await satrancZemini(t);
+  const ali = await uye('ali'), veli = await uye('veli'), ayse = await uye('ayse'), konuk = await uye('konuk', 'guest');
+  await isle(await oyun(ali, veli, { once: 60 }));
+  await isle(await oyun(ali, ayse));
+  await sahip();
+  await uygula(db);
+  const sirala = (tur = 'blitz', kapsam = 'herkes') => tek('select public.hn_rating_siralama($1, $2) r', [tur, kapsam]);
+  const seyir = ad => tek('select public.hn_rating_seyri($1) r', [ad]);
+
+  await gir(null);
+  let r = await sirala();
+  assert.deepEqual([r.ok, r.toplam, r.ben], [true, 3, null]);
+  assert.equal(r.satirlar[0].ad, 'ali');
+  assert.deepEqual([r.satirlar[0].ayrinti.oyun, r.satirlar[0].ayrinti.sapma > 110, Number.isInteger(r.satirlar[0].puan)], [2, true, true]);
+  assert.equal((await sirala('bullet')).toplam, 0);
+  assert.equal((await sirala('atom')).error, 'err_bad_request');
+  await assert.rejects(sirala('blitz', 'takip'), { code: '42501' });
+  const s = await seyir('ALI');
+  assert.equal(s.turler.blitz.length, 2);
+  assert.ok(s.turler.blitz[0][0] < s.turler.blitz[1][0] && s.turler.blitz[0][1] < s.turler.blitz[1][1]);
+  assert.equal((await seyir('konuk')).error, 'err_yok');
+  assert.equal((await seyir(null)).error, 'err_yok');
+
+  await gir(veli);
+  r = await sirala('blitz', 'takip');
+  assert.deepEqual([r.toplam, r.ben.ad], [1, 'veli']);
+  await gir(konuk);
+  await assert.rejects(sirala('blitz', 'takip'), { code: '42501' });
 });

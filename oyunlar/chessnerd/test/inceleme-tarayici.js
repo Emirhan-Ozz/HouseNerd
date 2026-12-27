@@ -52,6 +52,8 @@ test('Defter, alıştırma, yalnız arşivde kalan oyun ve uzak profil', async t
     await komut('Emulation.setDeviceMetricsOverride', { ...ekran, width, deviceScaleFactor: 1, mobile: width <= 768 });
     assert.ok(await al('document.documentElement.scrollWidth <= innerWidth'), 'yatay taşma: ' + width);
   }
+  // İncelemenin sonunda planlanan kayıt yazılsın; yoksa kapanışta aşağıdaki elle düzenlemenin üstüne yazar
+  await al('new Promise(r => setTimeout(r, 400))');
   await al(`const veri = JSON.parse(localStorage.getItem('chessnerd-1'));
     veri.oyunlar = []; localStorage.setItem('chessnerd-1', JSON.stringify(veri));`);
   await yenile();
