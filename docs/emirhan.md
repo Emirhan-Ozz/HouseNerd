@@ -9,6 +9,7 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 ## Supabase
 
 1. WordNerd projesinde `supabase/migrations/20261227040000_hn_kayit.sql` dosyasını çalıştır. Üyelerin kişisel ilerlemesini saklar. Uygulanana kadar oyunlar yerelde kaydeder.
+2. Ardından `supabase/migrations/20261227040100_hn_sonuc.sql` dosyasını çalıştır. Oyun kuralları, biletler, sonuçlar ve maç tablolarını oluşturur. Çevrimiçi sonuç akışı için sonraki migration'lar ve ilgili oyun kuralları da gerekir.
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
