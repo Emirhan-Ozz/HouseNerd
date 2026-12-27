@@ -110,3 +110,4 @@ main { position: relative; z-index: 1; pointer-events: none } main .levha, main 
 
 /* Ortak sıralama sayfası uzundur: sokağın altına itilmez, üst çubuğun hemen altından başlar. */
 :is(.s-siralama, .s-profil) .ic { align-items: flex-start; padding: calc(var(--ust) + 68px) var(--sag) calc(var(--alt) + 14px) var(--sol); }
+.son-sira { margin-top: 10px; font-weight: 700; font-size: 15px; color: var(--mur2) } .son-sira b { color: var(--mur) } .son-sira a { color: var(--em); font-weight: 800 } .son-sira .ince-dug { padding-block: 2px; color: var(--em) }

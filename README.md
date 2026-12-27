@@ -217,6 +217,8 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 - Kendi teması ve kendi Nerdy'si var; ortak paketten yalnızca arkadaşları kullanır. Arkadaşla yarış: `sayfa-kos.js`.
 
+- Sıralama: serbest koşu sunucunun tohumuyla, Günün Koşusu tarihin tohumuyla oynanır; `tekrar.js` girdi kaydını tutar, `hn-dogrula` aynı `motor.js` ile yeniden oynatıp puanı kendisi hesaplar. Sıralama puanında kalıcı çarpan yoktur ve gecikme cezasıyla sürdürülen kısım sayılmaz. Güç yükseltmeleri koşuyu değiştirdiği için sayılır ama 0-4 ile sınırlıdır (sunucu neyin satın alındığını bilmez). Günün Koşusu yükseltmesizdir, günde ilk üç bilet sayılır. Hamleleri bilgisayarın seçmesi engellenemez. `motor.js`, `parkur.js` ya da `tekrar.js` değişince `node supabase/motor-kopyala.mjs` çalıştır, fonksiyonu yeniden yayınla ve kural değiştiyse `SURUM`'u artır. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
+
 ## FastNerd
 
 Üstten görünen üç boyutlu trafik yarışı: şerit değiştir, arabalara çarpma, hızlan. Dış kitaplık yok, WebGL2 doğrudan kullanılır.
