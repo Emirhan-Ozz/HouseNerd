@@ -73,7 +73,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 ## BlockNerd
 
 - [!] BlockNerd sıralamasını ve profilini yap: kimin hangi bölümde olduğu, toplam yıldız; bir bölüm seçilince o bölümde yıldız ve hamleye göre sıra; ikinci sekmede Sonsuz puanı. Profilde 100 bölümün yıldız ve hamle listesi. Bölüm ve sonsuz sonuçları hn-dogrula ile doğrulanır. Aynı bölümü daha az hamleyle geçmek kaydı günceller, kötüsü bozmaz. Eski kayıtla açılış denensin.
-- [ ] BlockNerd hata ve hız turu (bölüm 8): 100 bölümün açılması, özel taşlar, güçler, yarım kalan sonsuz oyun, Günün Tahtası, yarış, sürükleme ve klavye, kare süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
+- [!] BlockNerd hata ve hız turu (bölüm 8): 100 bölümün açılması, özel taşlar, güçler, yarım kalan sonsuz oyun, Günün Tahtası, yarış, sürükleme ve klavye, kare süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## FightNerd
 
