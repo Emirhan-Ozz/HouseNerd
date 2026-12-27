@@ -1,10 +1,10 @@
 // Şeker Defteri: şekerlerin hikâyesi, sayılar ve çıkartmalar.
-import { D, toplamYildiz, gunSeri } from './kayit.js?v=18';
-import { T } from './dil.js?v=18';
-import { nerdy, sayi } from './parca.js?v=18';
-import { seker, adi, SEKERLER } from './sekerler.js?v=18';
-import { BASARIM } from './basarim.js?v=18';
-import { bolumListesi } from './bolum-listesi.js?v=18';
+import { D, toplamYildiz, gunSeri } from './kayit.js?v=19';
+import { T } from './dil.js?v=19';
+import { nerdy, sayi } from './parca.js?v=19';
+import { seker, adi, SEKERLER } from './sekerler.js?v=19';
+import { BASARIM } from './basarim.js?v=19';
+import { bolumListesi } from './bolum-listesi.js?v=19';
 export default function (kok, { baslik }) {
   baslik(T('Şeker Defteri', 'Candy Notebook')); const i = D.ist, al = Object.keys(D.basarim).length, dk = Math.round(i.sure / 60), top = ad => i.topla[ad] || 0;
   kok.innerHTML = `<div class="defter"><header class="defter-bas"><div><h1>${T('Şeker Defteri', 'Candy Notebook')}</h1><p>${D.ad ? D.ad.replace(/[<&]/g, '') + ' · ' : ''}${T(`${al}/${BASARIM.length} çıkartma`, `${al}/${BASARIM.length} stickers`)}</p></div>${nerdy('read', 'defter-nerdy')}</header>

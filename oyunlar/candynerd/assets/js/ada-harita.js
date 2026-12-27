@@ -1,6 +1,6 @@
 // Ana sayfadaki harita: on kat, şerbet denizinde tek bir ada. Yol limandan uzaya çıkar; her yer kendi katına götürür.
 // Geniş ekranda enine (1200x800), telefonda boyuna (640x1560) dizilir; çizimler aynıdır, yalnızca yerleri değişir.
-import { T } from './dil.js?v=18'; import { KATLAR, katAd } from './katlar.js?v=18';
+import { T } from './dil.js?v=19'; import { KATLAR, katAd } from './katlar.js?v=19';
 const s = (ad, x, y, b, don = 0) => `<use href="#sk-${ad}" x="${-b / 2}" y="${-b / 2}" width="${b}" height="${b}" transform="translate(${x} ${y}) rotate(${don})"/>`;
 const n = x => Math.round(x * 10) / 10;
 /** Tohumlu, hafif eğri büğrü yuvarlak kara parçası */

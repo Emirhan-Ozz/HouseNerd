@@ -1,11 +1,11 @@
 // Vitrin: şeker yığını, oyna düğmesi, sonra aşağı doğru pastanın kesiti (her bölüm bir kat).
-import { D, toplamYildiz, katYildiz, bugun, gunSeri } from './kayit.js?v=18';
-import { T } from './dil.js?v=18';
-import { $, nerdy, sayi, damla } from './parca.js?v=18';
-import { seker } from './sekerler.js?v=18';
-import { katNo, katAd } from './katlar.js?v=18';
-import { yigin } from './yigin.js?v=18';
-import { adaHarita } from './ada-harita.js?v=18';
+import { D, toplamYildiz, katYildiz, bugun, gunSeri } from './kayit.js?v=19';
+import { T } from './dil.js?v=19';
+import { nerdy, sayi, damla } from './parca.js?v=19';
+import { seker } from './sekerler.js?v=19';
+import { katNo, katAd } from './katlar.js?v=19';
+import { yigin } from './yigin.js?v=19';
+import { adaHarita } from './ada-harita.js?v=19';
 
 const TARIF = [
   ['oklava-yat', ['Oklava', 'Rolling pin'], ['Dördü yan yana', 'Four in a line'], ['Bütün sırayı ezer geçer.', 'Flattens the whole line.'], 'horoz', ['1111']],
@@ -22,7 +22,7 @@ export default function (kok) {
       <a class="ambalaj" href="#/${ilk ? 'oyna/1' : 'oyna/' + n}"><span>${ilk ? T('Oyna', 'Play') : T(`Bölüm ${n}`, `Level ${n}`)}</span></a>
       ${ilk ? '' : `<p class="vitrin-alt"><a href="#/harita">${seker('yildiz')}${toplamYildiz()} / 600 · ${katAd(kat)}</a></p>`}
     </div>
-    ${nerdy('wave', 'vitrin-nerdy')}<div class="tezgah" aria-hidden="true"></div>
+    ${nerdy('wave', 'vitrin-nerdy')}
   </section>
   <section class="kesit cilek">${damla('#ff5f98', 3)}
     <div class="kesit-ic uc">
@@ -39,5 +39,5 @@ export default function (kok) {
     <div class="kesit-ic"><h2 class="gizli">${T('Pastanın katları', 'The tiers of the cake')}</h2><div class="harita-k">${[false, true].map(dik => adaHarita({ dik, acik: Math.min(10, Math.ceil(D.acik / 20)), simdi: kat, yildiz: katYildiz })).join('')}</div></div>
   </section>
   <footer class="tabak"><div class="tabak-ic"><a href="../../web/#candynerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><a href="../chessnerd/">ChessNerd</a><span>Emirhan Öz &amp; Deniz Acar</span></div></footer>`;
-   return yigin($('.vitrin', kok));
+   return yigin(kok);
 }

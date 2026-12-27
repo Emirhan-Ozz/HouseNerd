@@ -1,7 +1,7 @@
 // Tarayıcı denemesi: gerçek sayfada, gerçek sahneyle oynar. Konsolda:  s = await import('./test/surucu.js')
 export const w = ms => new Promise(r => setTimeout(r, ms));
 export const hatalar = []; addEventListener('error', e => hatalar.push(e.message)); addEventListener('unhandledrejection', e => hatalar.push(String(e.reason?.stack || e.reason))); const ce = console.error; console.error = (...a) => { hatalar.push(a.join(' ')); ce(...a); };
-const { enIyiHamle } = await import('../assets/js/motor.js?v=18');
+const { enIyiHamle } = await import('../assets/js/motor.js?v=19');
 export const git = async y => { location.hash = '#/' + y; await w(500); };
 export const kapat = v => { const d = document.querySelector('dialog[open]'); const b = d && (v ? d.querySelector(`[data-kapat="${v}"]`) : d.querySelector('[data-kapat]')); b?.click(); return !!b; };
 export async function hazir(sn = 20) { for (let i = 0; i < sn * 10; i++) { if (document.querySelector('dialog.tanit')) kapat(); if (WN.oyun && !WN.oyun.bitti && !WN.oyun.s.mesgul) return true; await w(100); } return false; }
