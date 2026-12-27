@@ -2,7 +2,7 @@
 //
 // Arama: yinelemeli derinleşme, alfa-beta (PVS), konum tablosu, boş hamle, geç hamle indirimi, durgunluk araması.
 // Puanlar yüzde piyondur (100 = bir piyon) ve sırası gelen açısındandır; MAT - n, n yarım hamlede mat demektir.
-import { Konum, P, N, B, R, Q, K, nereden, nereye, alinan, terfi, ozel, uci } from './satranc.js?v=10';
+import { Konum, P, N, B, R, Q, K, nereden, nereye, alinan, terfi, ozel, uci } from './satranc.js?v=11';
 
 export const MAT = 30000, SINIR = MAT - 500;
 export const matMi = s => Math.abs(s) > SINIR;

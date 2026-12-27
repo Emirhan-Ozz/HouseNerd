@@ -107,10 +107,13 @@ WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa 
 
 WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur: alt köşelerde o temanın malzemesinden iki büyük taş (`assets/img/manzara/<tema>.svg`, `.satranc-manzara`). Durağandır, tahtanın ve yazının arkasında kalır; yalnızca seçili temanın dosyası iner.
 
+Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (ceviz, akçaağaç, kiraz, mermer, arduvaz, kâğıt, buz, zümrüt, gece mavisi, mercan, kum, neon ızgara). Dokuların çizimini ve renklerini `test/tahta-uret.mjs` yazar (`assets/img/tahta/`, `assets/css/tahta.css`); elle düzenlenmez. Renk körü modu ayarlardan açılır, seçilmemişse WordNerd'deki seçime uyar; işaretleri renk yanında biçimle de ayırır.
+
 | Dosya (`oyunlar/chessnerd/assets/js/`) | İşi |
 | --- | --- |
 | `satranc.js`, `motor.js` | Kurallar ve bilgisayar rakip; motor `isci.js` içinde ayrı iş parçacığında çalışır, `beyin.js` onu çağırır |
 | `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve üç taş takımı |
+| `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
 | `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır, veritabanına yazmaz |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
@@ -118,6 +121,7 @@ WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur:
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |
 
 - `node test/kural.mjs`, `node test/motor.mjs`, `node test/icerik.mjs`: kurallar, motor ve bütün içerik (bulmaca, ders, açılış). Bu dosyalardan biri değişince çalıştır.
+- Tahta rengi ya da çizimi değişince `node test/tahta-uret.mjs`, ardından `node --test test/tahta.mjs`.
 - `node test/bulmaca-uret.mjs` yeni bulmaca üretir; `test/surucu.js` tarayıcıda oyunu kendi kendine oynar.
 - CSS ya da betik değişince `sh test/surum.sh 3` gibi bir komutla bütün `?v=` sayılarını birlikte artır.
 
