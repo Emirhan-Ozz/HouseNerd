@@ -35,7 +35,8 @@ create table if not exists public.hn_bilet (
 
 create table if not exists public.hn_mac (
   id uuid primary key default gen_random_uuid(),
-  kuran uuid not null references public.profiles(id) on delete cascade,
+  -- Kurucu silinince boşalır: rakibin maçı ve sonucu silinmez.
+  kuran uuid references public.profiles(id) on delete set null,
   oyun text not null,
   mod text not null,
   baslangic timestamptz not null default now(),
@@ -85,6 +86,28 @@ create table if not exists public.hn_sonuc (
   foreign key (mac, sahip) references public.hn_mac_taraf (mac, sahip) on delete cascade,
   unique (mac, sahip)
 );
+
+-- Kurucusu da tarafı da kalmayan maç silinir.
+create or replace function hn.bos_maci_sil() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  kimlik uuid;
+begin
+  if tg_table_name = 'hn_mac' then kimlik := old.id; else kimlik := old.mac; end if;
+  delete from public.hn_mac m
+    where m.id = kimlik and m.kuran is null
+      and not exists (select 1 from public.hn_mac_taraf t where t.mac = m.id);
+  return null;
+end;
+$$;
+revoke all on function hn.bos_maci_sil() from public, anon, authenticated;
+
+drop trigger if exists hn_mac_bos on public.hn_mac;
+create trigger hn_mac_bos after update of kuran on public.hn_mac
+  for each row when (new.kuran is null) execute function hn.bos_maci_sil();
+drop trigger if exists hn_mac_taraf_bos on public.hn_mac_taraf;
+create trigger hn_mac_taraf_bos after delete on public.hn_mac_taraf
+  for each row execute function hn.bos_maci_sil();
 
 create index if not exists hn_bilet_sahip_idx on public.hn_bilet (sahip);
 create index if not exists hn_bilet_oyun_mod_idx on public.hn_bilet (oyun, mod);

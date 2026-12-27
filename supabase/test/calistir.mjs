@@ -271,6 +271,20 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
     values ($1, 'runnerd', 'test', $2, 10, 1000, 'tekrar')
   `, [ali, bilet]), { code: '23505' });
 
+  // Maçı kuran silinince rakibin tarafı, maçı ve sonucu kalır.
+  await db.exec('begin');
+  await db.query('delete from auth.users where id = $1', [ali]);
+  assert.deepEqual(await oku('hn_sonuc', 'id'), [{ id: macSonucu }]);
+  assert.deepEqual(await db.query('select kuran from public.hn_mac where id = $1', [mac]).then(r => r.rows), [{ kuran: null }]);
+  await db.exec('set local role authenticated');
+  await db.query("select set_config('request.jwt.claim.sub', $1, true)", [veli]);
+  assert.deepEqual(await oku('hn_mac', 'id'), [{ id: mac }]);
+  await db.exec('rollback');
+
+  // Hiç rakibi olmayan maç, kurucusuyla birlikte silinir.
+  const bosMac = randomUUID();
+  await db.query("insert into public.hn_mac (id, kuran, oyun, mod) values ($1, $2, 'tennisnerd', 'test')", [bosMac, ali]);
+
   await db.query('delete from auth.users where id = $1', [veli]);
   assert.deepEqual(await oku('hn_sonuc', 'id'), [{ id: sonuc }]);
   assert.deepEqual(await oku('hn_bilet', 'id'), [{ id: bilet }]);
