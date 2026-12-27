@@ -1,5 +1,5 @@
 // Nerdy'nin üç boyutlu hâli: yuvarlak köşeli karo, kalın gözlük, papyon. Rakipler aynı bedenin başka renk ve şapkalısı.
-import { M, V, Orgu, yukle, doku, dogrusal } from './gl.js?v=13';
+import { M, V, Orgu, yukle, doku, dogrusal } from './gl.js?v=14';
 const BX = .3, BY = .33, BZ = .19, BR = .1, YERY = -.8, GOVDE = .92, AZ = (a, v, b) => Math.min(b, Math.max(a, v)), sin = Math.sin, cos = Math.cos;
 const koyu = (h, k) => dogrusal(h).map(v => v * k);
 function govde(r) {

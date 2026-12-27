@@ -509,7 +509,8 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'candynerd', 'candynerd', 'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'candynerd', 'candynerd',
+        'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
@@ -826,6 +827,25 @@ test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek tar
   assert.equal(satir.rakip.ad, 'ali');
   assert.deepEqual(satir.ayrinti, JSON.parse(satrancAyrinti));
   assert.equal((await sonuclar(satranc.mac)).length, 2);
+
+  for (const oyun of [8, 9]) {
+    const mod = `canli-${oyun}`;
+    const { mac } = await olarak(ali, () => ac('ballnerd', mod));
+    assert.equal((await olarak(veli, () => katil(mac))).mod, mod);
+    const ayrinti = { tur: 'canli', oyun, adlar: ['ali', 'veli'], kazanan: 1,
+      neden: oyun === 8 ? 'sekizfaul' : 'dokuz', sure_ms: 54000, eksik_sure: false,
+      taraflar: [{ vurus: 1, faul: 1, sokus: 0, toplar: [], cepler: oyun === 8 ? [8] : [] },
+        { vurus: 1, faul: 0, sokus: 2, toplar: [2, 1], cepler: [2, 1] }] };
+    const veri = JSON.stringify(ayrinti);
+    assert.equal((await olarak(ali, () => bildir(mac, 2, veri))).durum, 'bekliyor');
+    assert.deepEqual(await sonuclar(mac), []);
+    assert.equal((await olarak(veli, () => bildir(mac, 2, veri))).durum, 'onayli');
+    assert.equal((await olarak(veli, () => bildir(mac, 2, veri))).durum, 'onayli');
+    const kayitlar = await sonuclar(mac);
+    assert.deepEqual(kayitlar.map(k => [k.sahip, k.puan, k.dogrulama, k.ayrinti]),
+      [[veli, '1', 'iki_taraf', ayrinti], [ali, '0', 'iki_taraf', ayrinti]]);
+  }
+  await sayacSil();
   await gir(veli);
   await yasak(bildir(yok, 1, '{}', ali));
   await yasak(ac('tennisnerd', 'test', null));
