@@ -1,7 +1,7 @@
 // Bir oyunun hamle kaydını motorla yeniden oynatır. İstemci kaydı tutar, hn-dogrula aynı dosyayla puanı kendisi hesaplar.
 // Kayıt: [a, b] hamle (a === b: özel taşa dokunma) · ['k', c] kaşık · ['m', a, b] maşa · ['c'] çırpıcı · ['i'] 5 hamlelik ikram
-import { Motor } from './motor.js?v=19';
-import { BOLUMLER } from './bolumler.js?v=19';
+import { Motor } from './motor.js?v=20';
+import { BOLUMLER } from './bolumler.js?v=20';
 
 export const SURUM = 1;
 // Telaş'ta 90 saniyede (bonuslarla biraz fazlasında) yapılabilecek hamlenin çok üstü; bölümde hamle zaten sınırlıdır.

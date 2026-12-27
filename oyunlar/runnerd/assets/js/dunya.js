@@ -1,5 +1,5 @@
 // Yolun iki yanı: binalar, ağaçlar, lambalar, deniz. Parkurdan bağımsız, tohumlu; oyuna etkisi yoktur.
-import { M } from './gl.js?v=15'; import { SEMT, SEMT_BOY, semtNo } from './mekan.js?v=15'; import { renk } from './cizer.js?v=15'; import { rng } from './parkur.js?v=15';
+import { M } from './gl.js?v=16'; import { SEMT, SEMT_BOY, semtNo } from './mekan.js?v=16'; import { renk } from './cizer.js?v=16'; import { rng } from './parkur.js?v=16';
 const ILERI = 150, SOLA = M.dy(Math.PI / 2), SAGA = M.dy(-Math.PI / 2);
 export class Dunya {
   constructor(c, tohum = 1, ilk = 0) { this.c = c; this.ilk = ilk; this.r = rng(tohum ^ 0x5bd1e995); this.l = []; this.uc = [-14, -14]; this.esyaS = [-10, -7]; this.uret(ILERI); }

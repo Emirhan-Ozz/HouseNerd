@@ -110,7 +110,37 @@ export function sahteSupabase({ omur = 3600 } = {}) {
         kullanicilar.delete(oturum.u.ad.toLowerCase());
         return cevap(200, { ok: true });
       }
+      // account/index.ts'in sırası: önce şu anki şifre, sonra işlem.
+      const u = oturum.u;
+      if (govde.current !== u.sifre) return cevap(200, { error: 'err_current_password' });
+      if (govde.action === 'password') {
+        if ([...(govde.password ?? '')].length < 6) return cevap(200, { error: 'err_password_short' });
+        u.sifre = govde.password;
+        s.dusur(u.ad);
+        return cevap(200, { ok: true });
+      }
+      if (govde.action === 'username') {
+        if (u.role !== 'user') return cevap(200, { error: 'err_fixed_rename' });
+        if (kullanicilar.has(govde.username.toLowerCase()) && govde.username.toLowerCase() !== u.ad.toLowerCase()) return cevap(200, { error: 'err_username_taken' });
+        kullanicilar.delete(u.ad.toLowerCase());
+        u.ad = govde.username;
+        kullanicilar.set(u.ad.toLowerCase(), u);
+        return cevap(200, { ok: true });
+      }
+      if (govde.action === 'recovery') { u.kod = 'WXYZ-9876-QRST'; return cevap(200, { code: u.kod }); }
+      if (govde.action === 'delete' && u.role !== 'admin') {
+        s.dusur(u.ad);
+        kullanicilar.delete(u.ad.toLowerCase());
+        return cevap(200, { ok: true });
+      }
       return cevap(200, { error: 'err_bad_request' });
+    }
+    if (ad === 'recover') {
+      const u = kullanicilar.get((govde.username ?? '').toLowerCase());
+      if (!u?.kod || u.kod !== govde.code) return cevap(200, { error: 'err_reset_invalid' });
+      u.sifre = govde.password; u.kod = 'YENI-0000-KOD1';
+      s.dusur(u.ad);
+      return cevap(200, { code: u.kod });
     }
     return cevap(404, { code: 'NOT_FOUND', message: 'Requested function was not found' });
   }

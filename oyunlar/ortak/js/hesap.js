@@ -44,7 +44,7 @@ function kitaplik() {
   if (globalThis.supabase?.createClient) return Promise.resolve();
   return new Promise((tamam, hata) => {
     const s = document.createElement('script');
-    s.src = new URL('./vendor/supabase.js?v=24', import.meta.url).href;
+    s.src = new URL('./vendor/supabase.js?v=25', import.meta.url).href;
     s.onload = () => tamam();
     s.onerror = () => { s.remove(); hata(new Error('supabase-js yüklenemedi')); };
     document.head.append(s);
@@ -178,6 +178,25 @@ export function cik() {
     await yerelCikis();
     yaz('wn_keep', null);
     haber();
+  });
+}
+
+/** Hesap ayarı: 'username' { username } · 'password' { password, password2 } · 'recovery' · 'delete'. Hepsi current (şu anki şifre) ister. */
+export const hesapIslem = (action, alanlar) => fonksiyon('account', { action, ...alanlar });
+
+/** Kurtarma koduyla yeni şifre. { kod } (yeni kurtarma kodu) ya da { hata } */
+export async function sifreKurtar(ad, kod, sifre, sifre2) {
+  const r = await fonksiyon('recover', { username: ad, code: kod, password: sifre, password2: sifre2 });
+  return r.veri?.code ? { kod: r.veri.code } : { hata: r.hata || 'sunucu' };
+}
+
+/** Bu tarayıcı dışındaki bütün oturumları kapatır. {} ya da { hata } */
+export function digerCihazlardanCik() {
+  return siraya(async () => {
+    try {
+      const { error } = await (await istemci()).auth.signOut({ scope: 'others' });
+      return error ? { hata: 'sunucu' } : {};
+    } catch { return { hata: 'sunucu' }; }
   });
 }
 

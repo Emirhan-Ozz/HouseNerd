@@ -1,11 +1,11 @@
 // BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=16';
-import { T, dil } from './dil.js?v=16';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=16';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=24';
-import { ses } from './ses.js?v=16'; import { oda } from './oda.js?v=16'; import { azHareket } from './parca.js?v=16';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=17';
+import { T, dil } from './dil.js?v=17';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=17';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=25';
+import { ses } from './ses.js?v=17'; import { oda } from './oda.js?v=17'; import { azHareket } from './parca.js?v=17';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=16'), rakip: () => import('./sayfa-rakip.js?v=16'), mac: () => import('./sayfa-mac.js?v=16'), ikili: () => import('./sayfa-ikili.js?v=16'), canli: () => import('./sayfa-canli.js?v=16'), okul: () => import('./sayfa-okul.js?v=16'), gunluk: () => import('./sayfa-gunluk.js?v=16'), dakika: () => import('./sayfa-dakika.js?v=16'), dolap: () => import('./sayfa-dolap.js?v=16'), siralama: () => import('./sayfa-siralama.js?v=16'), profil: () => import('./sayfa-siralama.js?v=16') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=17'), rakip: () => import('./sayfa-rakip.js?v=17'), mac: () => import('./sayfa-mac.js?v=17'), ikili: () => import('./sayfa-ikili.js?v=17'), canli: () => import('./sayfa-canli.js?v=17'), okul: () => import('./sayfa-okul.js?v=17'), gunluk: () => import('./sayfa-gunluk.js?v=17'), dakika: () => import('./sayfa-dakika.js?v=17'), dolap: () => import('./sayfa-dolap.js?v=17'), siralama: () => import('./sayfa-siralama.js?v=17'), profil: () => import('./sayfa-siralama.js?v=17') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({

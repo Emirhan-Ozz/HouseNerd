@@ -1,9 +1,9 @@
 // Rakip, süre ve renk seçimi: ana sayfada ve Oyna sayfasında aynı parça.
-import { D, sakla } from './kayit.js?v=26';
-import { T } from './dil.js?v=26';
-import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=26';
-import { manzara } from './arena.js?v=26';
-import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=26';
+import { D, sakla } from './kayit.js?v=27';
+import { T } from './dil.js?v=27';
+import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=27';
+import { manzara } from './arena.js?v=27';
+import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=27';
 export const sureHtml = () => `<div class="sureler" role="radiogroup" aria-label="${T('Süre', 'Time')}">${SURELER.map(s => `<button type="button" role="radio" aria-checked="${D.son.sure === s}" data-sure="${s}"><b>${s || '∞'}</b><small>${sureAdi(s)}</small></button>`).join('')}</div>`;
 export const renkHtml = () => `<div class="renkler" role="radiogroup" aria-label="${T('Rengin', 'Your colour')}">${[['w', T('Beyaz', 'White')], ['r', T('Rastgele', 'Random')], ['b', T('Siyah', 'Black')]].map(([r, a]) => `<button type="button" role="radio" aria-checked="${D.son.renk === r}" data-renk="${r}" title="${a}" aria-label="${a}"><i class="renk-${r}"></i></button>`).join('')}</div>`;
 /** Seçilen rakip kendi dünyasında: büyük sahne, gücü ve bir satır tanıtımı */
@@ -25,7 +25,7 @@ export function seciciBagla(kok) {
     if (basliyor) return;
     basliyor = true;
     try {
-      const { oyunBaslat } = await import('./baslat.js?v=26');
+      const { oyunBaslat } = await import('./baslat.js?v=27');
       if (kok.isConnected) oyunBaslat();
     } catch {
       if (kok.isConnected) bildir(T('Oyun açılamadı.', 'Could not start the game.'));

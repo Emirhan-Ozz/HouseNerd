@@ -1,7 +1,7 @@
 // Demli: çay ocağını büyüt. Doldurdukça çay, çay oldukça tezgâh. Sen yokken de demlenir (en çok 4 saat).
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=16';
-import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=16';
-import { esya } from '../esya.js?v=16';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=17';
+import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=17';
+import { esya } from '../esya.js?v=17';
 const L = [ // ad, açıklama, ilk fiyat, saniyede getirdiği (0: tıklamaya eklenir), çizim
   [['Büyük tepsi', 'Bigger tray'], 15, 0, 'cay'], [['Çırak yengeç', 'Crab apprentice'], 60, 1, 'yengec'], [['Semaver', 'Samovar'], 450, 7, 'kazan'], [['Simit tezgâhı', 'Simit stand'], 3e3, 38, 'cadir'], [['Çay bahçesi', 'Tea garden'], 22e3, 210, 'semsiye'], [['Vapur büfesi', 'Ferry kiosk'], 18e4, 1300, 'yelken'], [['Fener kahvesi', 'Lighthouse café'], 15e5, 8600, 'fener'], [['Çay adası', 'Tea island'], 14e6, 62e3, 'hindistan'],
 ];

@@ -1,10 +1,10 @@
 // Bir oyunun ya da konumun başka yere taşınması: bağlantı ve PGN.
-import { pgnYaz, Konum } from './satranc.js?v=26';
-import { T } from './dil.js?v=26';
-import { D } from './kayit.js?v=26';
-import { adresi, kopyala } from './parca.js?v=26';
-import { rakipAdi } from './rakipler.js?v=26';
-import { analizYolu } from './analiz-yolu.js?v=26';
+import { pgnYaz, Konum } from './satranc.js?v=27';
+import { T } from './dil.js?v=27';
+import { D } from './kayit.js?v=27';
+import { adresi, kopyala } from './parca.js?v=27';
+import { rakipAdi } from './rakipler.js?v=27';
+import { analizYolu } from './analiz-yolu.js?v=27';
 export { analizYolu };
 export const analizBag = (...a) => adresi(analizYolu(...a));
 /** "e2e4e7e8q" gibi bitişik yazılmış hamleler */

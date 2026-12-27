@@ -1,10 +1,10 @@
 // Sıkıntı çarkı: "canım sıkılıyor, sen seç" diyenler için.
-import { OYUNLAR } from './oyunlar.js?v=16';
-import { YER, yerSvg } from './yerler.js?v=16';
-import { D, sakla, madalya } from './kayit.js?v=16';
-import { T } from './dil.js?v=16';
-import { pencere, esc, bekle, azHareket, $ } from './parca.js?v=16';
-import { ses, titre } from './ses.js?v=16';
+import { OYUNLAR } from './oyunlar.js?v=17';
+import { YER, yerSvg } from './yerler.js?v=17';
+import { D, sakla, madalya } from './kayit.js?v=17';
+import { T } from './dil.js?v=17';
+import { pencere, esc, bekle, azHareket, $ } from './parca.js?v=17';
+import { ses, titre } from './ses.js?v=17';
 export async function cark(git) {
   const n = OYUNLAR.length, a = 360 / n, nok = (d, r) => { const z = (d - 90) * Math.PI / 180; return `${(Math.cos(z) * r).toFixed(1)} ${(Math.sin(z) * r).toFixed(1)}`; };
   const dilim = OYUNLAR.map((o, i) => `<path d="M0 0L${nok(i * a - a / 2, 190)}A190 190 0 0 1 ${nok(i * a + a / 2, 190)}Z" fill="${['#ff6b4a', '#ffc933', '#12a59b', '#fffaf0', '#3f9be8', '#ff9fb2'][i % 6]}"/><g transform="rotate(${i * a}) translate(0 -150)"><svg x="-34" y="-32" width="68" height="60" viewBox="-100 -96 200 170">${yerSvg(o.id).replace(/<\/?svg[^>]*>/g, '')}</svg></g>`).join('');

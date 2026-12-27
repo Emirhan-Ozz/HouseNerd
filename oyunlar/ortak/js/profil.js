@@ -1,7 +1,8 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=24';
-import { gecmis } from './sonuc.js?v=24';
-import { OYUNLAR } from './arkadas.js?v=24';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=25';
+import { sor } from './hesap-menu.js?v=25';
+import { gecmis } from './sonuc.js?v=25';
+import { OYUNLAR } from './arkadas.js?v=25';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -22,7 +23,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=24', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=25', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -67,6 +68,7 @@ const liste = (satirlar, satir, bos) => satirlar.length
 // ek(alan, { ad, T, gecerli }): oyunun profile eklediği bölüm (ChessNerd'de rating). Sunucu profili gelince çağrılır.
 // enIyi: her modun en iyi sonucu ayrı bölümde, hiç oynanmamışlar da. { baglanti(mod) → adres, kayit?() → { mod: puan } (bu oyuncunun eski rekorları) }
 export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi }) {
+  let takipte = null;
   stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
@@ -127,7 +129,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=24').then(() => {
+    import('./wordnerd-avatar.js?v=25').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -182,6 +184,23 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     alan.innerHTML = `<h2>${T('Sonuç geçmişi', 'Result history')}</h2>${liste(secim.slice(0, uzakAdet), macSatiri, bos)}
       ${uzakHata ? `<button type="button" data-satranc-yeniden>${T('Yeniden dene', 'Try again')}</button>`
         : uzakDaha || secim.length > uzakAdet ? `<button type="button" data-satranc-daha>${T('Daha fazla', 'Show more')}</button>` : ''}`;
+  }
+
+  const takipCiz = (yazi, kisi, hata) => {
+    if (takipte === null) { yazi.textContent = T('Takip durumu alınamadı.', 'Could not load follow status.'); return; }
+    yazi.innerHTML = `<button type="button" data-takip-et="${esc(kisi)}" aria-pressed="${takipte}">${takipte ? T('Takip ediyorsun', 'Following') : T('Takip et', 'Follow')}</button>${hata ? ' ' + T('Olmadı, yeniden dene.', 'That did not work, try again.') : ''}`;
+  };
+  async function takipDegis(b) {
+    const no = sira, kisi = b.dataset.takipEt, yeni = !takipte;
+    if (!yeni && !await sor(T(`@${kisi} takipten çıkarılsın mı?`, `Unfollow @${kisi}?`), '', T('Takipten çık', 'Unfollow'))) return;
+    if (!gecerli(no) || !b.isConnected) return;
+    b.disabled = true;
+    const r = await istek('set_follow', { username: kisi, follow: yeni });
+    if (!gecerli(no)) return;
+    if (r.veri?.ok) takipte = yeni;
+    const yazi = b.parentElement;
+    takipCiz(yazi, kisi, !r.veri?.ok);
+    yazi.querySelector('button')?.focus();
   }
 
   async function yukle() {
@@ -246,14 +265,15 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const yazi = takip.querySelector('span');
     if (!uye) { yazi.textContent = T('Takip durumunu görmek için giriş yap.', 'Sign in to see follow status.'); return; }
     const r = await istek('get_profile', { username: veri.ad });
-    if (gecerli(no)) yazi.textContent = r.veri?.followed === true ? T('Takip ediyorsun', 'Following')
-      : r.veri?.followed === false ? T('Takip etmiyorsun', 'Not following')
-        : T('Takip durumu alınamadı.', 'Could not load follow status.');
+    if (!gecerli(no)) return;
+    takipte = r.veri?.followed ?? null;
+    takipCiz(yazi, veri.ad);
   }
 
   kutu.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    if ('takipEt' in b.dataset) void takipDegis(b);
     if ('profilYeniden' in b.dataset) void yukle();
     if ('gecmisSayfa' in b.dataset) void sunucuGecmisi(sira, Number(b.dataset.gecmisSayfa));
     if ('yerelDaha' in b.dataset) { yerelAdet += BOYUT; yerelCiz(); }
@@ -274,7 +294,7 @@ export async function arkadasMaclari(alan, f, { T }) {
   stilYukle();
   const sahip = uyeMi() ? ben().id : null;
   const adlar = new Set([f.ad, f.hesap].filter(Boolean).map(ad => ad.toLocaleLowerCase('tr')));
-  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=24');
+  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=25');
   const hepsi = await Promise.all(OYUN.map(o => o === 'chessnerd' ? satranc.satrancGecmisi(sahip) : yerel(o, sahip)));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   const maclar = hepsi.flat().filter(s => {

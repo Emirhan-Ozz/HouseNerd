@@ -1,12 +1,12 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Sayfa oda.kare'ye kendi işini koyar; oda çizim sırasını, boyutu ve kaliteyi yönetir.
-import { D, sakla } from './kayit.js?v=14'; import { azHareket } from './parca.js?v=14';
+import { D, sakla } from './kayit.js?v=15'; import { azHareket } from './parca.js?v=15';
 export const oda = { sahne: null, kare: null, boyut: null, sure: 0 };
 const SEV = [[2, 1], [2, .8], [1, .85], [1, .68], [0, .8], [0, .6]], sev0 = () => { const k = D.ayar.kalite; if (k !== 'oto') return [0, 2, 4][2 - k]; return D.oto ?? (matchMedia('(pointer: coarse)').matches ? 2 : 0); }; const olc = new Float64Array(60); let tek = 0, sev = 0, soz = null, once = 0, n = 0, yavas = 0, iyi = 0, tavan = 0, bosa = 0, onceki = 0, bekle = 1.5, sonKare = null;
 export const kaliteKur = () => { const s = oda.sahne; if (!s) return; sev = sev0(); uygula(); }; const uygula = () => { const s = oda.sahne; s.c.kalite = SEV[sev][0]; s.c.boyut(SEV[sev][1]); ciz(); n = 0; bekle = .5; };
 const ciz = () => { try { oda.kare?.(.001); } catch { /* döngü yazar */ } }; // boyu değişen tuval boşalır; aynı karede yeniden çizilmezse ekran bir an kararır
 export function odaAc() {
   return soz ||= (async () => {
-    await Promise.race([Promise.all(['700 40px Rowdies', '800 40px Gabarito'].map(f => document.fonts.load(f, 'NĞŞİnerd0123').catch(() => 0))), new Promise(r => setTimeout(r, 2500))]); const [{ Cizer }, { Sahne }] = await Promise.all([import('./cizer.js?v=14'), import('./sahne.js?v=14')]), tuval = document.getElementById('tahta'); sev = sev0(); const c = new Cizer(tuval, { kalite: SEV[sev][0] }), s = oda.sahne = new Sahne(c); s.sakin = azHareket(); c.boyut(SEV[sev][1]); new ResizeObserver(() => { c.boyut(); s.kamO = null; oda.boyut?.(); ciz(); }).observe(tuval);
+    await Promise.race([Promise.all(['700 40px Rowdies', '800 40px Gabarito'].map(f => document.fonts.load(f, 'NĞŞİnerd0123').catch(() => 0))), new Promise(r => setTimeout(r, 2500))]); const [{ Cizer }, { Sahne }] = await Promise.all([import('./cizer.js?v=15'), import('./sahne.js?v=15')]), tuval = document.getElementById('tahta'); sev = sev0(); const c = new Cizer(tuval, { kalite: SEV[sev][0] }), s = oda.sahne = new Sahne(c); s.sakin = azHareket(); c.boyut(SEV[sev][1]); new ResizeObserver(() => { c.boyut(); s.kamO = null; oda.boyut?.(); ciz(); }).observe(tuval);
     tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); }); requestAnimationFrame(dongu); return s;
   })();
 }

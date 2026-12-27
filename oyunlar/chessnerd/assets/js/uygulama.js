@@ -1,17 +1,17 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=26';
-import { T, dil } from './dil.js?v=26';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=26';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=24';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=26';
-import { Tahta, tahtalar } from './tahta.js?v=26';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=26';
-import { cal } from './ses.js?v=26';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=27';
+import { T, dil } from './dil.js?v=27';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=27';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=25';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=27';
+import { Tahta, tahtalar } from './tahta.js?v=27';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=27';
+import { cal } from './ses.js?v=27';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=26'), oyna: () => import('./sayfa-oyun.js?v=26'), canli: () => import('./sayfa-canli.js?v=26'), bulmaca: () => import('./sayfa-bulmaca.js?v=26'),
-  analiz: () => import('./sayfa-analiz.js?v=26'), kur: () => import('./sayfa-kur.js?v=26'), ogren: () => import('./sayfa-ogren.js?v=26'), defter: () => import('./sayfa-defter.js?v=26'), siralama: () => import('./sayfa-siralama.js?v=26'), profil: () => import('./sayfa-siralama.js?v=26')
+  '': () => import('./sayfa-ana.js?v=27'), oyna: () => import('./sayfa-oyun.js?v=27'), canli: () => import('./sayfa-canli.js?v=27'), bulmaca: () => import('./sayfa-bulmaca.js?v=27'),
+  analiz: () => import('./sayfa-analiz.js?v=27'), kur: () => import('./sayfa-kur.js?v=27'), ogren: () => import('./sayfa-ogren.js?v=27'), defter: () => import('./sayfa-defter.js?v=27'), siralama: () => import('./sayfa-siralama.js?v=27'), profil: () => import('./sayfa-siralama.js?v=27')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
@@ -66,8 +66,8 @@ function ayarlar() {
     else if (b.dataset.tahtasec) { D.ayar.tahta = b.dataset.tahtasec; isaretle(); }
     else if (b.id === 'ayRastgele') { const baska = (l, simdiki) => { const k = l.filter(x => x !== simdiki); return k[Math.floor(Math.random() * k.length)]; }; D.ayar.takim = baska(TAKIMLAR, D.ayar.takim); D.ayar.tahta = baska(TAHTALAR.map(t => t[0]), D.ayar.tahta); isaretle(); takimSec(D.ayar.takim); ustMenu(); }
     else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) {
-      const { incelemeleriSil } = await import('./inceleme-depo.js?v=26');
-      const { sahipKim } = await import('./gecmis.js?v=26');
+      const { incelemeleriSil } = await import('./inceleme-depo.js?v=27');
+      const { sahipKim } = await import('./gecmis.js?v=27');
       await incelemeleriSil(sahipKim());
       hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
     sakla(); ayarUygula(); document.dispatchEvent(new Event('cn:ayar'));

@@ -1,6 +1,6 @@
 // Yengeç Kavşağı: tabela yeşile dönünce bas, kaplumbağa geçsin. Yazıya değil renge bak.
-import { LACI, YESIL, KIRMIZI, SARI, MOR, MAVI, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, acik, sv, yildiz } from '../cizgi.js?v=16';
-import { afis, palmiye } from '../sahneler.js?v=16';
+import { LACI, YESIL, KIRMIZI, SARI, MOR, MAVI, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, acik, sv, yildiz } from '../cizgi.js?v=17';
+import { afis, palmiye } from '../sahneler.js?v=17';
 const KAP = 12, RENK = { yesil: YESIL, kirmizi: KIRMIZI, sari: '#f5b21c', mor: MOR, mavi: MAVI };
 export default function (o) {
   const { W, H, T, dik } = o, cx = W / 2, yol = H * (dik ? .76 : .78), TX = [H * (dik ? .285 : .335)][0] + (dik ? 20 : 26), R0 = dik ? 128 : 112, yazilar = { yesil: T('YEŞİL', 'GREEN'), kirmizi: T('KIRMIZI', 'RED'), sari: T('SARI', 'YELLOW'), mor: T('MOR', 'PURPLE'), mavi: T('MAVİ', 'BLUE') };

@@ -34,7 +34,7 @@ export function hesapTazele() {
 /* ---------- kurulum ---------- */
 
 function yukle() {
-  return yukleme ||= import('./hesap.js?v=24').then(m => {
+  return yukleme ||= import('./hesap.js?v=25').then(m => {
     H = m;
     H.degisince(degisti);
     C.bulutBagla?.(H, C);
@@ -53,6 +53,9 @@ function degisti() {
     C.bildir(T('30 dakika işlem yapmadığın için oturumun kapandı.', 'You were signed out after 30 minutes of inactivity.'), 5000);
   }
 }
+
+/** Oyunun kendi onay penceresi; profil gibi ortak sayfalar da bunu kullanır. */
+export const sor = (...a) => C.sor(...a);
 
 /** c: { pencere gerekmez; sor, bildir, kopyala, T, mesgul() } */
 export function hesapKur(c) {
@@ -99,7 +102,7 @@ export function hesapKur(c) {
 async function ac() {
   if (C.mesgul?.()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
-  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=24'), yukle()]); }
+  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=25'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
   if (!C.mesgul?.()) ekran.hesapAc(C, H);
 }

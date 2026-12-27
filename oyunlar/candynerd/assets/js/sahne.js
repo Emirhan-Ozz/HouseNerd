@@ -1,8 +1,8 @@
 // Tepsiyi tuvale çizen ve motorun olay listesini canlandıran sahne. Kural bilmez; motor ne dediyse onu gösterir.
-import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=19';
-import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=19';
-import { cal, titre } from './ses.js?v=19';
-import { azHareket } from './parca.js?v=19';
+import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=20';
+import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=20';
+import { cal, titre } from './ses.js?v=20';
+import { azHareket } from './parca.js?v=20';
 
 const TIK = 40, PI2 = Math.PI * 2, YON = [[0, 1], [-1, 0], [0, -1], [1, 0]], YAZI = '"Bagel Fat One", "Baloo 2", system-ui, sans-serif';
 const OZEL_AD = { [YATAY]: 'oklava-yat', [DIKEY]: 'oklava-dik', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi', [YUMURTA]: 'yumurta' };

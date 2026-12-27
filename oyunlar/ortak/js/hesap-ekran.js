@@ -1,8 +1,7 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=24';
+import { ikon } from './ikon.js?v=25';
 
-const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 let C, T, H, pen;
@@ -10,13 +9,16 @@ let C, T, H, pen;
 export function hesapAc(c, hesap) {
   if (pen) return;
   C = c; T = c.T; H = hesap;
-  if (H.uyeMi()) hesapPenceresi(); else girisPenceresi();
+  if (!H.uyeMi()) return girisPenceresi();
+  import('./hesap-ayar.js?v=25').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen: p => { pen = p; } }); },
+    () => C.bildir(T('Hesap penceresi yüklenemedi. Bağlantını kontrol et.', 'The account window could not load. Check your connection.')));
 }
 
 /* ---------- pencere ---------- */
 
-/** kirli(): yazılmış ama gönderilmemiş bir şey var mı. kilit(): doluysa kapanmaz, dönen yazı gösterilir. */
-function kutu({ kirli = () => false, kilit = () => '' } = {}) {
+/** kirli(): yazılmış ama gönderilmemiş bir şey var mı. kilit(): doluysa kapanmaz, dönen yazı gösterilir.
+ * adim: pencerenin iç sayfası varken Esc ve geri tuşu pencereyi kapatmaz, bir önceki sayfaya döner. */
+function kutu({ kirli = () => false, kilit = () => '', adim = null } = {}) {
   const d = document.createElement('dialog');
   d.lang = T('tr', 'en');
   d.className = 'ek-hp';
@@ -38,15 +40,16 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
     // Menü yeniden çizilmiş olabilir: odak gövdede kalmasın.
     if (document.activeElement === document.body && (!eskiOdak?.isConnected || eskiOdak === document.body)) document.querySelector('.ek-hesap')?.focus({ preventScroll: true });
   }
-  async function iste(sonra) {
+  async function iste(sonra, geriDon = false) {
     if (bitti || soruyor) return;
     if (kilit()) return void C.bildir(kilit());
     if (kirli()) {
       soruyor = true;
       const evet = await C.sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), T('Yazdıkların silinecek.', 'What you typed will be lost.'), T('Çık', 'Leave'));
       soruyor = false;
-      if (!evet) return;
+      if (!evet || bitti) return;
     }
+    if (geriDon && adim?.var()) return void adim.git();
     const geriGidecek = !!history.state?.ekHesap;
     if (sonra && geriGidecek) addEventListener('popstate', sonra, { once: true });
     kapat();
@@ -55,7 +58,7 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
 
   // Geri tuşu: açılışta aynı adrese bir kayıt eklenir, geri basılınca yalnızca o düşer ve oyun sayfa değiştirmez.
   const isaretle = () => history.pushState({ ...history.state, ekHesap: 1 }, '');
-  const geri = () => { if (bitti || history.state?.ekHesap) return; if (sakli()) { isaretle(); iste(); } else kapat(); };
+  const geri = () => { if (bitti || history.state?.ekHesap) return; if (sakli() || adim?.var()) { isaretle(); iste(null, true); } else kapat(); };
   const cikarken = e => { if (sakli()) { e.preventDefault(); e.returnValue = ''; } };
   // Telefonda klavye açılınca pencere görünen alana sığar; düğmeler altta kalır.
   const sigdir = () => {
@@ -68,10 +71,10 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
     if (d.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' });
   };
 
-  d.addEventListener('cancel', e => { e.preventDefault(); iste(); });
+  d.addEventListener('cancel', e => { e.preventDefault(); iste(null, true); });
   // Tarayıcı ikinci Esc'te ya da oyun sayfa değiştirirken pencereyi sormadan kapatabilir: saklanacak bir şey varsa geri açılır.
   d.addEventListener('close', () => { if (bitti || d.open) return; if (sakli()) { d.showModal(); if (!soruyor) iste(); } else kapat(); });
-  d.addEventListener('click', e => { if (e.target.closest('[data-kapat]')) iste(); });
+  d.addEventListener('click', e => { if (e.target.closest('[data-kapat]')) iste(); else if (e.target.closest('[data-geri]')) iste(null, true); });
 
   // Ekran okuyucu ilk duyuruda başlığı ve odaklanan alanı bulabilsin.
   const goster = () => {
@@ -84,10 +87,26 @@ function kutu({ kirli = () => false, kilit = () => '' } = {}) {
   };
 
   const ciz = (baslik, html) => {
-    d.innerHTML = `<header><h2 id="ekHpBaslik">${baslik}</h2><button type="button" class="ek-hp-x" data-kapat="" aria-label="${T('Kapat', 'Close')}">${ikon('close', 18)}</button></header>${html}`;
+    d.innerHTML = `<header>${adim?.var() ? `<button type="button" class="ek-hp-x" data-geri aria-label="${T('Geri', 'Back')}">${ikon('geri', 18)}</button>` : ''}<h2 id="ekHpBaslik">${baslik}</h2><button type="button" class="ek-hp-x" data-kapat="" aria-label="${T('Kapat', 'Close')}">${ikon('close', 18)}</button></header>${html}`;
   };
   return { d, ciz, goster, kapat, iste };
 }
+
+/** Kurtarma kodu sayfası; giriş, "şifremi unuttum" ve ayarlar aynısını gösterir. bitti(): kullanıcı "Kaydettim" dedi. */
+function kodCiz(k, kod, bitti, not = '') {
+  k.ciz(T('Kurtarma kodun', 'Your recovery code'), `<div class="ek-hp-govde">
+      <p>${T('Bu kod yalnızca şimdi gösteriliyor. Şifreni unutursan hesabına bununla dönersin. Güvenli bir yere yaz.', 'This code is shown only now. If you forget your password, it is the way back into your account. Write it down somewhere safe.')}</p>
+      <output class="ek-hp-kod" tabindex="-1" aria-labelledby="ekHpBaslik">${esc(kod)}</output>
+      <button type="button" class="ek-dug" data-kopya>${ikon('copy', 18)}${T('Kodu kopyala', 'Copy the code')}</button>
+      ${not ? `<p class="ek-hp-hata">${not}</p>` : ''}
+    </div>
+    <div class="ek-hp-alt"><button type="button" class="ek-dug ana" data-kaydettim>${T('Kaydettim', 'I saved it')}</button></div>`);
+  k.d.querySelector('[data-kopya]').addEventListener('click', () => C.kopyala(kod, T('Kod kopyalandı', 'Code copied')));
+  k.d.querySelector('[data-kaydettim]').addEventListener('click', bitti);
+  k.d.querySelector('.ek-hp-kod').focus();
+}
+const KOD_KILIT = () => T('Önce kurtarma kodunu kaydet, sonra “Kaydettim”e bas.', 'Save your recovery code first, then press “I saved it”.');
+const BEKLE = () => T('İşlemin tamamlanmasını bekle.', 'Please wait for the request to finish.');
 
 /* ---------- giriş ve kayıt ---------- */
 
@@ -107,18 +126,31 @@ const HATA = {
   err_password_short: ['Şifre en az 6 karakter olmalı.', 'Password must be at least 6 characters.', 'sifre'],
   err_password_long: ['Bu şifre çok uzun.', 'That password is too long.', 'sifre'],
   err_password_match: ['Şifreler aynı değil.', 'Passwords do not match.', 'sifre2'],
+  simdikiYok: ['Şu anki şifreni yaz.', 'Enter your current password.', 'simdiki'],
+  kodYok: ['Kurtarma kodunu yaz.', 'Enter your recovery code.', 'kod'],
+  err_current_password: ['Şu anki şifre yanlış.', 'The current password is wrong.', 'simdiki'],
+  err_username_same: ['Bu zaten senin adın.', 'That is already your username.', 'ad'],
+  err_fixed_rename: ['Bu hesabın adı değiştirilemez.', 'This account cannot be renamed.'],
+  err_demo_fixed: ['Demo hesabı değiştirilemez.', 'The demo account cannot be changed.'],
+  err_reset_invalid: ['Kullanıcı adı ya da kurtarma kodu yanlış.', 'Wrong username or recovery code.', 'kod'],
   err_registration_closed: ['Yeni kayıtlar şimdilik kapalı.', 'New sign-ups are closed for now.'],
 };
-HATA.err_rate_limit = HATA.sinir;
+HATA.err_rate_limit = HATA.err_reset_limit = HATA.sinir;
 const BILINMEYEN = ['Bir şeyler ters gitti. Biraz sonra yeniden dene.', 'Something went wrong. Please try again shortly.'];
 
-function girisPenceresi() {
-  let kayit = false, gonderiliyor = false, kod = '';
-  const kirli = () => !kod && (hatirla.checked !== hatirliyor || [ad, sifre, sifre2].some(i => i.value !== ''));
+/** Hatayı formun altına yazar, ilgili alanı seçer. */
+function hataYaz(f, anahtar) {
+  const [tr, en, alan] = Object.hasOwn(HATA, anahtar) ? HATA[anahtar] : BILINMEYEN, i = alan && f.elements[alan];
+  f.querySelector('.ek-hp-hata').textContent = T(tr, en);
+  if (i) { i.setAttribute('aria-invalid', 'true'); i.focus(); i.select(); }
+}
+
+function girisPenceresi(ilkAd = '') {
+  let kayit = false, gonderiliyor = false, kod = '', birak = false;
+  const kirli = () => !kod && !birak && (hatirla.checked !== hatirliyor || [ad, sifre, sifre2].some(i => i.value !== ''));
   const k = kutu({
     kirli,
-    kilit: () => (kod ? T('Önce kurtarma kodunu kaydet, sonra “Kaydettim”e bas.', 'Save your recovery code first, then press “I saved it”.')
-      : gonderiliyor ? T('İşlemin tamamlanmasını bekle.', 'Please wait for the request to finish.') : ''),
+    kilit: () => (kod ? KOD_KILIT() : gonderiliyor ? BEKLE() : ''),
   });
 
   const hatirliyor = (() => { try { return localStorage.getItem('wn_keep') === 'true'; } catch { return false; } })();
@@ -131,7 +163,7 @@ function girisPenceresi() {
       <label class="ek-alan">${T('Şifre', 'Password')}<input name="sifre" type="password" aria-describedby="ekHpHata"></label>
       <label class="ek-alan" data-kayit>${T('Şifre (tekrar)', 'Password again')}<input name="sifre2" type="password" autocomplete="new-password" aria-describedby="ekHpHata"></label>
       <label class="ek-hp-onay"><input type="checkbox" name="hatirla"${hatirliyor ? ' checked' : ''}><span>${T('Beni hatırla', 'Remember me')}<small>${T('İşaretlemezsen 30 dakika işlem yapmayınca çıkış yapılır.', 'If unchecked, you are signed out after 30 idle minutes.')}</small></span></label>
-      <a class="ek-hp-bag" data-giris href="${WORDNERD}forgot.html" target="_blank" rel="noopener">${T('Şifremi unuttum', 'I forgot my password')}<small>${T('WordNerd’de, yeni sekmede açılır', 'Opens WordNerd in a new tab')}</small></a>
+      <button type="button" class="ek-hp-bag" data-giris data-unuttum>${T('Şifremi unuttum', 'I forgot my password')}</button>
       ${C.oyun !== 'housenerd' && !/^#\/profil\/?$/.test(location.hash) ? `<button type="button" class="ek-dug" data-profilim>${T('Tarayıcıdaki profilim', 'My browser profile')}</button>` : ''}
     </div>
     <div class="ek-hp-alt">
@@ -140,6 +172,7 @@ function girisPenceresi() {
       <button type="button" class="ek-dug" data-kapat="misafir">${T('Misafir olarak devam et', 'Continue as a guest')}</button>
     </div></form>`);
   const d = k.d, f = d.querySelector('form'), { ad, sifre, sifre2, hatirla } = f.elements, gonder = f.querySelector('[type="submit"]'), hata = f.querySelector('.ek-hp-hata');
+  d.querySelector('[data-unuttum]').addEventListener('click', () => { if (gonderiliyor) return; birak = true; k.iste(() => unuttumPenceresi(ad.value.trim())); });
   d.querySelector('[data-profilim]')?.addEventListener('click', () => k.iste(() => { location.hash = '#/profil'; }));
 
   const temizle = () => { hata.textContent = ''; for (const i of [ad, sifre, sifre2]) i.removeAttribute('aria-invalid'); };
@@ -160,13 +193,7 @@ function girisPenceresi() {
     gonder.disabled = gonderiliyor || H.uyeMi();
     for (const b of d.querySelectorAll('[data-sek]')) b.disabled = gonderiliyor;
   };
-  const soyle = anahtar => {
-    const [tr, en, alan] = Object.hasOwn(HATA, anahtar) ? HATA[anahtar] : BILINMEYEN;
-    hata.textContent = T(tr, en);
-    if (!alan) return;
-    const i = f.elements[alan];
-    i.setAttribute('aria-invalid', 'true'); i.focus(); i.select();
-  };
+  const soyle = anahtar => hataYaz(f, anahtar);
 
   // Başka sekmede giriş, burada yarım kalan formu veya kurtarma kodunu silmesin.
   pen = { degisti: () => {
@@ -202,45 +229,61 @@ function girisPenceresi() {
   function kodGoster(yeni, kimin, girdi) {
     kod = yeni;
     sifre.value = sifre2.value = '';
-    k.ciz(T('Kurtarma kodun', 'Your recovery code'), `<div class="ek-hp-govde">
-        <p>${T('Bu kod yalnızca şimdi gösteriliyor. Şifreni unutursan hesabına bununla dönersin. Güvenli bir yere yaz.', 'This code is shown only now. If you forget your password, it is the way back into your account. Write it down somewhere safe.')}</p>
-        <output class="ek-hp-kod" tabindex="-1" aria-labelledby="ekHpBaslik">${esc(kod)}</output>
-        <button type="button" class="ek-dug" data-kopya>${ikon('copy', 18)}${T('Kodu kopyala', 'Copy the code')}</button>
-        ${girdi ? '' : `<p class="ek-hp-hata">${T('Hesabın açıldı ama giriş yapılamadı. Kodu kaydettikten sonra “Giriş yap” ile dene.', 'Your account was created but signing in failed. Save the code, then use “Sign in”.')}</p>`}
-      </div>
-      <div class="ek-hp-alt"><button type="button" class="ek-dug ana" data-kaydettim>${T('Kaydettim', 'I saved it')}</button></div>`);
-    d.querySelector('[data-kopya]').addEventListener('click', () => C.kopyala(kod, T('Kod kopyalandı', 'Code copied')));
-    d.querySelector('[data-kaydettim]').addEventListener('click', () => {
+    kodCiz(k, kod, () => {
       kod = '';
       k.kapat();
       if (girdi) C.bildir(T(`Hoş geldin, ${esc(kimin)}`, `Welcome, ${esc(kimin)}`));
-    });
-    d.querySelector('.ek-hp-kod').focus();
+    }, girdi ? '' : T('Hesabın açıldı ama giriş yapılamadı. Kodu kaydettikten sonra “Giriş yap” ile dene.', 'Your account was created but signing in failed. Save the code, then use “Sign in”.'));
   }
 
   yaz();
   // Telefonda klavye kendiliğinden açılmasın: önce pencerenin tamamı görülsün.
   if (matchMedia('(pointer: fine)').matches) ad.autofocus = true;
   k.goster();
+  if (ilkAd) ad.value = ilkAd;
 }
 
-/* ---------- girili kullanıcı ---------- */
+/* ---------- şifremi unuttum ---------- */
 
-function hesapPenceresi() {
-  const k = kutu(), ben = H.ben();
-  pen = { degisti: () => { if (H.ben()?.id !== ben.id) k.kapat(); } };
-  k.ciz(esc(ben.username), `<div class="ek-hp-govde">
-      
-      <a class="ek-hp-bag" href="${WORDNERD}settings.html" target="_blank" rel="noopener">${T('Hesap ayarları', 'Account settings')}<small>${T('WordNerd’de, yeni sekmede açılır', 'Opens WordNerd in a new tab')}</small></a>
-      ${C.oyun === 'housenerd' ? `<a class="ek-hp-bag" href="${new URL('../../chessnerd/#/profil', import.meta.url).href}">${T('Profilim', 'My profile')}</a>` : ''}
+function unuttumPenceresi(ilkAd) {
+  let gonderiliyor = false, yeniKod = '', birak = false;
+  const alanlar = () => ['ad', 'kod', 'sifre', 'sifre2'].map(a => f.elements[a]);
+  const kirli = () => !yeniKod && !birak && alanlar().some(i => i.value !== i.defaultValue);
+  const girise = () => { birak = true; k.iste(() => girisPenceresi(f.elements.ad.value.trim())); };
+  const k = kutu({ kirli, kilit: () => (yeniKod ? KOD_KILIT() : gonderiliyor ? BEKLE() : '') });
+  pen = { degisti: () => { if (!gonderiliyor && !yeniKod && H.uyeMi() && !kirli()) k.kapat(); } };
+  k.ciz(T('Şifremi unuttum', 'I forgot my password'), `<form novalidate>
+    <div class="ek-hp-govde">
+      <label class="ek-alan">${T('Kullanıcı adı', 'Username')}<input name="ad" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(ilkAd)}" aria-describedby="ekHpHata"></label>
+      <label class="ek-alan">${T('Kurtarma kodu', 'Recovery code')}<input name="kod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-describedby="ekHpHata"></label>
+      <label class="ek-alan">${T('Yeni şifre', 'New password')}<input name="sifre" type="password" autocomplete="new-password" aria-describedby="ekHpHata"></label>
+      <label class="ek-alan">${T('Yeni şifre (tekrar)', 'New password again')}<input name="sifre2" type="password" autocomplete="new-password" aria-describedby="ekHpHata"></label>
     </div>
-    <div class="ek-hp-alt"><button type="button" class="ek-dug ana" data-kapat="">${T('Oynamaya devam et', 'Keep playing')}</button><button type="button" class="ek-dug" data-cik>${T('Çıkış yap', 'Sign out')}</button></div>`);
-  k.d.querySelector('[data-cik]').addEventListener('click', async () => {
-    const evet = await C.sor(T('Çıkış yapılsın mı?', 'Sign out?'), T('WordNerd’den de çıkmış olursun. Bu tarayıcıdaki oyun kayıtların silinmez.', 'You will be signed out of WordNerd too. Your game saves in this browser are kept.'), T('Çıkış yap', 'Sign out'));
-    if (!evet || !k.d.isConnected || H.ben()?.id !== ben.id) return;
-    k.kapat();
-    await H.cik();
-    C.bildir(T('Çıkış yapıldı. Misafir olarak devam ediyorsun.', 'Signed out. You are playing as a guest.'));
+    <div class="ek-hp-alt">
+      <p class="ek-hp-hata" id="ekHpHata" role="alert"></p>
+      <button type="submit" class="ek-dug ana">${T('Şifremi yenile', 'Reset my password')}</button>
+      <button type="button" class="ek-dug" data-girise>${T('Girişe dön', 'Back to sign in')}</button>
+    </div></form>`);
+  const f = k.d.querySelector('form'), gonder = f.querySelector('[type="submit"]');
+  f.querySelector('[data-girise]').addEventListener('click', () => { if (gonderiliyor) return void C.bildir(BEKLE()); girise(); });
+  f.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); f.querySelector('.ek-hp-hata').textContent = ''; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (gonderiliyor) return;
+    const [ad, kod, sifre, sifre2] = alanlar().map(i => i.value);
+    if (!ad.trim()) return hataYaz(f, 'adYok');
+    if (!kod.trim()) return hataYaz(f, 'kodYok');
+    if ([...sifre].length < 6) return hataYaz(f, 'err_password_short');
+    if (sifre !== sifre2) return hataYaz(f, 'err_password_match');
+    gonderiliyor = gonder.disabled = true;
+    const r = await H.sifreKurtar(ad.trim(), kod.trim(), sifre, sifre2);
+    const g = r.kod ? await H.gir(ad.trim(), sifre) : null;
+    gonderiliyor = gonder.disabled = false;
+    if (!k.d.isConnected) return;
+    if (!r.kod) return hataYaz(f, r.hata);
+    yeniKod = r.kod;
+    kodCiz(k, yeniKod, () => { yeniKod = ''; k.kapat(); if (g.ben) C.bildir(T(`Hoş geldin, ${esc(g.ben.username)}`, `Welcome, ${esc(g.ben.username)}`)); },
+      g.ben ? '' : T('Şifren yenilendi ama giriş yapılamadı. Kodu kaydettikten sonra “Giriş yap” ile dene.', 'Your password was reset but signing in failed. Save the code, then use “Sign in”.'));
   });
   k.goster();
 }

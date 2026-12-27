@@ -1,6 +1,6 @@
 // Eşyalar: hem sayfada (SVG) hem oyunda (tuval) aynı çizim. Her eşya 100x100'lük kutuda, ortası 0,0.
 // Bir parça: [yol, dolgu]  ya da  [yol, çizgi rengi, kalınlık]
-import { P } from './cizgi.js?v=16';
+import { P } from './cizgi.js?v=17';
 const n = v => +v.toFixed(1);
 export const C = (x, y, r) => `M${n(x - r)} ${n(y)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`, E = (x, y, a, b) => `M${n(x - a)} ${n(y)}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0Z`;
 export const R = (x, y, w, h, r) => `M${n(x + r)} ${n(y)}h${n(w - 2 * r)}a${r} ${r} 0 0 1 ${r} ${r}v${n(h - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${r}h${n(2 * r - w)}a${r} ${r} 0 0 1 ${-r} ${-r}v${n(2 * r - h)}a${r} ${r} 0 0 1 ${r} ${-r}Z`;

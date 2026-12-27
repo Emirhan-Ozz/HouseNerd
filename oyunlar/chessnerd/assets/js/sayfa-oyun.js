@@ -1,18 +1,18 @@
 // Oyna: rakip seçme, Nerdy'ye karşı oyun ve aynı ekranda iki kişilik oyun.
-import { tasSvg } from './taslar.js?v=26';
-import { D, sakla, oyunBul } from './kayit.js?v=26';
-import { T, figur } from './dil.js?v=26';
-import { manzara, kartSahne } from './arena.js?v=26';
-import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=26';
-import { Ekran, sonucYazi } from './ekran.js?v=26';
-import { Beyin, kazanma } from './beyin.js?v=26';
-import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=26';
-import { oyunBaslat } from './baslat.js?v=26';
-import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=26';
-import { miniTahta } from './tahta.js?v=26';
-import { cal } from './ses.js?v=26';
-import { basar } from './basarim.js?v=26';
-import { pgnKopyala } from './baglanti.js?v=26';
+import { tasSvg } from './taslar.js?v=27';
+import { D, sakla, oyunBul } from './kayit.js?v=27';
+import { T, figur } from './dil.js?v=27';
+import { manzara, kartSahne } from './arena.js?v=27';
+import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=27';
+import { Ekran, sonucYazi } from './ekran.js?v=27';
+import { Beyin, kazanma } from './beyin.js?v=27';
+import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=27';
+import { oyunBaslat } from './baslat.js?v=27';
+import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=27';
+import { miniTahta } from './tahta.js?v=27';
+import { cal } from './ses.js?v=27';
+import { basar } from './basarim.js?v=27';
+import { pgnKopyala } from './baglanti.js?v=27';
 
 const h01 = r => (r === 'w' ? 0 : 1);
 

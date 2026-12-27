@@ -1,14 +1,14 @@
 // Defterim: ortak maç geçmişi, yarım oyunlar, istatistikler ve başarımlar.
-import { D, sakla, gunlukSeri } from './kayit.js?v=26';
-import { T } from './dil.js?v=26';
-import { kartSahne } from './arena.js?v=26';
-import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=26';
-import { RAKIPLER } from './rakipler.js?v=26';
-import { kaydiSil } from '../../../ortak/js/sonuc.js?v=24';
-import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=26';
-import { anahtar, incelemeSil } from './inceleme-depo.js?v=26';
-import { BASARIMLAR } from './basarim.js?v=26';
-import { oyunPgn } from './baglanti.js?v=26';
+import { D, sakla, gunlukSeri } from './kayit.js?v=27';
+import { T } from './dil.js?v=27';
+import { kartSahne } from './arena.js?v=27';
+import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=27';
+import { RAKIPLER } from './rakipler.js?v=27';
+import { kaydiSil } from '../../../ortak/js/sonuc.js?v=25';
+import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=27';
+import { anahtar, incelemeSil } from './inceleme-depo.js?v=27';
+import { BASARIMLAR } from './basarim.js?v=27';
+import { oyunPgn } from './baglanti.js?v=27';
 
 export default async function (ana, { yol, baslik }) {
   const s = ['basarim', 'sayilar'].includes(yol[0]) ? yol[0] : ''; baslik(T('Defterim', 'My games'));

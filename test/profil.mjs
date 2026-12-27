@@ -58,6 +58,19 @@ describe('ortak profil', () => {
     assert.ok(await a.al('document.documentElement.scrollWidth') <= 320);
     await a.al(`${H}.then(h => h.gir('ali', 'sifre123'))`);
     await metin(a, '[data-takip]', 'Takip ediyorsun');
+    // Takipten çıkmak sorulur; vazgeçilirse sunucuya gidilmez. Yeniden takip sorulmaz.
+    const istekler = [];
+    s.rpc.set_follow = p => { istekler.push(p.follow); return { ok: true }; };
+    const onayla = async v => { await a.olana(`[...document.querySelectorAll('dialog[open]')].some(d => d.textContent.includes('@Nehir takipten çıkarılsın mı?'))`); await a.al(`[...document.querySelectorAll('dialog[open]')].at(-1).querySelector('[data-kapat="${v}"]:not([aria-label])').click()`); await a.olana(`!document.querySelector('dialog[open]')`); };
+    await tikla(a, '[data-takip-et]');
+    await onayla('');
+    assert.deepEqual(istekler, []);
+    await tikla(a, '[data-takip-et]');
+    await onayla('evet');
+    await a.olana(`document.querySelector('[data-takip-et]')?.textContent === 'Takip et'`);
+    await tikla(a, '[data-takip-et]');
+    await a.olana(`document.querySelector('[data-takip-et]')?.textContent === 'Takip ediyorsun'`);
+    assert.deepEqual(istekler, [false, true]);
     await yol(a, '#/profil/yok');
     await metin(a, '[data-profil-durum]', 'Kullanıcı bulunamadı.');
     await yol(a, '#/profil/%zz');

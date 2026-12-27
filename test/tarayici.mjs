@@ -105,7 +105,9 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       const komut = (m, p) => gonder(m, p, sessionId);
       const sekme = { komut, engelli: null, istekler: [] };
       dinleyen.set(sessionId, async (olay, p) => {
-        if (olay === 'Runtime.exceptionThrown') hatalar.push(`${yol}: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
+        // Sayfa değişirken yarıda kalan geçiş animasyonunu (gecis.css) Chrome kendisi bildirir; sitenin kodundan gelmez.
+        const gecis = /Transition was (aborted|skipped)/.test(p.exceptionDetails?.exception?.description ?? '');
+        if (olay === 'Runtime.exceptionThrown' && !gecis) hatalar.push(`${yol}: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
         if (konsol && olay === 'Runtime.consoleAPICalled' && p.type === 'error') hatalar.push(`${yol}: console.error ${p.args.map(a => a.description ?? a.value).join(' ')}`);
         if (olay === 'Network.requestWillBeSent') sekme.istekler.push(p.request.url);
         if (olay !== 'Fetch.requestPaused') return;

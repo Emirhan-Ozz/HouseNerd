@@ -1,7 +1,7 @@
 // Dengeyi ölçer: bilgisayar oyuncular değişik ustalık ve gelişmişlikte koşar, kaçıncı dalgada düştükleri yazılır.
 // node test/denge.mjs [koşu sayısı] · iş parçacıklarıyla yaklaşık yarım dakika
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { availableParallelism } from 'node:os'; import { fileURLToPath } from 'node:url';
-import { Oyun } from '../assets/js/motor.js?v=14'; import { Bot } from '../assets/js/bot.js?v=14'; import { MASA } from '../assets/js/masa.js?v=14'; import { SILAHLAR } from '../assets/js/silahlar.js?v=14';
+import { Oyun } from '../assets/js/motor.js?v=15'; import { Bot } from '../assets/js/bot.js?v=15'; import { MASA } from '../assets/js/masa.js?v=15'; import { SILAHLAR } from '../assets/js/silahlar.js?v=15';
 const seviye = k => Object.fromEntries(Object.keys(MASA).map(q => [q, Math.round(MASA[q].u.length * k)]));
 function kos({ silah, us, masa, tohum }) { const o = new Oyun({ tohum, silah, masa: seviye(masa) }), b = new Bot(o, { us, tohum: tohum + 5 }); const t = performance.now(); b.bitir(70, 1500); return { silah, us, masa, dalga: o.dalga, sure: o.ist.sure, mur: o.murekkep, bitti: o.faz === 'bitti', katil: o.katil, ms: performance.now() - t, puan: o.puan }; }
 if (!isMainThread) { parentPort.on('message', q => { if (!q) process.exit(0); let r; try { r = kos(q); } catch (e) { r = { ...q, hata: e.stack }; } parentPort.postMessage(r); }); }
