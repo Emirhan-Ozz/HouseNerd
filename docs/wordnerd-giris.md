@@ -2,7 +2,9 @@
 
 27.12.2026'da WordNerd'in kodu okunarak yazıldı (`aa71d3a`). WordNerd'de hiçbir şey değiştirilmedi, canlıda denenmedi.
 
-## Bugün
+**Durum:** Deniz'in isteğiyle WordNerdRevolution reposunda `giris-penceresi` dalında yapıldı, yayında değil. Ayrıntı ve denenenler o daldaki `docs/devir.md` dosyasında. İki fark var: liderlik, arama ve profil hâlâ giriş ya da misafir oturumu ister (sunucu oturumsuz veri vermiyor, SQL'e dokunulmadı); zamanlı modda misafir hesabı "Başla"ya basınca açılır.
+
+## Değişiklikten önce
 
 - HouseNerd'de ya da bir oyunda giren üye WordNerd'i açınca giriş ekranını görmez: oturum (`wn_auth`) ortaktır.
 - Girmemiş kişi WordNerd'in 13 sayfasından (`data-need`) hangisini açsa `login.html`e gönderilir. Öteki dokuz oyun hemen açılır, giriş üst menüdeki düğmededir.
