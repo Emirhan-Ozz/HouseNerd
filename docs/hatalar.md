@@ -115,3 +115,5 @@ Düzeltilen iki pahalı şey: taş başına hiç durmayan göz kırpma animasyon
 ### Ayrıca denenip sorun çıkmayanlar
 
 Bütün sayfalar 390, 844 (yatay) ve 1280 pikselde Türkçe ve İngilizce (taşma, boş sayfa, hata yok); terfi seçimi; ön hamle (tıklama ve sürükleme); ipucu, geri alma, hata uyarısı, beraberlik, terk, mat; 3B tahtada 390 ve 1280 pikselde kare eşlemesi, sürükleme ve terfi düğmeleri; bozuk kayıt (dört biçim); 3 tur bütün sayfa gezintisinde işçi, zamanlayıcı ve bellek sızıntısı (yığın 3,0 → 3,2 MB); canlı puanlı ve puansız oyun (`test/puanli.mjs`).
+
+- CandyNerd, 320 px genişlikte oyun ekranı: sipariş kâğıdının sağ kenarı 2-3 px saatin altında kalıyor (ölçüm: kâğıt 78-130, saat 128). Görünen bilgi kaybı yok, düzeltilmedi; hata turunda bakılabilir.

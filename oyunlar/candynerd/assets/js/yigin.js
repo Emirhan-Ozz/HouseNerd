@@ -1,8 +1,8 @@
 // Vitrindeki şeker yığını: gerçekten düşer, çarpışır, tutulup fırlatılır, dokununca patlar.
-import { resim } from './sahne.js?v=12';
-import { SEKERLER, RENKLER } from './sekerler.js?v=12';
-import { azHareket } from './parca.js?v=12';
-import { cal } from './ses.js?v=12';
+import { resim } from './sahne.js?v=13';
+import { SEKERLER, RENKLER } from './sekerler.js?v=13';
+import { azHareket } from './parca.js?v=13';
+import { cal } from './ses.js?v=13';
 const EK = ['biskuvi2', 'yumurta', 'karamel', 'dahi', 'ari', 'kazan'];
 export function yigin(kutu) {
   const t = document.createElement('canvas'), x = t.getContext('2d'); t.className = 'yigin'; t.setAttribute('aria-hidden', 'true'); kutu.prepend(t);

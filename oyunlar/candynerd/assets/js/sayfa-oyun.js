@@ -1,16 +1,17 @@
 // Oyun ekranı. Üç kip: bölüm (#/oyna/12), Günün Tepsisi (#/gunluk), Telaş (#/telas). Arkadaşla yarış da Telaş'tır (#/telas/<kod>): kod ikisine aynı tepsiyi verir. Kural motor.js'te, görüntü sahne.js'te.
-import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=12';
-import { Sahne, katSeker } from './sahne.js?v=12';
-import { BOLUMLER } from './bolumler.js?v=12';
-import { D, sakla, bugun, gunSeri } from './kayit.js?v=12';
-import { T } from './dil.js?v=12';
-import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=12';
-import { seker, adi } from './sekerler.js?v=12';
-import { cal } from './ses.js?v=12';
-import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=12';
-import { hedefAd } from './sayfa-harita.js?v=12';
-import { basarimBak } from './basarim.js?v=12';
-import { ayarlar, eko } from './uygulama.js?v=12';
+import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=13';
+import { Sahne, katSeker } from './sahne.js?v=13';
+import { BOLUMLER } from './bolumler.js?v=13';
+import { D, sakla, bugun, gunSeri } from './kayit.js?v=13';
+import { T } from './dil.js?v=13';
+import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=13';
+import { seker, adi } from './sekerler.js?v=13';
+import { cal } from './ses.js?v=13';
+import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=13';
+import { hedefAd } from './sayfa-harita.js?v=13';
+import { basarimBak } from './basarim.js?v=13';
+import { ayarlar, eko } from './uygulama.js?v=13';
+import { esikYazi } from './bolum-listesi.js?v=13';
 
 const OZ = { [YATAY]: 'oklava', [DIKEY]: 'oklava', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi' };
 const SOZ = () => [T('Tatlı!', 'Sweet!'), T('Nefis!', 'Yummy!'), T('Enfes!', 'Delicious!'), T('Şahane!', 'Superb!'), T('Şeker gibi!', 'Sugar rush!'), T('Dahiyane!', 'Genius!')];
@@ -38,7 +39,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   <div class="oy" style="--r:${KATLAR[kat - 1].r};--k:${KATLAR[kat - 1].k}">
     <header class="oy-ust"><a class="yuv koyu" href="#/${kip === 'bolum' ? 'harita/' + kat : ''}" aria-label="${T('Geri', 'Back')}" title="${T('Geri', 'Back')}">${simge('once', 22)}</a><h1>${ad}<small>${kip === 'bolum' ? T(...b.ad) : kip === 'gunluk' ? new Date(gun).toLocaleDateString(T('tr-TR', 'en-GB'), { day: 'numeric', month: 'long' }) : katAd(kat)}</small></h1>
       <button type="button" class="yuv koyu" id="tekrarBtn" aria-label="${T('Baştan başla', 'Restart')}" title="${T('Baştan başla', 'Restart')}">${simge('refresh', 20)}</button><button type="button" class="yuv koyu" id="oyAyar" aria-label="${T('Ayarlar', 'Settings')}" title="${T('Ayarlar', 'Settings')}">${simge('gear', 20)}</button></header>
-    <aside class="oy-sol"><div class="fis"><div class="mandal" aria-hidden="true"></div><h2>${kip === 'bolum' ? T('Sipariş', 'Order') + ' No ' + n : ad}</h2><ul class="hedefler"></ul></div>${nerdy('idle', 'oy-nerdy')}</aside>
+    <aside class="oy-sol"><div class="fis"><div class="mandal" aria-hidden="true"></div><h2>${kip === 'bolum' ? T('Sipariş', 'Order') + ' No ' + n : ad}</h2><ul class="hedefler"></ul>${kip === 'bolum' ? esikYazi(b) : ''}</div>${nerdy('idle', 'oy-nerdy')}</aside>
     <div class="oy-orta"><div class="tepsi" tabindex="0" role="application" aria-label="${T('Şeker tepsisi. Ok tuşlarıyla gez, Enter ile tut, okla yana kaydır.', 'Candy tray. Move with the arrow keys, press Enter to grab, then an arrow to swap.')}"></div><div class="soz" aria-hidden="true"></div></div>
     <aside class="oy-sag"><div class="saat" role="img"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="63" r="54" fill="#a80d3a"/><circle cx="60" cy="59" r="54" fill="var(--saat, #ff4f8b)"/><circle cx="60" cy="59" r="43" fill="#fff8ee"/><g stroke="#e3c9b8" stroke-width="3" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => `<path d="M60 20V25" transform="rotate(${i * 30} 60 59)"/>`).join('')}</g><circle class="saat-y" cx="60" cy="59" r="48.500" fill="none" stroke="#ffe14d" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 59)"/><path d="M30 20Q38 10 48 8" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/></svg><b></b><small>${kip === 'telas' ? T('saniye', 'seconds') : T('hamle', 'moves')}</small></div>
       <div class="kav" role="img"><svg viewBox="0 0 110 214" aria-hidden="true"><defs><clipPath id="kavIc"><path d="M14 44Q8 50 8 60V186Q8 204 26 204H84Q102 204 102 186V60Q102 50 96 44Z"/></clipPath></defs><path d="M14 44Q8 50 8 60V186Q8 204 26 204H84Q102 204 102 186V60Q102 50 96 44Z" fill="rgba(255,255,255,.34)"/><g clip-path="url(#kavIc)">${ic.map(([x, y, r, a], i) => `<g class="kav-s" data-i="${i}"><svg x="${x - 2}" y="${y}" width="25" height="25" viewBox="0 0 100 100"><g transform="rotate(${a} 50 50)"><use href="#sk-${sek[r % 5]}" width="100" height="100"/></g></svg></g>`).join('')}</g><path d="M14 44Q8 50 8 60V186Q8 204 26 204H84Q102 204 102 186V60Q102 50 96 44Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4"/><path d="M20 64V170" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".65"/><rect x="10" y="22" width="90" height="24" rx="8" fill="#a06810"/><rect x="10" y="18" width="90" height="24" rx="8" fill="#ffcf3d"/><path d="M18 25H78" stroke="#fff6c9" stroke-width="5" stroke-linecap="round"/></svg>${[0, 1, 2].map(i => `<span class="kav-y" data-y="${i}" style="bottom:${[10, 48, 78][i]}%">${seker('yildiz')}</span>`).join('')}</div><p class="puan"><b>0</b><small>${T('puan', 'points')}</small></p></aside>
@@ -100,20 +101,24 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   const istYaz = () => { D.ist.oyun++; D.ist.puan += m.puan; D.ist.sure += Math.round((Date.now() - basladi) / 1000); basladi = Date.now(); sakla(); };
   async function solen() { s.hiz = 1.45; const ol = m.solen(); await s.oynat(ol); s.hiz = 1; puanHedef = m.puan; await bekle(document.hidden ? 0 : 450); }
   async function kazan() {
-    bitti = true; clearTimeout(ipS); s.ipucu = null; const kalan = m.hamle; cal('kazandi'); sozYaz(T('Sipariş tamam!', 'Order complete!'), true); yap('cheer', 5000); el.duyur.textContent = T('Sipariş tamam!', 'Order complete!'); await bekle(document.hidden ? 0 : 950); if (kapandi) return; await solen(); if (kapandi) return;
-    const y = m.puan >= yil[1] ? 3 : m.puan >= yil[0] ? 2 : 1, eski = D.bolum[n], ilk = !eski, rekor = eski && m.puan > eski.p, kutu = {}; D.bolum[n] = { y: Math.max(y, eski?.y || 0), p: Math.max(m.puan, eski?.p || 0) }; D.acik = Math.max(D.acik, n + 1); delete D.kayip[n]; D.ist.kazanilan++; D.ist.yardimsiz = aletKullandi ? 0 : (D.ist.yardimsiz || 0) + 1;
+    bitti = true; clearTimeout(ipS); s.ipucu = null; const kalan = m.hamle; cal('kazandi'); sozYaz(T('Sipariş tamam!', 'Order complete!'), true); yap('cheer', 5000); el.duyur.textContent = T('Sipariş tamam!', 'Order complete!'); await bekle(document.hidden ? 0 : 950); if (kapandi) return; const hamleSayisi = b.hamle + (ikramOldu ? 5 : 0) - kalan, kombo = Math.max(1, enZincir); /* şölenden önce: artan hamleler sayılmaz */ await solen(); if (kapandi) return;
+    const y = m.puan >= yil[1] ? 3 : m.puan >= yil[0] ? 2 : 1, eski = D.bolum[n], ilk = !eski, rekor = eski && m.puan > eski.p, kutu = {}; 
+    // Saklanan hamle ve kombo en yüksek puanlı geçişindir; puan eşitse az hamleli olan kalır
+    const gecis = { p: m.puan, h: hamleSayisi, k: kombo }, iyi = !eski || gecis.p > eski.p || (gecis.p === eski.p && !(eski.h <= gecis.h));
+    D.bolum[n] = { ...(iyi ? gecis : eski), y: Math.max(y, eski?.y || 0) }; D.acik = Math.max(D.acik, n + 1); delete D.kayip[n]; D.ist.kazanilan++; D.ist.yardimsiz = aletKullandi ? 0 : (D.ist.yardimsiz || 0) + 1;
     const ver = (a, k = 1) => { kutu[a] = (kutu[a] || 0) + k; D.alet[a] += k; }; if (ilk && n % 20 === 0) { ver('kasik', 2); ver('masa', 2); ver('cirpici', 2); } else if (ilk && n % 5 === 0) { ver(['kasik', 'masa', 'cirpici'][n / 5 % 3]); ver(['kasik', 'masa', 'cirpici'][(n / 5 + 1) % 3]); } if (y === 3 && (eski?.y || 0) < 3 && n % 5) ver(['kasik', 'masa', 'cirpici'][n % 3]); istYaz();
     const son = n === 200, katBitti = ilk && n % 20 === 0 && !son; if (y === 3 || katBitti || son) konfeti(son ? 6 : 3);
     const p = pencere(`<div class="son-nerdy">${nerdy(son ? 'dance' : y === 3 ? 'cheer' : 'clap')}</div><h2>${son ? T('Pastanın tepesindesin!', 'You reached the top of the cake!') : katBitti ? T(`${katAd(kat)} tamam!`, `${katAd(kat)} done!`) : T(`Bölüm ${n} tamam`, `Level ${n} complete`)}</h2>
       <div class="son-yildiz">${[1, 2, 3].map(i => `<span class="${i <= y ? 'dolu' : ''}" style="--i:${i}">${seker(i <= y ? 'yildiz' : 'yildizBos')}</span>`).join('')}</div><p class="son-puan"><b>${sayi(m.puan)}</b> ${T('puan', 'points')}${rekor ? ` <em>${T('Yeni rekor', 'New best')}</em>` : ''}</p>
       <p class="son-alt">${y < 3 ? T(`${y + 1}. yıldıza ${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} puan kaldı.`, `${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} points short of star ${y + 1}.`) : kalan ? T(`${kalan} hamle artırdın.`, `${kalan} moves to spare.`) : T('Tam zamanında!', 'Just in time!')}</p>
-      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=12)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
+      <p class="son-gecis">${T(`${hamleSayisi} hamle · ${kombo} kombo`, `${hamleSayisi} moves · ${kombo} chain`)}</p>${esikYazi(b, m.puan)}
+      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=13)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
       <div class="son-dug">${son ? `<button type="button" class="ambalaj kucuk" data-kapat="harita" autofocus><span>${T('Pastaya bak', 'See the cake')}</span></button>` : `<button type="button" class="ambalaj kucuk" data-kapat="sonraki" autofocus><span>${T(`Bölüm ${n + 1}`, `Level ${n + 1}`)}</span></button>`}<div><button type="button" class="dug" data-kapat="tekrar">${simge('refresh', 16)}${T('Tekrar', 'Replay')}</button><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Bölüm tamam', 'Level complete'), kilit: true });
     for (let i = 1; i <= y; i++) setTimeout(() => cal('yildiz', i - 1), 250 + i * 260); if (Object.keys(kutu).length) setTimeout(() => cal('kutu'), 1500); basarimBak(); const v = await p.soz; if (kapandi) return; if (v === 'sonraki') git('oyna/' + (n + 1)); else if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
   async function kaybet() {
     bitti = true; clearTimeout(ipS); cal('kaybetti'); yap('sad', 4000); const k = D.kayip[n] = (D.kayip[n] || 0) + 1, kalan = m.hedef.filter(h => h.kalan > 0), az = kalan.length === 1 && kalan[0].kalan <= 4, ikram = !ikramOldu && (k >= 2 || az); await bekle(document.hidden ? 0 : 500); if (kapandi) return;
-    const p = pencere(`<div class="son-nerdy">${nerdy('sad')}</div><h2>${az ? T('Kıl payı!', 'So close!') : T('Hamlen bitti', 'Out of moves')}</h2><p class="son-alt">${T('Siparişte eksik kalan', 'Still missing')}</p><ul class="fis-hedef">${kalan.map(h => { const [a, i] = hedefAd(h.tip, sek, b); return `<li>${seker(a)}<span>${i}</span><b>${h.kalan}</b></li>`; }).join('')}</ul>
+    const p = pencere(`<div class="son-nerdy">${nerdy('sad')}</div><h2>${az ? T('Kıl payı!', 'So close!') : T('Hamlen bitti', 'Out of moves')}</h2><p class="son-alt">${T('Siparişte eksik kalan', 'Still missing')}</p><ul class="fis-hedef">${kalan.map(h => { const [a, i] = hedefAd(h.tip, sek, b); return `<li>${seker(a)}<span>${i}</span><b>${h.kalan}</b></li>`; }).join('')}</ul>${esikYazi(b)}
       <div class="son-dug">${ikram ? `<button type="button" class="ambalaj kucuk nane" data-kapat="ikram" autofocus><span>${T('5 hamle daha', '5 more moves')}</span></button><p class="ikram">${T("Nerdy'den ikram, ücretsiz.", 'On the house, from Nerdy.')}</p>` : ''}<button type="button" class="${ikram ? 'dug' : 'ambalaj kucuk'}" data-kapat="tekrar"><span>${T('Tekrar dene', 'Try again')}</span></button><div><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Hamlen bitti', 'Out of moves'), kilit: true });
     const v = await p.soz; if (kapandi) return; if (v === 'ikram') { ikramOldu = true; D.ist.ikram++; m.durum = null; m.hamle = 5; bitti = false; sakla(); hamleYaz(); cal('kutu'); de(T('Afiyet olsun, beş hamlen var!', 'Enjoy, five more moves!')); yap('cheer', 1800); if (!m.hamleVar()) { m.olay = []; m.karistir(); await s.oynat(m.olay); } ipucuKur(); return; } istYaz(); if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
