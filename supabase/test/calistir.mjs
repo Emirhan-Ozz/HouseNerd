@@ -15,6 +15,8 @@ import * as candy from '../../oyunlar/candynerd/assets/js/tekrar.js';
 import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
 import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
 
+import { OYUNLAR as NOWORRY } from '../../oyunlar/noworrynerd/assets/js/oyunlar.js';
+
 import { satrancSunucusu, zaman, SURELER, ILK_HAMLE_MS, KATILIM_MS } from '../functions/hn-satranc/oyun.js';
 import { Konum, uci, alinan, nereden, P } from '../../oyunlar/chessnerd/assets/js/satranc.js';
 
@@ -507,7 +509,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'candynerd', 'candynerd', 'chessnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['blocknerd', 'candynerd', 'candynerd', 'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
@@ -1846,4 +1848,59 @@ test('rating sıralaması ve seyri · sıra, takip, misafir ve yanıt biçimi', 
   assert.deepEqual([r.toplam, r.ben.ad], [1, 'veli']);
   await gir(konuk);
   await assert.rejects(sirala('blitz', 'takip'), { code: '42501' });
+});
+
+test('NoWorryNerd · migration oyunlar.js ile aynı; satırlar, tavan, süre ve zar galibiyeti', async t => {
+  execFileSync(process.execPath, [fileURLToPath(new URL('../noworry-uret.mjs', import.meta.url)), '--kontrol']);
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  await uygula(db);
+  const { rows } = await db.query("select * from public.hn_oyun where oyun = 'noworrynerd'");
+  const satirlar = Object.fromEntries(rows.map(r => [r.mod, r]));
+  assert.equal(rows.length, 18);
+  for (const { id, esik, tablo } of NOWORRY) {
+    const r = satirlar[id];
+    assert.deepEqual([r.olcu, r.yon, Number(r.tavan), r.az_sure_ms, r.dogrulama, r.siralama, r.goster],
+      [tablo.olcu, tablo.yon, tablo.tavan, tablo.azSure, 'sinir', true, tablo.goster], id);
+    assert.ok(tablo.tavan >= esik[2] && tablo.azSure >= 0 && tablo.birim.length === 2, id + ': altın eşiği tavanı aşıyor');
+  }
+
+  const uye = randomUUID();
+  await db.query('insert into auth.users values ($1)', [uye]);
+  await db.query("insert into public.profiles(id,username,role) values ($1,'uye','user')", [uye]);
+  const sql = async (s, p) => (await db.query(s, p)).rows[0].r;
+  const uyeOl = async () => {
+    await db.exec('set role authenticated');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [uye]);
+  };
+  async function oyna(mod, puan, ayrinti, gecen) {
+    await db.exec('reset role');
+    await db.exec('delete from private.attempts');
+    await uyeOl();
+    const b = await sql("select public.hn_basla('noworrynerd',$1,$2) r", [mod, uye]);
+    assert.ok(b.ok, mod);
+    await db.exec('reset role');
+    // Bilet "gecen" ms önce alınmış gibi: sunucunun ölçtüğü süre bu olur.
+    await db.query('update public.hn_bilet set baslangic = now() - make_interval(secs => $2) where id = $1', [b.bilet, gecen / 1000]);
+    await uyeOl();
+    return sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, puan, ayrinti]);
+  }
+  for (const { id, tablo } of NOWORRY) {
+    const sure = tablo.azSure + 500;
+    assert.equal((await oyna(id, tablo.tavan, {}, sure)).durum, 'onayli', id + ' tavan');
+    assert.equal((await oyna(id, tablo.tavan > 1e15 ? tablo.tavan * 2 : tablo.tavan + 1, {}, sure)).error, 'err_score', id + ' tavan üstü');
+    if (tablo.azSure > 1000) assert.equal((await oyna(id, 0, {}, tablo.azSure - 1000)).error, 'err_too_fast', id + ' erken');
+  }
+  for (const [puan, kazandi] of [[120, 1], [40, 0], [130, 1]]) assert.ok((await oyna('zar', puan, { kazandi }, 7000)).ok);
+  const zar = await sql('select public.hn_noworry_zar() r');
+  // Döngüdeki tavan sonucu (246) "kazandi" taşımaz: iki galibiyet sayılır.
+  assert.equal(zar.satirlar[0].puan, 246);
+  assert.equal(zar.satirlar[0].ayrinti.toplam_galibiyet, 2);
+  assert.equal(zar.ben.ayrinti.toplam_galibiyet, 2);
+  await db.exec('set role anon');
+  await db.query("select set_config('request.jwt.claim.sub', '', false)");
+  assert.equal((await sql('select public.hn_noworry_zar() r')).ben, null);
+  assert.equal((await sql("select public.hn_noworry_zar('yil') r")).error, 'err_bad_request');
 });

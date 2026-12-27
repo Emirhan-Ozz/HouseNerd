@@ -1,6 +1,6 @@
 // Kıtır Kıtır: tırtıl meyve yedikçe uzar, kenardan çıkan öbür kenardan girer. Sekiz meyvede bir koza örer, bahçe değişir.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, karis } from '../cizgi.js?v=12';
-import { esya } from '../esya.js?v=12';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, karis } from '../cizgi.js?v=13';
+import { esya } from '../esya.js?v=13';
 const MEYVE = ['elma', 'cilek', 'kiraz', 'portakal', 'limon', 'karpuz', 'muz'], YON = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 const BAHCE = [['#8ed27a', '#7fc76c', '#4f9a48'], ['#ffd98a', '#fbcb70', '#c98a2e'], ['#9ddfe0', '#8bd2d6', '#3c96a0'], ['#d9b8f2', '#cda8ea', '#8a5cc0'], ['#ffb7a0', '#fba78d', '#c85a3c']];
 export default function (o) {
@@ -12,7 +12,7 @@ export default function (o) {
   tas = []; kur(); meyve = null; meyve = [...bos(), 0]; altin = null; adimS = .2;
   const dondur = y => { const s = kuyruk.length ? kuyruk[kuyruk.length - 1] : yon; if (!y || (s[0] === -y[0] && s[1] === -y[1]) || (s[0] === y[0] && s[1] === y[1])) return; if (kuyruk.length < 2) { kuyruk.push(y); o.ses('tik'); } ipucu = 0; };
   function carp() {
-    can--; o.ses('guk'); o.sarsil(18); o.titre([60, 40, 60]); const [a, b] = govde[0]; o.sac(X0 + (a + .5) * B, Y0 + (b + .5) * B, 20, { renk: ['#7fd07a', '#fff', SARI] }); bilgi(); olu = 1; o.nerdy('sad'); if (can <= 0) { o.sonra(800, () => o.bitir({ satir: T(`${yenen} meyve yedin, ${bahce + 1}. bahçeye kadar geldin`, `You ate ${yenen} fruits and reached garden ${bahce + 1}`) })); return; } o.sonra(900, () => { const l = Math.max(4, govde.length - 2); kur(l); tas = tas.filter(t => !govde.some(g => g[0] === t[0] && g[1] === t[1]) && !(t[1] === govde[0][1])); if (govde.some(g => g[0] === meyve[0] && g[1] === meyve[1])) meyve = [...bos(), o.ri(MEYVE.length)]; olu = 0; bilgi(); });
+    can--; o.ses('guk'); o.sarsil(18); o.titre([60, 40, 60]); const [a, b] = govde[0]; o.sac(X0 + (a + .5) * B, Y0 + (b + .5) * B, 20, { renk: ['#7fd07a', '#fff', SARI] }); bilgi(); olu = 1; o.nerdy('sad'); if (can <= 0) { o.sonra(800, () => o.bitir({ satir: T(`${yenen} meyve yedin, ${bahce + 1}. bahçeye kadar geldin`, `You ate ${yenen} fruits and reached garden ${bahce + 1}`), ayrinti: { meyve: yenen, bahce: bahce + 1, boy: govde.length } })); return; } o.sonra(900, () => { const l = Math.max(4, govde.length - 2); kur(l); tas = tas.filter(t => !govde.some(g => g[0] === t[0] && g[1] === t[1]) && !(t[1] === govde[0][1])); if (govde.some(g => g[0] === meyve[0] && g[1] === meyve[1])) meyve = [...bos(), o.ri(MEYVE.length)]; olu = 0; bilgi(); });
   }
   function adim() {
     if (kuyruk.length) yon = kuyruk.shift(); const b = govde[0], y = [(b[0] + yon[0] + N) % N, (b[1] + yon[1] + M) % M]; if (tas.some(t => t[0] === y[0] && t[1] === y[1]) || govde.slice(0, buyu ? undefined : -1).some(g => g[0] === y[0] && g[1] === y[1])) return carp();

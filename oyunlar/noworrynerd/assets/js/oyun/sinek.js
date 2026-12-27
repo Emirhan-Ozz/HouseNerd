@@ -1,7 +1,7 @@
 // Vızıltı: piknik örtüsüne konan sinekleri kovala. Arılar komşumuz, onlara dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=12';
-import { ESYA, parca, esya } from '../esya.js?v=12';
-import { palmiye } from '../sahneler.js?v=12';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=13';
+import { ESYA, parca, esya } from '../esya.js?v=13';
+import { palmiye } from '../sahneler.js?v=13';
 const SURE = 45;
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, cy = (H + ust) / 2 + 6, TW = dik ? 520 : Math.min(W - 160, 860), TH = dik ? H - ust - 120 : H - ust - 70, X0 = cx - TW / 2, Y0 = cy - TH / 2;
@@ -28,7 +28,7 @@ export default function (o) {
         else { b.y -= 420 * dt; b.x += Math.sin(b.z * 6) * 3; }
       }
       bocek = bocek.filter(b => b.y > ust - 90); for (const i of izler) i.o -= dt * .5; while (izler[0]?.o <= 0) izler.shift();
-      if (kalan <= 0) { const c = Math.round(yemek.reduce((a, y) => a + y.c, 0) / yemek.length); if (c) o.ekle(c * 10, cx, cy, { boy: 60 }); o.sonra(700, () => 0); o.bitir({ satir: T(`${vurus} sinek, en uzun zincir ${enZincir}. Pikniğin %${c}'i kurtuldu`, `${vurus} flies, best streak ${enZincir}. You saved ${c}% of the picnic`) }); }
+      if (kalan <= 0) { const c = Math.round(yemek.reduce((a, y) => a + y.c, 0) / yemek.length); if (c) o.ekle(c * 10, cx, cy, { boy: 60 }); o.sonra(700, () => 0); o.bitir({ satir: T(`${vurus} sinek, en uzun zincir ${enZincir}. Pikniğin %${c}'i kurtuldu`, `${vurus} flies, best streak ${enZincir}. You saved ${c}% of the picnic`), ayrinti: { sinek: vurus, zincir: enZincir, ari, piknik: c } }); }
     },
     bas: vur,
     bot() { if (Math.random() < .034) { const b = bocek.filter(b => b.tur !== 'ari' && b.hal !== 'kac')[0]; if (b) vur({ x: b.x + (Math.random() - .5) * 74, y: b.y + (Math.random() - .5) * 74 }); } },

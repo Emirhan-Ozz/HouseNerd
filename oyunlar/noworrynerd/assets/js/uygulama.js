@@ -1,11 +1,11 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=12';
-import { T, dil } from './dil.js?v=12';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=12';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=20';
-import { ses } from './ses.js?v=12';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=13';
+import { T, dil } from './dil.js?v=13';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=13';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=21';
+import { ses } from './ses.js?v=13';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=12'), oyunlar: () => import('./sayfa-liste.js?v=12'), oyna: () => import('./sayfa-oyun.js?v=12'), yaris: () => import('./sayfa-oyun.js?v=12'), gunluk: () => import('./sayfa-gunluk.js?v=12'), defter: () => import('./sayfa-defter.js?v=12'), siralama: () => import('./sayfa-siralama.js?v=12'), profil: () => import('./sayfa-siralama.js?v=12') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=13'), oyunlar: () => import('./sayfa-liste.js?v=13'), oyna: () => import('./sayfa-oyun.js?v=13'), yaris: () => import('./sayfa-oyun.js?v=13'), gunluk: () => import('./sayfa-gunluk.js?v=13'), defter: () => import('./sayfa-defter.js?v=13'), siralama: () => import('./sayfa-siralama.js?v=13'), profil: () => import('./sayfa-siralama.js?v=13') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
@@ -40,3 +40,5 @@ export async function git(ayni = false) {
 addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 git();
+// Üyenin sırada kalan sonuçları oyun açılmadan da gider.
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=21').catch(() => {});

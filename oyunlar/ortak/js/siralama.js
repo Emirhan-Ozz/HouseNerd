@@ -1,13 +1,13 @@
 // Ortak sıralama sayfası (#/siralama; docs/plan.md bölüm 4 ve 5). Oyun yalnızca modlarını ve bir satırın nasıl yazılacağını verir:
 //   export default (ic, k) => siralama(ic, { ...k, oyun: 'runnerd', T, modlar, yaz });
 //   modlar: [{ id, ad: ['Türkçe', 'English'], yon?: 'artan', galibiyet?: true }]   galibiyet: yerel listede en iyi yerine son maçlar
-//   donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
+//   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=20';
-import { gecmis } from './sonuc.js?v=20';
+import { uyeMi, rpc, degisince } from './hesap.js?v=21';
+import { gecmis } from './sonuc.js?v=21';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -32,7 +32,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=20', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=21', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -164,9 +164,11 @@ export default async function siralama(ic, c) {
     let l = sunuculu ? hepsi.filter(k => k.mod === s.mod) : hepsi;
     const macli = !sunuculu || m.galibiyet;
     let ozet = '';
-    if (macli) {
+    if (macli || m.ozet) {
       const say = x => l.filter(k => k.sonuc === x).length, g = say('kazandi'), y = say('kaybetti'), b = say('berabere');
       if (g + y + b) ozet = T(`${g} galibiyet · ${y} mağlubiyet · ${b} beraberlik`, `${g} won · ${y} lost · ${b} drawn`);
+    }
+    if (macli) {
       l = l.slice(0, sunuculu ? 10 : 50);
     } else {
       const yon = m.yon === 'artan' ? 1 : -1;

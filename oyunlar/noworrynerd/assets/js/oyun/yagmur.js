@@ -1,9 +1,9 @@
 // Kelime Yağmuru: bulutlardan kelime yağıyor, suya düşmeden yaz. Telefonda kendi klavyesi var.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, bulut, gec } from '../cizgi.js?v=12';
-import { dalga } from '../sahneler.js?v=12';
-import { esya } from '../esya.js?v=12';
-import { dil } from '../dil.js?v=12';
-import { YAGMUR } from '../kelimeler.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, bulut, gec } from '../cizgi.js?v=13';
+import { dalga } from '../sahneler.js?v=13';
+import { esya } from '../esya.js?v=13';
+import { dil } from '../dil.js?v=13';
+import { YAGMUR } from '../kelimeler.js?v=13';
 const TUSLAR = { tr: ['ERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZCVBNMÖÇ⌫'], en: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫'] }, RENK = [MERCAN, DENIZ, MOR, '#e08a12', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, d = dil(), L = YAGMUR[d], bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), KH = dik ? Math.min(330, H * .32) : 0, SU = H - KH - (dik ? 46 : 74); let kel = [], sonra = .3, can = 5, yazilan = 0, hedef = null, g = 0, sev = 1, yanlis = 0, torba = [], harf = 0, bitti = false, tusB = {}, ilk = true; const bilgi = () => o.bilgi([{ i: 'kalp', m: can + '', r: can < 2 }, { i: 'yagmur', m: yazilan + '' }]);
@@ -17,7 +17,7 @@ export default function (o) {
   return {
     kare(dt) {
       if (ilk) { ilk = false; bilgi(); } g += dt; sonra -= dt; if ((sonra <= 0 && kel.length < 7) || (!kel.length && sonra < 1.2)) { dogur(); sonra = Math.max(.95, 2.7 - sev * .17) * o.rs(.8, 1.2) * (dik ? 1.25 : 1); }
-      for (const k of kel) { k.y += k.v * dt; if (k.y > SU) { k.o = 1; can--; if (hedef === k) hedef = null; o.ses('su'); o.ses('duss'); o.sac(k.x, SU + 10, 18, { renk: ['#fff', '#8fdccb'], v: 330, yon: -Math.PI / 2, aci: 1.6 }); o.sarsil(8); o.titre(40); bilgi(); if (can <= 0 && !bitti) { bitti = true; o.nerdy('sad'); o.bitir({ satir: T(`${yazilan} kelime yakaladın, dakikada ${Math.round(harf / Math.max(1, g) * 60)} harf`, `${yazilan} words caught, ${Math.round(harf / Math.max(1, g) * 60)} letters a minute`) }); } } } kel = kel.filter(k => !k.o);
+      for (const k of kel) { k.y += k.v * dt; if (k.y > SU) { k.o = 1; can--; if (hedef === k) hedef = null; o.ses('su'); o.ses('duss'); o.sac(k.x, SU + 10, 18, { renk: ['#fff', '#8fdccb'], v: 330, yon: -Math.PI / 2, aci: 1.6 }); o.sarsil(8); o.titre(40); bilgi(); if (can <= 0 && !bitti) { bitti = true; o.nerdy('sad'); o.bitir({ satir: T(`${yazilan} kelime yakaladın, dakikada ${Math.round(harf / Math.max(1, g) * 60)} harf`, `${yazilan} words caught, ${Math.round(harf / Math.max(1, g) * 60)} letters a minute`), ayrinti: { kelime: yazilan, hiz: Math.round(harf / Math.max(1, g) * 60), duzey: sev } }); } } } kel = kel.filter(k => !k.o);
     },
     tus(e, yaziMi) { if (yaziMi) return; if (e.key === 'Backspace' || e.key === 'Escape') { e.preventDefault(); harfGir('⌫'); } else if (e.key.length === 1 && /\p{L}/u.test(e.key)) { e.preventDefault(); let h = e.key; if (d === 'tr' && (h === 'i' || h === 'İ')) h = 'İ'; harfGir(h); } },
     bas(p) { if (dik && p.y > H - KH) { for (let s = 0; s < 3; s++) for (let i = 0; i < satirlar[s].length; i++) { const [a, b, w, h] = tusK(s, i); if (p.x >= a && p.x < a + w && p.y >= b && p.y < b + h) return harfGir(satirlar[s][i]); } return; } const k = kel.filter(k => Math.abs(p.x - k.x) < k.w / 2 + 10 && Math.abs(p.y - k.y) < 36)[0]; if (k && hedef !== k) { if (hedef) hedef.n = 0; hedef = k; o.ses('tik'); } },

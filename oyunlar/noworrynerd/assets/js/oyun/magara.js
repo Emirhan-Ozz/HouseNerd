@@ -1,6 +1,6 @@
 // Fenerli Mağara: yalnızca fenerinin aydınlattığını görürsün. Anahtarı bul, kapıya git, gaz bitmeden.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, rgec, karis } from '../cizgi.js?v=12';
-import { esya } from '../esya.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, gozluk, koyu, rgec, karis } from '../cizgi.js?v=13';
+import { esya } from '../esya.js?v=13';
 const TAS = [['#5a4a78', '#75639a', '#2a2140'], ['#3d6474', '#518497', '#17303a'], ['#7a4f45', '#9c6a5b', '#331d1a'], ['#466a4c', '#5d8a64', '#1b2f1f']];
 export default function (o) {
   const { W, H, T, dik, ust } = o; let kat = 0, N, M, B, X0, Y0, duvar, ben, kapi, anahtar, esyalar, yarasa, gaz = 1, elde = false, hal = 'giris', iz, topla = 0, goz = [1, 0], hedefY = null, bas0 = null, t0 = 0, dahaOnce, karanlik; const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -20,7 +20,7 @@ export default function (o) {
     if (!elde && anahtar[0] === a && anahtar[1] === b) { elde = true; o.ses('sandik'); o.ekle(100, px, py - 24, { boy: 36 }); o.uc(W / 2, H / 2, T('Kapı açıldı!', 'The door is open!'), { boy: 40, sn: 1.2 }); o.nerdy('cheer'); o.halka(px, py, B * 5, SARI, 14, .7); bilgi(); }
     if (kapi[0] === a && kapi[1] === b) { if (elde) { hal = 'gecis'; const p = 150 + kat * 50 + Math.round(gaz * 100); o.ekle(p, W / 2, H / 2, { boy: 60, renk: SARI }); o.ses('tepe'); o.nerdy('dance'); o.sonra(900, kur); } else if (o.t - (kapi.u || -9) > 2) { kapi.u = o.t; o.uc(px, py - 26, T('Kilitli', 'Locked'), { boy: 28 }); o.ses('tok'); } }
   }
-  const sonu = () => { hal = 'son'; o.ses('bitti'); o.nerdy('sad'); o.sonra(1500, () => o.bitir({ satir: T(`${kat}. kata kadar indin, ${topla} altın topladın`, `You reached level ${kat} and found ${topla} coins`) })); };
+  const sonu = () => { hal = 'son'; o.ses('bitti'); o.nerdy('sad'); o.sonra(1500, () => o.bitir({ satir: T(`${kat}. kata kadar indin, ${topla} altın topladın`, `You reached level ${kat} and found ${topla} coins`), ayrinti: { kat, altin: topla } })); };
   return {
     kare(dt) {
       if (hal === 'giris') kur(); if (hal !== 'oyna') return; const e = Math.ceil(gaz * 100); gaz -= dt * (.024 + kat * .0014); if (Math.ceil(gaz * 100) !== e) bilgi(); if (gaz <= 0) { gaz = 0; return sonu(); } const v = 6.2;

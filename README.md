@@ -168,6 +168,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `cekirdek.js`, `cizgi.js`, `esya.js`, `sahneler.js` | Ortak oyun döngüsü, tuval çizimi, eşya ve manzara çizimleri |
 | `ada.js`, `yerler.js`, `cark.js` | Ana sayfadaki ada haritası, on sekiz yerin çizimi, sıkıntı çarkı |
 | `sayfa-*.js`, `uygulama.js` | Ana sayfa, liste, oyun, Günün Üçlüsü, defter; menü ve ayarlar |
+| `oyunlar.js` `tablo` alanı | Her mini oyunun sıralama ölçüsü, birimi, tavanı ve en az süresi. Değişince `node supabase/noworry-uret.mjs` |
 | `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`noworrynerd-1`), Türkçe/İngilizce, çıkartmalar |
 
 - `node test/icerik.mjs` bütün içeriği denetler; `test/surucu.js` tarayıcıda oyunları kendi kendine oynar.

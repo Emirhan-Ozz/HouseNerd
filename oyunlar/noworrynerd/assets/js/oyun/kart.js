@@ -1,7 +1,7 @@
 // Kaypak Kartlar: eşleri bul. Üç yanlışta bir iki kapalı kart gözünün önünde yer değiştirir.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=12';
-import { esya } from '../esya.js?v=12';
-import { tahta } from '../sahneler.js?v=12';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=13';
+import { esya } from '../esya.js?v=13';
+import { tahta } from '../sahneler.js?v=13';
 const RESIM = ['karpuz', 'yildizi', 'dondurma', 'yelken', 'papagan', 'capa', 'hindistan', 'semsiye', 'balik', 'fener', 'cicek', 'top', 'kabuk', 'ananas', 'yengec', 'limon'], FON = ['#ffd8dc', '#cfeef2', '#fff0b8', '#d9ebff', '#dcf3cf', '#e6dcff', '#ffe0c2', '#d3f4e6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, AS = dik ? [[4, 4], [4, 5], [4, 6]] : [[6, 3], [7, 4], [8, 4]]; const EL = dik ? [[4, 3], [4, 4], [4, 5]] : [[4, 3], [6, 3], [6, 4]];
@@ -9,7 +9,7 @@ export default function (o) {
   const bilgi = () => o.bilgi([{ i: 'kart', m: `${el + 1}/3` }, { i: 'ruzgar', m: `${yanlis % 3}/3`, r: yanlis % 3 === 2 }]);
   const yeri = i => { const [a, b] = EL[el], g = 14, bw = Math.min((W - 40) / a, 170), bh = Math.min((H - ust - 40) / b, 200); B = Math.min(bw, bh * .82); const h = B / .82; return [W / 2 + (i % a - (a - 1) / 2) * B, ust + 6 + (H - ust - 12) / 2 + (Math.floor(i / a) - (b - 1) / 2) * h]; };
   function kur() {
-    if (++el >= 3) { o.nerdy('dance'); o.bitir({ satir: T(`${hamle} hamle, ${toplamY} yanlış`, `${hamle} moves, ${toplamY} misses`) }); return; } const n = EL[el][0] * EL[el][1], r = o.karistir(RESIM).slice(0, n / 2); kart = o.karistir([...r, ...r]).map((ad, i) => { const [x, y] = yeri(i); return { ad, i, x, y, a: 0, bul: 0, h: 0, f: FON[r.indexOf(ad) % FON.length] }; }); acik = []; yanlis = 0; kilit = true; im = -1; tur = o.t; bilgi();
+    if (++el >= 3) { o.nerdy('dance'); o.bitir({ satir: T(`${hamle} hamle, ${toplamY} yanlış`, `${hamle} moves, ${toplamY} misses`), ayrinti: { el: 3, hamle, yanlis: toplamY } }); return; } const n = EL[el][0] * EL[el][1], r = o.karistir(RESIM).slice(0, n / 2); kart = o.karistir([...r, ...r]).map((ad, i) => { const [x, y] = yeri(i); return { ad, i, x, y, a: 0, bul: 0, h: 0, f: FON[r.indexOf(ad) % FON.length] }; }); acik = []; yanlis = 0; kilit = true; im = -1; tur = o.t; bilgi();
     kart.forEach((k, i) => { const y = k.y; k.y = -160; o.oyn(420, p => { k.y = ara(-160, y, p); }, { bek: i * 26, yum: 'geri' }).then(() => { k.y = y; }); }); const bas = 500 + n * 26; o.sonra(bas, () => { o.ses('vin'); kart.forEach(k => o.oyn(260, p => { k.a = p; })); }); const goster = 1000 + n * 60; o.sonra(bas + goster, () => { o.ses('vin'); kart.forEach(k => o.oyn(260, p => { k.a = 1 - p; })); o.sonra(280, () => { kilit = false; tur = o.t; }); });
   }
   async function takas() {
