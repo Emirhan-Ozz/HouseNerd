@@ -48,7 +48,7 @@ Kararlar ve kurallar `docs/plan.md` içinde; "bölüm" sözü oraya gider.
 ## CandyNerd
 
 - [!] CandyNerd'de her bölümün en iyi geçişini hamle sayısı, en uzun kombo, puan ve yıldızla sakla (yıldız zaten var: D.bolum[n].y; hamle ve kombo ekle, eski kayıtlarda bu alanlar boş görünsün). Haritada bölüme basınca, Defter'de ve profilde 200 bölümün listesi: yıldız, hamle, kombo, puan. Yıldız eşikleri bölüm başlamadan ve bitince görünsün. Eski kayıtla açılınca yıldız ve açık bölüm kaybolmasın.
-- [ ] CandyNerd sıralamasını yap: üyelerin kaçıncı bölümde olduğu, toplam yıldızı ve ikinci sekmede Telaş puanı; tıklayınca profildeki bölüm listesi. Bölüm sonuçları sunucunun tohumuyla oynanıp hn-dogrula'da motor.js ile yeniden oynatılır; bölüm ancak bir öncekini doğrulanmış geçen için sayılır. Test: 10 bölümün gerçek hamle kaydı aynı sonucu verir, atlanan bölüm ve değiştirilmiş kayıt reddedilir.
+- [!] CandyNerd sıralamasını yap: üyelerin kaçıncı bölümde olduğu, toplam yıldızı ve ikinci sekmede Telaş puanı; tıklayınca profildeki bölüm listesi. Bölüm sonuçları sunucunun tohumuyla oynanıp hn-dogrula'da motor.js ile yeniden oynatılır; bölüm ancak bir öncekini doğrulanmış geçen için sayılır. Test: 10 bölümün gerçek hamle kaydı aynı sonucu verir, atlanan bölüm ve değiştirilmiş kayıt reddedilir.
 - [ ] CandyNerd hata ve hız turu (bölüm 8): 200 bölümlük harita, uzun zincirler, aletler, Günün Tepsisi, Telaş, arkadaş yarışı, düşük güçlü telefonda (CPU 4x yavaş) kare süresi. Bulunan hata, kanıtı, düzeltmesi ve önce/sonra ölçümleri docs/hatalar.md'ye yazılsın.
 
 ## NoWorryNerd
