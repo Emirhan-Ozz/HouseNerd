@@ -2,6 +2,11 @@
 
 ## Şu anki durum
 
+**FastNerd hata ve hız turu (28.12.2026, sürüm 20) BİTTİ** Altı hata düzeltildi: yarıda bırakılan ya da yenilenen sürüşün para/rekor/görevlerinin kaybolması, moladan dil değiştirince sürüşün sıfırlanması, geri sayımda odak kaybı, arka planda dolan "Devam et" süresi, yanlış kaza çıkartması. Dünya geçişindeki takılma giderildi (masaüstü 52–161 → 8–19 ms). Kanıt ve ölçümler `docs/hatalar.md`.
+  - Kontrol: `test/hiz-turu.mjs` 6/6 ve `test/siralama-tarayici.js` geçti; `node kontrol.mjs fastnerd` 0 sorun; motor kopyası güncel. Tam depo denetimi bu görevde çalıştırılmadı.
+  - Dikkat: `pagehide`'da kayıt yazacak her şey `kayit.js` `kapanis`'a eklenmeli (ortak paketin dinleyicisinden önce çalışmalı). Başka oyunlarda da aynı sıra sorunu olabilir, bakılmadı. Fizik ve tekrar biçimi değişmedi, SQL ve `hn-dogrula` gerekmiyor.
+  - Bilinen: Günün Yolu sürüşünde sayfa yenilenirse adres yeni sürüş başlatır ve ikinci hak sayılır (ilk sürüşün metresi artık kaybolmuyor). Gerçek telefonda denenmedi. Commit ve push bekçide.
+
 **FastNerd sıralaması (28.12.2026, sürüm 19) BİTTİ** Beş sürüş biçimi için bilet, girdi kaydı ve `hn-dogrula` tekrar oynatması bağlı. Sürüş biçimi başına en yüksek puan, yanında metre ve araba. Bitiş ekranı sırayı, profil her moddaki en iyi beş doğrulanmış sürüşü gösterir.
   - Araba, sürüş ayarı ve yükseltmeler fizikte yeniden oynatılır. Kalıcı görev ve araba puan çarpanları sıralamada sayılmaz. Günün Yolu biletin Türkiye gününü, sabit arabayı ve sabit kademeleri kullanır. İlk üç bilet sıralamaya girer.
   - Kontrol: `supabase/test/calistir.mjs` iki PGlite düzeninde 28/28 (20 sürüş aynı puan, değiştirilmiş kayıt reddi). `test/siralama-tarayici.js` geçti: Çift Yön, Günün Yolu ve çarpışmayla biten Sonsuz Yol, sıra, sıralama ve profil. Tam `node kontrol.mjs` 35 test dosyası, 174 sayfa, 0 sorun; sonraki `motor.js` düzeltmesinden sonra `node kontrol.mjs fastnerd` 0 sorun.

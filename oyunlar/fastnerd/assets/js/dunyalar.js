@@ -1,5 +1,5 @@
 // 14 dünya: ışık, hava, zemin ve yol kenarına neyin nereye konduğu. Dünya 48 birimlik parçalar hâlinde, tohumdan kurulur.
-import { M } from './gl.js?v=19'; import { rastgele } from './motor.js?v=19'; import { renk3 } from './cizer.js?v=19'; import { yuzeyKur } from './yuzey.js?v=19';
+import { M } from './gl.js?v=20'; import { rastgele } from './motor.js?v=20'; import { renk3 } from './cizer.js?v=20'; import { yuzeyAdim } from './yuzey.js?v=20';
 export const PB = 48; const P = 2 * Math.PI / 480, sin = Math.sin, cos = Math.cos, PI = Math.PI, yum = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Zemin yüksekliği: golge.js'teki yuk() ile aynı formül */
 export const yukseklik = (k, x, s) => { const ax = Math.abs(x); if (ax < 9.35) return 0; const g = x < 0 ? k[0] : k[1], t = yum(10, 10 + k[3], ax), n = .62 + .2 * sin(P * 5 * s + x * .09) + .17 * sin(P * 13 * s - x * .17 + 1.3) + .13 * sin(P * 29 * s + x * .31 + 4); return k[2] + g * t * n + (Math.abs(k[2]) <= .5 ? (sin(P * 8 * s + x * .2) * .22 + sin(P * 21 * s - x * .33) * .16) * yum(9.5, 13, ax) : 0); };
@@ -81,7 +81,9 @@ export const DUNYA = {
 Object.keys(DUNYA).forEach((id, i) => { const d = DUNYA[id]; d.id = id; d.tohum = i + 1; d.isik.lamba = [...d.isik.lamba]; });
 /** Bir dünyanın çizime hazır hâli: dokular ve kurulan parçalar */
 export class DunyaKur {
-  constructor(c, dokuF, id, buyuk) { const d = DUNYA[id], t = yuzeyKur(id, buyuk), su = (d.su || ['#808080', '#a0a0a0', '#ffffff']).map(rk); this.d = d; this.c = c; this.par = new Map(); const D = q => q ? dokuF(c.gl, q, { tekrar: true }) : null; this.doku = { yuk: d.yuk, tip: d.tip, islak: d.islak || 0, su1: su[0], su2: su[1], kopuk: su[2], yol: D(t.yol), yolI: D(t.yolI), yer: D(t.yer), yerI: D(t.yerI) }; }
+  constructor(c, id) { const d = DUNYA[id], su = (d.su || ['#808080', '#a0a0a0', '#ffffff']).map(rk); this.d = d; this.c = c; this.par = new Map(); this.doku = { yuk: d.yuk, tip: d.tip, islak: d.islak || 0, su1: su[0], su2: su[1], kopuk: su[2] }; }
+  /** Dünyayı parça parça kurar (çizim, sonra tek tek dokular); bitince DunyaKur döner */
+  static *adim(c, dokuF, id, buyuk) { const t = yield* yuzeyAdim(id, buyuk), k = new DunyaKur(c, id); for (const a of ['yol', 'yolI', 'yer', 'yerI']) { yield; k.doku[a] = t[a] ? dokuF(c.gl, t[a], { tekrar: true }) : null; } return k; }
   parca(no) { let p = this.par.get(no); if (!p) { p = new Parca(this.d, no); this.d.parca(p); this.par.set(no, p); if (this.par.size > 14) for (const k of this.par.keys()) if (Math.abs(k - no) > 8) this.par.delete(k); } return p; }
   /** [s0, s1] aralığındaki parçaları ekler. S: oyuncunun yeri */
   ciz(S, s0, s1, t, bas = -1e9, son = 1e9) { const c = this.c; for (let n = Math.floor(s0 / PB); n * PB < s1; n++) { const p = this.parca(n), dz = S - n * PB; for (const [ad, f] of p.l) { const s = n * PB - f[14]; if (s < bas || s > son) continue; c.sablon(ad, f, dz); } if (n * PB >= bas - 10 && (n + 1) * PB <= son + 10) for (const f of p.can) f(c, dz, t); } }

@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 28.12.2026 FastNerd: yarıda bırakılan sürüş (geri, menü, yenileme) kazandıklarıyla kayda geçer, arkadaş yarışı "bitti" sayılmaz. Sürüş sürerken ayarlardan dil değiştirilmez (sürüşü baştan kuruyordu).
+
 - 28.12.2026 FastNerd sıralamasında beş sürüş biçimi ayrı. İlk bitişe kadarki puandan kalıcı görev ve araba çarpanları çıkarılır. Motor, direksiyon ve güç kademeleri sınırları içinde, arabanın sürüş özellikleri ve geçici çarpanlarla birlikte yeniden oynatılır. Günün Yolu biletin Türkiye gününden kurulur ve ilk üç bilet sayılır. Profil her modun en iyi beş doğrulanmış sürüşünü gösterir.
 
 - 28.12.2026: RunNerd hata turu. Yarıştan ayrılırken koşunun son tam puanı sonuç ekranıyla aynı şekilde kaydedilir ve RunNerd tek onay açar. Tarayıcı parkuru gerideki rota işaretlerini bırakır. Fizik ve sunucu tekrar sürümü değişmez.

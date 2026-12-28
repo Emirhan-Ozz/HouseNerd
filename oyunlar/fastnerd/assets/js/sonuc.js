@@ -1,8 +1,8 @@
-import { T } from './dil.js?v=19';
-import { sayi } from './parca.js?v=19';
-import { bugun } from './kayit.js?v=19';
-import { ADIM_SINIRI, KAYIT_SINIRI, SURUM, kademeYaz, girdiYaz } from './tekrar.js?v=19';
-import { KELIME } from './kelime.js?v=19';
+import { T } from './dil.js?v=20';
+import { sayi } from './parca.js?v=20';
+import { bugun } from './kayit.js?v=20';
+import { ADIM_SINIRI, KAYIT_SINIRI, SURUM, kademeYaz, girdiYaz } from './tekrar.js?v=20';
+import { KELIME } from './kelime.js?v=20';
 import * as depo from '../../../ortak/js/sonuc.js?v=30';
 import { rpc, ben } from '../../../ortak/js/hesap.js?v=30';
 

@@ -1,5 +1,53 @@
 # Hata günlüğü
 
+## FastNerd hata ve hız turu (28.12.2026, sürüm 20)
+
+Chrome'da masaüstü (1280×720) ve telefon taklidiyle (390×760, dokunmatik; ölçümlerde 4× yavaş işlemci) denendi; ekran kartı RTX 5060, gerçek telefon değil. Dış bağlantılar kesildi. Beş sürüş biçimi, 14 dünya, garaj, görevli sayfalar, 55 km'lik uzun sürüş, dört kalite ayarı.
+
+### Hatalar
+
+1. **Hata:** sürüşün ortasında geri tuşuna basınca ya da menüden çıkınca sürüş hiç olmamış sayılıyordu: para, rekor, görevler, dünya yıldızı kayda geçmiyordu.
+   **Kanıt:** 1.068 m ve 41 paralık sürüşten çıkınca `localStorage['fastnerd-1']` = `{}`.
+   **Düzeltme:** `sayfa-oyun.js`: hesap `isle()` işlevine ayrıldı; sonuç ekranı da yarıda bırakma (`yarida()`) da oradan geçiyor.
+2. **Hata:** sayfa yenilenince ya da kapanınca aynı kayıp; Günün Yolu'nda hak gidiyor, metre 0 kalıyordu.
+   **Kanıt:** `gun: {n: 1, p: 0, m: 0}`, para 0, oyun 0.
+   **Düzeltme:** `kayit.js` `kapanis` kümesi. Dinleyici `kayitKur`'dan önce bağlanır: ortak paket bekleyen kaydı `pagehide`'da yazdığı için sonradan bağlanan dinleyicinin kaydı yazılmıyordu.
+3. **Hata:** Mola → Ayarlar → Dil, sürüşü baştan kuruyordu.
+   **Kanıt:** 441 m'deki sürüş dil değişince 23 m'den yeniden başladı.
+   **Düzeltme:** `uygulama.js`: sürüş sürerken ayarlarda dil satırı yok.
+4. **Hata:** moladan sonraki "Hazır ol" sayımında (ve bilet beklenirken) pencere odağı gidince sürüş kendiliğinden başlıyordu.
+   **Kanıt:** `blur` sonrası `hal` = `sur`.
+   **Düzeltme:** sayımda da mola verilir; sürüş arka planda başlarsa hemen durur.
+5. **Hata:** "Devam et" teklifi sekme arkadayken süresi dolup kendiliğinden "Bitir" oluyordu.
+   **Kanıt:** 6,5 saniye gizli sekmeden sonra `hal` = `sonuc`.
+   **Düzeltme:** gizliyken sayaç durur, dönünce 5,2 saniye baştan başlar.
+6. **Hata:** ilk 8 saniyede moladan "Sürüşü bitir" demek "Günaydın" (kaza yaptın) çıkartmasını veriyordu (`cikartma.js`).
+
+Test: `oyunlar/fastnerd/test/hiz-turu.mjs` (6 test; `FASTNERD_ONCE=d7e8658` ile eski dosyalarda 6'sı da kalıyor).
+
+### Hız
+
+En pahalı iş yeni dünyanın yol ve zemin resimlerini tek karede çizmekti (Dünya Turu'nda her kapıdan önce takılma). Artık sıradaki dünya 700 yol birimi kala her karede bir adım kurulur (`yuzey.js` `yuzeyAdim`, `dunyalar.js` `DunyaKur.adim`, `sahne.js` `hazirla`). 14 dünyanın resimleri eskisiyle piksel piksel aynı.
+
+| Beş dünya geçişinin her birinde en yavaş kare (`gl.finish` dahil) | Önce | Sonra |
+|---|---|---|
+| Masaüstü | 52–161 ms | 8–19 ms |
+| Telefon taklidi, 4× yavaş | 261–523 ms | 46–114 ms |
+
+Başka darboğaz çıkmadı, değiştirilmedi:
+
+- Açılış: 63 istek, açılmış hâliyle yaklaşık 870 KB (telefon 59 istek, 794 KB); ana sayfa masaüstünde 2,2, telefonda 1,0 saniyede hazır (ilk açılış gölgelendiricileri de derliyor; yerel sunucu, ağ gecikmesi yok).
+- Kare işi (beş biçim): masaüstü ortalama 0,3–0,5 ms, en kötü %1 en çok 1,3 ms; telefon taklidi (yavaşlatmasız) 0,7–0,9 ms; 4× yavaşta 14 dünyada ortalama 2,3–4,5 ms. Kare aralığı 6,9 ms (144 Hz ekran).
+- Bellek: 14 dünya ve 55 km sonunda JS yığını 2,7 → 5,5 MB ve orada kalıyor; doku 18–23, tampon yaklaşık 900'de duruyor (her örgü bir kez kuruluyor). 15 garaj-sürüş turunda DOM büyümedi.
+
+### Ayrıca denenip sorun çıkmayanlar
+
+- Bozuk kayıt (yarım JSON, `null`, dizi, olmayan araba/dünya/görev, `null` alanlar): hepsinde oyun açıldı, sürüş bitti.
+- Sürüş sırasında ekran döndürme (760×390, 390×760, 320×568): taşma ve ekran dışı düğme yok.
+- Ağ kesikken sürüş bitiyor; ilk kez açılan sayfa "Sayfa açılamadı" ve Yenile düğmesi gösteriyor.
+- 11 adreste taşma, eksik resim/simge, adsız düğme yok.
+- Denenmeyen: gerçek telefon, gerçek üyeyle sıralama, arkadaş yarışından yarıda çıkma, tarayıcının geri-ileri önbelleğinden dönüş.
+
 ## FastNerd tekrarında trafik ve dünya sırası (28.12.2026)
 
 Rastgele karşılaştırıcıyla `sort` kullanımı tarayıcı ve Edge'in tohumu farklı sayıda ilerletmesine yol açabilirdi. Trafik şeritleri ve Dünya Turu'nun devamı artık Fisher–Yates ile karıştırılıyor. Yerel Chrome'dan gönderilen sürüşler Node'daki Edge motorunda aynı puan ve metreyi verdi.

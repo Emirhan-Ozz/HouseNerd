@@ -1,10 +1,10 @@
 // Sürüş biçimi başına en yüksek skor, yanında metre ve araba. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { D } from './kayit.js?v=19';
-import { T } from './dil.js?v=19';
-import { oda, odaAc } from './oda.js?v=19';
-import { vurguKur } from './uygulama.js?v=19';
-import { MOD } from './modlar.js?v=19';
-import { ARABA } from './araclar.js?v=19';
+import { D } from './kayit.js?v=20';
+import { T } from './dil.js?v=20';
+import { oda, odaAc } from './oda.js?v=20';
+import { vurguKur } from './uygulama.js?v=20';
+import { MOD } from './modlar.js?v=20';
+import { ARABA } from './araclar.js?v=20';
 const modlar = Object.entries(MOD).map(([id, m]) => ({ id, ad: m.ad }));
 const arabaAdi = id => Object.hasOwn(ARABA, id) ? T(...ARABA[id].ad) : '';
 const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan), ek: [a.metre !== undefined && `${sayi(a.metre)} m`, arabaAdi(a.araba)] });

@@ -1,5 +1,5 @@
 // Yolun ve yol kenarının boyası: 14 dünyanın her biri tuvale çizilir. Tuvalin yukarısı ileri yöndür, ölçüler yol birimidir, uçları birleşir.
-import { tohumla, rastgele } from './motor.js?v=19';
+import { tohumla, rastgele } from './motor.js?v=20';
 export const YB = 480 / 13, YE = 18.4, GB = 40; const PI = Math.PI;
 class Boya {
   constructor(w, h, en, boy, ox, tohum, sar) { this.c = document.createElement('canvas'); this.c.width = w; this.c.height = h; this.k = this.c.getContext('2d', { willReadFrequently: true }); this.k.scale(w / en, h / boy); this.k.translate(ox, 0); this.E = en; this.B = boy; this.ox = ox; this.r = rastgele(tohumla(tohum)); this.sarX = sar; this.k.lineCap = this.k.lineJoin = 'round'; }
@@ -12,7 +12,7 @@ class Boya {
   daire(x, y, r, c) { const k = this.k; k.fillStyle = c; k.beginPath(); k.arc(x, y, r, 0, 7); k.fill(); return this; }
   yol(p, c, w) { const k = this.k; k.strokeStyle = c; k.lineWidth = w; k.beginPath(); p.forEach(([x, y], i) => i ? k.lineTo(x, y) : k.moveTo(x, y)); k.stroke(); return this; }
   /** İnce kum: her piksele küçük parlaklık farkı */
-  gren(a) { const { width: w, height: h } = this.c, x = this.c.getContext('2d'), d = x.getImageData(0, 0, w, h), v = d.data; let s = 12345; for (let i = 0; i < v.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const q = ((s >> 8 & 255) / 255 - .5) * a; v[i] += q; v[i + 1] += q; v[i + 2] += q; } x.putImageData(d, 0, 0); return this; }
+  *gren(a) { const { width: w, height: h } = this.c, x = this.c.getContext('2d'), P = 256; x.getImageData(0, 0, 1, 1); let s = 12345; for (let y = 0; y < h; y += P) { yield; const d = x.getImageData(0, y, w, P), v = d.data; for (let i = 0; i < v.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const q = ((s >> 8 & 255) / 255 - .5) * a; v[i] += q; v[i + 1] += q; v[i + 2] += q; } x.putImageData(d, 0, y); } return this.c; }
   yaz(s, x, y, b, r, aci = 0) { const k = this.k; k.save(); k.translate(x, y); k.rotate(aci); k.scale(b / 100, b / 100); k.font = '850 100px "Unbounded","Arial Black",sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillStyle = r; k.fillText(s, 0, 4); k.restore(); return this; }
   yildiz(x, y, r, c, n = 5, ic = .45, a = -PI / 2) { const k = this.k; k.fillStyle = c; k.beginPath(); for (let i = 0; i < n * 2; i++) { const q = i % 2 ? r * ic : r; k.lineTo(x + Math.cos(a + i * PI / n) * q, y + Math.sin(a + i * PI / n) * q); } k.closePath(); k.fill(); return this; }
 }
@@ -85,4 +85,7 @@ export const YUZEY = {
     yer(b) { b.dol('#e6effa'); b.leke(90, 1, 5, ['#c2d3ec', '#ffffff', '#d3def5'], '60'); b.sac(1400, (k, i) => { k.fillStyle = i % 2 ? '#ffffff' : '#c9d8f0'; k.beginPath(); k.arc(0, 0, .04 + (i % 4) * .02, 0, 7); k.fill(); }); for (let i = 0; i < 8; i++) b.nok(-20 + b.r() * 40, b.r() * 40, 5, k => { k.rotate(b.r() * 6); for (let j = 0; j < 9; j++) { k.fillStyle = 'rgba(130,155,195,.5)'; k.beginPath(); k.ellipse((j % 2) * .24, j * .5 - 2, .09, .15, 0, 0, 7); k.fill(); } }); } },
 };
 /** Bir dünyanın dört tuvali. buyuk: masaüstü boyu */
-export function yuzeyKur(id, buyuk = true) { const y = YUZEY[id], q = buyuk ? 1024 : 512, yol = f => { const b = new Boya(q, q * 2, YE, YB, YE / 2, 7); f(b); return b; }, yer = f => { const b = new Boya(q, q, GB, GB, GB / 2, 11, true); f(b); return b; }; return { yol: yol(y.yol).gren(9).c, yolI: y.isi ? (b => b.c)(yol(b => { b.dol('#000'); y.isi(b); })) : null, yer: yer(y.yer).gren(10).c, yerI: y.yerIsi ? yer(b => { b.dol('#000'); y.yerIsi(b); }).c : null }; }
+/** Adım adım: her yield arasında bir kareye sığacak kadar iş kalır */
+export function* yuzeyAdim(id, buyuk = true) { const y = YUZEY[id], q = buyuk ? 1024 : 512, yol = f => { const b = new Boya(q, q * 2, YE, YB, YE / 2, 7); f(b); return b; }, yer = f => { const b = new Boya(q, q, GB, GB, GB / 2, 11, true); f(b); return b; }, o = {}; let b = yol(y.yol); yield; o.yol = yield* b.gren(9); yield; o.yolI = y.isi ? yol(c => { c.dol('#000'); y.isi(c); }).c : null; yield; b = yer(y.yer); yield; o.yer = yield* b.gren(10); yield; o.yerI = y.yerIsi ? yer(c => { c.dol('#000'); y.yerIsi(c); }).c : null; return o; }
+/** Dört tuvali tek seferde */
+export function yuzeyKur(id, buyuk = true) { const is = yuzeyAdim(id, buyuk); let r; do r = is.next(); while (!r.done); return r.value; }
