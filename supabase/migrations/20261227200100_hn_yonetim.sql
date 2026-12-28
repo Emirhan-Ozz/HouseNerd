@@ -113,8 +113,10 @@ declare
   etkin bigint;
 begin
   perform hn.yonetim_hedef(p_sahip, p_oyun);
+  -- Geri alma, günlükteki geçerli değerleri birleştirir. Bu yama, ilk
+  -- istekte yalnız değişen alanlar gönderildiği için istek sınırını aşabilir.
   if jsonb_typeof(p_yama) is distinct from 'object'
-    or (p_tur is distinct from 'kayit' and octet_length(p_yama::text) > 524288) then
+    or (p_geri is null and p_tur is distinct from 'kayit' and octet_length(p_yama::text) > 524288) then
     raise invalid_parameter_value;
   end if;
   case p_tur

@@ -9,12 +9,13 @@
   - Oyuncunun cihazı bir sonraki eşitlemede yerel ilerlemeyi yedekleyip yönetim sürümünü alır. Eski açık sayfalar bu sürümden sonraki yazma için yenilenmeli. Canlıya uygulanmadı. SQL kurulumu için Deniz'in onayı bekleniyor.
   - Bekçinin yeniden denemesinde `e45bf43` içindeki uygulama devralındı. Ardışık geri alma ve geri almayı tersine çevirme eklendi. SQL testleri standart düzende 26/26, `BOLUM=1` ile 26/26, bulut testleri 18/18 geçti. Yönetim testi en büyük kayıt boyutunda düzenlemeyi, araya giren oyuncu kaydının korunmasını ve migration'ın yeniden uygulanmasını iki düzende de doğruladı.
   - Son `node kontrol.mjs` 174 sayfayı denetledi ve tek bir test dosyasında sorun bildirdi. `test/hesap-ekran.mjs` portalda iki çıkış onayı ve bir kilitli avatar parçası testinde düştü (19/22). Çıkış onayı hatası önceki turda yönetim değişikliğinden önceki `ba0b87a` sürümünde de tekrarlandı. Puanlı maç testleri son tam kontrolde geçti.
+  - Son bekçi denemesinde, büyük sonuç ayrıntısına yapılan puan düzeltmesinin geri alınması düzeltildi. İstek boyutu sınırı yönetici düzenlemelerinde uygulanır. Geri alma, günlükteki önceki değerleri kullanır. Bulut 18/18 ve giriş ekranı 22/22 geçti. Tam kontrol ve değişiklik sonrası SQL doğrulaması sürüyor.
 
 **Mobil düzeltmeler YAYINDA (28.12.2026)** Buluttan devralındı. Bilgisayarda: tam kontrolde düşen üç test tek başına geçti (sonuc 8/8, hesap-ekran 22/22, motor kopyası yalnız satır sonu farkıydı); 46 sayfa 320, 360, 430 ve 740x360ta yana taşma ve hata vermiyor; 1440 görünümü yayındakiyle aynı. WordNerd yarısı da yayında.
   - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
   - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).
 
-**Ekip çalışıyor (28.12.2026, Deniz başlattırdı)** Gece dalı `main`e eşitlendi; `docs/gorevler.md`de önce yönetim paneli işleri. Ekip `main`e ve canlıya dokunmaz. Durum `.ekip/gunluk.txt`, durdurmak için boş `.ekip/DUR`. Canlı SQL gereken her şey Deniz’e sorulur.
+**Ekip durduruldu (28.12.2026)** Gece dalında panelin oyuncu düzenleme sunucu tarafı bitti (`20261227200100_hn_yonetim.sql`, canlıya KURULMADI, Deniz’e sorulur; SQL testleri iki düzende 26/26). Sırada panelin oyuncu sayfası. Canlı (`main`) bu daldan ileride: başlamadan `main`i bu dala birleştir.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
   - Canlı sunucuda KURULDU (28.12.2026 01:00, Deniz'in onayıyla): `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula` (canlıda 2. sürüm). Yeniden çalıştırılmaz.
     - Taşımadan sonra kurulduğu için canlıya giden metinde `public.profiles` yerine `nerdhouse.profiles` yazıldı; sonuç, depodaki dosyalar + taşıma ile birebir aynı (kopyada karşılaştırıldı). Depodaki iki dosya bu yüzden değiştirilmedi.

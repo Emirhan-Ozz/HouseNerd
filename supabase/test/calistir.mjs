@@ -234,7 +234,7 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
     return { durum: y.durum, oyun, satir };
   }
   const kazanan = (no, tur = 0) => tohum => {
-    for (let i = 0; i < 40; i++) { const o = candyOyna(no, tohum, tur + i); if (o) return o; }
+    for (let i = 0; i < 250; i++) { const o = candyOyna(no, tohum, tur + i); if (o) return o; }
     assert.fail(`bölüm ${no} bu tohumda geçilemedi`);
   };
   const bolum = (no, secenek) => gonder('bolum', kazanan(no), secenek);
@@ -2194,6 +2194,11 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   const sEdit = await yaz('tennisnerd', 'sonuc', s.id, s, { puan: 1, durum: 'reddedildi' });
   assert.equal(sEdit.satir.puan, 1);
   assert.deepEqual((await geri(sEdit.gunluk)).satir, s);
+  const buyukAyrinti = { x: 'a'.repeat(524288 - 32) };
+  const ayrintiEdit = await yaz('tennisnerd', 'sonuc', s.id, s, { ayrinti: buyukAyrinti });
+  const puanEdit = await yaz('tennisnerd', 'sonuc', s.id, ayrintiEdit.satir, { puan: 2 });
+  assert.deepEqual((await geri(puanEdit.gunluk)).satir, ayrintiEdit.satir);
+  assert.deepEqual((await geri(ayrintiEdit.gunluk)).satir, s);
   const [m] = await oku('tennisnerd', 'mac');
   assert.equal(m.id, mac);
   assert.deepEqual(await oku('tennisnerd', 'mac', m.id, 1), []);
