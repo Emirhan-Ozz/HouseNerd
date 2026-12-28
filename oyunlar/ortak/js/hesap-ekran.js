@@ -1,6 +1,6 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=27';
+import { ikon } from './ikon.js?v=28';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -10,7 +10,7 @@ export function hesapAc(c, hesap) {
   if (pen) return;
   C = c; T = c.T; H = hesap;
   if (!H.uyeMi()) return girisPenceresi();
-  import('./hesap-ayar.js?v=27').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen: p => { pen = p; } }); },
+  import('./hesap-ayar.js?v=28').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen: p => { pen = p; } }); },
     () => C.bildir(T('Hesap penceresi yüklenemedi. Bağlantını kontrol et.', 'The account window could not load. Check your connection.')));
 }
 
@@ -67,7 +67,7 @@ function kutu({ kirli = () => false, kilit = () => '', adim = null } = {}) {
     d.style.setProperty('--ek-vh', v.height + 'px');
     d.style.setProperty('--ek-vt', v.offsetTop + 'px');
     d.classList.toggle('klavye', v.height < innerHeight - 80);
-    d.classList.toggle('kisa', v.height < 360);
+    d.classList.toggle('kisa', v.height < 440);
     if (d.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' });
   };
 

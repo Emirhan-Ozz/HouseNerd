@@ -105,3 +105,14 @@ body:has(.s-oyunlar, .s-gunluk, .s-defter) .menu { background: var(--deniz); } b
 .ot-not { font-weight: 700; }
 .ot-tumu { display: inline-block; padding: 6px 0; font-weight: 800; text-decoration: underline; }
 .kars-yazi .ada-say { font-weight: 900; font-size: clamp(22px, 2.4vw, 32px); }
+.oy-puan { flex: none; }
+.srl .srl-altbaslik a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+@media (max-width: 380px) { .oy-ust { gap: 4px; } .oy-puan, .oy:has(.oy-bilgi li:nth-child(3)) .oy-puan { min-width: 56px; padding-inline: 7px; } .oy-puan b { font-size: 18px; } .oy-bilgi:has(li:nth-child(3)) li { padding-right: 5px; font-size: 12.5px; } .kars-dug .dug.buyuk { padding-inline: 14px; font-size: 15.5px; } .kars-nerdy .nerdy { width: 64px; } }
+/* kısa telefonda pazarın düğmeleri de ilk ekranda */
+@media (max-width: 760px) and (max-height: 640px) and (orientation: portrait) { .pazar { padding-top: 80px; } .pz-ic { gap: 7px; } .pz-yuz { width: 70px; } .pz-kim small { margin: 2px 0 4px; font-size: 14px; } .pz-soz { min-height: 3em; padding: 7px 14px; font-size: 16px; } .pz-mal .esya { width: 66px; } .pz-teklif { padding: 6px 14px 8px; } .pz-teklif output { font-size: 30px; } .pz-surgu { margin-top: 0; } }
+/* yatay telefonda mutfak: raf solda, ocak sağda */
+@media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) { .mutfak { grid-template-columns: 1fr minmax(300px, 42%); grid-template-rows: minmax(0, 1fr); } .mt-ocak { order: 0; } .mt-raf { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } }
+@media (pointer: coarse) { .anahtar::before { content: ''; position: absolute; inset: -5px; } .dil-sec button { min-height: 40px; } }
+@media (max-width: 380px) { .oy:has(.oy-bilgi li:nth-child(3)) .oy-nerdy { display: none; } .oy-bilgi:has(li:nth-child(3)) { gap: 3px; } .oy-bilgi:has(li:nth-child(3)) li { padding: 0 5px 0 2px; gap: 1px; font-size: 12px; } .oy-bilgi:has(li:nth-child(3)) .ik { width: 17px; height: 17px; } }
+@media (max-width: 345px) { .oy-puan b { font-size: 16.5px; } }
+@media (max-width: 380px) { .ayar-s:has(.dil-sec, .sec-l) { flex-wrap: wrap; padding-block: 6px; } }

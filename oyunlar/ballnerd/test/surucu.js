@@ -1,6 +1,6 @@
 // Tarayıcıda deneme sürücüsü. Konsoldan:  S = await import('./test/surucu.js'); await S.mac('8/3')
 // Oyuncunun yerine bilgisayar vurur, oda çizilmeden hızla ilerletilir. Hatalar S.hatalar'da birikir.
-import { oda } from '../assets/js/oda.js?v=19'; import { D } from '../assets/js/kayit.js?v=19'; import { hemen } from '../assets/js/rakip.js?v=19'; import { macKur } from '../assets/js/kural.js?v=19';
+import { oda } from '../assets/js/oda.js?v=20'; import { D } from '../assets/js/kayit.js?v=20'; import { hemen } from '../assets/js/rakip.js?v=20'; import { macKur } from '../assets/js/kural.js?v=20';
 export { oda, D }; export const hatalar = []; addEventListener('error', e => hatalar.push(e.message)); addEventListener('unhandledrejection', e => hatalar.push(String(e.reason?.stack || e.reason))); const ce = console.error; console.error = (...a) => { hatalar.push(a.map(x => x?.stack || String(x)).join(' ')); ce(...a); };
 const nefes = () => new Promise(r => { const k = new MessageChannel(); k.port1.onmessage = r; k.port2.postMessage(0); });
 export const git = async (y, ms = 900) => { location.hash = '#/' + y; await new Promise(r => setTimeout(r, ms)); document.querySelector('dialog[open] .ana')?.click(); await new Promise(r => setTimeout(r, 60)); };

@@ -169,3 +169,17 @@ footer p:last-child { opacity: .82; letter-spacing: .02em; }
     .gz-kayan, .gz-kar { display: none; }
     .oda > svg, .oda > img { translate: none; scale: none; }
 }
+
+/* ---------- dar telefonda üst çubuk: dil anahtarı ve kalkan ezilmez; yer kalmayınca hesap düğmesinde yalnız harf görünür ---------- */
+.gok .kapi > :is(.dil, .yonetim) { flex: none; }
+@media (max-width: 429px) {
+    .kapi { gap: 6px; max-width: calc(100% - 88px); }
+    .kapi:has(.yonetim:not([hidden])) .hesap span { display: none; } .kapi:has(.yonetim:not([hidden])) > .hesap { padding-inline: 8px; }
+}
+@media (max-width: 374px) {
+    .kapi { left: 8px; gap: 5px; padding-inline: 7px; max-width: calc(100% - 66px); } .gok .kapi > .yonetim { padding-inline: 7px; }
+    .gunes { width: 44px; height: 44px; right: 12px; }
+}
+/* parmakla basılan dil anahtarı */
+@media (max-width: 760px), (pointer: coarse) { .gok .kapi .dil { padding: 2px; } .gok .kapi .dil button { min-width: 40px; min-height: 40px; } }
+@media (max-width: 345px) { .gok .kapi > .hesap { padding-inline: 8px; } .gok .kapi > .hesap > svg { display: none; } }

@@ -13,3 +13,4 @@
 @media (max-width: 480px) { .menu .marka { width: 45px; padding: 0; justify-content: center; } .menu .marka span { display: none; } .menu .marka ~ [href='#/siralama']:not([aria-current]), .menu:has([href='#/siralama'][aria-current]) .cuzdan { display: none; } }
 @media (max-width: 375px) { .menu { gap: 4px; padding-inline: 8px; } .menu .ek-ev.yuv { padding: 0 5px 0 13px; } .menu .yuv:not(.ek-ev), .menu .marka { width: 44px; } .menu .cuzdan { padding: 0 10px 0 5px; font-size: 15px; } }
 @media (max-width: 345px) { .menu .cuzdan .esya { display: none; } .menu .cuzdan { padding: 0 9px; } }
+.menu .cuzdan { min-width: 44px; justify-content: center; white-space: nowrap; }

@@ -1,6 +1,6 @@
 // 14 kortun yedisi (ötekiler dunyalar2.js'te). hava: gök, ışık, sis · kort: zemin renkleri ve deseni · masa: masa tenisi masası · kur: çevre.
 // Kamera +z tarafından bakar: uzak uç (−z) ve iki yan hep görünür, yakın uç alçak kalır. X, Z: oyun alanının yarı eni ve boyu.
-import { dizi, kare, daire, poli, yaz, lekeler, tane, taslar, ip, agac, cam, palmiye, fener, projektor, balon, semsiye, bayrakG, YAZI } from './kurucu.js?v=17';
+import { dizi, kare, daire, poli, yaz, lekeler, tane, taslar, ip, agac, cam, palmiye, fener, projektor, balon, semsiye, bayrakG, YAZI } from './kurucu.js?v=18';
 export const PI = Math.PI, TAU = PI * 2, B = '#ffffff', K = '#17161f', sec = (r, l) => l[Math.floor(r() * l.length)];
 /** Türk bayrağı, ölçüsüyle */
 export const bayrak = (c, W, H) => { const G = H, s = (x, r) => { c.beginPath(); c.arc(x * G, H / 2, r * G, 0, TAU); c.fill(); }; c.fillStyle = '#e30a17'; c.fillRect(0, 0, W, H); c.fillStyle = B; s(.5, .25); c.fillStyle = '#e30a17'; s(.5625, .2); const x = .8208 * G, l = []; for (let i = 0; i < 10; i++) { const a = PI + i * PI / 5, q = G * (i % 2 ? .125 * .382 : .125); l.push(x + Math.cos(a) * q, H / 2 + Math.sin(a) * q); } poli(c, l, B); };

@@ -1,8 +1,8 @@
 // Koşunun girdi kaydı ve yeniden oynatılması. Sunucu (hn-dogrula) bu dosyanın kopyasını çalıştırır.
 // Kayıt: her tuş "önceki tuştan bu yana geçen adım (36'lık)" + L R Z K (sol, sağ, zıpla, kay).
 // Puan kalıcı çarpansızdır (motor.js "ham"). Güç yükseltmeleri koşuyu değiştirdiği için kayda yazılır, 0-6 dışı kabul edilmez.
-import { Kosu, ADIM, SURE } from './motor.js?v=18';
-import { karma } from './parkur.js?v=18';
+import { Kosu, ADIM, SURE } from './motor.js?v=19';
+import { karma } from './parkur.js?v=19';
 
 export const SURUM = 2, ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika
 const HARF = { sol: 'L', sag: 'R', zipla: 'Z', kay: 'K' }, IS = { L: 'sol', R: 'sag', Z: 'zipla', K: 'kay' };

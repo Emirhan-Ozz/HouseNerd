@@ -1,6 +1,6 @@
 // Dolabın aynası: dönen canlı karakter ve parça resimleri. Masanın çizerini kullanır; ayrı bir 3D tuval açılmaz.
-import { Nerdy3B } from './nerdy3b.js?v=19';
-import { gorunum } from './karakter.js?v=19';
+import { Nerdy3B } from './nerdy3b.js?v=20';
+import { gorunum } from './karakter.js?v=20';
 const YER = [0, 1.36], { sin, cos } = Math;
 /** Bölümün en iyi göründüğü yer: bakılan yükseklik, sığan boy, yandan açı, sağa kayma, duruş */
 const KESIT = { hepsi: [-.12, 1.72, .28], renk: [.02, 1.08, .3], sapka: [.4, .92, .34], gozluk: [.19, .56, .16], yuz: [.14, .5, .14], boyun: [.0, .5, .12], yelek: [-.07, .58, .2], eldiven: [-.13, .36, .0, .4], ayak: [-.68, .5, .55], sirt: [-.02, 1.16, 2.75], sevinc: [.1, 1.62, .25] };

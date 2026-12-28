@@ -1,5 +1,5 @@
 // Maç ekranı: televizyondaki gibi tabela, büyük çağrılar (AS! OUT!), vuruş notu, süper topu, hız radarı.
-import { T } from './dil.js?v=17'; import { $, esc, simge, dokunmatik } from './parca.js?v=17';
+import { T } from './dil.js?v=18'; import { $, esc, simge, dokunmatik } from './parca.js?v=18';
 const TUR = [['kes', 'Kesik', 'Slice', 'K'], ['lob', 'Lob', 'Lob', 'L'], ['kisa', 'Kısa', 'Drop', 'I']];
 export const KAL = { mukemmel: ['Mükemmel!', 'Perfect!'], iyi: ['İyi', 'Good'], erken: ['Erken', 'Early'], gec: ['Geç', 'Late'], uzak: ['Uzaktan', 'Stretched'], dal: ['Daldı!', 'Dive!'] };
 export class Hud {
@@ -9,7 +9,7 @@ export class Hud {
       <div class="hud-ust">${tepki}<button type="button" class="yuv" id="hDur" aria-label="${T('Duraklat', 'Pause')}" title="${T('Duraklat (Esc)', 'Pause (Esc)')}">${simge('duraklat', 24)}</button></div>
       <div class="cagri" role="status" aria-live="polite"></div><div class="ralli" hidden><b>0</b><small>${T('ralli', 'rally')}</small></div><div class="radar" aria-hidden="true"></div><div class="notlar" aria-hidden="true"></div>
       ${(iki ? [1, 0] : [0]).map(i => `<div class="super ${iki ? (i ? 'sol' : 'sag') : ''}" data-s="${i}" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="sz"/><circle cx="32" cy="32" r="27" class="sd" pathLength="100"/><g class="st"><circle cx="32" cy="32" r="19"/><path d="M20 17.5a20 20 0 0 1 0 29M44 17.5a20 20 0 0 0 0 29"/></g></svg><span>${T('Süper', 'Super')}</span></div>`).join('')}
-      <div class="guc" aria-hidden="true"><i></i></div>${iki ? '' : `<div class="turler" role="group" aria-label="${T('Vuruş türü', 'Shot type')}">${TUR.map(([t, tr, en, h]) => `<button type="button" data-tur="${t}" aria-pressed="false"><kbd>${h}</kbd>${T(tr, en)}</button>`).join('')}</div>`}<div class="ipucu" role="status" hidden></div><div class="kart"></div>`; ana.append(k);
+      <div class="guc" aria-hidden="true"><i></i></div>${iki ? '' : `<div class="turler" role="group" aria-label="${T('Vuruş türü', 'Shot type')}">${TUR.map(([t, tr, en, h]) => `<button type="button" data-tur="${t}" aria-pressed="false"><kbd>${h}</kbd>${T(tr, en)}</button>`).join('')}</div>`}<div class="ipucu" role="status" hidden></div>${iki ? `<div class="yan-cevir">${simge('refresh', 54)}<span>${T('Telefonu yan çevir', 'Turn your phone sideways')}</span></div>` : ''}<div class="kart"></div>`; ana.append(k);
     this.kart = $('.kart', k); this.tablo = $('.tablo', k); $('#hDur', k).addEventListener('click', () => (dur ? dur() : location.hash = geri)); $('.turler', k)?.addEventListener('click', e => { const b = e.target.closest('[data-tur]'); if (!b) return; const t = b.getAttribute('aria-pressed') === 'true' ? 'ust' : b.dataset.tur; this.turYaz(t); this.turSec?.(t); b.blur(); });
   }
   turYaz(t) { this.k.querySelectorAll('[data-tur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tur === t)); }

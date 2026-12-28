@@ -24,3 +24,4 @@
   .topbar .nav { margin: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(var(--kak), var(--kak)) 0 2px / 100% 2px no-repeat, var(--cer); box-shadow: 0 -6px 16px rgba(var(--shade), .3); }
   .topbar .nav a, .topbar .nav a:hover { min-width: 0; min-height: 54px; padding: 3px 1px; gap: 0; border-radius: 0; font-size: .74rem; } .topbar .nav a .m-tas { display: block; width: 28px; height: 28px; } .topbar .nav a.active .m-tas { width: 38px; height: 38px; margin: -12px 0 0; }
 }
+@media (max-width: 345px) { .topbar .nav a, .topbar .nav a:hover { font-size: .66rem; } }

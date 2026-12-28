@@ -114,3 +114,7 @@ main { position: relative; z-index: 1; pointer-events: none } main .levha, main 
 :is(.s-siralama, .s-profil) .ic { align-items: flex-start; padding: calc(var(--ust) + 68px) var(--sag) calc(var(--alt) + 14px) var(--sol); }
 /* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
 .son-sira { margin-top: 10px; font-weight: 700; font-size: 15px; color: var(--mur2) } .son-sira b { color: var(--mur) } .son-sira a { color: var(--em); font-weight: 800 } .son-sira .ince-dug { padding-block: 2px; color: var(--em) }
+/* yatay telefonda tabela ev düğmesinin sağında durur */
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) { .sokak { margin-left: 76px } }
+@media (pointer: coarse) { .anahtar::after { content: ''; position: absolute; inset: -5px } }
+@media (max-width: 380px) { .ayar-s:has(.dil-sec, .sec-l) { flex-wrap: wrap; padding-block: 6px; } }

@@ -1,5 +1,5 @@
 // Sayfaların ortak küçük parçaları: simge, eşya çizimleri, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=18'; import { D } from './kayit.js?v=18';
+import { T } from './dil.js?v=19'; import { D } from './kayit.js?v=19';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
@@ -8,6 +8,8 @@ export const dokunmatik = () => typeof matchMedia === 'function' && matchMedia('
 const surum = new URL(import.meta.url).search;
 export const simge = (ad, b = 20) => `<svg class="ico" width="${b}" height="${b}" aria-hidden="true"><use href="assets/img/icons.svg${surum}#${ad}"/></svg>`;
 export const sayi = n => Math.floor(n).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
+/** Dar menüde büyük sayı kısalır: 123.456 -> 123 B, 1.234.567 -> 1,2 Mn */
+export const kisaSayi = n => { const en = document.documentElement.lang === 'en', m = n >= 1e6; return n < 1e5 ? sayi(n) : (m ? Math.floor(n / 1e5) / 10 : Math.floor(n / 1e3)).toLocaleString(en ? 'en-GB' : 'tr-TR') + (en ? (m ? 'M' : 'K') : m ? ' Mn' : ' B'); };
 export const sure = s => (Math.round(s * 10) / 10).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
 
 /* Oyundaki eşyaların düz çizimleri (48 x 48) */
@@ -22,7 +24,7 @@ const CIZIM = {
   kitap: '<path d="M4 9Q14 6 24 12Q34 6 44 9V38Q34 35 24 41Q14 35 4 38Z" fill="#7a1f3d"/><path d="M7 11Q15 9 23 14V37Q15 33 7 35ZM41 11Q33 9 25 14V37Q33 33 41 35Z" fill="#fff3dc"/><g fill="#fff" stroke="#e0a014" stroke-width="2"><circle cx="16" cy="20" r="5"/><circle cx="32" cy="20" r="5"/></g><circle cx="17" cy="21" r="2" fill="#15161a"/><circle cx="31" cy="21" r="2" fill="#15161a"/><path d="M10 12l9 4M38 12l-9 4" stroke="#7a1f3d" stroke-width="2.600" stroke-linecap="round"/><path d="M16 29H32L30 33L28 29.500L26 33L24 29.500L22 33L20 29.500L18 33Z" fill="#7a1f3d"/>',
 };
 export const cizim = (ad, sinif = '') => `<svg class="esya ${sinif}" viewBox="0 0 48 48" aria-hidden="true">${CIZIM[ad]}</svg>`;
-export const simit = n => `<span class="simitli">${cizim('simit')}${sayi(n)}</span>`;
+export const simit = (n, yaz = sayi) => `<span class="simitli">${cizim('simit')}${yaz(n)}</span>`;
 
 let bEl = null, bS = 0;
 export function bildir(yazi, ms = 2400) { if (!bEl) { bEl = document.createElement('div'); bEl.className = 'bildirim'; bEl.setAttribute('role', 'status'); if (bEl.showPopover) bEl.popover = 'manual'; document.body.append(bEl); } if (bEl.showPopover) { if (bEl.matches(':popover-open')) bEl.hidePopover(); bEl.showPopover(); } bEl.innerHTML = yazi; void bEl.offsetWidth; bEl.classList.add('var'); clearTimeout(bS); bS = setTimeout(() => { bEl.classList.remove('var'); bS = setTimeout(() => { if (bEl.showPopover && bEl.matches(':popover-open')) bEl.hidePopover(); }, 280); }, ms); }

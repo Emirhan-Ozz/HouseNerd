@@ -1,5 +1,5 @@
 // Rating sıralaması ve profildeki rating bölümü: süre türü başına. Sayfaların kendisi ortak/js'tedir.
-import { T } from './dil.js?v=28';
+import { T } from './dil.js?v=29';
 const modlar = [{ id: 'bullet', ad: ['Bullet', 'Bullet'] }, { id: 'blitz', ad: ['Blitz', 'Blitz'] }, { id: 'hizli', ad: ['Hızlı', 'Rapid'] }, { id: 'klasik', ad: ['Klasik', 'Classical'] }];
 // Profildeki özet, puansız canlı maçları da sayar.
 const profilModlari = [...modlar, { id: 'canli', ad: ['Canlı maç', 'Live game'] }];
@@ -9,7 +9,7 @@ const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan) + (a.sapma 
 const cagri = (s, sayfa, boyut) => ['hn_rating_siralama', { p_tur: s.mod, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 export default async (ic, k) => {
   const [m, satranc, rating] = k.sayfa === 'profil'
-    ? await Promise.all([import('../../../ortak/js/profil.js?v=27'), import('./gecmis.js?v=28'), import('./rating-profil.js?v=28')])
-    : [await import('../../../ortak/js/siralama.js?v=27')];
+    ? await Promise.all([import('../../../ortak/js/profil.js?v=28'), import('./gecmis.js?v=29'), import('./rating-profil.js?v=29')])
+    : [await import('../../../ortak/js/siralama.js?v=28')];
   if (ic.isConnected) return m.default(ic, { ...k, oyun: 'chessnerd', T, modlar: k.sayfa === 'profil' ? profilModlari : modlar, yaz, satranc, ek: rating?.default, cagri, donemsiz: true });
 };

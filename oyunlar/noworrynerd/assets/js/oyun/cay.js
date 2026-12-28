@@ -1,14 +1,15 @@
 // Demli: çay ocağını büyüt. Doldurdukça çay, çay oldukça tezgâh. Sen yokken de demlenir (en çok 4 saat).
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=18';
-import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=18';
-import { esya } from '../esya.js?v=18';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE, sv, gozluk } from '../cizgi.js?v=19';
+import { afis, palmiye, tahta, icinde } from '../sahneler.js?v=19';
+import { esya } from '../esya.js?v=19';
 const L = [ // ad, açıklama, ilk fiyat, saniyede getirdiği (0: tıklamaya eklenir), çizim
   [['Büyük tepsi', 'Bigger tray'], 15, 0, 'cay'], [['Çırak yengeç', 'Crab apprentice'], 60, 1, 'yengec'], [['Semaver', 'Samovar'], 450, 7, 'kazan'], [['Simit tezgâhı', 'Simit stand'], 3e3, 38, 'cadir'], [['Çay bahçesi', 'Tea garden'], 22e3, 210, 'semsiye'], [['Vapur büfesi', 'Ferry kiosk'], 18e4, 1300, 'yelken'], [['Fener kahvesi', 'Lighthouse café'], 15e5, 8600, 'fener'], [['Çay adası', 'Tea island'], 14e6, 62e3, 'hindistan'],
 ];
 export const kisalt = (n, tr) => { if (n < 1e4) return Math.floor(n).toLocaleString(tr ? 'tr-TR' : 'en-GB'); const b = tr ? ['bin', 'mn', 'mr', 'tr', 'kt'] : ['K', 'M', 'B', 'T', 'Qa']; let i = -1; while (n >= 1e3 && i < b.length - 1) { n /= 1e3; i++; } return n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0).replace('.', tr ? ',' : '.') + ' ' + b[i]; };
 export default function (o) {
   const { W, H, T, dik, ust } = o, tr = T(1, 0) === 1, k = o.c.kalici; k.c ??= 0; k.t ??= 0; k.u ??= L.map(() => 0); k.el ??= 0; while (k.u.length < L.length) k.u.push(0);
-  const PX = dik ? 14 : W - Math.min(440, W * .42), PY = dik ? ust + (H - ust) * .5 : ust + 6, PW = W - PX - 14, PH = H - PY - 12, kol = dik ? 2 : 1, sat = Math.ceil(L.length / kol), SW = (PW - 24 - (kol - 1) * 8) / kol, SH = (PH - 24 - (sat - 1) * 6) / sat, sahW = dik ? W : PX - 10, cx = sahW / 2, cy = dik ? ust + (H * .5 - ust * .5) * .62 : ust + (H - ust) * .56, R = dik ? 128 : 138;
+  const kisa = !dik && innerHeight < 480; /* yatay telefon: dükkân iki sütun, satırlar parmağa göre */
+  const PX = dik ? 14 : W - (kisa ? Math.min(600, W * .5) : Math.min(440, W * .42)), PY = dik ? ust + (H - ust) * .5 : ust + 6, PW = W - PX - 14, PH = H - PY - 12, kol = dik || kisa ? 2 : 1, sat = Math.ceil(L.length / kol), SW = (PW - 24 - (kol - 1) * 8) / kol, SH = (PH - 24 - (sat - 1) * 6) / sat, sahW = dik ? W : PX - 10, cx = sahW / 2, cy = dik ? ust + (H * .5 - ust * .5) * .62 : ust + (H - ust) * .56, R = dik ? 128 : 138;
   let vur = 0, ilk = true, altin = null, bekA = 14, carpan = 0, biriken = 0, yaz = 0, kose = 0, buhar = 0, sonKare = 0; const fiyat = i => Math.ceil(L[i][1] * 1.16 ** k.u[i]), sn = () => L.reduce((a, l, i) => a + l[2] * k.u[i], 0), tik = () => Math.max(1, 1 + k.u[0] + Math.floor(sn() * .04)), kac = () => (carpan > 0 ? 3 : 1), f = n => kisalt(n, tr);
   const satir = i => [PX + 12 + (i % kol) * (SW + 8), PY + 12 + Math.floor(i / kol) * (SH + 6)], bilgi = () => o.bilgi([{ i: 'cay', m: f(sn() * kac()) + T('/sn', '/s') }]), gelir = n => { k.c += n; k.t += n; };
   function doldur(x, y) { const n = tik() * kac(); gelir(n); k.el++; vur = 1; o.ses(k.el % 2 ? 'yut' : 'pit', k.el % 9); o.titre(8); o.uc(x + (Math.random() - .5) * 60, y - 40, '+' + f(n), { boy: 30, renk: carpan > 0 ? SARI : '#fff' }); o.sac(x, y, 4, { renk: ['#ff7a3d', '#ffb08a'], v: 200, b: 5 }); }

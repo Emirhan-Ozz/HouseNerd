@@ -26,3 +26,6 @@ html .menu nav a[aria-current], html:not(.kendi) .menu nav a[aria-current] { bac
 @media (max-height: 560px) { html .menu, html body:has(.s-oyunlar, .s-gunluk, .s-defter) .menu, html:not(.kendi) .menu { position: relative; } }
 @media (max-width: 350px) { .menu .menu-ic { padding-inline: 8px; column-gap: 6px; } .menu .marka { font-size: 14px !important; } .menu .ek-arac { gap: 7px; } .menu nav { gap: 1px; } .menu nav a, html .menu nav a[aria-current], .menu:has(.ek-hesap) nav a { padding: 3px 6px 4px 2px; min-width: 44px; font-size: 11.500px; } }
 html.kendi .menu .ek-harf { background: #bd3a1f; }
+/* dar telefon: ad iki satır, simgeler ve sekmeler birer satır */
+@media (max-width: 420px) { .menu .marka { display: grid; font-size: 16px !important; line-height: .95; } .menu .ek-arac { gap: 7px; } .menu nav { gap: 1px; } .menu nav a, .menu:has(.ek-hesap) nav a, html .menu nav a[aria-current], html:not(.kendi) .menu nav a[aria-current] { padding: 3px 9px 4px 4px; font-size: 12.500px; } }
+@media (max-width: 350px) { .menu .marka { font-size: 14px !important; } .menu nav a, .menu:has(.ek-hesap) nav a, html .menu nav a[aria-current], html:not(.kendi) .menu nav a[aria-current] { padding: 3px 6px 4px 2px; font-size: 11.500px; } }

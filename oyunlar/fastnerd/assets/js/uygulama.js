@@ -1,13 +1,13 @@
 // FastNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D yol hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=16'; import { T, dil } from './dil.js?v=16'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=16'; import { ses, sesHazirla } from './ses.js?v=16'; import { oda, odaAc, kaliteKur } from './oda.js?v=16'; import { DUNYA } from './dunyalar.js?v=16'; import { KAMERA } from './sahne.js?v=16';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=27';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=17'; import { T, dil } from './dil.js?v=17'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, kisaSayi, azHareket, bildir, kopyala } from './parca.js?v=17'; import { ses, sesHazirla } from './ses.js?v=17'; import { oda, odaAc, kaliteKur } from './oda.js?v=17'; import { DUNYA } from './dunyalar.js?v=17'; import { KAMERA } from './sahne.js?v=17';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=28';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=16'), sur: () => import('./sayfa-oyun.js?v=16'), yaris: () => import('./sayfa-oyun.js?v=16'), garaj: () => import('./sayfa-garaj.js?v=16'), gunluk: () => import('./sayfa-gunluk.js?v=16'), skorlar: () => import('./sayfa-skorlar.js?v=16'), siralama: () => import('./sayfa-siralama.js?v=16'), profil: () => import('./sayfa-siralama.js?v=16') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=17'), sur: () => import('./sayfa-oyun.js?v=17'), yaris: () => import('./sayfa-oyun.js?v=17'), garaj: () => import('./sayfa-garaj.js?v=17'), gunluk: () => import('./sayfa-gunluk.js?v=17'), skorlar: () => import('./sayfa-skorlar.js?v=17'), siralama: () => import('./sayfa-siralama.js?v=17'), profil: () => import('./sayfa-siralama.js?v=17') };
 /** Arkadaşlar ortak pakettendir; Günün Yolu'nda gidilen metre listelerinde görünür */
 export const eko = arkadaslik({ oyun: 'fastnerd', ad: 'FastNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, pencere, sor, bildir, kopyala, sonuc: () => { const m = D.gun[bugun()]?.m; return m ? { m } : null; }, mesgul: () => kok.classList.contains('surus') });
 /** Arayüzün vurgu rengi ve Nerdy'nin kıyafeti seçili dünyadan gelir */
 export const vurguKur = id => { kok.style.setProperty('--vur', DUNYA[id].vurgu); if (kok.dataset.theme !== id) { kok.dataset.theme = id; document.dispatchEvent(new Event('wn:themechange')); } };
-export const paraYaz = () => { const e = $('#kese'); if (e) e.lastChild.innerHTML = sayi(D.para).replace(/\d/g, '<i>$&</i>'); };
+export const paraYaz = () => { const e = $('#kese'); if (e) e.lastChild.innerHTML = (innerWidth <= 900 ? kisaSayi(D.para) : sayi(D.para)).replace(/\d/g, '<i>$&</i>'); };
 const ANAHTAR = [['ses', 'sound', 'Sesler', 'Sounds'], ['muzik', 'muzik', 'Müzik', 'Music'], ['titre', 'titre', 'Titreşim', 'Vibration'], ['sakin', 'eye', 'Az hareket, seyrek trafik', 'Less motion, lighter traffic']];
 export function ayarlar() {
   const sp = (ad, l, on) => `<div class="sec-l" role="group" aria-labelledby="a-${ad}">${l.map(([v, y]) => `<button type="button" data-${ad}="${v}" aria-pressed="${String(v) === String(on)}">${y}</button>`).join('')}</div>`;
