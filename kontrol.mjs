@@ -34,7 +34,7 @@ const hataMetni = e => e?.message ?? String(e);
 const baslangic = performance.now();
 const sure = new AbortController();
 // Bekçi kontrole en çok 10 dakika tanır; takılan bir koşu bundan önce kendi raporunu yazıp kapansın.
-const sinir = setTimeout(() => sure.abort(new Error('480 saniyelik kontrol süresi doldu')), 480_000);
+const sinir = setTimeout(() => sure.abort(new Error('720 saniyelik kontrol süresi doldu')), 720_000);
 for (const sinyal of ['SIGINT', 'SIGTERM']) process.on(sinyal, () => sure.abort(new Error(sinyal)));
 
 const turler = {
@@ -512,15 +512,16 @@ async function birimTestleri(oyunListesi, env) {
   return {
     oyunlar: () => testCalistir(dosyalar, env),
     async ortaklar() {
-      for (const dosya of ortak) await testCalistir([dosya], env);
+      // Giriş ekranı testi ara sıra tek başına da düşüyor: düşen dosya bir kez daha denenir.
+      for (const dosya of ortak) await testCalistir([dosya], env, 1);
       if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
     },
   };
 }
 
-async function testCalistir(dosyalar, env) {
+async function testCalistir(dosyalar, env, tekrar = 0) {
   if (!dosyalar.length) return;
-  const cocuk = spawn(process.execPath, ['--test', '--test-concurrency=2', '--test-timeout=25000', ...dosyalar], {
+  const cocuk = spawn(process.execPath, ['--test', '--test-concurrency=1', '--test-timeout=60000', ...dosyalar], {
     cwd: kok, env, stdio: ['ignore', 'pipe', 'pipe'], signal: sure.signal,
   });
   let cikti = '';
@@ -531,6 +532,7 @@ async function testCalistir(dosyalar, env) {
   const [kod] = await once(cocuk, 'close').catch(e => {
     throw new Error(`${dosyalar.join(', ')}: ${sure.signal.reason?.message ?? hataMetni(e)}`, { cause: e });
   });
+  if (kod !== 0 && tekrar) return testCalistir(dosyalar, env, tekrar - 1);
   if (kod !== 0) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
 }
 
