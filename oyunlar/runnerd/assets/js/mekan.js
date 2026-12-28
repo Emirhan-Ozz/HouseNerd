@@ -1,6 +1,6 @@
 // Temalar ve mekânlar: ışığı, yolu, binaları, kaldırım eşyaları. Koşarken SEMT_BOY metrede bir kapıdan geçilip mekân değişir.
 // Tema yalnız görüntü ve müziktir; parkur aynı kalır. Mekân alanları: bina [ad, en, ağırlık], esya [ad, ağırlık], uzak [ad, ağırlık, yakın x, uzak x, büyüklük payı]
-import { renk as R } from './cizer.js?v=19'; import { V } from './gl.js?v=19'; import { SEMT_BOY } from './parkur.js?v=19'; export { SEMT_BOY };
+import { renk as R } from './cizer.js?v=20'; import { V } from './gl.js?v=20'; import { SEMT_BOY } from './parkur.js?v=20'; export { SEMT_BOY };
 const y = (...a) => V.bir(a), PEMBE = [1, .16, .56], CAM = [.10, .82, 1];
 const isikYap = (gun, gunR, gok, yer, sis, ust, gece, ek = {}) => ({ gun: y(...gun), gunR, gok, yer, sis: R(sis), ust: R(ust), gece, kar: 0, gokE: [0, 0, 0], lamba: [1, .66, .3], neonA: [1, .25, .62], neonB: [.18, .85, 1], ufukR: [1, .75, .35], ...ek });
 const PASTEL = ['#f7b7a3', '#ffd98a', '#a9dcc3', '#a8d4f0', '#f3a9b8', '#fff0cf', '#c9b8ec', '#f5c58c'], TAS = ['#e9d9bd', '#d9c3a0', '#efc9ae', '#cfd6cf', '#e6b9a0', '#d8cbe0'], YALI = ['#fbf6ea', '#c9473f', '#f2d9a0', '#8fc7c9', '#f0b9a8', '#fbf6ea'], GECE = ['#7d6bb0', '#a8648f', '#5f77b5', '#b5786a', '#6a8fa8', '#8f6fa8'];

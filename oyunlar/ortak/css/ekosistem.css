@@ -253,3 +253,6 @@ html.yalniz-tema :is(.ek-raf, .ek-yol) { visibility: hidden; }
 .ek-gor > span { flex: 1; } .ek-gor .ek-d span { flex: none; font-weight: 700; }
 /* Uzun üye adı soru penceresinden taşmasın */
 dialog[open] p { overflow-wrap: anywhere; }
+
+/* Buzlu cam her karede arkasını yeniden bulanıklaştırır; telefonu en çok ısıtan işlerden biridir. Dokunmatik ekranda düz zemin kalır */
+@media (pointer: coarse) { *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

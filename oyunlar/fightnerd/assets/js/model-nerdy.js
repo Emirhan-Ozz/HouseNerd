@@ -1,5 +1,5 @@
 // Kahraman: kâğıt beyazı Nerdy; mürekkep maskesi, kırmızı pelerini, sarı eldivenleri var. Silahları kalem kutusundan.
-import * as U from 'three'; import { yont } from './yontu.js?v=18'; import { cizgiMalzeme, murekkep, ciz } from './malzeme.js?v=18';
+import * as U from 'three'; import { yont } from './yontu.js?v=19'; import { cizgiMalzeme, murekkep, ciz } from './malzeme.js?v=19';
 const K = '#14121f', PI = Math.PI, G = '#fff1d6';
 const govde = q => { q.k(0, 1.02, 0, 1.06, 1.02, .84, G, { r: .27, c2: '#fffaf0' }).k(0, 1.18, .1, 1.1, .4, .72, K, { r: .18 }).iki(s => q.o(s * .24, 1.2, .46, .21, .21, .09, '#ffffff', { e: .35, n: 18 }).h(s * .24, 1.2, .48, .22, .045, K, { n: 22 }).o(s * .215, 1.18, .54, .105, .115, .05, '#e8262e', { n: 12 }).o(s * .21, 1.18, .575, .055, .065, .03, K, { n: 10 }).o(s * .25, 1.24, .6, .03, .03, .015, '#ffffff', { e: 1, n: 8 }).k(s * .27, 1.46, .44, .34, .07, .08, K, { rz: -s * .22 }).o(s * .43, .92, .4, .08, .05, .03, '#ff8f8f'));
   q.o(0, .86, .4, .18, .11, .05, '#7a1f35').k(0, .92, .43, .14, .07, .04, '#ffffff', { r: .01 }).iki(s => q.u([0, 0, s * .2, .12, s * .2, -.12], .08, 0, .66, .43, '#ffc21f')).o(0, .66, .46, .06, .06, .05, '#e09a12').iki(s => q.u([0, 0, s * .34, .16, s * .28, -.14], .05, 0, 1.24, -.46, K)); };

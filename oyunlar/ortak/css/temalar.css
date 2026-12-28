@@ -174,8 +174,8 @@ html:not(.kendi) body { position: relative; isolation: isolate; background: line
     -webkit-mask: var(--klasik-desen, linear-gradient(transparent, transparent)) center top / 480px 396px repeat;
     mask: var(--klasik-desen, linear-gradient(transparent, transparent)) center top / 480px 396px repeat;
 }
-/* Oyunlardaki "Az hareket" ayarı manzarayı da durdurur */
-.sakin body::before, .sakin body::after, .sakin .theme-fx::before, .sakin .theme-fx::after, .sakin .theme-fx i, .sakin .theme-fx i::before { animation: none !important; }
+/* Oyunlardaki "Az hareket" ayarı manzarayı da durdurur; 8BallNerd'in yavaş cihazda seçtiği hafif görünüm de (html.hafif) */
+:is(.sakin, .hafif) :is(body, .theme-fx, .theme-fx i)::before, :is(.sakin, .hafif) :is(body, .theme-fx)::after, :is(.sakin, .hafif) .theme-fx i { animation: none !important; }
 
 /* ---------- Nerdy ---------- */
 

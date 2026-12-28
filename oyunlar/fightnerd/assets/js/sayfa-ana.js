@@ -1,5 +1,5 @@
 // Kapak: çizgi romanın ön yüzü. Arkada bilgisayar gerçek bir sayfayı oynar.
-import { D, alinir, bugun, fiyat } from './kayit.js?v=18'; import { T } from './dil.js?v=18'; import { $, simge, sayi, sor, azHareket } from './parca.js?v=18'; import { oda, odaAc } from './oda.js?v=18'; import { muzik } from './ses.js?v=18'; import { resim } from './resim.js?v=18'; import { SILAH } from './silahlar.js?v=18'; import { DUSMAN, KUTUK, TEMALAR } from './dusmanlar.js?v=18'; import { dunyaNo } from './dalgalar.js?v=18';
+import { D, alinir, bugun, fiyat } from './kayit.js?v=19'; import { T } from './dil.js?v=19'; import { $, simge, sayi, azHareket } from './parca.js?v=19'; import { oda, odaAc } from './oda.js?v=19'; import { muzik } from './ses.js?v=19'; import { resim } from './resim.js?v=19'; import { SILAH } from './silahlar.js?v=19'; import { DUSMAN, KUTUK, TEMALAR } from './dusmanlar.js?v=19'; import { dunyaNo } from './dalgalar.js?v=19';
 const AY = { tr: ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'], en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'] };
 export const tarih = (g = bugun()) => { const [, a, d] = g.split('-').map(Number); return `${d} ${T(AY.tr, AY.en)[a - 1]}`; };
 /** Çentikli çizgi roman patlaması */
@@ -11,14 +11,13 @@ export default async function (k, { gecerli }) {
     <aside class="kunye"><b>${T('SAYI', 'ISSUE')} ${D.ist.kosu + 1}</b><span>${tarih()}</span><span>${T('0 TL', 'FREE')}</span></aside>
     <p class="kapak-soz">${en ? T(`${M.ad[0]} geri dönüyor!`, `${M.ad[1]} returns!`) : ''}</p>
     ${en ? `<a class="rekor" href="#/skorlar">${patlak(`${T('Rekor', 'Best')}<b>${en}</b>${T('sayfa', 'pages')}`, 'sari')}</a>` : ''}
-    <div class="kapak-alt"><div class="kapak-dug">${Y ? `<a class="dug dev ana" href="#/oyna/devam">${T(`${Y.dalga}. sayfadan devam et`, `Continue from page ${Y.dalga}`)}</a><a class="dug" id="yeniK" href="#/oyna">${T('Yeni koşu', 'New run')}</a>` : `<a class="dug dev ana" href="#/oyna">${T('Dövüşe başla', 'Start the fight')}</a>`}</div>
+    <div class="kapak-alt"><div class="kapak-dug">${Y ? `<a class="dug dev ana" href="#/oyna/devam">${T(`${Y.dalga}. sayfadan devam et`, `Continue from page ${Y.dalga}`)}</a><a class="dug" href="#/oyna">${T('Yeni koşu', 'New run')}</a>` : `<a class="dug dev ana" href="#/oyna">${T('Dövüşe başla', 'Start the fight')}</a>`}</div>
       <div class="kapak-kart"><a class="kk" href="#/kalemlik">${resim('s:' + D.silah, '', 160)}<span><small>${T('Elindeki', 'In hand')}</small><b>${T(...SILAH[D.silah].ad)}</b></span></a>
         <a class="kk mur" href="#/masa">${simge('murekkep')}<span><small>${T('Çalışma masası', 'Your desk')}</small><b>${al ? T(`${al} geliştirme alabilirsin`, `${al} upgrades ready`) : T(`${sayi(D.murekkep)} mürekkep`, `${sayi(D.murekkep)} ink`)}</b></span></a>
         <a class="kk gun" href="#/gunluk">${barkod('fn' + bugun())}<span><small>${T('Günün sayısı', 'Daily issue')}</small><b>${son ? T(`Bugün ${son.n}. sayfa`, `Page ${son.n} today`) : T('Henüz oynamadın', 'Not played yet')}</b></span></a></div>
       </div></section>`;
-  $('#yeniK')?.addEventListener('click', async e => { e.preventDefault(); if (await sor(T('Yeni koşu', 'New run'), T(`${Y.dalga}. sayfadaki koşun burada biter. Topladığın mürekkep senin olur.`, `Your run on page ${Y.dalga} ends here. You keep the ink you earned.`), T('Yenisine başla', 'Start fresh'))) location.hash = '#/oyna'; });
   const caldir = () => muzik(TEMALAR[dn], .42, { guc: .8 }); document.addEventListener('fn:muzik', caldir); caldir();
-  const [s, { Oyun, DT }, { Bot }] = await Promise.all([odaAc(), import('./motor.js?v=18'), import('./bot.js?v=18')]); if (!gecerli()) return () => { document.removeEventListener('fn:muzik', caldir); };
+  const [s, { Oyun, DT }, { Bot }] = await Promise.all([odaAc(), import('./motor.js?v=19'), import('./bot.js?v=19')]); if (!gecerli()) return () => { document.removeEventListener('fn:muzik', caldir); };
   let o, b, bi = 0, t = 0; const kur = () => { o = new Oyun({ tohum: Math.floor(Math.random() * 1e6), silah: D.silah, masa: { can: 6, hasar: 4 } }); o.dalga = dn * 5 + Math.floor(Math.random() * 3); o.lutufEkle(['w_vur', 'c_vur', 's_vur', 'b_vur', 'k_vur'][Math.floor(Math.random() * 5)], 1); o.gec(); b = new Bot(o, { us: .85, tohum: 3 }); s.nerdy.silahTak(D.silah); s.kaydir(); isle(); };
   const isle = () => { for (const q of o.olaylar.splice(0)) s.olay(q, o); }; kur(); const dar = () => innerWidth < 760;
   // Kahraman kapağın boş yarısında dursun
