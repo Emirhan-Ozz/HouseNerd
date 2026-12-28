@@ -2,12 +2,9 @@
 
 ## Şu anki durum
 
-**BULUTTAN DEVİR: mobil düzeltmeler (28.12.2026, `devir/bulut` dalı, YAYINDA DEĞİL)** İşi bilgisayardaki oturum sürdürecek. `main`e ve canlıya bir şey gönderilmedi, veritabanı değişmedi. WordNerd'ün yarısı kendi deposunda, aynı adlı dalda.
-  - **Biten:** üst çubuktaki TR/EN taşması (320-430 pikselde ölçüldü; sebebi yönetim düğmesinin çubuğu daraltmasıydı). Denetimdeki 69 sorun için portal, ortak dosyalar ve dokuz oyunda düzeltme yazıldı. Sürümler: web 27, ortak 28, 8BallNerd 20, BlockNerd 18, CandyNerd 22, ChessNerd 29, FastNerd 17, FightNerd 18, NoWorryNerd 19, RunNerd 19, TennisNerd 18.
-  - **Yarım:** düzeltme ajanı son raporunu yazmadan durduruldu. Hangi sorunun gerçekten düzeldiği, geçersiz çıktığı ya da bırakıldığı tek tek yazılmadı; aşağıdaki "Durum" yalnız dosyanın değişip değişmediğini söyler. Son hâlde 1440 ve tablet görünümü de karşılaştırılmadı.
-  - **Testler:** dokuz oyunun hepsinde `node kontrol.mjs <oyun>` 0 sorun. profil 5/5, siralama 4/4, yonetim 2/2, bulut 17/17, puanli 4/4, sonuc 8/8. `hesap-ekran` ilk turda 20/22; o tur kaydında düşenlerin adı yok. İkinci tur süre sınırında kesildi, 16 testin 15'i geçti, "başka sekmede giriş taslağı silmez" düştü; o test tek başına geçti. Dosya yalnız başına baştan sona çalıştırılmalı.
-  - **Kalan:** (1) aşağıdaki listeyi 320, 360, 390, 430 ve 740x360'ta tek tek ölç; (2) masaüstü ve tableti yayındaki sürümle karşılaştır; (3) gerçek telefonda bak; (4) `node kontrol.mjs` tam tur; (5) `main`e alma. RunNerd hata turuna ve `docs/gorevler.md` işlerine başlanmadı.
-  - Bütün mobil sorunların listesi bu dosyanın sonunda.
+**Mobil düzeltmeler YAYINDA (28.12.2026)** Buluttan devralındı. Bilgisayarda: tam kontrolde düşen üç test tek başına geçti (sonuc 8/8, hesap-ekran 22/22, motor kopyası yalnız satır sonu farkıydı); 46 sayfa 320, 360, 430 ve 740x360ta yana taşma ve hata vermiyor; 1440 görünümü yayındakiyle aynı. WordNerd yarısı da yayında.
+  - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
+  - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).
 
 **BEKLEMEDE: Deniz planı Max'e geçirince devam edilecek (27.12.2026 akşamı)** Deniz haftalık limiti saklamak istedi; bekçi ve Claude durduruldu. Deniz "devam" demeden bekçi başlatılmaz.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
