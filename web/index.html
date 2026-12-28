@@ -20,15 +20,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400..900&display=swap">
-    <link rel="stylesheet" href="assets/css/apartman.css?v=24">
+    <link rel="stylesheet" href="assets/css/apartman.css?v=25">
+    <link rel="stylesheet" href="assets/css/guzel.css?v=25">
     <link rel="stylesheet" href="../oyunlar/ortak/css/arkadas.css?v=27">
     <link rel="stylesheet" href="../oyunlar/ortak/css/ekosistem.css?v=27">
     <link rel="stylesheet" href="../oyunlar/ortak/css/pencere.css?v=27">
     <script>window.WN = {}; // ortak/js/nerdy.js buraya yazar</script>
     <script defer src="../oyunlar/ortak/js/nerdy.js?v=27"></script>
-    <script defer src="assets/js/oyunlar.js?v=24"></script>
-    <script defer src="assets/js/apartman.js?v=24"></script>
-    <script type="module" src="assets/js/arkadas.js?v=24"></script>
+    <script defer src="assets/js/oyunlar.js?v=25"></script>
+    <script defer src="assets/js/apartman.js?v=25"></script>
+    <script defer src="assets/js/guzel.js?v=25"></script>
+    <script type="module" src="assets/js/arkadas.js?v=25"></script>
+    <script type="module" src="assets/js/yonetim.js?v=25"></script>
 </head>
 <body>
 <a class="atla" href="#daireler" data-en="Skip to the games">Dairelere geç</a>
@@ -39,6 +42,7 @@
     <div class="kapi">
         <button type="button" class="arkadaslar ek-ark-d" id="arkadaslar" hidden><svg class="posta" viewBox="0 0 44 40" aria-hidden="true"><path class="bayrak" d="M36 20V7h7v6h-4.500v7z" fill="#ffcf3a" stroke="#3a1420" stroke-width="1.800" stroke-linejoin="round"/><path d="M2 36V17A11 11 0 0 1 13 6h16a11 11 0 0 1 11 11v19z" fill="#d8323f" stroke="#3a1420" stroke-width="2.200" stroke-linejoin="round"/><path d="M2 36V17a11 11 0 0 1 22 0v19z" fill="#f0525a" stroke="#3a1420" stroke-width="2.200" stroke-linejoin="round"/><g fill="#fff" stroke="#3a1420" stroke-width="1.700"><circle cx="8.700" cy="18" r="4"/><circle cx="17.500" cy="18" r="4"/></g><circle cx="9.300" cy="18.300" r="1.600" fill="#3a1420"/><circle cx="16.900" cy="18.300" r="1.600" fill="#3a1420"/><path d="M7 27.500h12" stroke="#3a1420" stroke-width="3" stroke-linecap="round"/></svg><span>Arkadaşlar</span><span class="ek-rozet" hidden></span></button>
         <button type="button" class="hesap ek-hesap" id="hesap" aria-haspopup="dialog" hidden></button>
+        <button type="button" class="yonetim" id="yonetim" aria-haspopup="dialog" aria-label="Yönetim paneli" data-en-ad="Admin panel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></button>
         <div class="dil" id="dil" role="group" aria-label="Dil / Language"><button type="button" lang="tr" aria-label="Türkçe">TR</button><button type="button" lang="en" aria-label="English">EN</button></div>
     </div>
     <div class="bulut b1" aria-hidden="true"></div>
@@ -81,6 +85,7 @@
 </main>
 
 <footer>
+    <p class="imza" aria-hidden="true"><b>Nerd</b>House</p>
     <p>Emirhan Öz &amp; Deniz Acar</p>
 </footer>
 <noscript><p class="nojs">JavaScript gerekiyor / JavaScript is required. <a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a></p></noscript>
