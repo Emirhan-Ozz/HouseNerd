@@ -42,12 +42,12 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
     await s.olana(`document.getElementById('yonetim').checkVisibility()`);
     await s.al(`document.querySelector('dialog[open]')?.close()`);
     await s.bas('#yonetim');
-    await s.olana(`document.querySelector('.yn-kart b')?.textContent === '3'`);
+    await s.olana(`document.querySelector('.yn-uye-sayi')?.textContent === '3'`);
     await s.bas('[data-sekme="uyeler"]');
-    await s.olana(`document.querySelectorAll('.yn-tablo tbody tr').length === 3`);
+    await s.olana(`document.querySelectorAll('.yn-uyeler > li').length === 3`);
     assert.equal(await s.al(`!!document.querySelector('[data-sil="mudur"]')`), false, 'yönetici silinemez');
     await s.al(`{ const i = document.querySelector('.yn-ara input'); i.value = 'ali'; i.dispatchEvent(new Event('input', { bubbles: true })); }`);
-    await s.olana(`document.querySelectorAll('.yn-tablo tbody tr').length === 1`);
+    await s.olana(`document.querySelectorAll('.yn-uyeler > li').length === 1`);
     await s.bas('[data-sil="ali"]');
     await s.olana(`!!document.querySelector('dialog:not(.yn) [data-kapat="evet"]')`);
     assert.equal(uyeler().length, 3, 'onaydan önce silinmez');

@@ -49,24 +49,51 @@ async function cagir(ad, args) {
   } catch { return { hata: GENEL }; }
 }
 
+/* ---------- çizimler ---------- */
+
+const RENK = ['#63bf5e', '#8b5cf6', '#f0525a', '#3b8df0', '#f59a23', '#ec5fa5', '#1fae9b', '#d9a400'];
+const renk = ad => RENK[[...ad].reduce((t, c) => (t * 31 + c.codePointAt(0)) >>> 0, 7) % RENK.length];
+/** Üyenin Nerd yüzü: rengi adından gelir, yönetici çatı şapkası takar */
+const yuz = (ad, { capa = false, r = renk(ad) } = {}) => `<svg class="yn-yuz" viewBox="2 2 44 44" aria-hidden="true"><rect x="7" y="${capa ? 14 : 8}" width="34" height="${capa ? 31 : 36}" rx="11" fill="${r}"/><rect x="11" y="${capa ? 17 : 11}" width="13" height="4" rx="2" fill="#fff" opacity=".4"/>
+  <g fill="#fff" stroke="#22161f" stroke-width="2.600"><circle cx="17" cy="27" r="6.500"/><circle cx="31" cy="27" r="6.500"/></g><path d="M23.500 26h1" stroke="#22161f" stroke-width="2.600" stroke-linecap="round"/><circle cx="18" cy="27.500" r="2.600" fill="#22161f"/><circle cx="30" cy="27.500" r="2.600" fill="#22161f"/><path d="M19 37q5 5 10 0z" fill="#7a1626"/>
+  ${capa ? '<path d="M13 3h22l9 13H4z" fill="#d8323f"/><path d="M3 15h42v4H3z" fill="#fff1dc"/><path d="M20 15V9l4-3 4 3v6z" fill="#ffcf3d"/>' : ''}</svg>`;
+const COP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10.500 11v5.500M13.500 11v5.500"/></svg>';
+const INDIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>';
+const BUYUTEC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg>';
+const KASA = '<svg class="yn-kasa" viewBox="0 0 120 112" aria-hidden="true"><path d="M20 98h18v10H20zM82 98h18v10H82z" fill="#1b1830"/><rect x="6" y="6" width="108" height="96" rx="14" fill="#3d3a7c"/><rect x="15" y="15" width="90" height="78" rx="8" fill="#524fa0"/><path d="M15 23a8 8 0 0 1 8-8h74a8 8 0 0 1 8 8v3H15z" fill="#6b68bd"/><circle cx="54" cy="54" r="23" fill="#2c2a66"/><g class="yn-cark"><circle cx="54" cy="54" r="17" fill="#ffcf3d"/><path d="M54 33v42M33 54h42" stroke="#a87322" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="54" r="7" fill="#fff1dc"/></g><path d="M91 41v26" stroke="#ffcf3d" stroke-width="7" stroke-linecap="round"/></svg>';
+
+const rtf = new Intl.RelativeTimeFormat(en ? 'en' : 'tr', { numeric: 'auto' });
+const once = t => {
+  const s = (new Date(t) - Date.now()) / 1000, a = Math.abs(s);
+  if (isNaN(s)) return '';
+  if (a < 60) return T('az önce', 'just now');
+  for (const [ad, b] of [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (a >= b) return rtf.format(Math.round(s / b), ad);
+  return '';
+};
+
 /* ---------- pencere ---------- */
 
+// Kat numarası, ad: solda asansör panosunun düğmeleri
 const SEKMELER = [['ozet', T('Özet', 'Overview')], ['uyeler', T('Üyeler', 'Members')], ['yedekler', T('Yedekler', 'Backups')]];
+const SIRALAR = [['yeni', T('En yeni', 'Newest')], ['oyun', T('Çok oynayan', 'Most played')], ['ad', T('A’dan Z’ye', 'A to Z')]];
 let acik = null;
 
 function ac() {
   if (acik) return;
   const p = pencere(`
-    <header class="yn-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
-      <div><h2>${T('Yönetim', 'Admin')}</h2><small>NerdHouse</small></div></header>
-    <div class="yn-sek" role="tablist" aria-label="${T('Bölümler', 'Sections')}">${SEKMELER.map(([k, ad], i) => `<button type="button" role="tab" id="yn-s-${k}" data-sekme="${k}" aria-selected="${!i}" aria-controls="yn-govde" tabindex="${i ? -1 : 0}">${ad}</button>`).join('')}</div>
-    <div class="yn-govde" id="yn-govde" role="tabpanel" tabindex="0" aria-live="polite"></div>`, { sinif: 'yn', ad: T('Yönetim paneli', 'Admin panel') });
-  const d = p.d, govde = d.querySelector('.yn-govde');
-  const durum = { sekme: 'ozet', uyeler: null, yedekler: null, ara: '' };
+    <aside class="yn-pano">
+      <h2>${T('Yönetim', 'Admin')}</h2>
+      <p class="yn-ekran" aria-hidden="true"></p>
+      <div class="yn-sek" role="tablist" aria-label="${T('Bölümler', 'Sections')}">${SEKMELER.map(([k, ad], i) => `<button type="button" role="tab" id="yn-s-${k}" data-sekme="${k}" aria-selected="${!i}" aria-controls="yn-govde" tabindex="${i ? -1 : 0}"><i aria-hidden="true">${SEKMELER.length - i}</i><span>${ad}</span></button>`).join('')}</div>
+      <div class="yn-bekci">${yuz('', { capa: true, r: '#63bf5e' })}</div>
+    </aside>
+    <div class="yn-govde" id="yn-govde" role="tabpanel" tabindex="0"></div>`, { sinif: 'yn', ad: T('Yönetim paneli', 'Admin panel') });
+  const d = p.d, govde = d.querySelector('.yn-govde'), ekran = d.querySelector('.yn-ekran');
+  const durum = { sekme: 'ozet', uyeler: null, yedekler: null, ara: '', sira: 'yeni' };
   acik = p; p.soz.then(() => { acik = null; });
 
-  const bekle = () => { govde.innerHTML = `<p class="yn-bos">${T('Yükleniyor…', 'Loading…')}</p>`; };
-  const hata = (yazi) => { govde.innerHTML = `<p class="yn-hata" role="alert">${esc(yazi)}</p><p style="margin-top:12px;text-align:center"><button type="button" class="ek-dug" data-yenile>${T('Yeniden dene', 'Try again')}</button></p>`; };
+  const bekle = () => { govde.innerHTML = `<p class="yn-bekle" role="status"><i></i><i></i><i></i><span>${T('Yükleniyor', 'Loading')}</span></p>`; };
+  const hata = yazi => { govde.innerHTML = `<div class="yn-hata" role="alert"><p>${esc(yazi)}</p><button type="button" class="yn-dug" data-yenile>${T('Yeniden dene', 'Try again')}</button></div>`; };
 
   async function uyeler(yeniden) {
     if (durum.uyeler && !yeniden) return true;
@@ -83,42 +110,56 @@ function ac() {
     return true;
   }
 
+  const demo = x => x.fixed && x.role !== 'admin';
+  const rozet = x => (x.role === 'admin' ? `<em>${T('Yönetici', 'Admin')}</em>` : demo(x) ? '<em class="demo">Demo</em>' : '');
+  const yeniler = () => durum.uyeler.slice().sort((a, b) => new Date(b.at) - new Date(a.at));
+  const oynayanlar = () => durum.uyeler.slice().sort((a, b) => (b.played || 0) - (a.played || 0));
+
   function ozetCiz() {
-    const u = durum.uyeler, y = durum.yedekler, gun = 86400000, bugun = new Date().setHours(0, 0, 0, 0);
-    const son14 = Array.from({ length: 14 }, (_, i) => { const b = bugun - (13 - i) * gun; return u.filter(x => { const t = +new Date(x.at); return t >= b && t < b + gun; }).length; });
-    const tepe = Math.max(1, ...son14);
-    const kart = (n, ad) => `<div class="yn-kart"><b>${n}</b><span>${ad}</span></div>`;
-    govde.innerHTML = `<div class="yn-kartlar">
-      ${kart(sayi(u.length), T('üye', 'members'))}
-      ${kart(sayi(u.filter(x => +new Date(x.at) >= bugun - 6 * gun).length), T('son 7 günde katılan', 'joined in the last 7 days'))}
-      ${kart(sayi(u.filter(x => x.role === 'admin').length), T('yönetici', 'admins'))}
-      ${kart(sayi(u.reduce((t, x) => t + (x.played || 0), 0)), T('WordNerd oyunu', 'WordNerd games'))}
-      ${kart(sayi(u.filter(x => (x.played || 0) > 0).length), T('WordNerd oynayan üye', 'members who played WordNerd'))}
+    const u = durum.uyeler, y = durum.yedekler, G = 14;
+    const gunler = Array.from({ length: G }, (_, i) => { const b = new Date(); b.setHours(0, 0, 0, 0); b.setDate(b.getDate() - (G - 1 - i)); const s = new Date(b); s.setDate(s.getDate() + 1); return { b, n: u.filter(x => { const t = new Date(x.at); return t >= b && t < s; }).length }; });
+    const tepe = Math.max(...gunler.map(g => g.n)), birim = Math.max(1, Math.ceil(tepe / 10)), kat = Math.max(5, Math.ceil(tepe / birim));
+    const hafta = gunler.slice(-7).reduce((t, g) => t + g.n, 0), oyun = u.reduce((t, x) => t + (x.played || 0), 0);
+    const enler = oynayanlar().filter(x => x.played > 0).slice(0, 4), enCok = enler[0]?.played || 1;
+    govde.innerHTML = `<section class="yn-gece">
+        <div class="yn-buyuk"><b class="yn-uye-sayi">${sayi(u.length)}</b><span>${T('üye', 'members')}</span></div>
+        <ul class="yn-yan"><li><b>${sayi(hafta)}</b>${T('son 7 günde katıldı', 'joined in the last 7 days')}</li><li><b>${sayi(u.filter(x => x.played > 0).length)}</b>${T('WordNerd oynadı', 'played WordNerd')}</li><li><b>${sayi(oyun)}</b>${T('WordNerd oyunu', 'WordNerd games')}</li></ul>
+        <figure class="yn-apartman"><figcaption>${T('Son 14 gün: yanan her pencere', 'Last 14 days: each lit window is')} ${birim > 1 ? T(`${birim} yeni üye`, `${birim} new members`) : T('yeni bir üye', 'one new member')}</figcaption>
+          <div class="yn-cephe" role="img" aria-label="${esc(gunler.map(g => `${tarih(g.b)}: ${g.n}`).join(', '))}">${gunler.map((g, i) => `<div class="yn-gun${i === G - 1 ? ' bugun' : ''}" title="${esc(`${tarih(g.b)}: ${g.n}`)}"><small>${g.n || ''}</small>${Array.from({ length: kat }, (_, k) => `<i${kat - k <= Math.ceil(g.n / birim) ? ` class="yanik" style="--g:${i * 45 + (kat - k) * 60}ms"` : ''}></i>`).join('')}<span>${i === G - 1 ? T('Bugün', 'Today') : g.b.getDate()}</span></div>`).join('')}</div></figure>
+      </section>
+      <div class="yn-iki">
+        <section><h3>${T('Son katılanlar', 'Newest members')}</h3><ul class="yn-kisa">${yeniler().slice(0, 4).map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${esc(x.username)}</strong><span>${once(x.at)}</span></li>`).join('')}</ul></section>
+        <section><h3>${T('WordNerd’de en çok oynayanlar', 'Most WordNerd games')}</h3>${enler.length ? `<ul class="yn-kisa">${enler.map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${esc(x.username)}</strong><span class="yn-cubuk" style="--p:${Math.max(4, x.played / enCok * 100)}%;--r:${renk(x.username)}"></span><b>${sayi(x.played)}</b></li>`).join('')}</ul>` : `<p class="yn-bos">${T('Henüz oynayan yok.', 'Nobody has played yet.')}</p>`}</section>
       </div>
-      <h3>${T('Son 14 günde yeni üyeler', 'New members, last 14 days')}</h3>
-      <div class="yn-cubuklar" role="img" aria-label="${esc(son14.map((n, i) => `${tarih(bugun - (13 - i) * gun)}: ${n}`).join(', '))}">${son14.map(n => `<i style="height:${Math.round(n / tepe * 100)}%" title="${n}"></i>`).join('')}</div>
-      <div class="yn-eksen"><span>${tarih(bugun - 13 * gun)}</span><span>${T('en çok', 'peak')}: ${Math.max(...son14)}</span><span>${T('bugün', 'today')}</span></div>
-      <h3>${T('Son yedek', 'Latest backup')}</h3>
-      <p>${y.length ? `${saat(y[0].at)} · ${boyut(y[0].size)}` : T('Henüz yedek yok.', 'No backups yet.')}</p>`;
+      <button type="button" class="yn-serit" data-git="yedekler">${KASA}<span><strong>${y.length ? T(`Son yedek ${once(y[0].at)} alındı`, `Last backup was ${once(y[0].at)}`) : T('Henüz yedek yok', 'No backups yet')}</strong>${y.length ? `${saat(y[0].at)}, ${boyut(y[0].size)}` : T('İlk yedeği almak için aç', 'Open to make the first one')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   }
 
   function uyeCiz() {
-    const q = durum.ara.trim().toLocaleLowerCase('tr'), liste = durum.uyeler.filter(x => !q || x.username.toLocaleLowerCase('tr').includes(q)).slice().reverse();
-    const eski = govde.querySelector('.yn-ara input');
-    const satirlar = liste.map(x => `<tr><td>${esc(x.username)}${x.role === 'admin' ? `<span class="yn-rozet">${T('Yönetici', 'Admin')}</span>` : ''}${x.fixed && x.role !== 'admin' ? '<span class="yn-rozet demo">Demo</span>' : ''}</td>
-      <td class="gizle">${tarih(x.at)}</td><td class="sayi">${sayi(x.played)}</td>
-      <td class="is">${x.fixed ? '' : `<button type="button" class="yn-sil" data-sil="${esc(x.username)}">${T('Sil', 'Delete')}</button>`}</td></tr>`).join('');
-    const tablo = liste.length ? `<table class="yn-tablo"><thead><tr><th scope="col">${T('Üye', 'Member')}</th><th scope="col" class="gizle">${T('Katıldı', 'Joined')}</th><th scope="col" class="sayi">${T('WordNerd oyunu', 'WordNerd games')}</th><th scope="col" class="is" aria-label="${T('İşlem', 'Action')}"></th></tr></thead><tbody>${satirlar}</tbody></table>` : `<p class="yn-bos">${T('Bu adla üye yok.', 'No member with that name.')}</p>`;
-    if (eski) { govde.querySelector('.yn-liste').innerHTML = tablo; govde.querySelector('.yn-ara span').textContent = T(`${liste.length} üye`, `${liste.length} members`); return; }
-    govde.innerHTML = `<div class="yn-ara"><input type="search" aria-label="${T('Üye ara', 'Search members')}" placeholder="${T('Üye ara', 'Search members')}" value="${esc(durum.ara)}" autocomplete="off"><span>${T(`${liste.length} üye`, `${liste.length} members`)}</span></div><div class="yn-liste">${tablo}</div>
-      <p class="yn-not">${T('Silinen üyenin hesabı, sonuçları ve arkadaşlıkları kalıcı olarak gider. Yönetici ve demo hesapları silinemez.', 'Deleting a member permanently removes the account, results and friendships. Admin and demo accounts cannot be deleted.')}</p>`;
+    const q = durum.ara.trim().toLocaleLowerCase('tr');
+    const hepsi = durum.sira === 'oyun' ? oynayanlar() : durum.sira === 'ad' ? durum.uyeler.slice().sort((a, b) => a.username.localeCompare(b.username, 'tr')) : yeniler();
+    const liste = hepsi.filter(x => !q || x.username.toLocaleLowerCase('tr').includes(q)), enCok = Math.max(1, ...durum.uyeler.map(x => x.played || 0));
+    const satirlar = liste.length ? `<ul class="yn-uyeler">${liste.map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}
+        <div class="yn-ad"><strong>${esc(x.username)}</strong>${rozet(x)}<span title="${esc(tarih(x.at))}">${T(`${once(x.at)} katıldı`, `joined ${once(x.at)}`)}</span></div>
+        <div class="yn-oyun"><b>${sayi(x.played)}</b> ${T('oyun', x.played === 1 ? 'game' : 'games')}<span class="yn-cubuk" style="--p:${(x.played || 0) / enCok * 100}%;--r:${renk(x.username)}"></span></div>
+        ${x.fixed ? '<span class="yn-yer"></span>' : `<button type="button" class="yn-sil" data-sil="${esc(x.username)}" title="${T('Sil', 'Delete')}" aria-label="${esc(T(`${x.username} hesabını sil`, `Delete ${x.username}`))}">${COP}</button>`}</li>`).join('')}</ul>`
+      : `<p class="yn-bos">${q ? T(`“${esc(durum.ara.trim())}” adında üye yok.`, `No member called “${esc(durum.ara.trim())}”.`) : T('Henüz üye yok.', 'No members yet.')}</p>`;
+    const say = q ? T(`${liste.length} sonuç`, `${liste.length} found`) : T(`${liste.length} üye`, `${liste.length} members`);
+    if (!govde.querySelector('.yn-ara')) govde.innerHTML = `<div class="yn-ust"><h3>${T('Üyeler', 'Members')}</h3><span class="yn-say" role="status"></span></div>
+      <div class="yn-arac"><label class="yn-ara">${BUYUTEC}<input type="search" aria-label="${T('Üye ara', 'Search members')}" placeholder="${T('Üye ara', 'Search members')}" value="${esc(durum.ara)}" autocomplete="off"></label>
+        <div class="yn-sira" role="group" aria-label="${T('Sıralama', 'Sort')}">${SIRALAR.map(([k, ad]) => `<button type="button" data-sira="${k}">${ad}</button>`).join('')}</div></div>
+      <div class="yn-liste"></div>`;
+    govde.querySelector('.yn-say').textContent = say;
+    govde.querySelector('.yn-liste').innerHTML = satirlar;
+    govde.querySelectorAll('[data-sira]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sira === durum.sira));
   }
 
   function yedekCiz() {
     const y = durum.yedekler;
-    govde.innerHTML = `<div class="yn-ara"><button type="button" class="ek-dug ana" data-yedekle>${T('Şimdi yedekle', 'Back up now')}</button><span>${T(`${y.length} yedek`, `${y.length} backups`)}</span></div>
-      ${y.length ? `<table class="yn-tablo"><thead><tr><th scope="col">${T('Tarih', 'Date')}</th><th scope="col" class="sayi">${T('Boyut', 'Size')}</th><th scope="col" class="is" aria-label="${T('İşlem', 'Action')}"></th></tr></thead><tbody>${y.map(b => `<tr><td>${saat(b.at)}</td><td class="sayi">${boyut(b.size)}</td><td class="is"><button type="button" class="ek-dug" data-indir="${esc(b.id)}">${T('İndir', 'Download')}</button></td></tr>`).join('')}</tbody></table>` : `<p class="yn-bos">${T('Henüz yedek yok.', 'No backups yet.')}</p>`}
-      <p class="yn-not">${T('Yedek dosyası üyelerin kayıtlarını içerir. İndirdiğin dosyayı kimseyle paylaşma.', 'A backup file contains members’ records. Do not share a downloaded file.')}</p>`;
+    govde.innerHTML = `<section class="yn-kasa-kart">${KASA}<div><h3>${y.length ? T(`Son yedek ${once(y[0].at)}`, `Last backup ${once(y[0].at)}`) : T('Kasa boş', 'The safe is empty')}</h3>
+        <p>${y.length ? T(`Kasada ${y.length} yedek var.`, `${y.length} ${y.length === 1 ? 'backup' : 'backups'} in the safe.`) : T('İlk yedeği şimdi al.', 'Make the first backup now.')}</p>
+        <button type="button" class="yn-dug ana" data-yedekle>${T('Şimdi yedekle', 'Back up now')}</button></div></section>
+      ${y.length ? `<ul class="yn-yedekler">${y.map(b => `<li><div><strong>${saat(b.at)}</strong><span>${once(b.at)}</span></div><b>${boyut(b.size)}</b><button type="button" class="yn-dug" data-indir="${esc(b.id)}" aria-label="${esc(T(`${saat(b.at)} yedeğini indir`, `Download backup from ${saat(b.at)}`))}">${INDIR}<span>${T('İndir', 'Download')}</span></button></li>`).join('')}</ul>
+      <p class="yn-not">${T('Yedekte üyelerin kayıtları var; indirdiğin dosyayı kimseyle paylaşma.', 'Backups contain members’ records; do not share a downloaded file.')}</p>` : ''}`;
   }
 
   async function ciz(yeniden = false) {
@@ -130,6 +171,8 @@ function ac() {
   }
   function sekme(k, odak) {
     durum.sekme = k;
+    ekran.textContent = SEKMELER.find(x => x[0] === k)[1];
+    govde.scrollTop = 0;
     d.querySelectorAll('[data-sekme]').forEach(b => { const o = b.dataset.sekme === k; b.setAttribute('aria-selected', o); b.tabIndex = o ? 0 : -1; if (o && odak) b.focus(); });
     govde.setAttribute('aria-labelledby', 'yn-s-' + k);
     ciz();
@@ -137,15 +180,18 @@ function ac() {
 
   d.addEventListener('keydown', e => {
     const b = e.target.closest('[data-sekme]');
-    if (!b || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    if (!b || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
     const i = SEKMELER.findIndex(x => x[0] === b.dataset.sekme);
-    sekme(SEKMELER[(i + (e.key === 'ArrowRight' ? 1 : SEKMELER.length - 1)) % SEKMELER.length][0], true);
+    sekme(SEKMELER[(i + (/Right|Down/.test(e.key) ? 1 : SEKMELER.length - 1)) % SEKMELER.length][0], true);
   });
   d.addEventListener('input', e => { if (e.target.matches('.yn-ara input')) { durum.ara = e.target.value; uyeCiz(); } });
   d.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
     if (b.dataset.sekme) return sekme(b.dataset.sekme);
+    if (b.dataset.git) return sekme(b.dataset.git, true);
+    if (b.dataset.sira) { durum.sira = b.dataset.sira; return uyeCiz(); }
     if ('yenile' in b.dataset) return ciz(true);
     if (b.dataset.sil) {
       const ad = b.dataset.sil;
@@ -155,13 +201,13 @@ function ac() {
       if (r.hata) { bildir(esc(r.hata), 4500); b.disabled = false; if (r.hata === HATA.err_not_found) { durum.uyeler = null; ciz(); } return; }
       durum.uyeler = durum.uyeler.filter(x => x.username !== ad);
       bildir(esc(T(`${ad} silindi.`, `${ad} was deleted.`)));
-      if (durum.sekme === 'uyeler') uyeCiz();
+      if (durum.sekme === 'uyeler') { uyeCiz(); govde.querySelector('.yn-ara input').focus(); }
       return;
     }
     if ('yedekle' in b.dataset) {
-      b.disabled = true; b.textContent = T('Yedekleniyor…', 'Backing up…');
+      b.disabled = true; b.textContent = T('Yedekleniyor…', 'Backing up…'); b.closest('.yn-kasa-kart').classList.add('doner');
       const r = await cagir('admin_backup_now');
-      if (r.hata) { bildir(esc(r.hata), 4500); b.disabled = false; b.textContent = T('Şimdi yedekle', 'Back up now'); return; }
+      if (r.hata) { bildir(esc(r.hata), 4500); b.disabled = false; b.textContent = T('Şimdi yedekle', 'Back up now'); b.closest('.yn-kasa-kart')?.classList.remove('doner'); return; }
       bildir(T('Yedek alındı.', 'Backup saved.'));
       durum.yedekler = null;
       if (durum.sekme === 'yedekler') ciz();
