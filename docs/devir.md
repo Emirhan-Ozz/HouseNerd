@@ -15,7 +15,7 @@
   - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
   - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).
 
-**Ekip durduruldu (28.12.2026)** Gece dalında panelin oyuncu düzenleme sunucu tarafı bitti (`20261227200100_hn_yonetim.sql`, canlıya KURULMADI, Deniz’e sorulur; SQL testleri iki düzende 26/26). Sırada panelin oyuncu sayfası. Canlı (`main`) bu daldan ileride: başlamadan `main`i bu dala birleştir.
+**Ekip çalışıyor (28.12.2026, Deniz başlattırdı; `baslat.cmd`, saat sınırı yok)** Gece dalında panelin oyuncu düzenleme sunucu tarafı bitti (`20261227200100_hn_yonetim.sql`, canlıya KURULMADI, Deniz’e sorulur; SQL testleri iki düzende 26/26). Sırada panelin oyuncu sayfası. Ekip `main`e ve canlıya dokunmaz; durdurmak için boş `.ekip/DUR`.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
   - Canlı sunucuda KURULDU (28.12.2026 01:00, Deniz'in onayıyla): `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula` (canlıda 2. sürüm). Yeniden çalıştırılmaz.
     - Taşımadan sonra kurulduğu için canlıya giden metinde `public.profiles` yerine `nerdhouse.profiles` yazıldı; sonuç, depodaki dosyalar + taşıma ile birebir aynı (kopyada karşılaştırıldı). Depodaki iki dosya bu yüzden değiştirilmedi.
