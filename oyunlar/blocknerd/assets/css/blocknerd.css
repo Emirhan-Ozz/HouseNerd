@@ -115,3 +115,10 @@ html.sakin .h-ucan span { animation-duration: .9s !important; animation-name: uc
 /* parmakla basılan yerler en az 40 piksel; yeni öğe başlığı kapatma düğmesine değmesin */
 .yeni-k h2 { padding-right: 34px }
 @media (pointer: coarse) { .sec-l button { min-height: 40px } .anahtar::before { content: ''; position: absolute; inset: -5px } }
+
+/* profildeki 100 bölüm */
+.bolum-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; list-style: none; margin: 8px 0 0; padding: 0; }
+.hn-profil .bolum-l li a { text-decoration: none; display: grid; justify-items: center; gap: 1px; min-height: 58px; padding: 6px 2px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); line-height: 1.2; }
+.bolum-l i { font-style: normal; color: var(--vur); letter-spacing: 1px; }
+.bolum-l small { font-size: .72rem; white-space: nowrap; }
+.hn-profil .bolum-l li.bos a { opacity: .55; }

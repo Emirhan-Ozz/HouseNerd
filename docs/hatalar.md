@@ -356,3 +356,8 @@ Başsız Chrome, masaüstü 960×600 ve dokunmatik telefon taklidi 390×760, DPR
 - Başsız Chrome arka plan sekmelerini görünür sayabildiği için görünürlük olayı denetimli üretildi. Geri sayım sırasında gizlenince koşu yeniden molaya döndü. Yarış yerelde hazırlanmış arkadaş kaydıyla başlatıldı. Gerçek telefon, Safari ve iki oyuncu arasında canlı yarış aktarımı ölçülmedi.
 - Son hedefli kontrolde `node kontrol.mjs runnerd` 6 test dosyası ve 20 sayfa açılışını 0 sorunla tamamladı. `node supabase/motor-kopyala.mjs --kontrol` ve `git diff --check` geçti.
 - Tekrar: `RUNNERD_OLC=1` ile `node --test oyunlar/runnerd/test/hiz-turu.mjs`. Önceki sürüm için ayrıca `RUNNERD_ONCE=d62745a` ve `--test-name-pattern 3000` kullanılır.
+
+## BlockNerd sıralaması (28.12.2026, sürüm 20)
+
+- Sonsuz sıralaması hiç açılamıyordu: `hn_oyun`daki `blocknerd/sonsuz` satırında `siralama` kapalı ve `goster` boştu; SQL uygulansa bile sayfa "henüz açılmadı" diyecekti. Düzeltme `20261227200400_hn_blocknerd.sql`; SQL testinde `hn_siralama('blocknerd','sonsuz')` artık `ok`.
+- Yalnız güçle (0 hamlede) geçilen bölümün en az hamle kaydı, sonraki daha kötü geçişle eziliyordu (`e?.h || 1e9`, 0'ı "yok" sayıyordu). `??` yapıldı.

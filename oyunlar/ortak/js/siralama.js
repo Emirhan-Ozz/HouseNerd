@@ -3,6 +3,8 @@
 //   modlar: [{ id, ad: ['Türkçe', 'English'], yon?: 'artan', galibiyet?: true }]   galibiyet: yerel listede en iyi yerine son maçlar
 //   modlar'da resim (güvenilir HTML) varsa mod seçici resimli ızgara olur · tekil?: true → yerel listede yalnız en iyisi (biriken ölçüler)
 //   mod: açılışta seçili mod · secildi(mod): seçim değişince · altBaslik(mod) → seçicinin altına yazılacak güvenilir HTML
+//   alt?: { ad: ['Türkçe', 'English'], secenekler() → [[değer, yazı]] } modun ikinci seçimi (BlockNerd'de bölüm); seçilen s.alt'tır, c.alt açılıştaki değerdir
+//   yerel?(alt) → "Bu tarayıcıda" listesi geçmiş yerine buradan: [{ mod, puan, ayrinti, baslik }]
 //   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
 //   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
@@ -53,6 +55,15 @@ export default async function siralama(ic, c) {
   if (c.mod && modlar.some(m => m.id === c.mod)) s.mod = c.mod;
   if (!modlar.some(m => m.id === s.mod)) s.mod = modlar[0].id;
   const simdikiMod = () => modlar.find(m => m.id === s.mod);
+  if (c.alt !== undefined && c.alt !== null) s.alt = String(c.alt);
+  // Modun alt seçimi; tanımsız ya da listede olmayan değer ilk seçeneğe döner.
+  const altSecici = () => {
+    const a = simdikiMod().alt;
+    if (!a) return '';
+    const l = a.secenekler();
+    if (!l.some(([v]) => v === s.alt)) s.alt = l[0][0];
+    return `<label class="srl-secici"><span>${esc(T(...a.ad))}</span><select data-alt>${l.map(([v, y]) => `<option value="${esc(v)}"${v === s.alt ? ' selected' : ''}>${esc(y)}</option>`).join('')}</select></label>`;
+  };
 
   // Seçim grubu: ok tuşlarıyla gezilir, sekme tuşu gruba bir kez uğrar.
   const grup = (ad, etiket, liste, sinif = 'srl-grup') => `<div class="${sinif} srl-${ad}" role="radiogroup" data-grup="${ad}" aria-label="${esc(etiket)}">${liste.map(([v, y, resim]) =>
@@ -67,7 +78,7 @@ export default async function siralama(ic, c) {
   // section değil: oyunların "section > p" kuralları içeriye karışmasın.
   const kutu = document.createElement('div');
   kutu.className = 'srl';
-  kutu.innerHTML = `<h1>${baslikYazi}</h1>${sunuculu ? `${modSecici}${c.altBaslik ? '<div class="srl-altbaslik"></div>' : ''}
+  kutu.innerHTML = `<h1>${baslikYazi}</h1>${sunuculu ? `${modSecici}${c.altBaslik ? '<div class="srl-altbaslik"></div>' : ''}${modlar.some(m => m.alt) ? '<div data-alt-alan></div>' : ''}
     <div class="srl-suzgec">${grup('kapsam', T('Kimler', 'Who'), KAPSAMLAR.map(([v, tr, en]) => [v, T(tr, en)]))}${donemsiz ? '' : grup('donem', T('Dönem', 'Period'), DONEMLER.map(([v, tr, en]) => [v, T(tr, en)]))}</div>
     <p class="srl-soluk" data-mod-not hidden></p>
     <p class="srl-durum" role="status"></p>
@@ -78,6 +89,8 @@ export default async function siralama(ic, c) {
   const modaUy = () => {
     const m = simdikiMod(), donem = bul('[data-grup="donem"]'), not = bul('[data-mod-not]');
     if (donem) donem.hidden = !!m.donemsiz;
+    const secim = bul('[data-alt-alan]');
+    if (secim) { secim.innerHTML = altSecici(); secim.hidden = !m.alt; }
     const alt = bul('.srl-altbaslik');
     if (alt) alt.innerHTML = c.altBaslik(s.mod);
     if (not) { not.textContent = m.not ? T(...m.not) : ''; not.hidden = !m.not; }
@@ -168,7 +181,7 @@ export default async function siralama(ic, c) {
     const no = ++yerelSira, m = simdikiMod();
     const hepsi = await gecmis(oyun);
     if (kapali || no !== yerelSira) return;
-    let l = sunuculu ? hepsi.filter(k => k.mod === s.mod) : hepsi;
+    let l = m.yerel ? m.yerel(s.alt) : sunuculu ? hepsi.filter(k => k.mod === s.mod) : hepsi;
     const macli = !sunuculu || m.galibiyet;
     let ozet = '';
     if (macli || m.ozet) {
@@ -177,7 +190,7 @@ export default async function siralama(ic, c) {
     }
     if (macli) {
       l = l.slice(0, sunuculu ? 10 : 50);
-    } else {
+    } else if (!m.yerel) {
       const yon = m.yon === 'artan' ? 1 : -1;
       l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t).slice(0, m.tekil ? 1 : 10);
     }
@@ -186,7 +199,7 @@ export default async function siralama(ic, c) {
       const d = k.sunucu === 'bekliyor' ? 'dogrulaniyor' : ['gonderildi', 'yerel'].includes(k.durum) ? '' : k.durum;
       const rakip = typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad, sonuc = SONUC[k.sonuc] ? T(...SONUC[k.sonuc]) : '';
       const modAdi = !sunuculu && modlar.length > 1 ? modlar.find(x => x.id === k.mod)?.ad : null;
-      const ust = macli ? [sonuc, rakip].filter(Boolean).join(' · ') || tarih(k.t) : tarih(k.t);
+      const ust = k.baslik ?? (macli ? [sonuc, rakip].filter(Boolean).join(' · ') || tarih(k.t) : tarih(k.t));
       const alt = [macli && ust !== tarih(k.t) ? tarih(k.t) : '', modAdi && T(...modAdi), a.ek, DURUM[d] && T(...DURUM[d])].filter(Boolean).join(' · ');
       return `<li><b class="srl-n">${i + 1}</b><span class="srl-kim"><span class="srl-ad" title="${esc(ust)}">${esc(ust)}</span><small>${esc(alt)}</small></span><span class="srl-deger" title="${esc(tam(k.puan))}">${k.puan === null && macli ? '' : esc(a.deger)}</span></li>`;
     };
@@ -213,7 +226,10 @@ export default async function siralama(ic, c) {
     // Giriş penceresi üst menüdeki düğmenindir (hesap-menu.js).
     if ('giris' in b.dataset) document.querySelector('.ek-hesap')?.click();
   });
-  kutu.addEventListener('change', e => { if (e.target.matches('select[data-mod]')) sec('mod', e.target.value); });
+  kutu.addEventListener('change', e => {
+    if (e.target.matches('select[data-mod]')) sec('mod', e.target.value);
+    if (e.target.matches('select[data-alt]')) { s.alt = e.target.value; sayfa = 1; yerelCiz(); yukle(); }
+  });
   kutu.addEventListener('keydown', e => {
     const g = e.target.closest('[data-grup]');
     if (!g || e.altKey || e.ctrlKey || e.metaKey) return;

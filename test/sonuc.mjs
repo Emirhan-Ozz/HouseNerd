@@ -257,4 +257,76 @@ describe('BlockNerd tekrar kaydı', () => {
     await durumlar(a, 'gonderildi', 'blocknerd');
     assert.equal(s.sayi('/rest/v1/rpc/hn_bitir'), 1);
   });
+
+  test('BlockNerd bölümü: eski kayıtla açılış, sunucu tohumuyla oynanan bölüm doğrulanır, sıralama ve profil', async t => {
+    const { s, ac, a, biletler } = await kur(t);
+    const kayitlar = [];
+    s.rpc.hn_bitir = ({ p_bilet, p_puan, p_ayrinti }, u) => {
+      if (biletler.get(p_bilet) !== u?.id) return { ok: false, error: 'err_bilet' };
+      biletler.delete(p_bilet);
+      kayitlar.push({ mod: 'bolum', puan: p_puan, ayrinti: p_ayrinti, tohum: 42 });
+      return { ok: true, durum: 'bekliyor' };
+    };
+    s.edge['hn-dogrula'] = () => {
+      const k = kayitlar.at(-1), r = blocknerd(k);
+      assert.ok(r, 'tarayıcıdaki bölüm Edge motorunda da geçilmeli');
+      k.sonuc = r;
+      return { ok: true, durum: 'onayli' };
+    };
+    const cagrilar = [];
+    s.rpc.hn_blocknerd_siralama = p => {
+      cagrilar.push(p);
+      const ayrinti = p.p_bolum ? { bolumde: true, yildiz: 3, hamle: 11, guc: 0 } : { toplam: 8 };
+      const satir = { sira: 1, ad: 'veli', avatar: null, puan: p.p_bolum ? 11 : 3, t: '2026-12-27T10:00:00Z', ayrinti, dogrulama: 'tekrar', ben: false };
+      return { ok: true, olcu: 'bolum', yon: 'azalan', galibiyet: false, sayfa: 1, boyut: 25, toplam: 1, satirlar: [satir], ben: null };
+    };
+    s.rpc.hn_blocknerd_bolumler = () => ({ ok: true, ad: 'veli', satirlar: [{ n: 7, yildiz: 2, hamle: 30 }] });
+    s.rpc.hn_profil = ({ p_ad }) => ({ ok: true, ad: p_ad || 'ali', avatar: null, ben: !p_ad, oyunlar: [] });
+    s.rpc.hn_gecmis = () => ({ ok: true, toplam: 0, satirlar: [] });
+    const oyun = '/oyunlar/blocknerd/';
+    const b = await ac(oyun);
+    const yazi = q => b.al(`document.querySelector('${q}')?.textContent ?? ''`);
+    // Yeni alanları olmayan eski kayıt: hamlesiz bölüm, güçsüz envanter.
+    await b.al(`localStorage.clear(); localStorage.setItem('blocknerd-1', JSON.stringify({ dil: 'tr', bolum: { 1: { y: 2 }, 2: { y: 3, p: 700, h: 14 } } })); true`);
+    await b.al("location.hash = '#/siralama'; true");
+    await b.yenile();
+    await b.olana(`document.querySelectorAll('.srl-yerel li').length === 1`);
+    assert.match(await yazi('.srl-yerel'), /Bölüm 2.*|2 resim tamam/);
+    await b.olana(`document.querySelectorAll('.srl-sunucu li').length === 1`);
+    assert.equal(cagrilar.at(-1).p_bolum, null);
+    assert.match(await yazi('.srl-sunucu li'), /Bölüm 3.*/);
+    await b.al(`(() => { const e = document.querySelector('select[data-alt]'); e.value = '2'; e.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    await b.olana(`document.querySelector('.srl-sunucu li .srl-deger')?.textContent === '11 hamle'`);
+    assert.equal(cagrilar.at(-1).p_bolum, 2);
+    assert.match(await yazi('.srl-yerel li'), /14 hamle/);
+    await b.al("location.hash = '#/profil'; true");
+    await b.olana(`document.querySelectorAll('.bolum-l li').length === 100`);
+    assert.match(await yazi('.bolum-l li:nth-child(1)'), /★★☆–/);
+    assert.match(await yazi('.bolum-l li:nth-child(2)'), /★★★14 hamle/);
+    await b.al("location.hash = '#/profil/veli'; true");
+    await b.olana(`document.querySelector('.bolum-l li:nth-child(7)')?.textContent.includes('30 hamle')`);
+
+    // Üye olunca bölüm sunucunun tohumuyla oynanır.
+    await gir(a);
+    await b.yenile();
+    await b.al(`import('/oyunlar/ortak/js/hesap.js?v=${v}').then(m => m.hazir())`);
+    await b.al("location.hash = '#/oyna/3'; true");
+    await b.olana('!!window.__bn');
+    await b.al(`(async () => {
+      const sayfa = await (await fetch('${oyun}assets/js/sayfa-oyun.js')).text();
+      const { Bot } = await import('${oyun}assets/js/motor.js?v=' + sayfa.match(/motor\\.js\\?v=(\\d+)/)[1]);
+      document.querySelector('dialog [data-kapat]')?.click();
+      const { g, oynat } = window.__bn, bot = new Bot(g, { en: 8 });
+      for (let i = 0; i < 200 && !g.bitti; i++) { const h = bot.hamle(); if (!h) break; oynat(h, false); }
+      return g.bitti;
+    })()`);
+    assert.equal(await b.al('__bn.g.bitti'), 'kazandi');
+    await b.olana('!!document.querySelector("dialog.sonuc")', 20_000);
+    await a.olana(`S.gecmis('blocknerd').then(l => l.some(k => k.durum === 'gonderildi'))`, 20_000);
+    assert.equal(kayitlar.length, 1);
+    assert.equal(kayitlar[0].puan, 3);
+    assert.equal(kayitlar[0].sonuc.ayrinti.hamle, await b.al('__bn.g.hamle'));
+    // Eski kayıttaki bölümler duruyor, yenisi eklendi.
+    assert.deepEqual(await b.al('Object.keys(__bn.D.bolum)'), ['1', '2', '3']);
+  });
 });

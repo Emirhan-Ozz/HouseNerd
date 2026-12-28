@@ -1,4 +1,4 @@
-import { yenidenOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
+import { yenidenOyna, bolumOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
 import { yenidenOyna as candyOyna, SURUM as CANDY_SURUM } from '../_shared/motor/candynerd/tekrar.js';
 import { yenidenOyna as kosuOyna, gunTohumu, SURUMLER as KOSU_SURUMLER } from '../_shared/motor/runnerd/tekrar.js';
 import { yenidenOyna as surusOyna, MODLAR as SURUS_MODLARI } from '../_shared/motor/fastnerd/tekrar.js';
@@ -19,8 +19,14 @@ async function biletOku(istek, signal) {
   return { status: 400 };
 }
 
-export function blocknerd({ tohum, ayrinti, puan }, sonZaman = performance.now() + TEKRAR_MS) {
+// Bölümde puan bölüm numarasıdır; bölümün kendi puanı ayrıntıdaki "skor"dur. "guc" harcanan güç sayısıdır.
+export function blocknerd({ mod, tohum, ayrinti, puan }, sonZaman = performance.now() + TEKRAR_MS) {
   if (ayrinti?.surum !== SURUM || ayrinti.tohum !== tohum || !Number.isSafeInteger(puan)) return null;
+  if (mod === 'bolum') {
+    if (ayrinti.bolum !== puan) return null;
+    const s = bolumOyna(puan, tohum, ayrinti.guc, ayrinti.hamleler, sonZaman);
+    return s && { puan, ayrinti: { bolum: puan, yildiz: s.yildiz, hamle: s.g.hamle, guc: s.kullanilan, skor: s.g.puan } };
+  }
   const g = yenidenOyna(tohum, ayrinti.hamleler, sonZaman);
   if (!g?.bitti || g.puan !== puan) return null;
   return { puan: g.puan, ayrinti: { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo, sonuc: g.bitti } };
@@ -61,6 +67,7 @@ export function fastnerd(kayit, sonZaman = performance.now() + 2 * TEKRAR_MS) {
 
 const motorlar = new Map([
   ['runnerd/kosu', runnerd], ['runnerd/gunluk', runnerd], ['blocknerd/sonsuz', blocknerd],
+  ['blocknerd/bolum', blocknerd],
   ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd],
   ...SURUS_MODLARI.map(mod => ['fastnerd/' + mod, fastnerd]),
 ]);

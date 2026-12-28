@@ -1,4 +1,5 @@
 import { Oyun, GUC, N } from './motor.js';
+import { BOLUMLER } from './bolumler.js';
 
 export const SURUM = 1, HAMLE_SINIRI = 2048;
 export const tohumMu = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff;
@@ -27,7 +28,7 @@ export function hamleKaydi(o) {
 
 const aralik = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
 
-function uygula(g, h) {
+function uygula(g, h, bolumde = false) {
   if (!Array.isArray(h)) return null;
   const [ad, a, x, y, parca] = h;
   switch (ad) {
@@ -40,7 +41,8 @@ function uygula(g, h) {
       if (h.length !== 1 || g.bitti || !g.sikisti()) return null;
       g.bitti = 'sikisti';
       return { tur: ad };
-    case 'devam': return h.length === 1 && g.bitti === 'sikisti' && !g.devam && g.hamle > 2
+    // Bölümde hamle ya da bomba yüzünden kaybedilen oyun da bir kez sürdürülebilir.
+    case 'devam': return h.length === 1 && (bolumde ? g.bitti && g.bitti !== 'kazandi' : g.bitti === 'sikisti') && !g.devam && g.hamle > 2
       ? g.devamEt() : null;
     default: return null;
   }
@@ -54,4 +56,20 @@ export function yenidenOyna(tohum, hamleler, sonZaman = Infinity) {
     cizgiOdulu(g);
   }
   return performance.now() < sonZaman ? g : null;
+}
+
+/* ---------- bölümler ---------- */
+export const GUC_SINIRI = 200;
+export const yildiz = (b, hamle) => hamle <= b.y[0] ? 3 : hamle <= b.y[1] ? 2 : 1;
+/** Oyuna girerken eldeki güçler, kayda geçecek biçimde */
+export const gucKaydi = g => GUC.map(k => Math.min(GUC_SINIRI, g.guc[k] | 0));
+
+/** Bir bölümün hamle kaydını oynatır; yalnızca kazanılan oyun döner. kullanilan: harcanan güç sayısı. */
+export function bolumOyna(no, tohum, guc, hamleler, sonZaman = Infinity) {
+  if (!Number.isInteger(no) || no < 1 || no > BOLUMLER.length || !tohumMu(tohum) || !Array.isArray(hamleler) || hamleler.length > HAMLE_SINIRI
+    || !Array.isArray(guc) || guc.length !== GUC.length || !guc.every(n => aralik(n, GUC_SINIRI + 1))) return null;
+  const b = BOLUMLER[no - 1], g = new Oyun({ tohum, mod: 'bolum', b, guc: Object.fromEntries(GUC.map((k, i) => [k, guc[i]])) });
+  for (const h of hamleler) if (performance.now() >= sonZaman || !uygula(g, h, true)) return null;
+  if (g.bitti !== 'kazandi' || performance.now() >= sonZaman) return null;
+  return { g, yildiz: yildiz(b, g.hamle), kullanilan: g.ist.guc };
 }

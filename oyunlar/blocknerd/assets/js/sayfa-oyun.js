@@ -1,8 +1,8 @@
 // Oyun sayfası: bölüm, sonsuz ve günün tahtası aynı masada oynanır. Kural motor.js'te, görüntü sahne.js'te; burası dokunuşları, göstergeleri ve sonucu yönetir.
-import { D, sakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=19'; import { T } from './dil.js?v=19'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=19'; import { ses, titre, muzik } from './ses.js?v=19'; import { oda, odaAc } from './oda.js?v=19'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=19'; import { BOLUMLER } from './bolumler.js?v=19'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=19'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=19'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=19'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=19';
+import { D, sakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=20'; import { T } from './dil.js?v=20'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=20'; import { ses, titre, muzik } from './ses.js?v=20'; import { oda, odaAc } from './oda.js?v=20'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=20'; import { BOLUMLER } from './bolumler.js?v=20'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=20'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=20'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=20'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=20';
 const GUCAD = { cekic: ['cekic', 'Çekiç', 'Hammer', 'Kırmak istediğin kareye dokun', 'Tap a tile to smash it'], dondur: ['refresh', 'Döndür', 'Rotate', 'Döndürmek istediğin parçaya dokun', 'Tap a piece to rotate it'], yenile: ['cevir', 'Yenile', 'Refresh', '', ''] };
 const SOZ = [['Güzel!', 'Nice!'], ['Harika!', 'Great!'], ['Muhteşem!', 'Superb!'], ['İnanılmaz!', 'Unreal!']], NEDEN = { sikisti: ['Yer kalmadı', 'No room left'], hamle: ['Hamlen bitti', 'Out of moves'], bomba: ['Bomba patladı', 'The bomb went off'] };
-import { SURUM, HAMLE_SINIRI, sonsuzOyun, cizgiOdulu, hamleKaydi, yenidenOyna, tohumMu } from './tekrar.js?v=19';
+import { SURUM, HAMLE_SINIRI, sonsuzOyun, cizgiOdulu, hamleKaydi, yenidenOyna, tohumMu, yildiz, gucKaydi } from './tekrar.js?v=20';
 
 async function biletBekle(el) {
   let zaman;
@@ -39,10 +39,21 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
       tekrar = { ...sonucEli.biletAl(), sahip: sonucEli.sahip, surum: SURUM, tohum, hamleler: [] };
     }
   }
+  if (mod === 'bolum') {
+    // Üyenin bölümü sunucunun tohumuyla oynanır; hamleler kaydedilir, geçince sunucu yeniden oynatır.
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=30').catch(() => null);
+    if (!ic.isConnected) return null;
+    sonucEli = sonucDeposu?.basla('blocknerd', 'bolum', { tekrar: true });
+    if (sonucEli) await biletBekle(sonucEli);
+    if (!ic.isConnected) return null;
+    const sunucuTohumu = sonucEli?.tohumAl();
+    if (tohumMu(sunucuTohumu)) { tohum = sunucuTohumu; tekrar = { surum: SURUM, tohum, hamleler: [] }; }
+  }
   if (yarim && !g) {
     try { g = Oyun.oku(yarim.o, tohum); } catch { yarim = null; }
   }
   g ||= mod === 'sonsuz' ? sonsuzOyun(tohum) : new Oyun({ tohum, mod, b: b || gt?.b, dizi: gt?.dizi, guc: b ? D.guc : {} });
+  if (b && tekrar) tekrar.guc = gucKaydi(g);
   const resim = b?.resim || gt?.resim, ad = b ? T(...b.ad) : gt ? T(...gt.ad) : T('Sonsuz', 'Endless');
   const kaydetHamle = h => {
     if (!tekrar || !h) return;
@@ -57,7 +68,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
         ${resim ? `<svg class="h-resim" viewBox="0 0 8 8" aria-hidden="true">${pikseller.map(([j, x, y, r]) => `<g data-j="${j}"><rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" fill="var(--r${r})"/></g>`).join('')}</svg>` : ''}
         <ul class="h-hedef"></ul><div class="h-say"><div class="h-puan"><b>0</b><small></small></div>${g.b?.hamle ? `<div class="h-hamle"><b></b><small>${T('hamle', 'moves')}</small></div>` : ''}</div><div class="h-kombo"><b></b><i></i><i></i><i></i></div></div></div>
     <div class="h-guc" role="group" aria-label="${T('Güçler', 'Powers')}">${mod === 'gun' ? '' : GUC.map(k => `<button type="button" data-guc="${k}" title="${T(GUCAD[k][1], GUCAD[k][2])}"><span class="guc-k">${simge(GUCAD[k][0], 28)}</span><b></b><small>${T(GUCAD[k][1], GUCAD[k][2])}</small></button>`).join('')}</div>
-    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=19#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
+    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=20#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
   const s = await odaAc(); if (!ic.isConnected) { yaris?.kapat(); return null; } const hud = $('.hud', ic), ucan = $('.h-ucan', ic), dk = $('.dokun', ic), I = D.ist; let bitti = false, arac = '', bos = 0, sure = 0, im = null, ders = b && no === 1 && !D.bolum[1] ? 1 : 0, gor = 0, tutulan = -1, bas = null, mola = false, pk = 0, istE = { ...g.ist }, gemE = [...g.gem], kapali = false, zam = [];
   const sonraya = (f, ms) => { const z = setTimeout(() => { if (!kapali) f(); }, ms); zam.push(z); return z; };
   s.kip = 'oyun'; s.sakin = azHareket(); s.tema(dunya);
@@ -138,7 +149,8 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   }
   const kalanYaz = () => { const l = g.durum().filter(q => q.var < q.tam), r = l.find(q => q.tur === 'resim'); return r ? T(`Resimde ${r.tam - r.var} kare kaldı.`, `${r.tam - r.var} tiles of the picture are left.`) : T('Hedefe çok az kaldı.', 'You were close.'); };
   const kazandi = async () => {
-    const y = g.hamle <= b.y[0] ? 3 : g.hamle <= b.y[1] ? 2 : 1, e = D.bolum[no], ilk = !e, l = []; pikseller.forEach(([j]) => $(`[data-j="${j}"]`, ic)?.classList.add('var')); if (y === 3 && (e?.y || 0) < 3) { const k = sec(GUC); D.guc[k]++; l.push([k, 1]); } D.bolum[no] = { y: Math.max(y, e?.y || 0), p: Math.max(g.puan, e?.p || 0), h: Math.min(g.hamle, e?.h || 1e9) }; const dl = BOLUMLER.flatMap((q, i) => q.d === dunya ? [i + 1] : []); let dunyaT = ilk && dl.every(q => D.bolum[q]); if (dunyaT) GUC.forEach(k => { D.guc[k]++; l.push([k, 1]); }); if (ilk) I.piksel += pikseller.length; I.kazan++; I.oyun++; I.sure += Math.round(sure); sure = 0; sakla();
+    const y = yildiz(b, g.hamle), e = D.bolum[no], ilk = !e, l = [];
+    if (sonucEli) sonucDeposu.bitir(sonucEli, { sonuc: g.bitti, puan: no, ayrinti: { bolum: no, yildiz: y, hamle: g.hamle, ...(tekrar ? { surum: tekrar.surum, tohum: tekrar.tohum, guc: tekrar.guc, hamleler: tekrar.hamleler } : {}) }, yerel: !tekrar }); pikseller.forEach(([j]) => $(`[data-j="${j}"]`, ic)?.classList.add('var')); if (y === 3 && (e?.y || 0) < 3) { const k = sec(GUC); D.guc[k]++; l.push([k, 1]); } D.bolum[no] = { y: Math.max(y, e?.y || 0), p: Math.max(g.puan, e?.p || 0), h: Math.min(g.hamle, e?.h ?? 1e9) }; const dl = BOLUMLER.flatMap((q, i) => q.d === dunya ? [i + 1] : []); let dunyaT = ilk && dl.every(q => D.bolum[q]); if (dunyaT) GUC.forEach(k => { D.guc[k]++; l.push([k, 1]); }); if (ilk) I.piksel += pikseller.length; I.kazan++; I.oyun++; I.sure += Math.round(sure); sure = 0; sakla();
     s.kutla(1.4); s.nerdy.yap('sevin', 4); ses('kazandi'); titre([20, 40, 20, 40, 60]); konus(T(...sec([['Albüme girdi!', 'Straight into the album!'], ['Bir resim daha bizim!', 'One more picture is ours!'], ['Kare kare hak ettin!', 'You earned it, square by square!']])), 3000); await bekle(1500); if (kapali) return; const sonr = no < SAYI ? no + 1 : 0, hepsi = bitenSay() >= SAYI;
     const p = pencere(`<div class="sn-r">${tablo(resim, RENK[dunya], { sinif: 'buyuk', ad })}</div><div class="sn-y"><h2>${hepsi && ilk ? T('Albüm tamam!', 'Album complete!') : ad}</h2><p class="sn-soz">${hepsi && ilk ? T('Yüz resmin hepsi senin. Nerdy defteri çerçeveletiyor.', 'All hundred pictures are yours. Nerdy is having the notebook framed.') : dunyaT ? T(`${DUNYA[dunya].ad[0]} tamamlandı.`, `${DUNYA[dunya].ad[1]} is complete.`) : y === 3 ? T('Üç yıldız, tertemiz iş.', 'Three stars, clean work.') : T(`${b.y[y === 2 ? 0 : 1]} hamlede bitirirsen ${y + 1} yıldız.`, `Finish in ${b.y[y === 2 ? 0 : 1]} moves for ${y + 1} stars.`)}</p><div class="sn-yl">${yildizlar(y)}</div><dl class="sn-s"><div><dt>${T('Puan', 'Score')}</dt><dd>${sayi(g.puan)}</dd></div><div><dt>${T('Hamle', 'Moves')}</dt><dd>${g.hamle}</dd></div><div><dt>${T('En iyi kombo', 'Best combo')}</dt><dd>×${g.enKombo}</dd></div></dl>${l.length ? `<p class="sn-o">${l.slice(0, 4).map(([k]) => `<span>${simge(GUCAD[k][0], 20)}+1</span>`).join('')}${T('güç kazandın', l.length > 1 ? 'powers earned' : 'power earned')}</p>` : ''}
       <div class="sn-alt"><a class="dug ana buyuk" href="#/${sonr ? 'oyna/' + sonr : 'album/' + dunya}">${sonr ? T('Sıradaki resim', 'Next picture') : T('Albüme dön', 'Back to album')}${simge('ok-sag', 20)}</a><a class="dug" href="#/oyna/${no}" data-tekrar>${simge('refresh', 18)}${T('Tekrar', 'Again')}</a><a class="dug" href="#/album/${dunya}">${simge('album', 18)}${T('Albüm', 'Album')}</a><button type="button" class="dug" data-paylas>${simge('paylas', 18)}${T('Paylaş', 'Share')}</button></div></div>`, { sinif: 'sonuc kaz', ad: T('Bölüm bitti', 'Level complete'), kilit: true });
@@ -146,7 +158,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   };
   const sonBag = (p, metin) => p.d.addEventListener('click', e => { const q = e.target.closest('a, [data-paylas]'); if (!q) return; if (q.dataset.paylas !== undefined) { I.paylas++; paylas(metin); return; } ses('sayfa'); if (q.getAttribute('href') === location.hash) { e.preventDefault(); git(location.hash.slice(2)); } });
   const sonuc = async () => {
-    if (sonucEli) {
+    if (sonucEli && mod === 'sonsuz') { // kaybedilen bölüm gönderilmez
       const ayrinti = { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo };
       if (tekrar) Object.assign(ayrinti, { surum: tekrar.surum, tohum: tekrar.tohum, hamleler: tekrar.hamleler });
       sonucDeposu.bitir(sonucEli, { sonuc: g.bitti, puan: g.puan, ayrinti, yerel: !tekrar });

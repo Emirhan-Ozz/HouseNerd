@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BlockNerd sıralaması ve profili (28.12.2026, sürüm 20) BİTTİ** Sıralamada Bölümler sekmesi: genel liste (en ileri bölüm, toplam yıldız) ve bölüm seçince o bölümde yıldız → hamle → harcanan güç sırası; ikinci sekmede Sonsuz. Profilde 100 bölümün yıldız ve hamlesi (dokununca o bölümün sıralaması). Üyenin bölümü sunucunun tohumuyla oynanır, geçince `hn-dogrula` yeniden oynatır; kötü tekrar iyi kaydı bozmaz.
+  - Kontrol: `node kontrol.mjs` 0 sorun (36 test dosyası, 174 sayfa), SQL testleri iki şema düzeninde 29/29, `test/sonuc.mjs`'e eski kayıtla açılış + gerçek bölüm doğrulama testi eklendi. Telefon ve masaüstü ekran görüntüsü bakıldı.
+  - Dikkat: `20261227200400_hn_blocknerd.sql` ve `hn-dogrula` yayını **canlıda yapılmadı** (docs/emirhan.md 17). Eski (doğrulanmamış) ilerleme sıralamaya girmez, yalnız kendi profilinde ve "Bu tarayıcıda" görünür. Ortak `siralama.js`'e `alt` (ikinci seçim) ve `yerel` seçenekleri eklendi; ortak sürüm numarası (30) değişmedi, çünkü canlıdaki sürüm daha eski. Gerçek telefonda denenmedi. Commit ve push bekçide.
+
 **FastNerd hata ve hız turu (28.12.2026, sürüm 20) BİTTİ** Altı hata düzeltildi: yarıda bırakılan ya da yenilenen sürüşün para/rekor/görevlerinin kaybolması, moladan dil değiştirince sürüşün sıfırlanması, geri sayımda odak kaybı, arka planda dolan "Devam et" süresi, yanlış kaza çıkartması. Dünya geçişindeki takılma giderildi (masaüstü 52–161 → 8–19 ms). Kanıt ve ölçümler `docs/hatalar.md`.
   - Kontrol: `test/hiz-turu.mjs` 6/6 ve `test/siralama-tarayici.js` geçti; `node kontrol.mjs fastnerd` 0 sorun; motor kopyası güncel. Tam depo denetimi bu görevde çalıştırılmadı.
   - Dikkat: `pagehide`'da kayıt yazacak her şey `kayit.js` `kapanis`'a eklenmeli (ortak paketin dinleyicisinden önce çalışmalı). Başka oyunlarda da aynı sıra sorunu olabilir, bakılmadı. Fizik ve tekrar biçimi değişmedi, SQL ve `hn-dogrula` gerekmiyor.

@@ -13,7 +13,9 @@ import { Motor, enIyiHamle } from '../../oyunlar/candynerd/assets/js/motor.js';
 import { BOLUMLER } from '../../oyunlar/candynerd/assets/js/bolumler.js';
 import * as candy from '../../oyunlar/candynerd/assets/js/tekrar.js';
 import { Bot } from '../../oyunlar/blocknerd/assets/js/motor.js';
-import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
+import { sonsuzOyun, cizgiOdulu, hamleKaydi, SURUM, HAMLE_SINIRI, bolumOyna, gucKaydi } from '../../oyunlar/blocknerd/assets/js/tekrar.js';
+import { Oyun } from '../../oyunlar/blocknerd/assets/js/motor.js';
+import { BOLUMLER as BLOK_BOLUMLER } from '../../oyunlar/blocknerd/assets/js/bolumler.js';
 
 import { OYUNLAR as NOWORRY } from '../../oyunlar/noworrynerd/assets/js/oyunlar.js';
 
@@ -33,6 +35,99 @@ const oyunlar = ['ballnerd', 'blocknerd', 'candynerd', 'chessnerd', 'fastnerd', 
 
 test('Edge motor kopyası, sürüm ekleri dışında kaynakla aynı', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('../motor-kopyala.mjs', import.meta.url)), '--kontrol']);
+});
+
+// Bilgisayar oyuncu bölümü geçene kadar oynar. yavas: önce hamle sayısını artıran çekiçler kullanır.
+function blokBolumu(no, tohum, { cekic = 0 } = {}) {
+  for (let deneme = 0; deneme < 40; deneme++) {
+    const g = new Oyun({ tohum, mod: 'bolum', b: BLOK_BOLUMLER[no - 1], guc: { cekic: 3, dondur: 3, yenile: 3 } });
+    const guc = gucKaydi(g), hamleler = [], bot = new Bot(g, { en: 8, gur: deneme * .4, tohum: deneme + 1 });
+    for (let i = 0; i < cekic && !g.bitti; i++) hamleler.push(hamleKaydi(g.cekic(g.kare.findIndex(c => c && !c.tas && !c.kapi))));
+    while (!g.bitti && g.hamle < 300) {
+      const h = bot.hamle();
+      if (h) hamleler.push(hamleKaydi(g.oyna(...h)));
+      else if (g.guc.cekic) hamleler.push(hamleKaydi(g.cekic(g.kare.findIndex(c => c && !c.kapi))));
+      else break;
+    }
+    if (g.bitti === 'kazandi') return { puan: no, hamle: g.hamle, skor: g.puan, ayrinti: { bolum: no, surum: SURUM, tohum, guc, hamleler } };
+  }
+  assert.fail(no + '. bölüm geçilemedi');
+}
+
+test('BlockNerd bölümleri · gerçek kayıt doğrulanır, kurcalanan reddedilir, kötü tekrar iyi kaydı bozmaz', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const kisiler = { uye: randomUUID(), baskasi: randomUUID(), konuk: randomUUID() };
+  for (const [ad, id] of Object.entries(kisiler)) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [id, ad, ad === 'konuk' ? 'guest' : 'user']);
+  }
+  const sql = async (s, p) => (await db.query(s, p)).rows[0]?.r;
+  const gir = async ad => {
+    await db.exec(ad === 'servis' ? 'set role service_role' : ad ? 'set role authenticated' : 'set role anon');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [kisiler[ad] ?? '']);
+  };
+  const edge = dogrulayici({
+    oturum: async baslik => ({ id: kisiler[baslik.slice(7)] }),
+    rpc: async (ad, p) => {
+      await gir('servis');
+      return ad === 'hn_tekrar_oku' ? sql('select public.hn_tekrar_oku($1,$2) r', [p.p_sahip, p.p_bilet])
+        : sql('select public.hn_tekrar_kesinlestir($1,$2,$3,$4) r', [p.p_sahip, p.p_bilet, p.p_puan, p.p_ayrinti ? JSON.stringify(p.p_ayrinti) : null]);
+    },
+  });
+  const oyna = async (kim, no, secenek, boz = () => {}) => {
+    await gir(kim);
+    const b = await sql("select public.hn_basla('blocknerd','bolum',$1) r", [kisiler[kim]]);
+    assert.ok(b.ok);
+    const o = blokBolumu(no, b.tohum, secenek);
+    boz(o);
+    await gir(kim);
+    assert.equal((await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, o.puan, JSON.stringify(o.ayrinti)])).durum, 'bekliyor');
+    return { ...o, durum: (await (await edge(edgeBilet(b.bilet, kim))).json()).durum };
+  };
+
+  for (const no of [1, 2, 9, 25, 40]) assert.equal((await oyna('uye', no)).durum, 'onayli', no + '. bölüm');
+  for (const boz of [o => o.ayrinti.hamleler.pop(), o => { o.puan = 7; }, o => { o.puan = o.ayrinti.bolum = 7; },
+    o => { o.ayrinti.tohum = (o.ayrinti.tohum + 1) >>> 0; }, o => { o.ayrinti.guc = [999, 3, 3]; }, o => { o.ayrinti.guc = null; }]) {
+    assert.equal((await oyna('uye', 1, {}, boz)).durum, 'reddedildi');
+  }
+  assert.equal(bolumOyna(101, 1, [0, 0, 0], []), null);
+
+  const oku = async () => { await gir(null); return sql("select public.hn_blocknerd_bolumler('UYE') r"); };
+  const once = (await oku()).satirlar;
+  assert.deepEqual(once.map(s => s.n), [1, 2, 9, 25, 40]);
+  // Daha kötü tekrar kaydı bozmaz: aynı bölüm her biri birer hamle sayılmayan güçle de denenir.
+  let kotu;
+  for (let i = 0; i < 12; i++) {
+    kotu = await oyna('uye', 2);
+    if (kotu.hamle !== once[1].hamle) break;
+  }
+  const sonra = (await oku()).satirlar[1];
+  assert.equal(sonra.hamle, Math.min(once[1].hamle, ...[kotu.hamle]));
+  assert.ok(sonra.yildiz >= once[1].yildiz);
+
+  await oyna('baskasi', 1);
+  await gir(null);
+  const genel = await sql('select public.hn_blocknerd_siralama() r');
+  assert.equal(genel.toplam, 2);
+  assert.deepEqual([genel.satirlar[0].ad, genel.satirlar[0].puan], ['uye', 40]);
+  assert.equal(genel.satirlar[0].ayrinti.toplam, (await oku()).satirlar.reduce((a, s) => a + s.yildiz, 0));
+  const bir = await sql('select public.hn_blocknerd_siralama(1) r');
+  assert.equal(bir.toplam, 2);
+  const [ilk, iki] = bir.satirlar.map(s => s.ayrinti);
+  assert.ok(ilk.yildiz > iki.yildiz || ilk.yildiz === iki.yildiz && ilk.hamle <= iki.hamle, 'yıldız, sonra hamle sırası');
+  assert.equal((await sql('select public.hn_blocknerd_siralama(101) r')).error, 'err_bad_request');
+  assert.equal((await sql("select public.hn_blocknerd_bolumler('konuk') r")).error, 'err_yok');
+  await assert.rejects(sql("select public.hn_blocknerd_siralama(null, 'takip') r"), { code: '42501' });
+  await gir('baskasi');
+  assert.equal((await sql("select public.hn_blocknerd_siralama(null, 'takip') r")).toplam, 1);
+  await db.exec('reset role');
+  await db.query('insert into public.follows (follower, followee) values ($1,$2)', [kisiler.baskasi, kisiler.uye]);
+  await gir('baskasi');
+  assert.equal((await sql("select public.hn_blocknerd_siralama(1, 'takip') r")).toplam, 2);
+  assert.equal((await sql("select public.hn_siralama('blocknerd','sonsuz') r")).ok, true);
 });
 
 // Gerçek istemci motorunu oynatır. Aynı kayıt, Edge'in kopyasında yeniden yürütülür.
@@ -779,7 +874,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'candynerd', 'candynerd',
+      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
         'chessnerd', ...Array(5).fill('fastnerd'), ...Array(18).fill('noworrynerd'),
         'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
