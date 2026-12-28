@@ -9,7 +9,7 @@ const TASIMA = '20261227200000_nerdhouse_bolumler.sql';
 
 export async function uygula(db) {
   if ((await db.query("select to_regclass('nerdhouse.profiles') is not null v")).rows[0].v) return; // taşıma bir kez yapılır
-  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql') && (BOLUM || ad < TASIMA)).sort();
+  const dosyalar = (await readdir(dizin)).filter(ad => ad.endsWith('.sql') && (BOLUM || ad !== TASIMA)).sort();
   for (const ad of dosyalar) await db.exec(await readFile(new URL(ad, dizin), 'utf8'));
   // Testlerin doğrudan okuyup yazdığı tablolar. Siteler kullanmadığı için gerçek düzende görünümleri yoktur.
   if (BOLUM) await db.exec(`create view public.follows as select * from nerdhouse.follows;

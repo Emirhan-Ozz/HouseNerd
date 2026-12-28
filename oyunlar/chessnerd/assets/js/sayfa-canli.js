@@ -13,8 +13,8 @@ import { BASLANGIC, Konum } from './satranc.js?v=29';
 import { pgnKopyala } from './baglanti.js?v=29';
 import { cal } from './ses.js?v=29';
 import { basar } from './basarim.js?v=29';
-import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=28';
-import { K } from '../../../ortak/js/arkadas.js?v=28';
+import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=29';
+import { K } from '../../../ortak/js/arkadas.js?v=29';
 import { arsivle, sahipKim } from './gecmis.js?v=29';
 import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=29';
 

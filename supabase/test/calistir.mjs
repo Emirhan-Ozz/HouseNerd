@@ -543,7 +543,7 @@ test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t =
   assert.deepEqual(await yaz(ali, 2, { x: 'a'.repeat(524288 - 9) }), { surum: 3 });
   await db.exec('reset role');
   await db.query('delete from auth.users where id=$1', [ali]);
-  assert.deepEqual(await tumu(), [{ sahip: veli, oyun: 'runnerd', surum: 1, veri: { para: 42 } }]);
+  assert.deepEqual(await tumu(), [{ sahip: veli, oyun: 'runnerd', surum: 1, yonetim_surum: 0, veri: { para: 42 } }]);
 });
 
 // Dahili FK tetikleyicileri yeni NerdHouse tablolarına ait referansları uygular.
@@ -2077,4 +2077,135 @@ test('NoWorryNerd · migration oyunlar.js ile aynı; satırlar, tavan, süre ve 
   await db.query("select set_config('request.jwt.claim.sub', '', false)");
   assert.equal((await sql('select public.hn_noworry_zar() r')).ben, null);
   assert.equal((await sql("select public.hn_noworry_zar('yil') r")).error, 'err_bad_request');
+});
+
+test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const uye = async (ad, rol) => {
+    const id = randomUUID();
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id, username, role) values ($1,$2,$3)', [id, ad, rol]);
+    return id;
+  };
+  const ali = await uye('ali', 'user'), veli = await uye('veli', 'user');
+  const konuk = await uye('konuk', 'guest'), admin = await uye('yonetici', 'admin');
+  const gir = async (id, rol = id ? 'authenticated' : 'anon') => {
+    await db.exec('reset role');
+    await db.exec('set role ' + rol);
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id || '']);
+  };
+  const rpc = async (ad, ...p) => (await db.query(
+    'select public.' + ad + '(' + p.map((_, i) => '$' + (i + 1)).join(',') + ') v', p)).rows[0].v;
+  const oku = (oyun, tur, ...p) => rpc('hn_yonetim_oyuncu_oku', ali, oyun, tur, ...p);
+  const yaz = (oyun, tur, id, once, yama) =>
+    rpc('hn_yonetim_oyuncu_yaz', ali, oyun, tur, id, once, yama);
+  const gunluk = (oyun, ...p) => rpc('hn_yonetim_gunluk_oku', ali, oyun, ...p);
+  const geri = id => rpc('hn_yonetim_geri_al', id);
+  const oyuncuYaz = (surum, veri, ...p) => rpc('hn_kayit_yaz', 'runnerd', ali, surum, veri, ...p);
+  const yasak = p => assert.rejects(p, { code: '42501' });
+  const cakisma = { cakisma: true };
+
+  const mac = randomUUID(), yabanciMac = randomUUID(), sonuc = randomUUID(), satranc = randomUUID();
+  await db.query(`insert into public.hn_oyun (oyun,mod,olcu,yon,tavan,az_sure_ms,dogrulama)
+                 values ('tennisnerd','yonetim-test','puan','azalan',10,0,'iki_taraf')`);
+  await db.query(`insert into public.hn_mac (id,kuran,oyun,mod,bitis,durum,kazanan)
+                 values ($1,$2,'tennisnerd','yonetim-test',now(),'onayli',1),
+                        ($3,$2,'tennisnerd','yonetim-test',now(),'onayli',1)`, [mac, veli, yabanciMac]);
+  await db.query(`insert into public.hn_mac_taraf (mac,taraf,sahip${BOLUM ? ',oyun' : ''})
+                 values ($1,2,$2${TENIS})`, [mac, ali]);
+  await db.query(`insert into public.hn_sonuc (id,sahip,oyun,mod,mac,puan,sure_ms,durum,dogrulama)
+                 values ($1,$2,'tennisnerd','yonetim-test',$3,0,123,'onayli','iki_taraf')`, [sonuc, ali, mac]);
+  const satrancTablo = BOLUM ? 'chessnerd.hn_satranc_oyun' : 'public.hn_satranc_oyun';
+  await db.query(`insert into ${satrancTablo} (id,kuran,beyaz,siyah,sure,durum,kazanan,neden,bitis)
+                  values ($1,$2,$2,$3,'5+0','bitti','w','mat',now())`, [satranc, veli, ali]);
+
+  for (const [id, rol] of [[null, 'anon'], [null, 'authenticated'], [konuk], [ali], [veli], [admin, 'service_role']]) {
+    await gir(id, rol);
+    await yasak(oku('runnerd', 'kayit'));
+    await yasak(oku('tennisnerd', 'sonuc'));
+    await yasak(oku('tennisnerd', 'mac'));
+    await yasak(oku('chessnerd', 'satranc'));
+    await yasak(yaz('runnerd', 'kayit', null, null, { veri: {} }));
+    await yasak(yaz('tennisnerd', 'sonuc', sonuc, null, { puan: 1 }));
+    await yasak(yaz('tennisnerd', 'mac', mac, null, { ayrinti: {} }));
+    await yasak(yaz('chessnerd', 'satranc', satranc, null, { neden: 'terk' }));
+    await yasak(gunluk('runnerd'));
+    await yasak(geri(1));
+    await yasak(db.query('select * from hn.yonetim_gunluk'));
+    await yasak(db.query('select hn.yonetim_degistir(null,null,null,null,null,null,null)'));
+  }
+
+  await gir(ali);
+  assert.deepEqual(await oyuncuYaz(0, { simit: 10 }), { surum: 1 });
+  await yasak(rpc('hn_kayit_yaz', 'runnerd', veli, 0, {}, 0));
+  await gir(admin);
+  for (const oyun of oyunlar.filter(o => o !== 'runnerd')) {
+    assert.equal(await oku(oyun, 'kayit'), null);
+    const islem = await yaz(oyun, 'kayit', null, null, { veri: { acilanlar: { hediye: true } } });
+    assert.equal(islem.satir.surum, 1);
+    assert.deepEqual((await geri(islem.gunluk)).satir.veri, {});
+    assert.equal((await oku(oyun, 'kayit')).yonetim_surum, 2);
+  }
+  const eskiBlock = await oku('blocknerd', 'kayit');
+  const sinirdakiVeri = { x: 'a'.repeat(524288 - 9) };
+  const buyuk = await yaz('blocknerd', 'kayit', null, eskiBlock, { veri: sinirdakiVeri });
+  assert.equal(buyuk.satir.veri.x.length, sinirdakiVeri.x.length);
+  assert.deepEqual((await geri(buyuk.gunluk)).satir.veri, eskiBlock.veri);
+  const eski = await oku('runnerd', 'kayit');
+  await assert.rejects(yaz('runnerd', 'kayit', null, eski, { veri: { simit: -1 } }), { code: '22023' });
+  const duzenleme = await yaz('runnerd', 'kayit', null, eski, { veri: { simit: 48, kiyafet: { kep: 1 } } });
+  assert.equal(duzenleme.satir.yonetim_surum, 2);
+  assert.deepEqual(await yaz('runnerd', 'kayit', null, eski, { veri: {} }), cakisma);
+  await gir(ali);
+  assert.deepEqual(await oyuncuYaz(1, { simit: 3 }), cakisma);
+  assert.deepEqual(await oyuncuYaz(2, { simit: 3 }), cakisma);
+  assert.deepEqual(await rpc('hn_kayit_oku', 'runnerd', ali),
+    { surum: 2, yonetim_surum: 2, veri: { simit: 48, kiyafet: { kep: 1 } } });
+  await gir(admin);
+  const ters = await geri(duzenleme.gunluk);
+  assert.deepEqual(ters.satir.veri, eski.veri);
+  assert.equal(ters.satir.yonetim_surum, 3);
+  assert.deepEqual(await geri(duzenleme.gunluk), cakisma);
+  const [son, ilk] = await gunluk('runnerd');
+  assert.deepEqual([ilk.yapan, ilk.sahip, ilk.tur, ilk.onceki, ilk.yeni],
+    [admin, ali, 'kayit', eski, duzenleme.satir]);
+  assert.equal(son.geri_alinan, ilk.id);
+  assert.deepEqual(await gunluk('runnerd', son.id, 1), [ilk]);
+  await gir(ali);
+  assert.deepEqual(await oyuncuYaz(3, { simit: 11 }, 2), cakisma);
+  assert.deepEqual(await oyuncuYaz(3, { simit: 11 }, 3), { surum: 4 });
+
+  await gir(admin);
+  const [s] = await oku('tennisnerd', 'sonuc');
+  assert.equal(s.id, sonuc);
+  assert.deepEqual(await oku('tennisnerd', 'sonuc', s.id, 1), []);
+  const sEdit = await yaz('tennisnerd', 'sonuc', s.id, s, { puan: 1, durum: 'reddedildi' });
+  assert.equal(sEdit.satir.puan, 1);
+  assert.deepEqual((await geri(sEdit.gunluk)).satir, s);
+  const [m] = await oku('tennisnerd', 'mac');
+  assert.equal(m.id, mac);
+  assert.deepEqual(await oku('tennisnerd', 'mac', m.id, 1), []);
+  await assert.rejects(yaz('tennisnerd', 'mac', yabanciMac, null, { ayrinti: {} }), { code: 'P0002' });
+  await assert.rejects(yaz('tennisnerd', 'mac', m.id, m, { kuran: admin }), { code: '22023' });
+  const mEdit = await yaz('tennisnerd', 'mac', m.id, m, { ayrinti: { duzeltme: true } });
+  assert.deepEqual((await oku('tennisnerd', 'mac'))[0].ayrinti, { duzeltme: true });
+  assert.deepEqual((await geri(mEdit.gunluk)).satir, m);
+  const [c] = await oku('chessnerd', 'satranc');
+  assert.equal(c.id, satranc);
+  const cEdit = await yaz('chessnerd', 'satranc', c.id, c, { neden: 'terk' });
+  assert.equal(cEdit.satir.neden, 'terk');
+  assert.deepEqual((await geri(cEdit.gunluk)).satir, { ...c, surum: c.surum + 2 });
+
+  await db.exec('reset role');
+  await db.exec(await readFile(new URL('20261227200100_hn_yonetim.sql', dizin), 'utf8'));
+  await gir(admin);
+  assert.deepEqual(await gunluk('runnerd'), [son, ilk]);
+  await db.exec('reset role');
+  await db.query("update public.profiles set role = 'user' where id = $1", [admin]);
+  await gir(admin);
+  await yasak(oku('runnerd', 'kayit'));
+  await yasak(geri(ters.gunluk));
 });

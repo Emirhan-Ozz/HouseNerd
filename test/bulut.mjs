@@ -18,10 +18,11 @@ async function hazirla(t, oyun = 'candynerd', veri = eski, sql = true) {
       if (p_sahip !== u?.id || p_oyun !== oyun) return { hataDurumu: 403 };
       return kayit.get(u.id) || { surum: 0, veri: null };
     };
-    s.rpc.hn_kayit_yaz = ({ p_sahip, p_oyun, p_veri, p_surum }, u) => {
+    s.rpc.hn_kayit_yaz = ({ p_sahip, p_oyun, p_veri, p_surum, p_yonetim_surum = 0 }, u) => {
       if (p_sahip !== u?.id || p_oyun !== oyun) return { hataDurumu: 403 };
       if (p_surum !== (kayit.get(u.id)?.surum || 0)) return { cakisma: true };
-      kayit.set(u.id, { surum: p_surum + 1, veri: p_veri });
+      if (p_yonetim_surum !== (kayit.get(u.id)?.yonetim_surum || 0)) return { cakisma: true };
+      kayit.set(u.id, { surum: p_surum + 1, veri: p_veri, ...(p_yonetim_surum && { yonetim_surum: p_yonetim_surum }) });
       return { surum: p_surum + 1 };
     };
   };
@@ -177,6 +178,23 @@ describe('hesapta ilerleme', { concurrency: 2 }, () => {
     await b.olana(`${yerel(ali)}.surum === 1`);
     assert.equal(kayit.get(ali.id).veri.acik, 13);
     assert.deepEqual(await b.al(yerel()), eski);
+  });
+
+  test('yönetim sürümü açık cihazdaki değişikliği yedekler ve hesabı açar', async t => {
+    const { b, s, ali, kayit, yerel, gir, online } = await hazirla(t);
+    await gir();
+    await b.olana(`${yerel(ali)}?.surum === 1`);
+    await b.al('K.D.acik = 13; K.sakla()');
+    kayit.set(ali.id, { surum: 2, yonetim_surum: 2, veri: { acik: 20 } });
+    await online();
+    await b.olana(`${yerel(ali)}.yonetim_surum === 2 && K.D.acik === 20`);
+    assert.equal(await b.al('!!' + soru), false);
+    assert.ok(await b.al(`Object.keys(localStorage).some(a => a.includes(':yedek:') && JSON.parse(localStorage[a]).veri.acik === 13)`));
+    assert.equal(s.sayi('/rest/v1/rpc/hn_kayit_yaz'), 1);
+    await b.al('K.D.acik = 21; K.sakla()');
+    await b.olana(`${yerel(ali)}.surum === 3`);
+    assert.equal(kayit.get(ali.id).veri.acik, 21);
+    assert.equal(kayit.get(ali.id).yonetim_surum, 2);
   });
 
   test('çevrimdışı kalıcı geliştirme, yeniden açılış ve ağa dönüş', async t => {

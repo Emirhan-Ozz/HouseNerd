@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 28.12.2026: Oyuncu yönetiminde ilerleme düzenlemesi ve geri alma kayıt sürümünü artırır. Oyun istemcisi yönetim sürümünü alırken çakışan yerel ilerlemeyi yedekler. Sonuç ve maç düzenlemesi okunan satırı beklenen değer olarak alır. Maçta ortak maç ayrıntısı ve puanlı satranç bitiş nedeni düzenlenebilir. Galip ve Glicko-2 geçmişi oyun akışından gelir.
+
 - ChessNerd hız turu: ortak maskot döngüsü (`ortak/js/nerdy.js`) bu görevde değiştirilmedi; dokuz oyunu etkilediği için portal ve ortak paket turuna bırakıldı. Günün bulmacasında sayfadan çıkınca bulmaca baştan oynanır ama harcanan canlar ve ipucu kalır.
 
 - 27.12.2026: İlk tekrar doğrulaması BlockNerd Sonsuz. Güçler sabit başlangıç envanteri ve tohuma bağlı çizgi ödülleriyle yürür. Ek şans seçimi de tohumla tekrarlanır. Biletin oyun süresi 24 saat, hamle kaydı en çok 2048 eylem. Kuyruk `hn_bitir` ile kaydı oluşturup `hn-dogrula` ile devam eder. Kurallara uygun alternatif bir hamle dizisi de aynı puanı üretebilir. Doğrulama, kaydın bu biletle kurulmuş oyunda kurallara uygun tamamlanıp puanı ürettiğini gösterir.

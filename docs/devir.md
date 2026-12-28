@@ -2,6 +2,13 @@
 
 ## Şu anki durum
 
+**Oyuncu yönetimi sunucu tarafı (28.12.2026)** `20261227200100_hn_yonetim.sql` ve ortak bulut istemcisinin 29. sürümü yerelde hazır. Yönetim ekranının sonraki görevi aşağıdaki işlevleri kullanacak.
+  - `hn_yonetim_oyuncu_oku(p_sahip, p_oyun, p_tur, p_son?, p_adet?)`: `kayit` bir nesne ya da null. `sonuc`, `mac` ve ChessNerd için `satranc` azalan UUID sırasıyla birer liste. Son satırın `id` alanı sonraki sayfanın `p_son` değeridir.
+  - `hn_yonetim_oyuncu_yaz(p_sahip, p_oyun, p_tur, p_satir, p_once, p_yama)`: okunan tam satırı `p_once` ile gönder. Kayıtta `p_satir` null ve yama `{veri: tamOyunKaydı}`. Sonuçta puan, süre, ayrıntı ve onay durumu, bitmiş ortak maçta ayrıntı, bitmiş puanlı satrançta bitiş nedeni düzenlenir. Maç kazananı ve Glicko-2 geçmişi yetkili oyun akışından gelir.
+  - `hn_yonetim_gunluk_oku(p_sahip, p_oyun, p_son?, p_adet?)` ve `hn_yonetim_geri_al(p_gunluk)`: günlükte yapan, hedef, satır, önceki ve yeni değer var. Yazma ve geri alma `{satir, gunluk}` ya da `{cakisma:true}` döndürür. Çakışmada satırı yeniden oku. İlk kaydı geri almak varsayılan ilerlemeyi getirir ve sürümü artırır.
+  - Oyuncunun cihazı bir sonraki eşitlemede yerel ilerlemeyi yedekleyip yönetim sürümünü alır. Eski açık sayfalar bu sürümden sonraki yazma için yenilenmeli. Canlıya uygulanmadı. SQL kurulumu için Deniz'in onayı bekleniyor.
+  - Doğrulandı. `node supabase/test/calistir.mjs` standart düzende 26/26, `BOLUM=1` ile 26/26, `node test/bulut.mjs` 18/18 geçti. Yönetim testi en büyük kayıt boyutunda düzenleme ve migration yeniden uygulamasıyla iki düzende de tekrar geçti.
+
 **Mobil düzeltmeler YAYINDA (28.12.2026)** Buluttan devralındı. Bilgisayarda: tam kontrolde düşen üç test tek başına geçti (sonuc 8/8, hesap-ekran 22/22, motor kopyası yalnız satır sonu farkıydı); 46 sayfa 320, 360, 430 ve 740x360ta yana taşma ve hata vermiyor; 1440 görünümü yayındakiyle aynı. WordNerd yarısı da yayında.
   - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
   - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).

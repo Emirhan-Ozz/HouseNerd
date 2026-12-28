@@ -8,6 +8,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 ## Supabase
 
+- Oyuncu yönetimi RPC'leri için `supabase/migrations/20261227200100_hn_yonetim.sql`. Deniz'in onayıyla, oynayan cihazların ortak paket 29'a erişebildiği doğrulandıktan sonra uygulanacak.
+
 1. WordNerd projesinde `supabase/migrations/20261227040000_hn_kayit.sql` dosyasını çalıştır. Üyelerin kişisel ilerlemesini saklar. Uygulanana kadar oyunlar yerelde kaydeder.
 2. Ardından `supabase/migrations/20261227040100_hn_sonuc.sql` dosyasını çalıştır. Oyun kuralları, biletler, sonuçlar ve maç tablolarını oluşturur. Çevrimiçi sonuç akışı için sonraki migration'lar ve ilgili oyun kuralları da gerekir.
 3. Sonra `supabase/migrations/20261227040200_hn_bilet.sql` dosyasını çalıştır. `hn_basla` ve `hn_bitir` işlevlerini ve `hn_oyun` tablosuna `puan_hizi` ile `ayrinti_sinir` sütunlarını ekler. WordNerd'in `take_attempt` işlevini kullanır.

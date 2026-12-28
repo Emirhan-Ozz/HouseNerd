@@ -2,10 +2,10 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=20';
 import { T, dil } from './dil.js?v=20';
 import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=20';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=28';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=29';
 import { ses } from './ses.js?v=20'; import { oda } from './oda.js?v=20'; import { azHareket } from './parca.js?v=20';
 const kok = document.documentElement;
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=28').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});
 const SAYFA = { '': () => import('./sayfa-ana.js?v=20'), rakip: () => import('./sayfa-rakip.js?v=20'), mac: () => import('./sayfa-mac.js?v=20'), ikili: () => import('./sayfa-ikili.js?v=20'), canli: () => import('./sayfa-canli.js?v=20'), okul: () => import('./sayfa-okul.js?v=20'), gunluk: () => import('./sayfa-gunluk.js?v=20'), dakika: () => import('./sayfa-dakika.js?v=20'), dolap: () => import('./sayfa-dolap.js?v=20'), gecmis: () => import('./sayfa-gecmis.js?v=20'), profil: () => import('./sayfa-gecmis.js?v=20') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };

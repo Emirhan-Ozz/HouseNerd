@@ -1,6 +1,6 @@
 // Puanlı canlı oyunun sunucu yanı (docs/plan.md bölüm 6). Hakem hn-satranc fonksiyonudur: saat, sıra, sonuç ve
 // rating oradan gelir. Anlık kanal yalnızca hamleyi hızlı göstermek ve "durum değişti" demek içindir.
-import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=28';
+import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=29';
 import { D, sakla } from './kayit.js?v=29';
 import { T } from './dil.js?v=29';
 import { $, $$, esc } from './parca.js?v=29';

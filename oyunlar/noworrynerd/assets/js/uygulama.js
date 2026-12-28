@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=19';
 import { T, dil } from './dil.js?v=19';
 import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=19';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=28';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=29';
 import { ses } from './ses.js?v=19';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=19'), oyunlar: () => import('./sayfa-liste.js?v=19'), oyna: () => import('./sayfa-oyun.js?v=19'), yaris: () => import('./sayfa-oyun.js?v=19'), gunluk: () => import('./sayfa-gunluk.js?v=19'), defter: () => import('./sayfa-defter.js?v=19'), siralama: () => import('./sayfa-siralama.js?v=19'), profil: () => import('./sayfa-siralama.js?v=19') };
@@ -41,4 +41,4 @@ addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 git();
 // Üyenin sırada kalan sonuçları oyun açılmadan da gider.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=28').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});

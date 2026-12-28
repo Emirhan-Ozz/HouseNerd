@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=28';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=29';
 import { BOLUMLER } from './bolumler.js?v=18';
 const ANAHTAR = 'blocknerd-1';
 /** bolum: { 12: { y: yıldız, p: puan, h: hamle } } · skor: sonsuzun en iyi onu [{ p, c, k, w, t }] · gun: { '2026-12-25': { n, p } } · yarim: yarım kalan sonsuz oyun { w, o } */

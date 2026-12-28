@@ -1,6 +1,6 @@
 // NerdHouse yönetim paneli. Düğmesi yalnız yöneticide görünür; yetkiyi sunucu denetler (admin_* işlevleri yönetici olmayana err_forbidden döner).
 // Üyeler ve yedekler WordNerd'ün yönetici işlevleriyle okunur: admin_users, admin_user_delete, admin_backups, admin_backup_now, admin_backup_get.
-import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=28';
+import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=29';
 
 const en = document.documentElement.lang === 'en';
 const T = (tr, e) => (en ? e : tr);
@@ -41,7 +41,7 @@ const GENEL = T('Sunucuya ulaşılamadı. Bağlantını kontrol edip yeniden den
 /** { veri } ya da { hata: okunur yazı } */
 async function cagir(ad, args) {
   try {
-    H ||= await import('../../../oyunlar/ortak/js/hesap.js?v=28');
+    H ||= await import('../../../oyunlar/ortak/js/hesap.js?v=29');
     const r = await H.rpc(ad, args);
     if (r.hata) return { hata: HATA[r.hata] || GENEL };
     if (!r.veri?.ok) return { hata: HATA[r.veri?.error] || GENEL };

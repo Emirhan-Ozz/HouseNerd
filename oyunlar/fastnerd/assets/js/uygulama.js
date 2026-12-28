@@ -1,6 +1,6 @@
 // FastNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D yol hep aynıdır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=17'; import { T, dil } from './dil.js?v=17'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, kisaSayi, azHareket, bildir, kopyala } from './parca.js?v=17'; import { ses, sesHazirla } from './ses.js?v=17'; import { oda, odaAc, kaliteKur } from './oda.js?v=17'; import { DUNYA } from './dunyalar.js?v=17'; import { KAMERA } from './sahne.js?v=17';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=28';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=29';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=17'), sur: () => import('./sayfa-oyun.js?v=17'), yaris: () => import('./sayfa-oyun.js?v=17'), garaj: () => import('./sayfa-garaj.js?v=17'), gunluk: () => import('./sayfa-gunluk.js?v=17'), skorlar: () => import('./sayfa-skorlar.js?v=17'), siralama: () => import('./sayfa-siralama.js?v=17'), profil: () => import('./sayfa-siralama.js?v=17') };
 /** Arkadaşlar ortak pakettendir; Günün Yolu'nda gidilen metre listelerinde görünür */

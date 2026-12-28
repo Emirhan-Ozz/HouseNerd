@@ -63,7 +63,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
 
   function ac(m) {
     const eski = oku(anahtar), misafir = nesne(eski) ? eski : {};
-    k = { id: m?.id, ad: m?.username, surum: 0, anahtar, ayar: null };
+    k = { id: m?.id, ad: m?.username, surum: 0, yonetim_surum: 0, anahtar, ayar: null };
     if (!m) uygula(misafir);
     else {
       k.anahtar += ':uye:' + m.id;
@@ -73,6 +73,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
       const aktar = !kayit && !ham(ilkUye);
       const veri = kayit?.veri ?? (aktar ? misafir : {});
       k.surum = kayit?.surum || 0;
+      k.yonetim_surum = kayit?.yonetim_surum || 0;
       k.sifirla = kayit?.sifirla || false;
       k.son = ham(k.anahtar);
       uygula({ ...veri, ...sec(misafir, ayarlar) });
@@ -89,7 +90,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
     // Diğer sekme yerel kopyayı güncellemişse onu yedekle. Sürümünü
     // devralma, yoksa henüz görülmemiş bir sunucu kaydı ezilebilir.
     if (simdi && simdi !== a.son && !depola(a.anahtar + ':yedek:' + Date.now(), oku(a.anahtar))) return false;
-    if (!depola(a.anahtar, { ad: a.ad, surum: a.surum, sifirla: a.sifirla, veri })) return false;
+    if (!depola(a.anahtar, { ad: a.ad, surum: a.surum, yonetim_surum: a.yonetim_surum, sifirla: a.sifirla, veri })) return false;
     a.son = ham(a.anahtar);
     return true;
   }
@@ -120,7 +121,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
     try { localStorage.setItem('nerd-sonuc-sil:' + oyun + ':' + (k.id || 'misafir'), Date.now()); } catch { /* depo kapalı */ }
     if (k.id) {
       const veri = { ...bos, ...sec(ilk(), yerel) };
-      depola(k.anahtar, { ad: k.ad, surum: k.surum, sifirla: true, veri });
+      depola(k.anahtar, { ad: k.ad, surum: k.surum, yonetim_surum: k.yonetim_surum, sifirla: true, veri });
     } else {
       try { localStorage.removeItem(anahtar); } catch { /* depo kapalı */ }
     }
@@ -143,7 +144,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
       if (bekle) yaz();
       ac(m);
     }
-    if (!m || k.ertele) return;
+    if (!m) return;
     // Bekleyen soru için oyun boyunca sunucuya tekrar tekrar sorma.
     if (k.beklet) {
       if (document.hidden) return;
@@ -166,7 +167,25 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
     if (r.hata === 'sunucu') return planla(30000);
     const uzak = r.veri;
     if (!Number.isInteger(uzak?.surum) || uzak.surum < 0 || (uzak.surum && !nesne(uzak.veri))) return;
+    const yonetim = uzak.yonetim_surum ?? 0;
+    if (!Number.isInteger(yonetim) || yonetim < 0 || yonetim > uzak.surum) return;
     const veri = kopya(ilerleme(D)), sunucu = birlestir(kopya(bos), ilerleme(uzak.veri || {}));
+    // Yönetim düzeltmesi, daha önce ertelenmiş bir çakışmadan veya sıfırlamadan önce gelir.
+    if (yonetim > a.yonetim_surum) {
+      if (!ayni(veri, sunucu)) {
+        if (mesgul() || document.hidden) { a.beklet = true; return planla(1000); }
+        const yedek = { ad: a.ad, surum: a.surum, yonetim_surum: a.yonetim_surum,
+          sifirla: a.sifirla, veri: { ...veri, ...sec(D, yerel) } };
+        if (!depola(a.anahtar + ':yedek:' + Date.now(), yedek)) return;
+      }
+      clearTimeout(bekle); bekle = null;
+      a.surum = uzak.surum; a.yonetim_surum = yonetim; a.sifirla = false; a.ertele = false;
+      uygula({ ...sunucu, ...sec(D, ayarlar), ...sec(D, yerel) });
+      if (!ayni(sec(D, ayarlar), a.ayar)) yaz();
+      else saklaUye(a);
+      return;
+    }
+    if (a.ertele || yonetim < a.yonetim_surum) return;
     if (ayni(veri, sunucu)) {
       if (a.surum !== uzak.surum || a.sifirla) {
         a.surum = uzak.surum; a.sifirla = false; saklaUye(a);
@@ -196,7 +215,8 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
         return;
       }
     }
-    const w = await H.rpc('hn_kayit_yaz', { ...args, p_surum: uzak.surum, p_veri: veri });
+    const yonetimArg = yonetim ? { p_yonetim_surum: a.yonetim_surum } : {};
+    const w = await H.rpc('hn_kayit_yaz', { ...args, ...yonetimArg, p_surum: uzak.surum, p_veri: veri });
     if (!guncel(a)) return;
     if (w.veri?.cakisma) return planla();
     if (w.hata === 'sunucu') return planla(30000);
