@@ -1,7 +1,7 @@
 // Tek 3B sahne: sokak, Nerdy, kitap ve kamera. Sayfalar değişse de tuval aynı kalır; koşuyu da burası oynatır.
 import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=30';
-import { M, V } from './gl.js?v=21'; import { Cizer, renk } from './cizer.js?v=21'; import { atlasCiz, ufukCiz } from './atlas.js?v=21'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=21'; import { Kosan, BUYUK } from './kosan.js?v=21'; import { KIYAFET } from './kiyafet.js?v=21'; import { Dunya, temaOrguleri } from './dunya.js?v=21'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=21';
-import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=21'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=21';
+import { M, V } from './gl.js?v=22'; import { Cizer, renk } from './cizer.js?v=22'; import { atlasCiz, ufukCiz } from './atlas.js?v=22'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=22'; import { Kosan, BUYUK } from './kosan.js?v=22'; import { KIYAFET } from './kiyafet.js?v=22'; import { Dunya, temaOrguleri } from './dunya.js?v=22'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=22';
+import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=22'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=22';
 const { sin, cos, PI, abs, min, max } = Math, yum = t => t * t * (3 - 2 * t), AZ = (a, v, b) => min(b, max(a, v)), RNK = ['#e23b2e', '#ffcf3d', '#2f9ed8', '#5cb85c', '#ff8a3d', '#ffffff'].map(renk), SARI = renk('#ffd23f'), TOZ = renk('#d9c8ab'), BEYAZ = [1, 1, 1];
 
 /** Yalnız bir temada görünen örgüler başta değil, tema seçilince yüklenir */
@@ -19,6 +19,8 @@ const IZ = {
 export class Sahne {
   constructor(tuval, tema = 'istanbul') {
     this.tuval = tuval; const mobil = matchMedia('(pointer: coarse)').matches; this.c = new Cizer(tuval, { golge: mobil ? 1024 : 2048 }); this.oranSinir = mobil ? 1.75 : 2; this.n = new Kosan(this.c, KIYAFET.kosucu); this.atlasT = atlasCiz(); this.atlas = this.c.doku(this.atlasT); this.ufuklar = {}; this.ucgen = yukle(this.c, TEMEL); this.c.getir = ad => yukle(this.c, [ad]); this.tema = temaBul(tema); this.az = false;
+    this.tuvalOlcu = tuval.getBoundingClientRect();
+    new ResizeObserver(([e]) => { this.tuvalOlcu = e.contentRect; }).observe(tuval);
     document.fonts?.load("60px 'Bungee'", 'ĞÜŞİÖÇ').then(l => { if (l.length) this.atlas = this.c.doku(atlasCiz(this.atlasT), { eski: this.atlas }); }).catch(() => { /* yazı tipi gelmezse yedeğiyle kalır */ });
     this.z = 0; this.p = []; this.cekilen = []; /* kareden önce yapılacak küçük çizimler: dolabın resimleri */ this.ondeki = []; this.mod = 'vitrin'; this.kam = { goz: [0, 2, 5], hedef: [0, 1, 0], fov: .9, kay: [0, 0] }; this.sars = 0; this.vz = 6; this.dinle = null; this.dur = false; this.kitapY = { x: 2.2, y: 1.7, z: -3.2, yon: 0, b: 1 }; this.dunyaKur(1, 0); this.once = performance.now(); this.sure = []; const kare = t => { this.istek = requestAnimationFrame(kare); this.kare(t); }; this.istek = requestAnimationFrame(kare);
     tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(this.istek); this.dinle?.({ t: 'koptu' }); dispatchEvent(new Event('rn:koptu')); });
@@ -40,7 +42,7 @@ export class Sahne {
   canlan() { this.k.canlan(); this.bitisT = 0; this.sersem = 0; this.kapanis = null; this.eski = { s: this.k.s, x: this.k.x, y: this.k.y }; this.patlat(this.k.x, 1, this.k.s + 1, 18, 'konfeti'); }
 
   kare(t) {
-    const menu = this.mod !== 'kosu', sakin = menu || this.dur; if ((this.seyrek ||= new Seyrek()).atla(t, sakin, menu && !this.ondeki.length)) return; const ham = (t - this.once) / 1000; this.once = t; const dt = min(.05, max(0, ham)); if (document.hidden) return; if (!(TELEFON && sakin)) this.kalite(ham); const k = this.tuval.getBoundingClientRect(); if (k.width < 2) return; this.c.boyut(k.width, k.height, min(this.oranSinir, devicePixelRatio || 1)); this.oran = k.width / k.height; if (!this.dur) this.z += dt; for (const f of this.ondeki.splice(0, 2)) f(); this.mod === 'kosu' ? this.kosuKare(this.dur ? 0 : dt) : this.vitrinKare(dt); this.her?.(this.dur ? 0 : dt);
+    const menu = this.mod !== 'kosu', sakin = menu || this.dur; if ((this.seyrek ||= new Seyrek()).atla(t, sakin, menu && !this.ondeki.length)) return; const ham = (t - this.once) / 1000; this.once = t; const dt = min(.05, max(0, ham)); if (document.hidden) return; if (!(TELEFON && sakin)) this.kalite(ham); const k = this.tuvalOlcu; if (k.width < 2 || k.height < 2) return; this.c.boyut(k.width, k.height, min(this.oranSinir, devicePixelRatio || 1)); this.oran = k.width / k.height; if (!this.dur) this.z += dt; for (const f of this.ondeki.splice(0, 2)) f(); this.mod === 'kosu' ? this.kosuKare(this.dur ? 0 : dt) : this.vitrinKare(dt); this.her?.(this.dur ? 0 : dt);
   }
   /** Kare hızı düşerse çözünürlüğü, sonra gölgeyi kısar. Kısmak bir şey kazandırmadıysa (ekranın kendisi yavaşsa) eski hâline döner ve bir daha denemez */
   kalite(s) {
@@ -60,6 +62,15 @@ export class Sahne {
   kosuKare(dt) {
     const k = this.k; if (this.giris < 1) this.giris = min(1, this.giris + dt / 1.15);
     if (dt && !k.bitti) { this.bir += dt; while (this.bir >= ADIM) { this.eski = { s: k.s, x: k.x, y: k.y }; this.surucu?.adim(); for (const e of k.adim(ADIM)) this.olay(e); this.bir -= ADIM; if (k.bitti) break; } }
+    // Test sürücüsü yalnız ilerideki işaretleri kullanır. Geçilen işaretleri
+    // koşu bitene kadar tutmaya gerek yoktur.
+    const rota = k.p.rota;
+    let gecilen = 0;
+    while (gecilen < rota.length && rota[gecilen].s < k.s - 30) gecilen++;
+    if (gecilen) {
+      rota.splice(0, gecilen);
+      if (this.surucu) this.surucu.i = max(0, this.surucu.i - gecilen);
+    }
     const a = k.bitti ? 1 : this.bir / ADIM, e = this.eski, s = e.s + (k.s - e.s) * a, x = e.x + (k.x - e.x) * a, y = e.y + (k.y - e.y) * a; if (k.bitti) { this.bitisT += dt; }
     const bitik = k.bitti, uc = k.g.marti > 0, sm = semtNo(s, this.ilk, this.tema); if (sm !== this.semt) { if (this.semt >= 0 || s < 50) this.dinle?.({ t: 'semt', no: sm }); this.semt = sm; } this.d.ciz(s, this.z, { kamY: this.kamY, az: this.az }); this.nesneler(k, s);
     // Nerdy

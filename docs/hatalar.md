@@ -265,3 +265,38 @@ Kare ve ilk çizim farkları gürültüdür (tek tük uzun kare ortalamayı %1 d
 8 ve 9 Top kural köşeleri (açılışta 8, erken 8, 8 + beyaz, açık masada 8, faulde 9, kombine 9; `test/fizik.mjs` 425/425); falso (geri çekme, takip, yan falsonun banttan sapma yönü); Atış Okulu'nun 48 atışı ve nişan payları (`test/icerik.mjs`); WebGL2 yokken 2B masa (`getContext('webgl2')` kapatılarak ve `?duz` ile telefon dikey/yatay: bota karşı 8 ve 9 Top, iki kişi 8 Top, Atış Okulu, Günün Masası); 3B masaüstünde aynı maçlar; canlı maçta ortada kaybolan vuruş iletisinin nabızla tamamlanması (gerçek fizik, iki tarafta aynı top konumları). Gerçek telefon, gerçek ağ kopması ve canlı Supabase denenmedi.
 
 **Kalan:** bota ve aynı ekranda oynanan maçta toplar dönerken çıkılırsa o vuruş geri alınmış olur (maç vuruş bitince kaydedilir). Skora başka kimse bağlı olmadığı için bırakıldı.
+
+## RunNerd hata ve hız turu (28.12.2026, sürüm 22)
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| Telefonda birinci parmakla sola kaydırırken ikinci parmağı da ekrana koy. | CDP dokunma dizisinde koşu girdisi boş kaldı. Birinci parmağın hareketi işlenmedi. | `sayfa-kos.js` ilk parmağın kimliğini bırakılana veya hareket iptal edilene kadar korur. Mola ve çıkışta bekleyen hareket temizlenir. `runnerd.css` yarışta da koşunun dokunma kurallarını uygular. |
+| 1000 puanlık meydan okumada tam 1000 puana gel ve koşuyu bitir. | Hedef göstergesi eşitlikte “Hedefi geçtin” dedi. Sonuçta eşitlik kazanma sayılmıyordu. | `hud.js` göstergenin dolmasını ayrı, hedefi geçmeyi ayrı hesaplar. Günün Koşusu da kişisel rekor bildirimini ancak eski puan aşılınca verir. |
+| Yarışta son ara güncelleme 71,9, mevcut puan 87,9 iken geri tuşuyla çık. | Tarayıcıda bitmiş yarış `{p:72,b:1}` olarak kaldı. | `sayfa-kos.js` ara göstergeyi ve bitişi sonuç ekranındaki tam puanla günceller. Çıkışta son puanı kullanır. `uygulama.js` bağlantı ve geri tuşu için tek çıkış onayı açar. Ortak yarış çubuğu RunNerd kendi onayını yönetirken bağlantıya ayrıca müdahale etmez. |
+| Serbest koşuda ceza öde, kayıt kuyruğunun boşalmasını bekle ve sayfayı yenile. | `pagehide` sonunda yerel kayıtta 500 simit ve 0 koşu kaldı. Beklenen 400 simit ve 1 koşuydu. | `sayfa-kos.js` sonucu `pagehide` sırasında hesaplar ve ortak kayıt modülünün `hemenSakla` işleviyle bekleyen ilerlemeyi aynı olay içinde yazar. |
+| 3000 metre koş ve parkur rota dizisini say. | Aynı tohumla tutulan rota işareti 50 m civarında 14, 3000 m civarında 192 oldu. Gerideki işaretler çizim ve oyun girdileri için gereksizdi. | `sahne.js` 30 m'den fazla geride kalan işaretleri bırakır ve test sürücüsünün dizinini buna göre düzeltir. Kural motoru ve sunucu tekrar biçimi aynı kalır. |
+
+### Önce ve sonra
+
+Başsız Chrome, masaüstü 960×600 ve dokunmatik telefon taklidi 390×760, DPR 1. Dış HTTP ve WebSocket bağlantıları kesildi. `d62745a` ve çalışma ağacı aynı düzenekte ve sırayla ölçüldü. İstek sayısı ve kaynak gövdeleri ana menü ile ilk WebGL çizimi hazır olduğunda alındı. İlk çizim süresi gezinmeden ilk WebGL çizim komutuna kadardır. Adaptif çözünürlük koşu örneklerinde sabitlendi. Sabit 15838 tohumunda gerçek motor 3000 m'yi geçti. Örnek araları çizimsiz ilerletildi. 50, 950, 1950 ve 3000 m civarında 50'şer çizilmiş kare ölçüldü. “En kötü %1”, 200 örnekteki en uzun iki sürenin ortalamasıdır.
+
+| Ölçüm | Masaüstü önce → sonra | Telefon önce → sonra |
+| --- | ---: | ---: |
+| Açılış istek sayısı | 52 → 52 | 52 → 52 |
+| Açılış kaynak gövdeleri (KiB) | 600,5 → 601,3 | 600,5 → 601,3 |
+| İlk WebGL çizim komutu (ms) | 698,8 → 494,0 | 508,6 → 504,4 |
+| Kare aralığı, ortalama / en kötü %1 (ms) | 7,64 / 65,95 → 7,05 / 13,95 | 14,34 / 58,95 → 14,34 / 59,00 |
+| Kare işlevi, ortalama / en kötü %1 (ms) | 1,49 / 2,45 → 1,37 / 2,70 | 1,50 / 2,90 → 1,36 / 2,05 |
+| CDP düzen hesapları, adet / toplam ms | 84 / 20,86 → 67 / 20,11 | 130 / 40,58 → 109 / 28,72 |
+| Çöp toplamadan sonra JS belleği, 50 m → 3000 m (MiB) | 2,96 → 3,33 / 3,05 → 3,37 | 3,08 → 3,30 / 3,53 → 3,42 |
+| 3000 m civarında rota işareti / sürücü girdisi | 192 / 136 → 14 / 136 | 192 / 136 → 14 / 136 |
+
+`hud.js` simit sıçramasını düzen okumadan yeniden başlatır ve sayaç sayılarını tam değer değiştiğinde biçimlendirir. `sahne.js` tuvalin CSS boyutunu `ResizeObserver` ile izler. Düzen hesapları iki ekranda da azaldı. Eşleştirilmiş ölçümde telefonun kare aralığı aynı kaldı. Son kayıt düzeltmesinden sonraki tekrar ölçümünde 52 istek ve 601,4 KiB, masaüstünde 64 ve telefonda 104 düzen hesabı görüldü. İlk çizim ve en kötü kareler çalıştırmalar arasında değişti. Toplam JS belleğinde ölçülebilir bir düşüş görülmedi. Ölçüm GPU belleğini kapsamaz.
+
+### Denetim
+
+- İki ekranda da 3000 m geçildi, 697 simit toplandı ve beş güç doğal parkurda alındı. Çift Puan 2, Martı 1, Mıknatıs 5, Baret 2, Zıpzıp Pabuç 1. `node oyunlar/runnerd/test/parkur.mjs 40 3000` aynı fizik motorunda 40/40 parkuru geçti.
+- CDP ile tek ve çift parmak, uzun kaydırmada tek şerit, zıplama, kayma, hareket iptali ve ekran döndürme denendi. Mola, devam sayacı, geri tuşu, bağlantıdan ayrılma, çevrimdışı ceza ödeme, bozuk ve eski kayıt, dil, tema ve yenileme için tarayıcı regresyonları eklendi. Yarışta rakiple eşit tam puan berabere gösterildi.
+- Başsız Chrome arka plan sekmelerini görünür sayabildiği için görünürlük olayı denetimli üretildi. Geri sayım sırasında gizlenince koşu yeniden molaya döndü. Yarış yerelde hazırlanmış arkadaş kaydıyla başlatıldı. Gerçek telefon, Safari ve iki oyuncu arasında canlı yarış aktarımı ölçülmedi.
+- Son hedefli kontrolde `node kontrol.mjs runnerd` 6 test dosyası ve 20 sayfa açılışını 0 sorunla tamamladı. `node supabase/motor-kopyala.mjs --kontrol` ve `git diff --check` geçti.
+- Tekrar: `RUNNERD_OLC=1` ile `node --test oyunlar/runnerd/test/hiz-turu.mjs`. Önceki sürüm için ayrıca `RUNNERD_ONCE=d62745a` ve `--test-name-pattern 3000` kullanılır.

@@ -127,7 +127,8 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
     }
   }
   ac(uye());
-  globalThis.addEventListener?.('pagehide', () => { if (!silindi && bekle) yaz(); });
+  const hemenSakla = () => { if (!silindi && bekle) yaz(); };
+  globalThis.addEventListener?.('pagehide', hemenSakla);
 
   function planla(ms = 0) {
     if (!H || silindi) return;
@@ -234,7 +235,7 @@ export function kayitKur(anahtar, ilk, duzelt = () => {}) {
     addEventListener('pageshow', e => { if (e.persisted) planla(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) planla(); });
   }
-  return { D, sakla, hepsiniSil, silmeNotu, bulutBagla };
+  return { D, sakla, hemenSakla, hepsiniSil, silmeNotu, bulutBagla };
 }
 
 function ozet(oyun, d, T) {

@@ -1,5 +1,5 @@
 // Yolun iki yanı: binalar, arka sıra, uzak manzara, ağaçlar, lambalar, deniz, hava. Parkurdan bağımsız, tohumlu; oyuna etkisi yoktur.
-import { M } from './gl.js?v=21'; import { SEMT_BOY, TEMA, semtNo } from './mekan.js?v=21'; import { renk } from './cizer.js?v=21'; import { rng } from './parkur.js?v=21';
+import { M } from './gl.js?v=22'; import { SEMT_BOY, TEMA, semtNo } from './mekan.js?v=22'; import { renk } from './cizer.js?v=22'; import { rng } from './parkur.js?v=22';
 const { sin, cos, PI, floor, max, min } = Math, ILERI = 150, SOLA = M.dy(PI / 2), SAGA = M.dy(-PI / 2), BIR = M.bir(), AYNA = M.olc(-1, 1, 1), kaydir = (m, dz) => { const o = m.slice(); o[14] += dz; return o; }, mod = (a, b) => ((a % b) + b) % b, kar_ = i => mod(sin(i * 127.1) * 43758.5453, 1);
 const TEKNE = ['#e23b2e', '#ffffff', '#2f7fd6', '#ffcf3d'].map(renk), UCAN = ['#ff5a7a', '#ffd23f', '#35ffa8', '#7fd8ff', '#c77bff'].map(renk), YAPRAKR = ['#ff9cc9', '#ffd0e2', '#ff7fbb', '#fff0f6'].map(renk);
 const AGAC = new Set(['agac', 'cam', 'palmiye', 'koknar', 'erguvan', 'agacYil']), YARIM = new Set(['neonOk', 'robot', 'kardanAdam', 'otomat', 'atari', 'inek', 'holoSimit', 'pamukSeker', 'hediye', 'cesme', 'kizak', 'sekerBaston']);

@@ -1,8 +1,8 @@
 // RunNerd'in iskeleti: üst çubuk, ayarlar, sayfalar arası geçiş. Sayfalar sayfa-*.js dosyalarındadır; arkadaki 3B sokak hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla } from './kayit.js?v=21'; import { T, dil } from './dil.js?v=21'; import { $, $$, esc, simge, simit, sayi, kisaSayi, pencere, sor, azHareket } from './parca.js?v=21'; import { ses } from './ses.js?v=21'; import { S } from './sahnem.js?v=21'; import { gunTemizle } from './sonuc.js?v=21'; import { bugun } from './kayit.js?v=21'; import { bildir, kopyala } from './parca.js?v=21';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=30';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla } from './kayit.js?v=22'; import { T, dil } from './dil.js?v=22'; import { $, $$, esc, simge, simit, sayi, kisaSayi, pencere, sor, azHareket } from './parca.js?v=22'; import { ses } from './ses.js?v=22'; import { S } from './sahnem.js?v=22'; import { gunTemizle } from './sonuc.js?v=22'; import { bugun } from './kayit.js?v=22'; import { bildir, kopyala } from './parca.js?v=22';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=31';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=21'), kos: () => import('./sayfa-kos.js?v=21'), yaris: () => import('./sayfa-kos.js?v=21'), gunluk: () => import('./sayfa-gunluk.js?v=21'), meydan: () => import('./sayfa-meydan.js?v=21'), gorev: () => import('./sayfa-gorev.js?v=21'), dolap: () => import('./sayfa-dolap.js?v=21'), defter: () => import('./sayfa-defter.js?v=21'), siralama: () => import('./sayfa-siralama.js?v=21'), profil: () => import('./sayfa-siralama.js?v=21') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=22'), kos: () => import('./sayfa-kos.js?v=22'), yaris: () => import('./sayfa-kos.js?v=22'), gunluk: () => import('./sayfa-gunluk.js?v=22'), meydan: () => import('./sayfa-meydan.js?v=22'), gorev: () => import('./sayfa-gorev.js?v=22'), dolap: () => import('./sayfa-dolap.js?v=22'), defter: () => import('./sayfa-defter.js?v=22'), siralama: () => import('./sayfa-siralama.js?v=22'), profil: () => import('./sayfa-siralama.js?v=22') };
 /** Arkadaşlar ortak pakettendir; günün en iyi koşusu listelerinde görünür */
 export const eko = arkadaslik({ oyun: 'runnerd', ad: 'RunNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, pencere, sor, bildir, kopyala, sonuc: () => { const p = D.gun[bugun()]?.p; return p ? { p } : null; }, mesgul: () => !!kapat?.suruyor?.() });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['muzik', 'muzik', 'Koşu müziği', 'Running music'], ['sakin', 'eye', 'Az hareket', 'Reduce motion']];
@@ -29,7 +29,7 @@ function menu(s) {
 }
 document.addEventListener('click', e => { const x = s => e.target.closest?.(s); if (x('#ayarBtn')) { ses('dugme'); return ayarlar(); } if (x('.atla')) { e.preventDefault(); $('#main').focus(); return; } if (x('.dug, .yuv, .ok, .marka, .cuzdan')) ses('dugme'); });
 
-let kapat = null, sira = 0, simdiki = location.hash;
+let kapat = null, sorulan = null, sira = 0, simdiki = location.hash;
 export async function git(ayni = false) {
   simdiki = location.hash; const [yol, soru] = location.hash.replace(/^#\/?/, '').split('?'), [ad, ...ek] = yol.split('/'), no = ++sira, ana = $('#main'), s = SAYFA[ad] ? ad : ''; try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); menu(s); kok.classList.toggle('oyunda', s === 'kos' || s === 'yaris'); const baslik = b => { document.title = (b ? b + ' · ' : '') + 'RunNerd'; }; baslik('');
   if (!S) { ana.innerHTML = `<section class="levha orta"><h1>${T('Sokak açılamadı', 'The street did not open')}</h1><p>${T('RunNerd üç boyutlu çizim (WebGL2) istiyor, bu tarayıcı onu vermedi. Tarayıcını güncelle ya da ayarlarından donanım hızlandırmayı aç.', 'RunNerd needs 3D graphics (WebGL2) and this browser did not provide it. Update your browser or turn on hardware acceleration in its settings.')}</p><a class="dug" href="../../web/index.html">NerdHouse</a></section>`; return; }
@@ -38,7 +38,20 @@ export async function git(ayni = false) {
   const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(q => { try { return decodeURIComponent(q); } catch { return q; } }), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2, cuzdan }) || null; if (no !== sira) { k?.(); return; } kapat = k;
 }
 /* Koşu sürerken geri tuşu ya da başka bir bağlantı: önce sorulur */
-addEventListener('hashchange', async () => { if (location.hash === simdiki) return; if (kapat?.suruyor?.()) { const hedef = location.hash, eski = simdiki; history.pushState(null, '', eski); if (await kapat.onay()) location.hash = hedef; return; } git(); });
+addEventListener('hashchange', async () => {
+  if (location.hash === simdiki) return;
+  const kosu = kapat;
+  if (!kosu?.suruyor?.()) { git(); return; }
+  const hedef = location.hash;
+  history.pushState(null, '', simdiki);
+  if (sorulan === kosu) return;
+  sorulan = kosu;
+  try {
+    if (await kosu.onay() && kapat === kosu) location.hash = hedef;
+  } finally {
+    if (sorulan === kosu) sorulan = null;
+  }
+});
 addEventListener('beforeunload', e => { if (kapat?.suruyor?.()) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('rn:koptu', () => { kapat?.koptu?.(); pencere(`<h2>${T('Görüntü koptu', 'The picture dropped')}</h2><p>${T('Ekran kartı sahneyi bıraktı. Topladıkların kaydedildi, sayfayı yenilemen yeterli.', 'The graphics card let go of the scene. What you collected is saved; just reload the page.')}</p><div class="pencere-alt"><a class="dug ana" href="./" onclick="location.reload();return false">${T('Yenile', 'Reload')}</a></div>`, { kilit: true }); });
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };

@@ -2,6 +2,11 @@
 
 ## Şu anki durum
 
+**RunNerd hata ve hız turu (28.12.2026, sürüm 22)** Masaüstü ve telefon taklidinde 3000 metre geçildi, beş güç toplandı. İkinci parmak, meydan okumada eşitlik, yarış çıkış puanı ve yenilemede kayıt düzeltildi. Simit göstergesindeki zorunlu düzen okuması kaldırıldı ve gerideki rota işaretleri temizlendi.
+  - Kanıt ve önce/sonra ölçümleri `docs/hatalar.md` içinde. 5/5 tarayıcı senaryosu ve 40/40 tohum geçti. Son `node kontrol.mjs runnerd` 6 test dosyasını ve 20 sayfa açılışını 0 sorunla tamamladı.
+  - Tam depo denetimi 174 sayfa açılışını tamamladı ve tek sorun buldu. Windows satır sonları RunNerd Edge motor kopyasıyla eşitlendi. Düzeltmeden sonra hedefli RunNerd denetimi ve `node supabase/motor-kopyala.mjs --kontrol` geçti. Fizik kuralları ve tekrar biçimi değişmedi.
+  - Gerçek telefon ve canlı rakip bağlantısı denenmedi. Yerel Chrome denemelerinde dış bağlantılar kesildi. Bekleyen kullanıcı onayı yok.
+
 **Oyuncu sayfasında yönetim işlemleri (28.12.2026)** Genel sekmeden normal üyenin ortak kullanıcı adı değiştirilebilir ve hesabı etkileri açıklanarak silinebilir. Dokuz NerdHouse oyununun sekmesinden sıralama sonuçları tek tek gizlenip geri getirilebilir. İlerleme, yalnızca seçilen oyunun bulut kaydında sıfırlanır. Önceki tam kayıt işlem günlüğüne yazılır ve kayıt arada değişmediyse geri alınabilir.
   - WordNerd sekmesindeki oyun verileri ve ChessNerd Glicko-2 geçmişi ayrı sistemlere ait. Bu işlem, NerdHouse sonuç tabloları ve bulut kayıtları için geçerli. Ad değişikliği WordNerd'ün var olan `rename_user` işlevini kullanır.
   - Chrome yönetim testleri 11/11 geçti. Oyuncu yönetimi SQL testi normal ve bölümlü PGlite düzenlerinde geçti. `node kontrol.mjs` 34 test dosyasını ve 174 sayfa açılışını 0 sorunla tamamladı.
