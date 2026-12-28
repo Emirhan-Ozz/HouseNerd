@@ -131,3 +131,5 @@ html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .0
 @media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) { .hud-orta:has(.gorev) { padding-right: 64px } .secim { width: max(54vw, 452px) } }
 /* parmakla basılan yerler en az 40 piksel */
 @media (pointer: coarse) { .sec-l button, .bolumler button { min-height: 40px } .anahtar::before { content: ''; position: absolute; inset: -5px } }
+/* Telefonda buzlu cam kapalıdır (ortak ekosistem.css); düz zemin biraz daha dolgun olsun ki yazılar okunsun */
+@media (pointer: coarse) { :root { --cam: rgba(15, 18, 25, .86); } }

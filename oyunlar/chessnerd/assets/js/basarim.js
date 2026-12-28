@@ -1,8 +1,8 @@
 // Başarımlar: yalnızca bu tarayıcıda tutulur.
-import { D, sakla } from './kayit.js?v=29';
-import { T } from './dil.js?v=29';
-import { simge, sakin } from './parca.js?v=29';
-import { cal } from './ses.js?v=29';
+import { D, sakla } from './kayit.js?v=30';
+import { T } from './dil.js?v=30';
+import { simge, sakin } from './parca.js?v=30';
+import { cal } from './ses.js?v=30';
 export const BASARIMLAR = [
   ['ilk', 'trophy', ['İlk galibiyet', 'First win'], ['Bir Nerdy yen.', 'Beat any Nerdy.']],
   ['dort', 'hedef', ['Orman kanunu', 'Law of the forest'], ['Okçu Nerdy’yi yen.', 'Beat Archer Nerdy.']],

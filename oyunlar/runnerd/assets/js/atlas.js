@@ -1,5 +1,5 @@
 // Sokaktaki bütün yazılar: tabelalar, harf karoları, kitap kapağı. Tek dokuda toplanır; yazı tipi yüklenince yeniden çizilir.
-import { HARFLER } from './kelime.js?v=19';
+import { HARFLER } from './kelime.js?v=21';
 export const AB = 2048;
 const YT = "'Bungee', 'Arial Black', sans-serif";
 const sigdir = (x, yazi, w, h, k = .8) => { let p = h; x.font = `${p}px ${YT}`; const u = x.measureText(yazi).width; if (u > w * k) p *= w * k / u; x.font = `${p}px ${YT}`; return p; };

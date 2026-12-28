@@ -1,9 +1,11 @@
 // FightNerd'in kuralları: ekran, ses ya da three.js bilmez. Saniyede 60 sabit adım; aynı tohum ve aynı girdi aynı oyunu verir.
 // Koordinatlar: x sağa, z oyuncuya doğru. Açı a: (cos a, sin a).
-import { SILAH, TIRAS } from './silahlar.js?v=18'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=18'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=18'; import { AKIL, fark } from './akil.js?v=18'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=18'; import { masaDeger } from './masa.js?v=18';
+import { SILAH, TIRAS } from './silahlar.js?v=19'; import { KONUK, KONUKLAR, LUTUF, LUTUFLAR } from './konuklar.js?v=19'; import { DUSMAN, TEMALAR } from './dusmanlar.js?v=19'; import { AKIL, fark } from './akil.js?v=19'; import { dalgaKur, guc, rastgele } from './dalgalar.js?v=19'; import { masaDeger } from './masa.js?v=19';
 export { rastgele }; export const DT = 1 / 60, FAZLAR = ['dalga', 'odul', 'secim', 'kapi', 'gecis', 'bitti'];
 const TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, hyp = Math.hypot, kis = (v, a, b) => Math.max(a, Math.min(b, v)); let kim = 1;
 export const tohumla = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+/** Hasar aldıktan sonra vurulmayan süre (sn); bu sırada Nerdy yanıp söner */
+const VURULMAZ = .85;
 const AY = { atHiz: 27, atSn: .17, hiz: 7.3, kritik: 3 };
 export class Oyun {
   /** o: { tohum, silah, masa: {can: 2, …}, konuk: ayraç, kolay, mod } */
@@ -131,7 +133,7 @@ export class Oyun {
   vurOyn(h, e, x, z, it = 3) {
     const p = this.p; if (this.faz !== 'dalga' || p.can <= 0) return false; if (p.atil || p.dok > 0) { if (p.atil && !p.atil.gecti) { p.atil.gecti = 1; this.ist.gecis++; if (this.lut.f_makas) p.yakT = 3; p.guc = Math.min(100, p.guc + 2); this.olay('gecis', {}); } return false; }
     if (p.duvar > 0) { p.duvar--; p.dok = .5; this.olay('duvar', {}); return false; } if (e?.harf > 0 && this.lut.w_zayif) h *= 1 - this.v('w_zayif'); h *= (1 - this.masa.zirh / 100) * (1 - this.v('n_kum')) * this.kolay; if (p.is && this.et.vurZirh) h *= 1 - this.et.vurZirh; if (e?.huy === 'vampir') e.can = Math.min(e.tam, e.can + h * 4); h = Math.max(1, Math.round(h));
-    if (p.kalkan > 0) { const k = Math.min(p.kalkan, h); p.kalkan -= k; h -= k; if (h <= 0) { p.dok = .25; this.olay('kalkan', {}); return true; } } p.can -= h; p.dok = .55; p.sakin = 0; this.vuruldu++; this.ist.acidi++; this.ist.aci += h; p.guc = Math.min(100, p.guc + h * .35); const a = Math.atan2(p.z - (z ?? p.z), p.x - (x ?? p.x)); p.itx += cos(a) * it; p.itz += sin(a) * it; this.olay('acidi', { h, e, a });
+    if (p.kalkan > 0) { const k = Math.min(p.kalkan, h); p.kalkan -= k; h -= k; if (h <= 0) { p.dok = .25; this.olay('kalkan', {}); return true; } } p.can -= h; p.dok = VURULMAZ; p.sakin = 0; this.vuruldu++; this.ist.acidi++; this.ist.aci += h; p.guc = Math.min(100, p.guc + h * .35); const a = Math.atan2(p.z - (z ?? p.z), p.x - (x ?? p.x)); p.itx += cos(a) * it; p.itz += sin(a) * it; this.olay('acidi', { h, e, a });
     if (p.can > 0 && !p.rok && p.can < p.tam * .35 && this.lut.c_rok) { p.rok = 1; p.kalkan += this.v('c_rok'); p.kalkanT = 12; this.olay('kalkanGeldi', { r: KONUK.chess.renk }); }
     if (p.can <= 0) { this.katil = e?.id || null; if (this.diril > 0) { this.diril--; p.can = Math.round(p.tam * .5); p.dok = 2.4; this.m = this.m.filter(q => q.k === 'o'); this.a = this.a.filter(q => q.kim === 'o' || q.e); for (const q of this.d) if (!q.patron) { q.sersem = 1; this.kes(q); } this.olay('dirildi', { kaldi: this.diril }); } else { p.can = 0; this.faz = 'bitti'; this.olay('bitti', {}); } } return true;
   }

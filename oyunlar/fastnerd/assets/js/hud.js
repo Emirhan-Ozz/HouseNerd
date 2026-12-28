@@ -1,5 +1,5 @@
 // Sürüş göstergeleri: puan, hız kadranı, nitro, güç sayaçları, uyarılar ve arabanın üstünde uçan yazılar.
-import { T, dil } from './dil.js?v=17'; import { $, $$, simge, sayi, nerdy, canlandir } from './parca.js?v=17'; import { MOD, GUCAD } from './modlar.js?v=17'; import { KMS, METRE } from './araclar.js?v=17'; import { kelime, harfRenk } from './kelime.js?v=17'; 
+import { T, dil } from './dil.js?v=18'; import { $, $$, simge, sayi, nerdy, canlandir } from './parca.js?v=18'; import { MOD, GUCAD } from './modlar.js?v=18'; import { KMS, METRE } from './araclar.js?v=18'; import { kelime, harfRenk } from './kelime.js?v=18'; 
 const YAZI = { yakin: ['Yakın geçiş', 'Close pass'], jilet: ['Kıl payı!', 'Razor thin!'], arasi: ['Aradan geçti!', 'Threaded!'], yolver: ['Yol verdin', 'You gave way'], ektin: ['Polisi ektin!', 'Police shaken off!'], ezik: ['Yassı!', 'Flattened!'], ustune: ['Üstüne kondun!', 'Landed on it!'], savrulan: ['Uçurdun!', 'Launched!'], elmas: ['Elmas', 'Gem'] };
 /** yon 1: tehlike önde, -1: arkadan geliyor · y: üstteki kutunun yazıları · k: yolun üstündeki işaretin yazısı */
 const UYARI = {

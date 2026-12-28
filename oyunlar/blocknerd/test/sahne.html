@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rowdies:wght@700&display=swap"><body style="margin:0;background:#123;overflow:hidden"><canvas id="c" style="position:fixed;inset:0;width:100vw;height:100vh;touch-action:none"></canvas>
 <script type="module">
-import { Cizer } from '../assets/js/cizer.js?v=18'; import { Sahne } from '../assets/js/sahne.js?v=18'; import { Oyun, Bot, PNO } from '../assets/js/motor.js?v=18';
+import { Cizer } from '../assets/js/cizer.js?v=19'; import { Sahne } from '../assets/js/sahne.js?v=19'; import { Oyun, Bot, PNO } from '../assets/js/motor.js?v=19';
 const q = new URLSearchParams(location.search); try { await document.fonts.load('900 80px Rowdies'); } catch { } const c = new Cizer(document.getElementById('c')), s = new Sahne(c); window.s = s; window.c = c; s.duzen({ sol: innerWidth > innerHeight ? 190 : 6, ust: innerWidth > innerHeight ? 14 : 150, sag: 14, alt: innerWidth > innerHeight ? 14 : 90 }); s.kip = q.get('k') || 'oyun';
 const R = { resim: 'rryybbgg/ro.p.w../oyygbbpr/......../.rg.b.../oo..yy../pppwwwgg/r.o.y.g.', ek: '......../......#k/......../3.2.2.3./..*.o.+./......../......../9..v.h.^', gem: 1, hedef: { gem: [5, 5, 5] }, kapi: 12 };
 window.tema = t => { s.tema(t); const o = window.o = new Oyun({ tohum: 5, b: q.get('b') === '0' ? null : R }); if (q.get('b') === '0') new Bot(o, { en: 4 }).bitir(+q.get('h') || 14); s.bagla(o, { dus: false }); }; tema(q.get('t') || 'classic');

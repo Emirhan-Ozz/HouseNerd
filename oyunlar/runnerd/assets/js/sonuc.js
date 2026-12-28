@@ -1,5 +1,5 @@
 // Koşu bitince olanlar: simitler cebe girer, rekorlar, görevler ve çıkartmalar yazılır. Bir koşu yalnızca bir kez yazılır.
-import { D, sakla, bugun } from './kayit.js?v=19'; import { gorevYaz } from './gorevler.js?v=19'; import { kosuBak } from './cikartma.js?v=19';
+import { D, sakla, bugun } from './kayit.js?v=21'; import { gorevYaz } from './gorevler.js?v=21'; import { kosuBak } from './cikartma.js?v=21';
 /** k: biten koşu   tur: { tip: 'serbest' | 'gunluk' | 'meydan' | 'yaris', hedef } */
 export function kosuYaz(k, tur) {
   if (k.yazildi) return k.yazildi; const puan = Math.floor(k.puan), ham = Math.floor(k.puan / k.carpan), metre = Math.floor(k.s), I = D.ist; k.gunluk = tur.tip === 'gunluk'; k.ilk = tur.ilk || 0; const o = { puan, ham, metre, simit: k.simit, neden: k.bitti, tur, carpan: k.carpan };
