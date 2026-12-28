@@ -274,6 +274,7 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`fightnerd-1`), Türkçe/İngilizce, rozetler |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: kurallar ve bütün içerik. `node test/denge.mjs 3` bilgisayar oyuncuyla kaçıncı sayfaya varıldığını ölçer.
+- Sıralama: ulaşılan sayfa, Koşu ve Günün sayısı ayrı; satır açılınca koşunun build'i görünür. Sunucu yalnız sınır denetler (en az süre, alınabilir build): `supabase/migrations/20261227200500_hn_fightnerd.sql`. Konuk, silah ya da dalga süreleri değişince `node supabase/fightnerd-uret.mjs`. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
 - Güdümlü mermi (Soru İşareti, Fısıltı ve dört patron): oyuncu kaçarak mermiyi 60 derece döndürürse mermi mavileşir ve atanın kendisine de çarpar. Kural `motor.js` içindeki `dondur`.
 - Arkadaşla yarış (`#/yaris/<kod>`) günün sayısı gibi kurulur, yarım kalan koşuyu bozmaz.
 - `test/surucu.js` tarayıcıda kendi kendine oynar; `test/dunya.html?d=<dünya>` bir dünyayı, `test/model.html` modelleri gösterir (`?d=0..13` bir dünyanın beşlisini, `?n=0..2` oyuncu kılıklarını dört yönden). Paylaşım resmi: `node test/foto-al.mjs`, sonra `test/foto.html`.

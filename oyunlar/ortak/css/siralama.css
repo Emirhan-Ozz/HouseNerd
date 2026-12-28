@@ -26,6 +26,10 @@
 .srl-liste li { display: grid; grid-template-columns: minmax(2.2em, auto) auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 52px; margin: 0; padding: 6px 12px 6px 8px; border-radius: 14px; background: var(--surface-2); color: var(--text); }
 .srl-yerel-l li { grid-template-columns: minmax(2.2em, auto) minmax(0, 1fr) auto; }
 .srl-liste li.srl-ben { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+.srl-liste li.srl-acilir { cursor: pointer; }
+.srl-detay { grid-column: 1 / -1; min-width: 0; cursor: auto; }
+.srl-detay summary { min-height: 32px; width: fit-content; padding: 4px 6px; color: var(--accent-ink, var(--text)); font-weight: 750; font-size: .86rem; cursor: pointer; }
+.srl-rozet { flex: none; align-self: center; padding: 1px 8px; border: 1px solid currentColor; border-radius: 99px; font-size: .72rem; font-style: normal; font-weight: 750; white-space: nowrap; }
 .srl-n { text-align: center; font-variant-numeric: tabular-nums; }
 .srl-harf { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-style: normal; font-weight: 800; line-height: 1; }
 .srl-kim { display: grid; min-width: 0; }

@@ -94,3 +94,19 @@ dialog.pencere { border: 5px solid var(--mu); background: var(--kag); color: var
 @media (max-width: 760px) { [data-f=secim] .h-orta { opacity: 0 } }
 @media (max-width: 760px) and (min-height: 481px) and (max-height: 620px) { .secim .balon-s { display: none } .secim .sc-b .rsm { margin-top: 0 } }
 @media (pointer: coarse) { .anahtar::before { content: ''; position: absolute; inset: -9px } .sec-l button { min-height: 40px } }
+
+/* Koşunun build'i: sıralama, profil ve skor listesi */
+.yapi { display: grid; gap: 8px; padding: 6px 0 4px; text-align: left; white-space: normal; }
+.yapi h4 { margin: 0 0 4px; font-size: 13px; line-height: 1.2; opacity: .75; }
+.yapi ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.yapi ul li { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; min-height: 0; margin: 0; padding: 4px 9px 4px 6px; border: 2px solid currentColor; border-radius: 10px; background: none; font-size: 13.500px; font-weight: 600; line-height: 1.2; }
+.yapi .smg { flex: none; width: 18px; height: 18px; fill: var(--r, currentColor); }
+.yapi em { font-style: normal; font-weight: 500; opacity: .75; }
+.yardimci { display: inline-block; padding: 1px 7px; border: 2px solid currentColor; border-radius: 99px; font-size: 12px; font-style: normal; white-space: nowrap; }
+tr.yapili { cursor: pointer; }
+tr.yapi-s td { padding-block: 2px; border-top: 0; white-space: normal; }
+tbody tr.yapi-s:first-child td { background: none; }
+tr.yapi-s summary { min-height: 30px; cursor: pointer; font-weight: 700; }
+/* Geniş tablo telefonda yana kayar; açılan build görünen genişlikte kalır ve simgeler satır kırar */
+.sk-t .kaydir { container-type: inline-size; }
+tr.yapi-s details { position: sticky; left: 10px; contain: inline-size; width: min(100%, calc(100cqi - 20px)); }

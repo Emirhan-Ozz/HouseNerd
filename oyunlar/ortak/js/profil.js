@@ -41,7 +41,7 @@ async function yerel(oyun, sahip) {
   return liste.flat().sort((a, b) => b.t - a.t);
 }
 
-function satirArac({ T, modlar = [], yaz }) {
+function satirArac({ T, modlar = [], yaz, detay: ayrintiHtml, detayAdi = ['Ayrıntı', 'Details'] }) {
   const yer = T('tr-TR', 'en-GB');
   const sayi = n => Number.isFinite(n) ? n.toLocaleString(yer, { maximumFractionDigits: 2 }) : '';
   const tarih = t => t && Number.isFinite(+new Date(t)) ? new Date(t).toLocaleDateString(yer) : '';
@@ -56,8 +56,10 @@ function satirArac({ T, modlar = [], yaz }) {
     const detay = [tarih(s.t), arkadas && modAdi(s.mod), !arkadas && rakip ? modAdi(s.mod) : '',
       cevir(DURUM, durum), ...(a.ek || [])].filter(Boolean);
     const puan = s.puan == null || s.tur === 'mac' ? '' : a.deger ?? sayi(s.puan);
-    return `<li><div><b>${esc(arkadas ? [OYUNLAR[s.oyun], sonuc].filter(Boolean).join(' · ')
-      : [sonuc, rakip].filter(Boolean).join(' · ') || modAdi(s.mod) || T('Oyun', 'Game'))}</b><small>${esc(detay.join(' · '))}</small></div>${puan === '' ? '' : `<strong>${esc(puan)}</strong>`}</li>`;
+    const h = !arkadas && ayrintiHtml?.({ ...s, ayrinti: s.ayrinti || {} }) || '';
+    const rozet = a.rozet ? ` <em class="hn-rozet">${esc(a.rozet)}</em>` : '';
+    return `<li${h ? ' class="hn-acilir"' : ''}><div><b>${esc(arkadas ? [OYUNLAR[s.oyun], sonuc].filter(Boolean).join(' · ')
+      : [sonuc, rakip].filter(Boolean).join(' · ') || modAdi(s.mod) || T('Oyun', 'Game'))}</b>${rozet}<small>${esc(detay.join(' · '))}</small></div>${puan === '' ? '' : `<strong>${esc(puan)}</strong>`}${h ? `<details class="hn-detay"><summary>${esc(T(...detayAdi))}</summary>${h}</details>` : ''}</li>`;
   };
   return { sayi, modAdi, olcu, satir };
 }
@@ -67,7 +69,7 @@ const liste = (satirlar, satir, bos) => satirlar.length
 
 // ek(alan, { ad, T, gecerli }): oyunun profile eklediği bölüm (ChessNerd'de rating). Sunucu profili gelince çağrılır.
 // enIyi: her modun en iyi sonucu ayrı bölümde, hiç oynanmamışlar da. { baglanti(mod) → adres, kayit?() → { mod: puan } (bu oyuncunun eski rekorları) }
-export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi, macGorunumu }) {
+export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi, macGorunumu, detay, detayAdi }) {
   let takipte = null;
   stilYukle();
   macGorunumu?.stilYukle();
@@ -86,7 +88,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     <nav aria-label="${T('Diğer oyunlar', 'Other games')}" data-oyunlar></nav>`;
   ic.replaceChildren(kutu);
   const bul = s => kutu.querySelector(s);
-  const { sayi, modAdi, olcu, satir } = satirArac({ T, modlar, yaz });
+  const { sayi, modAdi, olcu, satir } = satirArac({ T, modlar, yaz, detay, detayAdi });
   const hesapDugmesi = uye => `<button type="button" data-hesap-pencere>${uye ? T('Hesabı yönet', 'Manage account') : T('Giriş yap', 'Sign in')}</button>`;
   const bos = macGorunumu ? T(...macGorunumu.bos) : T('Henüz sonuç yok.', 'No results yet.');
   const gecmisBaslik = macGorunumu ? T(...macGorunumu.baslik) : T('Sonuç geçmişi', 'Result history');
@@ -276,6 +278,9 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
   }
 
   kutu.addEventListener('click', e => {
+    // Ayrıntılı satırın boş yerine basmak da açar (oyunun eklediği listeler dahil)
+    const li = e.target.closest('li.hn-acilir');
+    if (li && !e.target.closest('a, button, details')) { const d = li.querySelector('details'); d.open = !d.open; return; }
     const b = e.target.closest('button');
     if (!b) return;
     if ('takipEt' in b.dataset) void takipDegis(b);

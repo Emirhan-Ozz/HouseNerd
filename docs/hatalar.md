@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## CandyNerd SQL testi arada düşüyordu (28.12.2026)
+
+- **Hata** — `node kontrol.mjs` bir kez "bölüm 11 bu tohumda geçilemedi" ile düştü: tohum sunucudan rastgele gelir, testteki bot zor tohumda 250 denemede geçemeyebiliyor. Oyunda hata değil. Deneme sayısı 3000'e çıkarıldı, beklenen sonuçlar aynı.
+
 ## FastNerd hata ve hız turu (28.12.2026, sürüm 20)
 
 Chrome'da masaüstü (1280×720) ve telefon taklidiyle (390×760, dokunmatik; ölçümlerde 4× yavaş işlemci) denendi; ekran kartı RTX 5060, gerçek telefon değil. Dış bağlantılar kesildi. Beş sürüş biçimi, 14 dünya, garaj, görevli sayfalar, 55 km'lik uzun sürüş, dört kalite ayarı.

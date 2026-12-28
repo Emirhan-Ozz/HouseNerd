@@ -27,6 +27,12 @@ import { rng, karma } from '../../oyunlar/runnerd/assets/js/parkur.js';
 import * as kosu from '../../oyunlar/runnerd/assets/js/tekrar.js';
 import { Motor as SurusMotoru, Bot as SurusBotu, ADIM as SURUS_ADIMI } from '../../oyunlar/fastnerd/assets/js/motor.js';
 import * as surus from '../../oyunlar/fastnerd/assets/js/tekrar.js';
+import { Oyun as Dovus } from '../../oyunlar/fightnerd/assets/js/motor.js';
+import { Bot as DovusBotu } from '../../oyunlar/fightnerd/assets/js/bot.js';
+import { dalgaKur } from '../../oyunlar/fightnerd/assets/js/dalgalar.js';
+import { SILAHLAR as DOVUS_SILAH } from '../../oyunlar/fightnerd/assets/js/silahlar.js';
+import { yapi } from '../../oyunlar/fightnerd/assets/js/yapi.js';
+import { gunluk as dovusGunu, enAzSure, patronSayfasi } from '../../oyunlar/fightnerd/assets/js/sinir.js';
 
 const dizin = new URL('../migrations/', import.meta.url);
 // Taşınmış düzende taraf satırı hangi oyunun bölümüne gideceğini de söyler.
@@ -331,7 +337,8 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
     return { durum: y.durum, oyun, satir };
   }
   const kazanan = (no, tur = 0) => tohum => {
-    for (let i = 0; i < 250; i++) { const o = candyOyna(no, tohum, tur + i); if (o) return o; }
+    // Tohum sunucudan rastgele gelir; zor tohumda bot daha çok dener (beklenen sonuçlar aynı).
+    for (let i = 0; i < 3000; i++) { const o = candyOyna(no, tohum, tur + i); if (o) return o; }
     assert.fail(`bölüm ${no} bu tohumda geçilemedi`);
   };
   const bolum = (no, secenek) => gonder('bolum', kazanan(no), secenek);
@@ -875,7 +882,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
         }
       }
       assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
-        'chessnerd', ...Array(5).fill('fastnerd'), ...Array(18).fill('noworrynerd'),
+        'chessnerd', ...Array(5).fill('fastnerd'), 'fightnerd', 'fightnerd', ...Array(18).fill('noworrynerd'),
         'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
@@ -2556,4 +2563,125 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   await gir(admin);
   await yasak(oku('runnerd', 'kayit'));
   await yasak(geri(ters.gunluk));
+});
+
+test('FightNerd · 10 bot koşusu kabul edilir; olanaksız build ve süre reddedilir', async t => {
+  execFileSync(process.execPath, [fileURLToPath(new URL('../fightnerd-uret.mjs', import.meta.url)), '--kontrol']);
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  await db.exec(await readFile(new URL('20261227200500_hn_fightnerd.sql', dizin), 'utf8')); // ikinci kez zararsız
+  const uyeler = {};
+  for (const ad of ['dovuscu', 'baskasi']) {
+    uyeler[ad] = randomUUID();
+    await db.query('insert into auth.users values ($1)', [uyeler[ad]]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [uyeler[ad], ad, 'user']);
+  }
+  const tek = async (s, p) => (await db.query(s, p)).rows[0].r;
+
+  // Süre sınırı ve günün silahı sunucuda ve tarayıcıda aynı; sayfa yapısı varsayımı dalgalar.js'le uyuşuyor.
+  for (const p of [1, 2, 5, 6, 11, 37, 200]) assert.equal(Number(await tek('select hn.fightnerd_en_az_ms($1, true) r', [p])), enAzSure(p), 'sayfa ' + p);
+  for (let n = 1; n <= 150; n++) for (const tohum of [1, 7, 99991]) {
+    const w = dalgaKur(n, tohum);
+    assert.equal(!!w.patron, patronSayfasi(n));
+    if (!w.patron) assert.ok(w.gruplar.length >= 2);
+  }
+  for (let i = 1; i <= 28; i++) {
+    const g = '2027-02-' + String(i).padStart(2, '0');
+    assert.equal(await tek('select hn.fightnerd_gun_silahi($1) r', [g]), dovusGunu(g).silah, g);
+  }
+  const bugun = new Date(Date.now() + 108e5).toISOString().slice(0, 10);
+
+  // Sunucunun göreceği süre: biletin başlangıcı geriye alınır.
+  async function gonder(puan, ayrinti, ms, mod = 'kosu', kim = 'dovuscu') {
+    await db.exec('set role authenticated');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [uyeler[kim]]);
+    const b = await tek("select public.hn_basla('fightnerd', $1, $2) r", [mod, uyeler[kim]]);
+    assert.equal(b.ok, true);
+    await db.exec('reset role');
+    await db.query("update public.hn_bilet set baslangic = now() - $2 * interval '1 millisecond' where id = $1", [b.bilet, ms]);
+    await db.exec('set role authenticated');
+    const r = await tek('select public.hn_bitir($1, $2, $3) r', [b.bilet, puan, JSON.stringify(ayrinti)]);
+    await db.exec('reset role');
+    await db.exec('delete from private.attempts');
+    return r;
+  }
+  // Gerçek süre: motorun adımları ve her sayfa arasında çevirme.
+  const sureMs = o => Math.ceil(o.t * 1000) + o.dalga * 2000;
+
+  const kosular = [];
+  for (let i = 0; i < 10; i++) {
+    const gunlukMu = i >= 8, G = gunlukMu ? dovusGunu(bugun) : null;
+    const o = new Dovus(gunlukMu ? { ...G, mod: 'gunluk' }
+      : { tohum: 41 + i * 977, silah: DOVUS_SILAH[i % 6], masa: i < 3 ? {} : { can: 6, hasar: 6, zirh: 4, diril: 3, sifa: 4, taslak: i % 2, harclik: 4 }, kolay: i === 7, konuk: i === 6 ? 'chess' : null });
+    if (gunlukMu) o.gun = bugun;
+    new DovusBotu(o, { us: .9, tohum: i + 2 }).bitir(i < 8 ? 12 + i * 4 : 25, 3000);
+    const r = await gonder(o.dalga, yapi(o), sureMs(o), gunlukMu ? 'gunluk' : 'kosu');
+    assert.equal(r.durum, 'onayli', `koşu ${i}: sayfa ${o.dalga} ${JSON.stringify(yapi(o))}`);
+    kosular.push(o);
+  }
+  assert.ok(Math.max(...kosular.map(o => o.dalga)) >= 15, 'botlar ilerlemedi');
+  assert.ok(kosular.some(o => Object.keys(o.lut).length >= 5) && kosular.some(o => o.tiras.length >= 2), 'build denenmedi');
+
+  // Kapıda kaydedilip sonradan bırakılan koşu da geçer.
+  const yarim = new Dovus({ tohum: 5, silah: 'kalem', masa: { can: 6, hasar: 6 } }), bot = new DovusBotu(yarim, { us: .9 });
+  bot.bitir(6, 900);
+  const acilan = Dovus.oku(JSON.parse(JSON.stringify(yarim.yaz())));
+  assert.equal((await gonder(acilan.dalga, yapi(acilan), sureMs(yarim))).durum, 'onayli', 'yarım koşu');
+
+  const iyi = kosular.find(o => o.tiras.length && Object.keys(o.lut).length >= 3 && o.mod !== 'gunluk' && o.kolay === 1);
+  const temel = yapi(iyi), p = iyi.dalga, ms = sureMs(iyi);
+  const ret = async (ad, boz, ek = {}) => {
+    const a = structuredClone(temel);
+    boz(a);
+    const r = await gonder(ek.puan ?? p, a, ek.ms ?? ms, ek.mod);
+    assert.equal(r.durum, 'reddedildi', ad);
+  };
+  await ret('bilinmeyen silah', a => { a.silah = 'lazer'; });
+  await ret('başka silahın kalemtıraşı', a => { a.tiras = [a.silah === 'kalem' ? 'otuz' : 'sivri']; });
+  await ret('aynı kalemtıraş iki kez', a => { a.tiras = [a.tiras[0], a.tiras[0]]; });
+  await ret('bilinmeyen güç', a => { a.guc = [['x_vur', 1]]; });
+  await ret('aynı yuvada iki güç', a => { a.guc = [['w_vur', 1], ['c_vur', 1]]; });
+  await ret('aynı güç iki kez', a => { a.guc = [['w_ilk', 1], ['w_ilk', 1]]; });
+  await ret('aşırı seviye', a => { a.guc = [['w_ilk', 9999]]; });
+  await ret('sıfır seviye', a => { a.guc = [['w_ilk', 0]]; });
+  await ret('bozuk güç biçimi', a => { a.guc = ['w_ilk']; });
+  await ret('erken efsane', a => { a.guc = [['s_efsane', 1]]; a.tiras = []; a.sure = 100; }, { puan: 4 });
+  await ret('sayfadan fazla güç', a => { a.guc = [['w_ilk', 1], ['w_zayif', 1], ['c_acilis', 1], ['w_vur', 1]]; a.tiras = []; a.sure = 100; }, { puan: 3 });
+  await ret('masada olmayan basamak', a => { a.masa = { can: 7 }; });
+  await ret('bilinmeyen geliştirme', a => { a.masa = { ucmak: 1 }; });
+  await ret('bilinmeyen alan', a => { a.hile = 1; });
+  await ret('eksik build', a => { delete a.guc; });
+  await ret('bilinmeyen konuk', a => { a.konuk = 'batman'; });
+  await ret('süre kısa', () => {}, { ms: enAzSure(p) - 500 });
+  await ret('dövüş süresi kısa', a => { a.sure = 1; });
+  await ret('dövüş süresi gerçek süreden uzun', a => { a.sure = Math.ceil(ms / 1000) + 60; });
+  await ret('çok yüksek sayfa', () => {}, { puan: 900 });
+  await ret('kesirli sayfa', () => {}, { puan: p + 0.5 });
+  await ret('günün sayısında yanlış masa', a => { a.gun = bugun; }, { mod: 'gunluk' });
+  await ret('normal koşuda gün', a => { a.gun = bugun; });
+  const gunun = yapi(kosular[8]);
+  for (const [ad, boz] of [['yanlış silah', a => { a.silah = DOVUS_SILAH.find(q => q !== a.silah); a.tiras = []; }],
+    ['eski gün', a => { a.gun = '2020-01-01'; }], ['yardımcı mod', a => { a.yardim = 1; }]]) {
+    const a = structuredClone(gunun);
+    boz(a);
+    assert.equal((await gonder(kosular[8].dalga, a, sureMs(kosular[8]), 'gunluk')).durum, 'reddedildi', 'günün sayısı: ' + ad);
+  }
+
+  // Sıralama: oyuncu başına en yüksek sayfa ve o koşunun build'i; reddedilenler görünmez.
+  const en = Math.max(...kosular.filter(o => o.mod !== 'gunluk').map(o => o.dalga));
+  await db.exec('set role anon');
+  const l = await tek("select public.hn_siralama('fightnerd', 'kosu') r");
+  assert.equal(l.toplam, 1);
+  assert.equal(Number(l.satirlar[0].puan), en);
+  assert.equal(l.satirlar[0].dogrulama, 'sinir');
+  for (const alan of ['silah', 'tiras', 'guc', 'masa', 'skor']) assert.ok(alan in l.satirlar[0].ayrinti, alan);
+  assert.ok(!('sure' in l.satirlar[0].ayrinti));
+  const prof = await tek("select public.hn_fightnerd_en_iyi('DOVUSCU') r");
+  assert.equal(prof.satirlar.filter(s => s.mod === 'kosu').length, 5);
+  assert.equal(prof.satirlar.filter(s => s.mod === 'gunluk').length, 2);
+  assert.ok(prof.satirlar[0].ayrinti.silah);
+  assert.equal((await tek("select public.hn_fightnerd_en_iyi('yok') r")).error, 'err_yok');
+  await db.exec('reset role');
 });

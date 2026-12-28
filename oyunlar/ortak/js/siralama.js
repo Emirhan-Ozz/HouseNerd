@@ -6,7 +6,8 @@
 //   alt?: { ad: ['Türkçe', 'English'], secenekler() → [[değer, yazı]] } modun ikinci seçimi (BlockNerd'de bölüm); seçilen s.alt'tır, c.alt açılıştaki değerdir
 //   yerel?(alt) → "Bu tarayıcıda" listesi geçmiş yerine buradan: [{ mod, puan, ayrinti, baslik }]
 //   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
-//   yaz(s, { T, sayi }) → { deger, ek: [] }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir.
+//   yaz(s, { T, sayi }) → { deger, ek: [], rozet? }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir. rozet: adın yanında işaret.
+//   detay?(s) → güvenilir HTML ('' yoksa): satır açılınca görünür (FightNerd'de build) · detayAdi: ['Türkçe', 'English']
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (8BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
@@ -101,16 +102,22 @@ export default async function siralama(ic, c) {
 
   /* ---------- satırlar ---------- */
   const anlat = o => {
-    try { const r = yaz(o, arac) || {}; return { deger: String(r.deger ?? sayi(o.puan)), ek: (r.ek || []).filter(Boolean).join(' · ') }; }
+    try { const r = yaz(o, arac) || {}; return { deger: String(r.deger ?? sayi(o.puan)), ek: (r.ek || []).filter(Boolean).join(' · '), rozet: r.rozet ? `<em class="srl-rozet">${esc(r.rozet)}</em>` : '' }; }
     catch (e) { console.warn('sıralama satırı', e); return { deger: sayi(o.puan), ek: '' }; }
+  };
+  // Açılır ayrıntı: oyun detay() verdiyse satırın altında durur.
+  const acilir = o => {
+    let h = '';
+    try { h = c.detay?.(o) || ''; } catch (e) { console.warn('sıralama ayrıntısı', e); }
+    return h && `<details class="srl-detay"><summary>${esc(T(...(c.detayAdi || ['Ayrıntı', 'Details'])))}</summary>${h}</details>`;
   };
   const tarih = t => { const d = new Date(t); return Number.isNaN(+d) ? '' : d.toLocaleDateString(T('tr-TR', 'en-GB'), { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
   const tam = n => (Number.isFinite(n) ? n.toLocaleString(T('tr-TR', 'en-GB')) : '');
 
   function sunucuSatiri(r, galibiyet) {
-    const puan = Number(r.puan), a = galibiyet ? { deger: `${sayi(puan)} ${T('galibiyet', puan === 1 ? 'win' : 'wins')}`, ek: '' } : anlat({ mod: s.mod, puan, ayrinti: r.ayrinti || {}, sonuc: null, yerel: false });
+    const puan = Number(r.puan), o = { mod: s.mod, puan, ayrinti: r.ayrinti || {}, sonuc: null, yerel: false }, a = galibiyet ? { deger: `${sayi(puan)} ${T('galibiyet', puan === 1 ? 'win' : 'wins')}`, ek: '', rozet: '' } : anlat(o), detay = galibiyet ? '' : acilir(o);
     const ad = String(r.ad ?? '?');
-    return `<li class="${r.ben ? 'srl-ben' : ''}"><b class="srl-n">${sayi(Number(r.sira))}</b><i class="srl-harf" aria-hidden="true">${esc([...ad][0]?.toLocaleUpperCase(T('tr-TR', 'en-GB')) || '?')}</i><span class="srl-kim"><span class="srl-adk"><a class="srl-ad" href="#/profil/${encodeURIComponent(ad)}" title="${esc(ad)}">${esc(ad)}</a>${r.ben ? ` <em>${T('(sen)', '(you)')}</em>` : ''}</span><small>${esc([a.ek, tarih(r.t)].filter(Boolean).join(' · '))}</small></span><span class="srl-deger" title="${esc(tam(puan))}">${esc(a.deger)}</span></li>`;
+    return `<li class="${[r.ben && 'srl-ben', detay && 'srl-acilir'].filter(Boolean).join(' ')}"><b class="srl-n">${sayi(Number(r.sira))}</b><i class="srl-harf" aria-hidden="true">${esc([...ad][0]?.toLocaleUpperCase(T('tr-TR', 'en-GB')) || '?')}</i><span class="srl-kim"><span class="srl-adk"><a class="srl-ad" href="#/profil/${encodeURIComponent(ad)}" title="${esc(ad)}">${esc(ad)}</a>${r.ben ? ` <em>${T('(sen)', '(you)')}</em>` : ''}${a.rozet}</span><small>${esc([a.ek, tarih(r.t)].filter(Boolean).join(' · '))}</small></span><span class="srl-deger" title="${esc(tam(puan))}">${esc(a.deger)}</span>${detay}</li>`;
   }
 
   /* ---------- sunucu ---------- */
@@ -195,13 +202,13 @@ export default async function siralama(ic, c) {
       l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t).slice(0, m.tekil ? 1 : 10);
     }
     const satir = (k, i) => {
-      const a = anlat({ mod: k.mod, puan: k.puan, ayrinti: k.ayrinti || {}, sonuc: k.sonuc, yerel: true });
+      const o = { mod: k.mod, puan: k.puan, ayrinti: k.ayrinti || {}, sonuc: k.sonuc, yerel: true }, a = anlat(o), detay = acilir(o);
       const d = k.sunucu === 'bekliyor' ? 'dogrulaniyor' : ['gonderildi', 'yerel'].includes(k.durum) ? '' : k.durum;
       const rakip = typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad, sonuc = SONUC[k.sonuc] ? T(...SONUC[k.sonuc]) : '';
       const modAdi = !sunuculu && modlar.length > 1 ? modlar.find(x => x.id === k.mod)?.ad : null;
       const ust = k.baslik ?? (macli ? [sonuc, rakip].filter(Boolean).join(' · ') || tarih(k.t) : tarih(k.t));
       const alt = [macli && ust !== tarih(k.t) ? tarih(k.t) : '', modAdi && T(...modAdi), a.ek, DURUM[d] && T(...DURUM[d])].filter(Boolean).join(' · ');
-      return `<li><b class="srl-n">${i + 1}</b><span class="srl-kim"><span class="srl-ad" title="${esc(ust)}">${esc(ust)}</span><small>${esc(alt)}</small></span><span class="srl-deger" title="${esc(tam(k.puan))}">${k.puan === null && macli ? '' : esc(a.deger)}</span></li>`;
+      return `<li${detay ? ' class="srl-acilir"' : ''}><b class="srl-n">${i + 1}</b><span class="srl-kim"><span class="srl-adk"><span class="srl-ad" title="${esc(ust)}">${esc(ust)}</span>${a.rozet}</span><small>${esc(alt)}</small></span><span class="srl-deger" title="${esc(tam(k.puan))}">${k.puan === null && macli ? '' : esc(a.deger)}</span>${detay}</li>`;
     };
     bul('.srl-yerel').innerHTML = `<h2>${T('Bu tarayıcıda', 'In this browser')}</h2>${ozet ? `<p class="srl-soluk">${ozet}</p>` : ''}${l.length
       ? `<ol class="srl-liste srl-yerel-l">${l.map(satir).join('')}</ol>`
@@ -217,6 +224,9 @@ export default async function siralama(ic, c) {
     yukle();
   }
   kutu.addEventListener('click', e => {
+    // Satırın boş yerine basmak da ayrıntıyı açar
+    const li = e.target.closest('li.srl-acilir');
+    if (li && !e.target.closest('a, button, details')) { const d = li.querySelector('details'); d.open = !d.open; return; }
     const b = e.target.closest('button');
     if (!b) return;
     const g = b.closest('[data-grup]');

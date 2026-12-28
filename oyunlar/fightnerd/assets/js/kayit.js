@@ -1,5 +1,6 @@
+import { yapi } from './yapi.js?v=20';
 import { kayitKur } from '../../../ortak/js/bulut.js?v=30';
-import { MASA, MASALAR } from './masa.js?v=19'; import { SILAH, SILAHLAR } from './silahlar.js?v=19'; import { KUTUK } from './dusmanlar.js?v=19';
+import { MASA, MASALAR } from './masa.js?v=20'; import { SILAH, SILAHLAR } from './silahlar.js?v=20'; import { KUTUK } from './dusmanlar.js?v=20';
 const ANAHTAR = 'fightnerd-1';
 /** masa: { can: 2 } · olen: { yazim: 14 } yenilen düşmanlar · dost: { word: 3 } konuklardan alınan güçler · skor: en iyi on koşu [{ n, p, s, k, w, t }] · gun: { '2026-12-25': { n, p, d } } · yarim: yarım kalan koşu */
 const ILK = () => ({ dil: '', silah: 'kalem', silahlar: { kalem: 1 }, ayrac: '', murekkep: 0, masa: {}, olen: {}, olum: {}, dost: {}, guc: {}, skor: [], gun: {}, rozet: {}, gordu: {}, yarim: null,
@@ -25,7 +26,7 @@ export const DOSTLUK = 5, ayracAcik = k => (D.dost[k] || 0) >= DOSTLUK;
 export function kosuYaz(o, { terk = false } = {}) {
   const i = o.ist, I = D.ist, mur = Math.floor(o.murekkep), enN = I.enDalga, enP = I.enPuan, gunluk = o.mod === 'gunluk'; if (o.mod !== 'yaris') D.yarim = null; /* yarış, yarım kalan koşuya dokunmaz */ D.murekkep += mur; I.murekkep += mur; I.kosu++; I.dalga += Math.max(0, o.dalga - 1); I.enDalga = Math.max(enN, o.dalga); I.enPuan = Math.max(enP, o.puan); for (const [a, b] of [['olu', 'olu'], ['patron', 'patron'], ['sure', 'sure'], ['kelime', 'kelime'], ['kritik', 'kritik'], ['kusursuz', 'kusursuz'], ['kapak', 'kapak'], ['atil', 'atil'], ['gecis', 'gecis'], ['alis', 'alis']]) I[a] += Math.round(i[b] || 0); I.enVurus = Math.max(I.enVurus, Math.round(i.enVurus || 0));
   const yeni = Object.keys(i.oldu).filter(k => !D.olen[k] && KUTUK.includes(k)); for (const k in i.oldu) D.olen[k] = (D.olen[k] || 0) + i.oldu[k]; if (!terk && o.katil) D.olum[o.katil] = (D.olum[o.katil] || 0) + 1;
-  const k = { n: o.dalga, p: Math.round(o.puan), s: o.sid, k: terk ? '' : o.katil || '', t: Date.now(), sn: Math.round(i.sure), y: o.kolay < 1 ? 1 : 0, g: gunluk ? 1 : 0 }; D.skor.push(k); D.skor.sort((a, b) => b.p - a.p); D.skor.length = Math.min(D.skor.length, 10); const sira = D.skor.indexOf(k); let gunRekor = false;
+  const k = { n: o.dalga, p: Math.round(o.puan), s: o.sid, k: terk ? '' : o.katil || '', t: Date.now(), sn: Math.round(i.sure), y: o.kolay < 1 ? 1 : 0, g: gunluk ? 1 : 0, b: yapi(o) }; D.skor.push(k); D.skor.sort((a, b) => b.p - a.p); D.skor.length = Math.min(D.skor.length, 10); const sira = D.skor.indexOf(k); let gunRekor = false;
   if (gunluk) { const g = D.gun[o.gun || bugun()], b = o.gun || bugun(); if (!g) I.gunluk++; gunRekor = !g || k.p > g.p; D.gun[b] = { n: Math.max(k.n, g?.n || 0), p: Math.max(k.p, g?.p || 0), d: (g?.d || 0) + 1 }; I.seri = Math.max(I.seri, gunSeri()); }
   sakla(); return { mur, yeni, sira, dalgaRekor: o.dalga > enN && I.kosu > 1, puanRekor: o.puan > enP && I.kosu > 1, gunRekor };
 }
