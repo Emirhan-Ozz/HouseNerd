@@ -1,5 +1,5 @@
 // Koşunun kuralları: hareket, çarpışma, simit, güçler, puan. Ekranı bilmez; olan biteni olay listesi olarak döndürür.
-import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, SEMT_BOY, hiz, nesneYeri, nesneX, rng } from './parkur.js?v=20';
+import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, SEMT_BOY, hiz, nesneYeri, nesneX, rng } from './parkur.js?v=21';
 /** UCUS: martının yüksekliği. Sokağı kesen her şeyin (en yükseği su kemeri, 10,6 m) üstündedir; test/orgu.mjs bakar */
 export const ADIM = 1 / 120, UCUS = 13.5, TOKEZ = 6, KILPAYI = 25, KADEME = 6, HARF_ODUL = 10;
 const BOY = 1.5, EGIK = .78, EN = .36, ON = .28, SAGA = SERIT / .165;
@@ -7,9 +7,9 @@ const BOY = 1.5, EGIK = .78, EN = .36, ON = .28, SAGA = SERIT / .165;
 export const SURE = { miknatis: [9, 2.5], zipzip: [9, 2.5], cift: [10, 3], baret: [22, 8], marti: [5, 1] };
 
 export class Kosu {
-  /** kademe: { miknatis: 0-6, ... }   sozler: sırayla toplanan kelimeler   sozNo, harf: sıradaki kelime ve harfi */
-  constructor({ tohum = 1, egitim = false, kademe = {}, carpan = 1, harf = 0, sozler = ['NERDY'], sozNo = 0 } = {}) {
-    this.p = new Parkur(tohum, { egitim }); this.tohum = tohum; this.kademe = kademe; this.carpan = carpan; this.sozler = sozler; this.sozNo = sozNo; this.harf = harf < this.soz.length ? harf : 0; this.t = 0; this.s = 0; this.serit = 1; this.once = 1; this.x = 0; this.y = 0; this.vy = 0; this.yerde = true; this.kay = 0; this.zemin = 0; this.v = hiz(0); this.puan = 0; this.simit = 0; this.ham = 0; this.n = 0; this.kayit = []; this.tokez = 0; this.muaf = 0; this.bitti = null; this.canlanma = 0;
+  /** kademe: { miknatis: 0-6, ... }   sozler: sırayla toplanan kelimeler   sozNo, harf: sıradaki kelime ve harfi   altTopla: Zıpzıp Pabuç'la zıplarken alttaki simitler de toplanır (2. sürüm koşu kayıtlarında yoktu, tekrar.js) */
+  constructor({ tohum = 1, egitim = false, kademe = {}, carpan = 1, harf = 0, sozler = ['NERDY'], sozNo = 0, altTopla = true } = {}) {
+    this.p = new Parkur(tohum, { egitim }); this.tohum = tohum; this.kademe = kademe; this.carpan = carpan; this.sozler = sozler; this.sozNo = sozNo; this.harf = harf < this.soz.length ? harf : 0; this.t = 0; this.s = 0; this.serit = 1; this.once = 1; this.x = 0; this.y = 0; this.vy = 0; this.yerde = true; this.kay = 0; this.zemin = 0; this.v = hiz(0); this.puan = 0; this.simit = 0; this.ham = 0; this.n = 0; this.kayit = []; this.tokez = 0; this.muaf = 0; this.bitti = null; this.canlanma = 0; this.altTopla = altTopla; this.yayli = false;
     this.g = { miknatis: 0, zipzip: 0, cift: 0, baret: 0, marti: 0 }; this.ist = { zipla: 0, kay: 0, serit: 0, kilpayi: 0, cati: 0, guc: {}, gec: {}, simitsiz: 0, harf: 0, tokez: 0, kirdi: 0, ucus: 0, temiz: 0 }; this.ol = []; this.bekleyen = null; this.aday = []; this.p.uret(170);
   }
   get soz() { return this.sozler[this.sozNo % this.sozler.length]; }
@@ -21,7 +21,7 @@ export class Kosu {
     if (this.bitti) return; if (is === 'sol' || is === 'sag') { const y = this.serit + (is === 'sag' ? 1 : -1); if (y < 0 || y > 2) { this.ol.push({ t: 'kenar', yon: y < 0 ? -1 : 1 }); return; } this.kacis(); this.once = this.serit; this.serit = y; this.ist.serit++; this.ol.push({ t: 'serit', yon: is === 'sag' ? 1 : -1 }); return; }
     if (this.g.marti > 0) return; if (is === 'zipla') { if (this.yerde || this.havaT < .07 && this.vy <= 0) this.zipla(); else this.bekleyen = { is, t: .16 }; } else if (this.yerde) this.kaymaya(); else { this.vy = Math.min(this.vy, -19); this.bekleyen = { is, t: .4 }; }
   }
-  zipla() { const k = this.g.zipzip > 0 ? 1.34 : 1; this.vy = V0 * k; this.yerde = false; this.havaT = 1; this.kay = 0; this.ist.zipla++; this.bekleyen = null; this.ol.push({ t: 'zipla', k }); }
+  zipla() { const k = this.g.zipzip > 0 ? 1.34 : 1; this.vy = V0 * k; this.yayli = k > 1; this.yerde = false; this.havaT = 1; this.kay = 0; this.ist.zipla++; this.bekleyen = null; this.ol.push({ t: 'zipla', k }); }
   kaymaya() { this.kay = KAYMA; this.ist.kay++; this.bekleyen = null; this.ol.push({ t: 'kay' }); }
   /** Son anda kaçılan engel "kıl payı" sayılır; sayılması için yanından sağ geçilmesi gerekir */
   kacis() { for (const o of this.p.nesne) { const d = nesneYeri(o, this.s) - this.s; if (d > 0 && d < this.v * .3 && TUR[o.t].ust && !TUR[o.t].egik && o.serit === this.serit && this.y < TUR[o.t].y1 - .3 && !o.yok) this.aday.push(o); } }
@@ -33,10 +33,10 @@ export class Kosu {
     if (this.bitti) return this.bosalt(); this.n++; this.t += dt; const uc = this.g.marti > 0; this.v = hiz(this.s) * (uc ? 1.25 : 1); const ds = this.v * dt, onceS = this.s, onceX = this.x; this.s += ds; this.p.uret(this.s + 170);
     const hx = X(this.serit), dx = hx - this.x, ax = SAGA * dt; this.x = Math.abs(dx) <= ax ? hx : this.x + Math.sign(dx) * ax; if (this.x === hx) this.once = this.serit;
     if (this.bekleyen && (this.bekleyen.t -= dt) <= 0) this.bekleyen = null;
-    if (uc) { this.y += (UCUS - this.y) * Math.min(1, dt * 4.5); this.vy = 0; this.yerde = false; this.havaT = 1; this.kay = 0; this.ist.ucus += ds; }
+    if (uc) { this.yayli = false; this.y += (UCUS - this.y) * Math.min(1, dt * 4.5); this.vy = 0; this.yerde = false; this.havaT = 1; this.kay = 0; this.ist.ucus += ds; }
     else {
       const h = this.yukseklik(this.y); if (this.yerde) { if (h >= this.y - .02) this.y = h; else if (h < this.y - .02) { if (this.y - h < .5 && this.zemin > 0 && this.y < CATI - .02) this.y = h; else { this.yerde = false; this.havaT = 0; this.vy = 0; } } }
-      if (!this.yerde) { this.havaT += dt; this.vy -= (this.inis ? YER * .55 : YER) * dt; this.y += this.vy * dt; const k = this.yukseklik(this.y - this.vy * dt); if (this.y <= k && this.vy <= 0) { this.y = k; this.vy = 0; this.yerde = true; this.havaT = 0; this.inis = false; this.ol.push({ t: 'indi', y: k }); if (this.bekleyen) this.girdi(this.bekleyen.is); } }
+      if (!this.yerde) { this.havaT += dt; this.vy -= (this.inis ? YER * .55 : YER) * dt; this.y += this.vy * dt; const k = this.yukseklik(this.y - this.vy * dt); if (this.y <= k && this.vy <= 0) { this.y = k; this.vy = 0; this.yayli = false; this.yerde = true; this.havaT = 0; this.inis = false; this.ol.push({ t: 'indi', y: k }); if (this.bekleyen) this.girdi(this.bekleyen.is); } }
       this.zemin = h; if (this.yerde && this.y > 2) this.ist.cati += ds;
     }
     if (this.kay > 0) this.kay = Math.max(0, this.kay - dt); if (this.muaf > 0) this.muaf -= dt; if (this.tokez > 0) this.tokez -= dt;
@@ -47,7 +47,7 @@ export class Kosu {
   bosalt() { const l = this.ol; this.ol = []; return l; }
   /** ham: kalıcı çarpansız puan, sıralamaya giden budur */
   topla(k, cift) {
-    const m = this.g.miknatis > 0, cy = this.y + (this.kay > 0 ? .3 : .7); for (const c of this.p.simit) { const d = c.s - this.s; if (d > 9) break; if (c.al || d < -1) continue; if (m && d < 7 && (c.y > 5) === (this.y > 4) || Math.abs(d) < .55 && Math.abs(c.x - this.x) < .85 && Math.abs(c.y + .7 - cy) < 1.05) { c.al = true; this.simit++; this.puan += 5 * k; this.ham += 5 * cift; this.ol.push({ t: 'simit', c, m }); } }
+    const m = this.g.miknatis > 0, alt = this.altTopla && this.yayli, cy = this.y + (this.kay > 0 ? .3 : .7); for (const c of this.p.simit) { const d = c.s - this.s; if (d > 9) break; if (c.al || d < -1) continue; if (m && d < 7 && (c.y > 5) === (this.y > 4) || Math.abs(d) < .55 && Math.abs(c.x - this.x) < .85 && (Math.abs(c.y + .7 - cy) < 1.05 || alt && c.y < this.y)) { c.al = true; this.simit++; this.puan += 5 * k; this.ham += 5 * cift; this.ol.push({ t: 'simit', c, m: m || cy - c.y - .7 >= 1.05 }); } }
     for (const c of this.p.guc) { const d = c.s - this.s; if (d > 2) break; if (c.al || Math.abs(d) > .7 || Math.abs(c.x - this.x) > .95 || Math.abs(c.y + .7 - cy) > 1.4) continue; c.al = true; if (c.t === 'harf') { this.harf++; this.ist.harf++; const soz = this.soz, tam = this.harf >= soz.length, odul = soz.length * HARF_ODUL; this.ol.push({ t: 'harf', n: this.harf, tam, c, soz, odul }); if (tam) { this.harf = 0; this.sozNo++; this.simit += odul; } } else this.gucAl(c.t, c); }
   }
   gucAl(g, c) { this.g[g] = this.sure(g); this.ist.guc[g] = (this.ist.guc[g] || 0) + 1; this.ol.push({ t: 'guc', g, c }); if (g === 'marti') this.ucusa(); }
