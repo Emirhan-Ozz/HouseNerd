@@ -15,7 +15,8 @@
 html { scrollbar-color: #b8323a #1b1830; }
 
 /* ---------- gökyüzü ---------- */
-.gok::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--g4) 55%, transparent)); mix-blend-mode: soft-light; }
+.gok::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--g4) 26%, transparent)); } /* karışım modu yok: her karede bütün gökyüzünü yeniden çizdirir */
+.gok.durgun *::before, .gok.durgun *::after { animation-play-state: paused !important; }
 .yildizlar { transition: opacity 1.1s; }
 .yildizlar::after { content: ""; position: absolute; inset: 0; background: radial-gradient(2.2px 2.2px at 60px 80px, #fff, transparent), radial-gradient(1.6px 1.6px at 190px 30px, #ffe9b0, transparent), radial-gradient(2px 2px at 300px 140px, #cfd8ff, transparent), radial-gradient(1.4px 1.4px at 380px 60px, #fff, transparent); background-size: 430px 230px; animation: gz-goz-kirp 3.6s ease-in-out infinite alternate; }
 @keyframes gz-goz-kirp { from { opacity: .15; } to { opacity: 1; } }

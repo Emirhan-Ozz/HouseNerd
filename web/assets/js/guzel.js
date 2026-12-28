@@ -27,6 +27,7 @@
   else {
     const g = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('gor'); g.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     katlar.forEach(k => g.observe(k));
+    new IntersectionObserver(l => gok.classList.toggle('durgun', !l.at(-1).isIntersecting)).observe(gok); // görünmeyen gökyüzü durur
   }
 
   /* ---------- odada imleç gezdikçe sahne hafifçe kayar ---------- */

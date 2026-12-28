@@ -13,6 +13,11 @@
   - Sırada `docs/gorevler.md`'deki 15 açık görev (RunNerd hata turundan başlar). Başlamadan gece dalını `main`e eşitle, yoksa aynı `?v=` çakışmaları yeniden çıkar; menü ve dil düğmesi değiştiği için eski testler de buradakiyle gelmeli. Bekçi: `C:\GitHub\ekip\gece.cmd C:\GitHub\HouseNerd --bitis yok --tur 200 --push`.
   - Aynı anda üç tarayıcılı test koşunca `test/hesap-ekran.mjs` süre aşımına düşebiliyor; tek başına 22/22.
 
+**NerdHouse görsel katmanı ve yönetim paneli (28.12.2026, web 25)** Deniz'in isteği. Oyunlara, ortak dosyalara ve veritabanına dokunulmadı.
+  - Süsler `web/assets/css/guzel.css` ve `web/assets/js/guzel.js` içinde, `apartman.css`'in üstüne biner. Gökyüzünde karışım modu (`mix-blend-mode`) kullanma: masaüstünde kare hızını 60'tan 42'ye düşürüyordu.
+  - Yönetim paneli `web/assets/js/yonetim.js`: özet, üye arama ve silme, yedekler. WordNerd'ün canlıdaki `admin_*` işlevlerini kullanır, yetkiyi sunucu denetler. Testi `test/yonetim.mjs`. Gerçek yönetici hesabıyla denenmedi. Oyun başına sonuç sayıları için yeni bir SQL işlevi gerekir.
+  - Linux'ta testler Türkçe tarayıcı ister: `LANGUAGE=tr LANG=tr_TR.UTF-8 node kontrol.mjs`, önce `npm ci`. Ekran kartı olmayan makinede FightNerd ve TennisNerd'in "CDN kapalı oyun başlangıcı" adımı ve 25 sn dosya sınırı zaman aşımına düşebilir.
+
 **Altı oyun birlikte yayında (27.12.2026)** Aşağıdaki 8BallNerd, RunNerd, FastNerd, FightNerd ve TennisNerd işleri tek yayında `main`e alındı; geri dönüş noktası `1d49c4f`. SQL ve Edge Function 28.12.2026'da kuruldu. **Sürümler:** ortak 27, web 24; TennisNerd 17, 8BallNerd 19, FightNerd 17, FastNerd 16, RunNerd 18, BlockNerd 17. `supabase/test/calistir.mjs` RunNerd koşularını artık 0-6 kademeyle dener (eski sınır 4 iken yazılan denetim yarı yarıya düşüyordu).
 
 **8BallNerd: ad, maç sonu, kendi karakterin (27.12.2026, sürüm 19)** Emirhan'ın isteği. Görünen ad 8BallNerd oldu; klasör, adres (`oyunlar/ballnerd/`), kayıt adı (`ballnerd-1`) ve veritabanındaki ad aynı kaldı, değiştirilirse bağlantılar ve ilerlemeler kopar.
