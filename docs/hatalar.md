@@ -4,6 +4,10 @@
 
 Rastgele karşılaştırıcıyla `sort` kullanımı tarayıcı ve Edge'in tohumu farklı sayıda ilerletmesine yol açabilirdi. Trafik şeritleri ve Dünya Turu'nun devamı artık Fisher–Yates ile karıştırılıyor. Yerel Chrome'dan gönderilen sürüşler Node'daki Edge motorunda aynı puan ve metreyi verdi.
 
+## FastNerd tekrarında tarayıcıya göre değişen hesap (28.12.2026)
+
+**Hata:** `motor.js` hız ve zorluk için `Math.exp`, mıknatıs yolu için `Math.sin/cos` kullanıyordu. Bunların son basamağı tarayıcıdan tarayıcıya ayrılabilir; fark uzun sürüşte büyüyüp dürüst bir kaydın reddine yol açabilir (RunNerd'deki sorunun aynısı). **Düzeltme:** dört işlemli `us` ve `sinus`; `supabase/test/calistir.mjs` motorda bu çağrıların kalmadığını denetler. Firefox ve Safari'de elle denenmedi.
+
 ## NoWorryNerd oyun modülleri eski sürümle yükleniyordu (27.12.2026)
 
 **Hata:** `sayfa-oyun.js` oyunları `./oyun/<id>.js?v=12` ile yüklüyordu, sürüm 13 olduğu halde. Satırda `ortak/` yolu da geçtiği için `test/surum.sh` bütün satırı atlıyordu; oyun dosyasını değiştirmek önbellekteki eskisini yenilemezdi. **Düzeltme:** betik bu yolu ayrıca günceller.

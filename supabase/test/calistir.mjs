@@ -485,6 +485,11 @@ test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt re
   assert.ok(kosular.every((x, i) => !i || x.puan <= kosular[i - 1].puan));
 });
 
+test('FastNerd · motor, tarayıcıdan tarayıcıya değişebilen hesap kullanmaz', async () => {
+  const kod = await readFile(new URL('../../oyunlar/fastnerd/assets/js/motor.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(kod.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, ''), /(?<![\w.])(Math\.)?(exp|sin|cos|tan|pow|hypot|log)\(|Math\.random|sort\([^)]*\br\(\)/);
+});
+
 test('FastNerd · 20 sürüş Edge ile aynı skoru verir, değiştirilmiş kayıt reddedilir', async t => {
   const db = new PGlite();
   t.after(() => db.close());

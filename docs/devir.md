@@ -2,10 +2,11 @@
 
 ## Şu anki durum
 
-**FastNerd sıralaması (28.12.2026, sürüm 19)** Beş sürüş biçimi için bilet, girdi kaydı ve `hn-dogrula` tekrar oynatması bağlandı. İlk bitişte sıralama puanı, metre ve araba kaydedilir. Bitiş ekranı sırayı, profil her moddaki en iyi beş doğrulanmış sürüşü gösterir.
+**FastNerd sıralaması (28.12.2026, sürüm 19) BİTTİ** Beş sürüş biçimi için bilet, girdi kaydı ve `hn-dogrula` tekrar oynatması bağlı. Sürüş biçimi başına en yüksek puan, yanında metre ve araba. Bitiş ekranı sırayı, profil her moddaki en iyi beş doğrulanmış sürüşü gösterir.
   - Araba, sürüş ayarı ve yükseltmeler fizikte yeniden oynatılır. Kalıcı görev ve araba puan çarpanları sıralamada sayılmaz. Günün Yolu biletin Türkiye gününü, sabit arabayı ve sabit kademeleri kullanır. İlk üç bilet sıralamaya girer.
-  - 20 sürüş ve değiştirilmiş kayıt testleri iki yerel PGlite düzeninde geçti. Chrome'da Çift Yön ve Günün Yolu, bitiş sırası ve profil doğrulandı. Tam depo kontrolleri sürüyor.
-  - Canlıya geçişte `20261227200300_hn_fastnerd.sql` ve güncel `hn-dogrula` site sürümü 19'dan önce kurulmalı. Canlı kurulum ve üye denemesi `docs/emirhan.md` içinde. Commit ve push bekçide.
+  - Kontrol: `supabase/test/calistir.mjs` iki PGlite düzeninde 28/28 (20 sürüş aynı puan, değiştirilmiş kayıt reddi). `test/siralama-tarayici.js` geçti: Çift Yön, Günün Yolu ve çarpışmayla biten Sonsuz Yol, sıra, sıralama ve profil. Tam `node kontrol.mjs` 35 test dosyası, 174 sayfa, 0 sorun; sonraki `motor.js` düzeltmesinden sonra `node kontrol.mjs fastnerd` 0 sorun.
+  - Dikkat: `motor.js` içinde `Math.exp/sin/cos` kullanma (`us`, `sinus` var; test bunu denetliyor). `motor.js`, `araclar.js`, `kelime.js`, `tekrar.js` değişince `node supabase/motor-kopyala.mjs`. Yayından sonra fizik değişirse `tekrar.js` `SURUM` artmalı.
+  - Canlıya geçişte `20261227200300_hn_fastnerd.sql` ve güncel `hn-dogrula` site sürümü 19'dan önce kurulmalı (`docs/emirhan.md`). Canlıya uygulanmadı. Commit ve push bekçide.
 
 **RunNerd hata ve hız turu (28.12.2026, sürüm 22)** Masaüstü ve telefon taklidinde 3000 metre geçildi, beş güç toplandı. İkinci parmak, meydan okumada eşitlik, yarış çıkış puanı ve yenilemede kayıt düzeltildi. Simit göstergesindeki zorunlu düzen okuması kaldırıldı ve gerideki rota işaretleri temizlendi.
   - Kanıt ve önce/sonra ölçümleri `docs/hatalar.md` içinde. 5/5 tarayıcı senaryosu ve 40/40 tohum geçti. Son `node kontrol.mjs runnerd` 6 test dosyasını ve 20 sayfa açılışını 0 sorunla tamamladı.

@@ -2,7 +2,11 @@
 import { TRAFIK, ARABA, METRE, KMS } from './araclar.js'; import { uzunluk } from './kelime.js';
 export const SER = 3.5, SAYI = 4, GOR = 104, ARKA = 26, ADIM = 1 / 120;
 export const seritX = i => (i - (SAYI - 1) / 2) * SER;
-const { abs, min, max, sign, exp, sin, cos, PI } = Math, kis = (v, a, b) => min(b, max(a, v)), ara = (a, b, t) => a + (b - a) * t;
+const { abs, min, max, sign, PI } = Math, kis = (v, a, b) => min(b, max(a, v)), ara = (a, b, t) => a + (b - a) * t;
+// Math.exp/sin/cos tarayıcıdan tarayıcıya son basamakta ayrılabilir; sürüş Edge'de birebir oynasın diye dört işlemle hesaplanır.
+export const us = x => { const n = Math.floor(x / Math.LN2), r = x - n * Math.LN2; let terim = 1, t = 1; for (let i = 1; i < 18; i++) { terim *= r / i; t += terim; } let k = 1; for (let i = 0; i < Math.abs(n); i++) k *= 2; return n < 0 ? t / k : t * k; };
+export const sinus = x => { const r = x - Math.round(x / (2 * PI)) * 2 * PI; let terim = r, t = r; for (let i = 1; i < 14; i++) { terim *= -r * r / (2 * i * (2 * i + 1)); t += terim; } return t; };
+const kosinus = x => sinus(x + PI / 2);
 /** Tekrarlanabilir rastgele sayı */
 export const rastgele = t => { let a = t >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
 export const tohumla = y => { let h = 2166136261; for (const c of String(y)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -21,7 +25,7 @@ const GUC = { kalkan: 10, miknatis: 12, yavas: 9, iki: 11, dev: 8, yakit: 9 };
 export const SURE = { miknatis: 7, yavas: 4.5, iki: 9, dev: 6 };
 
 /** Mıknatısın çektiği paranın yolu: önce kendi hızıyla akar, sonra havada kavis çizip arabanın burnuna savrulur. u 0-1 · döner [x, yükseklik, arabaya göre uzaklık] */
-export function cekYer(e, u, m) { const c = e.cek, k = u * u * (3 - 2 * u), t = c.sn * u, son = m.a.b * .32, yan = sin(PI * u), don = c.don * PI * 2 * u; return [c.x + (m.x - c.x) * k + cos(don) * yan * .5 * sign(c.don), c.h + (m.y - .1 - c.h) * k + yan * (1.1 + .16 * abs(c.x - m.x)) + sin(don) * yan * .32, c.g - c.v * t + (c.v * c.sn - c.g + son) * u * u * u]; }
+export function cekYer(e, u, m) { const c = e.cek, k = u * u * (3 - 2 * u), t = c.sn * u, son = m.a.b * .32, yan = sinus(PI * u), don = c.don * PI * 2 * u; return [c.x + (m.x - c.x) * k + kosinus(don) * yan * .5 * sign(c.don), c.h + (m.y - .1 - c.h) * k + yan * (1.1 + .16 * abs(c.x - m.x)) + sinus(don) * yan * .32, c.g - c.v * t + (c.v * c.sn - c.g + son) * u * u * u]; }
 
 export class Motor {
   /** mod: sonsuz | ters | tur | sure | gunluk · araba: ARABA kimliği · g: geliştirme seviyeleri · carpan: görev seviyesinden gelen puan çarpanı · soz: toplanacak kaçıncı kelime (kelime.js) */
@@ -40,14 +44,14 @@ export class Motor {
   bildir(ad, o = {}) { this.olay.push({ ad, ...o }); }
   get dunya() { return this.dunyalar[this.dNo].id; }
   get dokunulmaz() { return this.nitroT > 0 || this.nerdT > 0 || this.guc.dev > 0; }
-  get zor() { return 1 - exp(-this.s / 2300); }
+  get zor() { return 1 - us(-this.s / 2300); }
   get metre() { return this.s * METRE; }
   get kms() { return KMS(this.v); }
   get anlikCarpan() { return (this.guc.iki > 0 ? 2 : 1) * (this.nerdT > 0 ? 3 : 1) * (this.ters && this.x < 0 ? 2 : 1); }
   get komboEki() { return min(20, this.kombo) * .1; }
   get carpan() { return (this.taban + this.komboEki) * this.a.carp * this.anlikCarpan; }
   get hamCarpan() { return (1 + this.komboEki) * this.anlikCarpan; }
-  temelHiz() { const u = this.ust; return u - (u - this.bas) * exp(-this.gaz / (this.a.sure * HIZLI)) + this.gaz * TASMA; }
+  temelHiz() { const u = this.ust; return u - (u - this.bas) * us(-this.gaz / (this.a.sure * HIZLI)) + this.gaz * TASMA; }
   dunyaAt(s) { let d = this.dunyalar[0]; for (const x of this.dunyalar) if (x.s <= s) d = x; return d.id; }
   kapiEkle() { const n = this.dunyalar.length; if (!this.sirada.length) this.sirada = karistir(DUNYALAR.filter(d => d !== this.dunyalar[n - 1].id), this.r); this.dunyalar.push({ s: n * TURBOY, id: this.sirada.shift() }); }
 

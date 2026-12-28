@@ -9,7 +9,7 @@ const D = duzenek({ konsol: true });
 before(D.ac);
 after(D.kapat);
 
-test('FastNerd bitişte sırayı, sıralama ve profilde metreyle arabayı gösterir', { timeout: 60_000 }, async t => {
+test('FastNerd bitişte sırayı, sıralama ve profilde metreyle arabayı gösterir', { timeout: 150_000 }, async t => {
   const { s, ac } = await D.tarayici(t);
   const uye = s.uye('ali', 'sifre123'), biletler = new Map(), sonuclar = [];
   s.rpc.hn_basla = ({ p_oyun, p_mod }, u) => {
@@ -64,11 +64,19 @@ test('FastNerd bitişte sırayı, sıralama ve profilde metreyle arabayı göste
     await metin('[data-sira]', mod === 'gunluk' ? 'Bugün 1. sıradasın' : 'Sıran 1.');
   }
   assert.deepEqual(sonuclar.map(x => x.mod), ['ters', 'gunluk']);
+  // Çarpışmayla biten sürüş de gerçek istemcinin kaydından aynı puanla doğrulanır (sırayla şerit değiştirerek).
+  await a.al(`location.hash = '#/sur/sonsuz'`);
+  await a.olana(`window.__fn?.hal === 'sur' && window.__fn?.m?.mod === 'sonsuz'`);
+  await a.al(`window.__yon = setInterval(() => window.__fn.git(window.__fn.m.seri < 2 ? 1 : -1), 700)`);
+  await a.olana(`window.__fn.hal === 'sonuc'`, 90_000);
+  await a.al('clearInterval(window.__yon)');
+  await metin('[data-sira]', 'Sıran 1.');
+  assert.equal(sonuclar.at(-1).mod, 'sonsuz');
   await a.al(`document.querySelector('[data-sira] a').click()`);
-  await a.olana(`document.querySelector('[data-grup="mod"] [aria-checked="true"]')?.dataset.v === 'gunluk'`);
+  await a.olana(`document.querySelector('[data-grup="mod"] [aria-checked="true"]')?.dataset.v === 'sonsuz'`);
   await metin('.srl-sunucu li', ' m');
   await a.al("location.hash = '#/profil'");
   await metin('[data-ek]', 'En iyi sürüşler');
   await metin('[data-ek]', 'Karton Kutu');
-  assert.equal(await a.al("document.querySelectorAll('[data-ek] li').length"), 2);
+  assert.equal(await a.al("document.querySelectorAll('[data-ek] li').length"), 3);
 });
