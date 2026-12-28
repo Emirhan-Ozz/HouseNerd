@@ -2091,7 +2091,32 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   const db = new PGlite();
   t.after(() => db.close());
   await zemin(db);
+  // WordNerd'ün ad değiştirme işlevinin yerel taklidi.
+  await db.exec(`
+    create function public.rename_user(user_id uuid, new_name text)
+    returns text language plpgsql set search_path = '' as $$
+    begin
+      if not exists (select 1 from public.profiles where id = user_id and role = 'user' and not is_demo) then
+        return 'err_fixed_rename';
+      end if;
+      update public.profiles set username = new_name where id = user_id;
+      return null;
+    exception when unique_violation then return 'err_username_taken';
+    end $$;
+    revoke all on function public.rename_user(uuid, text) from public, anon, authenticated;
+  `);
   await uygula(db);
+  await db.exec(`
+    create function public.admin_user_delete(username text)
+    returns jsonb language sql set search_path = '' as $$
+      with silinen as (
+        delete from auth.users where id = (
+          select p.id from public.profiles p where p.username = $1 and p.role = 'user')
+        returning id
+      )
+      select jsonb_build_object('ok', exists (select 1 from silinen))
+    $$;
+  `);
   const uye = async (ad, rol) => {
     const id = randomUUID();
     await db.query('insert into auth.users values ($1)', [id]);
@@ -2113,6 +2138,8 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
     rpc('hn_yonetim_oyuncu_yaz', ali, oyun, tur, id, once, yama);
   const gunluk = (oyun, ...p) => rpc('hn_yonetim_gunluk_oku', ali, oyun, ...p);
   const geri = id => rpc('hn_yonetim_geri_al', id);
+  const adDegistir = (id, once, yeni) => rpc('hn_yonetim_ad_degistir', id, once, yeni);
+  const hesapSil = (id, ad) => rpc('hn_yonetim_hesap_sil', id, ad);
   const oyuncuYaz = (surum, veri, ...p) => rpc('hn_kayit_yaz', 'runnerd', ali, surum, veri, ...p);
   const yasak = p => assert.rejects(p, { code: '42501' });
   const cakisma = { cakisma: true };
@@ -2146,6 +2173,9 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
     await yasak(sayfa());
     await yasak(sayfa('wordnerd'));
     await yasak(oku('runnerd', 'kayit'));
+    await yasak(oku('runnerd', 'siralama'));
+    await yasak(adDegistir(ali, 'ali', 'arif'));
+    await yasak(hesapSil(ali, 'ali'));
     await yasak(oku('tennisnerd', 'sonuc'));
     await yasak(oku('tennisnerd', 'mac'));
     await yasak(oku('chessnerd', 'satranc'));
@@ -2164,7 +2194,7 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   await yasak(rpc('hn_kayit_yaz', 'runnerd', veli, 0, {}, 0));
   await gir(admin);
   const genel = await sayfa();
-  assert.deepEqual(genel, { ok: true, son_giris: '2026-12-25T12:00:00+00:00', takipci: 1, takip: 1, takip_ediliyor: true });
+  assert.deepEqual(genel, { ok: true, sahip: ali, son_giris: '2026-12-25T12:00:00+00:00', takipci: 1, takip: 1, takip_ediliyor: true });
   assert.deepEqual(await sayfa(null, 'yok'), { ok: false, error: 'err_not_found' });
   const kosuSayfa = await sayfa('runnerd');
   assert.equal(kosuSayfa.sahip, ali);
@@ -2227,6 +2257,36 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   await gir(admin);
   assert.deepEqual(await geri(ters.gunluk), cakisma);
   assert.deepEqual((await oku('runnerd', 'kayit')).veri, { simit: 11 });
+  const oncekiKosu = await oku('runnerd', 'kayit');
+  const sifir = await yaz('runnerd', 'kayit', null, oncekiKosu, { veri: {} });
+  assert.deepEqual(sifir.satir.veri, {});
+  assert.deepEqual((await gunluk('runnerd'))[0].onceki, oncekiKosu);
+  assert.equal(sifir.satir.yonetim_surum, oncekiKosu.surum + 1);
+  assert.deepEqual((await geri(sifir.gunluk)).satir.veri, oncekiKosu.veri);
+
+  const lider = async () => (await rpc('hn_siralama', 'runnerd', 'kosu')).satirlar[0];
+  const [rekor] = await oku('runnerd', 'siralama', null, 1);
+  assert.equal(rekor.puan, 200);
+  assert.deepEqual((await oku('runnerd', 'siralama', rekor.id, 1)).map(x => x.puan), [100]);
+  assert.equal((await lider()).puan, 200);
+  const gizle = await yaz('runnerd', 'sonuc', rekor.id, rekor, { durum: 'gizli' });
+  assert.deepEqual(gizle.satir, { ...rekor, durum: 'gizli' });
+  assert.deepEqual(await yaz('runnerd', 'sonuc', rekor.id, rekor, { durum: 'gizli' }), cakisma);
+  assert.equal((await lider()).puan, 100);
+  assert.deepEqual((await oku('runnerd', 'siralama')).map(x => x.durum), ['gizli', 'onayli']);
+  assert.deepEqual((await sayfa('runnerd')).sonuclar.map(x => x.durum), ['bekliyor', 'gizli', 'onayli']);
+  const getir = await yaz('runnerd', 'sonuc', rekor.id, gizle.satir, { durum: 'onayli' });
+  assert.deepEqual(getir.satir, rekor);
+  assert.equal((await lider()).puan, 200);
+
+  assert.deepEqual(await adDegistir(admin, 'yonetici', 'arif'), { ok: false, error: 'err_fixed_rename' });
+  assert.deepEqual(await adDegistir(ali, 'ali', 'veli'), { ok: false, error: 'err_username_taken' });
+  assert.deepEqual(await adDegistir(ali, 'eski', 'arif'), { ok: false, error: 'err_username_changed' });
+  assert.deepEqual(await adDegistir(ali, 'ali', ' arif '), { ok: true, username: 'arif' });
+  assert.equal((await sayfa('runnerd', 'arif')).sahip, ali);
+  assert.equal((await lider()).ad, 'arif');
+  assert.deepEqual(await hesapSil(ali, 'veli'), { ok: false, error: 'err_not_found' });
+  assert.deepEqual(await adDegistir(ali, 'arif', 'ali'), { ok: true, username: 'ali' });
   const [s] = await oku('tennisnerd', 'sonuc');
   assert.equal(s.id, sonuc);
   assert.deepEqual(await oku('tennisnerd', 'sonuc', s.id, 1), []);
@@ -2252,6 +2312,7 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   assert.equal(cEdit.satir.neden, 'terk');
   assert.deepEqual((await geri(cEdit.gunluk)).satir, { ...c, surum: c.surum + 2 });
 
+  const oncekiGunluk = await gunluk('runnerd');
   await db.exec('reset role');
   await db.exec(await readFile(new URL('20261227200100_hn_yonetim.sql', dizin), 'utf8'));
   await db.exec(await readFile(new URL('20261227200200_hn_yonetim_oyuncu.sql', dizin), 'utf8'));
@@ -2276,7 +2337,12 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   assert.deepEqual(word.en_iyi.map(x => [x.mod, x.dil, x.puan]), [['daily', 'tr', 2], ['timed-2', 'en', 30]]);
   assert.deepEqual(word.maclar.map(x => [x.durum, x.rakip, x.puan]), [['galibiyet', 'veli', 2]]);
   assert.equal(JSON.stringify(word).includes('gizli'), false);
-  assert.deepEqual(await gunluk('runnerd'), [son, ilk]);
+  assert.deepEqual(await gunluk('runnerd'), oncekiGunluk);
+  await db.exec('reset role');
+  const silinecek = await uye('silinecek_uye', 'user');
+  await gir(admin);
+  assert.deepEqual(await hesapSil(silinecek, 'silinecek_uye'), { ok: true });
+  assert.deepEqual(await sayfa(null, 'silinecek_uye'), { ok: false, error: 'err_not_found' });
   await db.exec('reset role');
   await db.query("update public.profiles set role = 'user' where id = $1", [admin]);
   await gir(admin);

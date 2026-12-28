@@ -66,7 +66,7 @@ begin
   if p_oyun is null then
     sema := case when to_regclass('nerdhouse.follows') is null then 'public' else 'nerdhouse' end;
     execute format($q$
-      select jsonb_build_object('ok', true, 'son_giris', u.last_sign_in_at,
+      select jsonb_build_object('ok', true, 'sahip', u.id, 'son_giris', u.last_sign_in_at,
         'takipci', (select count(*) from %1$I.follows where followee = $1),
         'takip', (select count(*) from %1$I.follows where follower = $1),
         'takip_ediliyor', exists (select 1 from %1$I.follows where follower = auth.uid() and followee = $1))
@@ -136,5 +136,37 @@ end $$;
 revoke all on hn.yonetim_rating_gecmis from public, anon, authenticated, service_role;
 revoke all on function public.hn_yonetim_oyuncu_sayfa(text, text) from public, anon, authenticated, service_role;
 grant execute on function public.hn_yonetim_oyuncu_sayfa(text, text) to authenticated;
+
+-- Ad, giriş ve kurtarma aynı kimliğe bağlı kalır. WordNerd'ün mevcut
+-- fonksiyonu doğrulamayı ve hesap güncellemesini tek işlemde yapar.
+create or replace function public.hn_yonetim_ad_degistir(p_sahip uuid, p_once text, p_yeni text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  mevcut text;
+  hata text;
+begin
+  perform hn.yonetici_kontrol();
+  select p.username into mevcut from public.profiles p where p.id = p_sahip for update;
+  if not found or mevcut is distinct from p_once then
+    return jsonb_build_object('ok', false, 'error', 'err_username_changed');
+  end if;
+  hata := public.rename_user(p_sahip, btrim(p_yeni));
+  if hata is not null then return jsonb_build_object('ok', false, 'error', hata); end if;
+  return jsonb_build_object('ok', true, 'username', btrim(p_yeni));
+end $$;
+revoke all on function public.hn_yonetim_ad_degistir(uuid, text, text) from public, anon, authenticated, service_role;
+grant execute on function public.hn_yonetim_ad_degistir(uuid, text, text) to authenticated;
+
+-- Oyuncu sayfasındaki onay, bu kimliğe ve onayda gösterilen ada aittir.
+create or replace function public.hn_yonetim_hesap_sil(p_sahip uuid, p_ad text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  perform hn.yonetici_kontrol();
+  perform 1 from public.profiles p where p.id = p_sahip and p.username = p_ad for update;
+  if not found then return jsonb_build_object('ok', false, 'error', 'err_not_found'); end if;
+  return public.admin_user_delete(p_ad);
+end $$;
+revoke all on function public.hn_yonetim_hesap_sil(uuid, text) from public, anon, authenticated, service_role;
+grant execute on function public.hn_yonetim_hesap_sil(uuid, text) to authenticated;
 
 commit;

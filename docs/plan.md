@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 28.12.2026: Yönetimden gizlenen NerdHouse sonucu `gizli` durumunu alır. Sıralamalar onaylı sonuçları saymayı sürdürür. İlerleme sıfırlaması seçilen oyunun bulut kaydına boş ilerleme yazar ve önceki tam kaydı işlem günlüğünde tutar. Ortak kullanıcı adı WordNerd'ün mevcut `rename_user` işleviyle değiştirilir.
+
 - 28.12.2026: Oyuncu yönetiminde ilerleme düzenlemesi ve geri alma kayıt sürümünü artırır. Oyun istemcisi yönetim sürümünü alırken çakışan yerel ilerlemeyi yedekler. Sonuç ve maç düzenlemesi okunan satırı beklenen değer olarak alır. Maçta ortak maç ayrıntısı ve puanlı satranç bitiş nedeni düzenlenebilir. Galip ve Glicko-2 geçmişi oyun akışından gelir.
 
 - ChessNerd hız turu: ortak maskot döngüsü (`ortak/js/nerdy.js`) bu görevde değiştirilmedi; dokuz oyunu etkilediği için portal ve ortak paket turuna bırakıldı. Günün bulmacasında sayfadan çıkınca bulmaca baştan oynanır ama harcanan canlar ve ipucu kalır.

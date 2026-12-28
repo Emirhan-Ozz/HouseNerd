@@ -31,7 +31,8 @@ async function kur(t, rol, { dil = 'tr', width = 390, height = 844, mobile = tru
     admin_backups: yetkili(() => ({ ok: true, items: yedek })),
     admin_backup_now: yetkili(() => { yedek.unshift({ id: yedek.length + 1, at: new Date().toISOString(), size: 2048 }); return { ok: true }; }),
     hn_yonetim_oyuncu_sayfa: yetkili(({ p_ad, p_oyun }) => {
-      if (p_oyun === null) return { ok: true, son_giris: p_ad === 'ali' ? '2026-12-25T12:00:00Z' : null,
+      if (p_oyun === null) return { ok: true, sahip: '00000000-0000-4000-8000-000000000001',
+        son_giris: p_ad === 'ali' ? '2026-12-25T12:00:00Z' : null,
         takipci: 7, takip: 3, takip_ediliyor: p_ad === 'ali' };
       const bos = { ok: true, sahip: '00000000-0000-4000-8000-000000000001', oynama: 0, en_iyi: [], sonuclar: [], maclar: [] };
       if (p_oyun === 'runnerd') return { ...bos, oynama: 42, en_iyi: [{ mod: 'kosu', puan: 2380, olcu: 'puan' }],
@@ -189,6 +190,119 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
       assert.ok(o.s.istekler.some(x => x.govde.p_ad === 'ali' && x.govde.p_oyun === 'wordnerd'));
     });
   }
+
+  test('oyuncu yönetiminde ad, sonuç görünürlüğü, sıfırlama ve silme', async t => {
+    const { o, s, uyeler } = await kur(t, 'admin', { width: 320 });
+    const rpc = o.s.rpc.hn_yonetim_oyuncu_sayfa;
+    const sahip = '00000000-0000-4000-8000-000000000001';
+    const once = { sahip, oyun: 'runnerd', surum: 1, veri: { simit: 18, rekor: 2380 } };
+    const sonuc = { id: 's1', mod: 'kosu', puan: 2380, bitis: '2026-12-27T10:00:00Z', durum: 'onayli' };
+    const diger = { ...sonuc, id: 's2', puan: 120 };
+    let kayit = once, gunluk;
+    o.s.rpc.hn_yonetim_oyuncu_sayfa = (a, u) => a.p_oyun === 'runnerd' ? { ...rpc(a, u), kayit } : rpc(a, u);
+    o.s.rpc.hn_yonetim_oyuncu_oku = a => {
+      assert.equal(a.p_tur, 'siralama');
+      return [sonuc, diger];
+    };
+    o.s.rpc.hn_yonetim_oyuncu_yaz = a => {
+      assert.equal(a.p_sahip, sahip);
+      assert.equal(a.p_oyun, 'runnerd');
+      if (a.p_tur === 'sonuc') {
+        assert.equal(a.p_satir, sonuc.id);
+        assert.deepEqual(a.p_once, sonuc);
+        Object.assign(sonuc, a.p_yama);
+        return { satir: sonuc };
+      }
+      assert.deepEqual(a.p_once, once);
+      assert.deepEqual(a.p_yama, { veri: {} });
+      kayit = { ...once, surum: 2, veri: a.p_yama.veri };
+      gunluk = { id: 1, tur: 'kayit', onceki: once, yeni: kayit };
+      return { satir: kayit, gunluk: 1 };
+    };
+    o.s.rpc.hn_yonetim_gunluk_oku = () => [gunluk];
+    o.s.rpc.hn_yonetim_geri_al = a => {
+      assert.equal(a.p_gunluk, gunluk.id);
+      kayit = { ...gunluk.onceki, surum: 3 };
+      return { satir: kayit };
+    };
+    o.s.rpc.hn_yonetim_ad_degistir = a => {
+      assert.deepEqual(a, { p_sahip: sahip, p_once: 'ali', p_yeni: 'arif' });
+      uyeler().find(u => u.username === 'ali').username = 'arif';
+      return { ok: true, username: 'arif' };
+    };
+    o.s.rpc.hn_yonetim_hesap_sil = (a, u) => {
+      assert.deepEqual(a, { p_sahip: sahip, p_ad: 'arif' });
+      return o.s.rpc.admin_user_delete({ username: a.p_ad }, u);
+    };
+    const bekle = sec => s.olana(`!!document.querySelector(${JSON.stringify(sec)})`);
+    const onay = 'dialog[open] [data-kapat="evet"]';
+    const vazgec = 'dialog[open]:has([data-kapat="evet"]) .ek-satir [data-kapat=""]';
+    const metin = sec => s.al(`document.querySelector(${JSON.stringify(sec)}).textContent`);
+    await s.olana('document.getElementById("yonetim").checkVisibility()');
+    await s.bas('#yonetim');
+    await bekle('[data-oyuncu="ali"]');
+    await s.bas('[data-oyuncu="ali"]');
+    await bekle('[data-ad-degistir]');
+    await s.bas('[data-ad-degistir]');
+    await s.al(`document.querySelector('[data-ad-form] input').value = 'arif'`);
+    await s.bas('[data-ad-form] [data-kapat]');
+    await bekle(onay);
+    assert.match(await metin('dialog[open]:has([data-kapat="evet"]) h2'), /Kaydetmeden/);
+    await s.bas(vazgec);
+    await s.bas('[data-ad-form] [type="submit"]');
+    await s.olana(`document.querySelector('.yn-oyuncu-bas h3')?.textContent.includes('arif')`);
+    await s.bas('[data-oyun="runnerd"]');
+    await bekle('[data-skor-yonet]');
+    await s.bas('[data-skor-yonet]');
+    await bekle('[data-skor-durum="s1"]');
+    await s.bas('[data-skor-durum="s1"]');
+    await bekle(onay);
+    assert.match(await metin('dialog[open]:has([data-kapat="evet"]) .ek-kutu p'), /arif · RunNerd · Koşu · 2[.\s]380/);
+    assert.equal(sonuc.durum, 'onayli');
+    await s.bas(onay);
+    await s.olana(`document.querySelector('[data-skor-durum="s1"]')?.textContent.includes('geri getir')`);
+    assert.equal(diger.durum, 'onayli');
+    await s.bas('[data-skor-durum="s1"]');
+    await bekle(onay);
+    await s.bas(onay);
+    await s.olana(`document.querySelector('[data-siralama-durum]')?.textContent.includes('geri getirildi')`);
+    assert.equal(sonuc.durum, 'onayli');
+    await s.bas('dialog:has([data-siralama-liste]) > [data-kapat]');
+
+    await bekle('[data-kayit-sifirla]');
+    await s.bas('[data-kayit-sifirla]');
+    await bekle(onay);
+    assert.equal(await metin(onay), 'Sil');
+    assert.match(await metin('dialog[open]:has([data-kapat="evet"]) .ek-kutu p'), /açılan eşyaları.*İşlem günlüğünden/);
+    await s.bas(vazgec);
+    assert.equal(kayit, once);
+    await s.olana('!document.querySelector("[data-kayit-sifirla]").disabled');
+    await s.bas('[data-kayit-sifirla]');
+    await bekle(onay);
+    await s.bas(onay);
+    await s.olana('document.querySelector("[data-kayit-gunluk]") && !document.querySelector("[data-kayit-sifirla]")');
+    assert.deepEqual(gunluk.onceki, once);
+    await s.bas('[data-kayit-gunluk]');
+    await bekle('[data-kayit-geri]');
+    await s.bas('[data-kayit-geri]');
+    await bekle(onay);
+    await s.bas(onay);
+    await bekle('[data-kayit-sifirla]');
+    assert.deepEqual(kayit.veri, once.veri);
+    await s.bas('dialog:has(.yn-gunluk-liste) > [data-kapat]');
+
+    await s.bas('[data-oyun="genel"]');
+    const sil = '#yn-oyuncu-icerik [data-sil="arif"]';
+    await bekle(sil);
+    await s.bas(sil);
+    await bekle(onay);
+    assert.equal(await metin(onay), 'Sil');
+    assert.match(await metin('dialog[open]:has([data-kapat="evet"]) .ek-kutu p'), /ilerlemesi.*sonuçlar.*takip/);
+    assert.ok(uyeler().some(u => u.username === 'arif'));
+    await s.bas(onay);
+    await s.olana('!document.querySelector(".yn-oyuncu-bas") && !!document.querySelector(".yn-uyeler")');
+    assert.ok(!uyeler().some(u => u.username === 'arif'));
+  });
 
   test('oyuncu düzenlemesi eksiye düşmez, onayla kaydedilir ve günlükten geri alınır', async t => {
     const { o, s } = await kur(t, 'admin', { width: 320 });

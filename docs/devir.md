@@ -2,6 +2,11 @@
 
 ## Şu anki durum
 
+**Oyuncu sayfasında yönetim işlemleri (28.12.2026)** Genel sekmeden normal üyenin ortak kullanıcı adı değiştirilebilir ve hesabı etkileri açıklanarak silinebilir. Dokuz NerdHouse oyununun sekmesinden sıralama sonuçları tek tek gizlenip geri getirilebilir. İlerleme, yalnızca seçilen oyunun bulut kaydında sıfırlanır. Önceki tam kayıt işlem günlüğüne yazılır ve kayıt arada değişmediyse geri alınabilir.
+  - WordNerd sekmesindeki oyun verileri ve ChessNerd Glicko-2 geçmişi ayrı sistemlere ait. Bu işlem, NerdHouse sonuç tabloları ve bulut kayıtları için geçerli. Ad değişikliği WordNerd'ün var olan `rename_user` işlevini kullanır.
+  - Chrome yönetim testleri 11/11 geçti. Oyuncu yönetimi SQL testi normal ve bölümlü PGlite düzenlerinde geçti. `node kontrol.mjs` 34 test dosyasını ve 174 sayfa açılışını 0 sorunla tamamladı.
+  - Yayından önce `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` bu sırayla uygulanmalı. Canlıya uygulanmadı. Commit ve push bekçide.
+
 **Oyuncu sayfasında oyuna özel ilerleme düzenleme (28.12.2026)** Dokuz oyun sekmesine kendi kayıt alanlarını düzenleyen düğmeler eklendi. Mürekkep, simit, para ve güç adetleri eksiye inemez. Her işlem oyuncuyu ve önceki/yeni değeri gösteren bir onaydan sonra yazılır. İşlem günlüğünden onayla geri alınabilir. Kayıt arada değişmişse panel güncel sürümü yükler.
   - 8BallNerd yönetim kilitleri `acik` alanında tutulur ve maç/okul istatistiklerine dokunmadan oyunun dolabına yansır. Kullanılan bir parça veya silah kilitlenirse oyun başlangıç seçimine döner. FightNerd `guc` alanı albümde keşfedilen güçlere, NoWorryNerd `rekor[id].m` alanı mini oyun madalyasına karşılık gelir. NoWorryNerd defteri yönetimden kilitlenen çıkartmayı yeniden vermez.
   - Kayıt birim testleri 4/4 geçti. Yönetim SQL testi normal ve bölümlü PGlite düzenlerinde geçti. `node kontrol.mjs` 34 test dosyasını ve 174 sayfa açılışını 0 sorunla tamamladı. Canlı dağıtımdan önce güncellenen `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` bu sırayla uygulanmalı. Bekçi commit ve push işlemlerini üstleniyor.

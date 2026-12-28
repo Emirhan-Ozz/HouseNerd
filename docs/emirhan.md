@@ -9,6 +9,7 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 ## Supabase
 
 - Oyuncu yönetimi RPC'leri için `supabase/migrations/20261227200100_hn_yonetim.sql`. Deniz'in onayıyla, oynayan cihazların ortak paket 29'a erişebildiği doğrulandıktan sonra uygulanacak.
+- Oyuncu sayfasında skor gizleme, ilerleme sıfırlama ve ad değişikliği için güncel `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` dosyalarını bu sırayla uygula. Ad değişikliği WordNerd'ün mevcut `public.rename_user(uuid, text)` işlevini kullanır.
 
 1. WordNerd projesinde `supabase/migrations/20261227040000_hn_kayit.sql` dosyasını çalıştır. Üyelerin kişisel ilerlemesini saklar. Uygulanana kadar oyunlar yerelde kaydeder.
 2. Ardından `supabase/migrations/20261227040100_hn_sonuc.sql` dosyasını çalıştır. Oyun kuralları, biletler, sonuçlar ve maç tablolarını oluşturur. Çevrimiçi sonuç akışı için sonraki migration'lar ve ilgili oyun kuralları da gerekir.

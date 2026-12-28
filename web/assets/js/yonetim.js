@@ -40,6 +40,13 @@ const HATA = {
   err_self_delete: T('Kendi hesabını buradan silemezsin.', 'You cannot delete your own account here.'),
   err_admin_fixed: T('Yönetici hesabı silinemez.', 'An admin account cannot be deleted.'),
   err_demo_fixed: T('Demo hesabı silinemez.', 'The demo account cannot be deleted.'),
+  err_fixed_rename: T('Bu hesabın adı değiştirilemez.', 'This account cannot be renamed.'),
+  err_username_same: T('Yeni ad mevcut adla aynı.', 'The new username is the same as the current one.'),
+  err_username_taken: T('Bu kullanıcı adı alınmış.', 'That username is taken.'),
+  err_username_reserved: T('Bu kullanıcı adı ayrılmış.', 'That username is reserved.'),
+  err_username_banned: T('Bu kullanıcı adı kullanılamaz.', 'This username is not allowed.'),
+  err_username_format: T('3–20 İngilizce harf, rakam veya alt çizgi kullan.', 'Use 3–20 English letters, digits or underscores.'),
+  err_username_changed: T('Hesabın adı değişmiş veya hesap bulunamadı. Üye listesini yenile.', 'The account was renamed or could not be found. Refresh the member list.'),
   err_bad_request: T('Bu istek geçersiz.', 'That request is not valid.'),
   err_word_format: T('Kelime beş harfli olmalı ve yalnız o dilin harflerini içermeli.', 'The word needs five letters of that language.'),
   err_banned_word: T('Bu kelime kullanılamaz.', 'This word is not allowed.'),
@@ -116,6 +123,7 @@ const OYUNCU_MOD = {
 };
 const DURUMLAR = {
   onayli: T('Onaylı', 'Verified'), reddedildi: T('Reddedildi', 'Rejected'), bekliyor: T('Bekliyor', 'Pending'),
+  gizli: T('Sıralamada gizli', 'Hidden from leaderboard'),
   anlasmazlik: T('Anlaşmazlık', 'Disputed'), tek_tarafli: T('Tek taraflı', 'One-sided'),
   galibiyet: T('Galibiyet', 'Win'), maglubiyet: T('Mağlubiyet', 'Loss'), beraberlik: T('Beraberlik', 'Draw'),
 };
@@ -124,6 +132,11 @@ const OLCU = {
   bolum: T('bölüm', 'level'), tarif: T('tarif', 'recipes'), cay: T('çay', 'cups of tea'),
   dalga: T('dalga', 'wave'), galibiyet: T('galibiyet', 'wins'), bulmaca: T('bulmaca', 'puzzles'),
 };
+const modAdi = mod => Object.hasOwn(OYUNCU_MOD, mod) ? OYUNCU_MOD[mod] : mod;
+const adDegistirBaslik = T('Kullanıcı adını değiştir', 'Change username');
+const sil = T('Sil', 'Delete');
+const skorYonetBaslik = T('Sıralama sonuçlarını yönet', 'Manage leaderboard results');
+const sifirlaBaslik = T('İlerlemeyi sıfırla', 'Reset progress');
 const BOS = '—';
 const kimlikler = nesne => Object.keys(nesne || {});
 const adet = nesne => kimlikler(nesne).length;
@@ -198,7 +211,7 @@ function oyuncuOyunCiz(oyun, veri) {
   const { para, esya, ilerleme, rekorlar = [] } = kayit ? oyunKaydi(oyun, kayit) : {};
   const liste = (satirlar, icerik) => satirlar.length ? `<ul>${satirlar.map(x => `<li>${icerik(x)}</li>`).join('')}</ul>`
     : bos(T('Kayıt yok.', 'No records.'));
-  const mod = x => `<strong>${esc(Object.hasOwn(OYUNCU_MOD, x.mod) ? OYUNCU_MOD[x.mod] : x.mod)}${x.dil ? ' · ' + (x.dil === 'tr' ? 'TR' : 'EN') : ''}</strong>`;
+  const mod = x => `<strong>${esc(modAdi(x.mod))}${x.dil ? ' · ' + (x.dil === 'tr' ? 'TR' : 'EN') : ''}</strong>`;
   const puan = x => x.puan == null ? BOS : sayi(x.puan) + (Object.hasOwn(OLCU, x.olcu) ? ' ' + OLCU[x.olcu] : '');
   const durum = x => DURUMLAR[x.durum] || (x.kazandi === false ? DURUMLAR.maglubiyet : x.kazandi === true ? DURUMLAR.galibiyet : '');
   const son = (x, deger) => `${mod(x)} <b>${deger}</b><small>${[x.rakip, saat(x.bitis), durum(x)].filter(Boolean).map(esc).join(' · ')}</small>`;
@@ -228,7 +241,7 @@ function ac(ilk) {
   const d = p.d, govde = d.querySelector('.yn-govde'), ekran = d.querySelector('.yn-ekran');
   const durum = { sekme: 'ozet', uyeler: null, yedekler: null, sozluk: null, skorlar: null, ara: '', sira: 'yeni', kelime: '', dil: 'tr' };
   let oyuncu = null;
-  let duzenleme;
+  let duzenleme, yonetim;
   let istek = 0, bekleyen = 0;
   acik = p; p.soz.then(() => { acik = null; istek++; clearTimeout(bekleyen); if (location.hash.startsWith('#yonetim')) history.replaceState(history.state, '', location.pathname + location.search); });
 
@@ -284,7 +297,7 @@ function ac(ilk) {
 
   async function oyuncuSekme(oyun, odak = false) {
     const n = ++istek, uye = oyuncu, ic = govde.querySelector('#yn-oyuncu-icerik');
-    duzenleme = null;
+    duzenleme = yonetim = null;
     ic.setAttribute('aria-labelledby', 'yn-o-' + oyun);
     govde.querySelectorAll('[data-oyun]').forEach(b => {
       const secili = b.dataset.oyun === oyun;
@@ -308,14 +321,26 @@ function ac(ilk) {
       ${istatistik(T('Takipçi', 'Followers'), v.takipci)}
       ${istatistik(T('Takip edilen', 'Following'), v.takip)}
     </dl>${v.takip_ediliyor ? `<p>${T('Bu üyeyi takip ediyorsun.', 'You follow this member.')}</p>` : ''}` : oyuncuOyunCiz(oyun, v);
-    if (!v.sahip || !DUZENLENEN_OYUNLAR.includes(oyun)) return;
+    if (!v.sahip) return;
+    const k = { oyun, uye, sahip: v.sahip, satir: v.kayit ?? null, guncel: () => n === istek && d.open };
+    yonetim = k;
+    if (genel && !uye.fixed && uye.role === 'user') {
+      ic.insertAdjacentHTML('beforeend', `<div class="yn-kayit-dugmeleri">
+        <button type="button" class="yn-dug" data-ad-degistir>${adDegistirBaslik}</button>
+        <button type="button" class="yn-dug" data-sil="${esc(uye.username)}">${T('Hesabı sil', 'Delete account')}</button>
+      </div>`);
+    }
+    if (!DUZENLENEN_OYUNLAR.includes(oyun)) return;
+    ic.insertAdjacentHTML('afterbegin', `<section class="yn-oyuncu-kart yn-duzenleme"><h4>${T('Yönetim işlemleri', 'Admin actions')}</h4>
+      <div class="yn-kayit-dugmeleri"><button type="button" class="yn-dug" data-skor-yonet>${skorYonetBaslik}</button>
+      ${k.satir && adet(k.satir.veri) ? `<button type="button" class="yn-dug" data-kayit-sifirla>${sifirlaBaslik}</button>` : ''}
+      <button type="button" class="yn-dug" data-kayit-gunluk>${T('İşlem günlüğü', 'Change log')}</button></div></section>`);
     try {
       const ops = await islemler(oyun, T);
       if (n !== istek) return;
-      duzenleme = { oyun, uye, sahip: v.sahip, satir: v.kayit ?? null, ops, guncel: () => n === istek && d.open };
+      duzenleme = { ...k, ops };
       ic.insertAdjacentHTML('afterbegin', `<section class="yn-oyuncu-kart yn-duzenleme"><h4>${T('İlerlemeyi düzenle', 'Edit progress')}</h4>
-        <div class="yn-kayit-dugmeleri">${ops.map(op => `<button type="button" class="yn-dug" data-kayit-islem="${op.id}">${esc(op.ad)}</button>`).join('')}
-        <button type="button" class="yn-dug" data-kayit-gunluk>${T('İşlem günlüğü', 'Change log')}</button></div></section>`);
+        <div class="yn-kayit-dugmeleri">${ops.map(op => `<button type="button" class="yn-dug" data-kayit-islem="${op.id}">${esc(op.ad)}</button>`).join('')}</div></section>`);
     } catch {
       if (n === istek) ic.insertAdjacentHTML('afterbegin', `<p role="alert">${T('Düzenleme seçenekleri yüklenemedi.', 'Editing options could not be loaded.')}</p>
         <button type="button" class="yn-dug" data-oyuncu-yenile="${oyun}">${T('Yeniden dene', 'Try again')}</button>`);
@@ -327,6 +352,137 @@ function ac(ilk) {
   const kayitBaslik = k => `${k.uye.username} · ${OYUNLAR.find(([id]) => id === k.oyun)[1]}`;
   const farkMetni = fark => fark.map(({ yol, once, yeni }) => `${yol} ${farkDegeri(once)} → ${farkDegeri(yeni)}`);
   const farkDegeri = v => v == null ? BOS : typeof v === 'boolean' ? (v ? T('Açık', 'Unlocked') : T('Kapalı', 'Locked')) : String(v);
+
+  function kapanmayiOnayla(p, kirli, mesgul) {
+    let soruluyor = false;
+    async function kapat(e) {
+      if (!kirli() && !mesgul() && !soruluyor) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (mesgul() || soruluyor) return;
+      soruluyor = true;
+      if (await sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), '', T('Çık', 'Leave'), { hayir: T('Düzenlemeye dön', 'Keep editing') })) p.kapat();
+      soruluyor = false;
+    }
+    p.d.addEventListener('cancel', kapat);
+    p.d.addEventListener('click', e => {
+      const r = p.d.getBoundingClientRect();
+      if (e.target.closest('[data-kapat]') || (e.target === p.d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))) kapat(e);
+    }, true);
+  }
+
+  function oyuncuAdiDegistir(k) {
+    const once = k.uye.username;
+    const p = pencere(`<form class="ek-kutu yn-kayit-form" data-ad-form><h2>${adDegistirBaslik}</h2>
+      <p>${esc(T(`Mevcut ad @${once}. Oyuncu yeni adıyla giriş yapacak.`, `Current username @${once}. The player will sign in with the new name.`))}</p>
+      <label class="ek-alan">${T('Yeni kullanıcı adı', 'New username')}<input name="ad" value="${esc(once)}" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus></label>
+      <p role="alert" hidden></p><div class="ek-satir"><button type="button" class="ek-dug" data-kapat="">${vazgec}</button>
+      <button type="submit" class="ek-dug ana">${T('Kaydet', 'Save')}</button></div></form>`, { ad: adDegistirBaslik });
+    const f = p.d.querySelector('form'), alan = f.elements.ad, hataYeri = f.querySelector('[role="alert"]');
+    const kaydet = f.querySelector('[type="submit"]');
+    const hataYaz = yazi => { hataYeri.textContent = yazi; hataYeri.hidden = !yazi; };
+    let mesgul = false;
+    alan.select();
+    alan.addEventListener('input', () => hataYaz(''));
+    kapanmayiOnayla(p, () => alan.value !== once, () => mesgul);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (mesgul || !k.guncel()) return;
+      const yeni = alan.value.trim();
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(yeni)) return hataYaz(HATA.err_username_format);
+      if (yeni === once) return hataYaz(HATA.err_username_same);
+      mesgul = kaydet.disabled = alan.readOnly = true;
+      const r = await cagir('hn_yonetim_ad_degistir', { p_sahip: k.sahip, p_once: once, p_yeni: yeni });
+      mesgul = kaydet.disabled = alan.readOnly = false;
+      if (r.hata) return hataYaz(r.hata);
+      k.uye.username = r.veri.username;
+      durum.skorlar = null;
+      p.kapat();
+      if (k.guncel()) oyuncuAc(k.uye);
+      bildir(T('Kullanıcı adı değiştirildi.', 'Username changed.'));
+    });
+  }
+
+  async function kayitSifirla(k, b) {
+    b.disabled = true;
+    try {
+      const ozet = T(
+        'Bu oyunun hesaba kayıtlı ilerlemesi, açılan eşyaları, birikimleri ve kayıt içi rekorları başlangıç hâline döner. Sıralama sonuçları ve maç geçmişi korunur. Önceki kayıt İşlem günlüğünden geri alınabilir.',
+        'This game’s saved progress, unlocked items, balances and personal bests in the save will return to their starting values. Leaderboard results and match history are kept. The previous save can be restored from the change log.');
+      if (!await sor(`${kayitBaslik(k)} · ${sifirlaBaslik}`, ozet, sil) || !k.guncel()) return;
+      const r = await cagir('hn_yonetim_oyuncu_yaz', {
+        p_sahip: k.sahip, p_oyun: k.oyun, p_tur: 'kayit', p_satir: null, p_once: k.satir, p_yama: { veri: {} },
+      }, true);
+      if (r.hata) return bildir(esc(r.hata));
+      if (k.guncel()) oyuncuSekme(k.oyun, true);
+      bildir(esc(r.veri.cakisma ? cakisma : T('İlerleme sıfırlandı. Önceki kayıt saklandı.', 'Progress reset. The previous save was kept.')));
+    } finally { b.disabled = false; }
+  }
+
+  function siralamaYonet(k) {
+    const p = pencere(`<section class="ek-kutu yn-gunluk"><h2>${skorYonetBaslik}</h2><p>${esc(kayitBaslik(k))}</p>
+      <div class="yn-gunluk-liste" data-siralama-liste></div><p data-siralama-durum role="status"></p>
+      <button type="button" class="ek-dug" data-siralama-devam hidden>${T('Daha eski sonuçlar', 'Older results')}</button></section>`, { ad: skorYonetBaslik });
+    const liste = p.d.querySelector('[data-siralama-liste]'), bilgi = p.d.querySelector('[data-siralama-durum]');
+    const devam = p.d.querySelector('[data-siralama-devam]');
+    const gizle = T('Sıralamadan gizle', 'Hide from leaderboard'), getir = T('Sıralamaya geri getir', 'Restore to leaderboard');
+    const ozet = x => `${modAdi(x.mod)} · ${sayi(x.puan)} · ${saat(x.bitis)}`;
+    const boyut = 30;
+    let satirlar = [], sonraki = null, mesgul = false;
+    function ciz() {
+      liste.innerHTML = satirlar.length ? `<ul>${satirlar.map(x => `<li><strong>${esc(ozet(x))}</strong>
+        ${x.durum === 'gizli' ? `<p>${DURUMLAR.gizli}</p>` : ''}
+        <button type="button" class="ek-dug" data-skor-durum="${esc(x.id)}">${x.durum === 'gizli' ? getir : gizle}</button></li>`).join('')}</ul>`
+        : `<p>${T('Henüz sıralama sonucu yok.', 'No leaderboard results yet.')}</p>`;
+    }
+    async function yukle(son = null) {
+      sonraki = son;
+      mesgul = devam.disabled = true;
+      bilgi.textContent = T('Yükleniyor', 'Loading');
+      const r = await cagir('hn_yonetim_oyuncu_oku', {
+        p_sahip: k.sahip, p_oyun: k.oyun, p_tur: 'siralama', p_son: son, p_adet: boyut,
+      }, true);
+      mesgul = devam.disabled = false;
+      bilgi.textContent = r.hata || '';
+      if (r.hata) {
+        devam.hidden = false;
+        devam.textContent = T('Yeniden dene', 'Try again');
+        return;
+      }
+      satirlar = son ? [...satirlar, ...r.veri] : r.veri;
+      sonraki = satirlar.at(-1)?.id ?? null;
+      devam.hidden = r.veri.length < boyut;
+      devam.textContent = T('Daha eski sonuçlar', 'Older results');
+      ciz();
+    }
+    devam.addEventListener('click', () => yukle(sonraki));
+    liste.addEventListener('click', async e => {
+      const x = satirlar.find(x => x.id === e.target.closest('[data-skor-durum]')?.dataset.skorDurum);
+      if (!x || mesgul) return;
+      const gizli = x.durum === 'gizli', eylem = gizli ? getir : gizle;
+      mesgul = devam.disabled = true;
+      try {
+        const sonuc = gizli ? T('Bu sonuç tekrar sıralamaya katılacak.', 'This result will count toward the leaderboard again.')
+          : T('Bu sonuç sıralamadan çıkarılacak ve daha sonra geri getirilebilecek.', 'This result will be excluded from the leaderboard and can be restored later.');
+        if (!await sor(eylem, `${kayitBaslik(k)} · ${ozet(x)}. ${sonuc}`, eylem) || !p.d.open || !d.open) return;
+        const r = await cagir('hn_yonetim_oyuncu_yaz', {
+          p_sahip: k.sahip, p_oyun: k.oyun, p_tur: 'sonuc', p_satir: x.id, p_once: x, p_yama: { durum: gizli ? 'onayli' : 'gizli' },
+        }, true);
+        if (r.hata) { bilgi.textContent = r.hata; return; }
+        if (govde.querySelector(`[data-oyun="${k.oyun}"][aria-selected="true"]`) && oyuncu === k.uye) oyuncuSekme(k.oyun);
+        if (r.veri.cakisma) {
+          await yukle();
+          bilgi.textContent ||= cakisma;
+        } else {
+          Object.assign(x, r.veri.satir);
+          ciz();
+          [...liste.querySelectorAll('[data-skor-durum]')].find(b => b.dataset.skorDurum === x.id)?.focus();
+          bilgi.textContent = gizli ? T('Sonuç geri getirildi.', 'Result restored.') : T('Sonuç gizlendi.', 'Result hidden.');
+        }
+      } finally { mesgul = devam.disabled = false; }
+    });
+    yukle();
+  }
 
   function kayitDuzenle(k, op) {
     const v = k.satir?.veri ?? {};
@@ -364,19 +520,7 @@ function ac(ilk) {
     goster(true);
     let kirli = false, mesgul = false;
     f.addEventListener('input', e => { kirli = true; if (e.target.name !== 'deger') goster(e.target.name === 'grup'); else hataYaz(''); });
-    async function kapat(e) {
-      if (!kirli && !mesgul) return;
-      e.preventDefault(); e.stopImmediatePropagation();
-      if (mesgul) return;
-      mesgul = true;
-      if (await sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), '', T('Çık', 'Leave'), { hayir: T('Düzenlemeye dön', 'Keep editing') })) p.kapat();
-      mesgul = false;
-    }
-    p.d.addEventListener('cancel', kapat);
-    p.d.addEventListener('click', e => {
-      const r = p.d.getBoundingClientRect();
-      if (e.target.closest('[data-kapat]') || (e.target === p.d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))) kapat(e);
-    }, true);
+    kapanmayiOnayla(p, () => kirli, () => mesgul);
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (mesgul) return;
@@ -417,6 +561,7 @@ function ac(ilk) {
       satirlar = son ? [...satirlar, ...r.veri] : r.veri;
       const kayitlar = satirlar.filter(x => x.tur === 'kayit');
       liste.innerHTML = (kayitlar.length ? `<ul>${kayitlar.map(x => `<li><strong>#${esc(x.id)} · ${esc(saat(x.zaman))}${x.geri_alinan ? ` · ${T('Geri alınan', 'Undid')} #${esc(x.geri_alinan)}` : ''}</strong>
+        ${adet(x.onceki?.veri) && !adet(x.yeni?.veri) ? `<p>${T('İlerleme sıfırlandı.', 'Progress reset.')}</p>` : ''}
         <p>${farkMetni(kayitFarki(x.onceki?.veri, x.yeni?.veri)).map(esc).join('<br>')}</p>
         <button type="button" class="ek-dug" data-kayit-geri="${esc(x.id)}">${T('Geri al', 'Undo')}</button></li>`).join('')}</ul>` : `<p>${T('Henüz ilerleme işlemi yok.', 'No progress changes yet.')}</p>`)
         + (r.veri.length === 30 ? `<button type="button" class="ek-dug" data-kayit-devam>${T('Daha eski işlemler', 'Older changes')}</button>` : '');
@@ -598,20 +743,43 @@ function ac(ilk) {
     }
     if (b.dataset.oyun) return oyuncuSekme(b.dataset.oyun);
     if (b.dataset.oyuncuYenile) return oyuncuSekme(b.dataset.oyuncuYenile, true);
+    if (yonetim?.guncel()) {
+      if ('adDegistir' in b.dataset) return oyuncuAdiDegistir(yonetim);
+      if ('kayitSifirla' in b.dataset) return kayitSifirla(yonetim, b);
+      if ('skorYonet' in b.dataset) return siralamaYonet(yonetim);
+      if ('kayitGunluk' in b.dataset) return kayitGunlugu(yonetim);
+    }
     if (duzenleme?.guncel() && b.dataset.kayitIslem) return kayitDuzenle(duzenleme, duzenleme.ops.find(op => op.id === b.dataset.kayitIslem));
-    if (duzenleme?.guncel() && 'kayitGunluk' in b.dataset) return kayitGunlugu(duzenleme);
     if (b.dataset.dil) { durum.dil = b.dataset.dil; return kelimeYukle(); }
     if (b.dataset.sira) { durum.sira = b.dataset.sira; return uyeCiz(); }
     if ('yenile' in b.dataset) return ciz(true);
     if (b.dataset.sil) {
       const ad = b.dataset.sil;
-      if (!await sor(T(`${ad} silinsin mi?`, `Delete ${ad}?`), T('Hesabı, sonuçları ve arkadaşlıkları kalıcı olarak silinir. Geri alınamaz.', 'The account, results and friendships are removed for good. This cannot be undone.'), T('Kalıcı olarak sil', 'Delete for good'))) return;
+      const hedef = yonetim?.guncel() && oyuncu?.username === ad ? yonetim : null;
       b.disabled = true;
-      const r = await cagir('admin_user_delete', { username: ad });
-      if (r.hata) { bildir(esc(r.hata), 4500); b.disabled = false; if (r.hata === HATA.err_not_found) { durum.uyeler = null; ciz(); } return; }
-      durum.uyeler = durum.uyeler.filter(x => x.username !== ad);
+      if (!await sor(T(`@${ad} hesabı silinsin mi?`, `Delete @${ad}’s account?`),
+        T('Hesap, hesaba kayıtlı oyun ilerlemesi, sonuçlar ve takip bağlantıları kalıcı olarak silinir. Bu işlem geri alınamaz.',
+          'The account, saved game progress, results and follows are permanently deleted. This cannot be undone.'), sil) || !d.open) {
+        b.disabled = false;
+        return;
+      }
+      const r = hedef ? await cagir('hn_yonetim_hesap_sil', { p_sahip: hedef.sahip, p_ad: ad })
+        : await cagir('admin_user_delete', { username: ad });
+      if (r.hata) {
+        bildir(esc(r.hata), 4500);
+        b.disabled = false;
+        if (r.hata === HATA.err_not_found) { durum.uyeler = null; sekme('uyeler', true); }
+        return;
+      }
+      if (durum.uyeler) durum.uyeler = durum.uyeler.filter(x => x.username !== ad);
+      durum.skorlar = null;
       bildir(esc(T(`${ad} silindi.`, `${ad} was deleted.`)));
-      if (durum.sekme === 'uyeler') { uyeCiz(); govde.querySelector('.yn-ara input').focus(); }
+      if (d.open && durum.sekme === 'uyeler' && (!oyuncu || oyuncu.username === ad)) {
+        oyuncu = null;
+        istek++;
+        await ciz();
+        govde.querySelector('.yn-ara input')?.focus();
+      }
       return;
     }
     if (b.dataset.cikar || b.dataset.kalsin) {
@@ -628,7 +796,7 @@ function ac(ilk) {
     }
     if (b.dataset.skor) {
       const x = durum.skorlar.find(k => String(k.id) === b.dataset.skor);
-      if (!await sor(T('Bu skor silinsin mi?', 'Delete this score?'), T(`${x.username}, ${saat(x.at)}. Skor liderlik tablosundan da düşer. Geri alınamaz.`, `${x.username}, ${saat(x.at)}. It drops off the leaderboard too. This cannot be undone.`), T('Kalıcı olarak sil', 'Delete for good'))) return;
+      if (!await sor(T('Bu skor silinsin mi?', 'Delete this score?'), T(`${x.username}, ${saat(x.at)}. Bu WordNerd skoru ve sıralamadaki katkısı kalıcı olarak silinir.`, `${x.username}, ${saat(x.at)}. This WordNerd score and its contribution to the leaderboard are permanently deleted.`), sil)) return;
       b.disabled = true;
       const r = await cagir('admin_score_delete', { score_id: x.id });
       if (r.hata) { bildir(esc(r.hata), 4500); b.disabled = false; if (r.hata === HATA.err_not_found) { durum.skorlar = null; ciz(); } return; }

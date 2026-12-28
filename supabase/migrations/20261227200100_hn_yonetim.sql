@@ -4,6 +4,12 @@ begin;
 alter table public.hn_kayit add column if not exists yonetim_surum integer not null default 0
   check (yonetim_surum between 0 and surum);
 
+-- Sıralama işlevleri yalnız onaylı sonuçları sayar. Gizli sonuç, doğrulamada
+-- reddedilmiş sonuçtan ayrı tutulur; maç ve doğrulama verileri korunur.
+alter table public.hn_sonuc drop constraint if exists hn_sonuc_durum_check;
+alter table public.hn_sonuc add constraint hn_sonuc_durum_check
+  check (durum in ('bekliyor', 'onayli', 'reddedildi', 'gizli'));
+
 -- Bitmiş puanlı satranç oyunları için iki şema düzeninde aynı iç ad.
 do $$
 begin
@@ -67,6 +73,16 @@ begin
       return (select coalesce(jsonb_agg(to_jsonb(s) order by s.id desc), '[]')
               from (select s.* from public.hn_sonuc s where s.sahip = p_sahip and s.oyun = p_oyun
                     and (p_son is null or s.id < p_son) order by s.id desc limit p_adet) s);
+    when 'siralama' then
+      return (select coalesce(jsonb_agg(to_jsonb(s) order by s.bitis desc, s.id desc), '[]')
+              from (select s.* from public.hn_sonuc s join public.hn_oyun o
+                      on o.oyun = s.oyun and o.mod = s.mod
+                    where s.sahip = p_sahip and s.oyun = p_oyun and o.siralama
+                      and s.durum in ('onayli', 'gizli')
+                      and (p_son is null or (s.bitis, s.id) < (
+                        select c.bitis, c.id from public.hn_sonuc c
+                        where c.oyun = p_oyun and c.sahip = p_sahip and c.id = p_son))
+                    order by s.bitis desc, s.id desc limit p_adet) s);
     when 'mac' then
       return (select coalesce(jsonb_agg(to_jsonb(m) order by m.id desc), '[]')
               from (select m.* from public.hn_mac m where m.oyun = p_oyun
@@ -198,7 +214,16 @@ begin
       end if;
     when 'sonuc' then
       s := jsonb_populate_record(null::public.hn_sonuc, onceki || p_yama);
-      if s.durum not in ('onayli', 'reddedildi') then raise invalid_parameter_value; end if;
+      if p_geri is null and ('gizli' in (s.durum, onceki->>'durum')) then
+        if p_yama <> jsonb_build_object('durum', s.durum)
+           or (onceki->>'durum', s.durum) not in (('onayli', 'gizli'), ('gizli', 'onayli'))
+           or not exists (select 1 from public.hn_oyun o
+                          where o.oyun = s.oyun and o.mod = s.mod and o.siralama) then
+          raise invalid_parameter_value;
+        end if;
+      elsif s.durum not in ('onayli', 'reddedildi', 'gizli') then
+        raise invalid_parameter_value;
+      end if;
       update public.hn_sonuc r set puan = s.puan, sure_ms = s.sure_ms, ayrinti = s.ayrinti, durum = s.durum
         where r.id = p_satir and r.oyun = p_oyun returning to_jsonb(r) into yeni;
     when 'mac' then
