@@ -6,7 +6,7 @@
   - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
   - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).
 
-**BEKLEMEDE: Deniz planı Max'e geçirince devam edilecek (27.12.2026 akşamı)** Deniz haftalık limiti saklamak istedi; bekçi ve Claude durduruldu. Deniz "devam" demeden bekçi başlatılmaz.
+**Ekip çalışıyor (28.12.2026, Deniz başlattırdı)** Gece dalı `main`e eşitlendi; `docs/gorevler.md`de önce yönetim paneli işleri. Ekip `main`e ve canlıya dokunmaz. Durum `.ekip/gunluk.txt`, durdurmak için boş `.ekip/DUR`. Canlı SQL gereken her şey Deniz’e sorulur.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
   - Canlı sunucuda KURULDU (28.12.2026 01:00, Deniz'in onayıyla): `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula` (canlıda 2. sürüm). Yeniden çalıştırılmaz.
     - Taşımadan sonra kurulduğu için canlıya giden metinde `public.profiles` yerine `nerdhouse.profiles` yazıldı; sonuç, depodaki dosyalar + taşıma ile birebir aynı (kopyada karşılaştırıldı). Depodaki iki dosya bu yüzden değiştirilmedi.
