@@ -1,5 +1,5 @@
 // Sonsuz oyun: 14 dünyadan biri seçilir, seçilen dünya arkada canlı görünür.
-import { D, sakla, enPuan } from './kayit.js?v=20'; import { T } from './dil.js?v=20'; import { $, $$, simge, sayi } from './parca.js?v=20'; import { ses } from './ses.js?v=20'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=20'; import { gosteri } from './gosteri.js?v=20';
+import { D, sakla, enPuan } from './kayit.js?v=20'; import { T } from './dil.js?v=20'; import { $, $$, simge, sayi, sor } from './parca.js?v=20'; import { ses } from './ses.js?v=20'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=20'; import { gosteri } from './gosteri.js?v=20';
 export default async function (ic, { baslik, git }) {
   baslik(T('Sonsuz', 'Endless')); if (!TEMALAR.includes(D.dunya)) D.dunya = 'classic'; let gec = 0; const y = D.yarim;
   ic.innerHTML = `<section class="yaprak defter so"><h1>${T('Sonsuz', 'Endless')}</h1>
@@ -8,7 +8,7 @@ export default async function (ic, { baslik, git }) {
   const yaz = () => { $$('[data-d]', ic).forEach(q => { const on = q.dataset.d === D.dunya; q.setAttribute('aria-checked', on); q.tabIndex = on ? 0 : -1; }); $('.so-ad', ic).textContent = T(...DUNYA[D.dunya].ad); $('.so-d', ic).textContent = T(...DUNYA[D.dunya].soz); }; yaz();
   const v = await gosteri(D.dunya, { kay: yat => yat ? [.44, -.02] : [0, .5] }); if (!ic.isConnected) return v.kapat; $(`[data-d="${D.dunya}"]`, ic).scrollIntoView({ block: 'nearest', inline: 'center' });
   const sec = t => { if (t === D.dunya) return; D.dunya = t; sakla(); ses('sec'); yaz(); clearTimeout(gec); gec = setTimeout(() => ic.isConnected && v.dunya(t), 120); };
-  ic.addEventListener('click', e => { const q = e.target.closest('[data-d]'); if (q) sec(q.dataset.d); else if (e.target.closest('[data-basla]')) { D.yarim = null; sakla(); git('oyna/sonsuz/' + D.dunya); } });
+  ic.addEventListener('click', async e => { const q = e.target.closest('[data-d]'); if (q) sec(q.dataset.d); else if (e.target.closest('[data-basla]')) { if (D.yarim && !await sor(T('Yarım oyun silinsin mi?', 'Discard the paused game?'), T(`${sayi(D.yarim.o.puan)} puanlık yarım oyun silinir, skorlara yazılmaz.`, `The paused game at ${sayi(D.yarim.o.puan)} points is erased and not added to your scores.`), T('Sil', 'Erase'))) return; if (!ic.isConnected) return; D.yarim = null; sakla(); git('oyna/sonsuz/' + D.dunya); } });
   ic.addEventListener('keydown', e => { const y = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!y || !e.target.closest('[role=radiogroup]')) return; e.preventDefault(); sec(TEMALAR[(TEMALAR.indexOf(D.dunya) + y + 14) % 14]); $(`[data-d="${D.dunya}"]`, ic).focus(); });
   return () => { v.kapat(); clearTimeout(gec); };
 }

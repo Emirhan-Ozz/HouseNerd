@@ -4,7 +4,7 @@ const ANAHTAR = 'blocknerd-1';
 /** bolum: { 12: { y: yıldız, p: puan, h: hamle } } · skor: sonsuzun en iyi onu [{ p, c, k, w, t }] · gun: { '2026-12-25': { n, p } } · yarim: yarım kalan sonsuz oyun { w, o } */
 const ILK = () => ({ dil: '', dunya: 'classic', bolum: {}, guc: { cekic: 3, dondur: 3, yenile: 3 }, skor: [], enDunya: {}, gun: {}, rozet: {}, gordu: {}, yarim: null,
   ist: { oyun: 0, kazan: 0, sure: 0, hamle: 0, kare: 0, cizgi: 0, enCizgi: 0, enKombo: 0, temiz: 0, renkli: 0, buz: 0, sandik: 0, bomba: 0, hediye: 0, guc: 0, piksel: 0, paylas: 0, gem: 0 }, ayar: { ses: true, muzik: true, titre: true, sakin: false, ipucu: true, kalite: 'oto' }, oto: null });
-export const { D, sakla, hepsiniSil, silmeNotu, bulutBagla } = kayitKur(ANAHTAR, ILK);
+export const { D, sakla, hemenSakla, hepsiniSil, silmeNotu, bulutBagla } = kayitKur(ANAHTAR, ILK);
 /** Günler Türkiye saatine göre değişir */
 export const bugun = (kay = 0) => new Date(Date.now() + 108e5 + kay * 864e5).toISOString().slice(0, 10);
 export const gunSeri = () => { let i = D.gun[bugun()]?.n ? 0 : -1, n = 0; while (D.gun[bugun(i)]?.n) { n++; i--; } return n; };

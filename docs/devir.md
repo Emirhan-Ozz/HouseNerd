@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**BlockNerd hata ve hız turu (28.12.2026, sürüm 20) BİTTİ** Sekiz hata düzeltildi: yenilemede yarım sonsuz oyunun, moladan dil değişince süren oyunun (bölüm, sonsuz, Günün Tahtası, yarış), kazanır kazanmaz ya da "Bir şans daha" sorulurken çıkınca sonucun, yarıda bırakılan Günün Tahtası puanının kaybı; sürüklerken ve düğme odağındayken klavye; onaysız yarım oyun silme. Takvim açılışı ~700 → ~40 ms (ilk açılış aynı). Kanıt ve ölçümler `docs/hatalar.md`.
+  - Kontrol: `node kontrol.mjs blocknerd` 0 sorun, `test/sonuc.mjs` 9/9. Tam depo denetimi bu görevde çalıştırılmadı.
+  - Dikkat: BlockNerd sayfa temizliği artık `ayni` (aynı adreste yeniden çizim) alır; süren oyun `askida` ile devredilir. Sonuç yazımı `kazanKaydet`/`kaybetKaydet` içindedir, pencereye yazma ekleme. Motor ve tekrar biçimi değişmedi, SQL ve `hn-dogrula` gerekmiyor. Gerçek telefonda denenmedi. Commit ve push bekçide.
+
 **BlockNerd sıralaması ve profili (28.12.2026, sürüm 20) BİTTİ** Sıralamada Bölümler sekmesi: genel liste (en ileri bölüm, toplam yıldız) ve bölüm seçince o bölümde yıldız → hamle → harcanan güç sırası; ikinci sekmede Sonsuz. Profilde 100 bölümün yıldız ve hamlesi (dokununca o bölümün sıralaması). Üyenin bölümü sunucunun tohumuyla oynanır, geçince `hn-dogrula` yeniden oynatır; kötü tekrar iyi kaydı bozmaz.
   - Kontrol: `node kontrol.mjs` 0 sorun (36 test dosyası, 174 sayfa), SQL testleri iki şema düzeninde 29/29, `test/sonuc.mjs`'e eski kayıtla açılış + gerçek bölüm doğrulama testi eklendi. Telefon ve masaüstü ekran görüntüsü bakıldı.
   - Dikkat: `20261227200400_hn_blocknerd.sql` ve `hn-dogrula` yayını **canlıda yapılmadı** (docs/emirhan.md 17). Eski (doğrulanmamış) ilerleme sıralamaya girmez, yalnız kendi profilinde ve "Bu tarayıcıda" görünür. Ortak `siralama.js`'e `alt` (ikinci seçim) ve `yerel` seçenekleri eklendi; ortak sürüm numarası (30) değişmedi, çünkü canlıdaki sürüm daha eski. Gerçek telefonda denenmedi. Commit ve push bekçide.

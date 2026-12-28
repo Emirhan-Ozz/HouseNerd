@@ -361,3 +361,35 @@ Başsız Chrome, masaüstü 960×600 ve dokunmatik telefon taklidi 390×760, DPR
 
 - Sonsuz sıralaması hiç açılamıyordu: `hn_oyun`daki `blocknerd/sonsuz` satırında `siralama` kapalı ve `goster` boştu; SQL uygulansa bile sayfa "henüz açılmadı" diyecekti. Düzeltme `20261227200400_hn_blocknerd.sql`; SQL testinde `hn_siralama('blocknerd','sonsuz')` artık `ok`.
 - Yalnız güçle (0 hamlede) geçilen bölümün en az hamle kaydı, sonraki daha kötü geçişle eziliyordu (`e?.h || 1e9`, 0'ı "yok" sayıyordu). `??` yapıldı.
+
+## BlockNerd hata ve hız turu (28.12.2026, sürüm 20)
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| Sonsuz'da yeni oyun başlat, birkaç hamle yap, sayfayı yenile. | Boş tahta geldi (6 hamle, 50 puan yerine 0). İlk hamlede yarım oyunun üstüne yazılıyordu. | `sayfa-oyun.js`: ilk hamleden sonra adres `#/oyna/sonsuz/devam` olur. |
+| Moladan Ayarlar'ı açıp dili değiştir (hesaptan kayıt gelmesi de aynı yolu kullanır). | Bölüm baştan kuruldu, Günün Tahtası'nda bir hak daha gitti, sonsuzda yeni oyun açıldı, yarış "bitti" oldu. | Aynı adreste yeniden çizimde süren oyun, bileti, tekrar kaydı ve yarış çubuğu yeni sayfaya devredilir. `uygulama.js` temizliğe bunun yeniden çizim olduğunu söyler. |
+| Bölümü bitiren parçayı koy, kutlama penceresi gelmeden geri dön ya da sayfayı yenile. | `D.bolum[1]` boştu: yıldız, güç ödülü ve sunucuya gidecek sonuç kayboldu. | Kazanma, hamlenin olduğu anda yazılır (`kazanKaydet`), pencere yalnızca gösterir. |
+| Sonsuz oyun bitsin, "Bir şans daha" sorulurken yenile ya da çık. | `D.skor` boş, `D.yarim` null: 61 puanlık oyun hiçbir yerde yoktu. | Çıkışta ve `pagehide`'da bitmiş ama yazılmamış sonuç bir kez yazılır (`sonKaydet`, `hemenSakla`). |
+| Günün Tahtası'nda birkaç hamle yapıp "Geri"ye bas. | Hak harcandı, bugünkü en iyi puan 0 kaldı (76 olmalıydı). | En iyi puan ve madalya her hamlede yazılır. |
+| Parçayı fareyle tutarken `1`, `Enter` ya da `E` tuşuna bas. | Tutulan parça klavyeden oynandı ya da tepsi parmağın altında değişti. | Sürüklerken oyun tuşları ve güç düğmeleri çalışmaz; `Esc` parçayı geri koyar; mola sürüklemeyi bırakır. |
+| Odak bir düğmedeyken (moladan dönünce "Mola" düğmesi) `1` ve `Enter`. | Parça konmadı, Enter düğmeye bastı. | Parça klavyeyle seçilince düğme odağı bırakılır. |
+| Yarım sonsuz oyun varken "Yeni oyun" ya da moladan "Baştan başla". | Oyun sorulmadan siliniyordu. | "Sil" / "Vazgeç" onayı. |
+
+### Hız
+
+Başsız Chrome, masaüstü 960×600 ve telefon taklidi 390×760. `HEAD` ve çalışma ağacı aynı düzenekte, ikişer kez.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| 28 günü oynanmış takvim, ilk açılış (telefon) | 708–931 ms | 749–786 ms |
+| Aynı takvim, sonraki açılışlar | 703–777 ms | 39–43 ms |
+| Açılış istek sayısı / kaynak gövdeleri | 49 / 576,4 KiB | 49 / 576,4 KiB |
+| Kare işlevi ortalaması, masaüstü / telefon (ms) | 0,20–0,22 / 0,19–0,24 | 0,24–0,37 / 0,22 |
+| Kare aralığı ortalaması, masaüstü / telefon (ms) | 6,94 / 13,89 | 6,94 / 13,89 |
+
+Takvim her açılışta oynanmış her gün için bilgisayar oyuncuyu yeniden koşturuyordu. Madalya artık güne bir kez bulunup kayda yazılıyor. Kare döngüsü değiştirilmedi: işlev 1 ms'nin altında ve oyun sırasında düzen hesabı 0; aradaki fark ölçüm gürültüsü. İlk WebGL çizimi koşudan koşuya 207–1030 ms arasında oynadı, iki sürüm arasında ayırt edilebilir fark yok.
+
+### Denenenler
+
+- `oyunlar/blocknerd/test/hiz-turu.mjs` 10 tarayıcı testi; 100 bölümün hepsi telefon taklidinde açıldı ve birer hamle oynandı. Ölçüm testleri `BLOCKNERD_OLC=1` ile, eski sürüm `BLOCKNERD_ONCE=<git sürümü>` ile koşar.
+- Kural ve güç testleri (`test/motor.mjs`, `test/icerik.mjs`) ve ortak `test/sonuc.mjs` 9/9 geçti. Gerçek telefon, Safari ve iki oyunculu canlı yarış denenmedi. Uzun oyunda bellek bu turda ölçülmedi.
