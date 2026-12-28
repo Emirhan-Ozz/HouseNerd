@@ -1,6 +1,6 @@
 // Portal kartlarındaki "çevrimiçi" sayısı. Oyun sayfası ortak bir Realtime kanalında "buradayım" der, portal sayar.
 // Yalnız rastgele bir tarayıcı kimliği ve oyunun adı uçar; hiçbir yere yazılmaz.
-import { Hat, rastKod } from './hat.js?v=29';
+import { Hat, rastKod } from './hat.js?v=30';
 
 const yer = location.pathname;
 const oyun = yer.match(/\/oyunlar\/([a-z]+)\//)?.[1] || (yer.startsWith('/WordNerdRevolution/') ? 'wordnerd' : null);
@@ -39,5 +39,6 @@ function yaz(herkes) {
 if ((oyun || portal) && !yerelde) {
   const hat = new Hat({ anahtar: rastKod(), mesaj() {}, durum() {}, kimler: (_, herkes) => portal && yaz(herkes) });
   hat.gir('cevrimici', oyun ? { o: oyun, k: cihaz() } : null);
+  if (portal) yaz([]); // kimse yokken sunucu liste yollamayabilir: sıfırlar hemen yazılır
   hat.ac();
 }

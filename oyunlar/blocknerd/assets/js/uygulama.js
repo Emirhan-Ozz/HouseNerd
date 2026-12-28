@@ -1,6 +1,6 @@
 // BlockNerd'in iskeleti: üst menü, ayarlar, konuşma balonu, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D sahne hep aynıdır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, yildizTop, siradaki, bugun } from './kayit.js?v=19'; import { T, dil } from './dil.js?v=19'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=19'; import { ses, sesHazirla, sesDunya, muzik } from './ses.js?v=19'; import { oda, odaAc, kaliteKur } from './oda.js?v=19'; import { DUNYA, RENK } from './dunya-ad.js?v=19'; import { BOLUMLER } from './bolumler.js?v=19'; import { ROZET, rozetBak } from './rozet.js?v=19';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=29';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=30';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=19'), album: () => import('./sayfa-album.js?v=19'), sonsuz: () => import('./sayfa-sonsuz.js?v=19'), gunluk: () => import('./sayfa-gunluk.js?v=19'), skorlar: () => import('./sayfa-skorlar.js?v=19'), oyna: () => import('./sayfa-oyun.js?v=19'), yaris: () => import('./sayfa-oyun.js?v=19'), siralama: () => import('./sayfa-siralama.js?v=19'), profil: () => import('./sayfa-siralama.js?v=19') };
 /** Arkadaşlar ortak pakettendir; Günün Tahtası'nın puanı listelerinde görünür */

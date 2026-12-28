@@ -11,7 +11,7 @@ import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg
 import { ses, titre } from './ses.js?v=20';
 import { eko } from './uygulama.js?v=20';
 import { skorKutusu } from './skor.js?v=20';
-import { yarisim } from '../../../ortak/js/arkadas.js?v=29';
+import { yarisim } from '../../../ortak/js/arkadas.js?v=30';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
   const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null;

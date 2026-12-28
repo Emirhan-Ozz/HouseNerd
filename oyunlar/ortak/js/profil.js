@@ -2,7 +2,7 @@
 import { ben, uyeMi, rpc, degisince } from './hesap.js?v=29';
 import { sor } from './hesap-menu.js?v=29';
 import { gecmis } from './sonuc.js?v=29';
-import { OYUNLAR } from './arkadas.js?v=29';
+import { OYUNLAR } from './arkadas.js?v=30';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');

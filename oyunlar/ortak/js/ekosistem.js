@@ -2,8 +2,8 @@
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
 import { ikon, BAYRAK } from './ikon.js?v=29';
 import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=29';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=29';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=29';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=30';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=30';
 import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=29';
 import { evKoy } from './ev.js?v=29'; import './yakinlik.js?v=29'; import { serinKur } from './serin.js?v=29';
 import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=29';

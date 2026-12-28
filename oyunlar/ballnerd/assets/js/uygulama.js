@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=21';
 import { T, dil } from './dil.js?v=21';
 import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=21';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=29';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
 import { ses } from './ses.js?v=21'; import { oda } from './oda.js?v=21'; import { azHareket } from './parca.js?v=21';
 const kok = document.documentElement;
 if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});

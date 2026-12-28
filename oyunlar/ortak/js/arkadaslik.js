@@ -1,7 +1,7 @@
 // Ortak paketin hafif girişi: giriş düğmesi, arkadaşlar ve NerdHouse'e dönüş düğmesi. Kendi dünyası, kendi menüsü ve kendi renkleri olan oyunlar (RunNerd, FastNerd, BlockNerd, FightNerd),
 // apartmanın ana sayfası ve WordNerd bunu çağırır; temaları ve sayfada gezen Nerdy'yi de isteyenler ekosistem.js'i kullanır.
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=29';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=29';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=30';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=30';
 import { evKoy } from './ev.js?v=29'; import './yakinlik.js?v=29'; import { serinKur } from './serin.js?v=29';
 import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=29';
 
