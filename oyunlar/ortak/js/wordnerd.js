@@ -3,7 +3,7 @@
 // kelimesini kaç denemede bulduğumuzu söyler. Yalnızca sayfayı okur: WordNerd'in kayıtlarına, hesaplarına ve sunucudaki verilerine dokunmaz.
 import { arkadaslik } from './arkadaslik.js?v=30';
 import { K, bugun } from './arkadas.js?v=30';
-import { pencereKur } from './pencere.js?v=29';
+import { pencereKur } from './pencere.js?v=30';
 const WN = window.WN, dil = () => (WN.uiLang?.() === 'en' ? 'en' : 'tr'), T = (tr, en) => (dil() === 'en' ? en : tr);
 
 /** Günün kelimesi bittiyse deneme sayısı (bulunamadıysa 0), değilse null. Tahtadan okunur: dönmüş satırların harfleri işaretlidir */

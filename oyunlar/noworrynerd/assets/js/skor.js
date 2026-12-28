@@ -50,7 +50,7 @@ export function skorKutusu(alan, id, depo, { once = null, baglanti = true } = {}
     const no = ++sira, guncel = () => !kapali && no === sira && alan.isConnected;
     if (!alan.dataset.hal) goster('yukleniyor', baslik(T('İlk beş', 'Top five')) + `<p>${T('Sıralama yükleniyor…', 'Loading the leaderboard…')}</p>`);
     let H = null;
-    try { H = await import('../../../ortak/js/hesap.js?v=29'); } catch { /* yalnız bu tarayıcıdakiler */ }
+    try { H = await import('../../../ortak/js/hesap.js?v=30'); } catch { /* yalnız bu tarayıcıdakiler */ }
     if (!guncel()) return;
     birak ||= H?.degisince(ciz);
     await once;

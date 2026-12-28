@@ -5,7 +5,7 @@ import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
 import { ses } from './ses.js?v=21'; import { oda } from './oda.js?v=21'; import { azHareket } from './parca.js?v=21';
 const kok = document.documentElement;
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=30').catch(() => {});
 const SAYFA = { '': () => import('./sayfa-ana.js?v=21'), rakip: () => import('./sayfa-rakip.js?v=21'), mac: () => import('./sayfa-mac.js?v=21'), ikili: () => import('./sayfa-ikili.js?v=21'), canli: () => import('./sayfa-canli.js?v=21'), okul: () => import('./sayfa-okul.js?v=21'), gunluk: () => import('./sayfa-gunluk.js?v=21'), dakika: () => import('./sayfa-dakika.js?v=21'), dolap: () => import('./sayfa-dolap.js?v=21'), gecmis: () => import('./sayfa-gecmis.js?v=21'), profil: () => import('./sayfa-gecmis.js?v=21') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };

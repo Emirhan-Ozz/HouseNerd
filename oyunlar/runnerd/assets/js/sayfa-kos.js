@@ -11,7 +11,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
   /* ---------- sıralama ---------- */
   /** Serbest ve Günün Koşusu geçmişe yazılır; üyeyse sunucunun bileti (serbestte tohumu da) istenir. Bilet 1,2 saniyede gelmezse koşu yerel kalır */
   async function biletAl(mod) {
-    depo ||= await import('../../../ortak/js/sonuc.js?v=29').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
+    depo ||= await import('../../../ortak/js/sonuc.js?v=30').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
     let z; await Promise.race([e.bilet, new Promise(r => { z = setTimeout(r, 1200); })]); clearTimeout(z); return e;
   }
   /** Sıralamaya ilk düşüşe (ya da koşunun bırakıldığı ana) kadarki çarpansız puan gider; gecikme cezasıyla sürdürülen kısım sayılmaz */
@@ -28,7 +28,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     const s = (await depo.gecmis('runnerd', { sahip: kayit.sahip, sinir: 20 })).find(x => x.id === kayit.id);
     if (s?.durum === 'ret') return yaz(T('Bu koşu sıralamaya kabul edilmedi', 'This run was not accepted'));
     if (s?.sunucu !== 'onayli') return yaz(T('Doğrulama bekliyor', 'Awaiting verification'));
-    const { rpc } = await import('../../../ortak/js/hesap.js?v=29');
+    const { rpc } = await import('../../../ortak/js/hesap.js?v=30');
     const r = await rpc('hn_siralama', { p_oyun: 'runnerd', p_mod: mod, p_donem: mod === 'gunluk' ? 'gun' : 'tum', p_kapsam: 'herkes', p_sayfa: 1, p_boyut: 1 }), ben = r.veri?.ok && r.veri.ben;
     yaz(ben ? `<a href="#/siralama">${mod === 'gunluk' ? T(`Bugün ${ben.sira}. sıradasın`, `You are #${ben.sira} today`) : T(`Sıran ${ben.sira}.`, `You are #${ben.sira}`)}</a>` : `<a href="#/siralama">${T('Sıralama', 'Ranking')}</a>`);
   }

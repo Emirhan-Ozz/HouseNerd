@@ -53,7 +53,7 @@ function hata3b(ana, e) { perde(); ana.innerHTML = `<section class="yaprak dar">
 addEventListener('hashchange', () => git());
 // Üye ana menüye döndüğünde de bekleyen doğrulamalar devam etsin.
 try {
-  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});
+  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=30').catch(() => {});
 } catch { /* depo kapalı */ }
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 $('#perdeYazi').textContent = T('Nerdy blokları diziyor', 'Nerdy is stacking the blocks'); dunyaKur(evDunya()); odaAc().catch(() => 0); git();
