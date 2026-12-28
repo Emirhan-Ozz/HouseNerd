@@ -1,0 +1,16 @@
+/* Maç kartı: oyunun koyu levhasında da arkadaş penceresinde de yazı rengini devralır. */
+.tn-mac { width: 100%; border-top: 1px solid #8886; overflow-wrap: anywhere; }
+.hn-profil-liste li:has(> .tn-mac) { padding: 0 8px; }
+.tn-mac summary { cursor: pointer; min-height: 44px; padding: 10px 4px; }
+.tn-mac summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.tn-mac-ozet > :not(:first-child) { display: block; margin-inline-start: 1.1em; }
+.tn-mac-detay { padding: 0 4px 12px; }
+.tn-mac .tn-mac-detay p { margin: 6px 0; }
+.tn-mac-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 10px; font-size: 14px; }
+.tn-mac-tablo caption { text-align: start; font-weight: 800; padding-bottom: 4px; }
+.tn-mac-tablo :is(th, td) { padding: 4px; border-top: 1px solid #8884; text-align: center; vertical-align: top; }
+.tn-mac-tablo tbody th { text-align: start; font-weight: 600; }
+.tn-mac-tablo tr > :first-child { width: 46%; }
+.tn-mac-tablo .cok { font-weight: 800; }
+.tn-gecmis h1 { margin: 0; }
+.tn-gecmis-sayfa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }

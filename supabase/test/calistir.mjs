@@ -883,7 +883,7 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
       }
       assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
         'chessnerd', ...Array(5).fill('fastnerd'), 'fightnerd', 'fightnerd', ...Array(18).fill('noworrynerd'),
-        'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+        'runnerd', 'runnerd', 'runnerd', ...Array(3).fill('tennisnerd')].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
@@ -1201,6 +1201,22 @@ test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek tar
   assert.deepEqual(satir.ayrinti, JSON.parse(satrancAyrinti));
   assert.equal((await sonuclar(satranc.mac)).length, 2);
 
+  for (const spor of ['tenis', 'masa']) {
+    const mod = `${spor}-mac`;
+    const { mac } = await olarak(ali, () => ac('tennisnerd', mod));
+    assert.equal((await olarak(veli, () => katil(mac))).mod, mod);
+    const sayilar = { as: 1, cift: 0, kazandiran: 3, hata: 2, mukemmel: 4, hiz: 96 };
+    const ayrinti = { tur: 'canli', spor, bicim: 'hizli', adlar: ['ali', 'veli'], kazanan: 1, setler: [[3, 7]], skor: '3–7',
+      taraflar: [sayilar, { ...sayilar, as: 2 }], ralli: 11, sure_ms: 81000 };
+    const veri = JSON.stringify(ayrinti);
+    assert.equal((await olarak(ali, () => bildir(mac, 2, veri))).durum, 'bekliyor');
+    assert.equal((await olarak(veli, () => bildir(mac, 2, veri))).durum, 'onayli');
+    assert.deepEqual((await sonuclar(mac)).map(k => [k.sahip, k.puan, k.dogrulama, k.ayrinti]),
+      [[veli, '1', 'iki_taraf', ayrinti], [ali, '0', 'iki_taraf', ayrinti]]);
+    const gecmis = await olarak(null, () => tek("select public.hn_gecmis($1, 'tennisnerd', 1, 20) r", ['veli']));
+    assert.deepEqual(gecmis.satirlar[0].ayrinti, ayrinti);
+  }
+  await sayacSil();
   for (const oyun of [8, 9]) {
     const mod = `canli-${oyun}`;
     const { mac } = await olarak(ali, () => ac('ballnerd', mod));

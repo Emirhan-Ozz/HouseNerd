@@ -314,10 +314,13 @@ export async function arkadasMaclari(alan, f, { T }) {
     if (r.hesap) return !!f.hesap && r.hesap.toLowerCase() === f.hesap.toLowerCase();
     return typeof ad === 'string' && adlar.has(ad.toLocaleLowerCase('tr'));
   }).sort((a, b) => b.t - a.t);
-  const bilardo = maclar.some(m => m.oyun === 'ballnerd')
-    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=21')).macGorunumu : null;
+  // Kendi maç kartı olan oyunlar; yalnız o oyunun maçı varsa yüklenir.
+  const kartlar = Object.fromEntries(await Promise.all(Object.entries({
+    ballnerd: () => import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=21'),
+    tennisnerd: () => import('../../tennisnerd/assets/js/gecmis-gorunumu.js?v=20'),
+  }).filter(([o]) => maclar.some(m => m.oyun === o)).map(async ([o, al]) => [o, (await al()).macGorunumu])));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
-  bilardo?.stilYukle();
+  for (const k of Object.values(kartlar)) k.stilYukle();
   const { satir } = satirArac({ T });
   let adet = BOYUT;
   alan.innerHTML = (maclar.some(m => m.oyun === 'chessnerd') ? satranc.suzgec(T) : '') + '<div data-ark-satirlar></div>';
@@ -326,7 +329,7 @@ export async function arkadasMaclari(alan, f, { T }) {
     const mac = satranc.suz(alan, maclar);
     satirlar.innerHTML = liste(mac.slice(0, adet), s => {
       if (s.oyun === 'chessnerd') return `<li>${satranc.satirIci(s, T, { arkadas: true })}</li>`;
-      if (s.oyun === 'ballnerd' && bilardo?.macMi(s)) return `<li>${bilardo.satir(s, T, { arkadas: true })}</li>`;
+      if (kartlar[s.oyun]?.macMi(s)) return `<li>${kartlar[s.oyun].satir(s, T, { arkadas: true })}</li>`;
       return satir(s, true);
     },
     T('Birlikte oynanmış kayıtlı maç yok.', 'No saved matches together.'))
