@@ -7,7 +7,7 @@ import { duzenek } from './tarayici.mjs';
 const D = duzenek();
 const YETKISIZ = { ok: false, error: 'err_forbidden' };
 
-async function kur(t, rol) {
+async function kur(t, rol, { dil = 'tr', width = 390, height = 844, mobile = true } = {}) {
   const o = await D.tarayici(t);
   let uyeler = [
     { username: 'mudur', role: 'admin', at: '2026-12-21T10:00:00Z', played: 4, fixed: true },
@@ -30,8 +30,24 @@ async function kur(t, rol) {
     admin_score_delete: yetkili(a => { skorlar = skorlar.filter(k => k.id !== a.score_id); return { ok: true }; }),
     admin_backups: yetkili(() => ({ ok: true, items: yedek })),
     admin_backup_now: yetkili(() => { yedek.unshift({ id: yedek.length + 1, at: new Date().toISOString(), size: 2048 }); return { ok: true }; }),
+    hn_yonetim_oyuncu_sayfa: yetkili(({ p_ad, p_oyun }) => {
+      if (p_oyun === null) return { ok: true, son_giris: p_ad === 'ali' ? '2026-12-25T12:00:00Z' : null,
+        takipci: 7, takip: 3, takip_ediliyor: p_ad === 'ali' };
+      const bos = { ok: true, oynama: 0, en_iyi: [], sonuclar: [], maclar: [] };
+      if (p_oyun === 'runnerd') return { ...bos, oynama: 42, en_iyi: [{ mod: 'kosu', puan: 2380, olcu: 'puan' }],
+        sonuclar: [{ mod: 'gunluk', puan: 120, durum: 'onayli', bitis: '2026-12-27T10:00:00Z' }],
+        kayit: { veri: { simit: 18, rekor: 2380, uzak: 65, kiyafet: { '<b>kosucu': 1 }, gun: {} } } };
+      if (p_oyun === 'fastnerd') return { ...bos, kayit: { veri: { para: 15, skor: { sonsuz: [{ p: 900 }, { p: 870 }] } } } };
+      if (p_oyun === 'wordnerd') return { ...bos, oynama: 5, en_iyi: [{ mod: 'daily', puan: 2, dil: 'tr', olcu: 'deneme' }],
+        maclar: [{ mod: 'bo3', puan: 2, rakip: 'veli', durum: 'galibiyet', bitis: '2026-12-27T13:00:00Z' }],
+        wordnerd: { streak: { current: 3, best: 4 }, points: 700, achievements: [{ id: 'wins', unlocked: true }],
+          items: [['title', 'nerdy', 'wins'], ['title', 'locked', 'future']] } };
+      return bos;
+    }),
   });
-  const s = await o.ac('/web/', { ekran: { width: 390, height: 844, mobile: true }, hazir: `document.readyState === 'complete' && !!document.querySelector('.ek-hesap')?.checkVisibility()` });
+  const s = await o.ac('/web/', { ekran: { width, height, mobile }, hazir: `document.readyState === 'complete' && !!document.querySelector('.ek-hesap')?.checkVisibility()` });
+  await s.al(`localStorage.setItem('wn_ui_lang', '${dil}')`);
+  if (await s.al('document.documentElement.lang') !== dil) await s.yenile();
   s.gorunur = () => s.al(`document.getElementById('yonetim').checkVisibility()`);
   s.bas = secici => s.al(`document.querySelector(${JSON.stringify(secici)}).click()`);
   assert.equal(await s.gorunur(), false, 'girişsizken düğme görünmez');
@@ -117,5 +133,84 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
     await s.bas('#yonetim');
     await s.olana(`document.querySelector('.yn-hata')?.textContent.includes('yönetici değil')`);
     for (const k of ['kelimeler', 'sozluk', 'skorlar']) { await s.bas(`[data-sekme="${k}"]`); await s.olana(`document.querySelector('.yn-hata')?.textContent.includes('yönetici değil')`); }
+  });
+
+  for (const dil of ['tr', 'en']) for (const ayar of [
+    { dil, width: 320 }, { dil, width: 1440, height: 900, mobile: false },
+  ]) {
+    test(`oyuncu sayfası · ${ayar.dil}, ${ayar.width}px`, async t => {
+      const { o, s } = await kur(t, 'admin', ayar);
+      const tr = ayar.dil === 'tr';
+      const icerik = '#yn-oyuncu-icerik';
+      const icerir = yazi => s.olana(`document.querySelector('${icerik}')?.textContent.includes(${JSON.stringify(yazi)})`);
+      await s.olana(`document.getElementById('yonetim').checkVisibility()`);
+      await s.bas('#yonetim');
+      await s.olana(`!!document.querySelector('.yn-kisa [data-oyuncu="ali"]')`);
+      if (ayar.mobile !== false) {
+        await s.bas('[data-sekme="uyeler"]');
+        await s.olana(`!!document.querySelector('.yn-ara input')`);
+        await s.al(`{ const i = document.querySelector('.yn-ara input'); i.value = 'ali'; i.dispatchEvent(new Event('input', { bubbles: true })); }`);
+      }
+      await s.bas('[data-oyuncu="ali"]');
+      await icerir(tr ? 'Son giriş' : 'Last sign-in');
+      await icerir(await s.al(`new Date('2026-12-25T12:00:00Z').toLocaleString('${tr ? 'tr-TR' : 'en-GB'}',
+        { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })`));
+      await icerir(tr ? 'Takipçi' : 'Followers');
+      await icerir(tr ? 'Bu üyeyi takip ediyorsun.' : 'You follow this member.');
+      const oyunlar = ['chessnerd', 'candynerd', 'noworrynerd', 'ballnerd', 'runnerd', 'fastnerd', 'blocknerd', 'fightnerd', 'tennisnerd', 'wordnerd'];
+      assert.deepEqual(await s.al(`Array.from(document.querySelectorAll('[data-oyun]'), b => b.dataset.oyun)`), ['genel', ...oyunlar]);
+      for (const oyun of oyunlar) {
+        await s.bas(`[data-oyun="${oyun}"]`);
+        await icerir(tr ? 'Oynama sayısı' : 'Games played');
+        assert.equal(await s.al(`document.querySelector('.yn-govde').scrollWidth <= document.querySelector('.yn-govde').clientWidth`), true, oyun);
+        if (oyun === 'runnerd') {
+          await icerir(tr ? 'Simit18' : 'Simits18');
+          await icerir('<b>kosucu');
+          assert.equal(await s.al(`document.querySelector('.yn-oyuncu-kart dd b') === null`), true, 'eşya kimliği metin olarak gösterilir');
+        }
+        if (oyun === 'fastnerd') {
+          await icerir(tr ? '900 puan' : '900 points');
+          await icerir(tr ? 'İlerleme kaydından' : 'From the progress save');
+        }
+        if (oyun === 'wordnerd') {
+          await icerir(tr ? '2 deneme' : '2 guesses');
+          await icerir(tr ? 'Galibiyet' : 'Win');
+          await icerir('nerdy');
+          assert.equal(await s.al(`Array.from(document.querySelectorAll('.yn-oyuncu-kart dd')).some(el => el.textContent === 'locked')`), false);
+        }
+      }
+      await s.al(`document.querySelector('[data-oyun="wordnerd"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }))`);
+      await icerir(tr ? 'Katılma' : 'Joined');
+      assert.equal(await s.al(`document.activeElement.dataset.oyun`), 'genel');
+      await s.bas('[data-uyelere]');
+      assert.equal(await s.al(`document.activeElement.dataset.oyuncu`), 'ali');
+      if (ayar.mobile !== false) assert.equal(await s.al(`document.querySelector('.yn-ara input').value`), 'ali');
+      assert.ok(o.s.istekler.some(x => x.govde.p_ad === 'ali' && x.govde.p_oyun === 'wordnerd'));
+    });
+  }
+
+  test('oyuncu isteği tekrar denenir, eski sekmenin yanıtı yeni sekmeyi değiştirmez', async t => {
+    const { o, s } = await kur(t, 'admin');
+    const rpc = o.s.rpc.hn_yonetim_oyuncu_sayfa;
+    let tamamla;
+    o.s.rpc.hn_yonetim_oyuncu_sayfa = (a, u) => {
+      if (a.p_oyun === 'runnerd') return new Promise(r => { tamamla = r; });
+      return rpc(a, u);
+    };
+    await s.olana(`document.getElementById('yonetim').checkVisibility()`);
+    await s.bas('#yonetim');
+    await s.olana(`!!document.querySelector('[data-oyuncu="ali"]')`);
+    await s.bas('[data-oyuncu="ali"]');
+    await s.bas('[data-oyun="runnerd"]');
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik [role="status"]') !== null`);
+    await s.bas('[data-oyun="wordnerd"]');
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik').textContent.includes('nerdy')`);
+    tamamla({ ok: false, error: 'oyuncu_verisi_yok' });
+    delete o.s.rpc.hn_yonetim_oyuncu_sayfa;
+    await s.bas('[data-oyun="runnerd"]');
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik [role="alert"]')?.textContent.includes('sunucuda henüz açılmadı')`);
+    o.s.rpc.hn_yonetim_oyuncu_sayfa = rpc;
+    await s.bas('[data-oyuncu-yenile="runnerd"]');
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik').textContent.includes('kosucu')`);
   });
 });

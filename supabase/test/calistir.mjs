@@ -2108,6 +2108,7 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   const rpc = async (ad, ...p) => (await db.query(
     'select public.' + ad + '(' + p.map((_, i) => '$' + (i + 1)).join(',') + ') v', p)).rows[0].v;
   const oku = (oyun, tur, ...p) => rpc('hn_yonetim_oyuncu_oku', ali, oyun, tur, ...p);
+  const sayfa = (oyun = null, ad = 'ali') => rpc('hn_yonetim_oyuncu_sayfa', ad, oyun);
   const yaz = (oyun, tur, id, once, yama) =>
     rpc('hn_yonetim_oyuncu_yaz', ali, oyun, tur, id, once, yama);
   const gunluk = (oyun, ...p) => rpc('hn_yonetim_gunluk_oku', ali, oyun, ...p);
@@ -2129,9 +2130,21 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   const satrancTablo = BOLUM ? 'chessnerd.hn_satranc_oyun' : 'public.hn_satranc_oyun';
   await db.query(`insert into ${satrancTablo} (id,kuran,beyaz,siyah,sure,durum,kazanan,neden,bitis)
                   values ($1,$2,$2,$3,'5+0','bitti','w','mat',now())`, [satranc, veli, ali]);
+  await db.query("update auth.users set last_sign_in_at = '2026-12-25T12:00Z' where id = $1", [ali]);
+  await db.query('insert into public.follows (follower, followee) values ($1,$2), ($2,$3)', [admin, ali, veli]);
+  await db.query(`with bilet as (
+    insert into public.hn_bilet (sahip, oyun, mod, tohum, son_kullanim)
+    select $1, 'runnerd', 'kosu', i, now() + interval '1 hour' from generate_series(1, 3) i
+    returning id, tohum
+  )
+  insert into public.hn_sonuc (sahip, oyun, mod, bilet, puan, sure_ms, bitis, durum, dogrulama)
+  select $1, 'runnerd', 'kosu', id, tohum * 100, 1000, now() - make_interval(days => 3 - tohum::int),
+    case when tohum = 3 then 'bekliyor' else 'onayli' end, 'tekrar' from bilet`, [ali]);
 
   for (const [id, rol] of [[null, 'anon'], [null, 'authenticated'], [konuk], [ali], [veli], [admin, 'service_role']]) {
     await gir(id, rol);
+    await yasak(sayfa());
+    await yasak(sayfa('wordnerd'));
     await yasak(oku('runnerd', 'kayit'));
     await yasak(oku('tennisnerd', 'sonuc'));
     await yasak(oku('tennisnerd', 'mac'));
@@ -2150,6 +2163,19 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   assert.deepEqual(await oyuncuYaz(0, { simit: 10 }), { surum: 1 });
   await yasak(rpc('hn_kayit_yaz', 'runnerd', veli, 0, {}, 0));
   await gir(admin);
+  const genel = await sayfa();
+  assert.deepEqual(genel, { ok: true, son_giris: '2026-12-25T12:00:00+00:00', takipci: 1, takip: 1, takip_ediliyor: true });
+  assert.deepEqual(await sayfa(null, 'yok'), { ok: false, error: 'err_not_found' });
+  const kosuSayfa = await sayfa('runnerd');
+  assert.equal(kosuSayfa.kayit.veri.simit, 10);
+  assert.equal(kosuSayfa.oynama, 3);
+  assert.deepEqual(kosuSayfa.sonuclar.map(x => x.puan), [300, 200, 100]);
+  assert.deepEqual(kosuSayfa.en_iyi.map(x => x.puan), [200], 'bekleyen skor onaylı rekor sayılmaz');
+  const tenisSayfa = await sayfa('tennisnerd');
+  assert.equal(tenisSayfa.oynama, 1, 'sonucu da olan canlı maç bir defa sayılır');
+  assert.deepEqual(tenisSayfa.maclar.map(x => [x.id, x.rakip, x.durum]), [[mac, 'veli', 'maglubiyet']]);
+  assert.deepEqual((await sayfa('chessnerd')).maclar.map(x => [x.id, x.rakip, x.durum]), [[satranc, 'veli', 'maglubiyet']]);
+  assert.deepEqual(await sayfa('wordnerd'), { ok: false, error: 'oyuncu_verisi_yok' });
   for (const oyun of oyunlar.filter(o => o !== 'runnerd')) {
     assert.equal(await oku(oyun, 'kayit'), null);
     const islem = await yaz(oyun, 'kayit', null, null, { veri: { acilanlar: { hediye: true } } });
@@ -2223,7 +2249,28 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
 
   await db.exec('reset role');
   await db.exec(await readFile(new URL('20261227200100_hn_yonetim.sql', dizin), 'utf8'));
+  await db.exec(await readFile(new URL('20261227200200_hn_yonetim_oyuncu.sql', dizin), 'utf8'));
+  const wn = BOLUM ? 'wordnerd' : 'public';
+  await db.exec(`
+    create table ${wn}.scores (id text, user_id uuid, mode text, lang text, created_at timestamptz, won boolean, attempts int, answer text);
+    create table ${wn}.timed_runs (id text, user_id uuid, minutes int, lang text, status text, ends_at timestamptz, created_at timestamptz, score int);
+    create table ${wn}.challenges (id text, format text, lang text, status text, finished_at timestamptz, winner uuid);
+    create table ${wn}.challenge_players (challenge_id text, user_id uuid, joined_at timestamptz, wins int);
+  `);
+  await db.query(`insert into ${wn}.scores values
+    ('z', $1, 'daily', 'tr', '2026-12-24', true, 2, 'gizli'),
+    ('a', $1, 'daily', 'tr', '2026-12-26', true, 5, 'gizli'),
+    ('x', $2, 'daily', 'tr', '2026-12-27', true, 1, 'gizli')`, [ali, veli]);
+  await db.query(`insert into ${wn}.timed_runs values ('t', $1, 2, 'en', 'finished', null, '2026-12-27', 30)`, [ali]);
+  await db.query(`insert into ${wn}.challenges values ('m', 'bo3', 'tr', 'finished', '2026-12-27', $1)`, [ali]);
+  await db.query(`insert into ${wn}.challenge_players values ('m', $1, now(), 2), ('m', $2, now(), 0)`, [ali, veli]);
   await gir(admin);
+  const word = await sayfa('wordnerd');
+  assert.equal(word.oynama, 4);
+  assert.deepEqual(word.sonuclar.map(x => x.id), ['t', 'a', 'z']);
+  assert.deepEqual(word.en_iyi.map(x => [x.mod, x.dil, x.puan]), [['daily', 'tr', 2], ['timed-2', 'en', 30]]);
+  assert.deepEqual(word.maclar.map(x => [x.durum, x.rakip, x.puan]), [['galibiyet', 'veli', 2]]);
+  assert.equal(JSON.stringify(word).includes('gizli'), false);
   assert.deepEqual(await gunluk('runnerd'), [son, ilk]);
   await db.exec('reset role');
   await db.query("update public.profiles set role = 'user' where id = $1", [admin]);

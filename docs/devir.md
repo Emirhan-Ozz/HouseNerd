@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**Yönetim panelinde oyuncu sayfası (28.12.2026)** Üye listesinden ve özetten açılan Türkçe/İngilizce oyuncu sayfası, genel bilgiler ve on oyun sekmesi eklendi. Listeye dönünce arama, sıralama ve odak korunur. `20261227200200_hn_yonetim_oyuncu.sql` son giriş, takip, oyun sayıları, rekorlar, son 10 sonuç ve son 10 maçı yalnız yöneticilere verir. İlerleme ve eşyalar sunucuya eşitlenen kayıttan okunur. Sadece cihazda kalan oyun geçmişi panelde görünmez.
+  - Yerel Chrome yönetim testleri 8/8 geçti (TR/EN, 320 ve 1440 piksel). PGlite testleri normal ve bölümlü şemada ayrı ayrı 26/26 geçti. `node kontrol.mjs` 34 test dosyası ve 174 sayfa açılışını 0 sorunla tamamladı.
+  - Canlı dağıtımda önce `20261227200100_hn_yonetim.sql`, ardından bu migration gerekir. İkisi de bu görevde canlıya uygulanmadı. Yayın ve canlı yönetici hesabıyla deneme için Deniz'in onayı bekleniyor.
+
 **Oyuncu yönetimi sunucu tarafı (28.12.2026)** `20261227200100_hn_yonetim.sql` ve ortak bulut istemcisinin 29. sürümü yerelde hazır. Yönetim ekranının sonraki görevi aşağıdaki işlevleri kullanacak.
   - `hn_yonetim_oyuncu_oku(p_sahip, p_oyun, p_tur, p_son?, p_adet?)`: `kayit` bir nesne ya da null. `sonuc`, `mac` ve ChessNerd için `satranc` azalan UUID sırasıyla birer liste. Son satırın `id` alanı sonraki sayfanın `p_son` değeridir.
   - `hn_yonetim_oyuncu_yaz(p_sahip, p_oyun, p_tur, p_satir, p_once, p_yama)`: okunan tam satırı `p_once` ile gönder. Kayıtta `p_satir` null ve yama `{veri: tamOyunKaydı}`. Sonuçta puan, süre, ayrıntı ve onay durumu, bitmiş ortak maçta ayrıntı, bitmiş puanlı satrançta bitiş nedeni düzenlenir. Maç kazananı ve Glicko-2 geçmişi yetkili oyun akışından gelir.

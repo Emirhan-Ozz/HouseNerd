@@ -1,5 +1,6 @@
 // NerdHouse yönetim paneli. Düğmesi yalnız yöneticide görünür; yetkiyi sunucu denetler (admin_* işlevleri yönetici olmayana err_forbidden döner).
-// Hepsi WordNerd'ün yönetici işlevlerini kullanır: üyeler admin_users, admin_user_delete; kelimeler admin_words, admin_word_save, admin_word_remove;
+// Üye listesi ve silme WordNerd'ün admin_users ve admin_user_delete işlevlerini, oyuncu sayfası hn_yonetim_oyuncu_sayfa işlevini kullanır.
+// Kelimeler admin_words, admin_word_save, admin_word_remove;
 // sözlük admin_dictionary, admin_dictionary_review; skorlar admin_scores, admin_score_delete; yedekler admin_backups, admin_backup_now, admin_backup_get.
 // Bağlantısı: web/#yonetim, web/#yonetim/skorlar. WordNerd'deki eski admin.html buraya yollar.
 import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=30';
@@ -43,6 +44,8 @@ const HATA = {
   err_banned_word: T('Bu kelime kullanılamaz.', 'This word is not allowed.'),
   err_word_exists: T('Bu kelime zaten listede.', 'That word is already in the list.'),
   err_last_word: T('Listede en az bir kelime kalmalı.', 'At least one word must remain.'),
+  oyuncu_verisi_yok: T('Bu oyunun verileri henüz erişilebilir değil.', 'This game’s data is not available yet.'),
+  fonksiyon: T('Oyuncu verileri sunucuda henüz açılmadı.', 'Player data is not enabled on the server yet.'),
   oturum: T('Oturumun kapanmış. Yeniden giriş yap.', 'You are signed out. Sign in again.'),
   yetki: T('Bu hesap yönetici değil.', 'This account is not an admin.'),
   sinir: T('Çok sık denendi. Biraz bekle.', 'Too many tries. Wait a moment.'),
@@ -87,7 +90,129 @@ const once = t => {
 const SEKMELER = [['ozet', T('Özet', 'Overview')], ['uyeler', T('Üyeler', 'Members')], ['kelimeler', T('Kelimeler', 'Words')], ['sozluk', T('Sözlük', 'Dictionary')], ['skorlar', T('Skorlar', 'Scores')], ['yedekler', T('Yedekler', 'Backups')]];
 const SIRALAR = [['yeni', T('En yeni', 'Newest')], ['oyun', T('Çok oynayan', 'Most played')], ['ad', T('A’dan Z’ye', 'A to Z')]];
 const MOD = { daily: T('Günlük', 'Daily'), unlimited: T('Sınırsız', 'Unlimited'), timed: T('Zamanlı', 'Timed') };
-const PROFIL = new URL('../../../../WordNerdRevolution/profile.html?u=', import.meta.url).href;
+const OYUNLAR = [
+  ['genel', T('Genel', 'General')], ['chessnerd', 'ChessNerd'], ['candynerd', 'CandyNerd'],
+  ['noworrynerd', 'NoWorryNerd'], ['ballnerd', '8BallNerd'], ['runnerd', 'RunNerd'],
+  ['fastnerd', 'FastNerd'], ['blocknerd', 'BlockNerd'], ['fightnerd', 'FightNerd'],
+  ['tennisnerd', 'TennisNerd'], ['wordnerd', 'WordNerd'],
+];
+const OYUNCU_MOD = {
+  ...MOD, 'timed-1': T('Zamanlı · 1 dk', 'Timed · 1 min'), 'timed-2': T('Zamanlı · 2 dk', 'Timed · 2 min'),
+  bo1: T('Tek tur', 'One round'), bo3: T('Üç turluk seri', 'Best of three'),
+  bo5: T('Beş turluk seri', 'Best of five'), endless: T('Sınırsız', 'Endless'),
+  canli: T('Canlı', 'Live'), 'canli-8': T('Canlı 8 Top', 'Live 8-ball'), 'canli-9': T('Canlı 9 Top', 'Live 9-ball'),
+  sonsuz: T('Sonsuz', 'Endless'), kosu: T('Koşu', 'Run'), gunluk: T('Günlük', 'Daily'),
+  firtina: T('Bulmaca Fırtınası', 'Puzzle Storm'), dakika: T('Doksan Saniye', 'Ninety Seconds'),
+  bolum: T('Bölüm', 'Level'), telas: T('Telaş', 'Rush'), ters: T('Ters', 'Reverse'),
+  tur: T('Tur', 'Lap'), sure: T('Süreli', 'Timed'), hizli: T('Hızlı', 'Rapid'),
+  klasik: T('Klasik', 'Classical'), bullet: 'Bullet', blitz: 'Blitz',
+  yengec: T('Yengeç', 'Crab'), goz: T('Göz', 'Eye'), cay: T('Çay', 'Tea'), pazar: T('Pazar', 'Market'),
+  mutfak: T('Mutfak', 'Kitchen'), sinek: T('Sinek', 'Fly'), tirtil: T('Tırtıl', 'Caterpillar'),
+  kart: T('Kart', 'Cards'), koro: T('Koro', 'Choir'), sise: T('Şişe', 'Bottle'),
+  define: T('Define', 'Treasure'), kule: T('Kule', 'Tower'), pitpit: 'Pıt Pıt',
+  dugme: T('Düğme', 'Button'), yagmur: T('Kelime Yağmuru', 'Word Rain'), hesap: T('Hesap', 'Math'),
+  magara: T('Mağara', 'Cave'), zar: T('Zar', 'Dice'),
+};
+const DURUMLAR = {
+  onayli: T('Onaylı', 'Verified'), reddedildi: T('Reddedildi', 'Rejected'), bekliyor: T('Bekliyor', 'Pending'),
+  anlasmazlik: T('Anlaşmazlık', 'Disputed'), tek_tarafli: T('Tek taraflı', 'One-sided'),
+  galibiyet: T('Galibiyet', 'Win'), maglubiyet: T('Mağlubiyet', 'Loss'), beraberlik: T('Beraberlik', 'Draw'),
+};
+const OLCU = {
+  puan: T('puan', 'points'), rating: T('rating', 'rating'), deneme: T('deneme', 'guesses'),
+  bolum: T('bölüm', 'level'), tarif: T('tarif', 'recipes'), cay: T('çay', 'cups of tea'),
+  dalga: T('dalga', 'wave'), galibiyet: T('galibiyet', 'wins'), bulmaca: T('bulmaca', 'puzzles'),
+};
+const BOS = '—';
+const kimlikler = nesne => Object.keys(nesne || {});
+const adet = nesne => kimlikler(nesne).length;
+const istatistik = (ad, deger) => deger == null ? '' : `<div><dt>${esc(ad)}</dt><dd>${esc(typeof deger === 'number' ? sayi(deger) : deger)}</dd></div>`;
+const adliListe = liste => liste.length ? liste.join(', ') : BOS;
+const sayim = (ad, nesne) => istatistik(ad, adet(nesne));
+const toplam = (nesne, alan) => Object.values(nesne || {}).reduce((n, x) => n + (Number(x?.[alan]) || 0), 0);
+
+function oyunKaydi(oyun, v) {
+  const basarim = T('Başarımlar', 'Achievements'), cikartma = T('Çıkartmalar', 'Stickers');
+  const bolum = T('Tamamlanan bölümler', 'Completed levels'), yildiz = T('Yıldızlar', 'Stars');
+  const galibiyet = T('Galibiyet', 'Wins');
+  const goster = (ad, nesne) => istatistik(ad, adliListe(kimlikler(nesne)));
+  const gun = () => sayim(T('Günlük kayıtlar', 'Daily records'), v.gun);
+  const kazanilan = () => istatistik(galibiyet, v.ist?.galip);
+  const stars = alan => istatistik(yildiz, toplam(alan, 'y'));
+  const oyunSayisi = n => istatistik(T('İlerleme kaydındaki oyun sayısı', 'Games in the progress save'), n);
+  const enYuksek = skor => {
+    const puanlar = Array.isArray(skor) ? skor.map(x => x?.p).filter(Number.isFinite) : [];
+    return puanlar.length ? Math.max(...puanlar) : null;
+  };
+  const rekor = (mod, puan, olcu = 'puan') => Number.isFinite(puan) && puan > 0 ? [{ mod, puan, olcu, kayittan: true }] : [];
+  switch (oyun) {
+    case 'chessnerd':
+      return { esya: goster(basarim, v.basarim), ilerleme: sayim(T('Tamamlanan dersler', 'Completed lessons'), v.ders),
+        rekorlar: rekor('firtina', v.firtina?.en, 'bulmaca') };
+    case 'candynerd':
+      return { esya: goster(basarim, v.basarim), ilerleme: sayim(bolum, v.bolum) + stars(v.bolum)
+        + istatistik(T('Açık bölüm', 'Unlocked level'), v.acik) + oyunSayisi(v.ist?.oyun), rekorlar: rekor('telas', v.telas?.en) };
+    case 'noworrynerd':
+      return { esya: goster(cikartma, v.cikartma), ilerleme: sayim(T('Rekoru olan oyunlar', 'Games with records'), v.rekor)
+        + istatistik(T('Madalyalar', 'Medals'), toplam(v.rekor, 'm')) + gun() + oyunSayisi(v.ist?.oyun),
+        rekorlar: Object.entries(v.rekor || {}).flatMap(([mod, r]) => rekor(mod, r?.p)) };
+    case 'ballnerd':
+      return { esya: goster(cikartma, v.cikartma)
+        + istatistik(T('Seçili masa, ıstaka ve top takımı', 'Selected table, cue and ball set'),
+          v.secim && adliListe([v.secim.masa, v.secim.ista, v.secim.takim].filter(Boolean))),
+        ilerleme: kazanilan() + stars(v.okul) + oyunSayisi(v.ist?.mac), rekorlar: rekor('dakika', v.dakika?.p) };
+    case 'runnerd':
+      return { para: istatistik(T('Simit', 'Simits'), v.simit), esya: goster(T('Kıyafetler', 'Outfits'), v.kiyafet) + goster(cikartma, v.cikartma),
+        ilerleme: istatistik(T('En uzun mesafe (m)', 'Longest distance (m)'), v.uzak) + gun() + oyunSayisi(v.ist?.kosu),
+        rekorlar: rekor('kosu', v.rekor) };
+    case 'fastnerd':
+      return { para: istatistik(T('Jeton', 'Coins'), v.para), esya: goster(T('Arabalar', 'Cars'), v.araba) + goster(cikartma, v.cikartma),
+        ilerleme: istatistik(T('Tamamlanan görevler', 'Completed missions'), v.gorev?.bit) + gun() + oyunSayisi(v.ist?.oyun),
+        rekorlar: Object.entries(v.skor || {}).flatMap(([mod, skor]) => rekor(mod, enYuksek(skor))) };
+    case 'blocknerd':
+      return { esya: goster(T('Rozetler', 'Badges'), v.rozet), ilerleme: sayim(bolum, v.bolum) + stars(v.bolum) + oyunSayisi(v.ist?.oyun),
+        rekorlar: rekor('sonsuz', enYuksek(v.skor)) };
+    case 'fightnerd':
+      return { para: istatistik(T('Mürekkep', 'Ink'), v.murekkep), esya: goster(T('Silahlar', 'Weapons'), v.silahlar) + goster(T('Rozetler', 'Badges'), v.rozet),
+        ilerleme: istatistik(T('En yüksek dalga', 'Highest wave'), v.ist?.enDalga) + oyunSayisi(v.ist?.kosu),
+        rekorlar: rekor('kosu', v.ist?.enPuan) };
+    case 'tennisnerd':
+      return { para: istatistik(T('Top', 'Balls'), v.top), esya: goster(T('Dolap', 'Locker'), v.acik) + goster(cikartma, v.cikartma),
+        ilerleme: kazanilan() + istatistik(T('Kupalar', 'Trophies'), (v.kupalar?.tenis || 0) + (v.kupalar?.masa || 0)) + oyunSayisi(v.ist?.mac) };
+    case 'wordnerd': {
+      const acik = new Set((v.achievements || []).filter(x => x.unlocked).map(x => x.id));
+      const esya = (v.items || []).filter(([, , kosul]) => !kosul || v.unlock_all || acik.has(kosul)).map(([, id]) => id);
+      return { esya: istatistik(T('Avatar parçaları ve unvanlar', 'Avatar items and titles'), adliListe([...esya, ...(v.season_titles || [])])),
+        ilerleme: istatistik(T('Günlük puan', 'Daily points'), v.points) + istatistik(basarim, acik.size)
+          + istatistik(T('Günlük seri', 'Daily streak'), v.streak?.current) + istatistik(T('En iyi seri', 'Best streak'), v.streak?.best) };
+    }
+  }
+}
+
+function oyuncuOyunCiz(oyun, veri) {
+  const kayit = veri.kayit?.veri || veri.wordnerd;
+  const bos = metin => `<p class="yn-bos">${metin}</p>`;
+  const kart = (baslik, icerik) => `<section class="yn-oyuncu-kart"><h4>${baslik}</h4>${icerik}</section>`;
+  const detay = alan => alan ? `<dl>${alan}</dl>` : bos(T('Kayıt yok.', 'No record.'));
+  const { para, esya, ilerleme, rekorlar = [] } = kayit ? oyunKaydi(oyun, kayit) : {};
+  const liste = (satirlar, icerik) => satirlar.length ? `<ul>${satirlar.map(x => `<li>${icerik(x)}</li>`).join('')}</ul>`
+    : bos(T('Kayıt yok.', 'No records.'));
+  const mod = x => `<strong>${esc(Object.hasOwn(OYUNCU_MOD, x.mod) ? OYUNCU_MOD[x.mod] : x.mod)}${x.dil ? ' · ' + (x.dil === 'tr' ? 'TR' : 'EN') : ''}</strong>`;
+  const puan = x => x.puan == null ? BOS : sayi(x.puan) + (Object.hasOwn(OLCU, x.olcu) ? ' ' + OLCU[x.olcu] : '');
+  const durum = x => DURUMLAR[x.durum] || (x.kazandi === false ? DURUMLAR.maglubiyet : x.kazandi === true ? DURUMLAR.galibiyet : '');
+  const son = (x, deger) => `${mod(x)} <b>${deger}</b><small>${[x.rakip, saat(x.bitis), durum(x)].filter(Boolean).map(esc).join(' · ')}</small>`;
+  const parasiz = !['runnerd', 'fastnerd', 'fightnerd', 'tennisnerd'].includes(oyun);
+  const skorlar = [...veri.en_iyi, ...rekorlar.filter(x => !veri.en_iyi.some(s => s.mod === x.mod))];
+  return `<dl class="yn-oyuncu-bilgiler">${istatistik(T('Oynama sayısı (sunucu)', 'Games played (server)'), veri.oynama)}</dl>
+    <div class="yn-oyuncu-kartlar">
+      ${kart(T('En iyi skorlar', 'Best scores'), liste(skorlar, x => `${mod(x)} <b>${puan(x)}</b>${x.kayittan ? `<small>${T('İlerleme kaydından', 'From the progress save')}</small>` : ''}`))}
+      ${kart(T('İlerleme', 'Progress'), detay(ilerleme))}
+      ${kart(T('Para', 'Currency'), parasiz ? bos(T('Bu oyunda para birimi yok.', 'This game has no currency.')) : detay(para))}
+      ${kart(T('Açılan eşyalar', 'Unlocked items'), detay(esya))}
+      ${kart(T('Son sonuçlar', 'Recent results'), liste(veri.sonuclar, x => son(x, puan(x))))}
+      ${kart(T('Son maçlar', 'Recent matches'), liste(veri.maclar, x => son(x, x.puan == null ? '' : `${sayi(x.puan)} ${T('tur galibiyeti', 'round wins')}`)))}
+    </div>`;
+}
 
 function ac(ilk) {
   if (acik) return;
@@ -101,31 +226,35 @@ function ac(ilk) {
     <div class="yn-govde" id="yn-govde" role="tabpanel" tabindex="0"></div>`, { sinif: 'yn', ad: T('Yönetim paneli', 'Admin panel') });
   const d = p.d, govde = d.querySelector('.yn-govde'), ekran = d.querySelector('.yn-ekran');
   const durum = { sekme: 'ozet', uyeler: null, yedekler: null, sozluk: null, skorlar: null, ara: '', sira: 'yeni', kelime: '', dil: 'tr' };
+  let oyuncu = null;
   let istek = 0, bekleyen = 0;
   acik = p; p.soz.then(() => { acik = null; istek++; clearTimeout(bekleyen); if (location.hash.startsWith('#yonetim')) history.replaceState(history.state, '', location.pathname + location.search); });
 
   const bekle = () => { govde.innerHTML = `<p class="yn-bekle" role="status"><i></i><i></i><i></i><span>${T('Yükleniyor', 'Loading')}</span></p>`; };
   const hata = yazi => { govde.innerHTML = `<div class="yn-hata" role="alert"><p>${esc(yazi)}</p><button type="button" class="yn-dug" data-yenile>${T('Yeniden dene', 'Try again')}</button></div>`; };
 
-  async function uyeler(yeniden) {
+  async function uyeler(yeniden, guncel) {
     if (durum.uyeler && !yeniden) return true;
     const r = await cagir('admin_users');
+    if (!guncel()) return false;
     if (r.hata) { hata(r.hata); return false; }
     durum.uyeler = r.veri.items || [];
     return true;
   }
-  async function yedekler(yeniden) {
+  async function yedekler(yeniden, guncel) {
     if (durum.yedekler && !yeniden) return true;
     const r = await cagir('admin_backups');
+    if (!guncel()) return false;
     if (r.hata) { hata(r.hata); return false; }
     durum.yedekler = r.veri.items || [];
     return true;
   }
 
   /** Sözlükte anlamı çıkmayan cevaplar ve son oyunlar */
-  async function dizi(ad, islev, yeniden) {
+  async function dizi(ad, islev, yeniden, guncel) {
     if (durum[ad] && !yeniden) return true;
     const r = await cagir(islev);
+    if (!guncel()) return false;
     if (r.hata) { hata(r.hata); return false; }
     durum[ad] = r.veri.items || [];
     return true;
@@ -135,6 +264,48 @@ function ac(ilk) {
   const rozet = x => (x.role === 'admin' ? `<em>${T('Yönetici', 'Admin')}</em>` : demo(x) ? '<em class="demo">Demo</em>' : '');
   const yeniler = () => durum.uyeler.slice().sort((a, b) => new Date(b.at) - new Date(a.at));
   const oynayanlar = () => durum.uyeler.slice().sort((a, b) => (b.played || 0) - (a.played || 0));
+  const uyeDugme = x => `<button type="button" class="yn-uye-ac" data-oyuncu="${esc(x.username)}">${esc(x.username)}</button>`;
+
+  function oyuncuAc(uye) {
+    oyuncu = uye;
+    govde.scrollTop = 0;
+    govde.innerHTML = `<div class="yn-oyuncu-bas">
+      <button type="button" class="yn-dug" data-uyelere>${T('Üyelere dön', 'Back to members')}</button>
+      <h3>${yuz(uye.username, { capa: uye.role === 'admin' })}<span>${esc(uye.username)}</span>${rozet(uye)}</h3>
+    </div>
+    <div class="yn-oyuncu-sek" role="tablist" aria-label="${T('Oyuncu bilgileri ve oyunlar', 'Player details and games')}">
+      ${OYUNLAR.map(([k, ad]) => `<button type="button" role="tab" id="yn-o-${k}" aria-controls="yn-oyuncu-icerik" data-oyun="${k}">${ad}</button>`).join('')}
+    </div>
+    <div id="yn-oyuncu-icerik" role="tabpanel" tabindex="0"></div>`;
+    oyuncuSekme('genel', true);
+  }
+
+  async function oyuncuSekme(oyun, odak = false) {
+    const n = ++istek, uye = oyuncu, ic = govde.querySelector('#yn-oyuncu-icerik');
+    ic.setAttribute('aria-labelledby', 'yn-o-' + oyun);
+    govde.querySelectorAll('[data-oyun]').forEach(b => {
+      const secili = b.dataset.oyun === oyun;
+      b.setAttribute('aria-selected', secili);
+      b.tabIndex = secili ? 0 : -1;
+      if (secili && odak) b.focus();
+    });
+    const genel = oyun === 'genel';
+    const katilma = genel ? `<dl class="yn-oyuncu-bilgiler">${istatistik(T('Katılma', 'Joined'), uye.at ? tarih(uye.at) : BOS)}</dl>` : '';
+    ic.innerHTML = katilma + `<p class="yn-bekle" role="status">${T('Yükleniyor', 'Loading')}</p>`;
+    const r = await cagir('hn_yonetim_oyuncu_sayfa', { p_ad: uye.username, p_oyun: genel ? null : oyun });
+    if (n !== istek || oyuncu !== uye) return;
+    if (r.hata) {
+      ic.innerHTML = katilma + `<div class="yn-hata" role="alert"><p>${esc(r.hata)}</p><button type="button" class="yn-dug" data-oyuncu-yenile="${oyun}">${T('Yeniden dene', 'Try again')}</button></div>`;
+      return;
+    }
+    const v = r.veri;
+    ic.innerHTML = genel ? `<dl class="yn-oyuncu-bilgiler">
+      ${istatistik(T('Katılma', 'Joined'), uye.at ? tarih(uye.at) : BOS)}
+      ${istatistik(T('Son giriş', 'Last sign-in'), v.son_giris ? saat(v.son_giris) : T('Giriş kaydı yok', 'No sign-in recorded'))}
+      ${istatistik(T('Takipçi', 'Followers'), v.takipci)}
+      ${istatistik(T('Takip edilen', 'Following'), v.takip)}
+    </dl>${v.takip_ediliyor ? `<p>${T('Bu üyeyi takip ediyorsun.', 'You follow this member.')}</p>` : ''}` : oyuncuOyunCiz(oyun, v);
+  }
 
   function ozetCiz() {
     const u = durum.uyeler, y = durum.yedekler, G = 14;
@@ -149,8 +320,8 @@ function ac(ilk) {
           <div class="yn-cephe" role="img" aria-label="${esc(gunler.map(g => `${tarih(g.b)}: ${g.n}`).join(', '))}">${gunler.map((g, i) => `<div class="yn-gun${i === G - 1 ? ' bugun' : ''}" title="${esc(`${tarih(g.b)}: ${g.n}`)}"><small>${g.n || ''}</small>${Array.from({ length: kat }, (_, k) => `<i${kat - k <= Math.ceil(g.n / birim) ? ` class="yanik" style="--g:${i * 45 + (kat - k) * 60}ms"` : ''}></i>`).join('')}<span>${i === G - 1 ? T('Bugün', 'Today') : g.b.getDate()}</span></div>`).join('')}</div></figure>
       </section>
       <div class="yn-iki">
-        <section><h3>${T('Son katılanlar', 'Newest members')}</h3><ul class="yn-kisa">${yeniler().slice(0, 4).map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${esc(x.username)}</strong><span>${once(x.at)}</span></li>`).join('')}</ul></section>
-        <section><h3>${T('WordNerd’de en çok oynayanlar', 'Most WordNerd games')}</h3>${enler.length ? `<ul class="yn-kisa">${enler.map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${esc(x.username)}</strong><span class="yn-cubuk" style="--p:${Math.max(4, x.played / enCok * 100)}%;--r:${renk(x.username)}"></span><b>${sayi(x.played)}</b></li>`).join('')}</ul>` : `<p class="yn-bos">${T('Henüz oynayan yok.', 'Nobody has played yet.')}</p>`}</section>
+        <section><h3>${T('Son katılanlar', 'Newest members')}</h3><ul class="yn-kisa">${yeniler().slice(0, 4).map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${uyeDugme(x)}</strong><span>${once(x.at)}</span></li>`).join('')}</ul></section>
+        <section><h3>${T('WordNerd’de en çok oynayanlar', 'Most WordNerd games')}</h3>${enler.length ? `<ul class="yn-kisa">${enler.map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}<strong>${uyeDugme(x)}</strong><span class="yn-cubuk" style="--p:${Math.max(4, x.played / enCok * 100)}%;--r:${renk(x.username)}"></span><b>${sayi(x.played)}</b></li>`).join('')}</ul>` : `<p class="yn-bos">${T('Henüz oynayan yok.', 'Nobody has played yet.')}</p>`}</section>
       </div>
       <button type="button" class="yn-serit" data-git="yedekler">${KASA}<span><strong>${y.length ? T(`Son yedek ${once(y[0].at)} alındı`, `Last backup was ${once(y[0].at)}`) : T('Henüz yedek yok', 'No backups yet')}</strong>${y.length ? `${saat(y[0].at)}, ${boyut(y[0].size)}` : T('İlk yedeği almak için aç', 'Open to make the first one')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   }
@@ -160,7 +331,7 @@ function ac(ilk) {
     const hepsi = durum.sira === 'oyun' ? oynayanlar() : durum.sira === 'ad' ? durum.uyeler.slice().sort((a, b) => a.username.localeCompare(b.username, 'tr')) : yeniler();
     const liste = hepsi.filter(x => !q || x.username.toLocaleLowerCase('tr').includes(q)), enCok = Math.max(1, ...durum.uyeler.map(x => x.played || 0));
     const satirlar = liste.length ? `<ul class="yn-uyeler">${liste.map(x => `<li>${yuz(x.username, { capa: x.role === 'admin' })}
-        <div class="yn-ad"><strong><a href="${PROFIL}${encodeURIComponent(x.username)}">${esc(x.username)}</a></strong>${rozet(x)}<span title="${esc(tarih(x.at))}">${T(`${once(x.at)} katıldı`, `joined ${once(x.at)}`)}</span></div>
+        <div class="yn-ad"><strong>${uyeDugme(x)}</strong>${rozet(x)}<span title="${esc(tarih(x.at))}">${T(`${once(x.at)} katıldı`, `joined ${once(x.at)}`)}</span></div>
         <div class="yn-oyun"><b>${sayi(x.played)}</b> ${T('oyun', x.played === 1 ? 'game' : 'games')}<span class="yn-cubuk" style="--p:${(x.played || 0) / enCok * 100}%;--r:${renk(x.username)}"></span></div>
         ${x.fixed ? '<span class="yn-yer"></span>' : `<button type="button" class="yn-sil" data-sil="${esc(x.username)}" title="${T('Sil', 'Delete')}" aria-label="${esc(T(`${x.username} hesabını sil`, `Delete ${x.username}`))}">${COP}</button>`}</li>`).join('')}</ul>`
       : `<p class="yn-bos">${q ? T(`“${esc(durum.ara.trim())}” adında üye yok.`, `No member called “${esc(durum.ara.trim())}”.`) : T('Henüz üye yok.', 'No members yet.')}</p>`;
@@ -222,30 +393,35 @@ function ac(ilk) {
   }
 
   async function ciz(yeniden = false) {
-    const s = durum.sekme;
+    const s = durum.sekme, n = ++istek;
+    const guncel = () => n === istek;
     bekle();
-    if (s === 'ozet') { if (await uyeler(yeniden) && await yedekler(yeniden) && durum.sekme === s) ozetCiz(); }
-    else if (s === 'uyeler') { if (await uyeler(yeniden) && durum.sekme === s) uyeCiz(); }
+    if (s === 'ozet') { if (await uyeler(yeniden, guncel) && await yedekler(yeniden, guncel) && guncel()) ozetCiz(); }
+    else if (s === 'uyeler') { if (await uyeler(yeniden, guncel) && guncel()) uyeCiz(); }
     else if (s === 'kelimeler') kelimeCiz();
-    else if (s === 'sozluk') { if (await dizi('sozluk', 'admin_dictionary', yeniden) && durum.sekme === s) sozlukCiz(); }
-    else if (s === 'skorlar') { if (await dizi('skorlar', 'admin_scores', yeniden) && durum.sekme === s) skorCiz(); }
-    else if (await yedekler(yeniden) && durum.sekme === s) yedekCiz();
+    else if (s === 'sozluk') { if (await dizi('sozluk', 'admin_dictionary', yeniden, guncel) && guncel()) sozlukCiz(); }
+    else if (s === 'skorlar') { if (await dizi('skorlar', 'admin_scores', yeniden, guncel) && guncel()) skorCiz(); }
+    else if (await yedekler(yeniden, guncel) && guncel()) yedekCiz();
   }
-  function sekme(k, odak) {
+  function sekme(k, odak, listeyiCiz = true) {
+    oyuncu = null;
     durum.sekme = k;
     ekran.textContent = SEKMELER.find(x => x[0] === k)[1];
     govde.scrollTop = 0; istek++; clearTimeout(bekleyen);
     d.querySelectorAll('[data-sekme]').forEach(b => { const o = b.dataset.sekme === k; b.setAttribute('aria-selected', o); b.tabIndex = o ? 0 : -1; if (o && odak) b.focus(); });
     govde.setAttribute('aria-labelledby', 'yn-s-' + k);
-    ciz();
+    if (listeyiCiz) ciz();
   }
 
   d.addEventListener('keydown', e => {
-    const b = e.target.closest('[data-sekme]');
-    if (!b || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    const b = e.target.closest('[data-sekme], [data-oyun]');
+    if (!b || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
-    const i = SEKMELER.findIndex(x => x[0] === b.dataset.sekme);
-    sekme(SEKMELER[(i + (/Right|Down/.test(e.key) ? 1 : SEKMELER.length - 1)) % SEKMELER.length][0], true);
+    const oyun = b.dataset.oyun, liste = oyun ? OYUNLAR : SEKMELER;
+    const i = liste.findIndex(x => x[0] === (oyun || b.dataset.sekme));
+    const hedef = e.key === 'Home' ? 0 : e.key === 'End' ? liste.length - 1
+      : (i + (/Right|Down/.test(e.key) ? 1 : liste.length - 1)) % liste.length;
+    (oyun ? oyuncuSekme : sekme)(liste[hedef][0], true);
   });
   d.addEventListener('input', e => { 
     if (!e.target.matches('.yn-ara input')) return;
@@ -271,6 +447,23 @@ function ac(ilk) {
     if (!b || b.disabled) return;
     if (b.dataset.sekme) return sekme(b.dataset.sekme);
     if (b.dataset.git) return sekme(b.dataset.git, true);
+    if (b.dataset.oyuncu) {
+      const uye = durum.uyeler?.find(x => x.username === b.dataset.oyuncu);
+      if (!uye) return;
+      if (durum.sekme !== 'uyeler') sekme('uyeler', false, false);
+      return oyuncuAc(uye);
+    }
+    if ('uyelere' in b.dataset) {
+      const ad = oyuncu.username;
+      oyuncu = null;
+      istek++;
+      govde.scrollTop = 0;
+      uyeCiz();
+      ([...govde.querySelectorAll('[data-oyuncu]')].find(x => x.dataset.oyuncu === ad) || govde.querySelector('.yn-ara input')).focus();
+      return;
+    }
+    if (b.dataset.oyun) return oyuncuSekme(b.dataset.oyun);
+    if (b.dataset.oyuncuYenile) return oyuncuSekme(b.dataset.oyuncuYenile, true);
     if (b.dataset.dil) { durum.dil = b.dataset.dil; return kelimeYukle(); }
     if (b.dataset.sira) { durum.sira = b.dataset.sira; return uyeCiz(); }
     if ('yenile' in b.dataset) return ciz(true);
