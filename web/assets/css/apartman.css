@@ -255,3 +255,6 @@ footer { position: relative; z-index: 1; padding: 26px 24px 34px; background: #1
 .kapi .dil button[aria-pressed="true"] { background: #b3262f; color: #fff; } .kapi .dil button:not([aria-pressed="true"]):hover { background: #f3dfb0; }
 @media (max-width: 1120px) { .kapi .dil button { min-width: 34px; min-height: 38px; padding: 0 5px; font-size: 15px; } }
 @media (max-width: 560px) { .kapi > .arkadaslar span:not(.ek-rozet) { display: none; } .kapi .dil button { min-width: 31px; } }
+/* Çevrimiçi oyuncu sayısı: kartın sol üst köşesi (oyunlar/ortak/js/cevrimici.js) */
+.cevrimici { position: absolute; top: 7px; left: 12px; display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; background: #fffdf5; color: #1d2b6b; font-size: 13px; font-weight: 700; line-height: 1.2; box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.cevrimici i { width: 8px; height: 8px; border-radius: 50%; background: #1fbf5b; box-shadow: 0 0 0 3px rgba(31, 191, 91, .25); }
