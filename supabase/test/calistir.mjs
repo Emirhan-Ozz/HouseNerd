@@ -2153,7 +2153,14 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   const sinirdakiVeri = { x: 'a'.repeat(524288 - 9) };
   const buyuk = await yaz('blocknerd', 'kayit', null, eskiBlock, { veri: sinirdakiVeri });
   assert.equal(buyuk.satir.veri.x.length, sinirdakiVeri.x.length);
-  assert.deepEqual((await geri(buyuk.gunluk)).satir.veri, eskiBlock.veri);
+  const ikinciBlock = await yaz('blocknerd', 'kayit', null, buyuk.satir, { veri: { acik: 20 } });
+  assert.deepEqual(await geri(buyuk.gunluk), cakisma);
+  const ikinciTers = await geri(ikinciBlock.gunluk);
+  assert.deepEqual(ikinciTers.satir.veri, sinirdakiVeri);
+  const ilkTers = await geri(buyuk.gunluk);
+  assert.deepEqual(ilkTers.satir.veri, eskiBlock.veri);
+  assert.equal(ilkTers.satir.yonetim_surum, ikinciTers.satir.yonetim_surum + 1);
+  assert.deepEqual((await geri(ilkTers.gunluk)).satir.veri, sinirdakiVeri);
   const eski = await oku('runnerd', 'kayit');
   await assert.rejects(yaz('runnerd', 'kayit', null, eski, { veri: { simit: -1 } }), { code: '22023' });
   const duzenleme = await yaz('runnerd', 'kayit', null, eski, { veri: { simit: 48, kiyafet: { kep: 1 } } });
@@ -2179,6 +2186,8 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   assert.deepEqual(await oyuncuYaz(3, { simit: 11 }, 3), { surum: 4 });
 
   await gir(admin);
+  assert.deepEqual(await geri(ters.gunluk), cakisma);
+  assert.deepEqual((await oku('runnerd', 'kayit')).veri, { simit: 11 });
   const [s] = await oku('tennisnerd', 'sonuc');
   assert.equal(s.id, sonuc);
   assert.deepEqual(await oku('tennisnerd', 'sonuc', s.id, 1), []);

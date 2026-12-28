@@ -27,7 +27,12 @@ create table if not exists hn.yonetim_gunluk (
   yeni jsonb not null,
   geri_alinan bigint references hn.yonetim_gunluk(id) on delete cascade
 );
+-- Geri alma da bir değişikliktir. Her olay, işlemden önce etkin olan
+-- düzenlemeyi kaydeder ki art arda geri alma ve geri almayı tersine çevirme çalışsın.
+alter table hn.yonetim_gunluk add column if not exists etkin_onceki bigint;
 create index if not exists hn_yonetim_gunluk_sahip_idx on hn.yonetim_gunluk(sahip, oyun, id desc);
+create index if not exists hn_yonetim_gunluk_satir_idx on hn.yonetim_gunluk(oyun, tur, satir, id desc)
+  where satir is not null;
 alter table hn.yonetim_gunluk enable row level security;
 revoke all on hn.yonetim_gunluk from public, anon, authenticated, service_role;
 
@@ -86,7 +91,7 @@ begin
   perform hn.yonetici_kontrol();
   perform hn.yonetim_hedef(p_sahip, p_oyun);
   if p_adet is null or p_adet not between 1 and 100 then raise invalid_parameter_value; end if;
-  return (select coalesce(jsonb_agg(to_jsonb(g) order by g.id desc), '[]')
+  return (select coalesce(jsonb_agg(to_jsonb(g) - 'etkin_onceki' order by g.id desc), '[]')
           from (select g.* from hn.yonetim_gunluk g where g.sahip = p_sahip and g.oyun = p_oyun
                 and (p_son is null or g.id < p_son) order by g.id desc limit p_adet) g);
 end $$;
@@ -104,6 +109,8 @@ declare
   alanlar text[];
   para_alani text;
   s public.hn_sonuc;
+  son_olay hn.yonetim_gunluk;
+  etkin bigint;
 begin
   perform hn.yonetim_hedef(p_sahip, p_oyun);
   if jsonb_typeof(p_yama) is distinct from 'object'
@@ -139,11 +146,22 @@ begin
   if exists (select 1 from jsonb_object_keys(p_yama) a where not (a = any(alanlar)))
     or p_yama = '{}' then raise invalid_parameter_value; end if;
   if onceki is null and p_tur <> 'kayit' then raise no_data_found; end if;
-  if onceki is distinct from p_once then return '{"cakisma":true}'; end if;
-  if p_geri is not null and exists (
-    select 1 from hn.yonetim_gunluk g where g.id > p_geri and g.oyun = p_oyun and g.tur = p_tur
+  select g.* into son_olay from hn.yonetim_gunluk g where g.oyun = p_oyun and g.tur = p_tur
       and (g.satir = p_satir or (p_satir is null and g.sahip = p_sahip))
-  ) then return '{"cakisma":true}'; end if;
+    order by g.id desc limit 1;
+  -- Oyuncu veya oyun akışı araya girmişse eski düzeltmelerin zinciri burada biter.
+  if son_olay.id is not null and son_olay.yeni = onceki then
+    if son_olay.geri_alinan is null then etkin := son_olay.id;
+    else
+      select g.etkin_onceki into etkin from hn.yonetim_gunluk g where g.id = son_olay.geri_alinan;
+    end if;
+  end if;
+  if p_geri is null then
+    if onceki is distinct from p_once then return '{"cakisma":true}'; end if;
+  elsif son_olay.yeni is distinct from onceki
+      or (p_geri is distinct from son_olay.id and p_geri is distinct from etkin) then
+    return '{"cakisma":true}';
+  end if;
 
   case p_tur
     when 'kayit' then
@@ -176,8 +194,8 @@ begin
         where r.id = p_satir returning to_jsonb(r) into yeni;
   end case;
   if yeni = onceki then return jsonb_build_object('satir', yeni); end if;
-  insert into hn.yonetim_gunluk (yapan, sahip, oyun, tur, satir, onceki, yeni, geri_alinan)
-    values (auth.uid(), p_sahip, p_oyun, p_tur, p_satir, onceki, yeni, p_geri)
+  insert into hn.yonetim_gunluk (yapan, sahip, oyun, tur, satir, onceki, yeni, geri_alinan, etkin_onceki)
+    values (auth.uid(), p_sahip, p_oyun, p_tur, p_satir, onceki, yeni, p_geri, etkin)
     returning id into olay;
   return jsonb_build_object('satir', yeni, 'gunluk', olay);
 end $$;
@@ -205,7 +223,7 @@ begin
     when 'mac' then jsonb_build_object('ayrinti', g.onceki->'ayrinti')
     when 'satranc' then jsonb_build_object('neden', g.onceki->'neden')
   end;
-  return hn.yonetim_degistir(g.sahip, g.oyun, g.tur, g.satir, g.yeni, yama, g.id);
+  return hn.yonetim_degistir(g.sahip, g.oyun, g.tur, g.satir, null, yama, g.id);
 end $$;
 
 create or replace function public.hn_kayit_oku(p_oyun text, p_sahip uuid)
