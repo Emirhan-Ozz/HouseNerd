@@ -41,6 +41,7 @@
 }
 .hn-profil a:not(.hn-satranc-satir) { color: var(--accent-ink, var(--text)); text-decoration: underline; }
 .hn-profil a, .hn-profil button { border-radius: 8px; }
+.hn-profil :is(nav, [data-takip]) a { padding-block: 10px; } .hn-profil li b > a { display: inline-block; margin-block: -9px; padding-block: 9px; }
 .hn-profil :is(a, button):focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
 .hn-profil button {
   padding: 8px 12px;

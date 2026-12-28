@@ -23,3 +23,6 @@
 @media (max-width: 480px) { .menu .marka { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 20px !important; line-height: .86; } }
 @media (max-width: 380px) { .menu { --ek-ev-kenar: 8px; gap: 6px; } .menu nav a { font-size: 11px; } .menu nav { padding-inline: 7px; gap: 4px; } .menu .ek-ev.yuv { padding-inline: 5px; } .menu .kese { padding: 0 6px; } }
 .menu .ek-harf { background: #c71b26; }
+@media (max-width: 345px) { .menu nav a { font-size: 10.500px; letter-spacing: -.02em; } .menu nav { gap: 3px; } }
+/* yatay telefon: üst çubuk sayfayla kayar, alttaki sekmeler tek satır */
+@media (max-width: 860px) and (max-height: 560px) and (orientation: landscape) { .menu { position: relative; } .menu nav { padding-block: 5px calc(5px + env(safe-area-inset-bottom)); border-top-width: 3px; } .menu nav a { flex-direction: row; gap: 5px; min-height: 42px; } .menu nav a .smg { width: 18px; height: 18px; } main { padding-bottom: 62px; } }

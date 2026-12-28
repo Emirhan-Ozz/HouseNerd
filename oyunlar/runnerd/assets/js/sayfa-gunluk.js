@@ -1,5 +1,5 @@
 // Günün Koşusu: tarih tohum olur, herkes aynı sokakta koşar. Çarpan ve yükseltme geçmez, günde üç hak vardır.
-import { D, bugun, hak, HAK, gunSeri } from './kayit.js?v=19'; import { T, dil } from './dil.js?v=19'; import { $, simge, sayi, adresi, paylas, bildir } from './parca.js?v=19'; import { yerles } from './sahnem.js?v=19'; import { karma } from './parkur.js?v=19'; import { temaBul, MEKAN, KARISIK } from './mekan.js?v=19'; import { ver } from './cikartma.js?v=19'; import { sakla } from './kayit.js?v=19';
+import { D, bugun, hak, HAK, gunSeri } from './kayit.js?v=20'; import { T, dil } from './dil.js?v=20'; import { $, simge, sayi, adresi, paylas, bildir } from './parca.js?v=20'; import { yerles } from './sahnem.js?v=20'; import { karma } from './parkur.js?v=20'; import { temaBul, MEKAN, KARISIK } from './mekan.js?v=20'; import { ver } from './cikartma.js?v=20'; import { sakla } from './kayit.js?v=20';
 /** Arkadaşla yarış: yarışın kodu tohum olur, iki taraf da aynı sokakta koşar */
 export const yarisTuru = kod => { const t = karma('runnerd-yaris-' + kod); return { tip: 'yaris', tohum: t, ilk: t % MEKAN }; };
 export const gunTuru = (g = bugun()) => { const t = karma('runnerd-gun-' + g); return { tip: 'gunluk', gun: g, tohum: t, ilk: t % MEKAN }; };

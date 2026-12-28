@@ -1,5 +1,5 @@
 // Rozetler: bir kez kazanılır, Skorlar sayfasında damga olarak durur.
-import { D, sakla, kotuSay, silahSay, gunSeri, ayracAcik } from './kayit.js?v=18'; import { masaTop, MASA_SAY } from './masa.js?v=18'; import { SILAHLAR } from './silahlar.js?v=18'; import { KONUKLAR, LUTUFLAR } from './konuklar.js?v=18'; import { KUTUK, DUSMAN } from './dusmanlar.js?v=18';
+import { D, sakla, kotuSay, silahSay, gunSeri, ayracAcik } from './kayit.js?v=19'; import { masaTop, MASA_SAY } from './masa.js?v=19'; import { SILAHLAR } from './silahlar.js?v=19'; import { KONUKLAR, LUTUFLAR } from './konuklar.js?v=19'; import { KUTUK, DUSMAN } from './dusmanlar.js?v=19';
 const I = () => D.ist, patron = () => KUTUK.filter(k => DUSMAN[k].patron && D.olen[k]).length, guc = () => LUTUFLAR.filter(k => D.guc[k]).length;
 /** [simge, ad, açıklama, koşul, ilerleme] */
 export const ROZET = {

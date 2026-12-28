@@ -1,17 +1,17 @@
 // Oyunun oynandığı yer: giriş kartı, geri sayım, üst çubuk, duraklatma, sonuç ve madalya.
 // Arkadaşla yarış da burada (#/yaris/<kod>): kod iki tarafa da aynı oyunu ve aynı tohumu verir.
-import { Sahne, karma } from './cekirdek.js?v=19';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=19';
-import { YER, yerSvg } from './yerler.js?v=19';
-import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=19';
-import { cikartmaBak } from './cikartma.js?v=19';
-import { esyaSvg } from './esya.js?v=19';
-import { T } from './dil.js?v=19';
-import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=19';
-import { ses, titre } from './ses.js?v=19';
-import { eko } from './uygulama.js?v=19';
-import { skorKutusu } from './skor.js?v=19';
-import { yarisim } from '../../../ortak/js/arkadas.js?v=28';
+import { Sahne, karma } from './cekirdek.js?v=20';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=20';
+import { YER, yerSvg } from './yerler.js?v=20';
+import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=20';
+import { cikartmaBak } from './cikartma.js?v=20';
+import { esyaSvg } from './esya.js?v=20';
+import { T } from './dil.js?v=20';
+import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=20';
+import { ses, titre } from './ses.js?v=20';
+import { eko } from './uygulama.js?v=20';
+import { skorKutusu } from './skor.js?v=20';
+import { yarisim } from '../../../ortak/js/arkadas.js?v=29';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
   const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null;
@@ -20,7 +20,7 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
   const davet = kod && yarisim(kod);
   if (kod && !davet) { git(''); bildir(T('Yarış daveti bulunamadı.', 'Race invitation not found.')); return; }
   baslik(T(...og.ad));
-  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=19`), import('../../../ortak/js/sonuc.js?v=28').catch(() => null)]);
+  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=20`), import('../../../ortak/js/sonuc.js?v=29').catch(() => null)]);
   if (!kok.isConnected) return;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;
   if (kod && !yaris) { git(''); return; }

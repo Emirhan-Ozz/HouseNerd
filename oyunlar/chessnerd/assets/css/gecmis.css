@@ -9,6 +9,7 @@
   background: var(--surface-2, Canvas);
   color: var(--text, CanvasText);
   font: inherit;
+  font-size: 1rem;
 }
 .hn-satranc-satir {
   display: flex;

@@ -126,5 +126,10 @@ html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .0
 @supports not (translate: 0 0) { .hud-mesaj, .hud-alt { transform: translateX(-50%) } }
 /* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
 .ana-sol h1 { margin-bottom: 20px; }
+/* dar telefon: iki uzun ad yan düğmelere taşmaz, ayar satırı alta geçer */
+@media (max-width: 420px) { .oyuncu > :not(.yuz) { min-width: 0 } .oyuncu b { max-width: min(7.5em, calc(50vw - 108px)) } .kendim-ust, .ayar-s { flex-wrap: wrap } }
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape) { .hud-orta:has(.gorev) { padding-right: 64px } .secim { width: max(54vw, 452px) } }
+/* parmakla basılan yerler en az 40 piksel */
+@media (pointer: coarse) { .sec-l button, .bolumler button { min-height: 40px } .anahtar::before { content: ''; position: absolute; inset: -5px } }
 /* Telefonda buzlu cam kapalıdır (ortak ekosistem.css); düz zemin biraz daha dolgun olsun ki yazılar okunsun */
 @media (pointer: coarse) { :root { --cam: rgba(15, 18, 25, .86); } }

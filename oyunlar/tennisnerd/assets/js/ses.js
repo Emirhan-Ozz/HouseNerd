@@ -1,5 +1,5 @@
 // Raket, sekme, file, ayakkabı gıcırtısı ve salon müziği tarayıcıda üretilir. Alkış, tribünün "ooo" sesi ve hakem kayıttır: assets/ses/*.mp3 (cizim/tennis-ses.py).
-import { D } from './kayit.js?v=18'; import { dil } from './dil.js?v=18'; import { rast } from './fizik.js?v=18'; import { SOZ, KUYRUK } from './hakem-ses.js?v=18';
+import { D } from './kayit.js?v=19'; import { dil } from './dil.js?v=19'; import { rast } from './fizik.js?v=19'; import { SOZ, KUYRUK } from './hakem-ses.js?v=19';
 let ac = null, ana = null, hisi = null, muz = null, trb = null, ug = null, ugG = null; const son = {};
 export function sesHazirla() {
   if (!ac) {
@@ -23,7 +23,7 @@ export function ses(ad, x = 0, yon = 0, bek = 0) { if (!D.ayar.ses || document.h
 /* ---------- kayıtlar: maça girince iner, bir kez çözülür ---------- */
 const kyt = {}, coz = (v, hz) => new Promise((o, r) => { new (globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext)(1, 1, hz).decodeAudioData(v, o, r)?.catch?.(r); });
 /** Kaydı getirir; b boşsa daha inmemiştir. Hakem 24 kHz çözülür ki bellekte az yer tutsun, olmazsa 44,1 kHz */
-const kayit = (ad, hz = 44100) => (kyt[ad] ||= { b: null, s: fetch(new URL(`../ses/${ad}.mp3?v=18`, import.meta.url)).then(r => { if (!r.ok) throw new Error(ad); return r.arrayBuffer(); }).then(v => coz(v.slice(0), hz).catch(() => coz(v, 44100))).then(b => { kyt[ad].b = b; }).catch(() => { setTimeout(() => { delete kyt[ad]; }, 8000); }) });
+const kayit = (ad, hz = 44100) => (kyt[ad] ||= { b: null, s: fetch(new URL(`../ses/${ad}.mp3?v=19`, import.meta.url)).then(r => { if (!r.ok) throw new Error(ad); return r.arrayBuffer(); }).then(v => coz(v.slice(0), hz).catch(() => coz(v, 44100))).then(b => { kyt[ad].b = b; }).catch(() => { setTimeout(() => { delete kyt[ad]; }, 8000); }) });
 export function kayitlar() { if (!D.ayar.ses) return; for (const q of ['alkis-1', 'alkis-2', 'alkis-3', 'tribun-1', 'tribun-2']) kayit(q); if (D.ayar.hakem) kayit(`hakem-${dil()}`, 24000); }
 function cal(ad, t, g, { sn = 0, hiz = 1, yon = 0 } = {}) { const b = kayit(ad).b; if (!b) return; const n = ac.createBufferSource(), k = ac.createGain(); n.buffer = b; n.playbackRate.value = hiz; k.gain.value = g; if (sn) { k.gain.setValueAtTime(g, t + sn * .55); k.gain.setTargetAtTime(0, t + sn * .55, sn * .16); } if (yon && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = yon; n.connect(k); k.connect(p); p.connect(trb); } else { n.connect(k); k.connect(trb); } n.start(t); if (sn) n.stop(t + sn * 1.35); }
 /** Alkış: guc 0..1, sn saniye. Güç arttıkça üst üste daha çok kalabalık biner. Yanında tribünün "ooo" sesi: heyecan 0..1 */

@@ -82,6 +82,7 @@ html.yalniz-tema .theme-fx { --bar: 0px; }
 .ek-kisi .ek-cagir { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; }
 .ek-cagir .ek-dug { justify-content: flex-start; padding: 8px 12px; text-align: left; } .ek-cagir small { color: inherit; opacity: .78; font-weight: 600; }
 .ek-cagir img { width: 28px; height: 28px; flex: none; }
+@media (max-width: 345px) { .ek-kisi .ek-cagir { gap: 6px; } .ek-cagir .ek-dug { gap: 5px; padding: 8px 6px; font-size: .84rem; } .ek-cagir img { width: 24px; height: 24px; } .ek-cagir small { font-size: .74rem; } }
 .ek-bos { display: grid; justify-items: center; gap: 6px; padding: 12px 10px; text-align: center; } .ek-bos .nerdy { width: 96px; }
 /* Oyun sayısı çok: sığmayan sütunlar yana kayar, adlar solda durur */
 .ek-tas { overflow-x: auto; overscroll-behavior-x: contain; margin: 6px -4px 0; padding: 0 4px; scrollbar-width: thin; } .ek-tas:focus-visible { outline: 3px solid var(--accent-ink); border-radius: 8px; }
@@ -166,7 +167,7 @@ button.ek-hs-yuz { cursor: pointer; }
 .ek-hs-icerik { display: grid; gap: 12px; }
 .ek-hs-oyunlar ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .ek-hs-oyunlar li { margin: 0; }
-.ek-hs-oyunlar a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 46px; padding: 4px 10px; border-radius: 13px; color: var(--text); text-decoration: none; }
+.ek-hs-oyunlar a { display: grid; grid-template-columns: 34px auto minmax(0, 1fr); align-items: center; gap: 11px; min-height: 46px; padding: 4px 10px; border-radius: 13px; color: var(--text); text-decoration: none; }
 .ek-hs-oyunlar a:hover { background: var(--surface-2); }
 .ek-hs-oyunlar .bos { opacity: .6; }
 .ek-hs-oyunlar img { display: block; width: 34px; height: 34px; object-fit: contain; }
@@ -196,7 +197,13 @@ button.ek-hs-yuz { cursor: pointer; }
 .ek-hp.kisa h2 { font-size: 1.05rem; }
 .ek-hp.kisa .ek-hp-alt { grid-template-columns: 1fr 1.4fr; padding: 4px 8px; gap: 4px; }
 .ek-hp.kisa .ek-hp-alt .ek-dug { padding: 4px; font-size: .86rem; }
-.ek-hp.kisa .ek-hp-alt > :only-child, .ek-hp.kisa .ek-hp-hata { grid-column: 1 / -1; }
+.ek-hp.kisa .ek-hp-alt > :only-child, .ek-hp.kisa .ek-hp-hata, .ek-hp.kisa .ek-hp-alt > .ek-hp-hata:first-child + :last-child { grid-column: 1 / -1; }
+@media (orientation: landscape) {
+    .ek-hp.kisa:has(.ek-hs-onizleme)[open] { display: grid; grid-template: auto auto minmax(0, 1fr) auto / 132px minmax(0, 1fr); width: min(620px, calc(100vw - 16px)); }
+    .ek-hp.kisa:has(.ek-hs-onizleme) > :is(header, .ek-hp-alt) { grid-column: 1 / -1; }
+    .ek-hp.kisa .ek-hs-onizleme { grid-row: 2 / 4; align-content: center; gap: 8px; padding: 0 0 8px 12px; } .ek-hp.kisa .ek-hs-onizleme .yuv { position: static; }
+    .ek-hp.kisa .ek-hs-yuz.buyuk { width: 104px; height: 104px; }
+}
 .ek-hp.kisa .ek-hp-hata:not(:empty) { padding: 3px 8px; max-height: calc(var(--ek-vh) * .2); overflow: auto; font-size: .82rem; }
 
 /* ---------- gelen davet ve selam ---------- */
@@ -244,6 +251,8 @@ html.yalniz-tema :is(.ek-raf, .ek-yol) { visibility: hidden; }
 :is(.menu, .tente) .marka, .topbar .brand:not(.wn) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .menu .ek-ev:not(.wn), .tente .ek-ev, :is(.menu, .tente, .topbar) .ek-arac .ek-d { min-width: 44px; }
 .ek-gor > span { flex: 1; } .ek-gor .ek-d span { flex: none; font-weight: 700; }
+/* Uzun üye adı soru penceresinden taşmasın */
+dialog[open] p { overflow-wrap: anywhere; }
 
 /* Buzlu cam her karede arkasını yeniden bulanıklaştırır; telefonu en çok ısıtan işlerden biridir. Dokunmatik ekranda düz zemin kalır */
 @media (pointer: coarse) { *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

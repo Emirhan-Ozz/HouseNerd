@@ -1,6 +1,6 @@
 // Kendi penceresi olmayan sayfalar (apartmanın ana sayfası, WordNerd) için pencere, soru, bildirim ve kopyalama. Görünüşü css/pencere.css'tedir.
 // Oyunlar kendi pencerelerini kullanır; adlar ve dönen değerler onlarınkiyle aynıdır.
-import { ikon } from './ikon.js?v=28';
+import { ikon } from './ikon.js?v=29';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let bEl = null, bS = 0;
 /** T: (tr, en) => sayfanın dilindeki yazı */
@@ -13,9 +13,17 @@ export function pencereKur(T) {
   /** data-kapat taşıyan düğme pencereyi kapatır, değeri söz olarak döner */
   function pencere(html, { sinif = '', ad = '' } = {}) {
     const d = document.createElement('dialog'); d.className = 'ek-pen ' + sinif; if (ad) d.setAttribute('aria-label', ad); d.innerHTML = `<button type="button" class="ek-pen-x" data-kapat="" aria-label="${T('Kapat', 'Close')}">${ikon('close', 18)}</button>${html}`; document.body.append(d); d.showModal();
+    // Telefonda klavye açılınca pencere görünen alana sığar, yazılan alan görünür kalır.
+    const v = window.visualViewport, sigdir = () => {
+      if (v.scale > 1.01) return;
+      d.style.setProperty('--ek-vh', v.height + 'px'); d.style.setProperty('--ek-vt', v.offsetTop + 'px');
+      d.classList.toggle('klavye', v.height < innerHeight - 80); d.classList.toggle('kisa', v.height < 320);
+      const a = document.activeElement; if (d.contains(a) && a.matches('input, textarea')) a.scrollIntoView({ block: 'nearest' });
+    };
+    if (v) { sigdir(); v.addEventListener('resize', sigdir); v.addEventListener('scroll', sigdir); }
     const soz = new Promise(ok => {
       d.addEventListener('click', e => { const b = e.target.closest('[data-kapat]'); if (b) { d.returnValue = b.dataset.kapat; d.close(); } else if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
-      d.addEventListener('close', () => { ok(d.returnValue || ''); d.remove(); });
+      d.addEventListener('close', () => { v?.removeEventListener('resize', sigdir); v?.removeEventListener('scroll', sigdir); ok(d.returnValue || ''); d.remove(); });
     });
     return { d, soz, kapat: v => { d.returnValue = v || ''; d.close(); } };
   }

@@ -1,5 +1,5 @@
 // Ana sayfa: kareli defterin ilk yaprağı. Arkada bilgisayar oyuncu sıradaki bölümün dünyasında oynar.
-import { D, siradaki, bitenSay, yildizTop, enPuan, bugun, SAYI, dunyaBolum } from './kayit.js?v=18'; import { T } from './dil.js?v=18'; import { $, simge, sayi, sec, tablo, logo } from './parca.js?v=18'; import { ses } from './ses.js?v=18'; import { BOLUMLER } from './bolumler.js?v=18'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=18'; import { evDunya, konus, SAKA } from './uygulama.js?v=18'; import { gosteri } from './gosteri.js?v=18';
+import { D, siradaki, bitenSay, yildizTop, enPuan, bugun, SAYI, dunyaBolum } from './kayit.js?v=19'; import { T } from './dil.js?v=19'; import { $, simge, sayi, sec, tablo, logo } from './parca.js?v=19'; import { ses } from './ses.js?v=19'; import { BOLUMLER } from './bolumler.js?v=19'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=19'; import { evDunya, konus, SAKA } from './uygulama.js?v=19'; import { gosteri } from './gosteri.js?v=19';
 export default async function (ic) {
   const no = siradaki(), b = BOLUMLER[no - 1], d = evDunya(), g = D.gun[bugun()], n = bitenSay(), hepsi = n >= SAYI;
   ic.innerHTML = `<section class="yaprak defter kapak"><h1>${logo(RENK[d])}</h1>

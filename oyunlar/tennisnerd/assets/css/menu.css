@@ -20,3 +20,6 @@
 @media (max-width: 760px) { .menu { --ek-ev-kenar: 12px; --ar: 7px; } .menu nav { padding: 0 0 env(safe-area-inset-bottom); border-top: 0; } .menu nav a { margin: 0 0 0 -2px; min-width: 0; padding-inline: 1px; } .menu nav a:first-child { margin: 0; } .menu nav a[aria-current]::after { top: -11px; bottom: auto; width: 21px; height: 21px; } .menu .ek-ev { padding-inline: 8px; } .menu .m-para { padding: 0 4px; } }
 @media (max-width: 345px) { .menu { --ek-ev-kenar: 8px; --ar: 5px; } .menu nav a { font-size: 11px; } }
 @media (min-width: 761px) { .menu nav a { min-width: 46px; justify-content: center; } }
+@media (max-width: 345px) { .menu nav a { font-size: 10.500px; } }
+/* yatay telefon: üst çubuk sayfayla kayar, alttaki sekmeler tek satır */
+@media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) { .menu { position: relative; } .menu nav a { flex-direction: row; gap: 6px; min-height: 44px; } }

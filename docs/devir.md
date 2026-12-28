@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**Mobil düzeltmeler YAYINDA (28.12.2026)** Buluttan devralındı. Bilgisayarda: tam kontrolde düşen üç test tek başına geçti (sonuc 8/8, hesap-ekran 22/22, motor kopyası yalnız satır sonu farkıydı); 46 sayfa 320, 360, 430 ve 740x360ta yana taşma ve hata vermiyor; 1440 görünümü yayındakiyle aynı. WordNerd yarısı da yayında.
+  - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
+  - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).
+
 **BEKLEMEDE: Deniz planı Max'e geçirince devam edilecek (27.12.2026 akşamı)** Deniz haftalık limiti saklamak istedi; bekçi ve Claude durduruldu. Deniz "devam" demeden bekçi başlatılmaz.
   - Yayında: gece dalının `76e2ad2`'ye kadarki her şeyi (NoWorryNerd ve BallNerd hata turları, BallNerd maç geçmişi, RunNerd koşu kaydı). Gece dalında yayınlanmamış iş yok.
   - Canlı sunucuda KURULDU (28.12.2026 01:00, Deniz'in onayıyla): `20261227041200_hn_ballnerd.sql`, `20261227041300_hn_runnerd.sql` ve `hn-dogrula` (canlıda 2. sürüm). Yeniden çalıştırılmaz.
@@ -13,16 +17,21 @@
   - Sırada `docs/gorevler.md`'deki 15 açık görev (RunNerd hata turundan başlar). Başlamadan gece dalını `main`e eşitle, yoksa aynı `?v=` çakışmaları yeniden çıkar; menü ve dil düğmesi değiştiği için eski testler de buradakiyle gelmeli. Bekçi: `C:\GitHub\ekip\gece.cmd C:\GitHub\HouseNerd --bitis yok --tur 200 --push`.
   - Aynı anda üç tarayıcılı test koşunca `test/hesap-ekran.mjs` süre aşımına düşebiliyor; tek başına 22/22.
 
-**Telefon turu: klavye, yakınlaştırma, ısınma, yönetim paneli (28.12.2026)** Emirhan'ın istekleri, `mobil/telefon-klavyesi` dalında; WordNerd deposunda aynı adlı dal var, ikisi birlikte yayınlanmalı. **Sürümler:** ortak 28, web 25, BallNerd 20, BlockNerd 18, CandyNerd 22, ChessNerd 29, FastNerd 17, FightNerd 18, NoWorryNerd 19, RunNerd 19, TennisNerd 18.
-  - Yönetim paneli WordNerd'den çıktı, portalda (`web/assets/js/yonetim.js`, `web/#yonetim`). Yalnız `role = admin` olana yüklenir; yetkiyi yine sunucudaki `admin_*` işlevleri denetler, SQL değişmedi.
+**Telefon turu: klavye, yakınlaştırma, ısınma, yönetim paneli (28.12.2026)** Emirhan'ın istekleri, `mobil/telefon-klavyesi` dalında; WordNerd deposunda aynı adlı dal var, ikisi birlikte yayınlanmalı. Deniz'in aynı gün yayınladığı mobil düzeltmeler ve yönetim paneliyle birleştirildi; **YAYINLANMADI**. **Sürümler:** ortak 29, web 28, BallNerd 21, BlockNerd 19, CandyNerd 23, ChessNerd 30, FastNerd 18, FightNerd 19, NoWorryNerd 20, RunNerd 20, TennisNerd 19.
+  - Yönetim paneli: Deniz'in tasarımı kaldı, WordNerd'deki eski panelden eksik kalan Kelimeler, Sözlük ve Skorlar bölümleri aynı görünümle eklendi. WordNerd'deki panel ve düğmesi kaldırıldı, eski `admin.html` `web/#yonetim`e yollar; `web/#yonetim/skorlar` gibi bağlantılar o bölümü açar. SQL değişmedi. `test/yonetim.mjs` yeni bölümleri de dener.
   - `ortak/js/kare.js`: 3D oyunların kare düzeni. Telefonda menüde ve kimse bir şey yapmazken saniyede 30 kare; 120 Hz ekranda oyun da 60'ı geçmez. `Olcer` yavaş cihazda hafifletir ama işe yaramayan basamağı geri alır ve yalnız işe yarayanı saklar: iPhone pil tasarrufunda ekranı 30 kareye kilitler, eski ölçüm bunu yavaşlık sanıp 8BallNerd'i piksel piksel yapıyor ve öyle saklıyordu. Çözünürlük telefonda `enAzOran()`'ın altına inmez. Oyun dosyalarında bu içe aktarma kendi satırında durmalı: `test/surum.sh` içinde "ortak/" geçen satırı atlar.
-  - `ortak/js/serin.js`: süs hareketleri oyun sürerken ve 15 saniye dokunulmayınca durur (`html.dinlen`), dokununca sürer. Nerdy telefonda dururken saniyede 15 kare. WordNerd'deki karşılığı `common.js`'in sonunda. Dokunmatik ekranda `backdrop-filter` kapalı (`ekosistem.css`).
+  - `ortak/js/serin.js`: süs hareketleri oyun sürerken ve 15 saniye (NerdHouse ana ekranında 8) dokunulmayınca durur (`html.dinlen`), dokununca sürer. Ana ekranın yeni süsleri bakılırken ağır: 176 hareket, durunca iş %4'e iniyor. Nerdy telefonda dururken saniyede 15 kare. WordNerd'deki karşılığı `common.js`'in sonunda. Dokunmatik ekranda `backdrop-filter` kapalı (`ekosistem.css`).
   - `ortak/js/yakinlik.js`: oyun ekranı iki parmakla küçültmeyi engellediği için mola penceresinde ya da menüde yakınlaşan sayfa öyle kalıyordu; oyuna dönünce ölçek 1'e iner.
   - Kelime Yağmuru telefonun kendi klavyesini açar (`noworrynerd/assets/js/klavye.js`). TennisNerd'de topun izleyeceği yol yerde ve havada çizgiyle görünür (`sahne.js` `yolBul`, gerçek toptan en çok 2,3 mm sapıyor).
   - FightNerd kaydı zaten vardı ama sayfa yenilenince yeni koşu açılıp eski kayıt siliniyordu; artık kaldığı sayfadan sürer, kayıtlı koşu varken yenisine başlamadan sorar.
   - FightNerd'de yerdeki uyarı işaretleri (`efekt.js` `Yer`) hiç görünmüyordu: kare yere yatınca ön yüzü aşağı bakıyor, malzeme tek yüzlüydü. Artık iki yüzlü; `test/icerik.mjs` denetler. Bütün kötülerin vuracağı yer böylece belli oldu.
   - FightNerd'de hasardan sonraki koruma 0,55'ten 0,85 saniyeye çıktı (`motor.js` `VURULMAZ`). Kara Sözlük'ün son aşamadaki sıçrayışı (`akil.js` `sicra2`, Dağ Dede de kullanır) ineceği yeri 0,78 yerine 1,3, sonrakilerde 1,14 saniye önce gösterir: `uyar` nişan halkası, geliş okları, ünlem, ses ve titreşim. Tepkisi 0,55 saniye olan oyuncu yürüyerek kurtuluyor, eskiden 0,4 saniye bile yetmiyordu. `denge.mjs` ortancaları neredeyse aynı.
-  - Bilgisayarda, telefon ölçüsündeki tarayıcıda ölçüldü. Gerçek telefon, Safari ve gerçek yönetici hesabı denenmedi.
+  - Bilgisayarda, telefon ölçüsündeki tarayıcıda ölçüldü. Gerçek telefon, Safari ve panelin yeni bölümleri gerçek yönetici hesabıyla denenmedi.
+
+**NerdHouse görsel katmanı ve yönetim paneli (28.12.2026, web 26)** Deniz'in isteği. Oyunlara, ortak dosyalara ve veritabanına dokunulmadı.
+  - Süsler `web/assets/css/guzel.css` ve `web/assets/js/guzel.js` içinde, `apartman.css`'in üstüne biner. Gökyüzünde karışım modu (`mix-blend-mode`) kullanma: masaüstünde kare hızını 60'tan 42'ye düşürüyordu.
+  - Yönetim paneli `web/assets/js/yonetim.js`: özet, üye arama ve silme, yedekler. Görünümü `web/assets/css/yonetim.css`: solda pirinç asansör panosu, özette yanan her pencere bir yeni üye. WordNerd'ün canlıdaki `admin_*` işlevlerini kullanır, yetkiyi sunucu denetler. Testi `test/yonetim.mjs`. Deniz gerçek yönetici hesabıyla denedi, çalışıyor. Oyun başına sonuç sayıları için yeni bir SQL işlevi gerekir.
+  - Linux'ta testler Türkçe tarayıcı ister: `LANGUAGE=tr LANG=tr_TR.UTF-8 node kontrol.mjs`, önce `npm ci`. Ekran kartı olmayan makinede FightNerd ve TennisNerd'in "CDN kapalı oyun başlangıcı" adımı ve 25 sn dosya sınırı zaman aşımına düşebilir.
 
 **Altı oyun birlikte yayında (27.12.2026)** Aşağıdaki 8BallNerd, RunNerd, FastNerd, FightNerd ve TennisNerd işleri tek yayında `main`e alındı; geri dönüş noktası `1d49c4f`. SQL ve Edge Function 28.12.2026'da kuruldu. **Sürümler:** ortak 27, web 24; TennisNerd 17, 8BallNerd 19, FightNerd 17, FastNerd 16, RunNerd 18, BlockNerd 17. `supabase/test/calistir.mjs` RunNerd koşularını artık 0-6 kademeyle dener (eski sınır 4 iken yazılan denetim yarı yarıya düşüyordu).
 
@@ -224,3 +233,361 @@
 **Bekleyen onay:** `main`'e birleştirme ve canlı veritabanına SQL uygulama. İkisi de gece yapılmaz; `docs/emirhan.md`.
 
 **Dikkat:** Kontrol kurulu Chrome, Node.js 24 ve yerel sunucu erişimi ister. Kısıtlı Windows oturumunda Chrome GPU süreci kapanırsa planın belirttiği gibi yükseltilmiş oturumda çalıştır. Bekçi çalışırken bu klasörde elle iş yapma. Durum `.ekip/gunluk.txt`, durdurmak için boş `.ekip/DUR` dosyası.
+
+## Mobil denetim (28.12.2026): bulunan bütün sorunlar
+
+85 sorun: burada 69, WordNerd'de 16. Satır numaraları düzeltmeden önceki koda göre. Denetim telefon taklidiyle yapıldı.
+
+### NerdHouse ve oyunlar
+
+1. **HouseNerd, kullanılamaz** (Hesap penceresi > Avatar, 740x360 yatay): Avatar parçaları neredeyse hiç görünmüyor: listeye 20 piksel kalıyor, seçim yapmak çok zor. Kaydet düğmesinin alt kenarı da pencereden kesiliyor.
+   - Kanıt: Ölçüm: .ek-hp-govde 256-276 (20px), Kaydet 315-359, pencerenin altı 352. Yükseklik 320 olunca 'kisa' düzeni devreye giriyor ve listeye 83px kalıyor.
+   - Sebep: oyunlar/ortak/js/hesap-ekran.js:70 'kisa' sınıfını yalnız yükseklik 360'ın altındayken veriyor, tam 360'ta vermiyor. Büyük önizleme 124px (ortak/css/ekosistem.css:165, 179) ve sekme şeridi küçülmüyor. Eşik 440 gibi bir değere çıkarılabilir; ayrıca önizleme yatayda yana alınabilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+2. **HouseNerd, bozuk** (Hesap penceresi > Profil; 320 (TR ve EN), 360 (uzun satırlar)): Oyun adı ile sonuç yazısı üst üste biniyor ('WordNerd' ile '1.240 puan · 12 gün seri' gibi). Sıradan sayılarla da oluyor.
+   - Kanıt: Binme: 320 TR'de 22-49px, 320 EN'de 6-65px, 360 TR'de NoWorryNerd 9px, 360 EN'de WordNerd 25px. 390'da yok.
+   - Sebep: oyunlar/ortak/css/ekosistem.css:169 sütunları '34px minmax(0,1fr) auto'. Ad sütunu sıfıra kadar daralabiliyor, sonuç sütunu ise yer kaplıyor. Dar ekranda sonuç adın altına inebilir ya da sütunlar 'auto minmax(0,1fr)' olabilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+3. **HouseNerd, bozuk** (Yönetim paneli > Üyeler, 320 (360'ta 2px)): 'Çok oynayan' yazısı düğmesinden taşıp 'A'dan Z'ye' yazısının üstüne biniyor. İngilizcede 'Most played' de taşıyor.
+   - Kanıt: 320 TR: yazı 123-219, düğme 117-203. EN: yazı 213'te, düğme 203'te bitiyor.
+   - Sebep: web/assets/css/yonetim.css:68 yazıyı nowrap tutuyor, :96 üç düğmeyi eşit bölüyor (flex:1). Dar ekranda küçük yazı ya da flex:auto gerekir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+4. **HouseNerd, bozuk** (Yönetim paneli > Özet, bütün genişlikler (320-740)): Sayı 1.000'i geçince arkasındaki yazının üstüne biniyor ('75.900' ile 'WordNerd oyunu').
+   - Kanıt: Sütun 48px. '950' 39px, '1.234' 58px, '12.345' 71px.
+   - Sebep: web/assets/css/yonetim.css:46 .yn-yan li sütunu sabit 48px, araya boşluk da yok. 'minmax(48px, auto) 1fr' ve column-gap yeterli olur.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+5. **HouseNerd, bozuk** (Yönetim paneli > Üyeler, 740x360 yatay, klavye açık (yükseklik 170)): Üye ararken sonuçlar hiç görünmüyor, arama kutusunun altı ve sekmeler de kesiliyor.
+   - Kanıt: Gövdeye 56px kalıyor; ilk sonuç satırı -63 ile 2 arasında, ekranın dışında.
+   - Sebep: web/assets/css/yonetim.css:85-88 yatayda da panoyu iki satır halinde üste koyuyor (360 yükseklikte ekranın üçte birinden fazlası). Kısa ekran için ayrı kural yok; başlık ile sekmeler tek satıra inebilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+6. **HouseNerd, bozuk** (Arkadaşlar penceresi > Çağır listesi, 320): Oyun adları düğmenin sağından taşıyor (NoWorryNerd, TennisNerd).
+   - Kanıt: NoWorryNerd: yazı 299'da, düğme 284'te bitiyor (15px). TennisNerd 2px. 360'ta taşma yok.
+   - Sebep: oyunlar/ortak/css/ekosistem.css:82-83 her genişlikte iki sütun kullanıyor, simge ve iç boşluk yazıya az yer bırakıyor. 345 altında tek sütun ya da daha küçük boşluk ve yazı gerekir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+7. **HouseNerd, bozuk** (Arkadaşlar penceresi, bütün genişlikler, birkaç arkadaş varken): Liste kaydırılınca kapatma düğmesi (X) de kayıp gözden kayboluyor. Kapatmak için en üste dönmek ya da pencerenin dışındaki dar kenara basmak gerekiyor.
+   - Kanıt: 390x844'te 205px kaydırınca X -181 ile -137 arasında, pencere 10-834.
+   - Sebep: oyunlar/ortak/css/pencere.css:2 pencerenin tamamını kaydırıyor, :7 .ek-pen-x ise position:absolute. Sticky yapılabilir ya da yalnız içerik kaydırılabilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+8. **HouseNerd, kozmetik** (Arkadaşlar > 'Bana bağlantı geldi' alanı, klavye açık (320, 390, 430 ve yatay)): Yazılan alanın ve Ekle düğmesinin alt kısmı pencerenin kenarında kesiliyor. Yazı yazılabiliyor.
+   - Kanıt: 390'da alan 397-441, ekran 439; 320'de 253-297, ekran 295. Klavye pencere yüksekliği küçültülerek taklit edildi.
+   - Sebep: oyunlar/ortak/js/pencere.js .ek-pen'i klavyeye göre ayarlamıyor. Giriş penceresindeki visualViewport ve scrollIntoView düzeni (hesap-ekran.js sigdir) burada yok; pencere.css'te scroll-padding de yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+9. **HouseNerd, kozmetik** (Giriş, kayıt ve Profil pencereleri, 740x360 yatay): Alttaki iki düğme ekranın üçte birini kaplıyor. Girişte Şifre alanı, Profilde oyun listesi kaydırmadan görünmüyor.
+   - Kanıt: 
+   - Sebep: Avatar bulgusuyla aynı eşik: oyunlar/ortak/js/hesap-ekran.js:70 düğmeleri yan yana koyan 'kisa' düzenini 360 yükseklikte açmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+10. **HouseNerd, kozmetik** (Hesap > Şifre ve öbür ayar formları, klavye açık (yükseklik 360'ın altında)): Tek kalan gönder düğmesi sola yapışık ve yarım genişlikte; sağı boş.
+   - Kanıt: 
+   - Sebep: oyunlar/ortak/css/ekosistem.css:199 ':only-child' arıyor, ama boş hata satırı (.ek-hp-hata, hesap-ayar.js form()) DOM'da durduğu için kural tutmuyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+11. **HouseNerd, kozmetik** (Ana sayfa üst çubuğu, 320, misafir (TR)): 'Giriş yap' yazısı 'Giriş ...' diye kesiliyor. İngilizcede 'Sign in' sığıyor.
+   - Kanıt: Yazı 69px, yeri 57px.
+   - Sebep: web/assets/css/guzel.css'teki yeni max-width:374px kuralı çubuğu calc(100% - 66px) ile sınırlıyor; .kapi .hesap iç boşluğu ve simge kalan yeri yiyor. Bu genişlikte iç boşluk ve aralık küçültülebilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+12. **HouseNerd, kozmetik** (Ana sayfa üst çubuğu, 320-740): TR ve EN düğmeleri 40 pikselden küçük: 31x38 (yatayda 34x38). Bitişik oldukları için yanlış dile basmak kolay.
+   - Kanıt: 320'de TR 190-221, EN 221-252, yükseklik 38. Yazılar bozulmuyor, düğmeler basılıyor ve dil değişiyor.
+   - Sebep: web/assets/css/apartman.css:256-257 dar ekranda min-width 34/31px ve min-height 38px veriyor.
+   - Durum: sebebi yazılan dosya değişmedi; başka dosyada düzeltildi mi bakılmalı.
+13. **HouseNerd, kozmetik** (Yönetim paneli > Üyeler, 320): Üye adı sütunu çok daralıyor: uzun adlar 3-4 satıra, '6 gün önce katıldı' 3 satıra bölünüyor.
+   - Kanıt: 
+   - Sebep: web/assets/css/yonetim.css:97 yüz, ad, oyun sayısı ve silme düğmesini tek satırda tutuyor (42px 1fr auto 44px). 375 altında oyun sayısı adın altına inebilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+14. **BlockNerd, kullanılamaz** (#/oyna/1 ve #/oyna/sonsuz/classic, 740x360 yatay (genişliği 760 ve altı olan yatay telefonlar)): Oyun oynanamıyor: tahta ekranın solunda minicik kalıyor, duraklat düğmesi bölüm adının üstüne biniyor, güç düğmeleri sağ kenar yerine alt ortada duruyor.
+   - Kanıt: Bölüm adı x 132-194, duraklat düğmesi x 143-184. 844x390'da düzen doğru.
+   - Sebep: oyunlar/blocknerd/assets/css/blocknerd.css: dik telefon bloğu @media (max-width: 760px) (oyun ekranı kuralları 97. satır) yatay blokla @media (max-height: 520px) and (orientation: landscape) (105. satır) aynı anda çalışıyor. sayfa-oyun.js:66 duzen() yatayda sağ payı innerWidth - .h-guc.left olarak alıyor; güçler ortada olduğu için tahtaya yaklaşık 40 piksel genişlik kalıyor. Dik bloğa (orientation: portrait) koşulu eklenebilir.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+15. **BlockNerd, bozuk** (oyun dışındaki bütün sayfalar, 320 (TR 355, EN 332 piksele taşıyor); 360'ta hafif): Üst menü sığmıyor, sayfa yana kayıyor. Sıralama düğmesi ekran dışında kesik. Açılan pencereler de 355'e göre ortalandığı için sağdan taşıyor.
+   - Kanıt: 320'de scrollWidth 355, Sıralama x 292-355, menü içeriği 344 / alan 298. 360'ta 344 / 338, düğme tepsisinden taşıyor. Pencere x 32-324.
+   - Sebep: oyunlar/blocknerd/assets/css/menu.css, @media (max-width: 760px): nav a 14.5px yazı ve tek satır; 320 için yalnız .kese gizleniyor (@media max-width: 350px), menü yazısı küçülmüyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+16. **BlockNerd, bozuk** (#/oyna, 320 dik): Alttaki üç güç düğmesi ekrana sığmıyor; Yenile düğmesinin sayacı sağ kenarda kesik.
+   - Kanıt: Düğmeler x -1 ile 321 arası, sayaç x 301-328.
+   - Sebep: oyunlar/blocknerd/assets/css/blocknerd.css, @media (max-width: 760px): .h-guc button { width: 98px } ve gap 14px sabit, toplam 322 piksel.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+17. **BlockNerd, kozmetik** (yeni öğe penceresi (#/oyna/41), 320): "Bu bölümde yeni" başlığının sonu kapatma düğmesinin altında kalıyor.
+   - Kanıt: 
+   - Sebep: oyunlar/blocknerd/assets/css/blocknerd.css:73 .pencere-x mutlak konumlu (42x42, sağ 12), .pencere h2 için sağda boşluk yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+18. **ChessNerd, bozuk** (#/bulmaca, #/analiz, #/kur, 740x360 yatay): Tahtanın tamamı hiçbir kaydırma konumunda aynı anda görünmüyor; altı sabit menünün arkasında kalıyor.
+   - Kanıt: Tahta 330-341 piksel yüksek, menünün üst kenarı y 294. Oyna sayfasında tahta 230 piksel, kaydırınca sığıyor ama açılışta altı kesik (y 146-376).
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:312 .bulmaca, .analiz { --tb: calc(100svh - 30px) } alttaki yaklaşık 66 piksellik sabit menüyü hesaba katmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+19. **ChessNerd, bozuk** (bütün sayfaların en altı, 320, 360, 390, 430 ve 740): Sayfa altındaki yazılar sabit menünün altında kalıyor. 360 ve üstünde "Bütün oyunlar" ve "WordNerd" bağlantılarına basılamıyor; 320'de yalnız imza satırı gizli.
+   - Kanıt: 360x740'ta en alta inince alt bilgi y 645-740, menü y 674'te başlıyor. elementFromPoint bağlantı yerine NAV.nav döndürüyor.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:296 menü payını (92px) .sayfa'ya veriyor; asıl son öğe olan .alt (satır 70) yalnız 18px boşluklu.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+20. **ChessNerd, kozmetik** (alt menü, bütün sayfalar, 320): Menü adları bitişik: Defterim ve Sıralama karelerinden taşıp birbirine değiyor.
+   - Kanıt: Yazı / kare genişliği: Bulmaca 51/51, Defterim 53/51, Sıralama 52/51.
+   - Sebep: oyunlar/chessnerd/assets/css/menu.css, @media (max-width: 860px): .topbar .nav a font-size .74rem; dar ekran için daha küçük adım yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+21. **ChessNerd, kozmetik** (Ayarlar penceresi, taş seçimi, 320): Taş takımı kutularının içindekiler taşıyor: vezir komşu kutuya giriyor, ad sağa kayıyor.
+   - Kanıt: Kutu 77, içerik 93 piksel.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:281 .secim üç eşit sütun; iki taşlık .ornek örneği küçülmüyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+22. **ChessNerd, kozmetik** (#/oyna/ikili ve #/canli süre seçimi, 320): "15+10" kutusunun kenarına taşıyor.
+   - Kanıt: Yazı 47, kutu 44 piksel.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:236 .sureler düğme yazısı 320'de beş sütuna göre büyük.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+23. **ChessNerd, kozmetik** (oyun ekranı, bilgisayara karşı, 320 ve 740x360): Rakibin adı okunmuyor ("Kov...", yatayda "K..."); "3. seviye" iki satıra bölünüyor.
+   - Kanıt: "Kovboy Nerdy" 109 piksel, ayrılan yer 320'de 51, 740'ta 23.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:191 .kisi iki sütunlu (auto 1fr); ad ile seviye yan yana ve şerit tahta kadar dar.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+24. **ChessNerd, kozmetik** (#/defter ve #/profil süzgeçleri, #/analiz yol sayısı, Kopyala (FEN) penceresi, bütün genişlikler): Seçim kutuları ve FEN alanı 16 pikselden küçük yazılı; iPhone dokununca sayfayı yakınlaştırır.
+   - Kanıt: Ölçüm: select 14.4px, textarea.genis 13.6px
+   - Sebep: oyunlar/chessnerd/assets/css/gecmis.css:3 (label .9rem, select miras alıyor), oyunlar/chessnerd/assets/css/chessnerd.css:327 (.motor-sec select) ve :82 (textarea.genis .85rem !important)
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+25. **ChessNerd, kozmetik** (ana sayfa, ünlü oyunlar şeridi, 320-430): "Başka oyun göster" oku çok dar, basması zor; oyun adı da kısalıyor.
+   - Kanıt: Düğme 320'de 20, 360'ta 26, 390'da 31 piksel geniş.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:228 .vitrin-alt esnek satırında #vSonraki küçülebiliyor (flex: none yok).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+26. **ChessNerd, kozmetik** (#/kur, 320): Taş paletindeki düğmeler dar, yanlış taşa basmak kolay.
+   - Kanıt: 14 düğmenin her biri 30x54 piksel.
+   - Sebep: oyunlar/chessnerd/assets/css/chessnerd.css:269 .palet yedi sütun, aralık 6px.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+27. **ChessNerd, kozmetik** (#/bulmaca, #/analiz, #/defter sekme ve düğmeleri, pencere kapatma, bütün genişlikler): Birçok dokunma hedefi 40 pikselden kısa.
+   - Kanıt: Bulmaca sekmeleri ve İpucu 36, Defterim sekmeleri 38, kapatma düğmesi 38x38, analiz varyant satırları 30, Klavye satırı 21 piksel.
+   - Sebep: oyunlar/chessnerd/assets/css/temel.css:49 .btn.small min-height 36px; oyunlar/chessnerd/assets/css/chessnerd.css:248 .tabs a min-height 36px
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+28. **CandyNerd, bozuk** (Ayarlar penceresi (menüden ve oyundan), 320): Ad kutusu pencerenin sağından taşıyor, kenarı kesik; pencere yana kayıyor.
+   - Kanıt: Alan 246, içerik 274 piksel; pencere scrollWidth 292 / 282.
+   - Sebep: oyunlar/candynerd/assets/css/candynerd.css:93 .alan ızgarasında input'a width: 100% / min-width: 0 verilmemiş, tarayıcının varsayılan genişliğinde kalıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+29. **CandyNerd, bozuk** (#/defter Rakamlar, ilerlemiş oyuncu, 320 (390'da yazı kartın iç boşluğuna giriyor)): "56/200" ve "168/600" kartlarından dışarı taşıyor.
+   - Kanıt: 320'de "168/600" x 311'de bitiyor, kart 288'de. 390'da 114 / 110.
+   - Sebep: oyunlar/candynerd/assets/css/candynerd.css:125 ve :144 .rakam telefonda iki dar sütun, dd yazısı küçülmüyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+30. **CandyNerd, kozmetik** (#/defter, 320, İngilizce): Sayfa yana hafif kayıyor.
+   - Kanıt: scrollWidth 326 / 320; .defter-nerdy sağ kenarı x 326. Bu ölçümün ekran görüntüsü yok.
+   - Sebep: oyunlar/candynerd/assets/css/candynerd.css:122 ve :144: İngilizce başlık ile 92px .defter-nerdy yan yana sığmıyor (sebep koddan çıkarıldı, denenmedi).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+31. **CandyNerd, kozmetik** (#/oyna, #/gunluk, 320; #/oyna 740x360): Bölüm başlığı gereksiz yere kırılıyor ("Bölüm / 1 / Küçük / tepsi"), şerit dört satıra uzuyor.
+   - Kanıt: 
+   - Sebep: oyunlar/candynerd/assets/css/candynerd.css:144 .oy-ust > a + h1 { margin-left: 50px } dar ekranda başlığın yerini alıyor; yatayda :157 şeridi dar.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+32. **CandyNerd, kozmetik** (Ayarlar penceresi 320-740; oyun üst düğmeleri 740x360): Bazı dokunma hedefleri 40 pikselden küçük.
+   - Kanıt: Türkçe / English 77x36 ve 80x36, anahtarlar 58x34, yatayda Geri / Baştan başla / Ayarlar 38x38.
+   - Sebep: oyunlar/candynerd/assets/css/candynerd.css:157 .oy-ust .yuv 38px; dil ve anahtar ölçüleri aynı dosyada.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+33. **ChessNerd, BlockNerd, CandyNerd (ortak), kozmetik** (#/siralama ve #/profil, bütün genişlikler): Oyuncu adı ve "Diğer oyunlar" bağlantıları ince, parmakla basmak zor.
+   - Kanıt: Sıralama adları 23-25, profil bağlantıları 23-25 piksel yüksek.
+   - Sebep: oyunlar/ortak/css/siralama.css (.srl-ad) ve oyunlar/ortak/css/profil.css: bağlantılara en az yükseklik ya da dolgu verilmemiş.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+34. **FastNerd, bozuk** (bütün menülü sayfalar, yatay 667x375, 740x360, 844x390): Üst menü yatayda bozuk: 'Günün Yolu' yazısı 'Skorlar'ın üstüne biniyor, 'Sıralama' kutudan taşıyor, FastNerd logosu 'Fa' diye kesiliyor. Para 12.345 olunca 740'ta sayfa 754'e, 123.456 olunca 774'e genişliyor. 667'de 1.234 parada, 740'ta 1.234.567 parada Ayarlar düğmesi ekranın dışında kalıyor.
+   - Kanıt: 740: 'Günün Yolu' yazısı 80px, kutusu 55px; 'Sıralama' 61px, kutusu 55px. 844'te nav 336px, sekmeler 62px. #ayarBtn sağ kenarı para 1.234'te 734, 12.345'te 754, 123.456'da 773.
+   - Sebep: oyunlar/fastnerd/assets/css/fastnerd.css:86 'nav a { flex: 1 }' dik ekran için yazılmış, yatayda da geçerli kalıyor; :96 nav'ı tek satıra (nowrap, width:auto) sokunca sekmeler eşit ve dar bölünüyor. Yatayda logo yazısını gizleyen kural (oyunlar/ortak/css/ekosistem.css:14) yalnız 761-1020px arası çalışıyor, 760 ve altını kapsamıyor. Öneri: yatayda sekmeye flex: 0 0 auto, küçük yazı ve dolgu; logo yazısı gizli.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+35. **8BallNerd, bozuk** (bütün menülü sayfalar, yatay 667x375 ve 740x360): Üst menüde '8BallNerd' yazısı 'Salon' sekmesinin altına giriyor, ikisi üst üste ve okunmuyor. 667'de Ayarlar düğmesi sağdan kesiliyor.
+   - Kanıt: (667 sol üst)
+   - Sebep: oyunlar/ballnerd/assets/css/menu.css:35 yatayda menüyü nowrap yapıyor. Logo yazısını gizleyen oyunlar/ortak/css/ekosistem.css:14 yalnız min-width:761px için; 667-760 arası yatay telefonda yazı kalıyor ve sığmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+36. **RunNerd, bozuk** (bütün menülü sayfalar, 320, 360, 390): Simit çoğalınca üst menü sığmıyor, sağdaki Ayarlar düğmesi ekrandan taşıp kesiliyor. 320'de az simitte de simit sayacı 23px'e kadar daralıyor.
+   - Kanıt: #ayarBtn sağ kenarı 123.456 simitte: 320'de 332, 360'ta 363, 390'da 392-393. 320'de 12.345 simitte 322. Simit 0 iken sayaç 23x48.
+   - Sebep: oyunlar/runnerd/assets/css/menu.css:12-15: düğmeler sabit 44-45px ve küçülmüyor (runnerd.css:21 flex:none), .cuzdan'ın sayısı da kısalmıyor. .menu position:fixed olduğu için kaydırıp ulaşılamıyor. Öneri: dar ekranda büyük sayıyı kısalt (123B) ya da sayaç yazısını küçült, .cuzdan'a min-width 44px ver.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+37. **FastNerd, bozuk** (ana sayfa, 320): Ana sayfa yana taşıyor; telefon sayfayı 354px sayıp küçültüyor ya da kaydırıyor. Açılan pencereler de ortadan kayıyor.
+   - Kanıt: innerWidth 354, ekran 320. h1'in 'Nerd' parçası x175-354. (ilk kare)
+   - Sebep: oyunlar/fastnerd/assets/css/fastnerd.css:87 '.ana-sol h1 { font-size: 58px }' sabit; :38'deki skewX(-9deg) ile 320'ye sığmıyor. 360'ta da 354'e dayanıyor. Öneri: font-size: min(58px, 15vw).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+38. **8BallNerd, bozuk** (dolap, 320 ve 360): 'Rastgele' düğmesi kartın sağından taşıyor. 320'de düğme kesiliyor ve sayfa yana genişliyor.
+   - Kanıt: .kendim-ust .dug x218-356. 320'de kart 304'te bitiyor, sayfa 356'ya çıkıyor; 360'ta kart 344'te bitiyor. İngilizcede 320'de sayfa 325.
+   - Sebep: oyunlar/ballnerd/assets/css/ballnerd.css:92 .kendim-ust flex ve sarmıyor; 'Karakterim' başlığı (170px) ile düğme (138px) yan yana sığmıyor. Öneri: flex-wrap: wrap ya da dar ekranda küçük düğme.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+39. **8BallNerd, bozuk** (maç ekranı (iki kişi, iki uzun ad), 320 ve 360): Oyuncu kutuları yandaki düğmelerin üstüne biniyor. 320'de çıkış çarpısı görünmüyor, göz düğmesi ikinci oyuncunun yüzünü kapatıyor. 360'ta ikisi de yarım biniyor. Çarpı görünmese de basılıyor.
+   - Kanıt: 320: #skor x20-301, çıkış x8-50, göz x270-312. 360: #skor x40-321, göz x310-352. 'Emirhan Ozdemir' ve 'Mustafa Kemal' ile de oluyor.
+   - Sebep: oyunlar/ballnerd/assets/css/ballnerd.css:113 '.oyuncu b { max-width: 7.5em }' iki uzun adda toplam 281px ediyor; orta alana 320'de 208px kalıyor. .oyuncu içindeki yazı kutusu daralmadığı için taşıyor (:53, :54). Öneri: dar ekranda ad için yaklaşık 5em, içteki kutuya min-width:0.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+40. **8BallNerd, bozuk** (Ayarlar penceresi, 320): 'Nişan çizgisi' satırında 'Tam' seçeneği pencerenin sağından taşıp kesiliyor; pencere yana kayıyor.
+   - Kanıt: 'Tam' düğmesi x273-329, pencere x19-301; pencere scrollWidth 314 > 282.
+   - Sebep: oyunlar/ballnerd/assets/css/ballnerd.css:101 .ayar-s sarmıyor, :29 .sec-l de daralmıyor. FastNerd'de aynı satırda flex-wrap var (fastnerd.css:80), burada yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+41. **8BallNerd, bozuk** (Atış Okulu atış ekranı, yatay 740x360): 'Göster' düğmesinin sağ yarısı güç çubuğunun altında kalıyor; yazısı okunmuyor, o tarafa basınca çubuk tutuluyor.
+   - Kanıt: Düğme x621-719 y67-103, güç çubuğu x680-732 y68-292; düğmenin 81 noktasından 51'i basılabiliyor. (alt kare)
+   - Sebep: oyunlar/ballnerd/assets/css/ballnerd.css:116 .gorev'i 760px altında tam genişlik ikinci satıra atıyor; :122 yatayda .guc'u 62vh yapıp ortaladığı için çubuk o satıra kadar çıkıyor. Öneri: yatayda .gorev'e sağdan yaklaşık 64px boşluk.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+42. **RunNerd, bozuk** (ana sayfa, yatay 667x375, 740x360, 844x390): NerdHouse ev düğmesi 'NERD MAHALLESİ' tabelasının üstüne biniyor, yazının başı kapanıyor.
+   - Kanıt: 740: .ek-ev x14-86 y12-60, .sokak x32-263 y16-106.
+   - Sebep: oyunlar/runnerd/assets/css/runnerd.css:109 yatayda '.s-ana .ic { padding-top: var(--ust) }' tabelayı menü hizasına çıkarıyor, solda ev düğmesine yer bırakılmamış. Öneri: yatayda .sokak'a margin-left yaklaşık 72px.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+43. **FastNerd, kozmetik** (bütün menülü sayfalar, 320, 360, 390): Para artınca Ayarlar düğmesi tek başına ikinci satıra düşüyor; menü üç kata çıkıp ekranın üstünden yaklaşık 200px alıyor. Çok yüksek parada 320'de Arkadaşlar da düşüyor.
+   - Kanıt: #ayarBtn üstü 24'ten 81'e iniyor: 320'de 1.234 parada, 360'ta 12.345 parada, 390'da 1.234.567 parada.
+   - Sebep: oyunlar/fastnerd/assets/css/menu.css:16'da her rakam 1.26em genişlikte ayrı kutu; fastnerd.css:86 .menu-ic sarıyor. Öneri: dar ekranda rakam kutusunu daralt ya da büyük sayıyı kısalt.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+44. **RunNerd, FastNerd, 8BallNerd, kozmetik** (Ayarlar > İlerlememi sil penceresi, giriş yapmış uzun adlı üye, 320): Uzun kullanıcı adı satıra sığmıyor, yazı pencerenin kenarından taşıp kesiliyor.
+   - Kanıt: p scrollWidth: RunNerd 292>226, FastNerd 298>244, 8BallNerd 298>226. Denenen ad 20 geniş harf (W ve M).
+   - Sebep: Ad oyunlar/ortak/js/bulut.js:114'te cümleye giriyor; .pencere'de (runnerd.css:67, fastnerd.css:79, ballnerd.css:100) overflow-wrap: anywhere yok.
+   - Durum: ortak pencere stiline uzun adı kıran kural eklendi, doğrulanmadı.
+45. **RunNerd, FastNerd, kozmetik** (sıralama, giriş yapmış uzun adlı üye, 320-430): Kendi satırında ad uzunsa '(sen)' yazısı görünmüyor. Çerçeve kaldığı için satır yine ayırt ediliyor.
+   - Kanıt: 320'de FastNerd .srl-ad 348>139 (RunNerd 337>115), '(sen)' x410-447 kırpılıyor; 430'da da kırpılıyor. Uzun ad: 20 geniş harf.
+   - Sebep: oyunlar/ortak/css/siralama.css:32 .srl-ad tek parça kırpılıyor (ellipsis) ve '(sen)' <em> olarak bunun içinde, sonda. Öneri: em'i kırpılan parçanın dışına al.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+46. **FastNerd, 8BallNerd, RunNerd, kozmetik** (sıralama, dolap, garaj, skorlar, rakip, iki kişi ve Ayarlar; bütün genişlikler): 40px'ten küçük dokunma hedefleri. En küçükleri: sıralamadaki ad bağlantıları 24px yüksek, FastNerd 'görevi değiştir' 34x34, Ayarlar anahtarları 56-58x34, yatayda 8BallNerd rakip yüzleri 36x36. Sekmeler ve seçim düğmeleri 36-38px.
+   - Kanıt: Ölçümler:
+   - Sebep: oyunlar/ortak/css/siralama.css:32; fastnerd.css:32 (.sec-l 38px), :41 (.atla-g 34px), :80 (.anahtar), :96 (yatayda modlar 38px); ballnerd.css:29 (.sec-l 36px), :93 (.bolumler 38px), :101 (.anahtar), :123 (yatay .yuzler); runnerd.css:69 (.anahtar). Öneri: ortak anahtardaki gibi (ekosistem.css:95) görünmez ::before ile alanı büyüt.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+47. **8BallNerd, kozmetik** (Atış Okulu, Günün Masası ve Doksan Saniye oyun ekranı, 320): Açılıştaki konuşma balonu üst bilgiyi kapatıyor: okulda atışın adı ve 'Göster' düğmesinin yarısı, Doksan Saniye'de 'saniye / puan / seri' yazıları. Balon birkaç saniyede kendiliğinden gidiyor.
+   - Kanıt: 
+   - Sebep: Balon #balonlar katmanında karakterin başının üstüne konuyor ve dar ekranda üst bilgi satırının altına inmiyor. Yerleştiren satırı kodda ayrıca aramadım.
+   - Durum: `ballnerd/assets/js/hud.js` içinde balonun yeri değişti, doğrulanmadı.
+48. **noworrynerd, bozuk** (Bütün sayfalar, 360 ve 375 (TR ve EN)): Sayfa yana taşıyor: son sekme (Sıralama / Ranking) ekranın dışına çıkıyor, sayfa sağa kayıyor.
+   - Kanıt: Ölçüm: 360'ta innerWidth ve scrollWidth 387, son sekme 307..386. 375'te 388. 320, 390 ve 430'da taşma yok. n-men-en-360-true.png
+   - Sebep: oyunlar/noworrynerd/assets/css/menu.css:41-44 (max-width:760px): sekme padding'i 11px+7px, yazı 13px, white-space:nowrap (noworrynerd.css:72). Beş sekme yaklaşık 371px tutuyor. Küçültme kuralı yalnız max-width:350px'te var (menu.css:46); 351-389 arası boşta.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+49. **noworrynerd, bozuk** (Bütün sayfalar, 320, 360 ve 375): Ayar düğmesi üst menüde tek başına ikinci satıra düşüyor. Üst menü 175 piksel oluyor ve yapışkan olduğu için ekranı hep kaplıyor.
+   - Kanıt: Ölçüm: dişli y=63, menü yüksekliği 175 (390'da y=8, 120). 320x568'de menü ekranın yaklaşık üçte biri. n-men-tr-320-true.png, n-ana-320.png, n-ana-360.png
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css:72 .menu-ic flex-wrap:wrap. menu.css düğmeleri 46px'e büyütüp 9px aralık veriyor, marka da küçülmüyor; ev + marka + hesap + arkadaş + dişli bir satıra sığmıyor. menu.css:19 position:sticky.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+50. **noworrynerd, kullanılamaz** (Oyun ekranı, 320 (Kazma Kürek, Fenerli Mağara, Kaypak Kartlar)): Duraklat düğmesi ekranın dışına itiliyor. Kazma Kürek ve Fenerli Mağara'da hiç basılamıyor, Kaypak Kartlar'da kenarı kesik.
+   - Kanıt: Ölçüm: düğme Kazma Kürek'te 314..356, Mağara'da 310..352, Kartlar'da 281..323 (ekran 320); ilk ikisinde merkezde elementFromPoint boş. n-320-tr-define-1.png, n-320-tr-magara-1.png. 360 ve üstünde ekranda.
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css:76 .oy-ust esnek satırında yalnız .oy-nerdy küçülebiliyor. Üç bilgi rozeti (nowrap) ile min-width 64px puan kutusu 320'ye sığmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+51. **noworrynerd, bozuk** (Oyun ekranı, 360 ve 390 (Kaypak Kartlar, Kazma Kürek, Mağara; 360'ta Vızıltı ve Pazar da)): Beş haneli puan kutusundan taşıp ayar düğmesinin altına giriyor, son rakam görünmüyor. Nerdy de nokta kadar kalıyor.
+   - Kanıt: Ölçüm: '12.450' yazısı 76px; kutu 48px (Kazma Kürek, Mağara), 56px (Kartlar), 64px (Vızıltı, Pazar). Puan sayfaya elle yazıldı. n-360-tr-define-1.png, n-390-en-magara-1.png
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css:76: .oy-puan min-width 64/74px ve esnek satırda içeriğinden dar kalıyor, yazı 21px sabit; flex:none yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+52. **noworrynerd, kullanılamaz** (Sahil Mutfağı, 740x360 yatay): Malzeme rafı 35 piksele sıkışıyor. Malzemelerin yalnız üst ucu görünüyor, adları okunmuyor; bu hâlde oynamak çok zor.
+   - Kanıt: Ölçüm: .mt-raf y315..350, içerik 268px, görünen 35px; malzeme düğmesi 78px. s-740-mutfak.png
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css:78: max-width:760px kuralı mutfağı tek sütuna (auto 1fr) çeviriyor ve yatay telefonda da çalışıyor. :81'deki yatay kuralı iki sütunu geri getirmiyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+53. **noworrynerd, bozuk** (Ana sayfa, 320 ve 360): Nerdy 'Günün Üçlüsü' düğmesinin sağını örtüyor (yazının sonu ve 0/3 kapanıyor), 'Bana bir oyun seç' yazısına da değiyor. Nerdy'nin üstüne basınca düğme çalışmıyor.
+   - Kanıt: Ölçüm: düğme 30..258, Nerdy 194..298 (320) ve 234..338 (360). Düğmenin sağ ucunda elementFromPoint Nerdy'nin çizimini veriyor. n-ana-320.png, n-ana-360.png
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css:73 .kars-nerdy position:absolute; right:-6px; bottom:6px, genişlik 104px (tema.css:51 right:8px). Düğmelere yer ayrılmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+54. **noworrynerd, bozuk** (Demli (çay), 740x360 yatay): Dükkân satırları çok basık: ürün adı ile fiyatı üst üste biniyor, satırlar yaklaşık 26 piksel ve parmakla zor.
+   - Kanıt: Görüntü: 'Büyük tepsi' ile '15', 'Çırak yengeç' ile '60' iç içe. n-740-tr-cay-1.png
+   - Sebep: oyunlar/noworrynerd/assets/js/oyun/cay.js:11: yatayda kol=1, bütün satırlar panel boyuna bölünüyor (SH = (PH-24-...)/sat), alt sınır yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+55. **noworrynerd, kozmetik** (Yok mu İndirim?, 320x568): Asıl düğmeler (Almıyorum, Teklif et, al) ekranın altında kalıyor, her teklifte aşağı kaydırmak gerekiyor.
+   - Kanıt: Ölçüm: .pazar içerik 612, görünen 568; son düğmenin altı 612. 360x640'ta sığıyor. s-320-pazar.png
+   - Sebep: oyunlar/noworrynerd/assets/css/noworrynerd.css .pazar / .pz-ic (dar ekran kuralları 71-81): sıkıştırma yalnız yatay ekran için var, kısa dik ekran için yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+56. **tennisnerd, bozuk** (Ana sayfa, 320x568, 360x740, 390x664, 740x360): Ana 'Oyna' düğmesi ilk ekranda görünmüyor, alt menünün altında kalıyor; üstte ise büyük bir boşluk var. Alt menü saha düğmelerinin de üstüne biniyor.
+   - Kanıt: 390x664'te 'Oyna' alt menünün altında, sayfa 905px. 390x844'te ancak görünüyor. tennisnerd-390-uye-tr-ana.png, tennisnerd-320-uye-tr-ana.png, tennisnerd-740-uye-tr-ana.png
+   - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:77 (max-width:900px) .ana-duz padding-top:34vh, :71 .kortm sabit satırlar 70+86+58+92+104px; 'Oyna' en alttaki satırda (:74).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+57. **tennisnerd, bozuk** (Maç sonu kartı, 320 (kazanınca, uzun ad)): Sonuç kartı yana taşıyor: başlık, rakip sütunu ve ana düğme sağdan kesiliyor, kart yana kayıyor.
+   - Kanıt: Ölçüm: kart içeriği 341px, görünen 290px; tablo 309px, düğme 305px. 16 harflik adla denendi; 360'ta da 341>330. t-320-tr-son2.png, t-320-tr-son.png
+   - Sebep: oyunlar/tennisnerd/assets/js/sonuc.js:6 tabloda oyuncu adı tek parça yazılıyor; tennisnerd.css:96 .ist th kırılmaya izin vermiyor, :116 .sonuc display:grid sütunu minmax(0,1fr) değil.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+58. **tennisnerd, bozuk** (Maç sonu kartı, bütün boylar (en belirgin 740x360)): Kart ekrana sığmıyor. 'Sıradaki' ve 'Tekrar' düğmeleri tablonun altında, kaydırmadan görünmüyor. Kazanınca kartta tura ya da ana sayfaya dönen düğme yok; menü de gizli olduğundan yalnız tarayıcının geri tuşu kalıyor.
+   - Kanıt: Ölçüm: içerik/görünen 868/426 (320x568), 868/556 (360x740), 643/268 (740x360). Görünen düğmeler: 'Sıradaki: Zıpır Zeynep|Tekrar'. t-740-tr-son2.png, t-360-tr-son2.png
+   - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:117 .sonuc max-height:76dvh ve düğmeler en sonda, yapışkan değil. Çıkış: assets/js/sayfa-mac.js turBitti, 'Tura dön' yalnız kaybedince ya da son rakipte. .oyunda .menu display:none (tennisnerd.css:44).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+59. **tennisnerd, bozuk** (Tur 320, 360, 390; Kupa 320, 360, 740x360): Yapışkan 'Maça çık' düğmesi rakibin adını, kort bilgisini ve maç boyu seçimini örtüyor. 'Kurayı çek' de kupa seçeneklerini ya da kort karelerini kapatıyor.
+   - Kanıt: Ölçüm: 320'de 'Ralli Rana' ile 'Maça çık' 88x12, 390x664'te 'Sert kort' ile 80x11 üst üste. tennisnerd-320-uye-tr-tur.png, tennisnerd-390-uye-tr-tur.png, tennisnerd-740-uye-tr-kupa.png
+   - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:82: düğme position:sticky; bottom:76px. Üstündeki 34vh sahne boşluğu yüzünden kart kısa ekranda hemen düğmenin altına giriyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+60. **tennisnerd, kullanılamaz** (Aynı cihazda iki kişilik maç, dik 320 ve 390): Telefon dikken iki oyuncu da ekranın dışında, yalnız sahanın ortası görünüyor; oynanamıyor. Maçta 'telefonu yan çevir' uyarısı çıkmıyor. İpucu da dokunmatikte klavye tuşu gösteriyor (F, L).
+   - Kanıt: td-390-iki.png, td-320-iki.png. Yatayda (td-740-iki.png) oyuncular görünüyor.
+   - Sebep: oyunlar/tennisnerd/assets/js/sahne.js:66: yandan kamera dar ekranda yalnız 39-46 derece görüş ve biraz uzaklık veriyor. Tuş ipucu: akis.js:39 dokunmatik() kontrolü yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+61. **tennisnerd, bozuk** (Maç, 320x568 ve 390x664 (ralli 4 ve üstü)): Sayı bitince çıkan büyük yazı (örneğin 'Dışarı') ile 'ralli' sayacı üst üste biniyor. 320x568'de yazının ortası okunmuyor.
+   - Kanıt: 320'de yazı y130..156, sayaç y122..158 (görüntüde de öyle). 390x664'te yazı y152'den başlıyor, sayacın altı 158; bu hesapla, yaklaşık 6px. t-320-tr-ralli.png serisindeki 320 maç sonu karesinde görüldü (sonraki çalıştırmada üstüne yazıldı).
+   - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:107 (max-width:700px) .ralli top:122px sabit, :106 .cagri top:23%. Ekran yaklaşık 690'dan kısaysa çakışıyorlar.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+62. **tennisnerd, kozmetik** (Alt menü ve ana sayfa sahası, 320 (TR)): 'Antrenman' yazısı alt menüde kutusundan taşıyor, son harfi çizgiye giriyor. Ana sayfada 'Antrenman' ve 'Arkadaşla' da kutu kenarına yapışık.
+   - Kanıt: Ölçüm: 320 TR'de yazı düğme sınırını aşıyor; 360'ta ve İngilizcede aşmıyor. tennisnerd-320-uye-tr-ana.png
+   - Sebep: oyunlar/tennisnerd/assets/css/menu.css:31 (max-width:345px) yazı 11px, altı sekme yaklaşık 54px. Sahada tennisnerd.css:77 .kortm b 15px, italik ve geniş yazı.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+63. **tennisnerd, kozmetik** (Uzaktan maç, bekleme ekranı, 320): Bağlantı kutusu 'htt' görünecek kadar daralıyor.
+   - Kanıt: Görüntü: kutu yaklaşık 48px. td-320-canli.png
+   - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:98 .baglanti tek satır esnek, .dug flex:none; dar ekranda alt satıra geçmiyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+64. **tennisnerd, kozmetik** (Mola penceresi, 320, 390, 740x360): Telefonda da klavye ve fare kısayolları (Shift + sol tuş, Ctrl, WASD) sıralanıyor. Pencereyi uzatıyor, ses ayarları aşağı itiliyor.
+   - Kanıt: t-390-en-mola.png, t-320-tr-mola.png, t-740-tr-mola.png
+   - Sebep: oyunlar/tennisnerd/assets/js/akis.js:70 tuslar(this.iki) her cihazda basılıyor. sayfa-iki.js:5'teki dokunmatik() ayrımı burada yok.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+65. **fightnerd, bozuk** (Dövüşte dükkân (Kırtasiye), 320x568): Dükkân başlığı ve konuşma balonu can çubuğunun, jeton sayısının ve sayfa adının üstüne biniyor; Mola düğmesinin üstü örtülüyor.
+   - Kanıt: Ölçüm: #hDur merkezinde elementFromPoint div.sc-b. '9/100' ile 'Kırtasiye' 26x13, 'Sayfa 1' ile '485' 45x28 üst üste. 360x640 ve üstünde yok. f-320-tr-dukkan.png
+   - Sebep: oyunlar/fightnerd/assets/css/fightnerd.css:80 .secim alttan max-height:100% ile büyüyor, z-index:10 ve çocukları pointer-events:auto. Beş ürün tek sütunda (:82) 568'e sığmıyor, üst göstergelere yer ayrılmıyor.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+66. **fightnerd, kozmetik** (Günün sayısı, takvim, 320): Takvim karelerinde tarih (15/12) sığmıyor, son rakam kenar çizgisine biniyor.
+   - Kanıt: fightnerd-320-uye-tr-gunluk.png, on dört karenin hepsinde.
+   - Sebep: oyunlar/fightnerd/assets/js/sayfa-gunluk.js tarihi gün/ay basıyor; fightnerd.css:55 civarındaki repeat(7) ızgarada kare 320'de yaklaşık 31px kalıyor. Yalnız gün yazmak yeter.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+67. **fightnerd, kozmetik** (Alt menü, 320): 'Sıralama' yazısı eğik kutusunun kenarına taşıyor. Yanındaki 'Skorlar' seçiliyken patlama şekli 'Sıralama'nın ilk harfini örtüyor.
+   - Kanıt: fightnerd-320-uye-tr-skorlar.png, fightnerd-320-uye-tr-ana.png
+   - Sebep: oyunlar/fightnerd/assets/css/menu.css (max-width:380px) yazı 11px, altı sekme; seçili sekmenin ::before/::after kutusu 4-7px dışarı taşıyor (max-width:860px kuralı).
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+68. **fightnerd ve tennisnerd, kozmetik** (Bütün sayfalar, 740x360 yatay): Üst ve alt menü birlikte ekranın yaklaşık üçte birinden fazlasını kaplıyor, içeriğe 200 piksel civarı kalıyor.
+   - Kanıt: fightnerd-740-uye-tr-gunluk.png, tennisnerd-740-uye-tr-dolap.png
+   - Sebep: fightnerd menu.css max-width:860px ve tennisnerd menu.css/tennisnerd.css:52 max-width:760px: alt menü yalnız genişliğe bakıyor, kısa ekran (max-height) kuralı yok.
+   - Durum: TennisNerd ve FightNerd menülerine yatay telefon kuralı eklendi, doğrulanmadı.
+69. **üç oyunun ayar pencereleri, kozmetik** (320 ve 740x360): Bazı dokunma hedefleri 40 pikselin altında: açma kapama anahtarları (28-34 yüksek), dil ve kalite düğmeleri (34-38), NoWorryNerd sıralamadaki 'Oyna' ve 'En iyilerim' bağlantıları (20).
+   - Kanıt: Ölçüm: FightNerd anahtar 56x30, dil 105x38; TennisNerd anahtar 52x30, yardım/hız 36; NoWorryNerd anahtar 60x34, dil 82x36, 'Oyna' 41x20; Arkadaşlar anahtarı 48x28.
+   - Sebep: .anahtar ve .sec-l button (fightnerd.css, tennisnerd.css, noworrynerd.css), ortak/css/ekosistem.css arkadaş anahtarı; noworrynerd/assets/js/sayfa-siralama.js düz bağlantılar.
+   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+
+### WordNerd
+
+1. **WordNerd, bozuk** (profile.html, 320/360/390/430 (takipçisi ya da takip ettiği olan herkes)): Profil sayfası yana kayıyor; kartların sağında boş şerit kalıyor. Kısa kullanıcı adında da oluyor.
+   - Kanıt: scrollWidth: 360'ta 416, 390'da 431, 430'da 451, 320'de 397 (13 karakterlik ad). Taşan öğe: DIV.follow-pop 206-416, visibility hidden.
+   - Sebep: web/assets/css/style.css:977 .follow-pop position:absolute; left:0; min-width:210px. Görünmezken de yer tutuyor, ikinci (Takip) kutusu ekranın dışına çıkıyor. Dokunmatikte display:none ya da sağa yaslama gerekir.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+2. **WordNerd, kullanılamaz** (profile.html#avatar (Avatarı düzenle), 320; uzun adda 360 ve 390 da): Önizleme şeridinde kullanıcı adı ve unvan harf harf alt alta iniyor, şerit devleşiyor. Şerit yapışkan olduğu için 320'de seçenekleri örtüyor. Rastgele düğmesi de şeridin kenarından taşıp kesiliyor.
+   - Kanıt: @ayse_yilmaz ile 320'de ekran görüntüsünde yaklaşık 390 px yüksek. 18 karakterlik adla şerit yüksekliği 320'de 555, 360'ta 224, 390'da 136 px (beklenen 104); 320'de ad kutusu 34 px geniş.
+   - Sebep: style.css:984 .ep-name overflow-wrap:anywhere ile 1418 flex:1 birlikte: 88 px avatar ve Rastgele düğmesinden sonra ada 34 px kalıyor. 1415 .editor-preview sticky ve yalnız min-height var. Dar ekranda Rastgele yalnız simge olmalı, ad tek satırda ... ile kesilmeli.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+3. **WordNerd, bozuk** (challenge.html?id=..., 320/360/390/430): Canlı tahtalarda rakibin adı ve puanı kartından taşıyor, iki tahta üst üste biniyor, küçük kareler kayıp kesiliyor, sayfa yana kayıyor. 320 ve 360'ta normal adla da oluyor.
+   - Kanıt: @mehmet_kaya ile scrollWidth 320'de 357, 360'ta 377. 20 karakterlik adla 360'ta 443, 390'da 458, 430'da 478.
+   - Sebep: style.css:741 .rival display:grid ama sütunu minmax(0,1fr) değil; ad (nowrap, 743) sütunu genişletiyor, 742'deki max-width:100% bu genişlemiş sütuna göre hesaplanıyor. 747 yalnız dış kutuyu %50'de tutuyor.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+4. **WordNerd, bozuk** (challenge.html, 320: çekilme onay penceresi): Sayfa yana taştığı için onay penceresi de ekrandan geniş açılıyor, Çekil düğmesi sağdan kesiliyor.
+   - Kanıt: dialog genişliği 357, ekran 320.
+   - Sebep: Yukarıdaki .rival taşması görünüm alanını genişletiyor, style.css'teki 560 px altı .dialog width:100% bunu izliyor. .rival düzelince kalkar.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+5. **WordNerd, kullanılamaz** (Üst menü, 421-464 genişlik: challenges.html ve challenge.html (iPhone Pro Max 430/440); leaderboard.html yalnız 421-429): Ayarlar (dişli) düğmesi ekranın dışında kalıyor ve sayfa yana kayıyor.
+   - Kanıt: 430'da .tools 270-464, dişli 426-464, scrollWidth 464. 440'ta da 464. Liderlikte 421'de 430.
+   - Sebep: style.css:1485 etkin sekmenin yazısını yalnız max-width:420px'te gizliyor. 421'den sonra 'Meydan oku' yazısı açılıyor ama yer yok. Sınır yaklaşık 480 olmalı.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+6. **WordNerd, bozuk** (settings.html, forgot.html ve giriş/kayıt penceresi, 320): Yazı alanları, düğmeler ve anahtarlar karttan ve ekrandan taşıyor; sayfa yana kayıyor. Kayıt penceresinde alanların sağ kenarı kesik.
+   - Kanıt: settings scrollWidth 358, forgot 340. Inputlar x=30, genişlik 310 (sağ kenar 340). Kayıt penceresinde x=18, genişlik 310 (328).
+   - Sebep: style.css:238 .form ve 242 .form label düz grid; input'un kendi varsayılan genişliği (310 px) sütunu büyütüyor. 1408 .settings-grid'i 1fr yapıyor, minmax(0,1fr) değil. Input'a min-width:0 ve width:100%, gridlere minmax(0,1fr) gerekir.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+7. **WordNerd, bozuk** (about.html, 320): İlk kart ekrandan taşıyor ve sayfa yana kayıyor.
+   - Kanıt: scrollWidth 357; section.ab-hero 12-357.
+   - Sebep: style.css:1252 .ab-hero-art içinde 92 px Nerdy ile 1469'daki sabit --t:37px beş kare 309 px tutuyor, kartta 260 px var. .ab-hero sütunu da minmax(0,1fr) değil.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+8. **WordNerd, bozuk** (profile.html (kendi ve başkasının), 20 karakterlik ad, 320-430): Uzun kullanıcı adı kartın dışına taşıyor. En geniş harflerle ekranın da dışına çıkıyor.
+   - Kanıt: @emirhan_ozdemir_2026 320'de 264 px'lik kutudan yaklaşık 340 px'e taşıyor. W/M'li adla scrollWidth 601.
+   - Sebep: style.css:967 .profile-info h2 1.8rem ve overflow-wrap yok. Ada kayıtta 20 karaktere kadar izin var (settings.html:74).
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+9. **WordNerd, bozuk** (follows.html, geniş harfli 20 karakterlik ad, 320-430): Başlıktaki kullanıcı adı karttan ve ekrandan taşıyor, sayfa yana kayıyor.
+   - Kanıt: Bağlantı 462 px geniş; scrollWidth 492 (ekran 360).
+   - Sebep: style.css:543-544 .card-head altındaki h2'de min-width:0 / overflow-wrap:anywhere yok.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+10. **WordNerd, bozuk** (search.html, follows.html ve notifications.html, 20 karakterlik ad, 320 ve 360): Uzun adlı satırda 'Takipten çık' düğmesi iki satıra bölünüp karttan çıkıyor. Bildirimlerde tarih ve saat kartın dışına taşıyor.
+   - Kanıt: search scrollWidth 320'de 375, 360'ta 376. notifications 320'de 362.
+   - Sebep: style.css:583 .player ve 587 .user-list li: ad bölümünde min-width:0 ve kırpma/kırılma yok, uzun ad sağdaki öğeyi itiyor.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+11. **WordNerd, kullanılamaz** (Oyun sayfası dışındaki sayfalar, yönetici hesabı, bütün telefon genişlikleri): Yönetim düğmesinin üstündeki 200x275'lik görünmez alan dokunuşları yutuyor. Altındaki düğmelere (kelime silme, Kalsın, Listeden çıkar, Sunucuda yedek al, ayar anahtarları) basılamıyor. Yalnız yöneticide.
+   - Kanıt: 390x760'ta elementFromPoint x=278, y=483-683 arası hep NAV.admin-fab; menü visibility:hidden, nav pointer-events:auto.
+   - Sebep: style.css:1235 .admin-fab gizli menünün boyunu kaplıyor (1238 yalnız visibility:hidden). .admin-fab pointer-events:none, düğme ve açık menü auto olmalı. İşaretlemesi page.js:47.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+12. **WordNerd, bozuk** (Oyun dışı sayfalar, 320-390, özellikle ekran klavyesi açıkken (390x400)): Sol alttaki sohbet düğmesi içeriğin üstünde duruyor: defterde 'Not' alanının başını, kelime çalışmada 'Bilmiyorum'un solunu, liderlikte sekme/filtreyi, davette 'Kabul et'in köşesini örtüyor.
+   - Kanıt: 390x400'de Not alanının sol ucunda (x=50) elementFromPoint cw-launch veriyor.
+   - Sebep: style.css:1182 .chat-widget position:fixed; left/bottom. Yazı alanı odaktayken ya da alçak ekranda gizlenmiyor.
+   - Durum: kısmen düzeltildi: yazı yazarken ve kelime çalışırken gizleniyor; liderlik ve davette köşede kalıyor.
+13. **WordNerd, bozuk** (index.html ve timed.html, 740x360 yatay): Tahta ile klavye aynı anda ekrana sığmıyor; klavye tamamen ekranın altında, her harf için kaydırmak gerekiyor.
+   - Kanıt: index: tahta 159-395, klavye 410-554, sayfa 678 px. timed: tahta 188-406, klavye 430-574. Ekran 360.
+   - Sebep: style.css:1508 .game-area min-height:250px ve üst üste dizilim; alçak yatay ekran için yan yana düzen yok.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+14. **WordNerd, kozmetik** (index.html?challenge=... üç kişilik, 320x568): İkinci rakibin kartının altı ('Oynuyor · 4/6') klavyenin altında kalıp kesiliyor.
+   - Kanıt: Son rakip kartı 280-409, klavye 401'de başlıyor.
+   - Sebep: style.css:769-779 .rivals.slim iki kartı alt alta diziyor, toplam boy oyun alanından uzun.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+15. **WordNerd, bozuk** (Bütün sayfalar, 560 ve altı): Yazılan alanların yazısı 16 pikselden küçük; iPhone'da alana dokununca sayfa yakınlaşır. Giriş, kayıt, şifre, arama, defter, meydan okuma daveti etkileniyor. (Ölçülen yazı boyu; yakınlaştırma gerçek iPhone'da denenmedi.)
+   - Kanıt: Input ve select 15.5px; defterdeki sıralama listesi 14.4px.
+   - Sebep: style.css:1437 html font-size:15.5px, input'lar font:inherit alıyor. Dar ekranda input/select/textarea için font-size:16px yeter.
+   - Durum: düzeltildi, taklit telefonda ölçüldü.
+16. **WordNerd, kozmetik** (Bütün sayfalar, 320-430): Dokunma hedefleri 40 pikselden küçük: üst menü düğmeleri 34 px geniş, dil/mod düğmeleri TR 30x34 ve EN 31x34, liderlik sekme ve filtreleri 37-38 px, Takip et / Kabul et 36 px, profildeki Takipçi/Takip bağlantısı 19 px, yönetimdeki kelime silme düğmesi 26 px yüksek.
+   - Kanıt: 320 ve 360'ta getBoundingClientRect ölçümleri, örn. a#bell 34x40, button TR 30x34, 'a 120 Takipçi' 86x19, .chip 86x26.
+   - Sebep: style.css: .icon-btn 1444 ve 1494; .seg 408, 1447, 1495; .btn.small min-height 36px; .filters 38px; .follow-stat > a 974; .chip 580.
+   - Durum: kısmen düzeltildi: sekme, filtre, küçük düğme, takipçi bağlantısı ve kelime silme en az 40 piksel. Üst menü simgeleri 360 ve altında 34, TR/EN düğmeleri yaklaşık 30 piksel genişlikte kaldı.
+
+### Bakılamayanlar
+
+- WordNerd: Gerçek iPhone/Android ve Safari denenmedi; yalnız Chromium telefon taklidi, ekran klavyesi yükseklik küçültülerek taklit edildi. Sohbet yazma alanı ve oyun klavyesi (yeni 'Telefon klavyesi' düğmesi dahil) başka ajanlarda olduğu için atlandı. Kullanıcının söylediği TR/EN yazısı bozukluğunu WordNerd'de göremedim: oyun sayfasındaki TR/EN seçicisi ve ayarlardaki dil düğmesi 320-430'da düzgün çıktı. 404.html yerelde kendi dosyalarını yükleyemediği için (canlıdaki adresi kullanıyor) değerlendirilmedi. Temaların çoğuna bakılmadı; ekranların çoğu o günkü X-mas temasıyla, birkaçı klasik temayla görüldü. Tarama sürerken style.css başka ajanlarca değiştiriliyordu, satır numaraları birkaç satır kayabilir. HouseNerd menüsünden eklenen eve dönüş düğmesi yalnız canlı adreste yüklendiği için üst menüde onunla birlikte ölçülemedi; menü canlıda daha da daralabilir.
+- Portal: Gerçek iPhone/Safari ve gerçek ekran klavyesi denenmedi; klavye ekran yüksekliği küçültülerek taklit edildi. iOS yakınlaştırması yalnız yazı boyutundan değerlendirildi. 430 genişlikte giriş, hesap ve yönetim pencereleri, 360'ta giriş ve ayar formları ayrıca açılmadı. Hesapta 'Kurtarma kodu' formu ile 'Diğer cihazlardan çık', gelen oyun daveti kartı, yarış çubuğu ve cihazın paylaşma menüsü açılmadı. Gece ve akşam görünümü ayrıca gezilmedi. Bu pencerelerin dokuz oyunun içindeki hâline bakılmadı, yalnız portaldaki hâli denendi.
+- ChessNerd, BlockNerd, CandyNerd: Gerçek telefon ve Safari yok; iOS yakınlaştırması yalnız yazı boyutundan çıkarıldı, klavye de ekran küçültülerek taklit edildi. Bağlı bir rakiple canlı maç ve yarış, arkadaş davet kodu penceresi, CandyNerd ve BlockNerd'in kazanma/kaybetme pencereleri, tema seçici, sayfa içindeki (pencere dışı) yazı alanlarının klavyeli hâli denenmedi. Avatar düzenleyicide sahte sunucu parça vermediği için parça seçimi boş kaldı. Üye hâlinin ayrıntılı ekran görüntüsü yalnız ChessNerd'de alındı. 3B çizim yavaşlığı için BlockNerd kare hızı düşürülerek gezildi. ChessNerd profilinde görülen "reading 'bullet'" hatası büyük olasılıkla benim sahte rating yanıtımın biçiminden; doğrulanmadı, bulgu yazılmadı. Not: HTTP istekleri sahte sunucuya yönlendirildi, ama arkadaş hattının WebSocket bağlantısını (oyunlar/ortak/js/hat.js:16) baştan kesmemiştim. Son denetim betiğinde bu yüzden *.supabase.co'ya 4 bağlantı denemesi oldu, ağ vekili 403 ile reddetti. Önceki betikler de aynı eksikle çalıştı; onlar için kayıt görmedim.
+- 8BallNerd, RunNerd, FastNerd: - İki tarayıcı arasında gerçek canlı 8BallNerd maçı, arkadaş yarışı çubuğu ve tepki düğmeleri. - 8BallNerd'de bitmiş maçın sonuç ekranı, dolu maç geçmişi ve atış yapmanın kendisi. Sahte maç kayıtlarım profilde listelenmedi, bu yüzden profildeki dolu maç listesi de görülmedi. - RunNerd'de gecikme cezası, FastNerd'de çarpışma sonrası devam teklifi. - Hesabı yönet ekranı ve şifre sıfırlama penceresi. - Dil düğmesine basarak geçiş; İngilizce, tarayıcı dili değiştirilerek denendi. - Gerçek iPhone/Safari, çentik boşlukları ve gerçek ekran klavyesi. Klavye yalnız pencere boyu kısaltılarak taklit edildi. - 8BallNerd'in yılbaşı teması dışındaki görünümleri; ölçümler tarih gereği o temayla yapıldı.
+- FightNerd, TennisNerd, NoWorryNerd: - Gerçek iPhone ve Android klavyesi denenmedi; klavye yalnız ekran boyu küçültülerek taklit edildi. Çentik boşlukları (safe-area) da denenmedi. - 430 genişlikte yalnız FightNerd sayfaları ve üst menüsü NoWorryNerd'de ölçüldü; TennisNerd 430'da açılmadı. - TennisNerd ve NoWorryNerd ayar pencereleri yalnız 320'de, 740x360'ta açılmadı. - Uzaktan TennisNerd maçı ve arkadaş yarışları iki kişiyle oynanmadı, yalnız bekleme ekranı görüldü. - FightNerd ve TennisNerd'de ilerlemiş kayıtla (çok mürekkep, açılmış albüm, dolu dolap) gezilmedi. - Akıcılık ölçülmedi (ekran kartı yok). - Not: TennisNerd uzaktan maç ekranında tarayıcı sahte katmanın dışından canlı Supabase'e WebSocket açmayı denedi (iki çalıştırma, toplam altı deneme). Ağ kuralı hepsini 403 ile kesti, sunucuya ulaşmadı; sonra betikte WebSocket de kapatıldı.

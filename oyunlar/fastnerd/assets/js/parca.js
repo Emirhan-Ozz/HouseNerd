@@ -1,6 +1,6 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=17';
-import { D } from './kayit.js?v=17';
+import { T } from './dil.js?v=18';
+import { D } from './kayit.js?v=18';
 
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -11,6 +11,8 @@ export const simge = (ad, b = 20) => `<svg class="ico" width="${b}" height="${b}
 export const nerdy = (hal = 'idle', sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}" aria-hidden="true"></span>`;
 export const canlandir = k => $$('.nerdy', k).forEach(el => { if (!WN.nerdyKnown(el)) WN.nerdy(el, el.dataset.anim); });
 export const sayi = n => Math.round(n).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
+/** Dar menüde büyük sayı kısalır: 123.456 -> 123 B, 1.234.567 -> 1,2 Mn */
+export const kisaSayi = n => { const en = document.documentElement.lang === 'en', m = n >= 1e6; return n < 1e5 ? sayi(n) : (m ? Math.floor(n / 1e5) / 10 : Math.floor(n / 1e3)).toLocaleString(en ? 'en-GB' : 'tr-TR') + (en ? (m ? 'M' : 'K') : m ? ' Mn' : ' B'); };
 export const yildizlar = (y, n = 3) => `<span class="yildizlar" role="img" aria-label="${T(`${n} yıldızdan ${y}`, `${y} of ${n} stars`)}">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < y ? 'dolu' : ''}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.900-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>`).join('')}</span>`;
 
 let bEl = null, bS = 0;

@@ -1,5 +1,5 @@
 // Görevler: her an üç görev açıktır, bitenin yerine sıradaki gelir. Üç görev bir Nerd seviyesi, her seviye puan çarpanına +0,1 ekler.
-import { D, sakla } from './kayit.js?v=17'; import { T } from './dil.js?v=17';
+import { D, sakla } from './kayit.js?v=18'; import { T } from './dil.js?v=18';
 const s = n => n.toLocaleString(typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR');
 /** tek: tek sürüşte sayılır, değilse sürüşler toplanır · h: seviye seviye hedef · o: motordan okunan sayı */
 export const GOREV = [
