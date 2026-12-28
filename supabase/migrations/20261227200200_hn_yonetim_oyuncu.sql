@@ -113,6 +113,7 @@ begin
       where p_oyun = 'chessnerd' and uye in (m.beyaz, m.siyah) and m.durum = 'bitti'
     )
     select jsonb_build_object('ok', true,
+      'sahip', uye,
       'oynama', (select count(*) from sonuc) + (select count(*) from mac),
       'en_iyi', coalesce((select jsonb_agg(e order by mod) from en_iyi e), '[]'),
       'sonuclar', coalesce((select jsonb_agg(s order by bitis desc, id desc)

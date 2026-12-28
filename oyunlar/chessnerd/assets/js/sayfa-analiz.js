@@ -13,7 +13,7 @@ import { sonucYazi } from './ekran.js?v=30';
 import { oyunBaslat } from './baslat.js?v=30';
 import { UNLU } from './unlu.js?v=30';
 import { hamleSesi, cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=30';
+import { basar } from './basarim.js?v=31';
 import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=30';
 
 import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=30';

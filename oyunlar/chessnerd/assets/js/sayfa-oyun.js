@@ -11,7 +11,7 @@ import { oyunBaslat } from './baslat.js?v=30';
 import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=30';
 import { miniTahta } from './tahta.js?v=30';
 import { cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=30';
+import { basar } from './basarim.js?v=31';
 import { pgnKopyala } from './baglanti.js?v=30';
 
 const h01 = r => (r === 'w' ? 0 : 1);

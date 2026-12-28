@@ -4,6 +4,7 @@
 // sözlük admin_dictionary, admin_dictionary_review; skorlar admin_scores, admin_score_delete; yedekler admin_backups, admin_backup_now, admin_backup_get.
 // Bağlantısı: web/#yonetim, web/#yonetim/skorlar. WordNerd'deki eski admin.html buraya yollar.
 import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=30';
+import { DUZENLENEN_OYUNLAR, islemler, degerOku, kaydiDegistir, kayitFarki } from './yonetim-kayit.js?v=30';
 
 const en = document.documentElement.lang === 'en';
 const T = (tr, e) => (en ? e : tr);
@@ -52,12 +53,12 @@ const HATA = {
 };
 const GENEL = T('Sunucuya ulaşılamadı. Bağlantını kontrol edip yeniden dene.', 'Could not reach the server. Check your connection and try again.');
 /** { veri } ya da { hata: okunur yazı } */
-async function cagir(ad, args) {
+async function cagir(ad, args, ham = false) {
   try {
     H ||= await import('../../../oyunlar/ortak/js/hesap.js?v=30');
     const r = await H.rpc(ad, args);
     if (r.hata) return { hata: HATA[r.hata] || GENEL };
-    if (!r.veri?.ok) return { hata: HATA[r.veri?.error] || GENEL };
+    if (!ham && !r.veri?.ok) return { hata: HATA[r.veri?.error] || GENEL };
     return { veri: r.veri };
   } catch { return { hata: GENEL }; }
 }
@@ -153,7 +154,7 @@ function oyunKaydi(oyun, v) {
       return { esya: goster(basarim, v.basarim), ilerleme: sayim(bolum, v.bolum) + stars(v.bolum)
         + istatistik(T('Açık bölüm', 'Unlocked level'), v.acik) + oyunSayisi(v.ist?.oyun), rekorlar: rekor('telas', v.telas?.en) };
     case 'noworrynerd':
-      return { esya: goster(cikartma, v.cikartma), ilerleme: sayim(T('Rekoru olan oyunlar', 'Games with records'), v.rekor)
+      return { esya: istatistik(cikartma, adliListe(Object.keys(v.cikartma || {}).filter(id => v.cikartma[id]))), ilerleme: sayim(T('Rekoru olan oyunlar', 'Games with records'), v.rekor)
         + istatistik(T('Madalyalar', 'Medals'), toplam(v.rekor, 'm')) + gun() + oyunSayisi(v.ist?.oyun),
         rekorlar: Object.entries(v.rekor || {}).flatMap(([mod, r]) => rekor(mod, r?.p)) };
     case 'ballnerd':
@@ -227,6 +228,7 @@ function ac(ilk) {
   const d = p.d, govde = d.querySelector('.yn-govde'), ekran = d.querySelector('.yn-ekran');
   const durum = { sekme: 'ozet', uyeler: null, yedekler: null, sozluk: null, skorlar: null, ara: '', sira: 'yeni', kelime: '', dil: 'tr' };
   let oyuncu = null;
+  let duzenleme;
   let istek = 0, bekleyen = 0;
   acik = p; p.soz.then(() => { acik = null; istek++; clearTimeout(bekleyen); if (location.hash.startsWith('#yonetim')) history.replaceState(history.state, '', location.pathname + location.search); });
 
@@ -282,6 +284,7 @@ function ac(ilk) {
 
   async function oyuncuSekme(oyun, odak = false) {
     const n = ++istek, uye = oyuncu, ic = govde.querySelector('#yn-oyuncu-icerik');
+    duzenleme = null;
     ic.setAttribute('aria-labelledby', 'yn-o-' + oyun);
     govde.querySelectorAll('[data-oyun]').forEach(b => {
       const secili = b.dataset.oyun === oyun;
@@ -305,6 +308,137 @@ function ac(ilk) {
       ${istatistik(T('Takipçi', 'Followers'), v.takipci)}
       ${istatistik(T('Takip edilen', 'Following'), v.takip)}
     </dl>${v.takip_ediliyor ? `<p>${T('Bu üyeyi takip ediyorsun.', 'You follow this member.')}</p>` : ''}` : oyuncuOyunCiz(oyun, v);
+    if (!v.sahip || !DUZENLENEN_OYUNLAR.includes(oyun)) return;
+    try {
+      const ops = await islemler(oyun, T);
+      if (n !== istek) return;
+      duzenleme = { oyun, uye, sahip: v.sahip, satir: v.kayit ?? null, ops, guncel: () => n === istek && d.open };
+      ic.insertAdjacentHTML('afterbegin', `<section class="yn-oyuncu-kart yn-duzenleme"><h4>${T('İlerlemeyi düzenle', 'Edit progress')}</h4>
+        <div class="yn-kayit-dugmeleri">${ops.map(op => `<button type="button" class="yn-dug" data-kayit-islem="${op.id}">${esc(op.ad)}</button>`).join('')}
+        <button type="button" class="yn-dug" data-kayit-gunluk>${T('İşlem günlüğü', 'Change log')}</button></div></section>`);
+    } catch {
+      if (n === istek) ic.insertAdjacentHTML('afterbegin', `<p role="alert">${T('Düzenleme seçenekleri yüklenemedi.', 'Editing options could not be loaded.')}</p>
+        <button type="button" class="yn-dug" data-oyuncu-yenile="${oyun}">${T('Yeniden dene', 'Try again')}</button>`);
+    }
+  }
+
+  const cakisma = T('Kayıt değişti veya bu işlem artık geri alınamıyor. Güncel kayıt yüklendi.', 'The save changed or this entry can no longer be undone. The current save has been loaded.');
+  const vazgec = T('Vazgeç', 'Cancel');
+  const kayitBaslik = k => `${k.uye.username} · ${OYUNLAR.find(([id]) => id === k.oyun)[1]}`;
+  const farkMetni = fark => fark.map(({ yol, once, yeni }) => `${yol} ${farkDegeri(once)} → ${farkDegeri(yeni)}`);
+  const farkDegeri = v => v == null ? BOS : typeof v === 'boolean' ? (v ? T('Açık', 'Unlocked') : T('Kapalı', 'Locked')) : String(v);
+
+  function kayitDuzenle(k, op) {
+    const v = k.satir?.veri ?? {};
+    const secim = op.tur === 'secim', kilit = op.tur === 'kilit', miktar = op.tur === 'miktar';
+    const sec = (ad, etiket, l) => `<label class="ek-alan">${esc(etiket)}<select name="${ad}">${l.map(x => `<option value="${esc(x.id)}">${esc(x.ad)}</option>`).join('')}</select></label>`;
+    const p = pencere(`<form class="ek-kutu yn-kayit-form"><h2>${esc(op.ad)}</h2><p>${esc(kayitBaslik(k))}</p>
+      ${secim ? sec('grup', T('Parça türü', 'Item type'), op.gruplar.map(g => ({ id: g.alan, ad: g.ad }))) : ''}
+      <div data-kayit-sec></div><p data-kayit-once></p>${op.yardim ? `<p>${esc(op.yardim)}</p>` : ''}
+      ${secim || kilit ? '' : `<label class="ek-alan">${miktar ? T('Miktar', 'Amount') : T('Yeni değer', 'New value')}<input name="deger" type="number" inputmode="numeric" required step="1" min="${op.alt ?? (miktar ? 1 : 0)}" max="${op.ust ?? Number.MAX_SAFE_INTEGER}"></label>`}
+      <p data-kayit-hata role="alert" hidden></p><div class="ek-satir" data-kayit-eylemler>
+      <button type="button" class="ek-dug" data-kapat="">${vazgec}</button>
+      ${miktar ? `<button type="submit" class="ek-dug" value="al">${T('Al', 'Take')}</button><button type="submit" class="ek-dug ana" value="ver">${T('Ver', 'Give')}</button>`
+        : kilit ? `<button type="submit" class="ek-dug" value="kapat">${T('Kilitle', 'Lock')}</button><button type="submit" class="ek-dug ana" value="ac">${T('Aç', 'Unlock')}</button>`
+        : `<button type="submit" class="ek-dug ana">${T('Uygula', 'Apply')}</button>`}</div></form>`, { ad: op.ad });
+    const f = p.d.querySelector('form'), kutu = f.querySelector('[data-kayit-sec]'), hataYeri = f.querySelector('[data-kayit-hata]');
+    const grup = () => op.gruplar.find(g => g.alan === f.elements.grup.value);
+    const secenekler = () => secim ? grup().secenekler : op.secenekler;
+    const secili = () => secenekler().find(x => x.id === f.elements.esya?.value) ?? secenekler()[0];
+    const yaz = (x, l) => kilit ? (x ? T('Açık', 'Unlocked') : T('Kilitli', 'Locked')) : secim ? (l.find(i => i.id === x)?.ad ?? x) : sayi(x);
+    const hataYaz = m => { hataYeri.textContent = m; hataYeri.hidden = !m; };
+    function goster(yeniden) {
+      const l = secenekler();
+      if (yeniden) {
+        kutu.innerHTML = l.length > 1 ? sec('esya', T('Seçim', 'Item'), l) : '';
+        if (secim && f.elements.esya) f.elements.esya.value = degerOku(v, op, l[0]);
+      }
+      const x = secili(), mevcut = degerOku(v, op, x);
+      f.querySelector('[data-kayit-once]').textContent = T(`Mevcut değer ${yaz(mevcut, l)}`, `Current value ${yaz(mevcut, l)}`);
+      if (kilit) {
+        f.querySelector('[value="ac"]').disabled = mevcut;
+        f.querySelector('[value="kapat"]').disabled = !mevcut;
+      }
+      hataYaz('');
+    }
+    goster(true);
+    let kirli = false, mesgul = false;
+    f.addEventListener('input', e => { kirli = true; if (e.target.name !== 'deger') goster(e.target.name === 'grup'); else hataYaz(''); });
+    async function kapat(e) {
+      if (!kirli && !mesgul) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (mesgul) return;
+      mesgul = true;
+      if (await sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), '', T('Çık', 'Leave'), { hayir: T('Düzenlemeye dön', 'Keep editing') })) p.kapat();
+      mesgul = false;
+    }
+    p.d.addEventListener('cancel', kapat);
+    p.d.addEventListener('click', e => {
+      const r = p.d.getBoundingClientRect();
+      if (e.target.closest('[data-kapat]') || (e.target === p.d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))) kapat(e);
+    }, true);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (mesgul) return;
+      const x = secili(), r = kaydiDegistir(v, op, x, f.elements.deger?.value, e.submitter?.value);
+      if (!r || r.ayni) return hataYaz(r ? T('Değer aynı.', 'The value is unchanged.') : T('Geçerli bir tam sayı gir. Bakiye veya güç adedi eksiye düşemez.', 'Enter a valid whole number. Balances and power counts cannot go below zero.'));
+      const baslik = `${kayitBaslik(k)} · ${x.ad}`;
+      const ozet = `${yaz(r.once, secenekler())} → ${yaz(r.deger, secenekler())}. ${farkMetni(kayitFarki(v, r.veri)).join('. ')}.`;
+      mesgul = true;
+      try {
+        if (!await sor(baslik, ozet, T('Onayla', 'Confirm')) || !k.guncel()) return;
+        const a = await cagir('hn_yonetim_oyuncu_yaz', {
+          p_sahip: k.sahip, p_oyun: k.oyun, p_tur: 'kayit', p_satir: null, p_once: k.satir, p_yama: { veri: r.veri },
+        }, true);
+        if (a.hata) return hataYaz(a.hata);
+        p.kapat();
+        if (k.guncel()) oyuncuSekme(k.oyun, true);
+        bildir(esc(a.veri.cakisma ? cakisma : T('Değişiklik kaydedildi.', 'Change saved.')));
+      } finally { mesgul = false; }
+    });
+  }
+
+  function kayitGunlugu(k) {
+    const ad = T('İşlem günlüğü', 'Change log');
+    const p = pencere(`<section class="ek-kutu yn-gunluk"><h2>${ad}</h2><p>${esc(kayitBaslik(k))}</p><div class="yn-gunluk-liste"><p role="status">${T('Yükleniyor', 'Loading')}</p></div></section>`, { ad });
+    const liste = p.d.querySelector('.yn-gunluk-liste');
+    let satirlar = [], bekliyor = false;
+    async function yukle(son = null) {
+      bekliyor = true;
+      liste.setAttribute('aria-busy', 'true');
+      const r = await cagir('hn_yonetim_gunluk_oku', { p_sahip: k.sahip, p_oyun: k.oyun, p_son: son }, true);
+      bekliyor = false;
+      liste.setAttribute('aria-busy', 'false');
+      if (r.hata) {
+        if (!son) liste.innerHTML = `<p role="alert">${esc(r.hata)}</p>`;
+        else bildir(esc(r.hata));
+        return;
+      }
+      satirlar = son ? [...satirlar, ...r.veri] : r.veri;
+      const kayitlar = satirlar.filter(x => x.tur === 'kayit');
+      liste.innerHTML = (kayitlar.length ? `<ul>${kayitlar.map(x => `<li><strong>#${esc(x.id)} · ${esc(saat(x.zaman))}${x.geri_alinan ? ` · ${T('Geri alınan', 'Undid')} #${esc(x.geri_alinan)}` : ''}</strong>
+        <p>${farkMetni(kayitFarki(x.onceki?.veri, x.yeni?.veri)).map(esc).join('<br>')}</p>
+        <button type="button" class="ek-dug" data-kayit-geri="${esc(x.id)}">${T('Geri al', 'Undo')}</button></li>`).join('')}</ul>` : `<p>${T('Henüz ilerleme işlemi yok.', 'No progress changes yet.')}</p>`)
+        + (r.veri.length === 30 ? `<button type="button" class="ek-dug" data-kayit-devam>${T('Daha eski işlemler', 'Older changes')}</button>` : '');
+    }
+    liste.addEventListener('click', async e => {
+      const b = e.target.closest('button');
+      if (!b || bekliyor) return;
+      if ('kayitDevam' in b.dataset) return yukle(satirlar.at(-1).id);
+      const x = satirlar.find(s => String(s.id) === b.dataset.kayitGeri);
+      if (!x) return;
+      bekliyor = true;
+      const geri = T('Geri al', 'Undo');
+      const fark = farkMetni(kayitFarki(x.yeni?.veri, x.onceki?.veri)).join('. ');
+      const ozet = `${kayitBaslik(k)}. ${T('Önceki değerler geri yüklenecek.', 'The previous values will be restored.')} ${fark}`;
+      if (!await sor(`${geri} #${x.id}`, ozet, geri) || !p.d.open) { bekliyor = false; return; }
+      const r = await cagir('hn_yonetim_geri_al', { p_gunluk: x.id }, true);
+      if (r.hata) { bekliyor = false; return bildir(esc(r.hata)); }
+      if (govde.querySelector(`[data-oyun="${k.oyun}"][aria-selected="true"]`) && oyuncu === k.uye) oyuncuSekme(k.oyun);
+      if (p.d.open) await yukle();
+      bildir(esc(r.veri.cakisma ? cakisma : T('İşlem geri alındı.', 'Change undone.')));
+    });
+    yukle();
   }
 
   function ozetCiz() {
@@ -464,6 +598,8 @@ function ac(ilk) {
     }
     if (b.dataset.oyun) return oyuncuSekme(b.dataset.oyun);
     if (b.dataset.oyuncuYenile) return oyuncuSekme(b.dataset.oyuncuYenile, true);
+    if (duzenleme?.guncel() && b.dataset.kayitIslem) return kayitDuzenle(duzenleme, duzenleme.ops.find(op => op.id === b.dataset.kayitIslem));
+    if (duzenleme?.guncel() && 'kayitGunluk' in b.dataset) return kayitGunlugu(duzenleme);
     if (b.dataset.dil) { durum.dil = b.dataset.dil; return kelimeYukle(); }
     if (b.dataset.sira) { durum.sira = b.dataset.sira; return uyeCiz(); }
     if ('yenile' in b.dataset) return ciz(true);

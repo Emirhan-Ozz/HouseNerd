@@ -2167,11 +2167,14 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
   assert.deepEqual(genel, { ok: true, son_giris: '2026-12-25T12:00:00+00:00', takipci: 1, takip: 1, takip_ediliyor: true });
   assert.deepEqual(await sayfa(null, 'yok'), { ok: false, error: 'err_not_found' });
   const kosuSayfa = await sayfa('runnerd');
+  assert.equal(kosuSayfa.sahip, ali);
   assert.equal(kosuSayfa.kayit.veri.simit, 10);
   assert.equal(kosuSayfa.oynama, 3);
   assert.deepEqual(kosuSayfa.sonuclar.map(x => x.puan), [300, 200, 100]);
   assert.deepEqual(kosuSayfa.en_iyi.map(x => x.puan), [200], 'bekleyen skor onaylı rekor sayılmaz');
   const tenisSayfa = await sayfa('tennisnerd');
+  assert.equal(tenisSayfa.sahip, ali);
+  assert.equal(tenisSayfa.kayit, null);
   assert.equal(tenisSayfa.oynama, 1, 'sonucu da olan canlı maç bir defa sayılır');
   assert.deepEqual(tenisSayfa.maclar.map(x => [x.id, x.rakip, x.durum]), [[mac, 'veli', 'maglubiyet']]);
   assert.deepEqual((await sayfa('chessnerd')).maclar.map(x => [x.id, x.rakip, x.durum]), [[satranc, 'veli', 'maglubiyet']]);
@@ -2184,6 +2187,8 @@ test('Oyuncu yönetimi · yetki, kayıt sürümü, maçlar ve geri alma', async 
     assert.equal((await oku(oyun, 'kayit')).yonetim_surum, 2);
   }
   const eskiBlock = await oku('blocknerd', 'kayit');
+  await assert.rejects(yaz('blocknerd', 'kayit', null, eskiBlock, { veri: { guc: { cekic: -1 } } }), { code: '22023' });
+  await assert.rejects(yaz('candynerd', 'kayit', null, await oku('candynerd', 'kayit'), { veri: { alet: { masa: -1 } } }), { code: '22023' });
   const sinirdakiVeri = { x: 'a'.repeat(524288 - 9) };
   const buyuk = await yaz('blocknerd', 'kayit', null, eskiBlock, { veri: sinirdakiVeri });
   assert.equal(buyuk.satir.veri.x.length, sinirdakiVeri.x.length);

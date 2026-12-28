@@ -6,7 +6,7 @@ import { Cozucu, KONU, konuAdi } from './cozucu.js?v=30';
 import { BULMACALAR } from './bulmacalar.js?v=30';
 import { gunluk } from './gunluk.js?v=30';
 import { cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=30';
+import { basar } from './basarim.js?v=31';
 import { analizYolu } from './baglanti.js?v=30';
 import { miniTahta } from './tahta.js?v=30';
 

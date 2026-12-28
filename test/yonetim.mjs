@@ -33,7 +33,7 @@ async function kur(t, rol, { dil = 'tr', width = 390, height = 844, mobile = tru
     hn_yonetim_oyuncu_sayfa: yetkili(({ p_ad, p_oyun }) => {
       if (p_oyun === null) return { ok: true, son_giris: p_ad === 'ali' ? '2026-12-25T12:00:00Z' : null,
         takipci: 7, takip: 3, takip_ediliyor: p_ad === 'ali' };
-      const bos = { ok: true, oynama: 0, en_iyi: [], sonuclar: [], maclar: [] };
+      const bos = { ok: true, sahip: '00000000-0000-4000-8000-000000000001', oynama: 0, en_iyi: [], sonuclar: [], maclar: [] };
       if (p_oyun === 'runnerd') return { ...bos, oynama: 42, en_iyi: [{ mod: 'kosu', puan: 2380, olcu: 'puan' }],
         sonuclar: [{ mod: 'gunluk', puan: 120, durum: 'onayli', bitis: '2026-12-27T10:00:00Z' }],
         kayit: { veri: { simit: 18, rekor: 2380, uzak: 65, kiyafet: { '<b>kosucu': 1 }, gun: {} } } };
@@ -162,6 +162,7 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
       for (const oyun of oyunlar) {
         await s.bas(`[data-oyun="${oyun}"]`);
         await icerir(tr ? 'Oynama sayısı' : 'Games played');
+        if (oyun !== 'wordnerd') await s.olana(`!!document.querySelector('[data-kayit-gunluk]')`);
         assert.equal(await s.al(`document.querySelector('.yn-govde').scrollWidth <= document.querySelector('.yn-govde').clientWidth`), true, oyun);
         if (oyun === 'runnerd') {
           await icerir(tr ? 'Simit18' : 'Simits18');
@@ -188,6 +189,108 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
       assert.ok(o.s.istekler.some(x => x.govde.p_ad === 'ali' && x.govde.p_oyun === 'wordnerd'));
     });
   }
+
+  test('oyuncu düzenlemesi eksiye düşmez, onayla kaydedilir ve günlükten geri alınır', async t => {
+    const { o, s } = await kur(t, 'admin', { width: 320 });
+    const rpc = o.s.rpc.hn_yonetim_oyuncu_sayfa;
+    const sahip = '00000000-0000-4000-8000-000000000001';
+    let kayit = { sahip, oyun: 'runnerd', surum: 1, veri: { simit: 18, rekor: 2380 } };
+    const gunluk = [];
+    function yaz(veri, geri_alinan = null) {
+      const yeni = { ...kayit, surum: kayit.surum + 1, veri };
+      const id = gunluk.length + 1;
+      gunluk.unshift({ id, tur: 'kayit', onceki: kayit, yeni, geri_alinan, zaman: new Date().toISOString() });
+      kayit = yeni;
+      return { satir: yeni, gunluk: id };
+    }
+    o.s.rpc.hn_yonetim_oyuncu_sayfa = (a, u) => a.p_oyun === 'runnerd' ? { ...rpc(a, u), kayit } : rpc(a, u);
+    o.s.rpc.hn_yonetim_oyuncu_yaz = a => {
+      assert.equal(a.p_sahip, sahip);
+      assert.equal(a.p_tur, 'kayit');
+      assert.equal(a.p_satir, null);
+      return JSON.stringify(a.p_once) === JSON.stringify(kayit) ? yaz(a.p_yama.veri) : { cakisma: true };
+    };
+    o.s.rpc.hn_yonetim_gunluk_oku = () => gunluk;
+    o.s.rpc.hn_yonetim_geri_al = a => {
+      const x = gunluk.find(g => g.id === a.p_gunluk);
+      return yaz(x.onceki.veri, x.id);
+    };
+    await s.olana(`document.getElementById('yonetim').checkVisibility()`);
+    await s.bas('#yonetim');
+    await s.olana(`!!document.querySelector('[data-oyuncu="ali"]')`);
+    await s.bas('[data-oyuncu="ali"]');
+    await s.bas('[data-oyun="runnerd"]');
+    const islem = '[data-kayit-islem="simit"]', onay = 'dialog[open] [data-kapat="evet"]';
+    const bekle = sec => s.olana(`!!document.querySelector(${JSON.stringify(sec)})`);
+    const deger = n => s.al(`{ const i = document.querySelector('.yn-kayit-form input'); i.value = ${n}; i.dispatchEvent(new Event('input', { bubbles: true })); }`);
+    await bekle(islem);
+    await s.bas(islem);
+    await deger(19);
+    await s.bas('.yn-kayit-form [value="al"]');
+    await s.olana(`document.querySelector('.yn-kayit-form [role="alert"]')?.textContent.includes('eksiye')`);
+    assert.equal(gunluk.length, 0);
+    await s.bas('.yn-kayit-form [data-kapat]');
+    await bekle(onay);
+    assert.match(await s.al(`document.querySelector('${onay}').closest('.ek-kutu').textContent`), /Kaydetmeden/);
+    await s.bas('dialog[open]:has([data-kapat="evet"]) .ek-satir [data-kapat=""]');
+    await s.olana(`!document.querySelector('${onay}')`);
+    await deger(8);
+    await s.bas('.yn-kayit-form [value="al"]');
+    await bekle(onay);
+    assert.match(await s.al(`document.querySelector('${onay}').closest('.ek-kutu').textContent`), /18 → 10/);
+    assert.equal(gunluk.length, 0);
+    await s.bas(onay);
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik').textContent.includes('Simit10')`);
+    assert.deepEqual(kayit.veri, { simit: 10, rekor: 2380 });
+    await bekle('[data-kayit-gunluk]');
+    await s.bas('[data-kayit-gunluk]');
+    await bekle('[data-kayit-geri="1"]');
+    await s.bas('[data-kayit-geri="1"]');
+    await bekle(onay);
+    assert.equal(kayit.veri.simit, 10);
+    await s.bas(onay);
+    await bekle('[data-kayit-geri="2"]');
+    assert.equal(kayit.veri.simit, 18);
+    await s.bas('dialog[open]:has(.yn-gunluk) > [data-kapat]');
+    await bekle(islem);
+    await s.bas(islem);
+    await deger(4);
+    await s.bas('.yn-kayit-form [value="ver"]');
+    await bekle(onay);
+    kayit = { ...kayit, surum: kayit.surum + 1, veri: { ...kayit.veri, simit: 23 } };
+    await s.bas(onay);
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik').textContent.includes('Simit23')`);
+    assert.equal(gunluk.length, 2);
+  });
+
+  test('kayıtsız oyuncuya kıyafet seçimi açılan eşyayı da aynı işlemle yazar', async t => {
+    const { o, s } = await kur(t, 'admin', { dil: 'en', width: 320 });
+    const rpc = o.s.rpc.hn_yonetim_oyuncu_sayfa;
+    let kayit = null;
+    o.s.rpc.hn_yonetim_oyuncu_sayfa = (a, u) => a.p_oyun === 'tennisnerd' ? { ...rpc(a, u), kayit } : rpc(a, u);
+    o.s.rpc.hn_yonetim_oyuncu_yaz = a => {
+      assert.equal(a.p_once, null);
+      kayit = { veri: a.p_yama.veri, surum: 1 };
+      return { satir: kayit, gunluk: 1 };
+    };
+    await s.olana(`document.getElementById('yonetim').checkVisibility()`);
+    await s.bas('#yonetim');
+    await s.olana(`!!document.querySelector('[data-oyuncu="ali"]')`);
+    await s.bas('[data-oyuncu="ali"]');
+    await s.bas('[data-oyun="tennisnerd"]');
+    await s.olana(`!!document.querySelector('[data-kayit-islem="secim"]')`);
+    await s.bas('[data-kayit-islem="secim"]');
+    await s.al(`{ const e = document.querySelector('.yn-kayit-form select[name="grup"]'); e.value = 'sapka'; e.dispatchEvent(new Event('input', { bubbles: true })); }`);
+    await s.al(`document.querySelector('.yn-kayit-form select[name="esya"]').value = 'classic'`);
+    await s.bas('.yn-kayit-form [type="submit"]');
+    const onay = 'dialog[open] [data-kapat="evet"]';
+    await s.olana(`!!document.querySelector('${onay}')`);
+    assert.match(await s.al(`document.querySelector('${onay}').closest('.ek-kutu').textContent`), /No hat → Ralli Rana’s hat/);
+    assert.equal(kayit, null);
+    await s.bas(onay);
+    await s.olana(`document.querySelector('#yn-oyuncu-icerik')?.textContent.includes('sapka-classic')`);
+    assert.deepEqual(kayit.veri, { secim: { sapka: 'classic' }, acik: { 'sapka-classic': 1 } });
+  });
 
   test('oyuncu isteği tekrar denenir, eski sekmenin yanıtı yeni sekmeyi değiştirmez', async t => {
     const { o, s } = await kur(t, 'admin');

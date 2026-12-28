@@ -1,7 +1,7 @@
 // Defter: çıkartmalar, rekorlar, sayılar.
 import { OYUNLAR } from './oyunlar.js?v=20';
 import { YER, yerSvg } from './yerler.js?v=20';
-import { CIKARTMA, cikartmaBak } from './cikartma.js?v=20';
+import { CIKARTMA, cikartmaBak } from './cikartma.js?v=21';
 import { esyaSvg } from './esya.js?v=20';
 import { D, toplamMadalya, madalya, gunSeri } from './kayit.js?v=20';
 import { T } from './dil.js?v=20';

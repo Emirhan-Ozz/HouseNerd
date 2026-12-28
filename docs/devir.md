@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**Oyuncu sayfasında oyuna özel ilerleme düzenleme (28.12.2026)** Dokuz oyun sekmesine kendi kayıt alanlarını düzenleyen düğmeler eklendi. Mürekkep, simit, para ve güç adetleri eksiye inemez. Her işlem oyuncuyu ve önceki/yeni değeri gösteren bir onaydan sonra yazılır. İşlem günlüğünden onayla geri alınabilir. Kayıt arada değişmişse panel güncel sürümü yükler.
+  - 8BallNerd yönetim kilitleri `acik` alanında tutulur ve maç/okul istatistiklerine dokunmadan oyunun dolabına yansır. Kullanılan bir parça veya silah kilitlenirse oyun başlangıç seçimine döner. FightNerd `guc` alanı albümde keşfedilen güçlere, NoWorryNerd `rekor[id].m` alanı mini oyun madalyasına karşılık gelir. NoWorryNerd defteri yönetimden kilitlenen çıkartmayı yeniden vermez.
+  - Kayıt birim testleri 4/4 geçti. Yönetim SQL testi normal ve bölümlü PGlite düzenlerinde geçti. `node kontrol.mjs` 34 test dosyasını ve 174 sayfa açılışını 0 sorunla tamamladı. Canlı dağıtımdan önce güncellenen `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` bu sırayla uygulanmalı. Bekçi commit ve push işlemlerini üstleniyor.
+
 **Yönetim panelinde oyuncu sayfası (28.12.2026)** Üye listesinden ve özetten açılan Türkçe/İngilizce oyuncu sayfası, genel bilgiler ve on oyun sekmesi eklendi. Listeye dönünce arama, sıralama ve odak korunur. `20261227200200_hn_yonetim_oyuncu.sql` son giriş, takip, oyun sayıları, rekorlar, son 10 sonuç ve son 10 maçı yalnız yöneticilere verir. İlerleme ve eşyalar sunucuya eşitlenen kayıttan okunur. Sadece cihazda kalan oyun geçmişi panelde görünmez.
   - Yerel Chrome yönetim testleri 8/8 geçti (TR/EN, 320 ve 1440 piksel). PGlite testleri normal ve bölümlü şemada ayrı ayrı 26/26 geçti. `node kontrol.mjs` 34 test dosyası ve 174 sayfa açılışını 0 sorunla tamamladı.
   - Canlı dağıtımda önce `20261227200100_hn_yonetim.sql`, ardından bu migration gerekir. İkisi de bu görevde canlıya uygulanmadı. Yayın ve canlı yönetici hesabıyla deneme için Deniz'in onayı bekleniyor.

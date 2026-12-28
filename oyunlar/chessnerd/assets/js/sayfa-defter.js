@@ -7,7 +7,7 @@ import { RAKIPLER } from './rakipler.js?v=30';
 import { kaydiSil } from '../../../ortak/js/sonuc.js?v=30';
 import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=30';
 import { anahtar, incelemeSil } from './inceleme-depo.js?v=30';
-import { BASARIMLAR } from './basarim.js?v=30';
+import { BASARIMLAR } from './basarim.js?v=31';
 import { oyunPgn } from './baglanti.js?v=30';
 
 export default async function (ana, { yol, baslik }) {

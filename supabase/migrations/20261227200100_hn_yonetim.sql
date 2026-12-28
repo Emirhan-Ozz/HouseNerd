@@ -108,6 +108,8 @@ declare
   olay bigint;
   alanlar text[];
   para_alani text;
+  guc_alani text;
+  guc_degeri jsonb;
   s public.hn_sonuc;
   son_olay hn.yonetim_gunluk;
   etkin bigint;
@@ -173,6 +175,17 @@ begin
       if p_geri is null and (p_yama->'veri') ? para_alani then
         if jsonb_typeof(p_yama->'veri'->para_alani) <> 'number' then raise invalid_parameter_value; end if;
         if (p_yama->'veri'->>para_alani)::numeric < 0 then raise invalid_parameter_value; end if;
+      end if;
+      guc_alani := case p_oyun when 'blocknerd' then 'guc' when 'candynerd' then 'alet' end;
+      if p_geri is null and (p_yama->'veri') ? guc_alani then
+        if jsonb_typeof(p_yama->'veri'->guc_alani) <> 'object' then raise invalid_parameter_value; end if;
+        for guc_degeri in select e.value from jsonb_each(p_yama->'veri'->guc_alani) e
+          where e.key = any(case p_oyun when 'blocknerd' then array['cekic', 'dondur', 'yenile']
+                             else array['kasik', 'masa', 'cirpici'] end)
+        loop
+          if jsonb_typeof(guc_degeri) <> 'number' then raise invalid_parameter_value; end if;
+          if guc_degeri::numeric < 0 or trunc(guc_degeri::numeric) <> guc_degeri::numeric then raise invalid_parameter_value; end if;
+        end loop;
       end if;
       if onceki is null then
         insert into public.hn_kayit as k (sahip, oyun, veri, surum, yonetim_surum)

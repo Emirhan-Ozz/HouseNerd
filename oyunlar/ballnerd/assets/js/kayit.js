@@ -3,7 +3,7 @@ import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=21';
 import { ILK_KARAKTER, karakterDuzelt } from './karakter.js?v=21';
 const ANAHTAR = 'ballnerd-1';
 /** rakip: { '8-3': { g: galibiyet, m: mağlubiyet } }   okul: { atisId: { y: yıldız 1-3, d: deneme } }   gun: { '2026-12-25': { v: vuruş, iz } }   mac: yarım kalan maç */
-const ILK = () => ({ ad: '', dil: '', secim: { masa: 'kahve', ista: 'akca', takim: 'klasik' }, karakter: ILK_KARAKTER(), rakip: {}, okul: {}, gun: {}, dakika: { p: 0, n: 0 }, cikartma: {}, gordu: {}, mac: null, ikiSira: 0, gunYari: null, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sokus: 0, vurus: 0, faul: 0, enSokus: 0, paylas: 0 }, ayar: { ses: true, sakin: false, yardim: 2, bakis: 'vurus', canli: true, bayram: false, gezin: true } });
+const ILK = () => ({ ad: '', dil: '', secim: { masa: 'kahve', ista: 'akca', takim: 'klasik' }, karakter: ILK_KARAKTER(), acik: {}, rakip: {}, okul: {}, gun: {}, dakika: { p: 0, n: 0 }, cikartma: {}, gordu: {}, mac: null, ikiSira: 0, gunYari: null, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sokus: 0, vurus: 0, faul: 0, enSokus: 0, paylas: 0 }, ayar: { ses: true, sakin: false, yardim: 2, bakis: 'vurus', canli: true, bayram: false, gezin: true } });
 const nesne = x => x !== null && typeof x === 'object' && !Array.isArray(x), say = Number.isFinite;
 const izMi = l => Array.isArray(l) && l.every(v => v === 'f' || Array.isArray(v));
 const toplarMi = l => Array.isArray(l) && l.every(t => Array.isArray(t) && t.length === 4 && t.every(say)) && l.some(t => t[0] === 0);

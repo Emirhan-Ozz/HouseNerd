@@ -1,5 +1,7 @@
 // On rakip. Bedenleri nerdy3b.js çizer; seviye 1-10 rakip.js'e gider. Her birinin kendi salonu var.
-import { T } from './dil.js?v=21'; import { D, yendiMi, okulYildiz } from './kayit.js?v=21'; import { gorunum } from './karakter.js?v=21';
+import { T } from './dil.js?v=21'; import { D, yendiMi } from './kayit.js?v=22'; import { gorunum } from './karakter.js?v=21';
+import { KILIT, esyaAcik } from './kilit.js?v=22';
+export { KILIT };
 const r = (sev, ad, masa, renk, acik, sapka, sapkaRenk, serit, yelek, papyon, tanit, l) => ({ sev, ad, masa, renk, acik, sapka, sapkaRenk, serit, yelek, papyon, tanit, l });
 /** l: selam, soktu (kendi soktuğunda), kacti (kaçırdığında), sen (oyuncu sokunca), faul (oyuncu faul yapınca), yendi, yenildi */
 export const RAKIPLER = [
@@ -17,17 +19,7 @@ export const RAKIPLER = [
 export const NERDY = RAKIPLER[9]; export const rakipAdi = r => T(...r.ad), laf = (r, ne) => T(...r.l[ne]);
 /** Açılan eşyalar: id → [açık mı, nasıl açılır] */
 
-export const KILIT = {
-  masa: { kahve: null, cati: null, su: null, kutup: [() => yendiMi(1), () => T('Pofuduk’u yen', 'Beat Fluffy')], perde: [() => yendiMi(7) || yendiMi(9), () => T('Abra Kadabra’yı yen', 'Beat Abra Cadabra')], ay: [() => yendiMi(8), () => T('Apollo’yu yen', 'Beat Apollo')] },
-  ista: { akca: null, tebesir: null, mercan: [() => D.ist.galip >= 3, () => T('3 maç kazan', 'Win 3 matches')], zebra: [() => yendiMi(5), () => T('Kaptan Köpük’ü yen', 'Beat Captain Foam')], neon: [() => okulYildiz() >= 30, () => T('Atış Okulu’nda 30 yıldız topla', 'Collect 30 stars in Shot School')], altin: [() => yendiMi(10), () => T('Nerdy’yi yen', 'Beat Nerdy')] },
-  takim: { klasik: null, nerdy: [() => Object.keys(D.gun).length >= 3, () => T('Günün Masası’nı 3 gün oyna', 'Play the Daily Table on 3 days')], meyve: [() => D.dakika.p >= 1500, () => T('Doksan Saniye’de 1.500 puan yap', 'Score 1,500 in Ninety Seconds')], mermer: [() => D.ist.enSokus >= 5, () => T('Tek sırada 5 top sok', 'Pot 5 balls in one turn')] },
-  /* karakterin parçaları: çoğu baştan açık, birkaçı oynadıkça açılır */
-  sapka: { yun: [() => yendiMi(1), () => T('Pofuduk’u yen', 'Beat Fluffy')], silindir: [() => yendiMi(7), () => T('Abra Kadabra’yı yen', 'Beat Abra Cadabra')], sekiz: [() => yendiMi(8), () => T('Apollo’yu yen', 'Beat Apollo')], tac: [() => yendiMi(9), () => T('Vezir’i yen', 'Beat Her Majesty')] },
-  gozluk: { altin: [() => D.ist.galip >= 10, () => T('10 maç kazan', 'Win 10 matches')] }, boyun: { madalya: [() => D.ist.enSeri >= 3, () => T('Üst üste 3 maç kazan', 'Win 3 matches in a row')] }, yelek: { pirilti: [() => yendiMi(6), () => T('Tempo’yu yen', 'Beat Tempo')] }, eldiven: { altin: [() => D.ist.enSokus >= 4, () => T('Tek sırada 4 top sok', 'Pot 4 balls in one turn')] },
-  ayak: { paten: [() => D.dakika.p >= 1000, () => T('Doksan Saniye’de 1.000 puan yap', 'Score 1,000 in Ninety Seconds')], altin: [() => yendiMi(10), () => T('Nerdy’yi yen', 'Beat Nerdy')] }, sirt: { kanat: [() => Object.keys(D.gun).length >= 2, () => T('Günün Masası’nı 2 gün oyna', 'Play the Daily Table on 2 days')], roket: [() => okulYildiz() >= 45, () => T('Atış Okulu’nda 45 yıldız topla', 'Collect 45 stars in Shot School')] },
-  sevinc: { robot: [() => okulYildiz() >= 15, () => T('Atış Okulu’nda 15 yıldız topla', 'Collect 15 stars in Shot School')], takla: [() => D.ist.galip >= 5, () => T('5 maç kazan', 'Win 5 matches')] },
-};
 /** Oyuncunun kendi karakterinin görünümü */
 export const benGor = () => gorunum(D.karakter);
-export const acikMi = (tur, id) => !KILIT[tur]?.[id] || KILIT[tur][id][0](), nasil = (tur, id) => KILIT[tur]?.[id]?.[1]() || '';
+export const acikMi = (tur, id) => esyaAcik(D, tur, id), nasil = (tur, id) => KILIT[tur]?.[id]?.[1]() || '';
 export const yendiSay = () => RAKIPLER.filter(q => yendiMi(q.sev)).length;

@@ -10,7 +10,7 @@ import { oyunBaslat } from './baslat.js?v=30';
 import { tasSvg } from './taslar.js?v=30';
 import { manzara } from './arena.js?v=30';
 import { cal, hamleSesi } from './ses.js?v=30';
-import { basar } from './basarim.js?v=30';
+import { basar } from './basarim.js?v=31';
 
 /** Her taş kendi dünyasında durur (arena.js) */
 const YER = { R: 'ruby', B: 'forest', Q: 'stardust', K: 'gold', N: 'chill', P: 'classic' };

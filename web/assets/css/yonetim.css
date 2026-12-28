@@ -96,6 +96,15 @@
 .yn-oyuncu-kart li + li, .yn-oyuncu-kart dl > div + div { border-top: 1px solid #f1e5d0; }
 .yn-oyuncu-kart small { display: block; }
 .yn-oyuncu-kart .yn-bos { margin: 0; padding: 4px 0; }
+.yn-duzenleme { margin-bottom: 12px; }
+.yn-kayit-dugmeleri { display: flex; flex-wrap: wrap; gap: 8px; }
+.yn-kayit-form, .yn-gunluk { overflow-wrap: anywhere; }
+.yn-kayit-form select { width: 100%; min-width: 0; min-height: 44px; font: inherit; color: inherit; }
+.yn-kayit-form .ek-satir { flex-wrap: wrap; }
+.yn-kayit-form [role="alert"] { color: #9c2532; }
+.yn-gunluk-liste ul { padding: 0; list-style: none; }
+.yn-gunluk-liste li { padding: 10px 0; border-top: 1px solid #e4d3b8; }
+.yn-gunluk-liste li p { margin: 5px 0; }
 @media (max-width: 640px) {
     .yn-oyuncu-bas { padding-right: 0; }
     .yn-oyuncu-kartlar { grid-template-columns: minmax(0, 1fr); }

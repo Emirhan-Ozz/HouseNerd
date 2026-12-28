@@ -10,8 +10,8 @@ import { cal } from './ses.js?v=30';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=30'), oyna: () => import('./sayfa-oyun.js?v=30'), canli: () => import('./sayfa-canli.js?v=30'), bulmaca: () => import('./sayfa-bulmaca.js?v=30'),
-  analiz: () => import('./sayfa-analiz.js?v=30'), kur: () => import('./sayfa-kur.js?v=30'), ogren: () => import('./sayfa-ogren.js?v=30'), defter: () => import('./sayfa-defter.js?v=30'), siralama: () => import('./sayfa-siralama.js?v=30'), profil: () => import('./sayfa-siralama.js?v=30')
+  '': () => import('./sayfa-ana.js?v=30'), oyna: () => import('./sayfa-oyun.js?v=31'), canli: () => import('./sayfa-canli.js?v=31'), bulmaca: () => import('./sayfa-bulmaca.js?v=31'),
+  analiz: () => import('./sayfa-analiz.js?v=31'), kur: () => import('./sayfa-kur.js?v=30'), ogren: () => import('./sayfa-ogren.js?v=31'), defter: () => import('./sayfa-defter.js?v=31'), siralama: () => import('./sayfa-siralama.js?v=30'), profil: () => import('./sayfa-siralama.js?v=30')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
