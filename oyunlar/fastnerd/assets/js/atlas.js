@@ -1,5 +1,5 @@
 // Yazılı ve resimli her küçük yüzey (plaka, tabela, bayrak, harf taşı) tek dokuda durur. at('taksi') → [u0, v0, u1, v1]
-import { T } from './dil.js?v=16'; import { HARFLER, harfRenk } from './kelime.js?v=16';
+import { T } from './dil.js?v=17'; import { HARFLER, harfRenk } from './kelime.js?v=17';
 const W = 2048, H = 1152, YER = new Map(); let x = 0, y = 0, sira = 0;
 export const at = ad => { const r = YER.get(ad); if (!r) throw new Error('atlasta yok: ' + ad); return r; };
 export function atlasKur() {

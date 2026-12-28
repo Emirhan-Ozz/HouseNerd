@@ -244,3 +244,6 @@ html.yalniz-tema :is(.ek-raf, .ek-yol) { visibility: hidden; }
 :is(.menu, .tente) .marka, .topbar .brand:not(.wn) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .menu .ek-ev:not(.wn), .tente .ek-ev, :is(.menu, .tente, .topbar) .ek-arac .ek-d { min-width: 44px; }
 .ek-gor > span { flex: 1; } .ek-gor .ek-d span { flex: none; font-weight: 700; }
+
+/* Buzlu cam her karede arkasını yeniden bulanıklaştırır; telefonu en çok ısıtan işlerden biridir. Dokunmatik ekranda düz zemin kalır */
+@media (pointer: coarse) { *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

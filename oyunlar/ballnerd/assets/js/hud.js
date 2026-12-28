@@ -1,5 +1,5 @@
 // Oyun içi kumandalar: güç çubuğu, falso topu, ince ayar şeridi, bakış düğmesi, mesaj ve klavye.
-import { oda } from './oda.js?v=19'; import { T } from './dil.js?v=19'; import { $, simge } from './parca.js?v=19'; import { ses, titre } from './ses.js?v=19'; import { D, sakla } from './kayit.js?v=19'; import { yuzSvg } from './yuz.js?v=19'; import { benGor } from './rakipler.js?v=19'; import { AZ } from './fizik.js?v=19';
+import { oda } from './oda.js?v=20'; import { T } from './dil.js?v=20'; import { $, simge } from './parca.js?v=20'; import { ses, titre } from './ses.js?v=20'; import { D, sakla } from './kayit.js?v=20'; import { yuzSvg } from './yuz.js?v=20'; import { benGor } from './rakipler.js?v=20'; import { AZ } from './fizik.js?v=20';
 const DOKUN = matchMedia('(pointer: coarse)').matches;
 export class Hud {
   constructor(kok, { ust = '', geri = '#/' } = {}) {

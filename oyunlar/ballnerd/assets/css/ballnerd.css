@@ -126,3 +126,5 @@ html.sakin *, html.sakin *::before, html.sakin *::after { animation-duration: .0
 @supports not (translate: 0 0) { .hud-mesaj, .hud-alt { transform: translateX(-50%) } }
 /* Söyleyecek sayısı olmayan satır yer kaplamaz */ p:empty, small:empty { display: none; }
 .ana-sol h1 { margin-bottom: 20px; }
+/* Telefonda buzlu cam kapalıdır (ortak ekosistem.css); düz zemin biraz daha dolgun olsun ki yazılar okunsun */
+@media (pointer: coarse) { :root { --cam: rgba(15, 18, 25, .86); } }

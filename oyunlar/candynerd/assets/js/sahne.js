@@ -1,8 +1,9 @@
 // Tepsiyi tuvale çizen ve motorun olay listesini canlandıran sahne. Kural bilmez; motor ne dediyse onu gösterir.
-import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=21';
-import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=21';
-import { cal, titre } from './ses.js?v=21';
-import { azHareket } from './parca.js?v=21';
+import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=22';
+import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=22';
+import { cal, titre } from './ses.js?v=22';
+import { azHareket } from './parca.js?v=22';
+import { Seyrek } from '../../../ortak/js/kare.js?v=28';
 
 const TIK = 40, PI2 = Math.PI * 2, YON = [[0, 1], [-1, 0], [0, -1], [1, 0]], YAZI = '"Bagel Fat One", "Baloo 2", system-ui, sans-serif';
 const OZEL_AD = { [YATAY]: 'oklava-yat', [DIKEY]: 'oklava-dik', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi', [YUMURTA]: 'yumurta' };
@@ -95,7 +96,7 @@ export class Sahne {
   efk(sure, ciz, bek = 0) { this.efekt.add({ bas: this.saat + bek, sure, ciz }); }
 
   kare(t) {
-    const gizli = document.hidden, dt = this.sonK ? Math.min(gizli ? 1200 : 48, t - this.sonK) : 16; this.sonK = t; this.dt = dt; this.saat += dt * this.hiz;
+    const gizli = document.hidden; if (!gizli && (this.seyrek ||= new Seyrek()).atla(t, !this.anim.size && !this.efekt.size && !this.parca.length && !this.surukle)) return this.don(); const dt = this.sonK ? Math.min(gizli ? 1200 : 48, t - this.sonK) : 16; this.sonK = t; this.dt = dt; this.saat += dt * this.hiz;
     for (const a of this.anim) { const p = (this.saat - a.bas) / a.sure; if (p < 0) continue; a.f(a.yum(Math.min(1, p)), Math.min(1, p)); if (p >= 1) { this.anim.delete(a); a.ok(); } }
     if (this.s && !gizli) this.ciz(); this.don();
   }

@@ -1,6 +1,6 @@
 // Düğmeler: fare, dokunma, klavye, oyun kolu. Hepsi aynı şeye çevrilir: basınca güç birikir, bırakınca raket sallanır.
 // Fare nişanı karşı yarıya düşürür. Dokunmada parmağı çektiğin yön ve uzunluk hedefi verir. Klavyede basılı tutarken oklar nişan alır.
-import { kis, kar } from './fizik.js?v=17'; import { gy } from './motor.js?v=17'; import { D } from './kayit.js?v=17';
+import { kis, kar } from './fizik.js?v=18'; import { gy } from './motor.js?v=18'; import { D } from './kayit.js?v=18';
 const TEK = { ' ': 'ust', j: 'ust', k: 'kes', l: 'lob', i: 'kisa', enter: 'ust' }, YON = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, 1], w: [0, 1], arrowdown: [0, -1], s: [0, -1] }, SAG = { vur: { l: 'ust', enter: 'ust', k: 'kes', shift: 'kes', j: 'lob' }, yon: { arrowup: [1, 0], arrowdown: [-1, 0], arrowleft: [0, 1], arrowright: [0, -1] } }, SOL = { vur: { f: 'ust', ' ': 'ust', g: 'kes', h: 'lob' }, yon: { w: [1, 0], s: [-1, 0], d: [0, 1], a: [0, -1] } };
 export class Girdi {
   /** ben: yerel oyuncuların numaraları ([0] ya da [0, 1]). hud: tuş türü seçimi ve gösterge */

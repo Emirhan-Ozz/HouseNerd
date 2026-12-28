@@ -1,6 +1,7 @@
 // Tek 3B sahne: sokak, Nerdy, kitap ve kamera. Sayfalar değişse de tuval aynı kalır; koşuyu da burası oynatır.
-import { M, V } from './gl.js?v=18'; import { Cizer, renk } from './cizer.js?v=18'; import { atlasCiz, ufukCiz } from './atlas.js?v=18'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=18'; import { Kosan, BUYUK } from './kosan.js?v=18'; import { KIYAFET } from './kiyafet.js?v=18'; import { Dunya, temaOrguleri } from './dunya.js?v=18'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=18';
-import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=18'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=18';
+import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=28';
+import { M, V } from './gl.js?v=19'; import { Cizer, renk } from './cizer.js?v=19'; import { atlasCiz, ufukCiz } from './atlas.js?v=19'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=19'; import { Kosan, BUYUK } from './kosan.js?v=19'; import { KIYAFET } from './kiyafet.js?v=19'; import { Dunya, temaOrguleri } from './dunya.js?v=19'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=19';
+import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=19'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=19';
 const { sin, cos, PI, abs, min, max } = Math, yum = t => t * t * (3 - 2 * t), AZ = (a, v, b) => min(b, max(a, v)), RNK = ['#e23b2e', '#ffcf3d', '#2f9ed8', '#5cb85c', '#ff8a3d', '#ffffff'].map(renk), SARI = renk('#ffd23f'), TOZ = renk('#d9c8ab'), BEYAZ = [1, 1, 1];
 
 /** Yalnız bir temada görünen örgüler başta değil, tema seçilince yüklenir */
@@ -39,7 +40,7 @@ export class Sahne {
   canlan() { this.k.canlan(); this.bitisT = 0; this.sersem = 0; this.kapanis = null; this.eski = { s: this.k.s, x: this.k.x, y: this.k.y }; this.patlat(this.k.x, 1, this.k.s + 1, 18, 'konfeti'); }
 
   kare(t) {
-    const ham = (t - this.once) / 1000; this.once = t; const dt = min(.05, max(0, ham)); if (document.hidden) return; this.kalite(ham); const k = this.tuval.getBoundingClientRect(); if (k.width < 2) return; this.c.boyut(k.width, k.height, min(this.oranSinir, devicePixelRatio || 1)); this.oran = k.width / k.height; if (!this.dur) this.z += dt; for (const f of this.ondeki.splice(0, 2)) f(); this.mod === 'kosu' ? this.kosuKare(this.dur ? 0 : dt) : this.vitrinKare(dt); this.her?.(this.dur ? 0 : dt);
+    const menu = this.mod !== 'kosu', sakin = menu || this.dur; if ((this.seyrek ||= new Seyrek()).atla(t, sakin, menu && !this.ondeki.length)) return; const ham = (t - this.once) / 1000; this.once = t; const dt = min(.05, max(0, ham)); if (document.hidden) return; if (!(TELEFON && sakin)) this.kalite(ham); const k = this.tuval.getBoundingClientRect(); if (k.width < 2) return; this.c.boyut(k.width, k.height, min(this.oranSinir, devicePixelRatio || 1)); this.oran = k.width / k.height; if (!this.dur) this.z += dt; for (const f of this.ondeki.splice(0, 2)) f(); this.mod === 'kosu' ? this.kosuKare(this.dur ? 0 : dt) : this.vitrinKare(dt); this.her?.(this.dur ? 0 : dt);
   }
   /** Kare hızı düşerse çözünürlüğü, sonra gölgeyi kısar. Kısmak bir şey kazandırmadıysa (ekranın kendisi yavaşsa) eski hâline döner ve bir daha denemez */
   kalite(s) {

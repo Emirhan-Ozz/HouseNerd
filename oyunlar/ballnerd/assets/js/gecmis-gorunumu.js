@@ -1,4 +1,4 @@
-import { TAKIM } from './mekan.js?v=19';
+import { TAKIM } from './mekan.js?v=20';
 
 const TUR = { bot: ['Bilgisayara karşı', 'Against the computer'], ikili: ['Aynı ekranda', 'Same screen'], canli: ['Canlı', 'Live'] };
 const NEDEN = { sekiz: ['8 numarayla bitti', 'Finished on the 8 ball'], dokuz: ['9 numarayla bitti', 'Finished on the 9 ball'],
@@ -58,7 +58,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/gecmis.css?v=19', import.meta.url).href;
+  stil.href = new URL('../css/gecmis.css?v=20', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }

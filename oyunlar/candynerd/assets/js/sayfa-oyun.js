@@ -1,18 +1,18 @@
 // Oyun ekranı. Üç kip: bölüm (#/oyna/12), Günün Tepsisi (#/gunluk), Telaş (#/telas). Arkadaşla yarış da Telaş'tır (#/telas/<kod>): kod ikisine aynı tepsiyi verir. Kural motor.js'te, görüntü sahne.js'te.
-import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=21';
-import { Sahne, katSeker } from './sahne.js?v=21';
-import { BOLUMLER } from './bolumler.js?v=21';
-import { D, sakla, bugun, gunSeri } from './kayit.js?v=21';
-import { T } from './dil.js?v=21';
-import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=21';
-import { seker, adi } from './sekerler.js?v=21';
-import { cal } from './ses.js?v=21';
-import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=21';
-import { hedefAd } from './sayfa-harita.js?v=21';
-import { basarimBak } from './basarim.js?v=21';
-import { ayarlar, eko } from './uygulama.js?v=21';
-import { esikYazi } from './bolum-listesi.js?v=21';
-import { SURUM, HAMLE_SINIRI, telasTepsisi, ikramVer, tohumMu } from './tekrar.js?v=21';
+import { Motor, enIyiHamle, ozelMi, YATAY, DIKEY, KAZAN, ARI, DAHI, RENK } from './motor.js?v=22';
+import { Sahne, katSeker } from './sahne.js?v=22';
+import { BOLUMLER } from './bolumler.js?v=22';
+import { D, sakla, bugun, gunSeri } from './kayit.js?v=22';
+import { T } from './dil.js?v=22';
+import { $, $$, nerdy, simge, bekle, pencere, yildizlar, sayi, sec, azHareket, konfeti, paylas, adresi, bildir, canlandir, arkaCiz } from './parca.js?v=22';
+import { seker, adi } from './sekerler.js?v=22';
+import { cal } from './ses.js?v=22';
+import { katNo, katAd, TANITIM, KATLAR } from './katlar.js?v=22';
+import { hedefAd } from './sayfa-harita.js?v=22';
+import { basarimBak } from './basarim.js?v=22';
+import { ayarlar, eko } from './uygulama.js?v=22';
+import { esikYazi } from './bolum-listesi.js?v=22';
+import { SURUM, HAMLE_SINIRI, telasTepsisi, ikramVer, tohumMu } from './tekrar.js?v=22';
 
 const OZ = { [YATAY]: 'oklava', [DIKEY]: 'oklava', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi' };
 const SOZ = () => [T('Tatlı!', 'Sweet!'), T('Nefis!', 'Yummy!'), T('Enfes!', 'Delicious!'), T('Şahane!', 'Superb!'), T('Şeker gibi!', 'Sugar rush!'), T('Dahiyane!', 'Genius!')];
@@ -86,7 +86,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   async function biletAl() {
     bilet = kayit = null;
     if (kip === 'gunluk' || yaris) return null;
-    depo ||= await import('../../../ortak/js/sonuc.js?v=27').catch(() => null);
+    depo ||= await import('../../../ortak/js/sonuc.js?v=28').catch(() => null);
     const e = depo?.basla('candynerd', kip, { tekrar: true }); if (!e) return null;
     let sure; await Promise.race([e.bilet, new Promise(ok => { sure = setTimeout(ok, 1200); })]); clearTimeout(sure);
     const t = e.tohumAl(); bilet = e; if (!tohumMu(t)) return null;
@@ -139,7 +139,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
       <div class="son-yildiz">${[1, 2, 3].map(i => `<span class="${i <= y ? 'dolu' : ''}" style="--i:${i}">${seker(i <= y ? 'yildiz' : 'yildizBos')}</span>`).join('')}</div><p class="son-puan"><b>${sayi(m.puan)}</b> ${T('puan', 'points')}${rekor ? ` <em>${T('Yeni rekor', 'New best')}</em>` : ''}</p>
       <p class="son-alt">${y < 3 ? T(`${y + 1}. yıldıza ${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} puan kaldı.`, `${sayi((y === 1 ? yil[0] : yil[1]) - m.puan)} points short of star ${y + 1}.`) : kalan ? T(`${kalan} hamle artırdın.`, `${kalan} moves to spare.`) : T('Tam zamanında!', 'Just in time!')}</p>
       <p class="son-gecis">${T(`${hamleSayisi} hamle · ${kombo} kombo`, `${hamleSayisi} moves · ${kombo} chain`)}</p>${esikYazi(b, m.puan)}
-      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=21)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
+      ${Object.keys(kutu).length ? `<div class="son-kutu"><b>${T('Kutudan çıkanlar', 'In the box')}</b>${Object.entries(kutu).map(([a, k]) => `<span>${seker(a)}×${k}</span>`).join('')}</div>` : ''}${katBitti ? `<div class="son-kat" style="background-image:url(assets/img/kat/${kat + 1}.svg?v=22)"><span>${T('Sıradaki kat', 'Next tier')}: <b>${katAd(kat + 1)}</b></span></div>` : ''}
       <div class="son-dug">${son ? `<button type="button" class="ambalaj kucuk" data-kapat="harita" autofocus><span>${T('Pastaya bak', 'See the cake')}</span></button>` : `<button type="button" class="ambalaj kucuk" data-kapat="sonraki" autofocus><span>${T(`Bölüm ${n + 1}`, `Level ${n + 1}`)}</span></button>`}<div><button type="button" class="dug" data-kapat="tekrar">${simge('refresh', 16)}${T('Tekrar', 'Replay')}</button><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Bölüm tamam', 'Level complete'), kilit: true });
     for (let i = 1; i <= y; i++) setTimeout(() => cal('yildiz', i - 1), 250 + i * 260); if (Object.keys(kutu).length) setTimeout(() => cal('kutu'), 1500); basarimBak(); const v = await p.soz; if (kapandi) return; if (v === 'sonraki') git('oyna/' + (n + 1)); else if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }

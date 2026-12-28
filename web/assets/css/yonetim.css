@@ -1,0 +1,34 @@
+/* Yönetim paneli (js/yonetim.js). Yalnızca yöneticide yüklenir; pencerenin kendisi ortak/css/pencere.css'tedir. */
+.kapi .yonetim svg { fill: none; }
+.yn { width: min(860px, calc(100vw - 20px)); height: min(820px, calc(100dvh - 20px)); overflow: hidden; }
+.yn[open] { display: flex; flex-direction: column; gap: 14px; }
+.yn h2 { padding-right: 56px; }
+.yn-sek { position: relative; display: flex; flex: none; gap: 6px; margin: 0 -4px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+.yn-sek::-webkit-scrollbar { display: none; }
+.yn-sek button { flex: none; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 13px; background: var(--surface-2); color: var(--text); font: 700 1rem/1.2 var(--font); cursor: pointer; }
+.yn-sek button[aria-current="true"] { background: var(--text); color: var(--surface); }
+.yn :is(.yn-sek button, .yn-kel button, input, select, a):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; box-shadow: none; }
+.yn-ic { flex: 1; min-height: 0; margin: 0 -6px; padding: 2px 6px 6px; overflow-y: auto; overscroll-behavior: contain; }
+.yn-ic h3 { margin: 6px 0 4px; } .yn-ic h3 ~ h3 { margin-top: 24px; }
+.yn-bilgi { margin: 4px 0 12px; color: var(--muted); font-size: .96rem; }
+.yn-bos { padding: 28px 0; color: var(--muted); text-align: center; }
+.yn-sat { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.yn-sat :is(input, select) { flex: 1 1 150px; min-height: 46px; padding: 8px 14px; border: 2px solid var(--border); border-radius: 13px; background: #fff; color: var(--text); font: 600 16px/1.2 var(--font); }
+.yn-sat select { flex: 0 1 130px; }
+.yn-sat .ek-dug { min-height: 46px; }
+.yn-kel { display: flex; flex-wrap: wrap; gap: 7px; }
+.yn-kel button { min-height: 40px; padding: 6px 13px; border: 0; border-radius: 11px; background: var(--surface-2); color: var(--text); font: 700 .96rem/1 var(--font); letter-spacing: .04em; cursor: pointer; }
+.yn-kel button span { color: var(--accent-ink); }
+.yn-kel button:is(:hover, :disabled) { background: var(--border); }
+.yn-liste li { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--border); }
+.yn-liste li:last-child { border-bottom: 0; }
+.yn-liste li > div { flex: 1; }
+.yn-liste p { font-size: 1.04rem; font-weight: 700; overflow-wrap: anywhere; }
+.yn-liste small { display: block; color: var(--muted); font-size: .9rem; }
+.yn-liste a { color: var(--accent-ink); }
+.yn-dug { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.yn-rol { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); font-size: .82rem; font-weight: 700; vertical-align: 2px; }
+.yn-rol.var { background: var(--accent); color: var(--on-accent); }
+.yn-rol.iyi { background: #cfeccb; color: #14491f; } .yn-rol.kotu { background: #f8d3d0; color: #7a1717; }
+@media (max-width: 720px) { .gok .kapi > .yonetim { flex: none; justify-content: center; gap: 0; min-width: 44px; padding-inline: 9px; } .kapi .yonetim span { display: none; } }
+@media (max-width: 480px) { .yn { height: calc(100dvh - 20px); } .yn-liste li { gap: 8px; } .yn-dug { flex-direction: column; } }
