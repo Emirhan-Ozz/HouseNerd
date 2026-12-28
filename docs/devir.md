@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**FightNerd hata ve hız turu (28.12.2026, sürüm 20) BİTTİ** On hata düzeltildi: kapı/ödül ve boy değişimi three.js sızıntıları (106. sayfada doku 302 → 20, JS belleği 45 → 20 MiB), ölür ölmez çıkınca koşunun dirilmesi, gazetede yenileyince ve kayıtlı koşu varken bağlantıyla sormadan yeni koşu, sürdürülen günün sayısının normal koşuya dönmesi, kesirli jeton, yarıda bırakılan yarışın mürekkebi, oyun kolunda Başlat ve onay penceresi, sayfa çevrilirken arkaya alma. Kanıt ve ölçümler `docs/hatalar.md`.
+  - Kontrol: `node kontrol.mjs` 0 sorun (38 test dosyası, 174 sayfa), `test/hiz-turu.mjs` 12 test (ölçüm `FIGHTNERD_OLC=1`, eski sürüm `FIGHTNERD_ONCE=<git sürümü>`), `test/siralama-tarayici.js` geçti.
+  - Dikkat: sahneye eklenen her sayfalık nesnenin geometri/dokusu `kapat` ya da `odulSil` içinde bırakılmalı; kapı ve ödül malzemeleri bilerek bir kez kurulur (bırakılırsa gölgeleyici her sayfada yeniden derlenir). Koşu sonucu yalnız `sayfa-oyun.js` `kapanis` ile yazılır. Motor, `sinir.js` ve sunucu tarafı değişmedi. Gerçek telefon ve gerçek oyun kolu denenmedi. Commit ve push bekçide.
+
 **FightNerd sıralaması (28.12.2026, sürüm 20) BİTTİ** Sıralama: ulaşılan en yüksek sayfa, Koşu ve Günün sayısı ayrı. Satıra basınca o koşunun build'i simge ve adlarıyla açılır (silah, kalemtıraşlar, konuk güçleri ve seviyeleri, kalıcı geliştirmeler). Profilde en iyi 5 koşu build'leriyle. Aynı açılır build "Bu tarayıcıda" listesine, sonuç geçmişine ve Skorlar sayfasına da eklendi. Yardımcı mod "yardımcı mod" rozetiyle işaretli.
   - Doğrulama "sinir": sayfa sayısına göre en az süre (`js/sinir.js`, sunucuda `hn.fightnerd_en_az_ms`) ve build oyunda alınabilir mi (katalog `node supabase/fightnerd-uret.mjs` ile üretilir). Silah sahipliği ve masa satın alımı denetlenemez.
   - Kontrol: `node kontrol.mjs` 0 sorun (37 test dosyası, 174 sayfa); SQL testleri iki şema düzeninde 30/30 (10 bot koşusu kabul, olanaksız build ve süre ret); `oyunlar/fightnerd/test/siralama-tarayici.js` ve CandyNerd, FastNerd, RunNerd sıralama tarayıcı testleri geçti. Telefon ve masaüstü ekran görüntüsü bakıldı.

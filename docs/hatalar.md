@@ -397,3 +397,45 @@ Takvim her açılışta oynanmış her gün için bilgisayar oyuncuyu yeniden ko
 
 - `oyunlar/blocknerd/test/hiz-turu.mjs` 10 tarayıcı testi; 100 bölümün hepsi telefon taklidinde açıldı ve birer hamle oynandı. Ölçüm testleri `BLOCKNERD_OLC=1` ile, eski sürüm `BLOCKNERD_ONCE=<git sürümü>` ile koşar.
 - Kural ve güç testleri (`test/motor.mjs`, `test/icerik.mjs`) ve ortak `test/sonuc.mjs` 9/9 geçti. Gerçek telefon, Safari ve iki oyunculu canlı yarış denenmedi. Uzun oyunda bellek bu turda ölçülmedi.
+
+## FightNerd hata ve hız turu (28.12.2026, sürüm 20)
+
+"Kanıt" sütunu, `oyunlar/fightnerd/test/hiz-turu.mjs` aynı testlerle `FIGHTNERD_ONCE=HEAD` (düzeltmeden önceki `6a5b8c5`) üzerinde koşunca çıkan sonuçtur. Düzeltmeden sonra hepsi geçiyor.
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| Uzun koşu: her sayfada açılan kapıların ve ödülün geometrisi, malzemesi ve dokusu sahneden çıkarılıyor ama bırakılmıyordu. | 71. sayfada 643 geometri / 214 doku, 141. sayfada 1106 / 410. | `sahne.js`: kapı çerçevesi, düzlem ve malzemeler bir kez kurulur; sayfaya özel doku ve geometri `kapat` / `odulSil` ile bırakılır. |
+| Pencere boyu değişince (telefonda adres çubuğu, döndürme) ya da görüntü kademesi düşünce. | 12 boy değişiminde doku 22 → 34: her seferinde bir render hedefi kalıyordu. | `isle.js`: eski `EffectComposer` bütünüyle bırakılır (iki hedef), baskı geçişi yeniden kullanılır. |
+| Öl ve gazete gelmeden (yaklaşık 2 sn) geri dön ya da sayfayı yenile. | `D.yarim` duruyordu: ölen koşu "Devam et" ile sürüyor, sonuç yazılmıyordu. | `sayfa-oyun.js`: koşu ölüm anında yazılır (`kapanis`), gazete yalnızca gösterir. |
+| Gazetede sayfayı yenile (ya da Masa'dan geri dön). | Adres `#/oyna/devam` kaldığı için sormadan yeni koşu başlıyordu. | Kayıt yoksa `oyna/devam` kapağa döner. |
+| Kayıtlı koşu varken paylaşılan `#/oyna` ya da `#/oyna/gunluk` bağlantısını aç. | Kayıtlı koşu sorulmadan bitiriliyordu. | Adresten gelen yeni koşu da "Kayıtlı koşun var" penceresini açar. |
+| Günün sayısında sayfayı yenile ya da "Devam et". | Başlık "Dövüş"; "Tekrar dövüş" ve paylaşım normal koşu sayıyordu. | Günün sayısı olduğu kayıttaki `mod`dan okunur. |
+| Kırtasiyede kesirli jetonla (39,6) 40 jetonluk ürüne bas. | Kese "40" gösteriyor, ürün alınamıyordu. | Jeton aşağı yuvarlanarak gösterilir. |
+| Arkadaş yarışında geri tuşu ya da sayfayı yenileme. | O ana kadar kazanılan mürekkep ve kötüler kayboluyordu (12 → 0). | Yarıda bırakılan yarış kazandıklarıyla yazılır. Yarışın "bitti" sayılması eskisi gibi ortak paketindir. |
+| Oyun kolu: Başlat ile molayı aç, yine Başlat'a bas; moladan "Koşuyu bitir" de ve onayı kolla seç. | Başlat molayı kapatmıyordu; odak alttaki pencerede kaldığı için onay yanıtlanamıyordu. | Kol en üstteki pencereyi yönetir; Başlat ve B pencereyi kapatır. |
+| Sayfa çevrilirken sekmeyi arkaya al. | Dönüşte dalga molasız sürüyordu. | Çevirme bitince sekme gizliyse mola açılır. |
+
+Testsiz bir düzeltme daha: koşu sürerken ya da gazete açıkken hesaptan kayıt gelirse sayfa artık baştan kurulmaz (`uygulama.js`); önceden süren koşu sayfa başına, yarış sıfıra dönerdi.
+
+### Hız
+
+Başsız Chrome, masaüstü 960×600 ve telefon taklidi 390×760, DPR 1, görüntü "Orta", dış bağlantılar kesik. Önce `6a5b8c5`, sonra çalışma ağacı; `FIGHTNERD_OLC=1`, ikişer kez. Kare: 31–35. sayfalarda beşer × 80 kare (motor adımı, sahne çizimi ve `readPixels` ile GPU'nun bitirmesi). Bellek: çöp toplandıktan sonra, 36. ve 106. sayfada.
+
+| Ölçüm | Masaüstü önce → sonra | Telefon önce → sonra |
+| --- | ---: | ---: |
+| Açılış istek sayısı | 61 → 56–61 | 52–55 → 50–52 |
+| Açılış kaynak gövdeleri (KiB) | 1396 → 1342–1397 | 1312–1338 → 1248–1312 |
+| İlk WebGL çizim komutu (ms) | 205–226 → 215–305 | 316–334 → 214–222 |
+| Kare süresi, ortalama (ms) | 1,32–1,34 → 1,34–1,37 | 1,63–1,69 → 1,51–1,68 |
+| Kare süresi, en kötü %1 (ms) | 3,5–4,0 → 3,8–4,1 | 4,5–6,9 → 3,9–4,7 |
+| Geometri, 36. → 106. sayfa | 319 → 846 / 117 → 182 | 319 → 839 / 117 → 182 |
+| Doku, 36. → 106. sayfa | 106 → 302 / 20 → 20 | 105 → 294 / 20 → 20 |
+| JS belleği, 36. → 106. sayfa (MiB) | 22,9 → 45,6 / 15,3 → 20,3 | 22,8 → 45,4 / 15,2 → 20,2 |
+
+Bellek satırlarında eğik çizginin solu önce, sağı sonradır. Açılışa dokunulmadı; istek, KB ve ilk çizim farkı koşudan koşuya oynamadır. Kare süresinde anlamlı fark yok. Kazanç bellekte. Geometrideki kalan artış yeni görülen kötülerin bir kez kurulan modelleridir: 70 sayfalık ikinci turda sayı 185'te sabit kaldı.
+
+### Denenenler
+
+- Motor: altı silah × üç tohum, vurulmaz bilgisayar oyuncuyla 40–76. sayfalara kadar (patronlar ve ikinci baskı dahil). Hata, NaN ya da sınırsız büyüyen liste görülmedi. Tarayıcıda altı silahın her biri 5. sayfada patrona karşı kısa oynandı.
+- Telefonda kol ve "Vur" düğmesi aynı anda (CDP dokunma), `node kontrol.mjs` (38 test dosyası, 174 sayfa, 0 sorun), `test/siralama-tarayici.js`.
+- Gerçek telefon, gerçek oyun kolu, Safari, iki oyunculu canlı yarış ve gerçek GPU'da kare süresi denenmedi.

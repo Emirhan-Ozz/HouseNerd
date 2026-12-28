@@ -4,7 +4,7 @@ import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=30'; import { dilS
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=20'), masa: () => import('./sayfa-masa.js?v=20'), kalemlik: () => import('./sayfa-kalemlik.js?v=20'), kotuler: () => import('./sayfa-kotuler.js?v=20'), gunluk: () => import('./sayfa-gunluk.js?v=20'), skorlar: () => import('./sayfa-skorlar.js?v=20'), oyna: () => import('./sayfa-oyun.js?v=20'), yaris: () => import('./sayfa-oyun.js?v=20'), siralama: () => import('./sayfa-siralama.js?v=20'), profil: () => import('./sayfa-siralama.js?v=20') };
 /** Arkadaşlar ortak pakettendir; günün sayısında ulaşılan sayfa listelerinde görünür */
-export const eko = arkadaslik({ oyun: 'fightnerd', ad: 'FightNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, pencere, sor, bildir, kopyala, sonuc: () => { const g = D.gun[bugun()]; return g ? { n: g.n, p: g.p } : null; }, mesgul: () => kok.dataset.sayfa === 'oyna' && !kok.classList.contains('bitti') });
+export const eko = arkadaslik({ oyun: 'fightnerd', ad: 'FightNerd', D, sakla, bulutBagla, kayitDegisti: () => { if (kok.dataset.sayfa !== 'oyna') git(true); /* süren koşu ve gazete, hesaptan kayıt geldi diye baştan kurulmaz */ }, T, pencere, sor, bildir, kopyala, sonuc: () => { const g = D.gun[bugun()]; return g ? { n: g.n, p: g.p } : null; }, mesgul: () => kok.dataset.sayfa === 'oyna' && !kok.classList.contains('bitti') });
 export const kutlaRozet = (bek = 500) => rozetBak().forEach((k, i) => setTimeout(() => { ses('rozet'); bildir(`<i class="damga-k">${simge(ROZET[k][0])}</i><span><small>${T('Yeni rozet', 'New badge')}</small><b>${T(...ROZET[k][1])}</b></span>`, 3000); }, bek + i * 3200));
 
 /* ---------- ayarlar ---------- */
@@ -30,9 +30,12 @@ export function menu(s) {
 document.addEventListener('pointerdown', () => { sesHazirla(); document.dispatchEvent(new Event('fn:muzik')); }, { once: true, capture: true }); document.addEventListener('keydown', () => { sesHazirla(); document.dispatchEvent(new Event('fn:muzik')); }, { once: true, capture: true });
 document.addEventListener('click', e => { const x = s => e.target.closest?.(s), a = x('a[href^="#/"]'); if (a && /^#\/oyna(\/gunluk)?$/.test(a.getAttribute('href')) && D.yarim && kok.dataset.sayfa !== 'oyna' && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); ses('dugme'); return yarimSor(a.getAttribute('href')); } if (a && a.getAttribute('href') === location.hash && !a.closest('.menu') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); git(); } /* "Tekrar dövüş" aynı adresi gösterir: tarayıcı bunu değişiklik saymaz, sayfa elle açılır */ if (x('#ayarBtn')) return ayarlar(); if (x('.atla')) { e.preventDefault(); $('#main').focus(); return; } if (x('.dug, .yuv, .sec-l button, nav a')) ses('dugme'); });
 /** Kayıtlı koşu varken yenisi istenirse sorar; kayıt sorulmadan silinmez */
-async function yarimSor(yol) {
+let izin = false;
+/** "Yenisine başla" dendi mi: oyun sayfası bir kez okur */
+export const yeniOnayi = () => { const v = izin; izin = false; return v; };
+export async function yarimSor(yol) {
   const n = D.yarim.dalga, r = await pencere(`<h2>${T('Kayıtlı koşun var', 'You have a saved run')}</h2><p>${T(`${n}. sayfada kaldın. Yenisine başlarsan o koşu biter, topladığın mürekkep senin olur.`, `You stopped on page ${n}. Starting a new one ends that run, and you keep the ink you earned.`)}</p><div class="pencere-alt"><button type="button" class="dug" data-kapat="yeni">${T('Yenisine başla', 'Start a new one')}</button><button type="button" class="dug ana" data-kapat="devam">${T('Devam et', 'Continue')}</button></div>`, { ad: T('Kayıtlı koşun var', 'You have a saved run') }).soz;
-  if (r) git2(r === 'devam' ? 'oyna/devam' : yol.slice(2));
+  if (r) { izin = r === 'yeni'; git2(r === 'devam' ? 'oyna/devam' : yol.replace(/^#\//, '')); }
 }
 let kapat = null, sira = 0;
 export async function git(ayni = false) {
