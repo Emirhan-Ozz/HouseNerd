@@ -16,8 +16,8 @@ async function sahne(ic) {
   oda.kare = dt => { t += dt; s.kare(dt, dt, 0, { dunya: D.secim.dunya, duz: 1, vitrin: { aci: 2.5 + Math.sin(t * .12) * .5, yuk: .3, uzak: 15, dx: innerWidth < 900 ? 0 : -5, fov: .7 } }); };
 }
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=29')
-    : await import('../../../ortak/js/siralama.js?v=29');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=30')
+    : await import('../../../ortak/js/siralama.js?v=30');
   if (!ic.isConnected) return;
   vurguKur(D.secim.dunya);
   const kapat = await ac(ic, { ...k, oyun: 'fastnerd', T, modlar, yaz });

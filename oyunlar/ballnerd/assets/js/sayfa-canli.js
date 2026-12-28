@@ -1,7 +1,7 @@
 // Arkadaşla canlı maç. Kodu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Vuran kişi vuruşu hesaplar, sonucu (olaylar ve topların son yeri) yollar; öteki aynı vuruşu kendi ekranında oynatıp o sonuca oturtur.
 import { oda, odaya } from './oda.js?v=21'; import { IPTAL } from './sahne.js?v=21'; import { T } from './dil.js?v=21'; import { $, esc, nerdy, canlandir, simge, bildir, kopyala, adresi, konfeti } from './parca.js?v=21'; import { D, sakla } from './kayit.js?v=21'; import { Oda, kodUret, kodGecerli } from './canli.js?v=21'; import { Hud } from './hud.js?v=21'; import { macOyna } from './akis.js?v=21'; import { macKur } from './kural.js?v=21'; import { diz, AZ, UZ, EN } from './fizik.js?v=21'; import { MEKAN } from './mekan.js?v=21'; import { skorHtml, sayiHtml, topYaz, topOku, arkadas } from './sayfa-mac.js?v=21'; import { benGor } from './rakipler.js?v=21'; import { gorunum, karakterKod, karakterOku } from './karakter.js?v=21'; import { ses } from './ses.js?v=21'; import { ver } from './cikartma.js?v=21';
-import { rpc } from '../../../ortak/js/hesap.js?v=29';
+import { rpc } from '../../../ortak/js/hesap.js?v=30';
 import { dogal, macIdMi, maciYaz, sahipKim } from './mac-gecmisi.js?v=21';
 const TEPKI = [['Güzel vuruş!', 'Nice shot!'], ['Yok artık!', 'No way!'], ['Az kaldı!', 'So close!'], ['Ha ha!', 'Ha ha!'], ['Eyvah!', 'Uh-oh!'], ['Bir daha!', 'Again!']], temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16), sayiMi = Number.isFinite, FAUL = ['beyaz', 'bos', 'yanlis', 'bant'];
 /* Karşı taraftan gelen hiçbir şeye olduğu gibi güvenilmez */

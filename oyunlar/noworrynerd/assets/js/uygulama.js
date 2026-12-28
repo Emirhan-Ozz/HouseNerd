@@ -41,4 +41,4 @@ addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 git();
 // Üyenin sırada kalan sonuçları oyun açılmadan da gider.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=29').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=30').catch(() => {});

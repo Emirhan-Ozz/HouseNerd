@@ -1,5 +1,5 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Sayfa oda.kare'ye kendi işini koyar (yoksa sahne çizilmez), oda döngüyü ve kaliteyi yönetir.
-import { Seyrek } from '../../../ortak/js/kare.js?v=29';
+import { Seyrek } from '../../../ortak/js/kare.js?v=30';
 import { D, sakla } from './kayit.js?v=19';
 /** sakin: sayfa "acele bir şey yok" derse (kart seçimi) telefonda kareler seyrelir */
 export const oda = { sahne: null, kare: null, hata: null, sakin: false }; const seyrek = new Seyrek(), kok = document.documentElement, menude = () => kok.dataset.sayfa !== 'oyna' || kok.classList.contains('bitti');

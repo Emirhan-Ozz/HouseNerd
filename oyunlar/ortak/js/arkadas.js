@@ -5,7 +5,7 @@
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
 import { Hat, rastKod, kodMu } from './hat.js?v=30';
-import { temaGecerli } from './tema.js?v=29';
+import { temaGecerli } from './tema.js?v=30';
 // Dil bir oyunda değiştirilince ortak kayda da yazılır: portal ve öbür oyunlar aynı dilde açılır.
 export const dilSec = d => { try { localStorage.setItem('wn_ui_lang', d); } catch { /* depo kapalı */ } };
 if (typeof MutationObserver === 'function') new MutationObserver(() => dilSec(document.documentElement.lang)).observe(document.documentElement, { attributeFilter: ['lang'] });

@@ -7,7 +7,7 @@
 // Sonuç: { id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }
 // durum: 'yerel' hiç gönderilmeyecek · 'bekliyor' sırada · 'gonderildi' sunucu aldı ('sunucu' alanı onun durumu) · 'ret'
 // Geçmiş IndexedDB'dedir (nerd-sonuc); açılamazsa bellekte durur. Hiçbir işlev oyuna hata fırlatmaz.
-import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=29';
+import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=30';
 
 const DB = 'nerd-sonuc', TABLO = 'sonuc';
 // bitir() anında eşzamanlı yazılır, IndexedDB'ye geçince silinir: kapanan sayfada işlem yarım kalabilir.

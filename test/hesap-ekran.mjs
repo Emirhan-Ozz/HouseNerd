@@ -19,7 +19,9 @@ async function tarayici(t) {
     // Gerçek dokunuş: düğmenin üstünde başka bir şey duruyorsa test düşer.
     s.tikla = async secici => {
       const n = await s.olana(`(() => { const e = document.querySelector(${soz(secici)}); if (!e?.checkVisibility()) return null; e.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return e.contains(u) ? { x, y } : null; })()`);
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y), k = x + ',' + y;
+        if (e.__konum !== k) { e.__konum = k; e.__an = performance.now(); return null; }
+        return performance.now() - e.__an > 250 && e.contains(u) ? { x, y } : null; })()`);
       for (const type of ['mousePressed', 'mouseReleased']) await s.komut('Input.dispatchMouseEvent', { type, ...n, button: 'left', clickCount: 1 });
     };
     s.tus = async (key, code = key, kod = 0, text) => {
@@ -326,7 +328,7 @@ describe('giriş ekranı', { concurrency: 2 }, () => {
     assert.equal(await s.al(`document.querySelector('.ek-hs-takip').textContent`), '3 takipçi · 1 takip');
     assert.deepEqual(await s.al(`[...document.querySelectorAll('.ek-hs-oyunlar li:not(.bos)')].map(l => l.querySelector('b').textContent + ': ' + l.querySelector('small').textContent)`),
       ['WordNerd: 1.240 puan · 5 gün seri', 'ChessNerd: 4 oyun · 3 galibiyet', 'RunNerd: 2 oyun']);
-    assert.ok(await s.al(`[...document.querySelectorAll('.ek-hs-oyunlar img')].every(i => i.complete && i.naturalWidth)`));
+    await s.olana(`[...document.querySelectorAll('.ek-hs-oyunlar img')].every(i => i.complete && i.naturalWidth)`);
     await s.tikla('.ek-hs-oyunlar [data-oyun="runnerd"]');
     await s.olana(`location.pathname.endsWith('/oyunlar/runnerd/') && location.hash === '#/profil'`);
     await s.al('history.back()');
