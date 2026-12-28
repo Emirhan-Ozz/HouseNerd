@@ -1,6 +1,6 @@
-import { T } from './dil.js?v=20';
-import { macGorunumu } from './gecmis-gorunumu.js?v=20';
-import { sahipKim } from './mac-gecmisi.js?v=20';
+import { T } from './dil.js?v=21';
+import { macGorunumu } from './gecmis-gorunumu.js?v=21';
+import { sahipKim } from './mac-gecmisi.js?v=21';
 import { gecmis } from '../../../ortak/js/sonuc.js?v=29';
 
 const BOYUT = 25;

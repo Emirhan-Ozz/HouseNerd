@@ -1,7 +1,7 @@
 // Kimin hangi bölümde olduğu ve Sonsuz puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=18';
-import { evDunya } from './uygulama.js?v=18';
-import { gosteri } from './gosteri.js?v=18';
+import { T } from './dil.js?v=19';
+import { evDunya } from './uygulama.js?v=19';
+import { gosteri } from './gosteri.js?v=19';
 const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'] }, { id: 'sonsuz', ad: ['Sonsuz', 'Endless'] }];
 const yaz = ({ mod, puan, ayrinti: a }, { sayi }) => mod === 'bolum'
   ? { deger: `${T('Bölüm', 'Level')} ${sayi(puan)}`, ek: [a.yildiz !== undefined && `${sayi(a.yildiz)} ★`, a.hamle !== undefined && `${sayi(a.hamle)} ${T('hamle', a.hamle === 1 ? 'move' : 'moves')}`] }

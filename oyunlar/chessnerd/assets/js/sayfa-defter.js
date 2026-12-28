@@ -1,14 +1,14 @@
 // Defterim: ortak maç geçmişi, yarım oyunlar, istatistikler ve başarımlar.
-import { D, sakla, gunlukSeri } from './kayit.js?v=29';
-import { T } from './dil.js?v=29';
-import { kartSahne } from './arena.js?v=29';
-import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=29';
-import { RAKIPLER } from './rakipler.js?v=29';
+import { D, sakla, gunlukSeri } from './kayit.js?v=30';
+import { T } from './dil.js?v=30';
+import { kartSahne } from './arena.js?v=30';
+import { $, esc, simge, nerdy, tarih, sor, bildir } from './parca.js?v=30';
+import { RAKIPLER } from './rakipler.js?v=30';
 import { kaydiSil } from '../../../ortak/js/sonuc.js?v=29';
-import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=29';
-import { anahtar, incelemeSil } from './inceleme-depo.js?v=29';
-import { BASARIMLAR } from './basarim.js?v=29';
-import { oyunPgn } from './baglanti.js?v=29';
+import { kayittanOyun, oyunSonucu, sahipKim, satirIci, satrancGecmisi, sonucKaydi, suz, suzgec } from './gecmis.js?v=30';
+import { anahtar, incelemeSil } from './inceleme-depo.js?v=30';
+import { BASARIMLAR } from './basarim.js?v=30';
+import { oyunPgn } from './baglanti.js?v=30';
 
 export default async function (ana, { yol, baslik }) {
   const s = ['basarim', 'sayilar'].includes(yol[0]) ? yol[0] : ''; baslik(T('Defterim', 'My games'));

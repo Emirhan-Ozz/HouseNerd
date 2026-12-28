@@ -1,8 +1,8 @@
 // WordNerd köprüsü. WordNerd kendi deposunda durur ama adresi NerdHouse ile aynı sitedir; bu yüzden arkadaş kaydı (nerd-1) ikisinde ortaktır.
 // WordNerd'in layout.js dosyası bu modülü yükler (tek satır). Menüye arkadaş düğmesini ve NerdHouse'e dönüş düğmesini ekler, arkadaşlara "WordNerd'de" olduğumuzu ve günün
 // kelimesini kaç denemede bulduğumuzu söyler. Yalnızca sayfayı okur: WordNerd'in kayıtlarına, hesaplarına ve sunucudaki verilerine dokunmaz.
-import { arkadaslik } from './arkadaslik.js?v=29';
-import { K, bugun } from './arkadas.js?v=29';
+import { arkadaslik } from './arkadaslik.js?v=30';
+import { K, bugun } from './arkadas.js?v=30';
 import { pencereKur } from './pencere.js?v=29';
 const WN = window.WN, dil = () => (WN.uiLang?.() === 'en' ? 'en' : 'tr'), T = (tr, en) => (dil() === 'en' ? en : tr);
 

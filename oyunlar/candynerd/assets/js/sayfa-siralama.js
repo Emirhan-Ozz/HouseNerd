@@ -1,6 +1,6 @@
 // Kimin kaçıncı bölümde olduğu ve Telaş puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=22';
-import { bolumListesi } from './bolum-listesi.js?v=22';
+import { T } from './dil.js?v=23';
+import { bolumListesi } from './bolum-listesi.js?v=23';
 const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'], donemsiz: true },
 { id: 'telas', ad: ['Telaş', 'Rush'] }];
 // Sıralama satırında "toplam" (bütün yıldızlar), tek bir geçişte "yildiz" ve "skor" gelir.

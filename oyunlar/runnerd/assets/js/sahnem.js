@@ -1,5 +1,5 @@
 // Bütün sayfaların paylaştığı tek 3B sahne. WebGL2 yoksa S boş kalır, uygulama.js bunu söyler.
-import { Sahne } from './sahne.js?v=19'; import { D } from './kayit.js?v=19'; import { azHareket } from './parca.js?v=19'; import { temaSec } from './mekan.js?v=19';
+import { Sahne } from './sahne.js?v=21'; import { D } from './kayit.js?v=21'; import { azHareket } from './parca.js?v=21'; import { temaSec } from './mekan.js?v=21';
 export let S = null;
 try { S = new Sahne(document.getElementById('sahne'), temaSec(D.tema)); S.giy(D.giy); S.az = azHareket(); S.vitrin(); addEventListener('pointermove', e => { if (e.pointerType !== 'touch') S.fare = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }, { passive: true }); } catch (e) { console.error(e); }
 /** Ekran dik mi: panel altta, Nerdy üstte durur */

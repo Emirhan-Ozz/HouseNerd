@@ -1,13 +1,13 @@
 // Şeker yığını: açılışta ekranın en altına düşer, sayfa kaydıkça düşmeye devam eder, en sonda tabağın üstünde kalır.
 // Tutulup fırlatılır, dokununca patlar. Kartların arkasında durur, hiçbir yazıyı örtmez.
-import { resim } from './sahne.js?v=22';
-import { SEKERLER, RENKLER } from './sekerler.js?v=22';
-import { azHareket } from './parca.js?v=22';
-import { cal } from './ses.js?v=22';
+import { resim } from './sahne.js?v=23';
+import { SEKERLER, RENKLER } from './sekerler.js?v=23';
+import { azHareket } from './parca.js?v=23';
+import { cal } from './ses.js?v=23';
 const EK = ['biskuvi2', 'yumurta', 'karamel', 'dahi', 'ari', 'kazan'];
 export function yigin(kutu) {
   const t = document.createElement('canvas'), x = t.getContext('2d'); t.className = 'yigin'; t.setAttribute('aria-hidden', 'true'); kutu.prepend(t);
-  let W = 0, H = 0, Z = 0, o = 1, top = [], im = {}, acik = true, tut = null, uyku = 0, son = 0, r0 = 30, parca = [], sy = scrollY; const sakin = azHareket(), tabak = kutu.querySelector('.tabak'), alt = document.querySelector('.tente nav');
+  let W = 0, H = 0, Z = 0, o = 1, top = [], im = {}, acik = true, tut = null, uyku = 0, say = 0, son = 0, r0 = 30, parca = [], sy = scrollY; const sakin = azHareket(), tabak = kutu.querySelector('.tabak'), alt = document.querySelector('.tente nav');
   // Zemin: ekranın altı; telefonda alt menünün üstü; sayfa sonunda tabağın üstü
   const zemin = () => { const m = alt && getComputedStyle(alt).position === 'fixed' ? alt.getBoundingClientRect().top : H; return sakin || !tabak ? m : Math.min(m, tabak.getBoundingClientRect().top + 8); };
   const yeni = (y = -r0 - Math.random() * H) => { const ad = Math.random() < .86 ? SEKERLER[Math.floor(Math.random() * 6)] : EK[Math.floor(Math.random() * EK.length)], r = r0 * (.86 + Math.random() * .34); return { x: r + Math.random() * (W - r * 2), y, vx: Math.random() * 60 - 30, vy: 0, r, a: Math.random() * 7, w: Math.random() * 2 - 1, g: 1150 + Math.random() * 700, ad }; };
@@ -28,11 +28,13 @@ export function yigin(kutu) {
   }
   function kare(z) {
     if (!acik) return; const dt = Math.min(.033, (z - son) / 1000 || .016); son = z; adim(dt / 2); adim(dt / 2); let hiz = 0; for (const p of top) hiz = Math.max(hiz, Math.abs(p.vx) + Math.abs(p.vy)); uyku = hiz < 26 && !tut && !parca.length ? uyku + 1 : 0;
+    // Üst üste duran şekerler hiç durulmadan titrer: yarım saniyede yerinden oynayan yoksa yığın uyur (telefonu ısıtmasın)
+    if (tut || parca.length) say = 0; else if (++say % 30 === 0) { let u = 0; for (const p of top) { u = Math.max(u, Math.abs(p.x - (p.ox ?? 1e4)) + Math.abs(p.y - (p.oy ?? 1e4))); p.ox = p.x; p.oy = p.y; } if (u < (say > 300 ? 4 : 1.5)) uyku = 50; }
     x.setTransform(o, 0, 0, o, 0, 0); x.clearRect(0, 0, W, H); for (const p of top) { const g = im[p.ad]; if (!g || p.y < -60) continue; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.drawImage(g, -p.r * 1.16, -p.r * 1.16, p.r * 2.32, p.r * 2.32); x.restore(); }
     parca = parca.filter(p => (p.t += dt) < .6); for (const p of parca) { p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; x.globalAlpha = 1 - p.t / .6; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); } x.globalAlpha = 1;
     if (uyku < 50) requestAnimationFrame(kare); else don.calis = false;
   }
-  function don() { if (!don.calis && acik) { don.calis = true; son = performance.now(); requestAnimationFrame(kare); } }
+  function don() { if (!don.calis && acik) { don.calis = true; say = 0; son = performance.now(); requestAnimationFrame(kare); } }
   // Aşağı kaydırınca şekerler sayfayla birlikte yukarıda kalır ve yeni zemine düşer; yukarı kaydırınca zeminle gelir.
   const kay = () => { const f = scrollY - sy; sy = scrollY; Z = zemin(); if (f > 0 && !sakin && top.length) { const k = Math.min(f, Math.max(0, Math.min(...top.map(p => p.y)) + H * .6)); for (const p of top) if (p !== tut?.p) { p.y -= k; p.vx += (Math.random() - .5) * Math.min(k, 60) * 1.6; p.w += (Math.random() - .5) * .6; } } uyku = 0; don(); };
   const KAPALI = 'a, button, .kutu, .tarif, .harita-k, .tabak';

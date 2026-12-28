@@ -1,22 +1,22 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Puansız oyunda iki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
 // Puanlı oyunda hakem sunucudur (puanli.js): saat, sonuç ve rating oradan gelir, bağlantı kopunca oyun oradan yüklenir.
-import { kartSahne } from './arena.js?v=29';
-import { D, sakla, oyunBul } from './kayit.js?v=29';
-import { T } from './dil.js?v=29';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=29';
-import { Ekran, sonucYazi } from './ekran.js?v=29';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=29';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=29';
-import { SURELER } from './rakipler.js?v=29';
-import { BASLANGIC, Konum } from './satranc.js?v=29';
-import { pgnKopyala } from './baglanti.js?v=29';
-import { cal } from './ses.js?v=29';
-import { basar } from './basarim.js?v=29';
+import { kartSahne } from './arena.js?v=30';
+import { D, sakla, oyunBul } from './kayit.js?v=30';
+import { T } from './dil.js?v=30';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=30';
+import { Ekran, sonucYazi } from './ekran.js?v=30';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=30';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=30';
+import { SURELER } from './rakipler.js?v=30';
+import { BASLANGIC, Konum } from './satranc.js?v=30';
+import { pgnKopyala } from './baglanti.js?v=30';
+import { cal } from './ses.js?v=30';
+import { basar } from './basarim.js?v=30';
 import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=29';
-import { K } from '../../../ortak/js/arkadas.js?v=29';
-import { arsivle, sahipKim } from './gecmis.js?v=29';
-import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=29';
+import { K } from '../../../ortak/js/arkadas.js?v=30';
+import { arsivle, sahipKim } from './gecmis.js?v=30';
+import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=30';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);

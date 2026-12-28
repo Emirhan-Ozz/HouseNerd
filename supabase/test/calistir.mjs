@@ -332,17 +332,17 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
 });
 
 // Gerçek istemci motoru: rotayı izleyen sürücü, arada rastgele tuşlar, kalıcı çarpan ve yükseltmelerle.
-function kosuOyna(tohum, i, { kademe = i % 7, enCok = 120 * (20 + i * 4) } = {}) {
+function kosuOyna(tohum, i, { kademe = i % 7, enCok = 120 * (20 + i * 4), surum = kosu.SURUM } = {}) {
   const kd = { miknatis: kademe, zipzip: (kademe + 1) % 7, cift: (kademe + 2) % 7, baret: kademe, marti: (kademe + 3) % 7 };
   if (kademe === 0) for (const g in kd) kd[g] = 0;
-  const k = new Kosu({ tohum, kademe: kd, carpan: 1 + i }), surucu = new Surucu(k), r = rng(i + 99);
+  const k = new Kosu({ tohum, kademe: kd, carpan: 1 + i, altTopla: surum > 2 }), surucu = new Surucu(k), r = rng(i + 99);
   while (!k.bitti && k.n < enCok) {
     surucu.adim();
     if (r() < .001 * (i % 3)) k.bas(['sol', 'sag', 'zipla', 'kay'][Math.floor(r() * 4)]);
     k.adim(ADIM);
   }
   return { puan: Math.floor(k.ham), carpanli: Math.floor(k.puan),
-    ayrinti: { surum: kosu.SURUM, tohum, kademe: kosu.kademeYaz(k.kademe), adim: k.n, girdi: kosu.girdiYaz(k.kayit, k.n), metre: Math.floor(k.s) } };
+    ayrinti: { surum, tohum, kademe: kosu.kademeYaz(k.kademe), adim: k.n, girdi: kosu.girdiYaz(k.kayit, k.n), metre: Math.floor(k.s) } };
 }
 
 test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt reddedilir', async t => {
@@ -436,6 +436,14 @@ test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt re
   b = await basla('kosu');
   let o = kosuOyna(b.tohum, 9);
   assert.equal(await gonder(b, o.puan, o.ayrinti, 0), 'reddedildi', 'süreden hızlı');
+  // Önbellekteki eski sayfanın 2. sürüm kaydı eski kuralla oynatılır (pabuçla zıplarken alttaki simitler sayılmaz); 3. sürüm diye gönderilirse puan tutmaz.
+  for (const [surum, durum] of [[2, 'onayli'], [3, 'reddedildi']]) {
+    do {
+      b = await basla('kosu');
+      o = kosuOyna(b.tohum, 9, { surum: 2 });
+    } while (kosu.yenidenOyna(b.tohum, o.ayrinti.kademe, o.ayrinti.adim, o.ayrinti.girdi)?.puan === o.puan);
+    assert.equal(await gonder(b, o.puan, { ...o.ayrinti, surum }), durum, surum + '. sürüm');
+  }
 
   // Günün Koşusu: tohum biletin gününden, yükseltme yok, günde ilk üç bilet.
   await gir();

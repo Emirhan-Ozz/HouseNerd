@@ -1,13 +1,13 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=22';
-import { T, dil } from './dil.js?v=22';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=22';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=29';
-import { sembolSvg, seker } from './sekerler.js?v=22';
-import { cal } from './ses.js?v=22';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=23';
+import { T, dil } from './dil.js?v=23';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=23';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
+import { sembolSvg, seker } from './sekerler.js?v=23';
+import { cal } from './ses.js?v=23';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=22'), harita: () => import('./sayfa-harita.js?v=22'), oyna: () => import('./sayfa-oyun.js?v=22'), gunluk: () => import('./sayfa-oyun.js?v=22'), telas: () => import('./sayfa-oyun.js?v=22'), defter: () => import('./sayfa-defter.js?v=22'), siralama: () => import('./sayfa-siralama.js?v=22'), profil: () => import('./sayfa-siralama.js?v=22') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=23'), harita: () => import('./sayfa-harita.js?v=23'), oyna: () => import('./sayfa-oyun.js?v=23'), gunluk: () => import('./sayfa-oyun.js?v=23'), telas: () => import('./sayfa-oyun.js?v=23'), defter: () => import('./sayfa-defter.js?v=23'), siralama: () => import('./sayfa-siralama.js?v=23'), profil: () => import('./sayfa-siralama.js?v=23') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = async d => { if (kok.classList.contains('oyunda') && WN.oyun?.suruyor && !await sor(T('Oyun baştan başlasın mı?', 'Restart the game?'), T('Dil değişince süren oyun baştan başlar.', 'Changing the language restarts the game in progress.'), T('Değiştir', 'Change'))) return; D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };

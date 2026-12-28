@@ -18,7 +18,7 @@ export class Hat {
     w.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } if (this.w === w) this.gelen(m); };
     w.onclose = () => { clearInterval(this.nabiz); if (this.w !== w) return; for (const [kod, k] of this.kanal) { k.acik = false; if (k.kim.size) { k.kim.clear(); this.o.kimler(kod, []); } } this.o.durum?.(false); if (this.istenen) this.bekS = setTimeout(() => this.baglan(), Math.min(30000, 800 * 2 ** this.deneme++)); };
   }
-  katil(kod) { this.yolla(this.konu(kod), 'phx_join', { config: { broadcast: { self: false, ack: false }, presence: { key: this.o.anahtar }, private: false } }); }
+  katil(kod) { this.yolla(this.konu(kod), 'phx_join', { config: { broadcast: { self: false, ack: false }, presence: { key: this.o.anahtar, enabled: true }, private: false } }); }
   gelen(m) {
     const kod = String(m.topic || '').replace('realtime:nerd-', ''), k = this.kanal.get(kod); if (!k) return; const p = m.payload || {};
     if (m.event === 'phx_reply') { if (k.acik || p.status !== 'ok') return; k.acik = true; k.izSon = 'null'; if (k.bilgi) this.iz(kod, k.bilgi); k.kuyruk.splice(0).forEach(x => this.gonder(kod, x)); this.o.girdi?.(kod); }

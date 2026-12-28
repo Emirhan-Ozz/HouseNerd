@@ -1,10 +1,10 @@
 // Sürüş biçimi başına en yüksek skor, yanında metre ve araba. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { D } from './kayit.js?v=17';
-import { T } from './dil.js?v=17';
-import { oda, odaAc } from './oda.js?v=17';
-import { vurguKur } from './uygulama.js?v=17';
-import { MOD } from './modlar.js?v=17';
-import { ARABA } from './araclar.js?v=17';
+import { D } from './kayit.js?v=18';
+import { T } from './dil.js?v=18';
+import { oda, odaAc } from './oda.js?v=18';
+import { vurguKur } from './uygulama.js?v=18';
+import { MOD } from './modlar.js?v=18';
+import { ARABA } from './araclar.js?v=18';
 const modlar = Object.entries(MOD).map(([id, m]) => ({ id, ad: m.ad }));
 const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan), ek: [a.metre !== undefined && `${sayi(a.metre)} m`, ARABA[a.araba] && T(...ARABA[a.araba].ad)] });
 // Arkadaki yol, Skorlar'daki gibi. Sahne açılamasa da liste okunur.

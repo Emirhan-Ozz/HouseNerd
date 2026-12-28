@@ -1,8 +1,8 @@
 // Yeni mekânların ve temaların eşyaları; esyalar.js'teki listeye eklenir. Kurallar aynı: binanın cephesi z=0'da +z'ye bakar, kaldırım eşyasının tabanı y=0'dadır.
 // Sokağın üstünden (|x| < 3,4) geçen hiçbir şey martının uçtuğu 12-19 metre arasına giremez; test/orgu.mjs bakar.
-import { M } from './gl.js?v=19'; import { MAL as L } from './cizer.js?v=19'; import { TUR } from './parkur.js?v=19';
-import { ORGULER, sin, cos, PI, KOYU, KREM, AHSAP, AHSAPK, DEMIR, KIR, SARI, YAPRAK, YAPRAKA, BEYAZ, r, sec, yesil, tac, gozluk, duvar, kapi, cicek, balkon, ipK, tenteUzun, duz } from './esyalar.js?v=19';
-export { ORGULER, yukle } from './esyalar.js?v=19';
+import { M } from './gl.js?v=21'; import { MAL as L } from './cizer.js?v=21'; import { TUR } from './parkur.js?v=21';
+import { ORGULER, sin, cos, PI, KOYU, KREM, AHSAP, AHSAPK, DEMIR, KIR, SARI, YAPRAK, YAPRAKA, BEYAZ, r, sec, yesil, tac, gozluk, duvar, kapi, cicek, balkon, ipK, tenteUzun, duz } from './esyalar.js?v=21';
+export { ORGULER, yukle } from './esyalar.js?v=21';
 const PEMBE = '#ff2a8f', MAVI = '#1ad1ff', MORN = '#a24bff', YESILN = '#35ffa8', KARB = '#f3f7ff', KOYUM = '#1a1238', CIC = ['#ff5fa2', '#ffcf3d', '#ff5a4f', '#ffffff', '#c77bff'], AMP = ['#ffd76a', '#ff5a5a', '#6fe07a', '#6fb8ff'];
 const yildizN = (o, x, y, z, b, renk) => { const p = Array.from({ length: 11 }, (_, i) => { const a = i / 10 * 6.283 + PI / 2, q = i % 2 ? .45 : 1; return [x + cos(a) * b * q, y + sin(a) * b * q, z]; }); o.neon(p, renk, b * .1); };
 const tepeli = (o, x, y, z, b, h, renk, n = 7) => { o.renk(renk, L.mat).yr(M.tasi(x, y, z)).torna([[b, 0], [b * .72, h * .3], [b * .4, h * .66], [0, h]], n); };
