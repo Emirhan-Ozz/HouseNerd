@@ -1,5 +1,5 @@
 // Görevler: üçerli takımlar. Üçü bitince puan çarpanı kalıcı olarak bir artar, sıradaki takım gelir.
-import { D, sakla, carpan, AZAMI } from './kayit.js?v=20'; import { T } from './dil.js?v=20'; import { sayi } from './parca.js?v=20'; import { SEMT_BOY } from './mekan.js?v=20'; import { gucAdi } from './guc.js?v=20'; import { rng } from './parkur.js?v=20';
+import { D, sakla, carpan, AZAMI } from './kayit.js?v=21'; import { T } from './dil.js?v=21'; import { sayi } from './parca.js?v=21'; import { SEMT_BOY } from './mekan.js?v=21'; import { gucAdi } from './guc.js?v=21'; import { rng } from './parkur.js?v=21';
 const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
 /** tip → [koşudan ölçülen değer, türkçe metin, ingilizce metin, simge] ; metinler (yazıyla sayı, tek koşuda mı, sayı) alır */
 const TIP = {

@@ -4,7 +4,8 @@
 import { Kosu, ADIM, SURE } from './motor.js';
 import { karma } from './parkur.js';
 
-export const SURUM = 2, ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika
+/** 3: Zıpzıp Pabuç'la zıplarken alttaki simitler de toplanır. 2. sürümün kaydı eski kuralla oynatılır: önbellekteki eski sayfadan gelen skor da geçer. */
+export const SURUM = 3, SURUMLER = [2, 3], ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika
 const HARF = { sol: 'L', sag: 'R', zipla: 'Z', kay: 'K' }, IS = { L: 'sol', R: 'sag', Z: 'zipla', K: 'kay' };
 const GUCLER = Object.keys(SURE);
 
@@ -23,7 +24,8 @@ export function girdiYaz(kayit, n) {
 }
 
 /** { puan, metre, sureMs } ya da kayıt bozuk, kurala aykırı ya da süre dolduysa null. */
-export function yenidenOyna(tohum, kademe, adim, girdi, sonZaman = Infinity) {
+export function yenidenOyna(tohum, kademe, adim, girdi, sonZaman = Infinity, surum = SURUM) {
+  if (!SURUMLER.includes(surum)) return null;
   if (!Number.isInteger(tohum) || tohum < 0 || tohum > 0xffffffff) return null;
   if (typeof kademe !== 'string' || !/^[0-6]{5}$/.test(kademe)) return null;
   if (!Number.isInteger(adim) || adim < 1 || adim > ADIM_SINIRI) return null;
@@ -35,7 +37,7 @@ export function yenidenOyna(tohum, kademe, adim, girdi, sonZaman = Infinity) {
     if (an >= adim) return null;
     tuslar.push([an, IS[harf]]);
   }
-  const k = new Kosu({ tohum, kademe: Object.fromEntries(GUCLER.map((g, i) => [g, +kademe[i]])) });
+  const k = new Kosu({ tohum, altTopla: surum > 2, kademe: Object.fromEntries(GUCLER.map((g, i) => [g, +kademe[i]])) });
   for (let i = 0, j = 0; i < adim; i++) {
     if (k.bitti || i % 1200 === 0 && performance.now() >= sonZaman) return null;
     while (j < tuslar.length && tuslar[j][0] === i) k.girdi(tuslar[j++][1]);
