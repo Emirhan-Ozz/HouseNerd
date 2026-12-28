@@ -1,6 +1,7 @@
 import { yenidenOyna, SURUM } from '../_shared/motor/blocknerd/tekrar.js';
 import { yenidenOyna as candyOyna, SURUM as CANDY_SURUM } from '../_shared/motor/candynerd/tekrar.js';
 import { yenidenOyna as kosuOyna, gunTohumu, SURUMLER as KOSU_SURUMLER } from '../_shared/motor/runnerd/tekrar.js';
+import { yenidenOyna as surusOyna, MODLAR as SURUS_MODLARI } from '../_shared/motor/fastnerd/tekrar.js';
 
 import { CORS, yanit, govdeOku } from '../_shared/istek.js';
 
@@ -51,7 +52,18 @@ export function runnerd({ mod, tohum, gun, ayrinti, puan }, sonZaman = performan
   return { puan, ayrinti: { metre: s.metre, sure_ms: s.sureMs } };
 }
 
-const motorlar = new Map([['runnerd/kosu', runnerd], ['runnerd/gunluk', runnerd], ['blocknerd/sonsuz', blocknerd], ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd]]);
+export function fastnerd(kayit, sonZaman = performance.now() + 2 * TEKRAR_MS) {
+  if (!Number.isSafeInteger(kayit.puan)) return null;
+  const s = surusOyna(kayit, sonZaman);
+  if (!s || s.puan !== kayit.puan || s.metre !== kayit.ayrinti.metre || s.metre <= 5) return null;
+  return { puan: s.puan, ayrinti: { metre: s.metre, araba: s.araba, sure_ms: s.sure_ms } };
+}
+
+const motorlar = new Map([
+  ['runnerd/kosu', runnerd], ['runnerd/gunluk', runnerd], ['blocknerd/sonsuz', blocknerd],
+  ['candynerd/bolum', candynerd], ['candynerd/telas', candynerd],
+  ...SURUS_MODLARI.map(mod => ['fastnerd/' + mod, fastnerd]),
+]);
 
 export function dogrulayici({ oturum, rpc }, istekMs = ISTEK_MS) {
   return async istek => {

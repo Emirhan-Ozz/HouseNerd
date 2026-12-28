@@ -1,11 +1,19 @@
 // Sürüş motoru: yol, trafik, çarpışma, puan, güçler ve yol olayları. Ekrandan habersizdir; adım süresi sabittir, aynı tohum aynı yolu verir.
-import { TRAFIK, ARABA, METRE, KMS } from './araclar.js?v=18'; import { uzunluk } from './kelime.js?v=18';
+import { TRAFIK, ARABA, METRE, KMS } from './araclar.js?v=19'; import { uzunluk } from './kelime.js?v=19';
 export const SER = 3.5, SAYI = 4, GOR = 104, ARKA = 26, ADIM = 1 / 120;
 export const seritX = i => (i - (SAYI - 1) / 2) * SER;
 const { abs, min, max, sign, exp, sin, cos, PI } = Math, kis = (v, a, b) => min(b, max(a, v)), ara = (a, b, t) => a + (b - a) * t;
 /** Tekrarlanabilir rastgele sayı */
 export const rastgele = t => { let a = t >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
 export const tohumla = y => { let h = 2166136261; for (const c of String(y)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+// Rastgele karşılaştırıcıyla sort, tarayıcı ve Edge'de farklı sayıda tohum adımı tüketebilir.
+function karistir(liste, r) {
+  for (let i = liste.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [liste[i], liste[j]] = [liste[j], liste[i]];
+  }
+  return liste;
+}
 export const DUNYALAR = ['classic', 'classic-dark', 'aqua', 'neon', 'granite', 'chill', 'ruby', 'forest', 'retro', 'gold', 'stardust', 'ekim29', 'nisan23', 'xmas'];
 /** HIZLI: arabalar tavan hızına, yazılan sürenin bu katında yaklaşır · TASMA: tavandan sonra saniyede kazanılan hız */
 export const TURBOY = 1500, HIZLI = .86, TASMA = .06;
@@ -18,13 +26,13 @@ export function cekYer(e, u, m) { const c = e.cek, k = u * u * (3 - 2 * u), t = 
 export class Motor {
   /** mod: sonsuz | ters | tur | sure | gunluk · araba: ARABA kimliği · g: geliştirme seviyeleri · carpan: görev seviyesinden gelen puan çarpanı · soz: toplanacak kaçıncı kelime (kelime.js) */
   constructor({ tohum = 1, mod = 'sonsuz', araba = 'karton', dunya = 'classic', g = {}, carpan = 1, rekor = 0, sakin = false, soz = 0 } = {}) {
-    Object.assign(this, { mod, arabaId: araba, a: ARABA[araba], g, taban: carpan, rekor, sakin, soz }); this.r = rastgele(tohum); this.ters = mod === 'ters';
+    Object.assign(this, { mod, arabaId: araba, a: ARABA[araba], g, taban: carpan, rekor, sakin, soz, tohum, ham: 0 }); this.r = rastgele(tohum); this.ters = mod === 'ters';
     this.donus = this.a.donus * (1 - .045 * (g.direksiyon || 0)); this.ust = this.a.ust + 1.5 * (g.motor || 0); this.bas = this.a.bas + .5 * (g.motor || 0);
     this.t = 0; this.s = 0; this.gaz = 0; this.v = this.bas * .4; this.seri = this.ters ? 2 : 1; this.onceki = this.seri; this.x = seritX(this.seri); this.vx = 0; this.y = 0; this.hava = 0; this.havaT = 0; this.puan = 0; this.para = 0; this.kombo = 0; this.komboT = 0; this.enKombo = 0;
     this.nitroD = .2; this.nitroT = 0; this.guc = { miknatis: 0, yavas: 0, iki: 0, dev: 0 }; this.kalkan = this.a.huy === 'kalkan' ? 1 : 0; this.koruma = 0; this.harf = 0; this.nerdT = 0; this.cizik = 0; this.bitti = false; this.neden = '';
     this.arac = []; this.esya = []; this.olay = []; this.no = 0; this.sonModel = []; this.birik = 0; this.aralik = 20; this.engel = null; this.uyari = null; this.polis = null; this.kornaT = 0; this.havadaMi = 0; this.sonGecen = { t: -9, x: 0 }; this.zekaT = 0; this.bakT = 0; this.devam = 0;
     this.paraS = 60; this.gucS = 170 + this.r() * 90; this.harfS = 110 + this.r() * 80; this.rampaS = 330 + this.r() * 200; this.olayS = 420 + this.r() * 160; this.radarS = 620; this.tunelS = 760 + this.r() * 500; this.tunel = null; this.sonGuc = ''; this.sonOlay = '';
-    this.dunyalar = [{ s: 0, id: dunya }]; if (mod === 'tur') { const l = DUNYALAR.filter(d => d !== dunya); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(this.r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } this.sirada = l; this.kapiEkle(); } this.dNo = 0;
+    this.dunyalar = [{ s: 0, id: dunya }]; if (mod === 'tur') { this.sirada = karistir(DUNYALAR.filter(d => d !== dunya), this.r); this.kapiEkle(); } this.dNo = 0;
     this.kalan = mod === 'sure' ? 32 : Infinity; this.kapi = mod === 'sure' ? { s: 420, n: 1 } : null;
     this.ist = { yakin: 0, jilet: 0, arasi: 0, sollama: 0, serit: 0, rampa: 0, ezik: 0, savrulan: 0, nitro: 0, guc: 0, nerd: 0, enHiz: 0, polis: 0, yolver: 0, koni: 0, korna: 0, tersM: 0, elmas: 0, havada: 0, kapi: 0, temizM: 0 }; this.temizS = 0;
     for (let i = 0; i < 5; i++) this.dogur(38 + this.bas * .7 + i * 15);
@@ -35,10 +43,13 @@ export class Motor {
   get zor() { return 1 - exp(-this.s / 2300); }
   get metre() { return this.s * METRE; }
   get kms() { return KMS(this.v); }
-  get carpan() { return (this.taban + min(20, this.kombo) * .1) * this.a.carp * (this.guc.iki > 0 ? 2 : 1) * (this.nerdT > 0 ? 3 : 1) * (this.ters && this.x < 0 ? 2 : 1); }
+  get anlikCarpan() { return (this.guc.iki > 0 ? 2 : 1) * (this.nerdT > 0 ? 3 : 1) * (this.ters && this.x < 0 ? 2 : 1); }
+  get komboEki() { return min(20, this.kombo) * .1; }
+  get carpan() { return (this.taban + this.komboEki) * this.a.carp * this.anlikCarpan; }
+  get hamCarpan() { return (1 + this.komboEki) * this.anlikCarpan; }
   temelHiz() { const u = this.ust; return u - (u - this.bas) * exp(-this.gaz / (this.a.sure * HIZLI)) + this.gaz * TASMA; }
   dunyaAt(s) { let d = this.dunyalar[0]; for (const x of this.dunyalar) if (x.s <= s) d = x; return d.id; }
-  kapiEkle() { const n = this.dunyalar.length; if (!this.sirada.length) this.sirada = DUNYALAR.filter(d => d !== this.dunyalar[n - 1].id).sort(() => this.r() - .5); this.dunyalar.push({ s: n * TURBOY, id: this.sirada.shift() }); }
+  kapiEkle() { const n = this.dunyalar.length; if (!this.sirada.length) this.sirada = karistir(DUNYALAR.filter(d => d !== this.dunyalar[n - 1].id), this.r); this.dunyalar.push({ s: n * TURBOY, id: this.sirada.shift() }); }
 
   /* ---------- oyuncunun komutları ---------- */
   git(yon) { if (this.bitti) return false; const y = kis(this.seri + yon, 0, SAYI - 1); if (y === this.seri) { this.bildir('kenar', { yon }); return false; } if (abs(this.x - seritX(this.seri)) < SER * .5) this.onceki = this.seri; this.seri = y; this.ist.serit++; this.bildir('serit', { yon }); return true; }
@@ -56,7 +67,7 @@ export class Motor {
   kapaliMi(seri, s, pay = 0) { const e = this.engel; return !!e && e.seri.includes(seri) && s > e.s0 - pay && s < e.s1 + 6; }
   dogur(uzak = GOR) {
     const z = this.zor, r = this.r, s = this.s + uzak + r() * 6, kume = [], ek = (i, k, id) => { const m = id || this.model(), v = this.arac0(i, s + k, m); if (v.v < 0) v.s += 34; if (this.bosMu(i, v.s, v.b) && kume.every(q => q.seri !== i || abs(q.s - v.s) > (q.b + v.b) / 2 + 3)) kume.push(v); };
-    const q = r(), sr = [0, 1, 2, 3].sort(() => r() - .5);
+    const q = r(), sr = karistir([0, 1, 2, 3], r);
     if (q < .5 - z * .3) ek(sr[0], 0); else if (q < .82 - z * .22) { ek(sr[0], 0); ek(sr[1], r() * 9 - 2); } else if (q < .93 - z * .08) { const bos = sr[3]; for (let i = 0; i < 4; i++) if (i !== bos) ek(i, r() * 5); } else { let i = r() < .5 ? 0 : 3; const yon = i ? -1 : 1; for (let k = 0; k < 4; k++, i += yon) ek(i, k * (9 + this.v * .28)); }
     for (let n = kume.length; n > 0; n--) { if (this.ulas(kume)) { this.arac.push(...kume); return kume.length; } kume.splice(Math.floor(r() * kume.length), 1); } return 0;
   }
@@ -108,7 +119,7 @@ export class Motor {
     if (this.rampaS < u) { const i = bosS(); if (!this.arac.some(v => abs(v.x - seritX(i)) < 2 && abs(v.s - this.rampaS) < v.b / 2 + 5)) { this.esyaKoy('rampa', i, this.rampaS); const L = max(24, this.v * 1.02) * (this.a.huy === 'yay' ? 1.3 : 1); for (let k = 1; k < 7; k++) { const t = k / 7; this.esyaKoy('para', i, this.rampaS + 1.8 + L * t, { h: 4 * 3.7 * t * (1 - t) }); } } this.rampaS += 430 + r() * 420; }
     if (this.olayS < u) this.olayCikar();
     if (this.tunelS < u && this.mod !== 'tur') { this.tunel = { s0: this.tunelS, s1: this.tunelS + 150 + r() * 130 }; this.tunelS += 1100 + r() * 900; }
-    if (this.radarS < this.s) { this.radarS += 480 + r() * 260; if (this.kms > 95) { const p = Math.round(this.kms * 2); this.puan += p; this.bildir('radar', { kms: this.kms, puan: p }); } }
+    if (this.radarS < this.s) { this.radarS += 480 + r() * 260; if (this.kms > 95) { const p = Math.round(this.kms * 2); this.puan += p; this.ham += p; this.bildir('radar', { kms: this.kms, puan: p }); } }
   }
 
   /* ---------- yol olayları ---------- */
@@ -148,7 +159,7 @@ export class Motor {
   polisBit(sure) { this.polis.gidis = 1; this.ist.polis++; this.bildir('polisbitti', { sure }); this.puanla(sure ? 1000 : 1500, 'ektin', this); }
 
   /* ---------- puan ---------- */
-  puanla(n, ad, v) { const p = Math.round(n * this.carpan); this.puan += p; this.bildir('puan', { neden: ad, puan: p, v, kombo: this.kombo }); return p; }
+  puanla(n, ad, v) { const p = Math.round(n * this.carpan); this.puan += p; this.ham += Math.round(n * this.hamCarpan); this.bildir('puan', { neden: ad, puan: p, v, kombo: this.kombo }); return p; }
   komboArt() { this.kombo++; this.komboT = 5; this.enKombo = max(this.enKombo, this.kombo); if (this.mod === 'sure') this.kalan += .4; }
   gecis(v) {
     v.gecti = true; if (v.sabit) return; this.ist.sollama++; const dolgu = (this.a.huy === 'nitro' ? 1.4 : 1); if (this.havaT > 0) return;
@@ -181,7 +192,7 @@ export class Motor {
     const hv = this.temelHiz() * (this.nitroT > 0 ? 1.55 : this.nerdT > 0 ? 1.2 : 1); this.v += kis(hv - this.v, -30 * d, (this.nitroT > 0 ? 40 : 11) * d); const ds = this.v * d; this.s += ds; ist.enHiz = max(ist.enHiz, this.kms);
     const hx = seritX(this.seri), fx = hx - this.x, yh = SER / this.donus, vx = sign(fx) * min(yh * 1.25, abs(fx) * 4.4 / this.donus + .4); this.vx += (vx - this.vx) * min(1, dt * 30); if (abs(this.vx * dt) >= abs(fx) && abs(fx) < .05) { this.x = hx; this.vx = 0; } else this.x += this.vx * dt;
     if (this.havaT > 0) { this.havaT = max(0, this.havaT - d); const t = 1 - this.havaT / this.havaTam; this.y = 4 * 3.7 * t * (1 - t); ist.havada += d; if (!this.havaT) { this.y = 0; this.bildir('indi'); for (const v of this.arac) if (!v.ezik && abs(v.x - this.x) < 2.2 && abs(v.s - this.s) < (v.b + this.a.b) / 2 + 1) { v.ezik = 2; ist.ezik++; this.puanla(250, 'ustune', v); this.bildir('ez', { v }); } this.koruma = max(this.koruma, .45); } }
-    this.puan += ds * METRE * (this.v / 26) * this.carpan; if (this.ters && this.x < 0) ist.tersM += ds * METRE; ist.temizM = max(ist.temizM, (this.s - this.temizS) * METRE);
+    const yolPuani = ds * METRE * (this.v / 26); this.puan += yolPuani * this.carpan; this.ham += yolPuani * this.hamCarpan; if (this.ters && this.x < 0) ist.tersM += ds * METRE; ist.temizM = max(ist.temizM, (this.s - this.temizS) * METRE);
     // trafik
     this.zekaT += d; if (this.zekaT > .05) { this.zeka(this.zekaT); this.zekaT = 0; } this.enYakin = 9; const bb = this.a.b / 2, eb = this.a.e / 2;
     for (let i = this.arac.length - 1; i >= 0; i--) {
@@ -194,7 +205,7 @@ export class Motor {
     // eşyalar
     const mk = this.guc.miknatis > 0 || this.nerdT > 0, mR = mk ? 19 + 3 * (this.g.miknatis || 0) : this.a.huy === 'miknatis' ? 8 : 0; for (let i = this.esya.length - 1; i >= 0; i--) {
       const e = this.esya[i], g = e.s - this.s; if (g < -ARKA) { this.esya.splice(i, 1); continue; } if (g > 30) continue; if (e.cek) { const c = e.cek; if ((c.u += d / c.sn) >= 1) { this.esya.splice(i, 1); this.topla(e); continue; } const y = cekYer(e, c.u, this); e.x = y[0]; e.h = y[1]; e.s = this.s + y[2]; } else if (mR && (e.tur === 'para' || e.tur === 'elmas') && g < mR && g > -4) e.cek = { u: 0, sn: kis(max(0, g) / max(8, this.v) * .82, .24, .6), x: e.x, h: e.h, g, v: this.v, don: (e.no % 2 ? 1 : -1) * (1 + (e.no * .37) % .5) };
-      const g2 = e.s - this.s, px = abs(e.x - this.x); if (e.tur === 'koni') { if (px < eb + .3 && abs(g) < bb + .2 && this.y < 1) { this.esya.splice(i, 1); ist.koni++; this.puan += 10; this.bildir('koni', { e }); } continue; } if (e.tur === 'rampa') { if (g < bb * .6 && g > -1.5 && px < 1.5 && !this.havaT) this.topla(e); continue; }
+      const g2 = e.s - this.s, px = abs(e.x - this.x); if (e.tur === 'koni') { if (px < eb + .3 && abs(g) < bb + .2 && this.y < 1) { this.esya.splice(i, 1); ist.koni++; this.puan += 10; this.ham += 10; this.bildir('koni', { e }); } continue; } if (e.tur === 'rampa') { if (g < bb * .6 && g > -1.5 && px < 1.5 && !this.havaT) this.topla(e); continue; }
       if (e.cek ? e.cek.u > .8 && abs(g2) < bb + .5 : abs(g) < bb + .9 && px < eb + .75 && abs(e.h - this.y) < 1.9) { this.esya.splice(i, 1); this.topla(e); }
     }
     if (this.supur) { this.supur = false; this.esya = this.esya.filter(q => q.tur !== 'para' || q.s < this.paraS); }

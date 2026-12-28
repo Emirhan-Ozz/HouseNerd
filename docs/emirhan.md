@@ -32,6 +32,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 ## Canlıda denenecekler
 
+- FastNerd için `20261227200300_hn_fastnerd.sql` dosyasını uygula ve site sürümü 19'dan önce `hn-dogrula`yı yeniden yayınla (7. adım). Sonra bir üyeyle normal sürüş ve Günün Yolu'nda bitiş sırasını, sıralamadaki metre ve arabayı, profildeki en iyi sürüşleri doğrula.
+
 - RunNerd: üye olarak bir serbest koşu ve bir Günün Koşusu bitir. Sonuç ekranında sıran, sıralamada puan ve metre, profilde "En iyi koşular" görünmeli. Telefonla ve bilgisayarla ayrı ayrı dene: farklı tarayıcı motorunda da "kabul edilmedi" çıkmamalı. Fonksiyon günlüğünde hata olmamalı.
 
 - CandyNerd: üye olarak 1. ve 2. bölümü geç, bir Telaş turu oyna. Sıralamada "Bölüm 2" ve toplam yıldız, Telaş sekmesinde puan görünmeli. Fonksiyon günlüğünde hata olmamalı. Başka tarayıcıdan adına tıklayınca bölüm listesi açılmalı.

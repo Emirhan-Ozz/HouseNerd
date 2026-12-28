@@ -23,6 +23,8 @@ import { Konum, uci, alinan, nereden, P } from '../../oyunlar/chessnerd/assets/j
 import { Kosu, Surucu, ADIM } from '../../oyunlar/runnerd/assets/js/motor.js';
 import { rng, karma } from '../../oyunlar/runnerd/assets/js/parkur.js';
 import * as kosu from '../../oyunlar/runnerd/assets/js/tekrar.js';
+import { Motor as SurusMotoru, Bot as SurusBotu, ADIM as SURUS_ADIMI } from '../../oyunlar/fastnerd/assets/js/motor.js';
+import * as surus from '../../oyunlar/fastnerd/assets/js/tekrar.js';
 
 const dizin = new URL('../migrations/', import.meta.url);
 // Taşınmış düzende taraf satırı hangi oyunun bölümüne gideceğini de söyler.
@@ -483,6 +485,111 @@ test('RunNerd · 20 koşu sunucuda aynı skoru verir; değiştirilmiş kayıt re
   assert.ok(kosular.every((x, i) => !i || x.puan <= kosular[i - 1].puan));
 });
 
+test('FastNerd · 20 sürüş Edge ile aynı skoru verir, değiştirilmiş kayıt reddedilir', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  await db.exec(await readFile(new URL('20261227200300_hn_fastnerd.sql', dizin), 'utf8'));
+  const uye = randomUUID();
+  await db.query('insert into auth.users values ($1)', [uye]);
+  await db.query("insert into public.profiles(id,username) values ($1,'surucu')", [uye]);
+  const sql = async (q, p) => (await db.query(q, p)).rows[0]?.r;
+  const gir = async rol => {
+    await db.exec(rol ? 'set role ' + rol : 'reset role');
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [rol === 'authenticated' ? uye : '']);
+  };
+  const edge = dogrulayici({
+    oturum: async () => ({ id: uye }),
+    rpc: async (ad, p) => {
+      await gir('service_role');
+      return ad === 'hn_tekrar_oku' ? sql('select public.hn_tekrar_oku($1,$2) r', [p.p_sahip, p.p_bilet])
+        : sql('select public.hn_tekrar_kesinlestir($1,$2,$3,$4) r',
+          [p.p_sahip, p.p_bilet, p.p_puan, p.p_ayrinti ? JSON.stringify(p.p_ayrinti) : null]);
+    },
+  });
+  const gun = await sql("select to_char(now() at time zone 'Europe/Istanbul','YYYY-MM-DD') r");
+  const basla = async mod => {
+    await gir('authenticated');
+    const b = await sql("select public.hn_basla('fastnerd',$1,$2) r", [mod, uye]);
+    assert.equal(b.ok, true);
+    return b;
+  };
+  const gonder = async (b, o, sureMs = 60_000) => {
+    await gir('authenticated');
+    const r = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, o.puan, JSON.stringify(o.ayrinti)]);
+    assert.equal(r.durum, 'bekliyor');
+    await gir();
+    await db.query('update public.hn_sonuc set sure_ms = $2 where bilet = $1', [b.bilet, sureMs]);
+    const y = await edge(edgeBilet(b.bilet));
+    assert.equal(y.status, 200);
+    return (await y.json()).durum;
+  };
+  function sur(mod, b, i) {
+    const secim = mod === 'gunluk' ? surus.gunAyari(gun) : {
+      tohum: b.tohum, araba: ['ralli', 'karton', 'roketli', 'cabrio'][i % 4],
+      dunya: i % 2 ? 'retro' : 'classic', g: { motor: i % 6, direksiyon: 5, nitro: 3, iki: 2 },
+      soz: i, sakin: i % 2 === 1,
+    };
+    const m = new SurusMotoru({ mod, ...secim, carpan: 4 });
+    const bot = new SurusBotu(m, { tohum: i + 1 }), tuslar = [];
+    let adim = 0;
+    for (; adim < 3600 && !m.bitti; adim++) {
+      if (adim % 180 === 0 && m.korna()) tuslar.push([adim, 'K']);
+      const once = m.seri, nitro = m.ist.nitro;
+      bot.adim(SURUS_ADIMI);
+      if (m.seri !== once) tuslar.push([adim, m.seri < once ? 'L' : 'R']);
+      if (m.ist.nitro > nitro) tuslar.push([adim, 'N']);
+      m.adim(SURUS_ADIMI);
+      m.olay.length = 0;
+    }
+    assert.ok(m.puan > m.ham);
+    return { puan: Math.round(m.ham), ayrinti: { surum: surus.SURUM, tohum: secim.tohum,
+      dunya: secim.dunya, araba: secim.araba, soz: secim.soz ?? 0, sakin: secim.sakin ?? false,
+      kademe: surus.kademeYaz(secim.g), adim, girdi: surus.girdiYaz(tuslar, adim), metre: Math.floor(m.metre) } };
+  }
+
+  const rekor = new Map();
+  for (let i = 0; i < 20; i++) {
+    const mod = i < 17 ? surus.MODLAR[i % 4] : 'gunluk', b = await basla(mod), o = sur(mod, b, i);
+    assert.equal(await gonder(b, o), 'onayli', mod + ' ' + i);
+    if (!rekor.has(mod) || o.puan > rekor.get(mod).puan) rekor.set(mod, o);
+  }
+  const kurcala = [
+    o => { o.puan++; },
+    o => { o.ayrinti.tohum = (o.ayrinti.tohum + 1) >>> 0; },
+    o => { o.ayrinti.adim -= 120; },
+    o => { o.ayrinti.girdi += 'X'; },
+    o => { o.ayrinti.girdi = ''; },
+    o => { o.ayrinti.kademe = '60000000'; },
+    o => { o.ayrinti.metre++; },
+    o => { o.ayrinti.araba = 'karton'; },
+  ];
+  for (const [i, degistir] of kurcala.entries()) {
+    const b = await basla('sonsuz'), o = sur('sonsuz', b, 0);
+    degistir(o);
+    assert.equal(await gonder(b, o), 'reddedildi', 'değişiklik ' + i);
+  }
+  const erken = await basla('sure');
+  assert.equal(await gonder(erken, sur('sure', erken, 0), 0), 'reddedildi');
+  const dorduncu = await basla('gunluk');
+  assert.equal(await gonder(dorduncu, sur('gunluk', dorduncu, 0)), 'reddedildi');
+
+  await gir('anon');
+  for (const [mod, o] of rekor) {
+    const l = await sql("select public.hn_siralama('fastnerd',$1) r", [mod]);
+    assert.equal(l.toplam, 1);
+    assert.equal(l.satirlar[0].puan, o.puan);
+    assert.deepEqual(l.satirlar[0].ayrinti, { metre: o.ayrinti.metre, araba: o.ayrinti.araba });
+  }
+  const profil = await sql("select public.hn_fastnerd_en_iyi('SURUCU') r");
+  assert.equal(profil.satirlar.length, 20);
+  for (const [mod, o] of rekor) {
+    const ilk = profil.satirlar.find(s => s.mod === mod);
+    assert.deepEqual([ilk.puan, ilk.metre, ilk.araba], [o.puan, o.ayrinti.metre, o.ayrinti.araba]);
+  }
+});
+
 test('hn_kayit · izinler, sürüm, sınırlar ve hesabın silinmesi', async t => {
   const db = new PGlite();
   t.after(() => db.close());
@@ -668,7 +775,8 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
         }
       }
       assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'candynerd', 'candynerd',
-        'chessnerd', ...Array(18).fill('noworrynerd'), 'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
+        'chessnerd', ...Array(5).fill('fastnerd'), ...Array(18).fill('noworrynerd'),
+        'runnerd', 'runnerd', 'runnerd', 'tennisnerd'].map(oyun => ({ oyun })));
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });
