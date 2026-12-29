@@ -1,5 +1,5 @@
 // Sahne: motorun durumunu three.js ile ekrana koyar. Kurallara karışmaz, yalnız okur ve olayları gösterir.
-import { Olcer } from '../../../ortak/js/kare.js?v=30';
+import { Olcer } from '../../../ortak/js/kare.js?v=31';
 import * as U from 'three'; import { ORTAK, cizgiMalzeme, murekkep, ciz } from './malzeme.js?v=20'; import { yont } from './yontu.js?v=20'; import { Kurucu, gokMalzeme } from './kurucu.js?v=20'; import { DUNYA } from './dunyalar2.js?v=20'; import { dusmanModel } from './model-dusman.js?v=20'; import { Nerdy, ATILAN, konukCiz } from './model-nerdy.js?v=20'; import { Yer, Parca, Izler, Isinlar, Ust, ISARET as I, P } from './efekt.js?v=20'; import { Isle } from './isle.js?v=20'; import { DUSMAN } from './dusmanlar.js?v=20'; import { KONUK } from './konuklar.js?v=20'; import { ODUL, simgeCiz } from './simge.js?v=20'; import { rastgele } from './dalgalar.js?v=20'; import { KURAL } from './dalgalar.js?v=20';
 const TAU = Math.PI * 2, K = '#14121f', kis = (v, a, b) => Math.max(a, Math.min(b, v)), sec = l => l[Math.floor(Math.random() * l.length)];
 const HUYR = { zirhli: '#4fb4ff', hizli: '#ffe14a', dikenli: '#ff8a1f', ikiz: '#c98bff', dev: '#ff5a3d', vampir: '#ff2f6a' }, HUYM = {};

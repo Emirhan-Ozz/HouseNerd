@@ -11,7 +11,7 @@ import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg
 import { ses, titre } from './ses.js?v=20';
 import { eko } from './uygulama.js?v=21';
 import { skorKutusu } from './skor.js?v=20';
-import { yarisim } from '../../../ortak/js/arkadas.js?v=30';
+import { yarisim } from '../../../ortak/js/arkadas.js?v=31';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
   const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null;
@@ -20,7 +20,7 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
   const davet = kod && yarisim(kod);
   if (kod && !davet) { git(''); bildir(T('Yarış daveti bulunamadı.', 'Race invitation not found.')); return; }
   baslik(T(...og.ad));
-  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=20`), import('../../../ortak/js/sonuc.js?v=30').catch(() => null)]);
+  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=20`), import('../../../ortak/js/sonuc.js?v=31').catch(() => null)]);
   if (!kok.isConnected) return;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;
   if (kod && !yaris) { git(''); return; }

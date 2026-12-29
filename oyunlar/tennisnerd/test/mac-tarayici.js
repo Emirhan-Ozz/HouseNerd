@@ -123,13 +123,44 @@ async function aktar(a, b) {
   if (iletiler.length) await b.al(`giren(${JSON.stringify(iletiler)})`);
 }
 
+test('üye bilgisayara karşı galibiyeti ve mağlubiyeti ayrı biletlerle gönderir', async t => {
+  const { s, ac: sekme } = await D.tarayici(t);
+  const uye = s.uye('ada', 'sifre123'), biletler = new Map(), kayitlar = [];
+  s.rpc.hn_basla = p => {
+    assert.equal(p.p_sahip, uye.id);
+    const bilet = randomUUID();
+    biletler.set(bilet, p.p_mod);
+    return { ok: true, bilet, son_kullanim: new Date(Date.now() + 60000).toISOString() };
+  };
+  s.rpc.hn_bitir = p => {
+    kayitlar.push([biletler.get(p.p_bilet), p.p_puan, p.p_ayrinti.spor]);
+    return { ok: true, durum: 'onayli' };
+  };
+  const a = await ac(sekme, { ekran: telefon });
+  await a.al(`${paket('hesap')}.then(h => h.gir('ada', 'sifre123'))`);
+  const id = await a.al(`${oyun('rakipler')}.then(r => r.RAKIP[0].id)`);
+  for (const [spor, taraf] of [['tenis', 0], ['masa', 1]]) {
+    await a.al(`${oyun('kayit')}.then(k => { window.M = null; k.D.spor = '${spor}'; k.D.bicim = 'hizli'; k.sakla(); })`);
+    await git(a, 'mac/tur/' + id);
+    // Motoru tek karede bitirmeden önce gerçek oyundaki gibi bilet yanıtı gelmiş olsun.
+    await a.olana(`performance.getEntriesByType('resource').filter(r => r.name.includes('/rpc/hn_basla')).length >= ${spor === 'tenis' ? 1 : 2}`, 30000);
+    await oyna(a, [taraf]);
+    await a.olana(`${paket('sonuc')}.then(s => s.gecmis('tennisnerd')).then(l => l[0]?.mod === '${spor}-bot' && l[0].durum === 'gonderildi')`);
+    await a.olana("!!document.querySelector('.sonuc')", 30000);
+    await git(a, '');
+    await a.olana("document.documentElement.dataset.sayfa === 'ana'");
+  }
+  assert.deepEqual(kayitlar, [['tenis-bot', 1, 'tenis'], ['masa-bot', 0, 'masa']]);
+});
+
 for (const spor of ['tenis', 'masa']) test(`canlı ${spor}: iki üye aynı sonucu bildirir, yenileme kaydı çoğaltmaz`, async t => {
   const mac = randomUUID(), mod = `${spor}-mac`, bildirimler = new Map();
   let katilan;
   async function oyuncu(ad) {
     const { s, ac: sekme } = await D.tarayici(t);
     const uye = s.uye(ad, 'sifre123');
-    s.rpc.hn_mac_ac = (p, u) => { assert.deepEqual(p, { p_oyun: 'tennisnerd', p_mod: mod, p_sahip: u.id }); return { ok: true, mac }; };
+    // Rövanşta yeni bilet verilmez. İki profilde ve sıralamada yalnız ilk maç olmalı.
+    s.rpc.hn_mac_ac = (p, u) => { assert.deepEqual(p, { p_oyun: 'tennisnerd', p_mod: mod, p_sahip: u.id }); return bildirimler.size === 2 ? { ok: false, error: 'err_rate_limit' } : { ok: true, mac }; };
     s.rpc.hn_mac_katil = (p, u) => { assert.deepEqual(p, { p_mac: mac, p_sahip: u.id }); katilan = u.id; return { ok: true, oyun: 'tennisnerd', mod }; };
     s.rpc.hn_mac_bildir = (p, u) => {
       if (!katilan) return { ok: false, error: 'err_rakip' };
@@ -140,6 +171,20 @@ for (const spor of ['tenis', 'masa']) test(`canlı ${spor}: iki üye aynı sonuc
     await a.al(`${paket('hesap')}.then(h => h.gir('${ad}', 'sifre123'))`);
     await a.al(`(${sahteOda})()`);
     await a.al(`${oyun('kayit')}.then(k => { k.D.ad = '${ad}'; k.sakla(); })`);
+    s.rpc.hn_profil = () => ({ ok: true, ad, ben: true, oyunlar: [] });
+    s.rpc.hn_gecmis = () => {
+      const b = bildirimler.get(uye.id);
+      const satirlar = bildirimler.size === 2 ? [{ tur: 'mac', mod, oyun: 'tennisnerd', durum: 'onayli',
+        ayrinti: b.ayrinti, taraf: ad === 'ada' ? 1 : 2, t: new Date().toISOString() }] : [];
+      return { ok: true, satirlar, toplam: satirlar.length };
+    };
+    s.rpc.hn_siralama = p => {
+      const satirlar = p.p_mod === mod && bildirimler.size === 2 ? ['ada', 'deniz'].map((isim, i) => ({
+        ad: isim, sira: i + 1, ben: isim === ad, puan: Number(bildirimler.get(uye.id).kazanan === i + 1),
+        ayrinti: { mac_sayisi: 1 }
+      })) : [];
+      return { ok: true, galibiyet: true, ben: satirlar.find(r => r.ben), satirlar, toplam: satirlar.length, sayfa: 1, boyut: 50 };
+    };
     return { a, uye };
   }
   const { a, uye: ev } = await oyuncu('ada'), { a: b, uye: konuk } = await oyuncu('deniz');
@@ -183,6 +228,18 @@ for (const spor of ['tenis', 'masa']) test(`canlı ${spor}: iki üye aynı sonuc
   await b.yenile();
   await b.olana(`!!document.querySelector('.sonuc')`, 30_000);
   assert.equal((await liste(b)).length, 2);
+
+  for (const [x, rakip] of [[a, 'deniz'], [b, 'ada']]) {
+    await git(x, 'profil');
+    await metin(x, '[data-gecmis] .tn-mac', 'Rakip: ' + rakip);
+    await metin(x, '[data-gecmis] .tn-mac', 'Kazanan: ada');
+    await metin(x, '[data-gecmis] .tn-mac', 'İki taraf onayladı');
+    await git(x, 'siralama');
+    await x.olana("!!document.querySelector('.srl-mod')");
+    await tikla(x, '.srl-mod [data-v="' + mod + '"]');
+    await metin(x, '.srl-sunucu li', '1 maç · %100 galibiyet');
+    await metin(x, '.srl-sunucu li:nth-child(2)', '1 maç · %0 galibiyet');
+  }
 
   // İlerlemeyi silmek maç geçmişini de siler.
   await git(b, '');

@@ -1,5 +1,5 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Sayfa oda.kare'ye kendi işini koyar; oda çizim sırasını, boyutu ve kaliteyi yönetir.
-import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=30';
+import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=31';
 import { D, sakla } from './kayit.js?v=20'; const seyrek = new Seyrek(); import { azHareket } from './parca.js?v=20'; import { ses } from './ses.js?v=20'; import { DUNYALAR } from './motor.js?v=20';
 export const oda = { sahne: null, kare: null, sure: 0 };
 const SEV = [[2, 1], [2, .8], [1, .85], [1, .68], [0, .8], [0, .6]], sev0 = () => { const k = D.ayar.kalite; if (k !== 'oto') return [0, 2, 4][2 - k]; return D.oto ?? (matchMedia('(pointer: coarse)').matches ? 2 : 0); }; const olc = new Float64Array(60); let sev = 0, soz = null, once = 0, n = 0, yavas = 0, iyi = 0, tavan = 0, bosa = 0, onceki = 0, bekle = 1.5, sonKare = null;

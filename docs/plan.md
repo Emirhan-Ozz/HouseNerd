@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 29.12.2026 TennisNerd sıralaması. Tenis ve masa tenisi ayrı tutulur. Her sporda aynı iki hesabın İstanbul takvim gününde iki tarafça aynı sonuçla onaylanan ilk 3 maçı sayılır. Odayı kuran değişse veya araya başka rakip girse de sınır değişmez. Üç maç bir seri oynamaya izin verirken tekrarlı galibiyetleri sınırlar. Fazlası geçmişte kalır. Aynı ekranda iki hesap doğrulanamadığı için maç yereldir. Bilgisayara karşı üyenin biletli tur, serbest ve kupa maçları sayılır. Dönemdeki galibiyet sayısı belirleyicidir. Eşitlikte bu sayıya önce ulaşan üsttedir. Oran, sayılan maçlar içindeki galibiyet yüzdesidir.
+
 - 29.12.2026. Huni sayacında "ilk tur bitti" tarayıcı ve oyun başına günün ilk biten turudur. Destekleyen tarayıcılarda Web Locks aynı oyunun sekmelerini sıraya alır. "Ertesi gün döndü", son açılışı dün olan tarayıcının bugünkü ilk açılışıdır. Yarıda bırakılan tur sayılmaz (FightNerd'de "bırak", CandyNerd'de baştan başlatma). Portal ve WordNerd sayılmaz. Depoda gizlilik metni yoktu. Tek cümle portalın alt bilgisine eklendi.
 
 - 29.12.2026. CandyNerd Telaş eksik hamle testi gerçek biletin tohumunu karşılaştırdıktan sonra test tablosunda 42 tohumunu kullanır.

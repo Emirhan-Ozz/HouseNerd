@@ -1,6 +1,6 @@
 // Biten maçın kaydı: ortak sonuç geçmişine (IndexedDB) yazılır. Canlı maçta iki üye de bildirirse sunucuya "iki_taraf" gider.
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=30';
-import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=30';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=31';
+import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=31';
 
 export const sahipKim = () => (uyeMi() ? ben().id : null);
 export const macIdMi = id => typeof id === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id);
@@ -24,7 +24,7 @@ export function ozetOku(o) {
  * taraf: bu tarayıcının sahibinin oturduğu yer. Aynı ekranda kimin kazandığı "senin" sayılmaz.
  * sunucu: hn_mac kimliği; ortak: iki tarayıcıda birebir aynı olması gereken özet (kuranınki).
  */
-export function macKaydi(m, { id, sahip, tur, adlar, taraf = 0, bitis = Date.now(), sure, kort, kupa, sunucu, ortak, katil }) {
+export function macKaydi(m, { id, sahip, tur, adlar, taraf = 0, bitis = Date.now(), sure, kort, kupa, sunucu, ortak, katil, bilet }) {
   const s = m.skor, kazanan = s.kazanan;
   if (kazanan !== 0 && kazanan !== 1) return null;
   const cekirdek = {
@@ -35,10 +35,12 @@ export function macKaydi(m, { id, sahip, tur, adlar, taraf = 0, bitis = Date.now
   const ayrinti = { ...cekirdek, ...ozetAl(m), sure_ms, kort, ...(tur === 'kupa' && { kupa_tur: kupa }) };
   const bildirim = sunucu && sahip && ortak ? { id: sunucu, katil, kazanan: kazanan + 1, ayrinti: { ...cekirdek, ...ortak } } : null;
   const bot = tur !== 'iki' && tur !== 'canli';
+  const biletli = bot && sahip && bilet;
   return {
     id: `tennisnerd:${sahip || 'misafir'}:${id}`, oyun: 'tennisnerd', mod: `${m.oyun}-${bot ? 'bot' : 'mac'}`, t: bitis, sahip,
-    rakip: { ad: adlar[1 - taraf] }, sonuc: tur === 'iki' ? null : kazanan === taraf ? 'kazandi' : 'kaybetti', puan: null, ayrinti,
-    durum: bildirim ? 'bekliyor' : 'yerel', ...(bildirim && { bildirim, dogrulama: 'iki_taraf' }),
+    rakip: { ad: adlar[1 - taraf] }, sonuc: tur === 'iki' ? null : kazanan === taraf ? 'kazandi' : 'kaybetti', puan: biletli ? Number(kazanan === taraf) : null, ayrinti,
+    ...(biletli && { bilet: bilet.bilet, son: bilet.son, deneme: 0, dogrulama: 'sinir' }),
+    durum: bildirim || biletli ? 'bekliyor' : 'yerel', ...(bildirim && { bildirim, dogrulama: 'iki_taraf' }),
   };
 }
 

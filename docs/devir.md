@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**TennisNerd sıralaması (29.12.2026)** Tamamlandı. Dört modda galibiyet, maç sayısı ve kazanma yüzdesi gösteriliyor. Bilgisayar maçları üye biletiyle gönderilir. Canlıda spor ve ikili başına İstanbul gününün ilk üç karşılıklı onaylı maçı sayılır. Fazlası geçmişte kalır. Karar docs/plan.md içinde. Oyun v21, ortak paket v31.
+- Sahte sunuculu Chrome maç testleri 4/4 geçti. İki sekmede her iki spor için iki hesap profilini ve sıralamayı doğruladı. Tek karede bitirilen bilgisayar testinde bilet yanıtı bekleniyor. `node kontrol.mjs tennisnerd` 26 açılışta 0 sorun. PGlite iki şemada maç ve migration testleri, bölümlü şemada okuma ve 20 bin sonuç sorgu testi geçti.
+- Canlıya uygulanmadı. Yayın için Deniz onayıyla docs/emirhan.md 22. adımındaki `20261229000100_hn_tennisnerd_siralama.sql` gerekiyor. Commit ve push bekçide.
+
 **Adsız huni sayacı (29.12.2026)** Yazıldı: `hn.huni` + `hn_huni` / `hn_yonetim_huni` (`20261229000000_hn_huni.sql`, sınır için var olan `hn.deneme`), `oyunlar/ortak/js/huni.js`, dokuz oyunda tur sonu olayı `nerd:tur`, yönetim panelinde "Huni" sekmesi, portal altında gizlilik cümlesi, testler (`test/huni.mjs`, SQL ve panel testleri).
   - **Tamamlandı (29.12)** Dokuz oyunda huni.js v31. Web Locks ile aynı anda açılan sekmeler sıraya girer. Kilit desteği yoksa yalnız yerel tarih kontrolü var. Depo okunamazsa sayılmaz. İstek oturum ve yönlendiren adres içermez. Gizlilik cümlesi ve yönetim başlıkları iki dilde netleştirildi.
   - Son kontrol: 7 birim testi, Chrome'da iki sekme ve RunNerd motoruyla koşu sonu ile ertesi gün dönüşü, 320 px Türkçe ve İngilizce yönetim tablosu geçti. PGlite hn_huni testi iki şemada geçti. Diğer sekiz oyunun olay bağlantısı kaynakta kontrol edildi. Aşağıdaki tam kontrol sonuçları önceki oturuma ait.

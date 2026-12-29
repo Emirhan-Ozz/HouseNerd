@@ -30,7 +30,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   if (dv) ({ g, sonucDeposu, sonucEli, tekrar } = dv);
   if (dv) yarim = null;
   else if (mod === 'sonsuz') {
-    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=30').catch(() => null);
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=31').catch(() => null);
     if (!ic.isConnected) return null;
     const eski = yarim?.tekrar;
     if (eski?.surum === SURUM && tohumMu(eski.tohum)) {
@@ -49,7 +49,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   }
   if (mod === 'bolum' && !dv) {
     // Üyenin bölümü sunucunun tohumuyla oynanır; hamleler kaydedilir, geçince sunucu yeniden oynatır.
-    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=30').catch(() => null);
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=31').catch(() => null);
     if (!ic.isConnected) return null;
     sonucEli = sonucDeposu?.basla('blocknerd', 'bolum', { tekrar: true });
     if (sonucEli) await biletBekle(sonucEli);

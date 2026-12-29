@@ -11,8 +11,8 @@
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (8BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=30';
-import { gecmis } from './sonuc.js?v=30';
+import { uyeMi, rpc, degisince } from './hesap.js?v=31';
+import { gecmis } from './sonuc.js?v=31';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -37,7 +37,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=30', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=31', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -116,6 +116,10 @@ export default async function siralama(ic, c) {
 
   function sunucuSatiri(r, galibiyet) {
     const puan = Number(r.puan), o = { mod: s.mod, puan, ayrinti: r.ayrinti || {}, sonuc: null, yerel: false }, a = galibiyet ? { deger: `${sayi(puan)} ${T('galibiyet', puan === 1 ? 'win' : 'wins')}`, ek: '', rozet: '' } : anlat(o), detay = galibiyet ? '' : acilir(o);
+    if (galibiyet && Number.isSafeInteger(o.ayrinti.mac_sayisi) && o.ayrinti.mac_sayisi > 0) {
+      const n = o.ayrinti.mac_sayisi, oran = Math.round(100 * puan / n);
+      a.ek = T(`${sayi(n)} maç · %${oran} galibiyet`, `${sayi(n)} ${n === 1 ? 'match' : 'matches'} · ${oran}% wins`);
+    }
     const ad = String(r.ad ?? '?');
     return `<li class="${[r.ben && 'srl-ben', detay && 'srl-acilir'].filter(Boolean).join(' ')}"><b class="srl-n">${sayi(Number(r.sira))}</b><i class="srl-harf" aria-hidden="true">${esc([...ad][0]?.toLocaleUpperCase(T('tr-TR', 'en-GB')) || '?')}</i><span class="srl-kim"><span class="srl-adk"><a class="srl-ad" href="#/profil/${encodeURIComponent(ad)}" title="${esc(ad)}">${esc(ad)}</a>${r.ben ? ` <em>${T('(sen)', '(you)')}</em>` : ''}${a.rozet}</span><small>${esc([a.ek, tarih(r.t)].filter(Boolean).join(' · '))}</small></span><span class="srl-deger" title="${esc(tam(puan))}">${esc(a.deger)}</span>${detay}</li>`;
   }

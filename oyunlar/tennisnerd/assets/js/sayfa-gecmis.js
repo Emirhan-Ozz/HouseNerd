@@ -1,6 +1,6 @@
 // Maç geçmişi: bu tarayıcıda oynanan bütün maçlar, spora ve rakibe göre süzülür.
-import { odaAc, vitrin } from './oda.js?v=20'; import { T } from './dil.js?v=20'; import { macGorunumu, bicimGrubu } from './gecmis-gorunumu.js?v=20'; import { sahipKim } from './mac-gecmisi.js?v=20';
-import { gecmis } from '../../../ortak/js/sonuc.js?v=30';
+import { odaAc, vitrin } from './oda.js?v=21'; import { T } from './dil.js?v=21'; import { macGorunumu, bicimGrubu } from './gecmis-gorunumu.js?v=21'; import { sahipKim } from './mac-gecmisi.js?v=21';
+import { gecmis } from '../../../ortak/js/sonuc.js?v=31';
 
 const BOYUT = 25;
 const SUZGEC = [

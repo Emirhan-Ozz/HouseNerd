@@ -1236,6 +1236,26 @@ test('hn_mac_ac, hn_mac_katil, hn_mac_bildir · iki taraf, uyuşmazlık, tek tar
       [[veli, '1', 'iki_taraf', ayrinti], [ali, '0', 'iki_taraf', ayrinti]]);
     const gecmis = await olarak(null, () => tek("select public.hn_gecmis($1, 'tennisnerd', 1, 20) r", ['veli']));
     assert.deepEqual(gecmis.satirlar[0].ayrinti, ayrinti);
+    const liste = (m = mod) => olarak(null, () => tek("select public.hn_siralama('tennisnerd',$1) r", [m]));
+    const ozet = y => y.satirlar.map(s => [s.ad.toLowerCase(), s.puan, s.ayrinti.mac_sayisi]);
+    for (const i of [1, 2, 3]) {
+      const { mac: id } = await olarak(veli, () => ac('tennisnerd', mod));
+      await olarak(ali, () => katil(id));
+      await olarak(ali, () => bildir(id, 2, veri));
+      assert.equal((await liste()).satirlar[0].ayrinti.mac_sayisi, i);
+      await olarak(veli, () => bildir(id, 2, veri));
+    }
+    assert.deepEqual(ozet(await liste()), [['ali', 2, 3], ['veli', 1, 3]]);
+    assert.equal((await tek("select public.hn_gecmis('ali','tennisnerd',1,50) r")).satirlar.filter(s => s.mod === mod).length, 4);
+    await yonetici("update public.hn_sonuc set bitis = bitis - interval '1 day' where mac = $1", [mac]);
+    assert.deepEqual(ozet(await liste()), [['ali', 3, 4], ['veli', 1, 4]]);
+    const bot = spor + '-bot';
+    await gir(ali);
+    for (const puan of [1, 0]) {
+      const b = await tek("select public.hn_basla('tennisnerd',$1,$2) r", [bot, ali]);
+      assert.equal((await tek('select public.hn_bitir($1,$2,$3) r', [b.bilet, puan, veri])).ok, true);
+    }
+    assert.deepEqual(ozet(await liste(bot)), [['ali', 1, 2]]);
   }
   await sayacSil();
   for (const oyun of [8, 9]) {

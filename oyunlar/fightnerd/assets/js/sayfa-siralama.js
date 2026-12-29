@@ -12,7 +12,7 @@ const detay = ({ ayrinti }) => yapiHTML(ayrinti), detayAdi = ['Build', 'Build'];
 
 // Profildeki en iyi koşular: her modda doğrulanmış ilk beş, build'iyle.
 async function enIyiKosular(alan, { ad, gecerli }) {
-  const { rpc } = await import('../../../ortak/js/hesap.js?v=30');
+  const { rpc } = await import('../../../ortak/js/hesap.js?v=31');
   const { veri } = await rpc('hn_fightnerd_en_iyi', { p_ad: ad });
   if (!gecerli() || !veri?.ok || !veri.satirlar.length) return;
   const yer = T('tr-TR', 'en-GB'), sayi = n => Number(n).toLocaleString(yer);
@@ -27,7 +27,7 @@ async function enIyiKosular(alan, { ad, gecerli }) {
 
 export default async (ic, k) => {
   const profil = k.sayfa === 'profil';
-  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=30')
-    : await import('../../../ortak/js/siralama.js?v=30');
+  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=31')
+    : await import('../../../ortak/js/siralama.js?v=31');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'fightnerd', T, modlar, yaz, detay, detayAdi, ...(profil && { ek: enIyiKosular }) });
 };

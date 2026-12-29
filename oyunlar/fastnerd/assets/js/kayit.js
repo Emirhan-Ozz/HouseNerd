@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=30';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=31';
 import { ARABA, METRE } from './araclar.js?v=20';
 const ANAHTAR = 'fastnerd-1';
 /** araba: { id: { motor, direksiyon, renk } } sahip olunanlar · skor: { mod: [{ p, m, w, a, t }] } en iyi on · dunya: { id: en uzun metre } · gun: { '2026-12-25': { n, p, m } } · gorev: { bit, no, l: [{ n, i }] } */

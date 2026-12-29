@@ -39,6 +39,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 21. Deniz onayladıktan sonra, 20. maddedeki `hn_sayac` uygulandıktan sonra `supabase/migrations/20261229000000_hn_huni.sql` dosyasını uygula (adsız huni sayacı; yeni Edge yayını gerekmez). Sonra canlıda bir oyun aç, bir tur bitir ve yönetim panelinde "Huni" sekmesine bak.
 
+22. Deniz onayladığında 19. adımdan sonra `supabase/migrations/20261229000100_hn_tennisnerd_siralama.sql` uygulanmalı. Dört modda galibiyet, maç ve oranı kontrol et. Aynı iki hesapla dördüncü maçın yalnız geçmişte göründüğünü doğrula. Edge yayını gerekmez.
+
 ## Canlıda denenecekler
 
 - FastNerd için `20261227200300_hn_fastnerd.sql` dosyasını uygula ve site sürümü 19'dan önce `hn-dogrula`yı yeniden yayınla (7. adım). Sonra bir üyeyle normal sürüş ve Günün Yolu'nda bitiş sırasını, sıralamadaki metre ve arabayı, profildeki en iyi sürüşleri doğrula.
