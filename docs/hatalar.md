@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## BlockNerd tekrar testinin yeniden üretimi (29.12.2026)
+
+Bekçi çıktısında 20 bitmiş oyun testi başarısızdı. Tek başına yeniden çalıştırıldığında geçti. Önceki oyunların tohumları ve hata ayrıntısı kayıtta yoktu, kesin neden bilinmiyor. Artık iki şemada aynı 20 bitmiş oyun ve üç değiştirilmiş kayıt deneniyor. Bekleme durumuna geçilemezse test oyun numarasını, tohumu ve SQL yanıtını bildiriyor.
+
 ## SQL tekrar kontrolü ve sayaçlar (29.12.2026)
 
 Taşınmış düzende test yardımcısı ikinci turu tamamen atlıyordu. Artık dosyaların tamamını çalıştırıyor. Taşıma öncesi dosyalar taşınmış tabloları yeniden kurmuyor. Ortak sayacın ayrı sayım ve ekleme adımlarını HouseNerd çağrılarında aynı işlem ve hesap için sıraya aldık. PGlite tek bağlantılı olduğundan gerçek kilit bekleme süresi ölçülmedi.

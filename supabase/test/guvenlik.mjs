@@ -26,6 +26,9 @@ async function katalog(db, bolum) {
   assert.deepEqual(erisim, []);
   const { rows: tablolar } = await db.query(`
     select nspname, relname, relrowsecurity, relispartition,
+      pg_get_userbyid(c.relowner) = current_user kuran_sahip,
+      has_any_column_privilege('anon', c.oid, 'SELECT') anon_sutun,
+      has_any_column_privilege('authenticated', c.oid, 'SELECT') uye_sutun,
       has_table_privilege('anon', c.oid, 'SELECT') anon,
       has_table_privilege('authenticated', c.oid, 'SELECT') uye,
       array(select yetki from unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER','MAINTAIN']) yetki
@@ -43,6 +46,9 @@ async function katalog(db, bolum) {
   assert.equal(tablolar.length, bolum ? 66 : 11);
   for (const t of tablolar) {
     const ad = t.nspname + '.' + t.relname;
+    assert.equal(t.kuran_sahip, true, ad);
+    assert.equal(t.anon_sutun, t.anon, ad);
+    assert.equal(t.uye_sutun, t.uye, ad);
     assert.equal(t.relrowsecurity, true, ad);
     assert.equal(t.yazma, false, ad);
     assert.equal(t.anon, ['hn_rating','hn_rating_gecmis','hn_oyun'].includes(t.relname), ad);
@@ -54,6 +60,7 @@ async function katalog(db, bolum) {
   }
   const { rows: islevler } = await db.query(`
     select nspname, proname, p.oid::regprocedure::text imza, prosecdef, proconfig, prosrc,
+      pg_get_userbyid(p.proowner) = current_user kuran_sahip,
       has_function_privilege('anon',p.oid,'EXECUTE') anon,
       has_function_privilege('authenticated',p.oid,'EXECUTE') uye,
       has_function_privilege('service_role',p.oid,'EXECUTE') servis
@@ -64,6 +71,7 @@ async function katalog(db, bolum) {
     new Set([...acik, ...uye, ...servis]));
   for (const f of islevler) {
     const ic = f.nspname === 'hn', ad = ic ? f.proname : f.proname.slice(3);
+    assert.equal(f.kuran_sahip, true, f.imza);
     assert.deepEqual(f.proconfig, ['search_path=""'], f.imza);
     assert.equal(f.anon, !ic && acik.has(ad), f.imza);
     assert.equal(f.uye, !ic && (acik.has(ad) || uye.has(ad)), f.imza);

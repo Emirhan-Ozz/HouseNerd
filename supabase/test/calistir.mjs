@@ -230,12 +230,21 @@ test('hn-dogrula · 20 bitmiş BlockNerd oyunu, kurcalama ve servis yetkisi', as
     await gir('uye');
     const b = await sql("select public.hn_basla('blocknerd','sonsuz',$1) r", [kisiler.uye]);
     assert.ok(b.ok);
-    const oyun = sonsuzOyna(b.tohum, i);
+    // Aynı 23 oyunu iki şema düzeninde de tekrarla. Önce gerçek biletin
+    // döndürdüğü tohumu doğrula, ardından yalnız test verisini sabitle.
+    await db.exec('reset role');
+    const tohum = Math.imul(i, 0x9e3779b1) >>> 0;
+    const degisen = await db.query(
+      'update public.hn_bilet set tohum = $1 where id = $2 and tohum = $3 returning id',
+      [tohum, b.bilet, b.tohum]);
+    assert.deepEqual(degisen.rows, [{ id: b.bilet }]);
+    await gir('uye');
+    const oyun = sonsuzOyna(tohum, i);
     if (i === 20) oyun.ayrinti.hamleler[0][2] = -1; // Tahta dışına yerleştirme.
     if (i === 21) oyun.puan++;
-    if (i === 22) oyun.ayrinti.tohum = (b.tohum + 1) >>> 0;
+    if (i === 22) oyun.ayrinti.tohum = (tohum + 1) >>> 0;
     const s = await sql('select public.hn_bitir($1,$2,$3) r', [b.bilet, oyun.puan, JSON.stringify(oyun.ayrinti)]);
-    assert.equal(s.durum, 'bekliyor');
+    assert.equal(s.durum, 'bekliyor', `oyun ${i + 1}, tohum ${tohum}: ${JSON.stringify(s)}`);
     if (i === 0) {
       assert.equal((await (await edge(edgeBilet(b.bilet, 'baskasi'))).json()).kod, 'err_bilet');
       assert.equal((await (await edge(edgeBilet(b.bilet, 'konuk'))).json()).kod, 'err_uye');

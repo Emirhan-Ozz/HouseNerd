@@ -123,6 +123,8 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - **Eşzamanlılık.** Bilet tek güncellemeyle kullanılır. Maç bildirimi satır kilidi, satranç yazımı sürüm kontrolü kullanır. Hız sayacı kullanan yedi RPC, aynı işlem türü ve hesap için sayımı işlem sonuna kadar kilitler. Bu düzen PostgreSQL'in `READ COMMITTED` düzeyini varsayar. Geri alınan işlemin sayaç kaydı da geri alınır. Hesap başına sınırlar IP, toplam trafik, Auth istekleri veya bütün okuma çağrıları için kota sağlamaz.
 - **Edge.** İki işlev de kullanıcının kimliğini Auth üzerinden alır. Servis yetkisi yalnız sunucudaki RPC çağrısında kullanılır. HTTP yönlendirmeleri izlenmez. CORS tüm kökenlere açıktır. Servis anahtarının, yönetici hesabının ve aynı kökendeki oturumun korunması gerekir.
 
+Yerel katalog testi tablo ve fonksiyon sahiplerini migration'ı çalıştıran rolle karşılaştırır. Ayrıca istemci rollerine tablo izninden ayrı bir sütun okuma izni kalmadığını denetler. Bu testte tek kurulum rolü vardır. Canlı ortamda miras alınan roller ve önceden verilmiş izinler ayrıca doğrulanmalıdır.
+
 ## ChessNerd
 
 WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.

@@ -2,6 +2,8 @@
 
 ## Şu anki durum
 
+**SQL ve Edge yeniden kontrol (29.12.2026)** Önceki BlockNerd hatası tek başına tekrarlanmadı. Bilet tohumunu veritabanıyla karşılaştırdıktan sonra 23 oyunu sabit tohumla çalıştıran test taşınmış düzende geçti. Tablo ve fonksiyon sahipliği ile sütun izinleri de iki tur katalog testine eklendi. Güvenlik paketi 5/5 geçti. Tam kontrolün tarayıcı sonuçları bekleniyor. Canlıya dokunulmadı.
+
 **SQL ve Edge güvenlik kontrolleri (29.12.2026)** `supabase/test/guvenlik.mjs` iki boş PGlite zemininde migration sırasını iki tur çalıştırıyor. Şema taşıması dahil 22 dosya, taşımasız 21 dosya. İzinler, RLS, arama yolu, fonksiyon sahipliğiyle çalışma modu, oyun kuralları, örnek WordNerd nesneleri, kayıt, tekrar kotası ve iki Edge girişinin kontrolleri 5/5 geçti. Varsayılan SQL ve Edge paketi 35/35, taşınmış düzenin oyun paketi 30/30 geçti. Sayaç değişikliğinin son haliyle taşınmış düzende bilet, maç, tekrar ve satranç seçkisi ayrıca 4/4 geçti. Güvenlik dosyası son eklerle ayrıca 5/5. Motor ve NoWorry üretim kontrolleri temiz.
   - Taşıma ve önceki SQL dosyaları taşıma tamamlandıysa eski düzeni kurmadan döner. `20261227200700_hn_sayac.sql` yedi RPC'de hesap ve işlem türü başına sayaç kilidi ekler. İki Edge işlevi de Auth ve RPC yönlendirmelerini reddeder.
   - Dikkat. Canlıya dokunulmadı. Yayın Deniz onayına bağlı (`docs/emirhan.md` madde 20). PGlite tek bağlantılı. Bağımsız PostgreSQL oturumları, canlı izinler ve tam WordNerd kurulumu denenmedi. Bilinen sınırlar README'de. Commit ve push bekçide.
