@@ -1,7 +1,6 @@
 {
   "isciler": [
-    "codex"
-  ],
+    "codex", "claude" ],
   "kontrol": "node kontrol.mjs",
   "turDakika": 90,
   "beklemeDakika": 30,
