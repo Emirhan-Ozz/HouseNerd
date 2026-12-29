@@ -21,10 +21,10 @@ export class Skor {
   puan(i) {
     if (this.kazanan >= 0) return []; const j = 1 - i, l = ['puan']; this.p[i]++; const a = this.p[i], b = this.p[j];
     if (this.oyun === 'masa') { if (a >= this.k.sayi && a - b >= 2) this.setBitti(i, [...this.p], l); return l; }
-    if (this.tb) { if (a >= this.k.tb && a - b >= 2) { if (this.k.oyunS === 0) this.setBitti(i, [...this.p], l); else { this.o[i]++; l.push('oyun'); this.setBitti(i, [...this.o], l); } } return l; }
+    if (this.tb) { if (a >= this.k.tb && a - b >= 2) { if (this.k.oyunS === 0) this.setBitti(i, [...this.p], l); else { this.o[i]++; this.oyunNo++; l.push('oyun'); this.setBitti(i, [...this.o], l); } } return l; }
     const altin = this.k.altin && b === 3 && a === 4; if (a >= 4 && (a - b >= 2 || altin)) { this.p = [0, 0]; this.o[i]++; this.oyunNo++; l.push('oyun'); const x = this.o[i], y = this.o[j]; if (x >= this.k.oyunS && (this.k.altin || x - y >= 2)) this.setBitti(i, [...this.o], l); } return l;
   }
-  setBitti(i, skor, l) { this.gecmis.push(skor); this.s[i]++; if (this.oyun === 'tenis' && this.tb) this.oyunNo++; this.p = [0, 0]; this.o = [0, 0]; l.push('set'); if (this.s[i] >= this.k.setS) { this.kazanan = i; l.push('mac'); } }
+  setBitti(i, skor, l) { this.gecmis.push(skor); this.s[i]++; this.p = [0, 0]; this.o = [0, 0]; l.push('set'); if (this.s[i] >= this.k.setS) { this.kazanan = i; l.push('mac'); } }
   /** Tabelada görünen sayı */
   yaz(i) { if (this.oyun === 'masa' || this.tb) return String(this.p[i]); const a = this.p[i], b = this.p[1 - i]; if (a >= 3 && b >= 3) return this.k.altin ? '40' : a > b ? 'Av' : '40'; return AD[Math.min(3, a)]; }
   /** Hakemin söyleyeceği, hakem-ses.js'teki sözlerle; servis atanın sayısı önce gelir. i5 "beş,", s3 "üç.", e5 "beş eşit." Yirmiden sonrası kayıtta yok, hakem susar */

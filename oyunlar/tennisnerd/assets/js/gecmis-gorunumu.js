@@ -50,7 +50,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/gecmis.css?v=21', import.meta.url).href;
+  stil.href = new URL('../css/gecmis.css?v=22', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }

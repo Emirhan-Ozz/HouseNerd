@@ -21,5 +21,7 @@
 @media (max-width: 345px) { .menu { --ek-ev-kenar: 8px; --ar: 5px; } .menu nav a { font-size: 11px; } }
 @media (min-width: 761px) { .menu nav a { min-width: 46px; justify-content: center; } }
 @media (max-width: 345px) { .menu nav a { font-size: 10.500px; } }
+/* dar telefonda sekme yazısı kadar yer alır, "Antrenman" çizgiye taşmaz */
+@media (max-width: 400px) { .menu nav a { flex: 1 1 auto; } }
 /* yatay telefon: üst çubuk sayfayla kayar, alttaki sekmeler tek satır */
 @media (max-width: 760px) and (max-height: 560px) and (orientation: landscape) { .menu { position: relative; } .menu nav a { flex-direction: row; gap: 6px; min-height: 44px; } }

@@ -323,6 +323,8 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `../ses/`, `hakem-ses.js` | Hakem, alkış ve tribün kayıtları, hakem sözlerinin yerleri. `cizim/tennis-ses.py` üretir |
 
 - `node test/motor.mjs`, `node test/icerik.mjs`: fizik ve kurallar, bütün içerik. `node test/denge.mjs 10` rakipleri birbirine karşı oynatıp zorluk sırasını ölçer.
+- `node --test test/hiz-turu.mjs` tarayıcıdaki hata testleridir (genel kontrolde koşar), `node --test test/tur-tarayici.js` uzun oyun turudur (iki dakika, genel kontrole girmez). İkisi de kurulu Chrome ister.
+- Yeni bir üç boyutlu dosya eklenince `index.html`'deki `modulepreload` listesine de yazılır, yoksa açılışta zincirin sonunu bekler.
 - `test/oto.js` tarayıcıda maçı kendi kendine oynar, `test/cift.html` iki oyuncuyu yan yana canlı maça sokar, `test/foto.html` kortları tek tek gösterir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 - **Kayıtların kaynağı:** Alkış, BigSoundBank'in 3518, 3521 ve 3523 numaralı "Applause from 40 people" kayıtlarından kesildi (CC0). Hakemin sesi yapay zekâ ile üretildi (Supertonic 3'ün hazır M2 sesi, OpenRAIL-M). Tribünün "ooo" sesi kodla kuruldu. Hakem yalnız kayıttaki sözleri söyler, oyuncu adlarını söylemez.

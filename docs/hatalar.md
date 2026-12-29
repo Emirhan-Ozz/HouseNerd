@@ -1,5 +1,58 @@
 # Hata günlüğü
 
+## TennisNerd hata ve hız turu (29.12.2026, sürüm 22)
+
+"Kanıt" sütunu, `oyunlar/tennisnerd/test/hiz-turu.mjs` aynı testlerle `TENNISNERD_ONCE=0c5cc83` (düzeltmeden önceki kod) üzerinde koşunca çıkan sonuçtur. Servis sırası `test/motor.mjs`'te denenir. Düzeltmeden sonra hepsi geçiyor.
+
+### Hatalar
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| Maç sayısını al, sonuç kartı çıkmadan çık ya da sayfayı yenile. | Tur yıldızı 1 yerine 0. Kupada tur atlanmıyor (`D.kupa.tur` 1 yerine 0), aynı maç yeniden oynanıyordu. | `akis.js` `isle`: karne, yıldız, ödül ve kupa maç biter bitmez bir kez yazılır; kart yalnız gösterir (`sayfa-mac.js` `turIsle`, `kupaIsle`). |
+| Günün antrenmanını ya da bir antrenmanı bitir, kart çıkmadan çık. | Puan 21 yerine 0; günlük hak yine de gidiyordu. | `dril.js`: puan antrenman biter bitmez yazılır. |
+| Günlük hak bitince `#/gun/oyna`, ya da olmayan `#/antrenman/yok` adresini aç. | Sayfa açılıyor ama menü gizli kalıyordu. | Adres doğru sayfaya yönlendirilir. |
+| Bozuk adres (`#/tur/%`). | `URIError`, boş sayfa. | `uygulama.js`: çözülemeyen parça olduğu gibi alınır. |
+| Biten kupadan geri tuşuyla çık. | Üç kez geri basınca hâlâ `#/kupa`. | Yönlendirmeler geçmişe yeni adım eklemez (`location.replace`). |
+| Sayı biter bitmez molayı aç. | Tekrar, mola penceresinin altında başlıyordu. | Tekrar mola kapanınca başlar. |
+| Canlı maçta ralli sürerken biri sayfayı yeniler. | 30 saniye sonra bir ekran "servis", öteki "ralli, bekliyor": maç kilitleniyordu. Kuran yenilese de katılan yenilese de. | `motor.js`: karşının sonucu 5 saniyede gelmezse sayı kimseye yazılmadan yeniden oynanır. Geç gelen sonuç alınmaz, kuranın skoru esastır. |
+| Biten canlı maçın sayfasını yenile. | Karne ikinci kez artıyordu: `[1,1,1]` yerine `[2,2,2]`. | `sayfa-canli.js`: maç sayıldığı kayıtta durur (`sayildi`). |
+| Uzun biçimde (tenis) 4-4'ten eşitlik oyunu oyna. | Sonraki sette servise, eşitlik oyununa başlayan kişi yeniden başlıyordu. | `kural.js`: eşitlik oyunu da oyun sayılır, sıra öteki oyuncuya geçer. |
+| Bozuk kayıt: `kupa: 7`, tablosu yarım kupa, bilinmeyen spor. | Kupa, Tur, ana sayfa ve canlı maç sayfaları açılmıyordu (`TypeError`). | `kayit.js` `duzelt`: bilinmeyen spor ve biçim ilk hâline döner, tablosu eksik kupa silinir. Sağlam kupa aynen kalır. |
+| Aynı cihazda iki kişilik maç, tenis. | Servisi kameraya yakın köşede karşılayan oyuncu 16:9 ekranda da görünmüyordu (ekran yarısının 1,09 katında). 4:3 ekranda ve tablette iki oyuncu da dışarıdaydı. | `sahne.js` `oyunKam`: görüş açısı ekran oranına göre iki oyuncuyu alacak kadar açılır. 16:9'da tenis 39 dereceden 45'e çıktı; masa tenisi 16:9'da aynı. |
+| 320 ve 360 piksel, Türkçe: alt menü. | "Antrenman" yazısı kutusundan taşıyordu. | `menu.css`: 400 piksele kadar sekme yazısı kadar yer alır. |
+
+### Hız
+
+Başsız Chrome, masaüstü 960×600 ve telefon taklidi 390×760, dış bağlantılar kesik. Önce `0c5cc83`, sonra sürüm 22; `TENNISNERD_OLC=1`, art arda. Yavaş ağ: 150 ms gecikme, 6,4 Mbit/sn, önbellek kapalı, üçer kez.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Kort değişimi, ilk kare dahil, 28 kort: ilk tur / sonraki turlar (ms) | 233 / 152–154 | 113 / 34–36 |
+| Yavaş ağda açılış, perde kalkana kadar (ms) | 3704–3761 | 2739–2801 |
+| Açılış: istek / KiB | 61 / 1288 | 61 / 1293 |
+| İlk çizim, masaüstü / telefon (ms) | 104 / 103 | 92 / 96 |
+| Kare, masaüstü tenis: ortalama / en kötü %1 (ms) | 2,26 / 4,25 | 2,49 / 4,74 |
+| Kare, masaüstü masa tenisi (ms) | 2,13 / 4,41 | 2,19 / 4,66 |
+| Kare, telefon tenis (ms) | 2,66 / 5,80 | 1,98 / 4,16 |
+| Kare, telefon masa tenisi (ms) | 2,73 / 7,27 | 1,89 / 4,57 |
+| 12.000 kare sonunda bellek, masaüstü / telefon (MiB) | 10,0 → 10,7 / 9,8 → 10,6 | 10,2 → 10,8 / 10,0 → 10,7 |
+
+Düzeltilen iki pahalı şey:
+
+- **Kort değişimi.** Eski kortun malzemeleri yenisi çizilmeden atılınca ortak gölgelendiriciler de siliniyor, her geçişte baştan derleniyordu (sürenin üçte ikisi). Artık eski kort ve oyuncular ilk çizimden sonra atılır, malzemeler bırakılır (`sahne.js` `atik`, `kurucu.js` `at`). 84 geçişte geometri 79, doku 17, program 43'te sabit.
+- **Açılış zinciri.** 3D dosyaları birbirini bekleyerek iniyordu. `index.html` hepsini baştan ister (`modulepreload`).
+
+Kare süresi, ilk çizim ve bellekte anlamlı fark yok: aynı eski kod başka saatte 1,4–1,6 ms verdi, fark makinenin yüküdür. İki kişilik maçta çizim çağrısı arttı (telefonda teniste 14 kortun ortalaması 89 → 134), çünkü oyuncular artık ekranda; tek kişilikte aynı (132–138).
+
+**Kalan:** Klasik Koyu kortunda karede 1,5 milyon üçgen çiziliyor, %97'si 1.119 seyirci. Kameranın görmediklerini atmak yalnız %20–55 kazandırır, sadeleştirmek görünüşü değiştirir. Dokunulmadı; gerçek telefonda takılma görülürse ilk bakılacak yer burası.
+
+### Denenenler
+
+- `test/tur-tarayici.js`: iki sporda dört biçim, üç turluk kupa ve iki sporda dört antrenman sonuna kadar; on sayfada dil ve tema değişimi; altı bozuk kayıt × beş sayfa. Maçta menü gizli, molada da dil ve tema yok; süren maç bunlarla bozulamıyor.
+- Gerçek hızda dokunma ve fareyle 75'er saniye oyun, tekrarlar; maçta ekran döndürme, sekmeyi arkaya alma (mola açılıyor, motor duruyor), ağ kesilmesi.
+- Eski telefon bulguları 56–63 (`docs/devir.md`) beş ekran boyunda iki dilde yeniden ölçüldü. 62 sürüyordu, düzeltildi. 60'ın telefon kısmı "Telefonu yan çevir" ekranıyla çözülmüştü, tablette sürüyordu. Ötekiler önceden düzelmiş.
+- Denenmeyen: gerçek telefon ve tablet, Safari, oyun kolu, gerçek sunucuda canlı maç, gerçek GPU'da kare süresi.
+
 ## TennisNerd modları ve ikinci SQL uygulaması (29.12.2026)
 
 İzin testi iki bilgisayar modunu beklemiyordu. Artık dört modun ve test kaydının adlarını da denetliyor. SQL betiklerini iki kez uygulayan test, aynı oyunun kayıtlarını yalnız oyun adına göre sıraladığı için değişmeyen veriyi farklı görebiliyordu. Karşılaştırma artık oyun ve mod adına göre sıralanıyor.

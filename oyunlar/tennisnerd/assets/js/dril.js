@@ -1,5 +1,5 @@
 // Alıştırmalar: karşıda Koç Rana top atar, sen hedefe vurursun. Günün antrenmanı da bunun tohumlu hâlidir: herkese aynı toplar.
-import { oda } from './oda.js?v=21'; import { Akis } from './akis.js?v=21'; import { SAHA, rast, kis, kar } from './fizik.js?v=21'; import { D } from './kayit.js?v=21'; import { T } from './dil.js?v=21'; import { giyim, rakipGiyim } from './esya.js?v=21'; import { rakipOf } from './rakipler.js?v=21'; import { ses, alkis } from './ses.js?v=21';
+import { oda } from './oda.js?v=22'; import { Akis } from './akis.js?v=22'; import { SAHA, rast, kis, kar } from './fizik.js?v=22'; import { D } from './kayit.js?v=22'; import { T } from './dil.js?v=22'; import { giyim, rakipGiyim } from './esya.js?v=22'; import { rakipOf } from './rakipler.js?v=22'; import { ses, alkis } from './ses.js?v=22';
 /** esik: yıldız sınırları [tenis, masa] */
 export const DRIL = {
   hedef: { simge: 'hedef', ad: ['Hedef', 'Targets'], ne: ['Halkaların ortasını vur. Üst üste isabet çarpan verir.', 'Hit the middle of the rings. Hits in a row multiply.'], n: 16, esik: { tenis: [14, 28, 44], masa: [14, 28, 44] } },
@@ -15,7 +15,7 @@ export function toplar(tur, oyun, tohum, n = DRIL[tur].n) {
   } return l;
 }
 export class Alistirma {
-  /** c: { tur, oyun, dunya, tohum, n, geri, bitince(sonuc) } */
+  /** c: { tur, oyun, dunya, tohum, n, geri, isle(sonuc), bitince(sonuc, isle'nin döndürdüğü) } */
   constructor(ana, c) {
     this.c = c; const q = DRIL[c.tur]; this.q = q; this.n = c.n || q.n; this.l = toplar(c.tur, c.oyun, c.tohum ?? (Math.random() * 1e9 | 0), this.n); this.i = -1; this.puan = 0; this.zin = 0; this.can = q.can || 0; this.iz = []; this.bek = 1.2; const R = rakipOf('rana'), g = giyim(D.secim);
     this.a = new Akis(ana, { oyun: c.oyun, bicim: 'hizli', dunya: c.dunya, tohum: (c.tohum ?? 1) + 9, ilk: 0, serbest: true, sabitHiz: c.gun, geri: c.geri, taraf: [{ ad: D.ad || T('Sen', 'You'), giyim: g, renk: '#63c05f' }, { ad: R.ad, giyim: rakipGiyim(R), renk: R.renk }], olay: (a, d) => this.olay(a, d), kare: dt => this.kare(dt), bastan: c.bastan });
@@ -34,7 +34,7 @@ export class Alistirma {
       if (this.c.tur === 'smac') { const p = kis(Math.round((v - (tn ? 70 : 26)) / (tn ? 14 : 6.5)), 1, 5) + (u < 1 ? 1 : 0); if (u < 1) oda.sahne.hedefVur(0, 2); return this.yaz(p, `${Math.round(v)} km/${T('sa', 'h')}`, 'iyi'); } let p = u < .32 ? 3 : u < .66 ? 2 : u < 1 ? 1 : 0; if (p) oda.sahne.hedefVur(0, p); if (this.c.tur === 'servis' && p && v > (tn ? 118 : 26)) p++; return this.yaz(p, p >= 3 ? T('Tam isabet!', 'Bullseye!') : p ? T('İsabet', 'Hit') : T('Kıl payı', 'Close'), p ? 'iyi' : ''); }
     if (ad === 'son') { if (this.acik) this.yaz(0, d.neden === 'ag' || d.neden === 'servisHata' && m.agN ? T('Filede', 'Net') : d.neden === 'kazandiran' ? T('Kaçtı', 'Missed') : T('Dışarı', 'Out'), 'kotu'); this.bek = Math.min(this.bek, this.q.can ? .55 : .8); }
   }
-  son() { this.bitti = true; const s = oda.sahne; s.hedefKoy([]); this.a.bittiMi = true; if (this.a.g) this.a.g.acik = false; s.nisan = null; ses(this.puan ? 'kazan' : 'kaybet'); alkis(.8, 3, .6); s.o[0].hisset('kupa', 99); s.mod = 'kutla'; s.kutK = 0; s.kutT = 0; this.a.hud.k.classList.add('bitti'); s.konfeti(0); setTimeout(() => { if (!this.a.kapandi) this.c.bitince({ puan: this.puan, iz: this.iz }); }, 900); }
+  son() { this.bitti = true; const s = oda.sahne; s.hedefKoy([]); this.a.bittiMi = true; if (this.a.g) this.a.g.acik = false; s.nisan = null; ses(this.puan ? 'kazan' : 'kaybet'); alkis(.8, 3, .6); s.o[0].hisset('kupa', 99); s.mod = 'kutla'; s.kutK = 0; s.kutT = 0; this.a.hud.k.classList.add('bitti'); s.konfeti(0); const r = { puan: this.puan, iz: this.iz }, v = this.c.isle(r); setTimeout(() => { if (!this.a.kapandi) this.c.bitince(r, v); }, 900); }
   kapat() { oda.sahne?.hedefKoy([]); this.a.kapat(); }
 }
 export const drilYildiz = (tur, oyun, p) => DRIL[tur].esik[oyun].reduce((a, e, i) => a | (p >= e ? 1 << i : 0), 0);

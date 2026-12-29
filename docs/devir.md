@@ -2,11 +2,15 @@
 
 ## Emirhan'a devir (29.12.2026)
 
-- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 5 iş `docs/gorevler.md`'de işaretsiz duruyor.
+- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 4 iş `docs/gorevler.md`'de işaretsiz duruyor.
 - Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22. maddeler en yenileri).
 - Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
 
 ## Şu anki durum
+
+**TennisNerd hata ve hız turu (29.12.2026, sürüm 22) BİTTİ** On iki hata düzeltildi: kart çıkmadan çıkınca kaybolan galibiyet, kupa turu ve antrenman puanı; canlı maçta ralli sırasında yenilemede kilitlenme ve biten maçın iki kez sayılması; eşitlik oyunundan sonraki servis sırası; bozuk kayıt ve bozuk adres; kupadan geri tuşu; gizli kalan menü; molada başlayan tekrar; aynı cihazda iki kişilik maçta ekran dışında kalan oyuncular; dar telefonda taşan sekme. Kort değişimi 153 → 35 ms, yavaş ağda açılış 3,7 → 2,8 sn. Kanıt ve ölçümler `docs/hatalar.md`.
+  - Kontrol: `node kontrol.mjs tennisnerd` 0 sorun (26 sayfa açılışı, 91 sn). `test/tur-tarayici.js` 6/6 (genel kontrole girmez). Tam `node kontrol.mjs` 614 saniyede 176 sayfa açılışını denetledi ve 1 sorun buldu: RunNerd `test/hiz-turu.mjs`, "Serbest koşu" testi `simit` için 400 yerine 401 okudu. RunNerd bu turda değişmedi; test tek başına da 12 denemede 1 kez aynı değerle düşüyor. Neden kesinleşmedi; ödeme ile ESC arasında koşu sürdüğü için yolda bir simit toplanıyor olabilir. Tam kontrolden sonra yalnız TennisNerd'in yatay telefon kuralında bir resim boyu değişti (`tennisnerd.css`), ardından oyunun kendi kontrolü yeniden geçti.
+  - Dikkat: maçın sonucu artık `akis.js` `isle` içinde, kart çıkmadan yazılır; `bitince` yalnız kartı çizer, oraya kayıt ekleme. Yeni üç boyutlu dosya `index.html`'deki `modulepreload` listesine de yazılır. Kort malzemeleri bilerek atılmaz (gölgelendiriciler yeniden derlenmesin diye). Motor değişti ama bilgisayar maçlarının sunucu biletleri ve SQL değişmedi, `hn-dogrula` gerekmiyor. Gerçek telefon, tablet, Safari ve gerçek sunucuda canlı maç denenmedi.
 
 **TennisNerd sıralaması doğrulandı (29.12.2026, Claude)** Codex limitinden sonra yarım iş kalmamış, kod değişmedi. `mac-tarayici.js` 4/4 (canlı tenis ve masa tenisi iki profilde de görünüyor), `supabase/test/calistir.mjs` 39/39, `node kontrol.mjs tennisnerd` 26 açılışta 0 sorun. Günlük sınır (aynı ikili için spor başına ilk 3 maç) `docs/plan.md`'de yazılı. Canlı SQL uygulanmadı: `docs/emirhan.md` 22. adım, Deniz'in onayıyla.
 
@@ -564,35 +568,35 @@
 56. **tennisnerd, bozuk** (Ana sayfa, 320x568, 360x740, 390x664, 740x360): Ana 'Oyna' düğmesi ilk ekranda görünmüyor, alt menünün altında kalıyor; üstte ise büyük bir boşluk var. Alt menü saha düğmelerinin de üstüne biniyor.
    - Kanıt: 390x664'te 'Oyna' alt menünün altında, sayfa 905px. 390x844'te ancak görünüyor. tennisnerd-390-uye-tr-ana.png, tennisnerd-320-uye-tr-ana.png, tennisnerd-740-uye-tr-ana.png
    - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:77 (max-width:900px) .ana-duz padding-top:34vh, :71 .kortm sabit satırlar 70+86+58+92+104px; 'Oyna' en alttaki satırda (:74).
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzelmiş (29.12.2026, 320–740 piksel, iki dilde ölçüldü).
 57. **tennisnerd, bozuk** (Maç sonu kartı, 320 (kazanınca, uzun ad)): Sonuç kartı yana taşıyor: başlık, rakip sütunu ve ana düğme sağdan kesiliyor, kart yana kayıyor.
    - Kanıt: Ölçüm: kart içeriği 341px, görünen 290px; tablo 309px, düğme 305px. 16 harflik adla denendi; 360'ta da 341>330. t-320-tr-son2.png, t-320-tr-son.png
    - Sebep: oyunlar/tennisnerd/assets/js/sonuc.js:6 tabloda oyuncu adı tek parça yazılıyor; tennisnerd.css:96 .ist th kırılmaya izin vermiyor, :116 .sonuc display:grid sütunu minmax(0,1fr) değil.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzelmiş (29.12.2026, 15 harfli adla ölçüldü).
 58. **tennisnerd, bozuk** (Maç sonu kartı, bütün boylar (en belirgin 740x360)): Kart ekrana sığmıyor. 'Sıradaki' ve 'Tekrar' düğmeleri tablonun altında, kaydırmadan görünmüyor. Kazanınca kartta tura ya da ana sayfaya dönen düğme yok; menü de gizli olduğundan yalnız tarayıcının geri tuşu kalıyor.
    - Kanıt: Ölçüm: içerik/görünen 868/426 (320x568), 868/556 (360x740), 643/268 (740x360). Görünen düğmeler: 'Sıradaki: Zıpır Zeynep|Tekrar'. t-740-tr-son2.png, t-360-tr-son2.png
    - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:117 .sonuc max-height:76dvh ve düğmeler en sonda, yapışkan değil. Çıkış: assets/js/sayfa-mac.js turBitti, 'Tura dön' yalnız kaybedince ya da son rakipte. .oyunda .menu display:none (tennisnerd.css:44).
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzelmiş (29.12.2026): düğmeler hep görünür, kazanınca "Tur" bağlantısı var.
 59. **tennisnerd, bozuk** (Tur 320, 360, 390; Kupa 320, 360, 740x360): Yapışkan 'Maça çık' düğmesi rakibin adını, kort bilgisini ve maç boyu seçimini örtüyor. 'Kurayı çek' de kupa seçeneklerini ya da kort karelerini kapatıyor.
    - Kanıt: Ölçüm: 320'de 'Ralli Rana' ile 'Maça çık' 88x12, 390x664'te 'Sert kort' ile 80x11 üst üste. tennisnerd-320-uye-tr-tur.png, tennisnerd-390-uye-tr-tur.png, tennisnerd-740-uye-tr-kupa.png
    - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:82: düğme position:sticky; bottom:76px. Üstündeki 34vh sahne boşluğu yüzünden kart kısa ekranda hemen düğmenin altına giriyor.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: dikte düzelmiş; yatay telefonda kort bilgisi düğmenin altındaydı, rakip resmi küçültüldü (29.12.2026). Yapışkan düğme kaydırılan içeriğin üstünde kalır, bu bilerek böyle.
 60. **tennisnerd, kullanılamaz** (Aynı cihazda iki kişilik maç, dik 320 ve 390): Telefon dikken iki oyuncu da ekranın dışında, yalnız sahanın ortası görünüyor; oynanamıyor. Maçta 'telefonu yan çevir' uyarısı çıkmıyor. İpucu da dokunmatikte klavye tuşu gösteriyor (F, L).
    - Kanıt: td-390-iki.png, td-320-iki.png. Yatayda (td-740-iki.png) oyuncular görünüyor.
    - Sebep: oyunlar/tennisnerd/assets/js/sahne.js:66: yandan kamera dar ekranda yalnız 39-46 derece görüş ve biraz uzaklık veriyor. Tuş ipucu: akis.js:39 dokunmatik() kontrolü yok.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: telefonda "Telefonu yan çevir" ekranıyla çözülmüş; tablette ve 4:3 ekranda sürüyordu, kamera düzeltildi (29.12.2026).
 61. **tennisnerd, bozuk** (Maç, 320x568 ve 390x664 (ralli 4 ve üstü)): Sayı bitince çıkan büyük yazı (örneğin 'Dışarı') ile 'ralli' sayacı üst üste biniyor. 320x568'de yazının ortası okunmuyor.
    - Kanıt: 320'de yazı y130..156, sayaç y122..158 (görüntüde de öyle). 390x664'te yazı y152'den başlıyor, sayacın altı 158; bu hesapla, yaklaşık 6px. t-320-tr-ralli.png serisindeki 320 maç sonu karesinde görüldü (sonraki çalıştırmada üstüne yazıldı).
    - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:107 (max-width:700px) .ralli top:122px sabit, :106 .cagri top:23%. Ekran yaklaşık 690'dan kısaysa çakışıyorlar.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzelmiş (29.12.2026, beş boyda çakışma yok).
 62. **tennisnerd, kozmetik** (Alt menü ve ana sayfa sahası, 320 (TR)): 'Antrenman' yazısı alt menüde kutusundan taşıyor, son harfi çizgiye giriyor. Ana sayfada 'Antrenman' ve 'Arkadaşla' da kutu kenarına yapışık.
    - Kanıt: Ölçüm: 320 TR'de yazı düğme sınırını aşıyor; 360'ta ve İngilizcede aşmıyor. tennisnerd-320-uye-tr-ana.png
    - Sebep: oyunlar/tennisnerd/assets/css/menu.css:31 (max-width:345px) yazı 11px, altı sekme yaklaşık 54px. Sahada tennisnerd.css:77 .kortm b 15px, italik ve geniş yazı.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzeltildi (29.12.2026, sürüm 22).
 63. **tennisnerd, kozmetik** (Uzaktan maç, bekleme ekranı, 320): Bağlantı kutusu 'htt' görünecek kadar daralıyor.
    - Kanıt: Görüntü: kutu yaklaşık 48px. td-320-canli.png
    - Sebep: oyunlar/tennisnerd/assets/css/tennisnerd.css:98 .baglanti tek satır esnek, .dug flex:none; dar ekranda alt satıra geçmiyor.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: düzelmiş (29.12.2026, 320 pikselde kutu 250 piksel).
 64. **tennisnerd, kozmetik** (Mola penceresi, 320, 390, 740x360): Telefonda da klavye ve fare kısayolları (Shift + sol tuş, Ctrl, WASD) sıralanıyor. Pencereyi uzatıyor, ses ayarları aşağı itiliyor.
    - Kanıt: t-390-en-mola.png, t-320-tr-mola.png, t-740-tr-mola.png
    - Sebep: oyunlar/tennisnerd/assets/js/akis.js:70 tuslar(this.iki) her cihazda basılıyor. sayfa-iki.js:5'teki dokunmatik() ayrımı burada yok.
