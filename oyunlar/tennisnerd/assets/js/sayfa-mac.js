@@ -1,6 +1,6 @@
 // Bilgisayara karşı maçlar (tur ve kupa) ile aynı cihazda iki kişilik maç.
 import { odaAc, tema } from './oda.js?v=22'; import { Akis } from './akis.js?v=22'; import { D, sakla, turSira, turYildiz } from './kayit.js?v=22'; import { T } from './dil.js?v=22'; import { esc, simge, para } from './parca.js?v=22'; import { RAKIP, rakipOf } from './rakipler.js?v=22'; import { DUNYA } from './dunya-ad.js?v=22'; import { giyim, rakipGiyim, NERDY_RENK } from './esya.js?v=22'; import { BICIM } from './kural.js?v=22'; import { sonucKart, setler } from './sonuc.js?v=22'; import { ver } from './cikartma.js?v=22'; import { ses } from './ses.js?v=22'; import { kupaSonuc, KUPA } from './sayfa-kupa.js?v=22'; import { maciYaz, sahipKim } from './mac-gecmisi.js?v=22';
-import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=31';
+import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=32';
 const sen = () => D.ad || T('Sen', 'You');
 /** Maç başladığı andaki hesap geçmişin sahibi olur */
 function kaydedici(bilgi, spor) {

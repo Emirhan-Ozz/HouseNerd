@@ -144,6 +144,9 @@ describe('yönetim paneli', { concurrency: 1 }, () => {
     const { s } = await kur(t, 'user');
     assert.equal(await s.gorunur(), false);
     await s.bas('#yonetim');
+    assert.equal(await s.al(`!!document.querySelector('dialog.yn')`), false, 'panelin kodu üyeye inmez');
+    await s.al(`import('/web/assets/js/yonetim.js').then(() => true)`);
+    await s.bas('#yonetim');
     await s.olana(`document.querySelector('.yn-hata')?.textContent.includes('yönetici değil')`);
     for (const k of ['kelimeler', 'sozluk', 'skorlar']) { await s.bas(`[data-sekme="${k}"]`); await s.olana(`document.querySelector('.yn-hata')?.textContent.includes('yönetici değil')`); }
   });

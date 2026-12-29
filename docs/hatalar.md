@@ -1,5 +1,48 @@
 # Hata günlüğü
 
+## Portal ve ortak paket hata ve hız turu (30.12.2026, ortak sürüm 32)
+
+"Kanıt" sütunu düzeltmeden önceki koddan (`e243ea4`) okundu. Her satırın testi `test/portal.mjs`'tedir: eski kodda 14 testin 13'ü düşüyor, yeni kodda hepsi geçiyor. İkisinde de geçen, sahte WordNerd sayfası testidir (koruma testi). Anlık hat sayfadaki sahte WebSocket ile denendi, canlıya gidilmedi.
+
+### Hatalar
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| Arkadaş kaydında (`nerd-1`) tek bozuk satır. | `TypeError`; portalda Arkadaşlar ve Giriş düğmeleri, denenen beş oyunda (ChessNerd, CandyNerd, RunNerd, FightNerd, TennisNerd) arkadaş düğmesi hiç gelmiyordu. | `arkadas.js` `saglam`: bozuk satır atlanır, sağlam arkadaşlar kalır. |
+| Bir pencerede adı fareyle seçerken düğmeyi pencerenin dışında bırak. | Pencere kapanıyordu; portalda da oyunların kendi pencerelerinde de. | `arkadas-ekran.js` `ekranKur`: basış içeride başladıysa dışına basılmış sayılmaz. Dışına basmak yine kapatır. |
+| Arkadaş penceresinde klavyeyle gezerken bir arkadaş çevrimiçi olur ya da ayrılır. | Liste yeniden çizilince odak "Arkadaş ekle", "Bana bağlantı geldi" ve "Çevrimiçi görün" düğmelerinden sayfanın başına düşüyordu. Çağrı listesinde "Canlı masa tenisi"nden "Canlı tenis"e atlıyordu. | `ciz`: odak aynı düğmeye döner, çağrı düğmesi türüyle birlikte aranır. Düğme kalktıysa (iptal edilen bağlantı, silinen arkadaş) pencerenin içinde kalır. |
+| Ağ değişir ya da bilgisayar uyur, bağlantı sessizce ölür. | Arka arkaya 13 nabız yanıtsız kaldı, yeni bağlantı hiç kurulmadı: arkadaşlar sayfa yenilenene kadar eski hâliyle duruyordu. | `hat.js`: son nabızdan beri hiçbir şey gelmediyse yenisi kurulur (en geç 50 saniyede). |
+| Sunucu bir arkadaşın kanalına girişi reddeder. | 7 saniyede tek deneme; o arkadaş bağlantı kopana kadar çevrimdışı görünüyordu. | 4, 8, 16 … en çok 60 saniye arayla yeniden denenir. |
+| İnternet kesilip geri gelir. | Yeni deneme için 9,5 saniye beklendi (sınır 30 saniye). | Ağ gelir gelmez bağlanır (0,4 saniye). |
+| Portalda bir daireye in (`#wordnerd`), arkadaş penceresini aç, geri bas. | Arkadaki sayfa değişiyor, pencere üstünde açık kalıyordu. | `pencere.js`: geri tuşu sayfayı değiştirdiyse pencere kapanır. |
+| Zili çal, 3 saniye sonra yeniden çal. | Yeni balon 4,2 saniye yerine 1,1 saniyede kapanıyordu. | `apartman.js` `zil`: ilk çalışın kapatma sayacı da durdurulur. |
+| Asansöre art arda üç kez bas. | Masaüstünde 1, telefonda 2 kat iniyordu. | Kayma bitmeden gelen basış da sayılır: üç basış üç kat. |
+
+**Denendi, hata çıkmadı:** depo kapalıyken açılış; bozuk ve olmayan adresler (`#%E0%A4%A`, `#yok`, `#/arkadas/kisa`); düğmelerin çakışması (320, 360, 390, 740, 1024, 1280, 1440 piksel; misafir, üye, yönetici); Esc ile kapanış ve odağın açan düğmeye dönüşü; hesap penceresinde geri tuşu; dosyadan açılış (on kat, ziller ve balon çalışıyor; Arkadaşlar ve Giriş düğmeleri gelmiyor, oyunlar sunucu istiyor). Mobil denetimin portaldaki 13 bulgusu yeniden ölçüldü, hiçbiri artık oluşmuyor (`docs/devir.md`).
+
+**WordNerd köprüsü:** sahte sayfada misafir ve üye olarak denendi. Arkadaşlar ve NerdHouse düğmeleri geliyor, pencere açılıyor, dil değişince yazılar değişiyor. `hesap.js`, `hesap-ekran.js`, `hesap-ayar.js` ve `supabase.js` inmiyor. `hesap-menu.js` (5 KB) `arkadaslik.js` ile birlikte iniyor ama çalışmıyor.
+
+### Hız
+
+Başsız Chrome, 1280×800, 165 Hz ekran. Eski ve yeni kod aynı tarayıcıda dönüşümlü açıldı (eski, yeni, yeni, eski); bilgisayarda başka işler de vardı, bu yüzden aralık verildi. "Kare başına iş" ana iş parçacığının bir kareye harcadığı süredir.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Portalın açılışında yerel istek / KB (misafir ve üye) | 54 / 921 | 51 / 830 |
+| Portalın üstü, boşta: kare başına iş (ms) | 9,2–14,4 | 5,0–7,2 |
+| Aynı yerde saniyedeki kare | 62–95 | 107–150 |
+| Aynı yerde kare aralığı, en kötü %1 (ms) | 18–103 | 15–20 |
+| Portal, 6. kat: kare başına iş (ms) | 11,0–16,0 | 10,3–13,6 |
+| ChessNerd ana sayfası, boşta: kare başına iş (ms) | 5,3–5,6 | 3,4–3,9 |
+| CandyNerd ana sayfası, boşta: kare başına iş (ms) | 4,3–5,9 | 3,1 |
+
+- **Yönetim paneli** (95 KB, 3 dosya) herkese iniyordu. Artık yalnız yöneticide iner (`web/assets/js/arkadas.js` `panelBak`).
+- **Görünmeyen süsler** oynamaya devam ediyordu: sokak çizimi, bütün katların düğme ve çerçeveleri, ekranın 80 piksel altındaki ilk oda. Artık ekrana girince başlar.
+- **Oyna düğmesinin parıltısı** `left` ile kaydığı için her karede yerleşim hesaplatıyordu; `translate` ile aynı yolu gider. Yedi ayrı anda ekran görüntüsü eskisiyle piksel piksel aynı.
+- **Maskot** (`ortak/js/nerdy.js`, dokuz oyun ve WordNerd): bilgisayarda ekran kaç Hz ise o kadar çiziliyordu. Artık duran Nerdy saniyede 30, hareket eden ya da imleci izleyen 60–80 kare. Telefonda değişiklik yok (15 ve 30).
+
+**Kalan:** portalda kalan yük çizimlerin içindeki CSS animasyonlarıdır (çatı tabelasındaki maskotta 62, ilk odada 34). SVG'nin içi ekran kartına verilemediği için her karede yeniden çizilir; azaltmak süsleri azaltmak demektir, dokunulmadı. Gerçek telefon, Safari ve gerçek sunucuda kopma denenmedi. Android'in geri tuşu taklit edilemedi, tarayıcının geri düğmesi denendi.
+
 ## TennisNerd hata ve hız turu (29.12.2026, sürüm 22)
 
 "Kanıt" sütunu, `oyunlar/tennisnerd/test/hiz-turu.mjs` aynı testlerle `TENNISNERD_ONCE=0c5cc83` (düzeltmeden önceki kod) üzerinde koşunca çıkan sonuçtur. Servis sırası `test/motor.mjs`'te denenir. Düzeltmeden sonra hepsi geçiyor.
@@ -255,7 +298,7 @@ Testler: `oyunlar/chessnerd` içinde `node --test test/tur-tarayici.js` (7 senar
 
 Düzeltilen iki pahalı şey: taş başına hiç durmayan göz kırpma animasyonu (kırpma artık yalnız kırpılan anda çalışır, görünüş aynı) ve Defterim'deki 30 küçük tahtanın ekran dışındayken de çizilmesi (`content-visibility`). Açılışta anlamlı bir fark yok.
 
-**Kalan:** boşta yük hâlâ yüksek. En büyük payı ortak maskot döngüsü (`ortak/js/nerdy.js`, saniyede 60 kare SVG yazar): ana sayfada maskot gizlenince %99 → %43, maskot ve bütün CSS animasyonları kapalıyken %0. Dokuz oyunu etkilediği için portal ve ortak paket turunda ele alınmalı.
+**Kalan:** boşta yük hâlâ yüksek. En büyük payı ortak maskot döngüsü (`ortak/js/nerdy.js`, saniyede 60 kare SVG yazar): ana sayfada maskot gizlenince %99 → %43, maskot ve bütün CSS animasyonları kapalıyken %0. Maskot döngüsü portal ve ortak paket turunda seyreltildi (30.12.2026, en üstteki bölüm).
 
 ### Ayrıca denenip sorun çıkmayanlar
 
@@ -296,7 +339,7 @@ Testler: `oyunlar/candynerd` içinde `node --test test/tur-tarayici.js` (10 sena
 
 Düzeltilen pahalı şey: haritada ekran dışındaki katların içi artık çizilmiyor (`content-visibility`). Tepsinin kendisi hafif: bir kareyi çizmek ortalama 1,7 ms.
 
-**Kalan:** boşta yük yüksek. Haritada ortak maskot döngüsü, kat resimlerindeki SVG animasyonları ve kış süsü, her biri tek başına ana iş parçacığını dolduruyor; tepside maskot gizlenince %77 → %39, CSS animasyonları da kapanınca %22. Maskot ve süs ortak pakette, portal ve ortak paket turunda ele alınmalı. Uçan hedef şekerlerinin ve "Tatlı!" yazısının gölgesi en kötü kareye yaklaşık 4 ms ekliyor; görünüş değişmesin diye bırakıldı.
+**Kalan:** boşta yük yüksek. Haritada ortak maskot döngüsü, kat resimlerindeki SVG animasyonları ve kış süsü, her biri tek başına ana iş parçacığını dolduruyor; tepside maskot gizlenince %77 → %39, CSS animasyonları da kapanınca %22. Maskot döngüsü portal ve ortak paket turunda seyreltildi (30.12.2026, en üstteki bölüm); kış süsüne dokunulmadı. Uçan hedef şekerlerinin ve "Tatlı!" yazısının gölgesi en kötü kareye yaklaşık 4 ms ekliyor; görünüş değişmesin diye bırakıldı.
 
 ### Ayrıca denenip sorun çıkmayanlar
 

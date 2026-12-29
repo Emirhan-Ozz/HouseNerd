@@ -285,9 +285,9 @@
   /* ---------- The stage: one loop for everybody on screen ---------- */
 
   const actors = new Map();
-  const pointer = { x: null, y: null };
-  addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-  addEventListener('pointerdown', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  const pointer = { x: null, y: null, at: -1e4 }, look = (x, y) => { pointer.x = x; pointer.y = y; pointer.at = performance.now(); };
+  addEventListener('pointermove', e => look(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerdown', e => look(e.clientX, e.clientY), { passive: true });
 
   function build(el, me) {
     const { html } = draw((el.closest('[data-theme]') || root).dataset.theme);
@@ -312,6 +312,7 @@
   }
 
   // Telefon ısınmasın: hareket eden Nerdy saniyede 30, duran 15 kare çizilir; sayfa dinlenirken (html.dinlen) duran hiç çizilmez.
+  // Bilgisayarda hareket eden (ve imleci izleyen) saniyede 60-80, duran 30 kare: 144 Hz ekranda her kare çizmek boşa iş.
   const phone = window.matchMedia('(pointer: coarse)'), QUIET = ['idle', 'read', 'think', 'sleep', 'peek', 'cover', 'spy', 'sad'];
   let running = false, before = 0, gap = 0;
   const next = () => (gap > 40 ? setTimeout(() => requestAnimationFrame(frame), gap - 14) : requestAnimationFrame(frame));
@@ -330,7 +331,7 @@
       lively = lively || quick;
       step(el, me, now, dt);
     });
-    gap = !phone.matches ? 0 : lively ? 33 : 66;
+    gap = phone.matches ? (lively ? 33 : 66) : lively || now - pointer.at < 1500 ? 16 : 33;
     if (running) next();
   }
   function wake() { if (!running && !calm.matches) { running = true; before = performance.now(); requestAnimationFrame(frame); } }
@@ -416,7 +417,7 @@
     wake();
   };
   WN.nerdyFace = (el, dir) => { const me = actors.get(el); if (me) me.dir = dir; };
-  WN.nerdyLook = (x, y) => { pointer.x = x; pointer.y = y; };
+  WN.nerdyLook = look;
   WN.nerdyKnown = el => actors.has(el);
   WN.nerdyWake = wake;
   WN.nerdyMoves = Object.keys(POSES);

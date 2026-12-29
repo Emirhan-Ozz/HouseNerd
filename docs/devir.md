@@ -2,11 +2,16 @@
 
 ## Emirhan'a devir (29.12.2026)
 
-- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 4 iş `docs/gorevler.md`'de işaretsiz duruyor.
+- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 3 iş `docs/gorevler.md`'de işaretsiz duruyor.
 - Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22. maddeler en yenileri).
 - Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
 
 ## Şu anki durum
+
+**Portal ve ortak paket hata ve hız turu (30.12.2026, ortak sürüm 32) BİTTİ** Dokuz hata düzeltildi: bozuk arkadaş kaydında kaybolan düğmeler; ad seçerken kapanan pencere; liste yenilenince düşen klavye odağı; sessizce ölen, reddedilen ve ağ dönünce bekleyen arkadaş bağlantısı; geri tuşunda açık kalan pencere; erken kapanan zil balonu; art arda basışları saymayan asansör. Yönetim paneli (95 KB) artık yalnız yöneticide iniyor, portalın üstünde kare başına iş 9–14 ms'den 5–7 ms'ye indi. Kanıt ve ölçümler `docs/hatalar.md`. Mobil denetimin portaldaki 13 bulgusu yeniden ölçüldü, hiçbiri oluşmuyor.
+  - Kontrol: tam `node kontrol.mjs` 41 test dosyası, 176 sayfa açılışı, 0 sorun (588 sn). Yeni `test/portal.mjs` 14/14, düzeltmeden önceki kodda 13'ü düşüyor. Makine doluyken (boş bellek 1 GB) ilk deneme 720 saniye sınırına takıldı; parçalar tek tek koşup geçti, sonra tam kontrol yeniden koştu.
+  - Dikkat: portalda yeni bir yönetim dosyası `index.html`'e değil `web/assets/js/arkadas.js` `panelBak`'a eklenir. `.durgun` sınıfı ekran dışındaki kat ve süslerin animasyonunu durdurur. `ekranKur` bütün `<dialog>`'larda içeride başlayan basışı "dışına basıldı" saymaz. Arkadaş kaydında `kanal` alanı anahtarıyla aynı olmayan satır atlanır. Paket değişti, `main`'e girince WordNerd de yenisini alır; köprü yalnız sahte WordNerd sayfasında denendi. Gerçek telefon, Safari, Android geri tuşu ve gerçek sunucuda kopma denenmedi. `oyunlar/ortak/test/hat.mjs` canlıya bağlandığı için çalıştırılmadı.
+  - Sıradaki (sıra Emirhan'da): `test/uctan.mjs`; metinler ve belgeler; `docs/emirhan.md`'yi ikiye ayırma. Ayrıca RunNerd "Serbest koşu" testi arada bir düşüyor (bu koşuda geçti).
 
 **TennisNerd hata ve hız turu (29.12.2026, sürüm 22) BİTTİ** On iki hata düzeltildi: kart çıkmadan çıkınca kaybolan galibiyet, kupa turu ve antrenman puanı; canlı maçta ralli sırasında yenilemede kilitlenme ve biten maçın iki kez sayılması; eşitlik oyunundan sonraki servis sırası; bozuk kayıt ve bozuk adres; kupadan geri tuşu; gizli kalan menü; molada başlayan tekrar; aynı cihazda iki kişilik maçta ekran dışında kalan oyuncular; dar telefonda taşan sekme. Kort değişimi 153 → 35 ms, yavaş ağda açılış 3,7 → 2,8 sn. Kanıt ve ölçümler `docs/hatalar.md`.
   - Kontrol: `node kontrol.mjs tennisnerd` 0 sorun (26 sayfa açılışı, 91 sn). `test/tur-tarayici.js` 6/6 (genel kontrole girmez). Tam `node kontrol.mjs` 614 saniyede 176 sayfa açılışını denetledi ve 1 sorun buldu: RunNerd `test/hiz-turu.mjs`, "Serbest koşu" testi `simit` için 400 yerine 401 okudu. RunNerd bu turda değişmedi; test tek başına da 12 denemede 1 kez aynı değerle düşüyor. Neden kesinleşmedi; ödeme ile ESC arasında koşu sürdüğü için yolda bir simit toplanıyor olabilir. Tam kontrolden sonra yalnız TennisNerd'in yatay telefon kuralında bir resim boyu değişti (`tennisnerd.css`), ardından oyunun kendi kontrolü yeniden geçti.
@@ -235,7 +240,7 @@
 
 **ChessNerd hata ve hız turu (27.12.2026)** Tamamlandı, ChessNerd sürümü 22 (ortak 19, değişmedi). Altı hata düzeltildi: iki parmakla asılı kalan taş, açık kalan terfi penceresi, yenileyince geri gelen saat, günlük bulmacada tazelenen can, Fırtına sonunda kaybolan "Bir daha", sessizce ölen canlı bağlantı. 200 kayıtta Defterim 2,2 sn → 0,75 sn, sürüklerken kare 19 → 10 ms. Ayrıntı ve tablo `docs/hatalar.md`.
 
-**Kontrol ve dikkat** `node kontrol.mjs` 31 dosya, 174 sayfa, 0 sorun (99,6 sn). ChessNerd klasöründe `node --test test/tur-tarayici.js` 7/7, ölçüm `node test/tur-olc.js`. Tarayıcı testleri tam kontrole dahil değil. Gerçek telefon ve canlı Supabase denenmedi. Taşlar `<use>` ile çizildiği için taşın içine sınıf seçicisi ulaşmaz; göz kırpma kalıtılan `--kapak` değişkeniyle yapılır. Kapanışta kayda bir şey eklemek gerekirse `kayit.js` içindeki `kapanista` kullanılmalı. **Portal ve ortak paket turu için:** boşta yükün en büyük kaynağı `ortak/js/nerdy.js` döngüsü (ölçüm `docs/hatalar.md`), bütün oyunları etkiliyor.
+**Kontrol ve dikkat** `node kontrol.mjs` 31 dosya, 174 sayfa, 0 sorun (99,6 sn). ChessNerd klasöründe `node --test test/tur-tarayici.js` 7/7, ölçüm `node test/tur-olc.js`. Tarayıcı testleri tam kontrole dahil değil. Gerçek telefon ve canlı Supabase denenmedi. Taşlar `<use>` ile çizildiği için taşın içine sınıf seçicisi ulaşmaz; göz kırpma kalıtılan `--kapak` değişkeniyle yapılır. Kapanışta kayda bir şey eklemek gerekirse `kayit.js` içindeki `kapanista` kullanılmalı. Boşta yükün en büyük kaynağı olan `ortak/js/nerdy.js` döngüsü portal ve ortak paket turunda seyreltildi.
 
 **Rating oyuna bağlandı (27.12.2026)** Tamamlandı, ChessNerd sürümü 21, ortak sürüm 19. Oda kurarken ve bekleme ekranında Puanlı / Puansız; katılan "Puanlı oyun" ekranında iki rating'i görüp katılıyor; şeritlerde rating ve "?", maç sonunda değişim; profilde dört tür için rating ve grafik; sıralama Bullet / Blitz / Hızlı / Klasik. İstemci `assets/js/puanli.js` + `sayfa-canli.js`. Sayfa yenileme ve kopmada oyun sunucudan geri geliyor. Sunucuda iki küçük değişiklik: yanıtta `ilk_ms`, biten oyunda rating iki oyuncuya da dönüyor. Yeni migration `20261227040900_hn_rating_siralama.sql` (`docs/emirhan.md` 12). Kurallar `docs/plan.md` karar günlüğünde.
 
@@ -348,55 +353,55 @@
 1. **HouseNerd, kullanılamaz** (Hesap penceresi > Avatar, 740x360 yatay): Avatar parçaları neredeyse hiç görünmüyor: listeye 20 piksel kalıyor, seçim yapmak çok zor. Kaydet düğmesinin alt kenarı da pencereden kesiliyor.
    - Kanıt: Ölçüm: .ek-hp-govde 256-276 (20px), Kaydet 315-359, pencerenin altı 352. Yükseklik 320 olunca 'kisa' düzeni devreye giriyor ve listeye 83px kalıyor.
    - Sebep: oyunlar/ortak/js/hesap-ekran.js:70 'kisa' sınıfını yalnız yükseklik 360'ın altındayken veriyor, tam 360'ta vermiyor. Büyük önizleme 124px (ortak/css/ekosistem.css:165, 179) ve sekme şeridi küçülmüyor. Eşik 440 gibi bir değere çıkarılabilir; ayrıca önizleme yatayda yana alınabilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 740x360'ta listenin 73 pikseli görünüyor (bir sıra tam), Kaydet kesilmiyor.
 2. **HouseNerd, bozuk** (Hesap penceresi > Profil; 320 (TR ve EN), 360 (uzun satırlar)): Oyun adı ile sonuç yazısı üst üste biniyor ('WordNerd' ile '1.240 puan · 12 gün seri' gibi). Sıradan sayılarla da oluyor.
    - Kanıt: Binme: 320 TR'de 22-49px, 320 EN'de 6-65px, 360 TR'de NoWorryNerd 9px, 360 EN'de WordNerd 25px. 390'da yok.
    - Sebep: oyunlar/ortak/css/ekosistem.css:169 sütunları '34px minmax(0,1fr) auto'. Ad sütunu sıfıra kadar daralabiliyor, sonuç sütunu ise yer kaplıyor. Dar ekranda sonuç adın altına inebilir ya da sütunlar 'auto minmax(0,1fr)' olabilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 320, 360 ve 740'ta iki dilde binme 0.
 3. **HouseNerd, bozuk** (Yönetim paneli > Üyeler, 320 (360'ta 2px)): 'Çok oynayan' yazısı düğmesinden taşıp 'A'dan Z'ye' yazısının üstüne biniyor. İngilizcede 'Most played' de taşıyor.
    - Kanıt: 320 TR: yazı 123-219, düğme 117-203. EN: yazı 213'te, düğme 203'te bitiyor.
    - Sebep: web/assets/css/yonetim.css:68 yazıyı nowrap tutuyor, :96 üç düğmeyi eşit bölüyor (flex:1). Dar ekranda küçük yazı ya da flex:auto gerekir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 320'de yazının iki yanında 7 piksel (EN 13) boşluk var.
 4. **HouseNerd, bozuk** (Yönetim paneli > Özet, bütün genişlikler (320-740)): Sayı 1.000'i geçince arkasındaki yazının üstüne biniyor ('75.900' ile 'WordNerd oyunu').
    - Kanıt: Sütun 48px. '950' 39px, '1.234' 58px, '12.345' 71px.
    - Sebep: web/assets/css/yonetim.css:46 .yn-yan li sütunu sabit 48px, araya boşluk da yok. 'minmax(48px, auto) 1fr' ve column-gap yeterli olur.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): "81.444" ile yazı arasında 320'de 6, 740'ta 10 piksel var.
 5. **HouseNerd, bozuk** (Yönetim paneli > Üyeler, 740x360 yatay, klavye açık (yükseklik 170)): Üye ararken sonuçlar hiç görünmüyor, arama kutusunun altı ve sekmeler de kesiliyor.
    - Kanıt: Gövdeye 56px kalıyor; ilk sonuç satırı -63 ile 2 arasında, ekranın dışında.
    - Sebep: web/assets/css/yonetim.css:85-88 yatayda da panoyu iki satır halinde üste koyuyor (360 yükseklikte ekranın üçte birinden fazlası). Kısa ekran için ayrı kural yok; başlık ile sekmeler tek satıra inebilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 740x170'te arama kutusu 32-80, ilk sonuç 88-172 arasında; pencere 160'ta bitiyor, ad görünüyor.
 6. **HouseNerd, bozuk** (Arkadaşlar penceresi > Çağır listesi, 320): Oyun adları düğmenin sağından taşıyor (NoWorryNerd, TennisNerd).
    - Kanıt: NoWorryNerd: yazı 299'da, düğme 284'te bitiyor (15px). TennisNerd 2px. 360'ta taşma yok.
    - Sebep: oyunlar/ortak/css/ekosistem.css:82-83 her genişlikte iki sütun kullanıyor, simge ve iç boşluk yazıya az yer bırakıyor. 345 altında tek sütun ya da daha küçük boşluk ve yazı gerekir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 320, 360 ve 390'da taşan yazı yok.
 7. **HouseNerd, bozuk** (Arkadaşlar penceresi, bütün genişlikler, birkaç arkadaş varken): Liste kaydırılınca kapatma düğmesi (X) de kayıp gözden kayboluyor. Kapatmak için en üste dönmek ya da pencerenin dışındaki dar kenara basmak gerekiyor.
    - Kanıt: 390x844'te 205px kaydırınca X -181 ile -137 arasında, pencere 10-834.
    - Sebep: oyunlar/ortak/css/pencere.css:2 pencerenin tamamını kaydırıyor, :7 .ek-pen-x ise position:absolute. Sticky yapılabilir ya da yalnız içerik kaydırılabilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): kaydırınca X yerinde kalıyor (24-68).
 8. **HouseNerd, kozmetik** (Arkadaşlar > 'Bana bağlantı geldi' alanı, klavye açık (320, 390, 430 ve yatay)): Yazılan alanın ve Ekle düğmesinin alt kısmı pencerenin kenarında kesiliyor. Yazı yazılabiliyor.
    - Kanıt: 390'da alan 397-441, ekran 439; 320'de 253-297, ekran 295. Klavye pencere yüksekliği küçültülerek taklit edildi.
    - Sebep: oyunlar/ortak/js/pencere.js .ek-pen'i klavyeye göre ayarlamıyor. Giriş penceresindeki visualViewport ve scrollIntoView düzeni (hesap-ekran.js sigdir) burada yok; pencere.css'te scroll-padding de yok.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): klavye açıkken alan 373-417, pencere 429; kesilme yok.
 9. **HouseNerd, kozmetik** (Giriş, kayıt ve Profil pencereleri, 740x360 yatay): Alttaki iki düğme ekranın üçte birini kaplıyor. Girişte Şifre alanı, Profilde oyun listesi kaydırmadan görünmüyor.
    - Kanıt: 
    - Sebep: Avatar bulgusuyla aynı eşik: oyunlar/ortak/js/hesap-ekran.js:70 düğmeleri yan yana koyan 'kisa' düzenini 360 yükseklikte açmıyor.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): girişte şifre alanı 239-283, düğmeler 299'da başlıyor. Profilde ilk oyun kaydırmadan görünüyor.
 10. **HouseNerd, kozmetik** (Hesap > Şifre ve öbür ayar formları, klavye açık (yükseklik 360'ın altında)): Tek kalan gönder düğmesi sola yapışık ve yarım genişlikte; sağı boş.
    - Kanıt: 
    - Sebep: oyunlar/ortak/css/ekosistem.css:199 ':only-child' arıyor, ama boş hata satırı (.ek-hp-hata, hesap-ayar.js form()) DOM'da durduğu için kural tutmuyor.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): düğme 304 pikselin 288'ini kaplıyor.
 11. **HouseNerd, kozmetik** (Ana sayfa üst çubuğu, 320, misafir (TR)): 'Giriş yap' yazısı 'Giriş ...' diye kesiliyor. İngilizcede 'Sign in' sığıyor.
    - Kanıt: Yazı 69px, yeri 57px.
    - Sebep: web/assets/css/guzel.css'teki yeni max-width:374px kuralı çubuğu calc(100% - 66px) ile sınırlıyor; .kapi .hesap iç boşluğu ve simge kalan yeri yiyor. Bu genişlikte iç boşluk ve aralık küçültülebilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): "Giriş yap" 320'de tam görünüyor.
 12. **HouseNerd, kozmetik** (Ana sayfa üst çubuğu, 320-740): TR ve EN düğmeleri 40 pikselden küçük: 31x38 (yatayda 34x38). Bitişik oldukları için yanlış dile basmak kolay.
    - Kanıt: 320'de TR 190-221, EN 221-252, yükseklik 38. Yazılar bozulmuyor, düğmeler basılıyor ve dil değişiyor.
    - Sebep: web/assets/css/apartman.css:256-257 dar ekranda min-width 34/31px ve min-height 38px veriyor.
-   - Durum: sebebi yazılan dosya değişmedi; başka dosyada düzeltildi mi bakılmalı.
+   - Durum: giderilmiş (30.12.2026): dokunmatik ekranda 320-740 arasında 40x40 (guzel.css).
 13. **HouseNerd, kozmetik** (Yönetim paneli > Üyeler, 320): Üye adı sütunu çok daralıyor: uzun adlar 3-4 satıra, '6 gün önce katıldı' 3 satıra bölünüyor.
    - Kanıt: 
    - Sebep: web/assets/css/yonetim.css:97 yüz, ad, oyun sayısı ve silme düğmesini tek satırda tutuyor (42px 1fr auto 44px). 375 altında oyun sayısı adın altına inebilir.
-   - Durum: sebebi yazılan dosyada değişiklik var, tek tek doğrulanmadı.
+   - Durum: giderilmiş (30.12.2026): 20 harfli ad 2 satır, tarih tek satır.
 14. **BlockNerd, kullanılamaz** (#/oyna/1 ve #/oyna/sonsuz/classic, 740x360 yatay (genişliği 760 ve altı olan yatay telefonlar)): Oyun oynanamıyor: tahta ekranın solunda minicik kalıyor, duraklat düğmesi bölüm adının üstüne biniyor, güç düğmeleri sağ kenar yerine alt ortada duruyor.
    - Kanıt: Bölüm adı x 132-194, duraklat düğmesi x 143-184. 844x390'da düzen doğru.
    - Sebep: oyunlar/blocknerd/assets/css/blocknerd.css: dik telefon bloğu @media (max-width: 760px) (oyun ekranı kuralları 97. satır) yatay blokla @media (max-height: 520px) and (orientation: landscape) (105. satır) aynı anda çalışıyor. sayfa-oyun.js:66 duzen() yatayda sağ payı innerWidth - .h-guc.left olarak alıyor; güçler ortada olduğu için tahtaya yaklaşık 40 piksel genişlik kalıyor. Dik bloğa (orientation: portrait) koşulu eklenebilir.

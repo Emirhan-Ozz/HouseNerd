@@ -4,7 +4,7 @@
 //   o.W, o.H   mantıksal ölçü (yatayda 600 yüksek, dikeyde 600 geniş)     o.ust   üstteki çubuğun altı; önemli hiçbir şey bunun üstüne çizilmez
 //   o.el       sayfa ögesiyle kurulan oyunların kutusu                    o.r()   tohumlu rastgele (Günün Üçlüsü herkese aynı gelsin diye)
 //   bot()      denemeler için: oyunu bir adım kendi kendine oynar
-import { Seyrek } from '../../../ortak/js/kare.js?v=31';
+import { Seyrek } from '../../../ortak/js/kare.js?v=32';
 import { YUM, kis, PI2, yazi, yildiz, LACI } from './cizgi.js?v=20';
 import { ses, titre } from './ses.js?v=20';
 import { T } from './dil.js?v=20';

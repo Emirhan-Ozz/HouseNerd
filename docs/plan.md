@@ -105,6 +105,12 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 30.12.2026. Yönetim panelinin kodu ve stili yalnız yöneticide iner (`web/assets/js/arkadas.js`). Yetki yine sunucudadır; bu yalnız indirme kazancıdır.
+
+- 30.12.2026. Ortak maskot (`ortak/js/nerdy.js`) bilgisayarda duran 30, hareket eden 60-80 kare çizilir, ekranın Hz'ine bağlı değildir. Telefon sınırları (15 ve 30) değişmedi.
+
+- 30.12.2026. Geri tuşu için pencerelere geçmiş adımı eklenmedi: oyuna geçişte boş adım bırakırdı. Pencere, geri tuşu adresi değiştirdiyse kapanır.
+
 - 29.12.2026. TennisNerd canlı maçta karşının sonucu 5 saniye gelmezse sayı kimseye yazılmadan yeniden oynanır. Kopan ya da sayfayı yenileyen kişi sayı kaybetmez; bunun karşılığında kaybedeceği sayıda yenileyen de o sayıyı yeniden oynatabilir. Sayıyı kalan kişiye yazmak, ağı zayıf oyuncuyu cezalandırırdı.
 
 - 29.12.2026. TennisNerd'in uzun oyun turu `test/tur-tarayici.js`'tedir ve genel kontrole girmez (yaklaşık iki dakika). Hata testleri `test/hiz-turu.mjs`'te, genel kontrolde koşar.
@@ -133,7 +139,7 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 - 28.12.2026: Oyuncu yönetiminde ilerleme düzenlemesi ve geri alma kayıt sürümünü artırır. Oyun istemcisi yönetim sürümünü alırken çakışan yerel ilerlemeyi yedekler. Sonuç ve maç düzenlemesi okunan satırı beklenen değer olarak alır. Maçta ortak maç ayrıntısı ve puanlı satranç bitiş nedeni düzenlenebilir. Galip ve Glicko-2 geçmişi oyun akışından gelir.
 
-- ChessNerd hız turu: ortak maskot döngüsü (`ortak/js/nerdy.js`) bu görevde değiştirilmedi; dokuz oyunu etkilediği için portal ve ortak paket turuna bırakıldı. Günün bulmacasında sayfadan çıkınca bulmaca baştan oynanır ama harcanan canlar ve ipucu kalır.
+- ChessNerd hız turu: ortak maskot döngüsü (`ortak/js/nerdy.js`) bu görevde değiştirilmedi; dokuz oyunu etkilediği için portal ve ortak paket turuna bırakıldı (30.12.2026'da yapıldı). Günün bulmacasında sayfadan çıkınca bulmaca baştan oynanır ama harcanan canlar ve ipucu kalır.
 
 - 27.12.2026: İlk tekrar doğrulaması BlockNerd Sonsuz. Güçler sabit başlangıç envanteri ve tohuma bağlı çizgi ödülleriyle yürür. Ek şans seçimi de tohumla tekrarlanır. Biletin oyun süresi 24 saat, hamle kaydı en çok 2048 eylem. Kuyruk `hn_bitir` ile kaydı oluşturup `hn-dogrula` ile devam eder. Kurallara uygun alternatif bir hamle dizisi de aynı puanı üretebilir. Doğrulama, kaydın bu biletle kurulmuş oyunda kurallara uygun tamamlanıp puanı ürettiğini gösterir.
 

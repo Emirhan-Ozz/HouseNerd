@@ -4,8 +4,8 @@
 // Eşleşme:  A davet kodu üretir (kanal 1) -> B bağlantıyı açıp "istek" yollar -> A yalnızca ilk geleni kabul eder ve ona yeni, gizli bir kanal verir (kanal 2).
 //           Davet bağlantısı sonradan başkasının eline geçse de işe yaramaz. Kanalın adını yalnızca iki arkadaş bilir.
 // Gelen her şey denetlenir: adlar temizlenir, tema ve oyun adları listeden, sayılar aralıktan, kodlar kalıptan geçer. Serbest yazı alınmaz.
-import { Hat, rastKod, kodMu } from './hat.js?v=31';
-import { temaGecerli } from './tema.js?v=31';
+import { Hat, rastKod, kodMu } from './hat.js?v=32';
+import { temaGecerli } from './tema.js?v=32';
 // Dil bir oyunda değiştirilince ortak kayda da yazılır: portal ve öbür oyunlar aynı dilde açılır.
 export const dilSec = d => { try { localStorage.setItem('wn_ui_lang', d); } catch { /* depo kapalı */ } };
 if (typeof MutationObserver === 'function') new MutationObserver(() => dilSec(document.documentElement.lang)).observe(document.documentElement, { attributeFilter: ['lang'] });
@@ -35,7 +35,9 @@ export const GUN = {
 const gunAl = g => { if (!g || typeof g !== 'object' || !/^\d{4}-\d\d-\d\d$/.test(g.t || '')) return null; const s = {}; for (const o in GUN) { const v = g.s?.[o]; if (v && typeof v === 'object') { const t = GUN[o].al(v); if (t) s[o] = t; } } return { t: g.t, s }; };
 
 /* ---------- kayıt ---------- */
-const oku = () => { let k = null; try { k = JSON.parse(localStorage.getItem(AD)); } catch { /* bozuk ya da kapalı */ } if (!k || typeof k !== 'object') k = {}; return { kimlik: kodMu(k.kimlik) ? k.kimlik : '', ad: temizAd(k.ad), gorun: k.gorun !== false, ark: k.ark && typeof k.ark === 'object' ? k.ark : {}, davet: k.davet && typeof k.davet === 'object' ? k.davet : {}, gun: gunAl(k.gun), yaris: k.yaris || null }; };
+/** Kayıttan yalnız sağlam satırlar alınır: tek bozuk satır arkadaş ve hesap düğmelerini bütün sitelerden düşürüyordu */
+const saglam = (o, iyi) => (o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).filter(([kod, v]) => iyi(v, kod))) : {});
+const oku = () => { let k = null; try { k = JSON.parse(localStorage.getItem(AD)); } catch { /* bozuk ya da kapalı */ } if (!k || typeof k !== 'object') k = {}; return { kimlik: kodMu(k.kimlik) ? k.kimlik : '', ad: temizAd(k.ad), gorun: k.gorun !== false, ark: saglam(k.ark, (f, kod) => f?.kanal === kod), davet: saglam(k.davet, z => z > 0), gun: gunAl(k.gun), yaris: k.yaris || null }; };
 export let K = oku();
 const dinler = new Set(); export const dinle = f => { dinler.add(f); return () => dinler.delete(f); }; const haber = (ne, v) => { for (const f of [...dinler]) f(ne, v); };
 /** Süren yarışın puanı her hamlede kayda yazılmaz; kayıt yeniden okununca kaybolmasın diye bellekteki taşınır (kayıttaki bitmiş puan geçerlidir) */
@@ -131,6 +133,7 @@ export function arkadasKur(c) {
   const s = Date.now(); if (Object.values(K.ark).some(f => f.bekliyor && s - f.eklendi > OMUR) || Object.values(K.davet).some(z => s - z > OMUR)) degis(k => { for (const f of Object.values(k.ark)) if (f.bekliyor && s - f.eklendi > OMUR) delete k.ark[f.kanal]; for (const d in k.davet) if (s - k.davet[d] > OMUR) delete k.davet[d]; });
   if (K.ad && C.D.ad !== K.ad) { C.D.ad = K.ad; C.sakla(); } adSon = C.D.ad; addEventListener('pagehide', adEsle);
   setTimeout(esitle, 1200);
+  addEventListener('online', () => hat?.simdi());
   document.addEventListener('visibilitychange', () => { clearTimeout(gizliS); if (document.hidden) gizliS = setTimeout(() => { hat?.kapat(); hat = null; canli.clear(); }, 18e4); else if (!hat) esitle(); });
   addEventListener('pagehide', () => { if (hat && K.gorun) for (const f of Object.values(K.ark)) if (!f.bekliyor) hat.gonder(f.kanal, { t: 'gidiyor', id: K.kimlik }); });
   addEventListener('pageshow', e => { if (e.persisted) { hat?.kapat(); hat = null; canli.clear(); esitle(); } });

@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=31';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=32';
 import { RAKIP } from './rakipler.js?v=22'; import { DUNYA } from './dunya-ad.js?v=22'; import { BICIM } from './kural.js?v=22';
 const ANAHTAR = 'tennisnerd-1';
 /** tur: { tenis: { rakipId: yıldız bitleri 1|2|4 }, masa: {…} } · gun: { '2026-12-25': { v: puan, d: deneme } } · kupa: süren turnuva · rekor: { çalışma: puan } */

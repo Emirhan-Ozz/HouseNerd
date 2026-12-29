@@ -154,7 +154,7 @@ svg { display: block; }
 .oda .kisi { cursor: pointer; }
 .oda .ortu { transition: opacity .35s; pointer-events: none; }
 .oda.karanlik .ortu { opacity: 1; }
-.durgun * { animation-play-state: paused !important; }
+.durgun *, .durgun *::before, .durgun *::after { animation-play-state: paused !important; }
 .goz { transition: transform .12s linear; }
 .balon { --uc: 50%; position: absolute; z-index: 2; left: 14px; top: 20%; width: max-content; max-width: min(330px, 74%); padding: 13px 19px; border-radius: 22px; background: #fff; color: #22161f; font-size: 18px; font-weight: 700; line-height: 1.32; text-align: center; box-shadow: 0 5px 0 rgba(20, 8, 30, .3); transform: translateY(-100%) scale(0); transform-origin: var(--uc) 100%; opacity: 0; transition: transform .28s var(--yay), opacity .15s; pointer-events: none; }
 .balon::after { content: ""; position: absolute; left: calc(var(--uc) - 11px); bottom: -15px; border: 11px solid transparent; border-top: 17px solid #fff; border-bottom: 0; }

@@ -1,6 +1,6 @@
 // Kendi penceresi olmayan sayfalar (apartmanın ana sayfası, WordNerd) için pencere, soru, bildirim ve kopyalama. Görünüşü css/pencere.css'tedir.
 // Oyunlar kendi pencerelerini kullanır; adlar ve dönen değerler onlarınkiyle aynıdır.
-import { ikon } from './ikon.js?v=31';
+import { ikon } from './ikon.js?v=32';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let bEl = null, bS = 0;
 /** T: (tr, en) => sayfanın dilindeki yazı */
@@ -21,9 +21,10 @@ export function pencereKur(T) {
       const a = document.activeElement; if (d.contains(a) && a.matches('input, textarea')) a.scrollIntoView({ block: 'nearest' });
     };
     if (v) { sigdir(); v.addEventListener('resize', sigdir); v.addEventListener('scroll', sigdir); }
+    const adres = location.href, geri = () => { if (location.href !== adres) d.close(); }; addEventListener('popstate', geri); // geri tuşu sayfayı değiştirdiyse pencere üstünde kalmaz
     const soz = new Promise(ok => {
       d.addEventListener('click', e => { const b = e.target.closest('[data-kapat]'); if (b) { d.returnValue = b.dataset.kapat; d.close(); } else if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
-      d.addEventListener('close', () => { v?.removeEventListener('resize', sigdir); v?.removeEventListener('scroll', sigdir); ok(d.returnValue || ''); d.remove(); });
+      d.addEventListener('close', () => { removeEventListener('popstate', geri); v?.removeEventListener('resize', sigdir); v?.removeEventListener('scroll', sigdir); ok(d.returnValue || ''); d.remove(); });
     });
     return { d, soz, kapat: v => { d.returnValue = v || ''; d.close(); } };
   }

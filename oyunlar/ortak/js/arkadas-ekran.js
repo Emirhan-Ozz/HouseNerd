@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=31';
-import { rastKod, kodMu } from './hat.js?v=31';
-import { ikon } from './ikon.js?v=31';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=32';
+import { rastKod, kodMu } from './hat.js?v=32';
+import { ikon } from './ikon.js?v=32';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -47,7 +47,7 @@ function macPencere(f) {
     if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     p.kapat(); pen?.kapat();
   });
-  import('./profil.js?v=31').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+  import('./profil.js?v=32').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
     alan.removeAttribute('aria-busy');
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });
@@ -72,8 +72,9 @@ function govde() {
   `;
 }
 function ciz() {
-  if (!pen) return; const k = $('.ek-kutu', pen.d), o = document.activeElement, id = k.contains(o) ? o.id : '', yer = id && o.selectionStart, deg = id === 'ekKod' ? o.value : null, sec = k.contains(o) && !id ? ['ac', 'salla', 'sil', 'cagir', 'maclar'].map(a => (o.dataset[a] ? `[data-${a}="${o.dataset[a]}"]` : '')).find(Boolean) : '';
-  const kay = pen.d.scrollTop; k.innerHTML = govde(); C.canlandir(k); pen.d.scrollTop = kay; const y = id ? $('#' + id, k) : sec ? $(sec, k) : null; if (y) { if (deg !== null) y.value = deg; y.focus({ preventScroll: true }); if (typeof yer === 'number') try { y.setSelectionRange(yer, yer); } catch { /* seçilemeyen alan */ } }
+  if (!pen) return; const k = $('.ek-kutu', pen.d), o = document.activeElement, id = k.contains(o) ? o.id : '', yer = id && o.selectionStart, deg = id === 'ekKod' ? o.value : null, sec = k.contains(o) && !id ? (o.matches('.ek-tas') ? '.ek-tas' : ['ac', 'salla', 'sil', 'cagir', 'maclar', 'ekle', 'kopya', 'yolla', 'iptal', 'kodac', 'gorun'].filter(a => a in o.dataset).map(a => `[data-${a}="${o.dataset[a]}"]` + (a === 'cagir' ? `[data-tur="${o.dataset.tur}"]` : ''))[0]) : '';
+  // Odaktaki düğme listeden kalktıysa (silinen arkadaş, iptal edilen bağlantı) odak pencerenin düğmelerinde kalır
+  const kay = pen.d.scrollTop, yana = $('.ek-tas', k)?.scrollLeft; k.innerHTML = govde(); C.canlandir(k); pen.d.scrollTop = kay; if (yana) $('.ek-tas', k)?.scrollTo(yana, 0); const y = id ? $('#' + id, k) : sec ? $(sec, k) || $('[data-ekle], [data-kopya]', k) : null; if (y) { if (deg !== null) y.value = deg; y.focus({ preventScroll: true }); if (typeof yer === 'number') try { y.setSelectionRange(yer, yer); } catch { /* seçilemeyen alan */ } }
 }
 export function arkadasPencere() {
   if (pen) return; acilan = ''; kodAc = false; pen = C.pencere(`<div class="ek-kutu"></div>`, { sinif: 'ek-ark', ad: T('Arkadaşlar', 'Friends') }); const { d } = pen; ciz(); yokla(); pen.soz.then(() => { pen = null; bilgiYenile(); if (kart && !kart.isConnected) { document.body.append(kart); C.canlandir(kart); } });
@@ -142,5 +143,7 @@ export function yaris(kod, { ust = false, cikisOnayi = true, kapaninca } = {}) {
 }
 
 export function ekranKur(c) {
+  // Yazı seçilirken fare pencerenin dışında bırakılırsa tarayıcı basışı pencereye yazar; "dışına basıldı" sayılıp pencere kapanmasın (oyunların kendi pencerelerinde de)
+  let basilan = null; addEventListener('pointerdown', e => { basilan = e.target; }, true); addEventListener('click', e => { if (e.isTrusted && e.target.tagName === 'DIALOG' && basilan !== e.target) e.stopPropagation(); }, true);
   C = c; T = c.T; dinle(olay); document.addEventListener('click', e => { if (e.target.closest?.('.ek-ark-d')) arkadasPencere(); }); addEventListener('hashchange', adresBak); adresBak();
 }

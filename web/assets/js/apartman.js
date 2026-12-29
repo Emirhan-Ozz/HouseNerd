@@ -93,9 +93,9 @@
     yukleyici.unobserve(e.target);
     ciz(e.target, 'daireler/' + oyunlar[e.target.dataset.i].id);
   }), { rootMargin: '900px 0px' });
-  const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting)), { rootMargin: '80px 0px' });
+  const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting)));
   odalar.forEach(o => { yukleyici.observe(o); izleyici.observe(o); });
-  izleyici.observe(maskot);
+  [maskot, ...document.querySelectorAll('.sahanlik, .sokak')].forEach(e => izleyici.observe(e));
   // Oyun görüntüsü yalnızca ekrandayken indirilir ve oynar; az hareket isteyende resmi kalır.
   const videolar = new IntersectionObserver(list => list.forEach(e => {
     const v = e.target;
@@ -139,7 +139,7 @@
     oda.classList.remove('zil'); void oda.offsetWidth; oda.classList.add('zil');
     balon.classList.add('acik');
     clearTimeout(sure[i]);
-    sure[i] = setTimeout(() => { oda.classList.remove('zil'); setTimeout(() => balon.classList.remove('acik'), 1400); }, 2800);
+    sure[i] = setTimeout(() => { oda.classList.remove('zil'); sure[i] = setTimeout(() => balon.classList.remove('acik'), 1400); }, 2800);
     if (k.top > innerHeight * .75 || k.bottom < innerHeight * .25) oda.scrollIntoView({ block: 'center' });
   }
 
@@ -209,12 +209,13 @@
     $('yukari').disabled = i === 0;
     $('asagi').disabled = i === katlar.length - 1;
   }
-  let bekle = false;
-  addEventListener('scroll', () => { if (!bekle) { bekle = true; requestAnimationFrame(() => { bekle = false; kat(); }); } }, { passive: true });
+  let bekle = false, hedef = -1, hedefSure; // art arda basışlar kayma bitmeden de sayılır: her basış bir kat
+  const durunca = () => { clearTimeout(hedefSure); hedefSure = setTimeout(() => { hedef = -1; }, 250); };
+  addEventListener('scroll', () => { durunca(); if (!bekle) { bekle = true; requestAnimationFrame(() => { bekle = false; kat(); }); } }, { passive: true });
   addEventListener('resize', kat);
-  const git = i => katlar[i].scrollIntoView({ block: katlar[i].offsetHeight < innerHeight ? 'center' : 'start' });
-  $('yukari').onclick = () => git(Math.max(0, simdi - 1));
-  $('asagi').onclick = () => git(Math.min(katlar.length - 1, simdi + 1));
+  const git = yon => { const i = hedef = Math.max(0, Math.min(katlar.length - 1, (hedef < 0 ? simdi : hedef) + yon)); durunca(); katlar[i].scrollIntoView({ block: katlar[i].offsetHeight < innerHeight ? 'center' : 'start' }); };
+  $('yukari').onclick = () => git(-1);
+  $('asagi').onclick = () => git(1);
   kat();
 
   /* ---------- zil paneli ---------- */
