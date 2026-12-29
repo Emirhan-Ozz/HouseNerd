@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## Huni sayacında eşzamanlı sekmeler (29.12.2026)
+
+İki sekme aynı gün kaydını yazmadan önce okuyabiliyordu. Okuma ve yazma artık destekleyen tarayıcılarda oyun başına tek Web Locks kilidi altında. Bozuk dizi kaydı da düzeltilir. Kontrol için `node --test test/huni.mjs test/huni-tarayici.mjs`.
+
 ## CandyNerd Telaş eksik hamle testi (29.12.2026)
 
 Rastgele bir tahtada altıncı hamle çıkarılınca test ret bekledi, sonuç onaylandı. İlk tohum kaydedilmedi. Tek hamle silmek her tahtada geçersiz dizi veya farklı puan garantisi vermez. Ret örneği artık 42 tohumuyla iki düzende de çalışıyor. Diğer Telaş senaryoları rastgele biletle sürüyor.

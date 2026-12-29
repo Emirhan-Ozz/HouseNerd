@@ -675,7 +675,7 @@ function ac(ilk) {
   function huniCiz() {
     const y = durum.huni, ad = id => OYUNLAR.find(x => x[0] === id)?.[1] || id;
     const gunAdi = g => new Date(g + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    const sutun = [T('Açıldı', 'Opened'), T('Tur bitti', 'Round done'), T('Ertesi gün', 'Next day')];
+    const sutun = [T('Açıldı', 'Opened'), T('İlk tur bitti', 'First round finished'), T('Ertesi gün dönüldü', 'Returned next day')];
     govde.innerHTML = `<div class="yn-ust"><h3>${T('Huni', 'Funnel')}</h3><span class="yn-say" role="status">${T('Son 14 gün, adsız sayılar', 'Last 14 days, anonymous counts')}</span></div>
       ${y.length ? `<table class="yn-huni"><thead><tr><th scope="col">${T('Oyun', 'Game')}</th>${sutun.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead>
         <tbody>${y.map(x => `<tr><th scope="row">${esc(ad(x.oyun))}<small>${esc(gunAdi(x.gun))}</small></th><td>${sayi(x.acildi)}</td><td>${sayi(x.bitti)}</td><td>${sayi(x.dondu)}</td></tr>`).join('')}</tbody></table>`

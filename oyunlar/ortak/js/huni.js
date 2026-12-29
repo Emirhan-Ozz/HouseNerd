@@ -12,7 +12,7 @@ const gunu = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // Türki
 export function gonder(oyun, olay) {
   try {
     fetch(`${ADRES}/rest/v1/rpc/hn_huni`, {
-      method: 'POST', keepalive: true, credentials: 'omit',
+      method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { apikey: ACIK_ANAHTAR, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_oyun: oyun, p_olay: olay }),
     }).catch(() => { });
@@ -25,8 +25,9 @@ export function huniKur(oyun, { depo, yolla = gonder, simdi = Date.now } = {}) {
     try {
       const d = depo || localStorage, t = simdi(), gun = gunu(t);
       let k = null;
-      try { k = JSON.parse(d.getItem(anahtar)); } catch { /* bozuk kayıt */ }
-      k = k && typeof k === 'object' ? k : {};
+      const ham = d.getItem(anahtar);
+      try { k = JSON.parse(ham); } catch { /* bozuk kayıt */ }
+      k = { a: k?.a, b: k?.b };
       const olaylar = [];
       if (k.a !== gun) {
         olaylar.push('acildi');
@@ -39,14 +40,24 @@ export function huniKur(oyun, { depo, yolla = gonder, simdi = Date.now } = {}) {
       for (const olay of olaylar) yolla(oyun, olay);
     } catch { /* depo kapalı */ }
   }
-  return { ac: () => say(false), tur: () => say(true) };
+  // Aynı anda açılan sekmelerin oku/değiştir/yaz işlemleri çakışmasın.
+  function sirala(tur) {
+    try {
+      const kilit = globalThis.window?.navigator.locks;
+      if (!kilit) return say(tur);
+      return kilit.request(anahtar, () => say(tur)).catch(() => {});
+    } catch { /* tarayıcı kilit erişimini engelledi */ }
+  }
+  return { ac: () => sirala(false), tur: () => sirala(true) };
 }
 
-const oyun = globalThis.location?.pathname.match(/\/oyunlar\/([a-z]+)\//)?.[1];
-if (oyun && !['localhost', '127.0.0.1'].includes(location.hostname)) { // testler ve geliştirme sayıya karışmasın
-  const huni = huniKur(oyun);
+export function huniBagla(oyun, ayar) {
+  const huni = huniKur(oyun, ayar);
   huni.ac();
   addEventListener('nerd:tur', huni.tur);
   // Açık bırakılan sekmeye ertesi gün dönmek de açılıştır.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) huni.ac(); });
 }
+
+const oyun = globalThis.location?.pathname.match(/\/oyunlar\/([a-z]+)\//)?.[1];
+if (oyun && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) huniBagla(oyun);

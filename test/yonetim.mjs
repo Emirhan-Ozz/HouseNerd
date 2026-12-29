@@ -63,8 +63,8 @@ async function kur(t, rol, { dil = 'tr', width = 390, height = 844, mobile = tru
 describe('yönetim paneli', { concurrency: 1 }, () => {
   before(D.ac);
   after(D.kapat);
-  test('huni tablosu gün ve oyun başına üç sayıyı gösterir, telefona sığar', async t => {
-    const { o, s } = await kur(t, 'admin');
+  for (const dil of ['tr', 'en']) test('huni tablosu gün ve oyun başına üç sayıyı gösterir, telefona sığar · ' + dil, async t => {
+    const { o, s } = await kur(t, 'admin', { dil, width: 320 });
     o.s.rpc.hn_yonetim_huni = () => ({ ok: true, satirlar: [{ gun: '2026-12-29', oyun: 'runnerd', acildi: 40, bitti: 25, dondu: 7 }] });
     await s.olana(`document.getElementById('yonetim').checkVisibility()`);
     await s.al(`document.querySelector('dialog[open]')?.close()`);

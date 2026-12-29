@@ -51,6 +51,11 @@ test('bozuk kayıt ve kapalı depo oyuna hata fırlatmaz; yazılamayan sayılmaz
   d.kayit.set('nerd-huni:runnerd', '{bozuk');
   d.kur().ac();
   assert.deepEqual(d.al(), ['runnerd:acildi']);
+  d.kayit.set('nerd-huni:runnerd', '[]');
+  d.kur().ac(); d.kur().ac();
+  assert.deepEqual(d.al(), ['runnerd:acildi']);
+  d.kur('runnerd', { depo: { getItem() { throw Error(); }, setItem() {} } }).ac();
+  assert.deepEqual(d.al(), []);
   d.kayit.clear();
   const h = d.kur('runnerd', { depo: { getItem: () => null, setItem: () => { throw new Error('dolu'); } } });
   h.ac(); h.tur();
@@ -67,6 +72,7 @@ test('giden istekte yalnız oyun ve olay var; sunucu yoksa sessiz', async t => {
   assert.deepEqual(JSON.parse(ayar.body), { p_oyun: 'runnerd', p_olay: 'bitti' });
   assert.deepEqual(ayar.headers, { apikey: ACIK_ANAHTAR, 'Content-Type': 'application/json' });
   assert.equal(ayar.credentials, 'omit');
+  assert.equal(ayar.referrerPolicy, 'no-referrer');
   t.mock.method(globalThis, 'fetch', () => { throw new Error('fetch yok'); });
   assert.doesNotThrow(() => gonder('runnerd', 'bitti'));
 });
