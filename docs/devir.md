@@ -1,5 +1,11 @@
 # Devir notu
 
+## Emirhan'a devir (29.12.2026)
+
+- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 5 iş `docs/gorevler.md`'de işaretsiz duruyor.
+- Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22. maddeler en yenileri).
+- Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
+
 ## Şu anki durum
 
 **TennisNerd sıralaması doğrulandı (29.12.2026, Claude)** Codex limitinden sonra yarım iş kalmamış, kod değişmedi. `mac-tarayici.js` 4/4 (canlı tenis ve masa tenisi iki profilde de görünüyor), `supabase/test/calistir.mjs` 39/39, `node kontrol.mjs tennisnerd` 26 açılışta 0 sorun. Günlük sınır (aynı ikili için spor başına ilk 3 maç) `docs/plan.md`'de yazılı. Canlı SQL uygulanmadı: `docs/emirhan.md` 22. adım, Deniz'in onayıyla.
