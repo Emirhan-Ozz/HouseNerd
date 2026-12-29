@@ -106,6 +106,7 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 ## 9. Karar günlüğü
 
 - 29.12.2026. BlockNerd sonsuz tekrar testinde her biletin dönen tohumu veritabanıyla karşılaştırılır. Ardından test veritabanında aynı 23 oyun için sabit tohumlar kullanılır. Biletlerin rastgeleliği ayrı bilet testinde sınanır.
+- 29.12.2026. Katalog testi RLS hedef rollerini ve okuma koşullarını iki turda karşılaştırır. Satranç hamlelerinin görünürlüğü bağlı oyunun RLS kuralına dayanır.
 - 29.12.2026. Taşımadan önceki SQL dosyaları ve taşıma, tamamlanmış taşımanın kalıcı işareti olan `nerdhouse.tasima_islev` varsa geri döner. İki düzen ayrı boş zeminlerde, test görünümleri olmadan iki tur sınanır. Sayaç kilidi yalnız HouseNerd çağrılarına uygulanır.
 
 - 28.12.2026 FastNerd: yarıda bırakılan sürüş (geri, menü, yenileme) kazandıklarıyla kayda geçer, arkadaş yarışı "bitti" sayılmaz. Sürüş sürerken ayarlardan dil değiştirilmez (sürüşü baştan kuruyordu).

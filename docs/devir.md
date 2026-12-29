@@ -2,7 +2,8 @@
 
 ## Şu anki durum
 
-**SQL ve Edge yeniden kontrol (29.12.2026)** Önceki BlockNerd hatası tek başına tekrarlanmadı. Bilet tohumunu veritabanıyla karşılaştırdıktan sonra 23 oyunu sabit tohumla çalıştıran test taşınmış düzende geçti. Tablo ve fonksiyon sahipliği ile sütun izinleri de iki tur katalog testine eklendi. Güvenlik paketi 5/5 geçti. Tam kontrolün tarayıcı sonuçları bekleniyor. Canlıya dokunulmadı.
+**SQL ve Edge yeniden kontrol (29.12.2026)** İki düzende de SQL ve Edge 35/35 geçti. Katalog testi artık RLS rollerini ve iki turdaki okuma koşullarını da karşılaştırıyor. Hamleler bağlı oyunun görünürlüğüne tabi. Genişletilmiş güvenlik paketi ayrıca 5/5 geçti. README'de test görünümlerinin farkı açıklandı. Canlıya dokunulmadı.
+  - Genel kontrol açık kaldı. İlk turda Chrome ağ değişikliği, zaman aşımları ve FightNerd telefon hareket testi hatası görüldü. Tek başına tekrarda oyun ve SQL paketi hata bildirmedi, RunNerd telefon açılışında CDP zaman aşımı oldu ve hesap testinde 720 sn doldu. Bekçinin kontrolünde süreyi izle. Oyunlara ve kontrol sınırlarına dokunulmadı.
 
 **SQL ve Edge güvenlik kontrolleri (29.12.2026)** `supabase/test/guvenlik.mjs` iki boş PGlite zemininde migration sırasını iki tur çalıştırıyor. Şema taşıması dahil 22 dosya, taşımasız 21 dosya. İzinler, RLS, arama yolu, fonksiyon sahipliğiyle çalışma modu, oyun kuralları, örnek WordNerd nesneleri, kayıt, tekrar kotası ve iki Edge girişinin kontrolleri 5/5 geçti. Varsayılan SQL ve Edge paketi 35/35, taşınmış düzenin oyun paketi 30/30 geçti. Sayaç değişikliğinin son haliyle taşınmış düzende bilet, maç, tekrar ve satranç seçkisi ayrıca 4/4 geçti. Güvenlik dosyası son eklerle ayrıca 5/5. Motor ve NoWorry üretim kontrolleri temiz.
   - Taşıma ve önceki SQL dosyaları taşıma tamamlandıysa eski düzeni kurmadan döner. `20261227200700_hn_sayac.sql` yedi RPC'de hesap ve işlem türü başına sayaç kilidi ekler. İki Edge işlevi de Auth ve RPC yönlendirmelerini reddeder.

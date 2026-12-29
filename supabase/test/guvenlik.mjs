@@ -36,7 +36,10 @@ async function katalog(db, bolum) {
       exists (select from (values ('anon'), ('authenticated')) r(rol)
         where has_table_privilege(rol,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN')
            or has_any_column_privilege(rol,c.oid,'INSERT,UPDATE,REFERENCES')) yazma,
-      (select array_agg(polcmd order by polname) from pg_policy where polrelid=c.oid) kurallar
+      (select array_agg(polcmd order by polname) from pg_policy where polrelid=c.oid) kurallar,
+      array(select rol::regrole::text from pg_policy, unnest(polroles) rol
+            where polrelid=c.oid order by 1) roller,
+      (select pg_get_expr(polqual,polrelid) from pg_policy where polrelid=c.oid) kosul
     from pg_class c join pg_namespace n on n.oid=c.relnamespace
     where relkind in ('r','p') and (left(relname,3)='hn_' or nspname='hn'
       or (nspname='nerdhouse' and relname='tasima_islev')
@@ -57,6 +60,12 @@ async function katalog(db, bolum) {
       : t.relname.startsWith('hn_rating') ? ['SELECT'] : ['SELECT','INSERT','UPDATE','DELETE'];
     assert.deepEqual(t.servis, beklenen, ad);
     assert.deepEqual(t.kurallar, t.uye ? ['r'] : null, ad);
+    assert.deepEqual(t.roller, t.anon ? ['anon','authenticated'] : t.uye ? ['authenticated'] : [], ad);
+    if (t.anon) assert.equal(t.kosul, 'true', ad);
+    // Hamleler, oyuncu kontrolünü bağlı oldukları oyunun RLS politikasından alır.
+    else if (t.relname === 'hn_satranc_hamle')
+      assert.match(t.kosul, /EXISTS .*hn_satranc_oyun o\s+WHERE \(o\.id = hn_satranc_hamle\.oyun\)/s, ad);
+    else if (t.uye) assert.match(t.kosul, /auth\.uid\(\)/, ad);
   }
   const { rows: islevler } = await db.query(`
     select nspname, proname, p.oid::regprocedure::text imza, prosecdef, proconfig, prosrc,
