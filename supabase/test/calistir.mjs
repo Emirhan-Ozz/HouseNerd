@@ -884,8 +884,9 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
   const oku = async (tablo, secim = '*', sira = 1) =>
     (await db.query(`select ${secim} from public.${tablo} order by ${sira}`)).rows;
   async function veri() {
+    const siralar = { hn_oyun: 'oyun, mod', hn_mac_taraf: 'mac, taraf' };
     return Promise.all(Object.keys(tablolar).map(tablo =>
-      oku(tablo, '*', tablo === 'hn_mac_taraf' ? 'mac, taraf' : 1)));
+      oku(tablo, '*', siralar[tablo] ?? 1)));
   }
 
   async function izinleriDene() {
@@ -902,9 +903,12 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
           await assert.rejects(db.exec(sql), { code: '42501' }, `${id ?? 'anon'}: ${sql}`);
         }
       }
-      assert.deepEqual(await oku('hn_oyun', 'oyun'), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
+      const oyunlar = await oku('hn_oyun', 'oyun, mod', 'oyun, mod');
+      assert.deepEqual(oyunlar.filter(o => o.oyun === 'tennisnerd').map(o => o.mod),
+        ['masa-bot', 'masa-mac', 'tenis-bot', 'tenis-mac', 'test']);
+      assert.deepEqual(oyunlar.map(o => o.oyun), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
         'chessnerd', ...Array(5).fill('fastnerd'), 'fightnerd', 'fightnerd', ...Array(18).fill('noworrynerd'),
-        'runnerd', 'runnerd', 'runnerd', ...Array(3).fill('tennisnerd')].map(oyun => ({ oyun })));
+        'runnerd', 'runnerd', 'runnerd', ...Array(5).fill('tennisnerd')]);
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {
           await assert.rejects(oku(tablo), { code: '42501' });

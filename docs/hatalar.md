@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## TennisNerd modları ve ikinci SQL uygulaması (29.12.2026)
+
+İzin testi iki bilgisayar modunu beklemiyordu. Artık dört modun ve test kaydının adlarını da denetliyor. SQL betiklerini iki kez uygulayan test, aynı oyunun kayıtlarını yalnız oyun adına göre sıraladığı için değişmeyen veriyi farklı görebiliyordu. Karşılaştırma artık oyun ve mod adına göre sıralanıyor.
+
 ## Huni sayacında eşzamanlı sekmeler (29.12.2026)
 
 İki sekme aynı gün kaydını yazmadan önce okuyabiliyordu. Okuma ve yazma artık destekleyen tarayıcılarda oyun başına tek Web Locks kilidi altında. Bozuk dizi kaydı da düzeltilir. Kontrol için `node --test test/huni.mjs test/huni-tarayici.mjs`.
