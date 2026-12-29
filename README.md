@@ -125,7 +125,11 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 
 Yerel katalog testi tablo ve fonksiyon sahiplerini migration'ı çalıştıran rolle karşılaştırır. RLS politikalarının hedef rollerini, iki turda okuma koşullarının aynı kaldığını ve istemci rollerine tablo izninden ayrı bir sütun okuma izni kalmadığını denetler. Bu testte tek kurulum rolü vardır. Canlı ortamda miras alınan roller ve önceden verilmiş izinler ayrıca doğrulanmalıdır.
 
+Her turda örnek WordNerd profilleri, takip ilişkisi ve sayaç kaydı ile bunların tablo kimlikleri ve izinleri karşılaştırılır. Taşımadan sonra `public.profiles` ve `public.words` görünümlerinde çağıranın yetkilerinin kullanıldığı da denetlenir. Taşıma, işlev tanımlarındaki tablo adlarını metin olarak değiştirir. Örnek kurulum, gerçek WordNerd işlevlerindeki dinamik SQL'in ve dış istemcilerin yeni adlarla çalışacağını garanti etmez.
+
 Taşınmış düzende oyun testleri eski tablo adlarını kullanabilmek için geçici test görünümleri oluşturur ve istemci rollerine `chessnerd` şemasında kullanım izni verir. Katalog testi bu ekler olmadan çalışır. Oyun testlerinde bir satranç tablosunun okunabilmesi, aynı tabloya canlı API üzerinden doğrudan erişilebildiğini göstermez.
+
+Tekrar motoru aynı puanı veren iki geçerli hamle dizisinden hangisinin ekranda oynandığını ayırt edemez. Motor süre sınırına ulaşıp sonuç üretemezse `hn-dogrula` 503 döndürür. Sonuç beklemede kalır ve sıralamaya girmez. Kuyruk yeniden deneyebilir. Sürekli süreyi aşan kayıtların doğrulanacağı garanti edilmez.
 
 ## ChessNerd
 

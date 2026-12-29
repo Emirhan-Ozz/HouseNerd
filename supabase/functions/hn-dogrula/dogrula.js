@@ -91,8 +91,11 @@ export function dogrulayici({ oturum, rpc }, istekMs = ISTEK_MS) {
       const motor = motorlar.get(kayit.oyun + '/' + kayit.mod);
       if (!motor) return yanit({ ok: false, kod: 'err_motor' });
 
-      const sonuc = motor(kayit);
+      const sonZaman = performance.now() + (motor === runnerd || motor === fastnerd ? 2 : 1) * TEKRAR_MS;
+      const sonuc = motor(kayit, sonZaman);
       signal.throwIfAborted();
+      // Motor süre dolunca da null döner. Bileti kalıcı olarak reddetmeden yeniden denemeye bırak.
+      if (!sonuc && performance.now() >= sonZaman) return yanit({ ok: false }, 503);
       return yanit(await rpc('hn_tekrar_kesinlestir', {
         ...args, p_puan: sonuc?.puan ?? null, p_ayrinti: sonuc?.ayrinti ?? null,
       }, signal));

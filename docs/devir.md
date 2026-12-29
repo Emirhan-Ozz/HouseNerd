@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**SQL ve Edge doğrulaması (29.12.2026)** İki boş PGlite zemininde 21 ve 22 migration iki tur geçti. Ortak WordNerd tablo kimlikleri, izinler ve kayıtlar, taşıma görünümleri ve iki Edge girişinin gövde kontrolleri sınandı. Dört motorda süre aşımında boş sonuç kesinleştirilmez. README ve hata günlüğü güncel.
+  - Taşınmış düzen 38/38 geçti. Ardından varsayılan düzende Telaş eksik hamle testinin rastgele tahtaya bağlı olduğu görüldü. Sabit tahta düzeltmesiyle CandyNerd iki düzende ayrı ayrı geçti, varsayılan paket tekrarında 38/38 geçti. FightNerd kontrolü 20 sayfa, 0 sorun. Portal ve RunNerd dahil genel tarayıcı kontrolü bekçide.
+  - Canlıya dokunulmadı. Bağımsız PostgreSQL bağlantıları ve tam WordNerd kurulumu sınanmadı. Yayın Deniz onayına bağlı, docs/emirhan.md madde 20. Commit ve push bekçide.
+
 **SQL ve Edge yeniden kontrol (29.12.2026)** İki düzende de SQL ve Edge 35/35 geçti. Katalog testi artık RLS rollerini ve iki turdaki okuma koşullarını da karşılaştırıyor. Hamleler bağlı oyunun görünürlüğüne tabi. Genişletilmiş güvenlik paketi ayrıca 5/5 geçti. README'de test görünümlerinin farkı açıklandı. Canlıya dokunulmadı.
   - Genel kontrol açık kaldı. İlk turda Chrome ağ değişikliği, zaman aşımları ve FightNerd telefon hareket testi hatası görüldü. Tek başına tekrarda oyun ve SQL paketi hata bildirmedi, RunNerd telefon açılışında CDP zaman aşımı oldu ve hesap testinde 720 sn doldu. Bekçinin kontrolünde süreyi izle. Oyunlara ve kontrol sınırlarına dokunulmadı.
 

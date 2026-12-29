@@ -1,5 +1,13 @@
 # Hata günlüğü
 
+## CandyNerd Telaş eksik hamle testi (29.12.2026)
+
+Rastgele bir tahtada altıncı hamle çıkarılınca test ret bekledi, sonuç onaylandı. İlk tohum kaydedilmedi. Tek hamle silmek her tahtada geçersiz dizi veya farklı puan garantisi vermez. Ret örneği artık 42 tohumuyla iki düzende de çalışıyor. Diğer Telaş senaryoları rastgele biletle sürüyor.
+
+## Tekrar süresinin aşılması (29.12.2026)
+
+Taşınmış düzende 7. BlockNerd oyunu toplu koşuda reddedildi, tek başına aynı test geçti. Bu koşudaki ret nedeni kesinleşmedi. Kodda dört motorun süre dolduğunda da geçersiz kayıtta da boş sonuç döndüğü görüldü. `hn-dogrula` artık süre dolduğunda boş sonucu kesinleştirmiyor. `guvenlik.mjs` saati ileri alarak dört motor için de 503 döndüğünü ve yazma çağrısı yapılmadığını denetliyor.
+
 ## BlockNerd tekrar testinin yeniden üretimi (29.12.2026)
 
 Bekçi çıktısında 20 bitmiş oyun testi başarısızdı. Tek başına yeniden çalıştırıldığında geçti. Önceki oyunların tohumları ve hata ayrıntısı kayıtta yoktu, kesin neden bilinmiyor. Artık iki şemada aynı 20 bitmiş oyun ve üç değiştirilmiş kayıt deneniyor. Bekleme durumuna geçilemezse test oyun numarasını, tohumu ve SQL yanıtını bildiriyor.

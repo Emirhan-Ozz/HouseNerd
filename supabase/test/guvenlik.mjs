@@ -118,7 +118,31 @@ for (const bolum of [false, true]) test('Güvenlik · iki tur migration, RLS ve 
     where c.relname='words' and c.relkind='r' and p.oid='public.wn_ornek()'::regprocedure`)).rows;
   const wordnerd = await iz();
   assert.equal(wordnerd.length, 1);
+  // Taşınan ortak tabloları OID ile izle. Aynı adla oluşturulan görünüm tablo yerine geçmesin.
+  await db.exec(`
+    insert into auth.users(id) select gen_random_uuid() from generate_series(1,2);
+    insert into public.profiles(id,username) select id,'wn' || row_number() over () from auth.users;
+    insert into public.follows(follower,followee)
+      select a.id,b.id from public.profiles a,public.profiles b where a.username='wn1' and b.username='wn2';
+    select public.take_attempt('wn_test','ornek',1,60);
+  `);
+  const ortakIz = async (tasindi) => {
+    const sema = tasindi ? 'nerdhouse' : 'public', ozel = tasindi ? sema : 'private';
+    return (await db.query(`
+      select c.oid, c.relname, c.relacl::text, c.relowner, c.relrowsecurity,
+        p.oid sayac, p.proacl::text, p.proowner, p.prosecdef, p.proconfig,
+        (select jsonb_agg(x order by username) from ${sema}.profiles x where username in ('wn1','wn2')) profiller,
+        (select jsonb_agg(x) from ${sema}.follows x) takip,
+        (select jsonb_agg(x) from ${ozel}.attempts x where kind='wn_test') deneme
+      from pg_class c cross join pg_proc p
+      where c.oid in ('${sema}.profiles'::regclass,'${sema}.follows'::regclass,'${ozel}.attempts'::regclass)
+        and p.oid='public.take_attempt(text,text,integer,integer)'::regprocedure
+      order by c.relname`)).rows;
+  };
+  const ortak = await ortakIz(false);
+  assert.equal(ortak.length, 3);
   await uygula(db, bolum, false);
+  assert.deepEqual(await ortakIz(bolum), ortak);
   assert.deepEqual(await iz(), wordnerd);
   const once = await katalog(db, bolum);
   const id = randomUUID();
@@ -126,6 +150,13 @@ for (const bolum of [false, true]) test('Güvenlik · iki tur migration, RLS ve 
   await db.query("insert into public.profiles(id,username) values ($1,'test')", [id]);
   await db.query("insert into public.hn_kayit(sahip,oyun,veri,surum) values ($1,'runnerd','{}',1)", [id]);
   await uygula(db, bolum, false);
+  assert.deepEqual(await ortakIz(bolum), ortak);
+  if (bolum) {
+    const { rows } = await db.query(`select relname, reloptions from pg_class
+      where oid in ('public.words'::regclass,'public.profiles'::regclass) and relkind='v'`);
+    assert.equal(rows.length, 2);
+    for (const v of rows) assert.ok(v.reloptions.includes('security_invoker=true'), v.relname);
+  }
   assert.deepEqual(await iz(), wordnerd);
   assert.deepEqual(await katalog(db, bolum), once);
   assert.deepEqual((await db.query(`select k.sahip from public.hn_kayit k join public.profiles p
@@ -134,6 +165,23 @@ for (const bolum of [false, true]) test('Güvenlik · iki tur migration, RLS ve 
   const oku = async () => (await db.query('select public.hn_tekrar_oku($1,$2) r', [id, randomUUID()])).rows[0].r;
   for (let i = 0; i < 30; i++) assert.equal((await oku()).kod, 'err_bilet');
   assert.equal((await oku()).kod, 'err_rate_limit');
+});
+
+test('Edge · motor süresi bittiğinde sonuç kesinleştirilmez', async t => {
+  let saat = 0;
+  t.mock.method(performance, 'now', () => (saat += 2000));
+  for (const [oyun, mod] of [['blocknerd','sonsuz'], ['candynerd','bolum'], ['runnerd','kosu'], ['fastnerd','sonsuz']]) {
+    const cagrilar = [];
+    const edge = dogrulayici({ oturum: async () => ({ id: randomUUID() }), rpc: async ad => {
+      cagrilar.push(ad);
+      return { ok: true, durum: 'bekliyor', oyun, mod };
+    } });
+    const r = await edge(new Request('https://edge.test', {
+      method: 'POST', headers: { Authorization: 'Bearer uye' }, body: JSON.stringify({ bilet: randomUUID() }),
+    }));
+    assert.equal(r.status, 503, oyun);
+    assert.deepEqual(cagrilar, ['hn_tekrar_oku'], oyun);
+  }
 });
 
 test('Edge · Auth ve RPC başlıkları ayrı tutulur, yönlendirme izlenmez', async t => {
@@ -153,6 +201,19 @@ test('Edge · Auth ve RPC başlıkları ayrı tutulur, yönlendirme izlenmez', a
 
 for (const [islev, veri] of [[dogrulayici, { bilet: randomUUID() }],
   [satrancSunucusu, { is: 'ac', sure: '5+3', renk: 'w' }]]) {
+  test('Edge · ' + islev.name + ' gövde sınırı ve UTF-8 kontrolü Auth öncesinde', async () => {
+    let cagri = 0;
+    const say = async () => { cagri++; };
+    const sunucu = islev({ oturum: say, rpc: say });
+    const json = JSON.stringify(veri);
+    for (const [body, kod] of [[json.padEnd(1025), 413], [new Uint8Array([34, 255, 34]), 400]]) {
+      const r = await sunucu(new Request('https://edge.test', {
+        method: 'POST', headers: { Authorization: 'Bearer uye' }, body,
+      }));
+      assert.equal(r.status, kod);
+    }
+    assert.equal(cagri, 0);
+  });
   test('Edge · ' + islev.name + ' kimlik ve hata yanıtları', async () => {
     const id = randomUUID(), cagrilar = [];
     for (const kim of [null, { id, is_anonymous: true }, { id }]) {

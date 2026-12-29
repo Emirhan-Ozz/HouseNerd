@@ -326,10 +326,18 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
     },
   });
   // Biletle oynar, kaydı (istenirse kurcalayıp) gönderir, doğrulatır.
-  async function gonder(mod, oyna, { kim = 'uye', boz, gecen = 0 } = {}) {
+  async function gonder(mod, oyna, { kim = 'uye', boz, gecen = 0, sabitTohum } = {}) {
     await gir(kim);
     const b = await sql("select public.hn_basla('candynerd',$1,$2) r", [mod, kisiler[kim]]);
     assert.ok(b.ok, JSON.stringify(b));
+    if (sabitTohum !== undefined) {
+      await db.exec('reset role');
+      const degisen = await db.query('update public.hn_bilet set tohum=$1 where id=$2 and tohum=$3 returning id',
+        [sabitTohum, b.bilet, b.tohum]);
+      assert.deepEqual(degisen.rows, [{ id: b.bilet }]);
+      b.tohum = sabitTohum;
+      await gir(kim);
+    }
     const oyun = oyna(b.tohum);
     const g = { puan: mod === 'bolum' ? oyun.bolum : oyun.skor, ayrinti: structuredClone(oyun) };
     boz?.(g);
@@ -418,7 +426,10 @@ test('CandyNerd · 10 bölümün gerçek hamle kaydı aynı sonucu verir; atlana
   const tur = await gonder('telas', telas, { gecen: 95 });
   assert.deepEqual(tur.satir, { puan: tur.oyun.skor, durum: 'onayli', ayrinti: { hamle: 40, kombo: tur.oyun.kombo } });
   assert.equal((await gonder('telas', telas, { gecen: 95, boz: g => { g.puan += 20; } })).durum, 'reddedildi');
-  assert.equal((await gonder('telas', telas, { gecen: 95, boz: g => { g.ayrinti.hamleler.splice(5, 1); } })).durum, 'reddedildi');
+  // Bazı tahtalarda kısaltılmış dizi de aynı skoru verebilir. Bu tahtada eksik hamle sonucu değiştirir.
+  assert.equal((await gonder('telas', telas, { gecen: 95, sabitTohum: 42, boz: g => {
+    g.ayrinti.hamleler.splice(5, 1);
+  } })).durum, 'reddedildi');
   const k = kayitlar[0];
   assert.equal(candynerd({ mod: 'bolum', tohum: k.tohum, ayrinti: k, puan: 1 }, performance.now() - 1), null, 'süre sınırı');
 
