@@ -8,7 +8,7 @@
 4. Şifre, gizli anahtar, `service_role` anahtarı yazma. İstemcideki `sb_publishable_…` anahtarı zaten herkese açıktır.
 5. Lichess ve chess.com yalnızca özellik örneğidir. Kodlarını, taş çizimlerini, seslerini, metinlerini kopyalama. Bütün çizimler bu repoda, elle ya da betikle yapılır.
 6. Kontrol komutu (`node kontrol.mjs`) senin işinle ilgisiz bir yerden kırıksa önce onu düzelt, yoksa sonraki bütün görevler takılır. Kontrolü gevşeterek geçirme. Göreve sığmayan işi yarım ve bozuk bırakma: çalışan kısmı bırak, kalanı `docs/devir.md`'ye yaz.
-7. Emirhan'ın hesabı gereken her şeyi (SQL, fonksiyon yayınlama, canlıda deneme, WordNerd reposu) `docs/emirhan.md`'ye ekle.
+7. (29.12.2026: Deniz'in Supabase erişimi var; veritabanı işleri Emirhan'ı beklemez ama canlıya uygulama Deniz'in onayına bağlıdır, 2. kural sürer.) Emirhan'ın hesabı gereken her şeyi (SQL, fonksiyon yayınlama, canlıda deneme, WordNerd reposu) `docs/emirhan.md`'ye ekle.
 8. Verdiğin kararı bu dosyadaki "Karar günlüğü"ne, bulduğun hatayı `docs/hatalar.md`'ye yaz.
 
 ## 1. Emirhan'ın listesi (aynen)

@@ -2,6 +2,10 @@
 
 ## Şu anki durum
 
+**TennisNerd maç geçmişi görevi doğrulandı (29.12.2026)** Özellik `78c7f9b` ile commit'li. O turun kontrolü TennisNerd yüzünden değil, gece yarısına duyarlı bir SQL testi yüzünden düşmüştü (İstanbul 00:00–00:05); test düzeltildi (`supabase/test/calistir.mjs`, `docs/hatalar.md`).
+  - Kontrol: `node kontrol.mjs` 0 sorun (38 test dosyası, 176 sayfa), `tennisnerd/test/mac-tarayici.js` 3/3, SQL testleri (`node --test supabase/test/calistir.mjs`) 30/30.
+  - Dikkat: aşağıdaki maddedeki uyarılar geçerli (migration canlıda değil, docs/emirhan.md 19). Test düzeltmesinin commit'i bekçide.
+
 **TennisNerd maç geçmişi (28.12.2026, sürüm 20) BİTTİ** Biten her maç kaydediliyor: tur, serbest, kupa, aynı ekran, canlı 1v1; tenis ve masa tenisi. Yeni sayfa `#/gecmis` (spor ve bilgisayar / 1v1 süzgeci, açılır ayrıntı: set skorları, as, çift hata, en uzun ralli, en hızlı vuruş, süre). Aynı kart profilde ve arkadaşın "Maçlar" ekranında. Bağlantı ana sayfanın altında ve Karne'de.
   - Canlı maç: iki oyuncu da üyeyse `hn_mac_ac/katil/bildir` ile `tenis-mac`, `masa-mac` (`iki_taraf`). Skor ve kazananı iki taraf ayrı üretir; sayılar ve süre için ikisi de kuranın özetini yollar (küçük farklar anlaşmazlık çıkarmasın).
   - Kontrol: `node kontrol.mjs` 0 sorun (38 test dosyası, 176 sayfa), `oyunlar/tennisnerd/test/mac-tarayici.js` 3/3, `ballnerd/test/mac-tarayici.js` 9/9, SQL testleri 30/30, `icerik.mjs` ve `motor.mjs` geçti. 320 piksel ekran görüntüsüne bakıldı.

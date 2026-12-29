@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## Sıralama SQL testi gece yarısından hemen sonra düşüyordu (29.12.2026)
+
+- **Hata** — `node kontrol.mjs` 00:04'te "okuma RPC'leri" testinde `['ayse','Ali']` / beklenen `['ayse','veli']` ile düştü: test `veli`'nin sonucunu "dün 23:59:59"a taşıyor; İstanbul saatiyle 00:00–00:05 arasında bu, `Ali`'nin 300 sn önceki sonucundan sonradır ve eşitlikte sıra döner. Oyunda hata değil. Dönem denetiminden sonra eski zaman geri konuyor.
+
 ## CandyNerd SQL testi arada düşüyordu (28.12.2026)
 
 - **Hata** — `node kontrol.mjs` bir kez "bölüm 11 bu tohumda geçilemedi" ile düştü: tohum sunucudan rastgele gelir, testteki bot zor tohumda 250 denemede geçemeyebiliyor. Oyunda hata değil. Deneme sayısı 3000'e çıkarıldı, beklenen sonuçlar aynı.

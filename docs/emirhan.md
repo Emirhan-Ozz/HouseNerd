@@ -8,6 +8,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 ## Supabase
 
+> **29.12.2026:** Emirhan, Deniz'i Supabase projesine ekledi. Veritabanı ve Edge Function işleri için artık Emirhan beklenmez; Deniz tarafında yapılır. Canlıya uygulamadan önce yine Deniz'in onayı ve yedek gerekir.
+
 - Oyuncu yönetimi RPC'leri için `supabase/migrations/20261227200100_hn_yonetim.sql`. Deniz'in onayıyla, oynayan cihazların ortak paket 29'a erişebildiği doğrulandıktan sonra uygulanacak.
 - Oyuncu sayfasında skor gizleme, ilerleme sıfırlama ve ad değişikliği için güncel `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` dosyalarını bu sırayla uygula. Ad değişikliği WordNerd'ün mevcut `public.rename_user(uuid, text)` işlevini kullanır.
 

@@ -1482,6 +1482,10 @@ test('okuma RPC\'leri · yön, eşitlik, dönem, takip, sayfa, ayrıntı, profil
   await gir(null);
   assert.equal(adlar(await siralama({ donem: 'gun' })).includes('veli'), false);
   assert.equal(adlar(await siralama()).includes('veli'), true);
+  // Eski zamanı geri koy: İstanbul'da 00:00-00:05 arasında "dün", Ali'nin sonucundan sonraya düşer ve eşitlik sırası döner.
+  await db.exec('reset role');
+  await db.query(`update public.hn_sonuc set bitis = now() - interval '500 seconds'
+    where sahip = $1 and oyun = 'runnerd' and durum = 'onayli'`, [veli]);
 
   // Sayfa sınırı ve kendi sıran.
   await gir(can);
