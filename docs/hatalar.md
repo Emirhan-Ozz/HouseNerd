@@ -459,3 +459,9 @@ Bellek satırlarında eğik çizginin solu önce, sağı sonradır. Açılışa 
 - Motor: altı silah × üç tohum, vurulmaz bilgisayar oyuncuyla 40–76. sayfalara kadar (patronlar ve ikinci baskı dahil). Hata, NaN ya da sınırsız büyüyen liste görülmedi. Tarayıcıda altı silahın her biri 5. sayfada patrona karşı kısa oynandı.
 - Telefonda kol ve "Vur" düğmesi aynı anda (CDP dokunma), `node kontrol.mjs` (38 test dosyası, 174 sayfa, 0 sorun), `test/siralama-tarayici.js`.
 - Gerçek telefon, gerçek oyun kolu, Safari, iki oyunculu canlı yarış ve gerçek GPU'da kare süresi denenmedi.
+
+## Açık: genel kontrole girmeyen iki tarayıcı turu düşüyor (29.12.2026)
+
+- `oyunlar/chessnerd/test/tur-tarayici.js` 5/7 test (`Cannot read properties of undefined`: `xy`, `kok`, `izin`).
+- `oyunlar/noworrynerd/test/tur-tarayici.js` "Kelime Yağmuru: yatay telefonda ekran klavyesiyle yazılır".
+- Huni sayacı değişikliği olmadan (`git stash`) da aynı testler düşüyor. Nedeni araştırılmadı.

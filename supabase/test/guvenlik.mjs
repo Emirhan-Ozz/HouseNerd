@@ -7,11 +7,11 @@ import { dogrulayici } from '../functions/hn-dogrula/dogrula.js';
 import { satrancSunucusu } from '../functions/hn-satranc/oyun.js';
 import { supabase } from '../functions/_shared/istek.js';
 
-const acik = new Set(`blocknerd_bolumler blocknerd_siralama candy_bolumler candy_siralama
+const acik = new Set(`blocknerd_bolumler blocknerd_siralama candy_bolumler candy_siralama huni
   fastnerd_en_iyi fightnerd_en_iyi gecmis noworry_zar profil rating_oku rating_seyri
   rating_siralama runnerd_en_iyi siralama`.split(/\s+/));
 const uye = new Set(`basla bitir kayit_oku kayit_yaz mac_ac mac_bildir mac_katil yonetim_ad_degistir
-  yonetim_geri_al yonetim_gunluk_oku yonetim_hesap_sil yonetim_oyuncu_oku yonetim_oyuncu_sayfa
+  yonetim_geri_al yonetim_gunluk_oku yonetim_huni yonetim_hesap_sil yonetim_oyuncu_oku yonetim_oyuncu_sayfa
   yonetim_oyuncu_yaz`.split(/\s+/));
 const servis = new Set(`satranc_ac satranc_bekleyen satranc_oku satranc_rating satranc_yaz
   tekrar_kesinlestir tekrar_oku rating_oku rating_seyri rating_siralama`.split(/\s+/));
@@ -46,7 +46,7 @@ async function katalog(db, bolum) {
       or exists (select from pg_inherits i join pg_class ana on ana.oid=i.inhparent
         where i.inhrelid=c.oid and left(ana.relname,3)='hn_'))
     order by 1,2`);
-  assert.equal(tablolar.length, bolum ? 66 : 11);
+  assert.equal(tablolar.length, bolum ? 67 : 12);
   for (const t of tablolar) {
     const ad = t.nspname + '.' + t.relname;
     assert.equal(t.kuran_sahip, true, ad);
@@ -91,7 +91,7 @@ async function katalog(db, bolum) {
     else assert.doesNotMatch(f.prosrc, /public\.take_attempt/);
     if (f.prosrc.includes('hn.deneme(')) sayaclar.push(ad);
   }
-  assert.deepEqual(sayaclar.sort(), ['basla','bitir','mac_ac','mac_bildir','mac_katil','satranc_oku','tekrar_oku']);
+  assert.deepEqual(sayaclar.sort(), ['basla','bitir','huni','mac_ac','mac_bildir','mac_katil','satranc_oku','tekrar_oku']);
   const { rows: oyunlar } = await db.query('select * from public.hn_oyun order by oyun,mod');
   return { tablolar, islevler, oyunlar };
 }

@@ -166,6 +166,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   /* Sonuç bir kez yazılır: pencere beklenmeden sayfadan çıkılsa ya da yenilense de kaybolmaz */
   let kayitli = null;
   const kazanKaydet = () => kayitli ||= (() => {
+    globalThis.dispatchEvent?.(new Event('nerd:tur'));
     const y = yildiz(b, g.hamle), e = D.bolum[no], ilk = !e, l = [];
     if (sonucEli) sonucDeposu.bitir(sonucEli, { sonuc: g.bitti, puan: no, ayrinti: { bolum: no, yildiz: y, hamle: g.hamle, ...(tekrar ? { surum: tekrar.surum, tohum: tekrar.tohum, guc: tekrar.guc, hamleler: tekrar.hamleler } : {}) }, yerel: !tekrar }); if (y === 3 && (e?.y || 0) < 3) { const k = sec(GUC); D.guc[k]++; l.push([k, 1]); } D.bolum[no] = { y: Math.max(y, e?.y || 0), p: Math.max(g.puan, e?.p || 0), h: Math.min(g.hamle, e?.h ?? 1e9) }; const dl = BOLUMLER.flatMap((q, i) => q.d === dunya ? [i + 1] : []); let dunyaT = ilk && dl.every(q => D.bolum[q]); if (dunyaT) GUC.forEach(k => { D.guc[k]++; l.push([k, 1]); }); if (ilk) I.piksel += pikseller.length; I.kazan++; I.oyun++; I.sure += Math.round(sure); sure = 0; sakla();
     return { y, ilk, l, dunyaT };
@@ -179,6 +180,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   };
   const sonBag = (p, metin) => p.d.addEventListener('click', e => { const q = e.target.closest('a, [data-paylas]'); if (!q) return; if (q.dataset.paylas !== undefined) { I.paylas++; paylas(metin); return; } ses('sayfa'); if (q.getAttribute('href') === location.hash) { e.preventDefault(); git(location.hash.slice(2)); } });
   const kaybetKaydet = () => kayitli ||= (() => {
+    globalThis.dispatchEvent?.(new Event('nerd:tur'));
     if (sonucEli && mod === 'sonsuz') { // kaybedilen bölüm gönderilmez
       const ayrinti = { hamle: g.hamle, cizgi: g.cizgi, kombo: g.enKombo };
       if (tekrar) Object.assign(ayrinti, { surum: tekrar.surum, tohum: tekrar.tohum, hamleler: tekrar.hamleler });

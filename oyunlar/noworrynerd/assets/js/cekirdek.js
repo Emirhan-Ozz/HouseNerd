@@ -69,6 +69,6 @@ export class Sahne {
   bilgi(l) { this.c.bilgi(l); } nerdy(h, soz, ms) { this.c.nerdy?.(h, soz, ms); }
   /** Sayfa ögesinin ortası, mantıksal ölçüde (dom oyunlarında parçacık için) */
   orta(el) { const a = el.getBoundingClientRect(), r = this.tuval.getBoundingClientRect(); return [(a.left + a.width / 2 - r.left) / this.k, (a.top + a.height / 2 - r.top) / this.k]; }
-  bitir(son = {}) { if (this.bittiMi) return; this.bittiMi = true; this.c.bitir({ puan: this._puan, ...son }); }
+  bitir(son = {}) { if (this.bittiMi) return; this.bittiMi = true; globalThis.dispatchEvent?.(new Event('nerd:tur')); this.c.bitir({ puan: this._puan, ...son }); }
   kapat() { this.kapali = true; cancelAnimationFrame(this.raf); this.cop.abort(); this.ro.disconnect(); try { this.oyun?.kapat?.(); } catch (e) { console.error(e); } }
 }

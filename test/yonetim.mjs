@@ -63,6 +63,18 @@ async function kur(t, rol, { dil = 'tr', width = 390, height = 844, mobile = tru
 describe('yönetim paneli', { concurrency: 1 }, () => {
   before(D.ac);
   after(D.kapat);
+  test('huni tablosu gün ve oyun başına üç sayıyı gösterir, telefona sığar', async t => {
+    const { o, s } = await kur(t, 'admin');
+    o.s.rpc.hn_yonetim_huni = () => ({ ok: true, satirlar: [{ gun: '2026-12-29', oyun: 'runnerd', acildi: 40, bitti: 25, dondu: 7 }] });
+    await s.olana(`document.getElementById('yonetim').checkVisibility()`);
+    await s.al(`document.querySelector('dialog[open]')?.close()`);
+    await s.bas('#yonetim');
+    await s.bas('[data-sekme="huni"]');
+    await s.olana(`!!document.querySelector('.yn-huni tbody tr')`);
+    assert.deepEqual(await s.al(`[...document.querySelectorAll('.yn-huni tbody td')].map(e => e.textContent)`), ['40', '25', '7']);
+    assert.match(await s.al(`document.querySelector('.yn-huni tbody th').textContent`), /RunNerd/);
+    assert.equal(await s.al(`(e => e.scrollWidth <= e.clientWidth + 1)(document.querySelector('.yn-govde'))`), true);
+  });
   test('yönetici özeti görür, üye arar ve siler, yedek alır', async t => {
     const { s, uyeler, yedek } = await kur(t, 'admin');
     await s.olana(`document.getElementById('yonetim').checkVisibility()`);

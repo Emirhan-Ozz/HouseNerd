@@ -2,6 +2,12 @@
 
 ## Şu anki durum
 
+**Adsız huni sayacı (29.12.2026)** Yazıldı: `hn.huni` + `hn_huni` / `hn_yonetim_huni` (`20261229000000_hn_huni.sql`, sınır için var olan `hn.deneme`), `oyunlar/ortak/js/huni.js`, dokuz oyunda tur sonu olayı `nerd:tur`, yönetim panelinde "Huni" sekmesi, portal altında gizlilik cümlesi, testler (`test/huni.mjs`, SQL ve panel testleri).
+  - Dikkat: migration **canlıda uygulanmadı** (docs/emirhan.md 21; önce 20). Sayaç `localhost`'ta gönderim yapmadığı için oyunlardaki tur sonu noktaları gerçek tarayıcıda oynanarak denenmedi; testler yalnız olayın her oyunda bulunduğunu denetler. Yeni oyun eklenirken README "Adsız huni sayacı". Commit ve push bekçide.
+  - Kontrol: SQL testleri iki düzende 39/39; `test/*.mjs` ortak testleri (bulut, hesap, hesap-ekran, sonuc, siralama, profil, puanli, yonetim, huni) tek tek hepsi geçti; tur sonuçlarına dokunan tarayıcı testleri geçti.
+  - `node kontrol.mjs` (tamamı) **720 sn sınırını iki kez aştı**; 0 sorun sonucu alınamadı. Makine yüklüydü (Unreal Editor, başka ekip koşuları). İlk tur `runnerd/test/icerik.mjs` hatasını da buldu (Node'da `dispatchEvent` yok), düzeltildi. `kontrol.mjs runnerd` sayfa çizim süresi ve "tek uzun hareket" testinde yükten dalgalanıyor; değişiklik olmadan da düşüyor.
+  - `chessnerd` ve `noworrynerd` `tur-tarayici.js` bu değişiklikten önce de düşüyor (docs/hatalar.md).
+
 **SQL ve Edge doğrulaması (29.12.2026)** İki boş PGlite zemininde 21 ve 22 migration iki tur geçti. Ortak WordNerd tablo kimlikleri, izinler ve kayıtlar, taşıma görünümleri ve iki Edge girişinin gövde kontrolleri sınandı. Dört motorda süre aşımında boş sonuç kesinleştirilmez. README ve hata günlüğü güncel.
   - Taşınmış düzen 38/38 geçti. Ardından varsayılan düzende Telaş eksik hamle testinin rastgele tahtaya bağlı olduğu görüldü. Sabit tahta düzeltmesiyle CandyNerd iki düzende ayrı ayrı geçti, varsayılan paket tekrarında 38/38 geçti. FightNerd kontrolü 20 sayfa, 0 sorun. Portal ve RunNerd dahil genel tarayıcı kontrolü bekçide.
   - Canlıya dokunulmadı. Bağımsız PostgreSQL bağlantıları ve tam WordNerd kurulumu sınanmadı. Yayın Deniz onayına bağlı, docs/emirhan.md madde 20. Commit ve push bekçide.

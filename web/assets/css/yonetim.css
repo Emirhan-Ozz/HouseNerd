@@ -126,6 +126,12 @@
 .yn-yedekler { margin-top: 14px !important; } .yn-yedekler li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 20px; padding: 12px 4px; } .yn-yedekler li + li { border-top: 1.500px solid #f1e5d0; }
 .yn-yedekler span { color: var(--muted); font-size: .92rem; } .yn-yedekler div span { display: block; } .yn-yedekler button span { color: inherit; font-size: 1rem; } .yn-yedekler b { font-variant-numeric: tabular-nums; }
 
+/* ---------- huni ---------- */
+.yn-huni { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.yn-huni :is(th, td) { padding: 9px 4px; border-bottom: 1.500px solid #f1e5d0; text-align: right; }
+.yn-huni thead th { color: var(--muted); font-size: .85rem; }
+.yn-huni th:first-child { text-align: left; } .yn-huni th small { display: block; color: var(--muted); font-weight: 600; }
+
 /* ---------- dar ekran: pano üste çıkar ---------- */
 @media (max-width: 860px) {
     .ek-pen.yn { width: calc(100vw - 20px); height: calc(var(--ek-vh, 100dvh) - 20px); border-radius: 22px; } .ek-pen.yn[open] { grid-template: auto 1fr / 1fr; }
@@ -151,7 +157,7 @@
 @media (max-width: 375px) { .yn-uyeler li { grid-template-columns: 42px minmax(0, 1fr) 44px; row-gap: 2px; } .yn-uyeler :is(.yn-yuz, .yn-sil) { grid-row: 1 / 3; } .yn-uyeler .yn-sil { grid-column: 3; } .yn-oyun { grid-area: 2 / 2; } }
 /* yatay telefon: pano tek satır; klavye açıkken yalnız arama ve sonuçlar */
 @media (max-width: 860px) and (max-height: 480px) and (orientation: landscape) {
-    .yn-pano { flex-direction: row; align-items: center; padding: 7px 66px 9px 18px; } .yn-sek { flex: 1; min-width: 0; grid-template-columns: repeat(6, auto); overflow-x: auto; scrollbar-width: none; } .yn-sek i { display: none; } .yn-sek button { min-height: 44px; padding-inline: 12px; justify-content: center; } .yn .ek-pen-x { top: 9px; }
+    .yn-pano { flex-direction: row; align-items: center; padding: 7px 66px 9px 18px; } .yn-sek { flex: 1; min-width: 0; grid-template-columns: repeat(7, auto); overflow-x: auto; scrollbar-width: none; } .yn-sek i { display: none; } .yn-sek button { min-height: 44px; padding-inline: 12px; justify-content: center; } .yn .ek-pen-x { top: 9px; }
     .yn-govde { padding-top: 14px; } .yn-arac { top: -14px; padding-block: 8px; } .yn-gece, .yn-kasa-kart { margin-top: -14px; }
 }
 .yn.kisa[open] { grid-template: minmax(0, 1fr) / 1fr; } .yn.kisa :is(.yn-pano, .yn-ust) { display: none; } .yn.kisa .yn-arac { padding-right: 58px; } .yn.kisa .ek-pen-x { top: 9px; }

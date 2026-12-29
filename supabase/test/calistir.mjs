@@ -2726,3 +2726,48 @@ test('FightNerd · 10 bot koşusu kabul edilir; olanaksız build ve süre redded
   assert.equal((await tek("select public.hn_fightnerd_en_iyi('yok') r")).error, 'err_yok');
   await db.exec('reset role');
 });
+
+test('hn_huni · üç adsız sayı, saatlik sınır, yalnız yönetici okur, ikinci uygulama', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await zemin(db);
+  await uygula(db);
+  const yonetici = randomUUID(), uye = randomUUID();
+  for (const [id, ad, rol] of [[yonetici, 'mudur', 'admin'], [uye, 'ali', 'user']]) {
+    await db.query('insert into auth.users values ($1)', [id]);
+    await db.query('insert into public.profiles(id,username,role) values ($1,$2,$3)', [id, ad, rol]);
+  }
+  const gir = async (rol, id = '') => {
+    await db.exec('reset role; set role ' + rol);
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id]);
+  };
+  const say = (oyun, olay) => db.query('select public.hn_huni($1,$2)', [oyun, olay]);
+  const oku = async (gun = 14) => (await db.query('select public.hn_yonetim_huni($1) r', [gun])).rows[0].r;
+
+  await gir('anon');
+  for (const olay of ['acildi', 'acildi', 'acildi', 'bitti', 'bitti', 'dondu']) await say('runnerd', olay);
+  for (const [oyun, olay] of [['yok', 'acildi'], ['runnerd', 'yok'], [null, 'acildi'], ['runnerd', null]]) await say(oyun, olay);
+  await gir('authenticated', uye);
+  await say('candynerd', 'acildi');
+  await assert.rejects(oku(), { code: '42501' });
+  await assert.rejects(db.query('select * from hn.huni'), { code: '42501' });
+  await gir('anon');
+  await assert.rejects(oku(), { code: '42501' });
+
+  await gir('authenticated', yonetici);
+  const { satirlar } = await oku();
+  assert.deepEqual(satirlar.map(({ gun, ...s }) => s), [
+    { oyun: 'candynerd', acildi: 1, bitti: 0, dondu: 0 },
+    { oyun: 'runnerd', acildi: 3, bitti: 2, dondu: 1 }]);
+  await assert.rejects(oku(0), { code: '22023' });
+
+  // Sınır oyun ve olay başınadır: dolan sayaç sessizce artmaz, öbürleri sayılır.
+  await gir('anon');
+  for (let i = 0; i < 505; i++) await say('ballnerd', 'acildi');
+  await say('ballnerd', 'bitti');
+  await db.exec('reset role');
+  await db.exec(await readFile(new URL('20261229000000_hn_huni.sql', dizin), 'utf8'));
+  await gir('authenticated', yonetici);
+  assert.deepEqual((await oku()).satirlar.map(s => [s.oyun, s.acildi, s.bitti]),
+    [['ballnerd', 500, 1], ['candynerd', 1, 0], ['runnerd', 3, 2]]);
+});

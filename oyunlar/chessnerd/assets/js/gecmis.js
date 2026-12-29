@@ -71,6 +71,7 @@ export function sonucKaydi(o, sahip, { bildirim } = {}) {
 }
 
 export function arsivle(o, sahip, bildirim) {
+  globalThis.dispatchEvent?.(new Event('nerd:tur'));
   return gecmiseYaz(sonucKaydi(o, sahip, { bildirim }), true);
 }
 

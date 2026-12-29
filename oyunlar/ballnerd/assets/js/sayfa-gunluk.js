@@ -23,7 +23,7 @@ function oyna(ana, git) {
       if (sayilir) {
         const l = on.l.map(t => ({ ...t })), dus = c.includes(0), yeniIz = [...iz, dus ? 'f' : c.filter(n => n)], yeniCeza = ceza + (dus ? 1 : 0); if (dus) beyazKoy(l);
         if (l.some(t => t.no && !t.cep)) D.gunYari = { g, l: l.map(t => [t.no, +t.x.toFixed(5), +t.y.toFixed(5), t.cep]), iz: yeniIz, ceza: yeniCeza, el: dus ? 'masa' : null };
-        else { D.gun[g] = { v: yeniIz.length + yeniCeza, iz: yeniIz }; D.gunYari = null; }
+        else { globalThis.dispatchEvent?.(new Event('nerd:tur')); D.gun[g] = { v: yeniIz.length + yeniCeza, iz: yeniIz }; D.gunYari = null; }
         sakla();
       }
       await oda.oynat(v, { on, kritik: !c.includes(0) && kalan.every(n => c.includes(n)) ? kalan.filter(n => c.includes(n)).at(-1) : null });

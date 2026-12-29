@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 29.12.2026. Huni sayacında "ilk tur bitti" tarayıcı ve oyun başına günün ilk biten turudur; böylece aynı günün "açıldı" sayısıyla oranlanabilir. "Ertesi gün döndü", son açılışı dün olan tarayıcının bugünkü ilk açılışıdır. Yarıda bırakılan tur sayılmaz (FightNerd'de "bırak", CandyNerd'de baştan başlatma). Portal ve WordNerd sayılmaz. Depoda gizlilik metni yoktu; tek cümle portalın alt bilgisine eklendi.
+
 - 29.12.2026. CandyNerd Telaş eksik hamle testi gerçek biletin tohumunu karşılaştırdıktan sonra test tablosunda 42 tohumunu kullanır.
 
 - 29.12.2026. Dört tekrar motorunda süre dolduğunda boş sonuç kalıcı ret sayılmaz. Doğrulama beklemede kalır, istemci 503 sonrası tekrar deneyebilir.

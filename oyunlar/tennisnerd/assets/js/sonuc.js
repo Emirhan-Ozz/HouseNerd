@@ -6,6 +6,7 @@ export const tablo = (m, ad) => `<table class="ist"><caption class="gizli">${T('
 export const setler = m => m.skor.gecmis.map(g => `${g[0]}–${g[1]}`).join('  ');
 /** o: { baslik, alt, hal, m, ad, yildiz: [bit, [açıklama×3]], odul, dugme: html, ek } */
 export function sonucKart(yer, o) {
+  globalThis.dispatchEvent?.(new Event('nerd:tur'));
   yer.innerHTML = `<section class="sonuc" aria-label="${T('Sonuç', 'Result')}"><header>${nerdy(o.hal || 'cheer')}<div><h2 tabindex="-1">${o.baslik}</h2><p>${o.alt || ''}</p></div></header>${o.yildiz ? `<ul class="s-yil">${o.yildiz[1].map((y, i) => `<li class="${(o.yildiz[0] >> i) & 1 ? 'var' : ''}">${yildizlar((o.yildiz[0] >> i) & 1, 1)}<span>${y}</span></li>`).join('')}</ul>` : ''}${o.ek || ''}${o.m ? tablo(o.m, o.ad) : ''}${o.odul ? `<p class="odul">${T('Kazandın:', 'Earned:')} ${para(o.odul)}</p>` : ''}<div class="alt-dug">${o.dugme}</div></section>`; canlandir(yer); yer.querySelector('h2').focus({ preventScroll: true });
 }
 export { simge };

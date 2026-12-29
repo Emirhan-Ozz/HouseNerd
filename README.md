@@ -112,6 +112,12 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 
+## Adsız huni sayacı
+
+Oyun ve gün başına üç sayı tutulur: açıldı, ilk tur bitti, ertesi gün dönüldü (`hn.huni`, migration `20261229000000_hn_huni.sql`). İstemci `ortak/js/huni.js`'tir: her olayı tarayıcı ve oyun başına günde en çok bir kez yollar, günleri Türkiye saatine göre tarayıcıda karşılaştırır ve oturum bilgisi göndermez. Kimlik, ad ve IP tutulmaz. Sunucudaki sınır `hn_sayac`'ın sayacıdır (oyun ve olay başına saatte 500). Yönetici, yönetim panelindeki "Huni" sekmesinde son 14 günü görür. Fonksiyon yoksa ya da ağ kapalıysa oyun etkilenmez; `localhost`'ta hiç gönderilmez.
+
+Yeni oyun eklerken sayfaya `ortak/js/huni.js` betiğini koy ve her biten turda `globalThis.dispatchEvent?.(new Event('nerd:tur'))` çağır.
+
 ## SQL ve Edge güvenlik sınırları
 
 `node --test supabase/test/guvenlik.mjs` iki ayrı boş PGlite veritabanında WordNerd için küçük bir örnek kurar. Birinde taşıma hariç SQL dosyalarını, diğerinde tüm dosyaları ad sırasıyla iki kez çalıştırır. Taşıma tamamlanınca `nerdhouse.tasima_islev` tablosu kalır. Bu durumda taşıma ve ondan önceki dosyalar ikinci turda eski şemayı yeniden kurmadan döner. Sonraki dosyalar tekrar uygulanır. Bu kontrol yarım kalmış veya elle değiştirilmiş bir şemayı onarmaz.

@@ -37,6 +37,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 20. Deniz onayladıktan sonra diğer SQL dosyalarının ardından `supabase/migrations/20261227200700_hn_sayac.sql` uygula. Eski RPC tanımlarını yeniden kurarsan sayacı da en son tekrar uygula. Ortak HTTP kodunun güncellenmesi için `hn-dogrula` ve `hn-satranc` işlevlerini yeniden yayınla. Ayrı PostgreSQL oturumlarında aynı hesap için sayaç işlemlerinin sıraya girdiğini doğrula.
 
+21. Deniz onayladıktan sonra, 20. maddedeki `hn_sayac` uygulandıktan sonra `supabase/migrations/20261229000000_hn_huni.sql` dosyasını uygula (adsız huni sayacı; yeni Edge yayını gerekmez). Sonra canlıda bir oyun aç, bir tur bitir ve yönetim panelinde "Huni" sekmesine bak.
+
 ## Canlıda denenecekler
 
 - FastNerd için `20261227200300_hn_fastnerd.sql` dosyasını uygula ve site sürümü 19'dan önce `hn-dogrula`yı yeniden yayınla (7. adım). Sonra bir üyeyle normal sürüş ve Günün Yolu'nda bitiş sırasını, sıralamadaki metre ve arabayı, profildeki en iyi sürüşleri doğrula.

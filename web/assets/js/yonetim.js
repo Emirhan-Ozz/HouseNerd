@@ -95,7 +95,7 @@ const once = t => {
 /* ---------- pencere ---------- */
 
 // Kat numarası, ad: solda asansör panosunun düğmeleri
-const SEKMELER = [['ozet', T('Özet', 'Overview')], ['uyeler', T('Üyeler', 'Members')], ['kelimeler', T('Kelimeler', 'Words')], ['sozluk', T('Sözlük', 'Dictionary')], ['skorlar', T('Skorlar', 'Scores')], ['yedekler', T('Yedekler', 'Backups')]];
+const SEKMELER = [['ozet', T('Özet', 'Overview')], ['uyeler', T('Üyeler', 'Members')], ['kelimeler', T('Kelimeler', 'Words')], ['sozluk', T('Sözlük', 'Dictionary')], ['skorlar', T('Skorlar', 'Scores')], ['huni', T('Huni', 'Funnel')], ['yedekler', T('Yedekler', 'Backups')]];
 const SIRALAR = [['yeni', T('En yeni', 'Newest')], ['oyun', T('Çok oynayan', 'Most played')], ['ad', T('A’dan Z’ye', 'A to Z')]];
 const MOD = { daily: T('Günlük', 'Daily'), unlimited: T('Sınırsız', 'Unlimited'), timed: T('Zamanlı', 'Timed') };
 const OYUNLAR = [
@@ -239,7 +239,7 @@ function ac(ilk) {
     </aside>
     <div class="yn-govde" id="yn-govde" role="tabpanel" tabindex="0"></div>`, { sinif: 'yn', ad: T('Yönetim paneli', 'Admin panel') });
   const d = p.d, govde = d.querySelector('.yn-govde'), ekran = d.querySelector('.yn-ekran');
-  const durum = { sekme: 'ozet', uyeler: null, yedekler: null, sozluk: null, skorlar: null, ara: '', sira: 'yeni', kelime: '', dil: 'tr' };
+  const durum = { sekme: 'ozet', uyeler: null, yedekler: null, sozluk: null, skorlar: null, huni: null, ara: '', sira: 'yeni', kelime: '', dil: 'tr' };
   let oyuncu = null;
   let duzenleme, yonetim;
   let istek = 0, bekleyen = 0;
@@ -671,6 +671,25 @@ function ac(ilk) {
         <button type="button" class="yn-sil" data-skor="${esc(x.id)}" title="${T('Sil', 'Delete')}" aria-label="${esc(T(`${x.username}, ${yol}: skoru sil`, `Delete ${x.username}'s score, ${yol}`))}">${COP}</button></li>`; }).join('')}</ul>` : `<p class="yn-bos">${T('Henüz oyun yok.', 'No games yet.')}</p>`}`;
   }
 
+  /* huni: oyun başına günlük adsız üç sayı */
+  function huniCiz() {
+    const y = durum.huni, ad = id => OYUNLAR.find(x => x[0] === id)?.[1] || id;
+    const gunAdi = g => new Date(g + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const sutun = [T('Açıldı', 'Opened'), T('Tur bitti', 'Round done'), T('Ertesi gün', 'Next day')];
+    govde.innerHTML = `<div class="yn-ust"><h3>${T('Huni', 'Funnel')}</h3><span class="yn-say" role="status">${T('Son 14 gün, adsız sayılar', 'Last 14 days, anonymous counts')}</span></div>
+      ${y.length ? `<table class="yn-huni"><thead><tr><th scope="col">${T('Oyun', 'Game')}</th>${sutun.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead>
+        <tbody>${y.map(x => `<tr><th scope="row">${esc(ad(x.oyun))}<small>${esc(gunAdi(x.gun))}</small></th><td>${sayi(x.acildi)}</td><td>${sayi(x.bitti)}</td><td>${sayi(x.dondu)}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="yn-bos">${T('Henüz sayı yok.', 'No counts yet.')}</p>`}`;
+  }
+  async function huni(yeniden, guncel) {
+    if (durum.huni && !yeniden) return true;
+    const r = await cagir('hn_yonetim_huni', { p_gun: 14 });
+    if (!guncel()) return false;
+    if (r.hata) { hata(r.hata === HATA.fonksiyon ? T('Sayaç sunucuda henüz açılmadı.', 'The counter is not enabled on the server yet.') : r.hata); return false; }
+    durum.huni = r.veri.satirlar || [];
+    return true;
+  }
+
   async function ciz(yeniden = false) {
     const s = durum.sekme, n = ++istek;
     const guncel = () => n === istek;
@@ -680,6 +699,7 @@ function ac(ilk) {
     else if (s === 'kelimeler') kelimeCiz();
     else if (s === 'sozluk') { if (await dizi('sozluk', 'admin_dictionary', yeniden, guncel) && guncel()) sozlukCiz(); }
     else if (s === 'skorlar') { if (await dizi('skorlar', 'admin_scores', yeniden, guncel) && guncel()) skorCiz(); }
+    else if (s === 'huni') { if (await huni(yeniden, guncel) && guncel()) huniCiz(); }
     else if (await yedekler(yeniden, guncel) && guncel()) yedekCiz();
   }
   function sekme(k, odak, listeyiCiz = true) {

@@ -74,12 +74,12 @@ export default async function (ic, { yol, git, baslik, sayfa }) {
   /** Geri tuşu, başka sayfaya geçiş ya da yenileme: kazanılanlar kaybolmasın */
   const yarida = () => {
     if (sonuc || !['sur', 'dur', 'geri', 'kaza', 'teklif'].includes(hal)) return;
-    ligYaz(); hal = 'sonuc'; if (m.metre <= 5) return;
+    ligYaz(); globalThis.dispatchEvent?.(new Event('nerd:tur')); hal = 'sonuc'; if (m.metre <= 5) return;
     if (!m.bitti) { m.bitti = true; m.neden = 'birak'; }
     isle();
   };
   function bitir() {
-    if (sonuc) return; ligYaz(); hal = 'sonuc'; motorSes(false); muzik(D.secim.dunya && mod !== 'gunluk' ? m.dunyalar[0].id : m.dunya, .25, .92, .35); h.gizle(true); yaris?.bitti(m.puan);
+    if (sonuc) return; ligYaz(); globalThis.dispatchEvent?.(new Event('nerd:tur')); hal = 'sonuc'; motorSes(false); muzik(D.secim.dunya && mod !== 'gunluk' ? m.dunyalar[0].id : m.dunya, .25, .92, .35); h.gizle(true); yaris?.bitti(m.puan);
     const { p, mt, I, top_, pay, eskiG, gk, yer, gm, gOdul, yy, yOdul, tum, rekor, uzak } = isle();
     const siradaki = Object.entries(ARABA).filter(([id]) => !D.araba[id]).sort((a, b) => a[1].para - b[1].para)[0], neden = m.neden === 'sure' ? T('Süre bitti', 'Time is up') : m.neden === 'polis' ? T('Polis yakaladı', 'Busted') : m.neden === 'birak' ? T('Sürüş bitti', 'Run ended') : m.neden === 'yan' ? T('Boya kalmadı', 'Out of paint') : T(['Tampon hatırası', 'Yol bitti, fren yok', 'Bir kasko lütfen', 'Gözlük sağlam'][I.oyun % 4], ['A bumper souvenir', 'Road ended, brakes too', 'Insurance, please', 'Glasses intact'][I.oyun % 4]), g = D.gun[bugun()] || { n: 0 };
     const sat = (ik, ad, v, sn = '') => `<div class="${sn}"><dt>${simge(ik, 19)}${ad}</dt><dd>${v}</dd></div>`; const k = document.createElement('section'); k.className = 'sonuc'; k.setAttribute('aria-label', T('Sürüşün sonucu', 'Run result')); k.innerHTML = `<div class="sn-sol"><p class="sn-neden">${neden}</p><h1><span data-say="${p}">0</span><small>${T('puan', 'points')}</small></h1>${rekor || uzak ? `<p class="sn-rekor">${simge('trophy', 20)}${rekor ? T('En yüksek puanın', 'Your best score') : T('En uzun yolun', 'Your longest run')}</p>` : mod === 'gunluk' ? `<p class="sn-rekor md${gm}">${simge('trophy', 20)}${gm ? T(...MADAD[gm]) : T(`Bronz için ${sayi(MADALYA[0])} m`, `${sayi(MADALYA[0])} m for bronze`)}</p>` : yer > 0 ? `<p class="sn-rekor sade">${T(`Listende ${yer + 1}. sıra`, `Number ${yer + 1} on your list`)}</p>` : ''}

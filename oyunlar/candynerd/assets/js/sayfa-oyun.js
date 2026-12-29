@@ -124,6 +124,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   const istYaz = () => { D.ist.oyun++; D.ist.puan += m.puan; D.ist.sure += Math.round((Date.now() - basladi) / 1000); basladi = Date.now(); sakla(); };
   async function solen(ol) { s.hiz = 1.45; await s.oynat(ol); s.hiz = 1; puanHedef = m.puan; await bekle(document.hidden ? 0 : 450); }
   function kazanKaydet() {
+    globalThis.dispatchEvent?.(new Event('nerd:tur'));
     const kalan = m.hamle, hamleSayisi = b.hamle + (ikramOldu ? 5 : 0) - kalan, kombo = Math.max(1, tur.z); /* şölenden önce: artan hamleler sayılmaz */ const ol = m.solen(); say(ol);
     const y = m.puan >= yil[1] ? 3 : m.puan >= yil[0] ? 2 : 1, eski = D.bolum[n], ilk = !eski, rekor = eski && m.puan > eski.p, kutu = {};
     // Saklanan hamle ve kombo en yüksek puanlı geçişindir; puan eşitse az hamleli olan kalır
@@ -144,12 +145,14 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
     for (let i = 1; i <= y; i++) setTimeout(() => cal('yildiz', i - 1), 250 + i * 260); if (Object.keys(kutu).length) setTimeout(() => cal('kutu'), 1500); basarimBak(); const v = await p.soz; if (kapandi) return; if (v === 'sonraki') git('oyna/' + (n + 1)); else if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
   async function kaybet() {
+    globalThis.dispatchEvent?.(new Event('nerd:tur'));
     bitti = true; clearTimeout(ipS); cal('kaybetti'); yap('sad', 4000); const k = D.kayip[n] = (D.kayip[n] || 0) + 1, kalan = m.hedef.filter(h => h.kalan > 0), az = kalan.length === 1 && kalan[0].kalan <= 4, ikram = !ikramOldu && (k >= 2 || az); await bekle(document.hidden ? 0 : 500); if (kapandi) return;
     const p = pencere(`<div class="son-nerdy">${nerdy('sad')}</div><h2>${az ? T('Kıl payı!', 'So close!') : T('Hamlen bitti', 'Out of moves')}</h2><p class="son-alt">${T('Siparişte eksik kalan', 'Still missing')}</p><ul class="fis-hedef">${kalan.map(h => { const [a, i] = hedefAd(h.tip, sek, b); return `<li>${seker(a)}<span>${i}</span><b>${h.kalan}</b></li>`; }).join('')}</ul>${esikYazi(b)}
       <div class="son-dug">${ikram ? `<button type="button" class="ambalaj kucuk nane" data-kapat="ikram" autofocus><span>${T('5 hamle daha', '5 more moves')}</span></button><p class="ikram">${T("Nerdy'den ikram, ücretsiz.", 'On the house, from Nerdy.')}</p>` : ''}<button type="button" class="${ikram ? 'dug' : 'ambalaj kucuk'}" data-kapat="tekrar"><span>${T('Tekrar dene', 'Try again')}</span></button><div><button type="button" class="dug" data-kapat="harita">${seker('pasta')}${T('Pasta', 'Cake')}</button></div></div>`, { sinif: 'son', ad: T('Hamlen bitti', 'Out of moves'), kilit: true });
     const v = await p.soz; if (kapandi) return; if (v === 'ikram') { ikramOldu = true; D.ist.ikram++; const karisti = ikramVer(m); kaydet(['i']); bitti = false; sakla(); hamleYaz(); cal('kutu'); de(T('Afiyet olsun, beş hamlen var!', 'Enjoy, five more moves!')); yap('cheer', 1800); if (karisti.length) await s.oynat(karisti); ipucuKur(); return; } istYaz(); if (v === 'tekrar') basla(false); else git('harita/' + kat);
   }
   function puanKaydet() {
+    globalThis.dispatchEvent?.(new Event('nerd:tur'));
     if (kip === 'telas') m.hamle = 0; /* süreli oyunda artan hamle yok: tepside kalan özel taşlar patlar, o kadar */
     const ol = m.solen(); say(ol); istYaz(); const resmi = resmiGun(), rekor = kip === 'telas' && m.puan > D.telas.en;
     if (resmi) { D.gun[gun] = { p: m.puan, z: tur.z, o: tur.o, b: tur.b }; delete D.gunYari; sakla(); }

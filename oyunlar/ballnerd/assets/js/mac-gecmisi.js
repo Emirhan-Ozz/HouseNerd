@@ -26,5 +26,7 @@ export function sonucKaydi(d, { id, sahip, tur, adlar, taraf, bitis, sure, eksik
 
 export function maciYaz(d, bilgi) {
   const k = sonucKaydi(d, bilgi);
-  if (k) return gecmiseYaz(k, true);
+  if (!k) return;
+  globalThis.dispatchEvent?.(new Event('nerd:tur'));
+  return gecmiseYaz(k, true);
 }

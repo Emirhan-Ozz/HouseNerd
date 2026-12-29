@@ -21,9 +21,9 @@ export class Cozucu {
   async oyna(u) {
     if (this.bitik) return; const n = this.no, dogru = this.b.hamleler[this.i]; let olur = u === dogru;
     if (!olur) { const m = this.k.uciOku(u); this.k.yap(m); olur = this.k.sonuc()?.tur === 'mat'; this.k.geri(); } // başka bir mat da kabul
-    if (!olur) { this.tahta.geriKoy(); this.tahta.isaretle([[u.slice(2, 4), 'yanlis']]); this.tahta.salla(); cal('yanlis'); titre(60); if (this.o.yanlis(u)) { this.bitik = true; this.tahta.izin = null; } return; }
+    if (!olur) { this.tahta.geriKoy(); this.tahta.isaretle([[u.slice(2, 4), 'yanlis']]); this.tahta.salla(); cal('yanlis'); titre(60); if (this.o.yanlis(u)) { globalThis.dispatchEvent?.(new Event('nerd:tur')); this.bitik = true; this.tahta.izin = null; } return; }
     this.yap(u); this.yardimAdim = 0; this.tahta.isaretle([[u.slice(2, 4), 'dogru']]); this.tahta.izin = null;
-    if (this.i >= this.b.hamleler.length || u !== dogru) { this.bitik = true; this.tahta.patlat(u.slice(2, 4), ['#63c05f', '#ffcf3d', '#fff'], 16); cal('dogru'); this.o.bitti(); return; }
+    if (this.i >= this.b.hamleler.length || u !== dogru) { this.bitik = true; this.tahta.patlat(u.slice(2, 4), ['#63c05f', '#ffcf3d', '#fff'], 16); cal('dogru'); globalThis.dispatchEvent?.(new Event('nerd:tur')); this.o.bitti(); return; }
     this.o.dogru?.(this.i);
     await bekle(this.o.hizli ? 170 : 480); if (n !== this.no || this.bitik) return;
     this.yap(this.b.hamleler[this.i], true); this.tahta.izin = this.ben;
