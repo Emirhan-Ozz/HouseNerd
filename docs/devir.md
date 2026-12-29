@@ -2,6 +2,8 @@
 
 ## Şu anki durum
 
+**TennisNerd sıralaması doğrulandı (29.12.2026, Claude)** Codex limitinden sonra yarım iş kalmamış, kod değişmedi. `mac-tarayici.js` 4/4 (canlı tenis ve masa tenisi iki profilde de görünüyor), `supabase/test/calistir.mjs` 39/39, `node kontrol.mjs tennisnerd` 26 açılışta 0 sorun. Günlük sınır (aynı ikili için spor başına ilk 3 maç) `docs/plan.md`'de yazılı. Canlı SQL uygulanmadı: `docs/emirhan.md` 22. adım, Deniz'in onayıyla.
+
 **TennisNerd kontrol düzeltmesi (29.12.2026)** İzin testi artık dört gerçek modu ve test modunu adlarıyla denetliyor. İkinci SQL uygulamasında kayıtlar oyun ve mod adına göre karşılaştırılıyor. Varsayılan PGlite paketi 39/39, bölümlü şemada veri bütünlüğü ve maç testleri 2/2 geçti. Sahte sunuculu Chrome testleri 4/4 geçti. İki sekmede tenis ve masa tenisi maçları her iki hesap profilinde ve sıralamada doğrulandı. Tam depo kontrolü ve commit/push bekçide. Canlı SQL için aşağıdaki yayın notu geçerli.
 
 **TennisNerd sıralaması (29.12.2026)** Tamamlandı. Dört modda galibiyet, maç sayısı ve kazanma yüzdesi gösteriliyor. Bilgisayar maçları üye biletiyle gönderilir. Canlıda spor ve ikili başına İstanbul gününün ilk üç karşılıklı onaylı maçı sayılır. Fazlası geçmişte kalır. Karar docs/plan.md içinde. Oyun v21, ortak paket v31.
