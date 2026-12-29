@@ -3,6 +3,11 @@
 -- service_role bile doğrudan yazamaz: tek yol public.hn_satranc_rating(oyun) çağrısıdır.
 -- Üyeler yalnızca okur.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- "dakika+ek saniye" -> rating türü; oyunlar/chessnerd/assets/js/rakipler.js sureAdi ile aynı.
 -- Süresiz ya da bozuk süre null döner: puanlı satranç oyunu süresiz olamaz.
@@ -337,4 +342,6 @@ revoke all on function public.hn_satranc_rating(uuid), public.hn_rating_oku(text
   from public, anon, authenticated;
 grant execute on function public.hn_satranc_rating(uuid) to service_role;
 grant execute on function public.hn_rating_oku(text) to anon, authenticated, service_role;
+$betik$;
+end $uygula$;
 commit;

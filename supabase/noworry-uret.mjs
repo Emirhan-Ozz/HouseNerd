@@ -12,6 +12,11 @@ const satirlar = OYUNLAR.map(({ id, tablo: t }) =>
 const sql = `-- NoWorryNerd sıralaması. BU DOSYAYI ELLE DÜZELTME: node supabase/noworry-uret.mjs
 -- Ölçü, yön, tavan ve en az süre oyunlar/noworrynerd/assets/js/oyunlar.js'teki tablo alanından gelir.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 insert into public.hn_oyun (oyun, mod, olcu, yon, tavan, az_sure_ms, dogrulama, siralama, goster) values
 ${satirlar.join(',\n')}
@@ -46,6 +51,8 @@ end;
 $$;
 revoke all on function public.hn_noworry_zar(text, text, integer, integer) from public, anon, authenticated;
 grant execute on function public.hn_noworry_zar(text, text, integer, integer) to anon, authenticated;
+$betik$;
+end $uygula$;
 commit;
 `;
 

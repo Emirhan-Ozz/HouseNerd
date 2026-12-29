@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { uygula, zemin, BOLUM } from './zemin.mjs';
+import './guvenlik.mjs';
 import { dogrulayici, blocknerd, candynerd } from '../functions/hn-dogrula/dogrula.js';
 import { Motor, enIyiHamle } from '../../oyunlar/candynerd/assets/js/motor.js';
 import { BOLUMLER } from '../../oyunlar/candynerd/assets/js/bolumler.js';

@@ -1,6 +1,11 @@
 -- Okuma RPC'leri: hn_siralama, hn_profil, hn_gecmis. Girişsiz ziyaretçi de okur.
 -- Misafirin satırı görünmez. Sonuç ayrıntısından yalnızca modun "goster" alanları döner.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- goster: ayrıntıda herkese gösterilecek alan adları. Boşsa ayrıntı hiç dönmez.
 alter table public.hn_oyun add column if not exists goster text[] not null default '{}';
@@ -225,4 +230,6 @@ revoke all on function public.hn_siralama(text, text, text, text, integer, integ
 grant execute on function public.hn_siralama(text, text, text, text, integer, integer),
   public.hn_profil(text), public.hn_gecmis(text, text, integer, integer)
   to anon, authenticated;
+$betik$;
+end $uygula$;
 commit;

@@ -1,4 +1,9 @@
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- Oyun başına en çok 2048 eylem. Bir eylemde en fazla 16 çizgi,
 -- 12 kombo çarpanı, 16 tek renk ödülü, 300 temiz tahta ve 9 kare puanı.
@@ -62,4 +67,6 @@ revoke all on function public.hn_tekrar_oku(uuid, uuid),
   public.hn_tekrar_kesinlestir(uuid, uuid, numeric, jsonb) from public, anon, authenticated;
 grant execute on function public.hn_tekrar_oku(uuid, uuid),
   public.hn_tekrar_kesinlestir(uuid, uuid, numeric, jsonb) to service_role;
+$betik$;
+end $uygula$;
 commit;

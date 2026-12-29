@@ -105,6 +105,8 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 
 ## 9. Karar günlüğü
 
+- 29.12.2026. Taşımadan önceki SQL dosyaları ve taşıma, tamamlanmış taşımanın kalıcı işareti olan `nerdhouse.tasima_islev` varsa geri döner. İki düzen ayrı boş zeminlerde, test görünümleri olmadan iki tur sınanır. Sayaç kilidi yalnız HouseNerd çağrılarına uygulanır.
+
 - 28.12.2026 FastNerd: yarıda bırakılan sürüş (geri, menü, yenileme) kazandıklarıyla kayda geçer, arkadaş yarışı "bitti" sayılmaz. Sürüş sürerken ayarlardan dil değiştirilmez (sürüşü baştan kuruyordu).
 
 - 28.12.2026 FastNerd sıralamasında beş sürüş biçimi ayrı. İlk bitişe kadarki puandan kalıcı görev ve araba çarpanları çıkarılır. Motor, direksiyon ve güç kademeleri sınırları içinde, arabanın sürüş özellikleri ve geçici çarpanlarla birlikte yeniden oynatılır. Günün Yolu biletin Türkiye gününden kurulur ve ilk üç bilet sayılır. Profil her modun en iyi beş doğrulanmış sürüşünü gösterir.

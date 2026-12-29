@@ -1,5 +1,10 @@
 -- Oyun kuralları ve sonuçların saklanması. RPC'ler ayrı migration'larda gelir.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 create schema if not exists hn;
 revoke all on schema hn from public, anon, authenticated;
@@ -168,4 +173,6 @@ create policy hn_mac_oyuncusu on public.hn_mac for select to authenticated using
   ))
 );
 
+$betik$;
+end $uygula$;
 commit;

@@ -1,5 +1,10 @@
 -- Kişisel oyun ilerlemesi. İstemci verisidir, sonuç veya sıralama kaynağı değildir.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 create schema if not exists hn;
 revoke all on schema hn from public, anon, authenticated;
 
@@ -77,4 +82,6 @@ revoke all on function public.hn_kayit_oku(text, uuid), public.hn_kayit_yaz(text
   from public, anon, authenticated;
 grant execute on function public.hn_kayit_oku(text, uuid), public.hn_kayit_yaz(text, uuid, integer, jsonb)
   to authenticated;
+$betik$;
+end $uygula$;
 commit;

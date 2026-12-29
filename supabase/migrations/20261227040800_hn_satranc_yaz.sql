@@ -1,6 +1,11 @@
 -- hn-satranc Edge Function'ının okuma ve yazma çağrıları. Kuralları fonksiyon denetler; burada
 -- yalnızca oyun ve hamle tek işlemde, sürüm numarası değişmediyse yazılır. Hepsi service_role'e özel.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- Her yazmada artar: aynı anda gelen iki istekten ikincisi eski durumun üstüne yazamaz.
 alter table public.hn_satranc_oyun add column if not exists surum integer not null default 0;
@@ -101,4 +106,6 @@ revoke all on function public.hn_satranc_oku(uuid, uuid, text), public.hn_satran
 grant execute on function public.hn_satranc_oku(uuid, uuid, text), public.hn_satranc_ac(uuid, text, text),
   public.hn_satranc_yaz(uuid, integer, jsonb, text), public.hn_satranc_bekleyen(uuid)
   to service_role;
+$betik$;
+end $uygula$;
 commit;

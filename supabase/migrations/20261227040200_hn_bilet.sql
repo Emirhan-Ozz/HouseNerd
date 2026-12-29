@@ -1,6 +1,11 @@
 -- Tek kullanımlık bilet (hn_basla) ve sonuç bildirimi (hn_bitir).
 -- "sinir" düzeyi hileyi zorlaştırır, bütünüyle önlemez: puanı yine tarayıcı söyler.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- Mod başına ek sınırlar. Değerler, mod satırıyla birlikte oyun görevlerinde verilir.
 -- puan_hizi: oyunda saniyede kazanılabilecek en yüksek puan (boşsa bakılmaz).
@@ -99,4 +104,6 @@ revoke all on function public.hn_basla(text, text, uuid), public.hn_bitir(uuid, 
   from public, anon, authenticated;
 grant execute on function public.hn_basla(text, text, uuid), public.hn_bitir(uuid, numeric, jsonb)
   to authenticated;
+$betik$;
+end $uygula$;
 commit;

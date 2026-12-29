@@ -38,14 +38,14 @@ export function supabase(adres, anahtar) {
   const headers = { apikey: anahtar };
   return {
     async oturum(authorization, signal) {
-      const r = await fetch(adres + '/auth/v1/user', { headers: { ...headers, authorization }, signal });
+      const r = await fetch(adres + '/auth/v1/user', { headers: { ...headers, authorization }, signal, redirect: 'error' });
       if (r.status === 401 || r.status === 403) return null;
       if (!r.ok) throw new Error('Auth yanıtı alınamadı');
       return r.json();
     },
     async rpc(ad, args, signal) {
       const r = await fetch(adres + '/rest/v1/rpc/' + ad, {
-        method: 'POST', signal, body: JSON.stringify(args),
+        method: 'POST', signal, redirect: 'error', body: JSON.stringify(args),
         headers: { ...headers, authorization: 'Bearer ' + anahtar, 'Content-Type': 'application/json' },
       });
       if (!r.ok) throw new Error('RPC yanıtı alınamadı');

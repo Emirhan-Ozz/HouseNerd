@@ -112,6 +112,17 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.
 
+## SQL ve Edge güvenlik sınırları
+
+`node --test supabase/test/guvenlik.mjs` iki ayrı boş PGlite veritabanında WordNerd için küçük bir örnek kurar. Birinde taşıma hariç SQL dosyalarını, diğerinde tüm dosyaları ad sırasıyla iki kez çalıştırır. Taşıma tamamlanınca `nerdhouse.tasima_islev` tablosu kalır. Bu durumda taşıma ve ondan önceki dosyalar ikinci turda eski şemayı yeniden kurmadan döner. Sonraki dosyalar tekrar uygulanır. Bu kontrol yarım kalmış veya elle değiştirilmiş bir şemayı onarmaz.
+
+`node --test supabase/test/calistir.mjs` bu denetimi ve oyun senaryolarını çalıştırır. Oyun senaryolarını taşınmış düzende denemek için PowerShell'de önce `$env:BOLUM='1'` ayarla. Testler canlı Supabase yapılandırmasını, tüm WordNerd nesnelerini, Deno dağıtımını veya iki bağımsız PostgreSQL bağlantısının aynı anda kilit beklemesini doğrulamaz.
+
+- **Görünürlük.** Doğrudan tablo okuması ile profil yanıtları farklıdır. Kayıtlar sahibine, maç satırları katılımcılara aittir. Oyun kuralları ve rating tabloları herkese açıktır. Sıralama, profil ve geçmiş işlevleri girişsiz de oyuncu adı, sonuç ve seçilmiş oyun ayrıntıları döndürür. Yönetici işlemleri ortak hesabı etkiler. Ad değişikliği ve hesap silme WordNerd işlevlerini kullanır. Şema taşıması ayrıca ortak tabloların yerini ve bunlara başvuran işlevleri değiştirir.
+- **Skorlar.** Tekrar doğrulaması kaydedilen girdilerin motorla uyumunu sınar. Oyuncunun insan olduğunu, tüm yükseltmeleri satın aldığını veya istemci saatini doğrulamaz. İki tarafın aynı sonucu bildirmesi anlaşmalı oyunu engellemez. Yalnız süre, tavan ve oyun kurallarıyla denetlenen sonuçlarda makul görünen yanlış puanlar kabul edilebilir. Tarayıcıdaki ilerleme kaydı skor kanıtı sayılmaz.
+- **Eşzamanlılık.** Bilet tek güncellemeyle kullanılır. Maç bildirimi satır kilidi, satranç yazımı sürüm kontrolü kullanır. Hız sayacı kullanan yedi RPC, aynı işlem türü ve hesap için sayımı işlem sonuna kadar kilitler. Bu düzen PostgreSQL'in `READ COMMITTED` düzeyini varsayar. Geri alınan işlemin sayaç kaydı da geri alınır. Hesap başına sınırlar IP, toplam trafik, Auth istekleri veya bütün okuma çağrıları için kota sağlamaz.
+- **Edge.** İki işlev de kullanıcının kimliğini Auth üzerinden alır. Servis yetkisi yalnız sunucudaki RPC çağrısında kullanılır. HTTP yönlendirmeleri izlenmez. CORS tüm kökenlere açıktır. Servis anahtarının, yönetici hesabının ve aynı kökendeki oturumun korunması gerekir.
+
 ## ChessNerd
 
 WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.

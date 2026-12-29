@@ -35,6 +35,8 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 - Authentication ayarlarında yenileme anahtarını yeniden kullanma süresi ("refresh token reuse interval") 0 olmasın (varsayılan 10 saniye). Sıfırsa iki sekme aynı anda yenileyince oturum düşebilir. Yalnızca bakılacak.
 
+20. Deniz onayladıktan sonra diğer SQL dosyalarının ardından `supabase/migrations/20261227200700_hn_sayac.sql` uygula. Eski RPC tanımlarını yeniden kurarsan sayacı da en son tekrar uygula. Ortak HTTP kodunun güncellenmesi için `hn-dogrula` ve `hn-satranc` işlevlerini yeniden yayınla. Ayrı PostgreSQL oturumlarında aynı hesap için sayaç işlemlerinin sıraya girdiğini doğrula.
+
 ## Canlıda denenecekler
 
 - FastNerd için `20261227200300_hn_fastnerd.sql` dosyasını uygula ve site sürümü 19'dan önce `hn-dogrula`yı yeniden yayınla (7. adım). Sonra bir üyeyle normal sürüş ve Günün Yolu'nda bitiş sırasını, sıralamadaki metre ve arabayı, profildeki en iyi sürüşleri doğrula.

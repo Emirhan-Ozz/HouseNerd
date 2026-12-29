@@ -1,5 +1,10 @@
 -- CandyNerd sıralaması: mod satırları, bölümlerin sırayla sayılması ve iki okuma RPC'si.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- bolum: puan bölüm numarasıdır (1..200); bölümün kendi puanı ayrıntıda "skor".
 -- telas: tavan yalnızca akıl denetimidir, puanı sunucu hamlelerden hesaplar. Süre 90 saniyeden kısa olamaz.
@@ -123,4 +128,6 @@ revoke all on function public.hn_candy_siralama(text, integer, integer), public.
   from public, anon, authenticated;
 grant execute on function public.hn_candy_siralama(text, integer, integer), public.hn_candy_bolumler(text)
   to anon, authenticated;
+$betik$;
+end $uygula$;
 commit;

@@ -1,5 +1,9 @@
 # Hata günlüğü
 
+## SQL tekrar kontrolü ve sayaçlar (29.12.2026)
+
+Taşınmış düzende test yardımcısı ikinci turu tamamen atlıyordu. Artık dosyaların tamamını çalıştırıyor. Taşıma öncesi dosyalar taşınmış tabloları yeniden kurmuyor. Ortak sayacın ayrı sayım ve ekleme adımlarını HouseNerd çağrılarında aynı işlem ve hesap için sıraya aldık. PGlite tek bağlantılı olduğundan gerçek kilit bekleme süresi ölçülmedi.
+
 ## Sıralama SQL testi gece yarısından hemen sonra düşüyordu (29.12.2026)
 
 - **Hata** — `node kontrol.mjs` 00:04'te "okuma RPC'leri" testinde `['ayse','Ali']` / beklenen `['ayse','veli']` ile düştü: test `veli`'nin sonucunu "dün 23:59:59"a taşıyor; İstanbul saatiyle 00:00–00:05 arasında bu, `Ali`'nin 300 sn önceki sonucundan sonradır ve eşitlikte sıra döner. Oyunda hata değil. Dönem denetiminden sonra eski zaman geri konuyor.

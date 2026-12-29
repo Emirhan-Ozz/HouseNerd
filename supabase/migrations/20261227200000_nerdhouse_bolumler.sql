@@ -3,6 +3,11 @@
 -- ortak tabloları oyun başına parçaya ayrılırken kopyalanır ve eskisi ancak satırlar eşitse silinir.
 -- public, sitelerin kapısı olarak kalır: işlevlerin adı ve yanıtı değişmez. Geri dönüş: supabase/tasima/geri.sql
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 set local lock_timeout = '10s';
 set local statement_timeout = '120s';
 set local check_function_bodies = off;
@@ -239,4 +244,6 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+$betik$;
+end $uygula$;
 commit;

@@ -1,6 +1,11 @@
 -- Rating sıralaması ve profildeki rating seyri. İkisi de girişsiz okunur, yalnızca okur.
 -- Yanıt biçimi hn_siralama ile aynıdır; ortak sıralama sayfası ikisini de çizer.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- p_tur: 'bullet', 'blitz', 'hizli', 'klasik'. En az bir puanlı oyunu olan üyeler.
 -- "sapma" alanına oyunsuz geçen süre eklenmiştir; 110'un üstü ekranda "?" ile görünür.
@@ -81,4 +86,6 @@ revoke all on function public.hn_rating_siralama(text, text, integer, integer), 
   from public, anon, authenticated;
 grant execute on function public.hn_rating_siralama(text, text, integer, integer), public.hn_rating_seyri(text)
   to anon, authenticated, service_role;
+$betik$;
+end $uygula$;
 commit;

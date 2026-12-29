@@ -3,6 +3,11 @@
 -- tek taraflı maçların hn_sonuc satırı yoktur, bu yüzden sıralamaya giremezler.
 -- İki hesabın anlaşarak sonuç uydurmasını bu düzey önleyemez.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- Rakibin oturduğu an. Bir kez dolar: rakibin hesabı silinse de boşalan yere başkası oturamaz.
 alter table public.hn_mac add column if not exists katilim_at timestamptz;
@@ -189,4 +194,6 @@ revoke all on function public.hn_mac_ac(text, text, uuid), public.hn_mac_katil(u
   public.hn_mac_bildir(uuid, uuid, integer, jsonb) from public, anon, authenticated;
 grant execute on function public.hn_mac_ac(text, text, uuid), public.hn_mac_katil(uuid, uuid),
   public.hn_mac_bildir(uuid, uuid, integer, jsonb) to authenticated;
+$betik$;
+end $uygula$;
 commit;

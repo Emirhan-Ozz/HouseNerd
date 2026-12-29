@@ -1,5 +1,10 @@
 -- RunNerd sıralaması: mod satırları, Günün Koşusu kuralları ve profildeki en iyi koşular.
 begin;
+-- Şema taşıması tamamlandıysa eski public düzenini yeniden kurma.
+do $uygula$
+begin
+  if to_regclass('nerdhouse.tasima_islev') is not null then return; end if;
+  execute $betik$
 
 -- Puanı sunucu girdi kaydından hesaplar (kalıcı çarpansız); tavan yalnızca akıl denetimidir.
 insert into public.hn_oyun
@@ -107,4 +112,6 @@ $$;
 
 revoke all on function public.hn_runnerd_en_iyi(text) from public, anon, authenticated;
 grant execute on function public.hn_runnerd_en_iyi(text) to anon, authenticated;
+$betik$;
+end $uygula$;
 commit;
