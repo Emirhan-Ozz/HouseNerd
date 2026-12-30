@@ -1,16 +1,16 @@
 // Lobi (ana sayfa): süreye basınca rakip aranır, açık ilanlar, günün bulmacası, kendi kendine oynayan ünlü oyun, rating'ler.
-import { D, gunNo, gunlukSeri } from './kayit.js?v=31';
-import { T, figur } from './dil.js?v=31';
-import { $, $$, esc, simge, bekle, sakin, tarih } from './parca.js?v=31';
-import { Tahta, miniTahta } from './tahta.js?v=31';
-import { Konum, uci } from './satranc.js?v=31';
-import { SURELER, sureAdi, rakipAdi } from './rakipler.js?v=31';
-import { UNLU } from './unlu.js?v=31';
-import { gunluk } from './gunluk.js?v=31';
-import { oynaSekme } from './oyna-sekme.js?v=31';
-import { secimHtml, kayitliUye } from './puanli-secim.js?v=31';
-import { ara, birak, araniyor, izle, lobi, kabul } from './lobi.js?v=31';
-import { yaz } from './glicko.js?v=31';
+import { D, gunNo, gunlukSeri } from './kayit.js?v=32';
+import { T, figur } from './dil.js?v=32';
+import { $, $$, esc, simge, bekle, sakin, tarih } from './parca.js?v=32';
+import { Tahta, miniTahta } from './tahta.js?v=32';
+import { Konum, uci } from './satranc.js?v=32';
+import { SURELER, sureAdi, rakipAdi } from './rakipler.js?v=32';
+import { UNLU } from './unlu.js?v=32';
+import { gunluk } from './gunluk.js?v=32';
+import { oynaSekme } from './oyna-sekme.js?v=32';
+import { secimHtml, kayitliUye } from './puanli-secim.js?v=32';
+import { ara, birak, araniyor, izle, lobi, kabul } from './lobi.js?v=32';
+import { yaz } from './glicko.js?v=32';
 
 /** Sayfası kapanmış ama bitmemiş oyunlar */
 function surenler() {
@@ -48,7 +48,7 @@ export default function (ana) {
       $$('[data-puanli]', ana).forEach(b => { b.disabled = b.dataset.puanli === '1'; b.setAttribute('aria-checked', b.dataset.puanli === '0'); });
       $('.puanli-neden', ana).textContent = T('Puanlı oyun için giriş yap.', 'Sign in to play rated games.'); return puanCiz();
     }
-    const P = await import('./puanli.js?v=31'); if (!ana.isConnected) return;
+    const P = await import('./puanli.js?v=32'); if (!ana.isConnected) return;
     if (secim) void secim(); else secim = P.secimBagla(ana, () => ({ secili: !!D.son.puanli, sure: '5+0' }), () => { });
     const r = await P.ratingOku(); if (ana.isConnected) puanCiz(r, P.ratingYazi);
   }

@@ -131,7 +131,7 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 .sirada .saat { background: var(--accent); color: var(--on-accent); box-shadow: none; } .saat.az, .fir-saat.az { background: #d5303e !important; color: #fff !important; } .sirada .saat.az { animation: sah .5s ease-in-out infinite alternate; }
 .dusunuyor { display: none; gap: 4px; margin-left: 4px; } .dusunen .dusunuyor { display: flex; } .dusunuyor i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-ink); animation: zipla .9s infinite; } .dusunuyor i:nth-child(2) { animation-delay: .12s; } .dusunuyor i:nth-child(3) { animation-delay: .24s; }
 @keyframes zipla { 30% { transform: translateY(-6px); } 60% { transform: none; } }
-.yan { display: grid; gap: 16px; padding-top: 60px; }
+.yan { display: grid; gap: 16px; }
 .acilis { min-height: 1.4em; color: var(--accent-ink); font-weight: 700; font-size: .92rem; line-height: 1.35; }
 .hamleler { position: relative; display: grid; grid-template-columns: 34px 1fr 1fr; align-content: start; height: calc(var(--tb) - 218px); min-height: 150px; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); scrollbar-width: thin; font-variant-numeric: tabular-nums; }
 .hamleler .no { display: grid; place-items: center; color: var(--muted); font-size: .8rem; background: color-mix(in srgb, var(--text) 5%, transparent); } .hamleler .bos { padding: 6px 10px; }
@@ -247,11 +247,6 @@ textarea.genis { width: 100%; resize: vertical; font-family: ui-monospace, Conso
 /* Dar şeritte ad tek satırı alır, seviye ile alınan taşlar altında durur */
 @media (max-width: 400px), (max-width: 860px) and (max-height: 560px) { .kisi b { grid-column: 1 / -1; } .kisi small { white-space: nowrap; } .alinan { grid-column: 2; min-width: 0; overflow: hidden; } .alinan b { flex: none; } .saat { padding: 5px 9px; font-size: 1.15rem; } }
 @media (max-width: 345px) { .sureler { gap: 5px; } .sureler b { font-size: .88rem; } .palet { gap: 2px; padding: 3px; } .palet button { padding: 2px; } .secim .ornek svg { width: 34px; height: 34px; } }
-
-/* Manzaralı temalarda yazılar resmin üstünde kalmasın: çıplak başlık ve metinler kendi yüzeyini alır */
-
-:root:not([data-theme^="classic"]) .ic > .tabs { padding: 5px; } :root:not([data-theme^="classic"]) .yan { padding: 16px 12px; border-radius: 22px; background: color-mix(in srgb, var(--surface) 88%, transparent); margin-top: 60px; } :root:not([data-theme^="classic"]) .alt :is(a, span) { padding: 3px 12px; border-radius: 99px; background: color-mix(in srgb, var(--surface) 80%, transparent); }
-@media (max-width: 1140px) { :root:not([data-theme^="classic"]) .yan { margin: 0; } .yan:not(:has(.tepkiler, .koc-kutu, .hedef-kutu, .canli-durum)) { display: none; } }
 
 .say { background: #fff !important; color: #1d2420 !important; box-shadow: 0 6px 22px rgba(0, 0, 0, .3) !important; } .say::after { content: ""; position: absolute; bottom: -7px; right: 12px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; } .ust .serit .say::after { bottom: auto; top: -7px; border: 8px solid transparent; border-bottom-color: #fff; border-top: 0; }
 .alinan svg { filter: drop-shadow(0 0 .8px rgba(255, 255, 255, .9)) drop-shadow(0 0 .8px rgba(0, 0, 0, .5)); } .sonuc { padding-top: 22px; }
