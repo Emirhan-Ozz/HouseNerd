@@ -2,7 +2,7 @@
 
 ## Şu anki durum
 
-**ChessNerd: göz yormayan temalar, sahnede Nerdy, menü sağda ayarı (30.12.2026, sürüm 33)** Emirhan'ın isteği. Geri dönüş noktası `fe06173`. Ortak paket ve sunucu değişmedi. Commit'lendi, yayınlanmadı.
+**ChessNerd: göz yormayan temalar, sahnede Nerdy, menü sağda ayarı (30.12.2026, sürüm 33)** Emirhan'ın isteği. Geri dönüş noktası `fe06173`. Ortak paket ve sunucu değişmedi. 30.12.2026'da **yayınlandı**; canlıda misafir olarak menü ayarı, sahnedeki Nerdy ve inceleme denendi.
   - Klasik, Klasik Koyu ve Altın: yazı kontrastı 17'den 12-13'e, sahnenin en parlak yerleri koyu temalarda 92-95'ten 49-55'e indi. Renkler `tema.css`'te, sahne `cizim/chessnerd3b/isik.py` ile yumuşatıldı. `sahneler.py` her kayıtta bunu çağırır; elde duran webp'ye ikinci kez uygulama, koyulaşır. Yumuşatılmamış resimler `fe06173`'te.
   - Sahnede Nerdy: `nerdy-arka.js`. `harita()` ekranın boş yerini bulur, Nerdy ona göre bir şey seçer; `.arka-n` katmanı kartların arkasındadır ve tıklamayı kesmez. Oyun ve bulmaca sürerken, pencere açıkken, az harekette ve "Nerdy sayfada gezinsin" kapalıyken çıkmaz. Ayrıca geniş menünün ortasında, boş lobide ve rakip arama çubuğunda durur.
   - Yeni ayar "Menü sağda" (`D.ayar.sag`, `html.menu-sag`). Menünün eni `--yan-en`, hangi yanda olduğu `--yan-sol` / `--yan-sag`; menünün yanına konan yeni şey bu ikisini kullansın. Telefonda menü altta kaldığı için satır gizlidir.
