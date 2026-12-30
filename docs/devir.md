@@ -2,6 +2,14 @@
 
 ## Şu anki durum
 
+**ChessNerd: göz yormayan temalar, sahnede Nerdy, menü sağda ayarı (30.12.2026, sürüm 33)** Emirhan'ın isteği. Geri dönüş noktası `fe06173`. Ortak paket ve sunucu değişmedi. Commit'lendi, yayınlanmadı.
+  - Klasik, Klasik Koyu ve Altın: yazı kontrastı 17'den 12-13'e, sahnenin en parlak yerleri koyu temalarda 92-95'ten 49-55'e indi. Renkler `tema.css`'te, sahne `cizim/chessnerd3b/isik.py` ile yumuşatıldı. `sahneler.py` her kayıtta bunu çağırır; elde duran webp'ye ikinci kez uygulama, koyulaşır. Yumuşatılmamış resimler `fe06173`'te.
+  - Sahnede Nerdy: `nerdy-arka.js`. `harita()` ekranın boş yerini bulur, Nerdy ona göre bir şey seçer; `.arka-n` katmanı kartların arkasındadır ve tıklamayı kesmez. Oyun ve bulmaca sürerken, pencere açıkken, az harekette ve "Nerdy sayfada gezinsin" kapalıyken çıkmaz. Ayrıca geniş menünün ortasında, boş lobide ve rakip arama çubuğunda durur.
+  - Yeni ayar "Menü sağda" (`D.ayar.sag`, `html.menu-sag`). Menünün eni `--yan-en`, hangi yanda olduğu `--yan-sol` / `--yan-sag`; menünün yanına konan yeni şey bu ikisini kullansın. Telefonda menü altta kaldığı için satır gizlidir.
+  - Düzeltilenler: inceleme beklerken Nerdy çubuğun üstüne biniyordu; başarım haberi telefonda alttaki menüyü örtüyordu; bozuk `%` içeren adres sayfayı boş bırakıyordu; "Kazandın!. Terk etti"; İngilizcede "6. move"; dar ekranda seçili sekme görünmüyordu; uzun oyunda rapor çizilirken takılma iki işe bölündü.
+  - Bakıldı: bütün sayfalar 320, 390, 820, 844x390, 1100, 1440 ve 1920 genişlikte, Türkçe ve İngilizce, beş temada. Gerçek telefonda denenmedi. `test/nerdy-tarayici.js` yeni.
+  - `test/inceleme-tarayici.js`'teki 250 ms sınırı başka iş koşan bilgisayarda düşebilir; `fe06173`'te de düşüyordu.
+
 **ChessNerd baştan düzenlendi (30.12.2026, sürüm 32)** Emirhan'ın isteği. Geri dönüş noktası `f42e431`. Ortak paket ve sunucu değişmedi.
   - Yerleşim: masaüstünde menü solda, telefonda altta (`duzen.css`; eski `menu.css` silindi). Ana sayfa artık lobi. Oynama yolları tek sekme sırasında (`oyna-sekme.js`). Oyunda sol sütun kalktı, tahta büyüdü.
   - Temalar: on beş sahne Blender'da yeniden çizildi (`cizim/chessnerd3b/`), renkler `tema.css`'te. Klasik inci beyazı ve kobalt, Klasik Koyu obsidyen ve bakır. Eski `manzara/`, `salon.svg`, `tas-deseni.svg` silindi; `kontrol.mjs` ChessNerd'de klasik desen aramaz.

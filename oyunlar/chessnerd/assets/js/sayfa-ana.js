@@ -1,22 +1,22 @@
 // Lobi (ana sayfa): süreye basınca rakip aranır, açık ilanlar, günün bulmacası, kendi kendine oynayan ünlü oyun, rating'ler.
-import { D, gunNo, gunlukSeri } from './kayit.js?v=32';
-import { T, figur } from './dil.js?v=32';
-import { $, $$, esc, simge, bekle, sakin, tarih } from './parca.js?v=32';
-import { Tahta, miniTahta } from './tahta.js?v=32';
-import { Konum, uci } from './satranc.js?v=32';
-import { SURELER, sureAdi, rakipAdi } from './rakipler.js?v=32';
-import { UNLU } from './unlu.js?v=32';
-import { gunluk } from './gunluk.js?v=32';
-import { oynaSekme } from './oyna-sekme.js?v=32';
-import { secimHtml, kayitliUye } from './puanli-secim.js?v=32';
-import { ara, birak, araniyor, izle, lobi, kabul } from './lobi.js?v=32';
-import { yaz } from './glicko.js?v=32';
+import { D, gunNo, gunlukSeri } from './kayit.js?v=33';
+import { T, figur } from './dil.js?v=33';
+import { $, $$, esc, simge, nerdy, canlandir, bekle, sakin, tarih } from './parca.js?v=33';
+import { Tahta, miniTahta } from './tahta.js?v=33';
+import { Konum, uci } from './satranc.js?v=33';
+import { SURELER, sureAdi, rakipAdi } from './rakipler.js?v=33';
+import { UNLU } from './unlu.js?v=33';
+import { gunluk } from './gunluk.js?v=33';
+import { oynaSekme } from './oyna-sekme.js?v=33';
+import { secimHtml, kayitliUye } from './puanli-secim.js?v=33';
+import { ara, birak, araniyor, izle, lobi, kabul } from './lobi.js?v=33';
+import { yaz } from './glicko.js?v=33';
 
 /** Sayfası kapanmış ama bitmemiş oyunlar */
 function surenler() {
   const canli = Object.entries(D.canli).filter(([, c]) => c.oyun?.w && c.oyun.b && !c.oyun.sonuc && !c.oyun.iptal && [c.oyun.w.id, c.oyun.b.id].includes(c.kimlik) && Date.now() - Math.max(c.zaman, c.oyun.t0 || 0) < 2 * 3600e3)
     .map(([kod, c]) => ({ yol: 'canli/' + kod, ad: c.oyun[c.oyun.w.id === c.kimlik ? 'b' : 'w'].ad, alt: c.oyun.sure || '∞' }));
-  const yerel = D.oyunlar.filter(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length).map(o => ({ yol: 'oyna/' + o.id, ad: o.tur === 'bot' ? rakipAdi(o.seviye) : T('Aynı ekranda', 'Same screen'), alt: `${Math.ceil(o.hamleler.length / 2)}. ${T('hamle', 'move')}` }));
+  const yerel = D.oyunlar.filter(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length).map(o => ({ yol: 'oyna/' + o.id, ad: o.tur === 'bot' ? rakipAdi(o.seviye) : T('Aynı ekranda', 'Same screen'), alt: T(`${Math.ceil(o.hamleler.length / 2)}. hamle`, `Move ${Math.ceil(o.hamleler.length / 2)}`) }));
   return [...canli, ...yerel].slice(0, 3);
 }
 
@@ -48,7 +48,7 @@ export default function (ana) {
       $$('[data-puanli]', ana).forEach(b => { b.disabled = b.dataset.puanli === '1'; b.setAttribute('aria-checked', b.dataset.puanli === '0'); });
       $('.puanli-neden', ana).textContent = T('Puanlı oyun için giriş yap.', 'Sign in to play rated games.'); return puanCiz();
     }
-    const P = await import('./puanli.js?v=32'); if (!ana.isConnected) return;
+    const P = await import('./puanli.js?v=33'); if (!ana.isConnected) return;
     if (secim) void secim(); else secim = P.secimBagla(ana, () => ({ secili: !!D.son.puanli, sure: '5+0' }), () => { });
     const r = await P.ratingOku(); if (ana.isConnected) puanCiz(r, P.ratingYazi);
   }
@@ -56,7 +56,10 @@ export default function (ana) {
     const { durum, ilanlar } = lobi(), a = araniyor(), n = $('#lobiDurum', ana);
     $$('[data-ara]', ana).forEach(x => { x.setAttribute('aria-pressed', !!a && a.sure === x.dataset.ara); });
     n.className = 'canli-nokta ' + (durum === 'acik' ? 'iyi' : ''); n.textContent = durum === 'acik' ? '' : T('Bağlanıyor…', 'Connecting…');
-    $('#ilanlar', ana).innerHTML = ilanlar.length ? ilanlar.slice(0, 12).map(i => `<button type="button" class="ilan" data-ilan="${i.k}"><b>${esc(i.ad)}${i.rating ? ` <i>${i.rating}</i>` : ''}</b><span>${i.sure || '∞'}</span><small>${i.puanli ? T('Puanlı', 'Rated') : T('Puansız', 'Casual')}</small></button>`).join('') : `<p class="muted ilan-yok">${T('Şu an bekleyen yok', 'Nobody is waiting')}</p>`;
+    // Bekleyen yokken Nerdy bekler; her haberde yeniden çizilip hareketi baştan başlamasın
+    const kutu = $('#ilanlar', ana); if (!ilanlar.length && $('.ilan-yok', kutu)) return;
+    kutu.innerHTML = ilanlar.length ? ilanlar.slice(0, 12).map(i => `<button type="button" class="ilan" data-ilan="${i.k}"><b>${esc(i.ad)}${i.rating ? ` <i>${i.rating}</i>` : ''}</b><span>${i.sure || '∞'}</span><small>${i.puanli ? T('Puanlı', 'Rated') : T('Puansız', 'Casual')}</small></button>`).join('') : `<div class="ilan-yok">${nerdy('wave')}<div><p class="muted">${T('Şu an bekleyen yok', 'Nobody is waiting')}</p><a class="btn small" href="#/oyna">${simge('laptop', 17)}${T('Nerdy ile oyna', 'Play Nerdy')}</a></div></div>`;
+    canlandir(kutu);
   };
   const birakIzle = izle(lobiCiz); lobiCiz();
   ana.addEventListener('click', e => {

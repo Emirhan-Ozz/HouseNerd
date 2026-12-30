@@ -1,7 +1,7 @@
 // Arkadaşla canlı oyunun bağlantısı. WordNerd'in Supabase projesinin anlık yayın (Realtime Broadcast) kanalını kullanır:
 // Hamle ve oda mesajları karşı tarafa uçar. Hesaplı maçların sonuç bildirimi ayrı RPC'den gider.
 // Anahtar herkese açık istemci anahtarıdır, WordNerd'in config.js dosyasındakiyle aynıdır.
-import { D, sakla } from './kayit.js?v=32';
+import { D, sakla } from './kayit.js?v=33';
 const ADRES = 'wss://zxpyncdaylrmxkyutmkb.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=sb_publishable_ltbejgx7aGrFfGVrD829uA_D5Kx_Pbr';
 export const kodUret = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 export const kodGecerli = k => /^[a-z0-9]{8,16}$/.test(k || '');

@@ -1,23 +1,23 @@
 // Analiz tahtası: hamle ağacı, motorun önerdiği yollar, bilgisayar incelemesi, hatalarını çözme.
-import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=32';
-import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=32';
-import { Tahta } from './tahta.js?v=32';
-import { D, sakla, oyunBul } from './kayit.js?v=32';
-import { T, figur } from './dil.js?v=32';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=32';
-import { Beyin, kazanma, puanYaz } from './beyin.js?v=32';
-import { acilisAdi, acilisListesi } from './acilislar.js?v=32';
-import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=32';
-import { rakipAdi } from './rakipler.js?v=32';
-import { sonucYazi } from './ekran.js?v=32';
-import { oyunBaslat } from './baslat.js?v=32';
-import { UNLU } from './unlu.js?v=32';
-import { hamleSesi, cal } from './ses.js?v=32';
-import { basar } from './basarim.js?v=32';
-import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=32';
+import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=33';
+import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=33';
+import { Tahta } from './tahta.js?v=33';
+import { D, sakla, oyunBul } from './kayit.js?v=33';
+import { T, figur } from './dil.js?v=33';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor, bekle } from './parca.js?v=33';
+import { Beyin, kazanma, puanYaz } from './beyin.js?v=33';
+import { acilisAdi, acilisListesi } from './acilislar.js?v=33';
+import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=33';
+import { rakipAdi } from './rakipler.js?v=33';
+import { sonucYazi } from './ekran.js?v=33';
+import { oyunBaslat } from './baslat.js?v=33';
+import { UNLU } from './unlu.js?v=33';
+import { hamleSesi, cal } from './ses.js?v=33';
+import { basar } from './basarim.js?v=33';
+import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=33';
 
-import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=32';
-import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=32';
+import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=33';
+import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=33';
 
 const ISARETLER = [null, ['!', 'dogru', ['İyi hamle', 'Good move']], TUR[3], ['!!', 'dogru', ['Harika hamle', 'Brilliant move']], TUR[4], ['!?', 'dogru', ['İlginç hamle', 'Interesting move']], ['?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
@@ -36,7 +36,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
       const r = oyun.tur === 'bot' ? rakipAdi(oyun.seviye) : oyun.ad || T('Siyah', 'Black');
       const b = oyun.ben ? D.ad || T('Sen', 'You') : T('Beyaz', 'White');
       [beyaz, siyah] = oyun.ben === 'b' ? [r, b] : [b, r]; ad = `${beyaz} – ${siyah}`;
-      alt = oyun.sonuc ? sonucYazi(oyun.sonuc, oyun.ben).filter(Boolean).join('. ') : T('Sürüyor', 'In progress');
+      alt = oyun.sonuc ? sonucYazi(oyun.sonuc, oyun.ben).filter(Boolean).join(' · ') : T('Sürüyor', 'In progress');
     } else bildir(T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser'));
   }
   else if (yol[0] === 'unlu' && UNLU[yol[1]]) { const u = UNLU[yol[1]], k = new Konum(); hamleler = u.h.split(' ').map(s => { const m = k.sanOku(s); k.yap(m); return uci(m); }); ad = T(...u.ad);[beyaz, siyah] = T(u.kim, u.en || u.kim); alt = `${beyaz} – ${siyah}, ${T(u.yer, u.yerEn || u.yer)}`; yon = u.yon || 'w'; }
@@ -291,7 +291,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
       const veri = await incelemeOku(k);
       if (inceleniyor !== isciler) return;
       if (yukle(l, veri) || (oyun && orijinal() && hamleler.length === l.length - 1 && yukle(l, oyun.ev))) {
-        raporla(l);
+        await raporla(l);
         return;
       }
       y.innerHTML = `<div class="incele-sure">${nerdy('read')}<div><b>${T('Nerdy oyununu inceliyor', 'Nerdy is reviewing the game')}</b>
@@ -319,7 +319,7 @@ export default async function (ana, { yol, sorgu, baslik }) {
       }));
       if (inceleniyor !== isciler) return;
       void incelemeYaz(k, l.map(d => [d.ev.puan, d.ev.mat, d.ev.en]));
-      raporla(l);
+      await raporla(l);
     } catch {
       if (inceleniyor === isciler) y.textContent = T('İnceleme tamamlanamadı.', 'Review failed.');
     } finally {
@@ -329,8 +329,8 @@ export default async function (ana, { yol, sorgu, baslik }) {
       }
     }
   }
-  function raporla(l) {
-    rapor = degerlendir(l);
+  async function raporla(l) {
+    const bu = rapor = degerlendir(l);
     for (const { d, tur, puan } of rapor.hamleler) {
       d.otomatik = TUR[tur];
       d.kayip = puan;
@@ -358,6 +358,10 @@ export default async function (ana, { yol, sorgu, baslik }) {
     const acilis = l.findLast(d => acilisAdi(d.fen));
     const donum = rapor.donum.map(({ d, tur, dusus }) =>
       `<button type="button" class="btn small" data-n="${d.id}" title="${T(...TUR[tur][2])}">${no(d)} ${figur(d.san)}${TUR[tur][0]} <small>−${Math.round(dusus)} ${T('puan', 'pp')}</small></button>`).join('');
+    // Hamle listesi ile rapor ayrı işlerde çizilir: ikisi birden yavaş telefonda takılıyordu
+    ciz();
+    await bekle(0);
+    if (kapali || rapor !== bu) return;
     $('#rapor').innerHTML = `<b class="ra-acilis">${acilis ? T(...acilisAdi(acilis.fen)) : T('Açılış belirlenmedi', 'Unknown opening')}</b>
       <div class="rapor">${rapor.ozet.map(kisi).join('')}</div>
       <div class="ra-donum"><b>${T('Dönüm noktaları', 'Turning points')}</b>${donum || T('Belirgin bir düşüş yok.', 'No significant drops.')}</div>
@@ -366,7 +370,6 @@ export default async function (ana, { yol, sorgu, baslik }) {
       <details class="ra-bilgi muted small"><summary>${T('Puanlar ne anlama geliyor?', 'What do the scores mean?')}</summary>
       ${T('100 cp bir piyondur. Ortalama kayıp her hamledeki değerlendirme kaybıdır. Doğruluk ve dönüm noktaları, kazanma ihtimalindeki düşüşe dayanır. Eksik 6, hata 11, büyük hata 19 yüzde puanından başlar.',
       '100 cp is one pawn. Average loss measures evaluation lost per move. Accuracy and turning points use the drop in winning chances. Inaccuracy, mistake and blunder start at 6, 11 and 19 percentage points.')}</details>`;
-    ciz();
   }
   // Grafikte seçili varyantı izle. Bakılmamış hamlelere uydurma puan verme.
   let sonCizim = 0;

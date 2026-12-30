@@ -555,8 +555,10 @@ ISIK = {'classic': 1.17, 'nisan23': 1.1, 'gold': 1.22, 'ruby': 1.2, 'forest': 1.
 def kaydet(png):
     """Son ışık ayarı ve webp; yatay sahneden tema listesinin küçük resmi de çıkar"""
     from PIL import Image, ImageEnhance
+    from isik import yumusat
     ad = os.path.basename(png)[:-4]
     im = ImageEnhance.Brightness(Image.open(png).convert('RGB')).enhance(ISIK.get(ad.removesuffix('-dar'), 1))
+    im = yumusat(im, ad)
     im.save(png[:-4] + '.webp', quality=86, method=6)
     if not ad.endswith('-dar'):
         im.crop((1040, 190, 1600, 750)).resize((96, 96), Image.LANCZOS).save(png[:-4] + '-kucuk.webp', quality=88, method=6)

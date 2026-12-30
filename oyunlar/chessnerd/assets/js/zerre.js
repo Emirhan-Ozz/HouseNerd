@@ -2,9 +2,9 @@
 const kok = document.documentElement;
 // [renkler, adet, en küçük, en büyük, yatay hız, dikey hız, parıltı]
 const TUR = {
-  salon: [['#ffe2a8'], 34, .6, 1.8, 5, -4, 1], classic: [['#ffffff', '#9db8f2'], 26, 1, 3, 6, -7, 0], 'classic-dark': [['#ff9a52', '#ffcf9a'], 38, .6, 2, 6, -16, 1],
+  salon: [['#ffe2a8'], 34, .6, 1.8, 5, -4, 1], classic: [['#ffffff', '#9db8f2'], 26, 1, 3, 6, -7, 0], 'classic-dark': [['#b98263', '#c9ab95'], 22, .6, 1.7, 5, -9, 1],
   aqua: [['#e8ffff'], 30, 1.2, 4, 3, -24, 0], neon: [['#ff2bd6', '#19e3ff'], 34, .7, 2, 8, -9, 1], granite: [['#ffffff'], 26, .8, 2, 26, 7, 0], chill: [['#ffd9a8'], 44, .6, 1.8, 42, 3, 0],
-  ruby: [['#ff93aa', '#ffd9df'], 26, .7, 2, 4, -8, 1], forest: [['#e4ff8a', '#fff3a0'], 34, 1, 2.6, 9, -5, 1], retro: [['#ff9ccb', '#8ff4ff'], 30, .7, 2, 0, -14, 1], gold: [['#ffd971', '#fff0b8'], 46, .6, 2.2, 5, 11, 1],
+  ruby: [['#ff93aa', '#ffd9df'], 26, .7, 2, 4, -8, 1], forest: [['#e4ff8a', '#fff3a0'], 34, 1, 2.6, 9, -5, 1], retro: [['#ff9ccb', '#8ff4ff'], 30, .7, 2, 0, -14, 1], gold: [['#bda568', '#cfc3a0'], 24, .6, 1.8, 4, 8, 1],
   stardust: [['#ffffff', '#ffb0e0'], 50, .5, 1.9, 4, -3, 1], ekim29: [['#ffffff', '#ffcf5a', '#ff7a6a'], 34, .8, 2.4, 6, 13, 1], nisan23: [['#ff5a5f', '#ffc42e', '#3fc1ff', '#7bd64f'], 30, 1.6, 3.6, 10, 18, 0], xmas: [['#ffffff'], 80, .9, 3.2, 12, 32, 0],
 };
 export function zerreKur(sakin) {

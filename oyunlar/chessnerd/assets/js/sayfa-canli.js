@@ -1,23 +1,23 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Puansız oyunda iki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
 // Puanlı oyunda hakem sunucudur (puanli.js): saat, sonuç ve rating oradan gelir, bağlantı kopunca oyun oradan yüklenir.
-import { kartSahne } from './arena.js?v=32';
-import { D, sakla, oyunBul } from './kayit.js?v=32';
-import { T } from './dil.js?v=32';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=32';
-import { Ekran, sonucYazi } from './ekran.js?v=32';
-import { Oda, kodUret, kodGecerli, odaKur } from './canli.js?v=32';
-import { oynaSekme } from './oyna-sekme.js?v=32';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=32';
-import { SURELER } from './rakipler.js?v=32';
-import { BASLANGIC, Konum } from './satranc.js?v=32';
-import { pgnKopyala } from './baglanti.js?v=32';
-import { cal } from './ses.js?v=32';
-import { basar } from './basarim.js?v=32';
+import { kartSahne } from './arena.js?v=33';
+import { D, sakla, oyunBul } from './kayit.js?v=33';
+import { T } from './dil.js?v=33';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=33';
+import { Ekran, sonucYazi } from './ekran.js?v=33';
+import { Oda, kodUret, kodGecerli, odaKur } from './canli.js?v=33';
+import { oynaSekme } from './oyna-sekme.js?v=33';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=33';
+import { SURELER } from './rakipler.js?v=33';
+import { BASLANGIC, Konum } from './satranc.js?v=33';
+import { pgnKopyala } from './baglanti.js?v=33';
+import { cal } from './ses.js?v=33';
+import { basar } from './basarim.js?v=33';
 import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=30';
 import { K } from '../../../ortak/js/arkadas.js?v=30';
-import { arsivle, sahipKim } from './gecmis.js?v=32';
-import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=32';
+import { arsivle, sahipKim } from './gecmis.js?v=33';
+import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=33';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
@@ -447,8 +447,8 @@ function odaSayfasi(ana, kod, ark) {
     ret() { teklif = null; dugmeler(); if (puanli()) return void hakemIstegi({ is: 'teklif', v: 'ret' }); gonder({ t: 'berabere', v: 0 }); },
     rovans() { if (rovans.ben) return; rovans.ben = true; gonder({ t: 'rovans' }); dugmeler(); if (rovans.o) yeniOyun(); },
     pgn() { pgnKopyala(e.o); },
-    rakipBul() { const { sure, puanli: p } = g() || { sure: D.son.sure, puanli: !!D.son.puanli }; delete D.canli[kod]; sakla(); location.hash = '#/'; void import('./lobi.js?v=32').then(l => l.ara(sure, !!p)); },
-    rakip() { const o = g(); location.hash = '#/'; void import('./lobi.js?v=32').then(l => l.ara(o.sure, !!o.puanli)); },
+    rakipBul() { const { sure, puanli: p } = g() || { sure: D.son.sure, puanli: !!D.son.puanli }; delete D.canli[kod]; sakla(); location.hash = '#/'; void import('./lobi.js?v=33').then(l => l.ara(sure, !!p)); },
+    rakip() { const o = g(); location.hash = '#/'; void import('./lobi.js?v=33').then(l => l.ara(o.sure, !!o.puanli)); },
   };
   async function hakemIstegi(govde) {
     const r = await h?.istek(govde);

@@ -114,9 +114,9 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 
 ## ChessNerd
 
-Lichess ve chess.com düzeninde, kodu ve çizimleri bu depoya özgü satranç sitesi. Masaüstünde menü solda, telefonda alttadır (`assets/css/duzen.css`). Ana sayfa lobidir: süreye basınca aynı süreyi arayan biriyle eşleşirsin.
+Lichess ve chess.com düzeninde, kodu ve çizimleri bu depoya özgü satranç sitesi. Masaüstünde menü solda, ayardan istenirse sağda, telefonda alttadır (`assets/css/duzen.css`). Ana sayfa lobidir: süreye basınca aynı süreyi arayan biriyle eşleşirsin.
 
-On beş temanın arka planı Blender'da çizilen ayrı bir 3B sahnedir: `cizim/chessnerd3b/sahneler.py` (taşlar `taslar3b.py`). Çıktılar `assets/img/tema/<tema>.webp`, telefon için `<tema>-dar.webp`, tema listesi için `<tema>-kucuk.webp`; yalnızca seçili temanınki iner. Sayfa ve tahta renkleri `assets/css/tema.css` içindedir. ChessNerd ortak paketteki `scenery.css` ve `holidays.css` dosyalarını kullanmaz. Sahnenin önünde süzülen zerreler `zerre.js`'tedir.
+On beş temanın arka planı Blender'da çizilen ayrı bir 3B sahnedir: `cizim/chessnerd3b/sahneler.py` (taşlar `taslar3b.py`). Çıktılar `assets/img/tema/<tema>.webp`, telefon için `<tema>-dar.webp`, tema listesi için `<tema>-kucuk.webp`; yalnızca seçili temanınki iner. Klasik, Klasik Koyu ve Altın göz yormasın diye `isik.py`'den geçer (yalnız Pillow ister; yumuşatılmamış resme bir kez uygulanır). Sayfa ve tahta renkleri `assets/css/tema.css` içindedir. ChessNerd ortak paketteki `scenery.css` ve `holidays.css` dosyalarını kullanmaz. Sahnenin önünde süzülen zerreler `zerre.js`'tedir.
 
 Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (ceviz, akçaağaç, kiraz, mermer, arduvaz, kâğıt, buz, zümrüt, gece mavisi, mercan, kum, neon ızgara). Dokuların çizimini ve renklerini `test/tahta-uret.mjs` yazar (`assets/img/tahta/`, `assets/css/tahta.css`); elle düzenlenmez. Renk körü modu ayarlardan açılır, seçilmemişse WordNerd'deki seçime uyar; işaretleri renk yanında biçimle de ayırır.
 
@@ -132,6 +132,7 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Lobi dahil uçtan uca denemesi `test/puanli.mjs` |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
 | `sayfa-analiz.js`, `sayfa-kur.js`, `sayfa-ogren.js`, `sayfa-defter.js` | Oyun incelemesi, konum kurma, dersler, kayıtlı oyunlar |
+| `nerdy-arka.js`, `zerre.js` | Sahnede yaşayan Nerdy: boş yere göre yürür, piyon iter, ata biner, kaleden çıkar, balonla süzülür, kartın arkasından bakar (`test/nerdy-tarayici.js`); süzülen zerreler |
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |
 
 - `node test/kural.mjs`, `node test/motor.mjs`, `node test/icerik.mjs`: kurallar, motor ve bütün içerik (bulmaca, ders, açılış). Bu dosyalardan biri değişince çalıştır.
