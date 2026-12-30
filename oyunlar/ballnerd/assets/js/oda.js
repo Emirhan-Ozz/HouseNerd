@@ -1,5 +1,5 @@
 // Tek 3D oda: ilk sayfa istediğinde kurulur, sonra bütün sayfalar aynı odayı kullanır.
-import { Sahne } from './sahne.js?v=22'; import { azHareket } from './parca.js?v=22';
+import { Sahne } from './sahne.js?v=23'; import { azHareket } from './parca.js?v=23';
 export const oda = new Sahne(document.getElementById('masa')); oda.balonKok = document.getElementById('balonlar'); oda.az = azHareket();
 /** Tema seçiliyse salon yerine temanın manzarası: halı temanın vurgu renginin koyusu, kenarı açığı */
 const temaOda = () => { const k = document.documentElement, a = getComputedStyle(k).getPropertyValue('--accent').trim(), renk = (r, n, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(r.slice(i, i + 2), 16) * (1 - t) + n * t).toString(16).padStart(2, '0')).join(''); oda.c.hali(k.classList.contains('kendi') || !/^#[0-9a-f]{6}$/i.test(a) ? null : [renk(a, 0, .35), renk(a, 255, .6)]); };

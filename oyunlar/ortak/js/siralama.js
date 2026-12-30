@@ -5,14 +5,15 @@
 //   mod: açılışta seçili mod · secildi(mod): seçim değişince · altBaslik(mod) → seçicinin altına yazılacak güvenilir HTML
 //   alt?: { ad: ['Türkçe', 'English'], secenekler() → [[değer, yazı]] } modun ikinci seçimi (BlockNerd'de bölüm); seçilen s.alt'tır, c.alt açılıştaki değerdir
 //   yerel?(alt) → "Bu tarayıcıda" listesi geçmiş yerine buradan: [{ mod, puan, ayrinti, baslik }]
+//   eski?() → { puan, ayrinti?, t? }: sonuç geçmişi tutulmadan önceki en iyi; geçmişte daha iyisi yoksa listenin başına yazılır
 //   ozet?: true → en iyi listesinin üstünde galibiyet/mağlubiyet sayısı · donemsiz?: true → o modda dönem seçimi gizlenir · not?: ['Türkçe', 'English'] → o modda listenin üstünde açıklama
 //   yaz(s, { T, sayi }) → { deger, ek: [], rozet? }   düz metin. s: { mod, puan, ayrinti, sonuc, yerel }. Ayrıntıda alan eksik olabilir. rozet: adın yanında işaret.
 //   detay?(s) → güvenilir HTML ('' yoksa): satır açılınca görünür (FightNerd'de build) · detayAdi: ['Türkçe', 'English']
 //   cagri(secim, sayfa, boyut) → [rpc, args]: hn_siralama yerine başka okuma (aynı yanıt biçimi) · donemsiz: true → dönem seçimi yok
 //   siralama: false → sunucu sıralaması yok, yalnızca bu tarayıcıdaki maç geçmişi (8BallNerd).
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
-import { uyeMi, rpc, degisince } from './hesap.js?v=32';
-import { gecmis } from './sonuc.js?v=32';
+import { uyeMi, rpc, degisince } from './hesap.js?v=33';
+import { gecmis } from './sonuc.js?v=33';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -37,7 +38,7 @@ function stilYukle() {
   return stil ||= new Promise(tamam => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = new URL('../css/siralama.css?v=32', import.meta.url).href;
+    l.href = new URL('../css/siralama.css?v=33', import.meta.url).href;
     l.onload = () => tamam();
     l.onerror = () => { stil = null; l.remove(); tamam(); }; // biçimsiz de okunur
     setTimeout(tamam, 3000);
@@ -203,7 +204,10 @@ export default async function siralama(ic, c) {
       l = l.slice(0, sunuculu ? 10 : 50);
     } else if (!m.yerel) {
       const yon = m.yon === 'artan' ? 1 : -1;
-      l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t).slice(0, m.tekil ? 1 : 10);
+      l = l.filter(k => Number.isFinite(k.puan)).sort((a, b) => yon * (a.puan - b.puan) || a.t - b.t);
+      const e = m.eski?.();
+      if (e && !(l.length && yon * (l[0].puan - e.puan) <= 0)) l.unshift({ mod: m.id, ...e, baslik: e.t ? null : T('En iyin', 'Your best') });
+      l = l.slice(0, m.tekil ? 1 : 10);
     }
     const satir = (k, i) => {
       const o = { mod: k.mod, puan: k.puan, ayrinti: k.ayrinti || {}, sonuc: k.sonuc, yerel: true }, a = anlat(o), detay = acilir(o);

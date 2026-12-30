@@ -1,4 +1,4 @@
-import { T } from './dil.js?v=22';
+import { T } from './dil.js?v=23';
 
 const yendiMi = (d, s) => d.rakip?.['8-' + s]?.g > 0 || d.rakip?.['9-' + s]?.g > 0;
 const okulYildiz = d => Object.values(d.okul || {}).reduce((a, k) => a + (k.y || 0), 0);

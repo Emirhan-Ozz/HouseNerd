@@ -1,6 +1,6 @@
 // Profildeki 100 bölüm: her birinde yıldız ve en az hamle. Bölüme dokununca o bölümün sıralaması açılır.
-import { T } from './dil.js?v=20';
-import { BOLUMLER } from './bolumler.js?v=20';
+import { T } from './dil.js?v=21';
+import { BOLUMLER } from './bolumler.js?v=21';
 
 /** bolum: { 12: { y, h } }. Eski kayıtlarda h olmayabilir. */
 export function bolumListesi(bolum) {

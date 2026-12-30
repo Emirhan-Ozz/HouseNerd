@@ -1,6 +1,6 @@
 // Profildeki rating: tür başına şimdiki değer ve son oyunlardaki seyri. SQL uygulanmadıysa bölüm hiç görünmez.
-import { rpc } from '../../../ortak/js/hesap.js?v=32';
-import { ratingYazi, degisim } from './puanli.js?v=30';
+import { rpc } from '../../../ortak/js/hesap.js?v=33';
+import { ratingYazi, degisim } from './puanli.js?v=32';
 
 const TUR = [['bullet', 'Bullet', 'Bullet'], ['blitz', 'Blitz', 'Blitz'], ['hizli', 'Hızlı', 'Rapid'], ['klasik', 'Klasik', 'Classical']];
 const G = 200, Y = 56, K = 4; // çizim alanı ve kenar payı

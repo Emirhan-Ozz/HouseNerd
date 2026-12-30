@@ -1,5 +1,5 @@
 // Nerdy'nin üstündeki parçalar: şapka, gözlük, bıyık, boyun, sırt ve ayakkabı örgüleri. Beden nerdy3b.js'te, seçenekler karakter.js'te.
-import { M, V, Orgu, dogrusal } from './gl.js?v=21';
+import { M, V, Orgu, dogrusal } from './gl.js?v=23';
 export const BX = .3, BY = .33, BZ = .19;
 const { sin, cos, abs, PI } = Math, KIL = '#33200f';
 /** Yassı yumurta: normalleri de doğru */

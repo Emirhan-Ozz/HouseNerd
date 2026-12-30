@@ -1,8 +1,8 @@
 // Oyun sayfası: bölüm, sonsuz ve günün tahtası aynı masada oynanır. Kural motor.js'te, görüntü sahne.js'te; burası dokunuşları, göstergeleri ve sonucu yönetir.
-import { D, sakla, hemenSakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=20'; import { T } from './dil.js?v=20'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=20'; import { ses, titre, muzik } from './ses.js?v=20'; import { oda, odaAc } from './oda.js?v=20'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=20'; import { BOLUMLER } from './bolumler.js?v=20'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=20'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=20'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=20'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=20';
+import { D, sakla, hemenSakla, bugun, skorYaz, enPuan, acik, siradaki, SAYI, bitenSay } from './kayit.js?v=21'; import { T } from './dil.js?v=21'; import { $, $$, simge, sayi, sec, bildir, pencere, sor, yildizlar, tablo, emojiTablo, paylas, adresi, konfeti, nerdy, azHareket, bekle } from './parca.js?v=21'; import { ses, titre, muzik } from './ses.js?v=21'; import { oda, odaAc } from './oda.js?v=21'; import { Oyun, Bot, PARCA, GUC, DONUK, N } from './motor.js?v=21'; import { BOLUMLER } from './bolumler.js?v=21'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=21'; import { KURAL, kurallari, hedefSimge, hedefAd } from './kurallar.js?v=21'; import { gunTahta, madalya, HAK, MADAD } from './gunluk.js?v=21'; import { dunyaKur, ayarlar, konus, balonYer, sus, kutlaRozet, eko } from './uygulama.js?v=21';
 const GUCAD = { cekic: ['cekic', 'Çekiç', 'Hammer', 'Kırmak istediğin kareye dokun', 'Tap a tile to smash it'], dondur: ['refresh', 'Döndür', 'Rotate', 'Döndürmek istediğin parçaya dokun', 'Tap a piece to rotate it'], yenile: ['cevir', 'Yenile', 'Refresh', '', ''] };
 const SOZ = [['Güzel!', 'Nice!'], ['Harika!', 'Great!'], ['Muhteşem!', 'Superb!'], ['İnanılmaz!', 'Unreal!']], NEDEN = { sikisti: ['Yer kalmadı', 'No room left'], hamle: ['Hamlen bitti', 'Out of moves'], bomba: ['Bomba patladı', 'The bomb went off'] };
-import { SURUM, HAMLE_SINIRI, sonsuzOyun, cizgiOdulu, hamleKaydi, yenidenOyna, tohumMu, yildiz, gucKaydi } from './tekrar.js?v=20';
+import { SURUM, HAMLE_SINIRI, sonsuzOyun, cizgiOdulu, hamleKaydi, yenidenOyna, tohumMu, yildiz, gucKaydi } from './tekrar.js?v=21';
 
 async function biletBekle(el) {
   let zaman;
@@ -30,7 +30,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   if (dv) ({ g, sonucDeposu, sonucEli, tekrar } = dv);
   if (dv) yarim = null;
   else if (mod === 'sonsuz') {
-    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=32').catch(() => null);
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=33').catch(() => null);
     if (!ic.isConnected) return null;
     const eski = yarim?.tekrar;
     if (eski?.surum === SURUM && tohumMu(eski.tohum)) {
@@ -49,7 +49,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
   }
   if (mod === 'bolum' && !dv) {
     // Üyenin bölümü sunucunun tohumuyla oynanır; hamleler kaydedilir, geçince sunucu yeniden oynatır.
-    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=32').catch(() => null);
+    sonucDeposu = await import('../../../ortak/js/sonuc.js?v=33').catch(() => null);
     if (!ic.isConnected) return null;
     sonucEli = sonucDeposu?.basla('blocknerd', 'bolum', { tekrar: true });
     if (sonucEli) await biletBekle(sonucEli);
@@ -76,7 +76,7 @@ export default async function (ic, { yol, baslik, git, sayfa }) {
         ${resim ? `<svg class="h-resim" viewBox="0 0 8 8" aria-hidden="true">${pikseller.map(([j, x, y, r]) => `<g data-j="${j}"><rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" fill="var(--r${r})"/></g>`).join('')}</svg>` : ''}
         <ul class="h-hedef"></ul><div class="h-say"><div class="h-puan"><b>0</b><small></small></div>${g.b?.hamle ? `<div class="h-hamle"><b></b><small>${T('hamle', 'moves')}</small></div>` : ''}</div><div class="h-kombo"><b></b><i></i><i></i><i></i></div></div></div>
     <div class="h-guc" role="group" aria-label="${T('Güçler', 'Powers')}">${mod === 'gun' ? '' : GUC.map(k => `<button type="button" data-guc="${k}" title="${T(GUCAD[k][1], GUCAD[k][2])}"><span class="guc-k">${simge(GUCAD[k][0], 28)}</span><b></b><small>${T(GUCAD[k][1], GUCAD[k][2])}</small></button>`).join('')}</div>
-    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=20#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
+    <div class="h-uyari" role="status"></div><div class="h-ucan" aria-hidden="true"></div><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/img/icons.svg?v=21#hamle"/></svg><p class="sr" aria-live="polite"></p></div>`;
   const s = await odaAc(); if (!ic.isConnected) { yaris?.kapat(); return null; } const hud = $('.hud', ic), ucan = $('.h-ucan', ic), dk = $('.dokun', ic), I = D.ist; let bitti = false, arac = '', bos = 0, sure = 0, im = null, ders = b && no === 1 && !D.bolum[1] && !g.hamle ? 1 : 0, gor = 0, tutulan = -1, bas = null, mola = false, pk = 0, istE = { ...g.ist }, gemE = [...g.gem], kapali = false, zam = [];
   const sonraya = (f, ms) => { const z = setTimeout(() => { if (!kapali) f(); }, ms); zam.push(z); return z; };
   s.kip = 'oyun'; s.sakin = azHareket(); s.tema(dunya);

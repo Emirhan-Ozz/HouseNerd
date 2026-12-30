@@ -1,5 +1,30 @@
 # Hata günlüğü
 
+## Uçtan uca test (31.12.2026, ortak sürüm 33)
+
+`test/uctan.mjs` dokuz oyunu dört durumda baştan sona oynuyor: misafir, eski kayıtla gelen oyuncu, gerçek SQL'e bağlı üye, oyun ortasında ağ ve oturum kesintisi. "Kanıt" sütunu düzeltmeden önceki koddan (`cf8d6b6`) okundu. Orada 37 testin 18'i düştü; bunların bir kısmı testin kendi beklentisi ve bekleme süresiydi, aşağıdakiler gerçek hatalardı. Düzeltmeden sonra 37/37.
+
+| Hata ve tekrarlama | Düzeltme öncesi kanıt | Düzeltme |
+| --- | --- | --- |
+| ChessNerd: puanlı oyunda oturum düşer, oyuncu yeniden giriş yapmak ister. | "Giriş yap" uyarısı çıkıyor, düğme "Oyun sürüyor" deyip pencereyi açmıyordu: oyuncu süreden kaybederdi. | Oyun girişe bağlıysa pencere açılır (`hesap-menu.js` `girisGerek`). Tahtanın yanında "Oturumun kapandı" ve "Giriş yap" düğmesi görünür. |
+| RunNerd: koşu biter, oturum düşer ya da misafir sonuç ekranından giriş yapar. | Sonuç ekranı kayboluyor, kendiliğinden yeni koşu başlıyordu. | Sonuç ekranı kalır. Günün Koşusu'nda "Bir daha", yeni hesabın hakkına bakar. |
+| FastNerd: sonuç ekranındaki "Giriş yap". | "Oyun sürüyor" deyip pencereyi açmıyordu. | Sonuç ekranı "oyun sürüyor" sayılmaz. İki oyunda da girişten sonra "Bir sonraki … sıralamaya girer" yazar. |
+| FastNerd, FightNerd, RunNerd, TennisNerd: ağ yokken biten oyun, sonra yalnız ana sayfa açılır. | FightNerd ve TennisNerd'de sonuç 20 saniyede gitmedi. Bilet 24 saatte ölür, sonuç sıralamaya girmezdi. | Bekleyen sonuçları artık ortak giriş gönderir (`hesap-menu.js`), dokuz oyunda ve portalda. |
+| FightNerd: kayıtlı koşu bırakılıp yenisine başlanır. | Birinci sayfada bırakılan koşu 0. sayfa yazıldı ve sunucuya gitmedi; bırakılan her koşu bir eksik sayfa yazıyordu. | Koşu kaldığı sayfayla yazılır. |
+| TennisNerd: profilde, sunucudan gelen bilgisayar maçı. | "Rakip: Ada / Ralli Rana" (oyuncunun kendi adı da rakipti). | "Rakip: Ralli Rana". |
+| 8BallNerd: eski sürümde bilgisayara karşı yarım kalmış maç. | "Yarım maça devam et" yoktu; kayıt bozuk sayılıp siliniyordu (`ad: null`). | Eski biçim tanınır. |
+| CandyNerd, FightNerd, NoWorryNerd: eski rekorlarla sıralama sayfası. | "Bu tarayıcıda" kutusu "Burada henüz kayıtlı sonuç yok" diyordu. | Eski en iyi, geçmişte daha iyisi yoksa listenin başında durur (`siralama.js` `eski`). |
+| RunNerd: Günün Koşusu sonucundaki sıra bağlantısı. | `#/siralama` açılıyor, serbest koşu listesi geliyordu. | Bağlantı modu taşır, sayfa o modla açılır. |
+| FastNerd, RunNerd: ağ yokken biten koşu. | "Doğrulama bekliyor" yazıyordu; sonuç hiç gönderilmemişti. | "Henüz gönderilemedi, sırada bekliyor". |
+| Sunucunun alıp reddettiği FightNerd sonucu. | Geçmişte kabul edilmiş gibi duruyordu. | "kabul edilmedi" (`test/sonuc.mjs`). |
+| Aynı dosya iki ayrı `?v=` ile yükleniyordu. | 12 dosya: NoWorryNerd `oyunlar.js` ve 8BallNerd `dil.js` sayfada iki kopyaydı; profil ve yönetim paneli eski sürümü istiyordu. | `surum.sh` en büyük numaradan devam eder, profili ve yönetim panelini de günceller. `test/surum.mjs` denetler. |
+
+ChessNerd sıralaması rating'i "1.662" diye yazıyordu; artık her yerdeki gibi "1662".
+
+**Bilerek bırakıldı:** FastNerd ve RunNerd'ün eski rekorları çarpanlıdır, sıralama puanıyla karşılaştırılamaz; "Bu tarayıcıda" kutusuna konmaz. CandyNerd'de biletsiz (ağsız) geçilen bölüm sonrakilerin sunucuda reddine yol açar, bu `docs/plan.md`'deki kararın sonucudur.
+
+**Denenmedi:** gerçek sunucu, gerçek telefon, Safari. BallNerd'in topu elle verilen fizikle, FightNerd'in koşusu birinci sayfada bitirildi. RunNerd'de Günün Koşusu sonucundaki bağlantı kodda düzeltildi; test o adresin günlük listeyi açtığını sınıyor, sonuç ekranından basılmasını değil.
+
 ## Portal ve ortak paket hata ve hız turu (30.12.2026, ortak sürüm 32)
 
 "Kanıt" sütunu düzeltmeden önceki koddan (`e243ea4`) okundu. Her satırın testi `test/portal.mjs`'tedir: eski kodda 14 testin 13'ü düşüyor, yeni kodda hepsi geçiyor. İkisinde de geçen, sahte WordNerd sayfası testidir (koruma testi). Anlık hat sayfadaki sahte WebSocket ile denendi, canlıya gidilmedi.

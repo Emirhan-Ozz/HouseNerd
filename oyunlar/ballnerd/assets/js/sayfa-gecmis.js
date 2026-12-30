@@ -1,13 +1,13 @@
-import { T } from './dil.js?v=21';
-import { macGorunumu } from './gecmis-gorunumu.js?v=21';
-import { sahipKim } from './mac-gecmisi.js?v=21';
-import { gecmis } from '../../../ortak/js/sonuc.js?v=32';
+import { T } from './dil.js?v=23';
+import { macGorunumu } from './gecmis-gorunumu.js?v=23';
+import { sahipKim } from './mac-gecmisi.js?v=23';
+import { gecmis } from '../../../ortak/js/sonuc.js?v=33';
 
 const BOYUT = 25;
 
 export default async (ic, k) => {
   if (k.sayfa === 'profil') {
-    const { default: ac } = await import('../../../ortak/js/profil.js?v=32');
+    const { default: ac } = await import('../../../ortak/js/profil.js?v=33');
     if (ic.isConnected) return ac(ic, { ...k, oyun: 'ballnerd', T, macGorunumu });
     return;
   }

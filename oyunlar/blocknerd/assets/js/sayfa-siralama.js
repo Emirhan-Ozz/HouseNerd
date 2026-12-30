@@ -1,10 +1,10 @@
 // Kimin hangi bölümde olduğu, bölüm bölüm sıra ve Sonsuz puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=20';
-import { evDunya } from './uygulama.js?v=20';
-import { gosteri } from './gosteri.js?v=20';
-import { D, SAYI, bitenSay, yildizTop } from './kayit.js?v=20';
-import { BOLUMLER } from './bolumler.js?v=20';
-import { bolumListesi } from './bolum-listesi.js?v=20';
+import { T } from './dil.js?v=21';
+import { evDunya } from './uygulama.js?v=21';
+import { gosteri } from './gosteri.js?v=21';
+import { D, SAYI, bitenSay, yildizTop } from './kayit.js?v=21';
+import { BOLUMLER } from './bolumler.js?v=21';
+import { bolumListesi } from './bolum-listesi.js?v=21';
 
 const bolumAdi = n => T(`${n}. bölüm: ${BOLUMLER[n - 1].ad[0]}`, `Level ${n}: ${BOLUMLER[n - 1].ad[1]}`);
 const hamleYazi = n => `${n} ${T('hamle', n === 1 ? 'move' : 'moves')}`;
@@ -34,8 +34,8 @@ const cagri = (s, sayfa, boyut) => s.mod === 'bolum'
   : ['hn_siralama', { p_oyun: 'blocknerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=32')
-    : await import('../../../ortak/js/siralama.js?v=32');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=33')
+    : await import('../../../ortak/js/siralama.js?v=33');
   if (!ic.isConnected) return;
   const no = +k.soru?.get('bolum');
   const secim = no >= 1 && no <= SAYI ? { mod: 'bolum', alt: no } : {};
@@ -50,7 +50,7 @@ export default async (ic, k) => {
 
 // Kendi profilinde bu cihazdaki (üyede hesap kopyasındaki) kayıtlar; başkasınınkinde sunucunun doğruladıkları.
 async function bolumleriGoster(ic, yol, kapat) {
-  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=32');
+  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=33');
   const profil = ic.querySelector('.hn-profil');
   if (!profil) return kapat;
   const alan = document.createElement('section');

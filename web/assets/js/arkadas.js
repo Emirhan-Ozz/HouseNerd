@@ -1,7 +1,7 @@
 // Apartmanın kapısındaki arkadaş düğmesi. Liste, davetler ve günün sonuçları oyunlardakiyle aynıdır (oyunlar/ortak): oyunlardan biri açılmadan da
 // kimin çevrimiçi olduğu görülür, arkadaş oyuna çağrılır, gelen davet kabul edilir. Davet bağlantısı da bu sayfaya gelebilir (#/arkadas/<kod>).
-import { arkadaslik } from '../../../oyunlar/ortak/js/arkadaslik.js?v=32';
-import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=32';
+import { arkadaslik } from '../../../oyunlar/ortak/js/arkadaslik.js?v=33';
+import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=33';
 const ingilizce = document.documentElement.lang === 'en';
 const T = (tr, en) => ingilizce ? en : tr;
 const eko = arkadaslik({ oyun: 'housenerd', ad: 'NerdHouse', D: { ad: '' }, sakla() { }, bosta: 8000, T, ...pencereKur(T) });
@@ -13,6 +13,6 @@ let panel = false; const yoneticiMi = () => { try { return !!localStorage.getIte
 async function panelBak() {
   if (panel || !yoneticiMi()) return; panel = true;
   const stil = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('../css/yonetim.css?v=30', import.meta.url).href }), indi = new Promise((ok, olmadi) => { stil.onload = ok; stil.onerror = olmadi; }); document.head.append(stil);
-  try { await indi; await import('./yonetim.js?v=33'); clearInterval(panelS); } catch { stil.remove(); panel = false; }
+  try { await indi; await import('./yonetim.js?v=34'); clearInterval(panelS); } catch { stil.remove(); panel = false; }
 }
 const panelS = setInterval(panelBak, 2000); panelBak(); // aynı sekmede giriş depo olayı üretmez

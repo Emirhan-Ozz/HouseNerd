@@ -22,7 +22,7 @@ before(() => d.ac());
 after(() => d.kapat());
 
 const KAYIT = { dil: 'tr', gordu: { ogren: 1, kapi: 1 }, ayar: { ses: false, muzik: false, sakin: true, kalite: 1 } };
-const kayit = (s, ifade) => s.al(`import('./assets/js/kayit.js?v=20').then(({ D }) => (${ifade}))`);
+const kayit = (s, ifade) => s.al(`import('./assets/js/kayit.js?v=21').then(({ D }) => (${ifade}))`);
 const kapakta = "!!document.querySelector('#main a[href=\"#/oyna\"]')";
 /** Sayfa çevirmesi bitmiş, oyun akıyor */
 const oyunda = s => s.olana("!!window.__fn && !window.__fn.dur && document.querySelector('#cevir').classList.contains('kapali')", 30_000);
@@ -197,7 +197,7 @@ test('Telefon: kol ve düğmeler aynı anda çalışır', async t => {
 test('Altı silah tarayıcıda oynanır, patron sayfası açılır', { timeout: 150_000 }, async t => {
   const s = await ac(t, { ek: { silahlar: { kalem: 1, cetvel: 1, silgi: 1, kitap: 1, pergel: 1, zimba: 1 } } });
   for (const silah of ['kalem', 'cetvel', 'silgi', 'kitap', 'pergel', 'zimba']) {
-    await s.al(`import('./assets/js/kayit.js?v=20').then(({ D, sakla }) => { D.silah = '${silah}'; D.yarim = null; sakla(); })`);
+    await s.al(`import('./assets/js/kayit.js?v=21').then(({ D, sakla }) => { D.silah = '${silah}'; D.yarim = null; sakla(); })`);
     await basla(s);
     assert.equal(await s.al('window.__fn.o.sid'), silah);
     await s.al("import('./test/surucu.js').then(() => surucu.atla(5))");
@@ -229,7 +229,7 @@ test('ölçüm', { skip: !process.env.FIGHTNERD_OLC, timeout: 180_000 }, async t
     await s.al('window.__fn.dur = true');
     await sayfaGec(s, 30);
     // 31. sayfadan başlayarak: beş sayfa, her birinde 80 kare. Süre motor adımı + sahne çizimi + GPU'nun bitirmesi.
-    const kare = await s.al(`import('./assets/js/bot.js?v=20').then(({ Bot }) => {
+    const kare = await s.al(`import('./assets/js/bot.js?v=21').then(({ Bot }) => {
       const f = window.__fn, o = f.o, gl = f.s.r.getContext(), bot = new Bot(o, { us: .9 }), px = new Uint8Array(4), sure = [], gecis = [];
       for (let n = 31; n <= 35; n++) {
         const t0 = performance.now(); o.dalga = n - 1; o.faz = 'gecis'; o.d = []; o.gec(); f.isle(); f.s.ciz(o, 1 / 60, 1); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); gecis.push(performance.now() - t0);

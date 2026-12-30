@@ -1,22 +1,22 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Puansız oyunda iki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
 // Puanlı oyunda hakem sunucudur (puanli.js): saat, sonuç ve rating oradan gelir, bağlantı kopunca oyun oradan yüklenir.
-import { kartSahne } from './arena.js?v=30';
-import { D, sakla, oyunBul } from './kayit.js?v=30';
-import { T } from './dil.js?v=30';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=30';
-import { Ekran, sonucYazi } from './ekran.js?v=30';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=30';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=30';
-import { SURELER } from './rakipler.js?v=30';
-import { BASLANGIC, Konum } from './satranc.js?v=30';
-import { pgnKopyala } from './baglanti.js?v=30';
-import { cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=31';
-import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=32';
-import { K } from '../../../ortak/js/arkadas.js?v=32';
-import { arsivle, sahipKim } from './gecmis.js?v=30';
-import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=30';
+import { kartSahne } from './arena.js?v=32';
+import { D, sakla, oyunBul } from './kayit.js?v=32';
+import { T } from './dil.js?v=32';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=32';
+import { Ekran, sonucYazi } from './ekran.js?v=32';
+import { Oda, kodUret, kodGecerli } from './canli.js?v=32';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=32';
+import { SURELER } from './rakipler.js?v=32';
+import { BASLANGIC, Konum } from './satranc.js?v=32';
+import { pgnKopyala } from './baglanti.js?v=32';
+import { cal } from './ses.js?v=32';
+import { basar } from './basarim.js?v=32';
+import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=33';
+import { K } from '../../../ortak/js/arkadas.js?v=33';
+import { arsivle, sahipKim } from './gecmis.js?v=32';
+import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=32';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
@@ -331,10 +331,11 @@ function odaSayfasi(ana, kod, ark) {
   }
   function durumYaz() {
     const var_ = Date.now() - sonHaber < 26000, y = durum !== 'acik' ? T('Bağlanıyor…', 'Connecting…') : !renk ? T('Bağlı', 'Connected') : var_ ? T('Rakibin burada', 'Your opponent is here') : T('Rakibinin bağlantısı koptu', 'Your opponent is offline');
-    const sorun = !puanli() ? '' : !sahibim() ? T('Bu puanlı oyun başka hesapla oynanıyor', 'This rated game belongs to another account') : hakemKopuk ? T('Sunucuya ulaşılamıyor, yeniden deneniyor', 'Cannot reach the server, retrying') : '';
+    const cikti = puanli() && !bittiMi() && !sahipKim();
+    const sorun = !puanli() ? '' : cikti ? T('Oturumun kapandı', 'You were signed out') : !sahibim() ? T('Bu puanlı oyun başka hesapla oynanıyor', 'This rated game belongs to another account') : hakemKopuk ? T('Sunucuya ulaşılamıyor, yeniden deneniyor', 'Cannot reach the server, retrying') : '';
     const k = $('.canli-durum', ana); if (k) { k.className = 'canli-durum ' + (durum !== 'acik' || sorun ? 'bekle' : var_ || !renk ? 'iyi' : 'yok'); k.lastChild.textContent = sorun || y; }
     // Telefonda yan sütun tahtanın altında kalır: sorun panelde de yazar
-    const u = $('.hakem-sorun', ana); if (u) { u.textContent = sorun; u.hidden = !sorun; }
+    const u = $('.hakem-sorun', ana); if (u && u.dataset.sorun !== sorun) { u.dataset.sorun = u.textContent = sorun; u.hidden = !sorun; if (cikti) u.insertAdjacentHTML('beforeend', ` <button type="button" class="btn small" data-hesap-pencere>${T('Giriş yap', 'Sign in')}</button>`); }
     if (e && renk) { const rr = renk === 'w' ? 'b' : 'w'; e.serit[rr].classList.toggle('uzakta', !var_ || durum !== 'acik'); e.serit[renk].classList.toggle('uzakta', durum !== 'acik'); }
     const b = $('.baglanti-durum', ana); if (b) b.textContent = durum === 'acik' ? '' : durum === 'koptu' ? T('Bağlantı koptu, yeniden deneniyor.', 'Connection lost, retrying.') : T('Bağlanıyor…', 'Connecting…');
   }

@@ -106,6 +106,15 @@ describe('yerel geçmiş ve gönderme kuyruğu', { concurrency: 3 }, () => {
     assert.equal(s.sayi('/rest/v1/rpc/hn_bitir'), 1);
   });
 
+  test('sunucunun aldığı ama reddettiği sonuç kabul edilmiş görünmez', async t => {
+    const { s, a } = await kur(t);
+    await gir(a);
+    s.rpc.hn_bitir = () => ({ ok: true, durum: 'reddedildi' }); // FightNerd'in denetimi yazarken reddeder
+    await oyna(a, 40, 'fightnerd');
+    await durumlar(a, 'ret', 'fightnerd');
+    assert.equal((await liste(a, 'fightnerd'))[0].sunucu, 'reddedildi');
+  });
+
   test('tohum gelmeden kurulan oyun yerel kalır', async t => {
     const { a } = await kur(t);
     await gir(a);

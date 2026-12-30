@@ -2,11 +2,16 @@
 
 ## Emirhan'a devir (29.12.2026)
 
-- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan 3 iş `docs/gorevler.md`'de işaretsiz duruyor.
+- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan işler `docs/gorevler.md`'de işaretsiz duruyor.
 - Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22. maddeler en yenileri).
 - Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
 
 ## Şu anki durum
+
+**Uçtan uca test (31.12.2026, ortak sürüm 33) BİTTİ** `test/uctan.mjs` dokuz oyunu misafir, eski kayıtlı oyuncu, üye ve kesinti durumlarında baştan sona oynuyor. Sahte sunucunun arkasında gerçek migration'lar ve gerçek Edge kodu var (`test/gercek-sunucu.mjs`). 37 test, 110-145 saniye. Çıkan on üç hata düzeltildi, liste `docs/hatalar.md`'nin başında. En önemlileri: puanlı satrançta oturumu düşen oyuncu yeniden giremiyordu; RunNerd'de giriş yapınca sonuç ekranı gidip yeni koşu başlıyordu; ağ yokken biten oyunun sonucu ana sayfadan gönderilmiyordu.
+  - Kontrol: tam `node kontrol.mjs` 42 test dosyası, 176 sayfa açılışı, 0 sorun (529 sn); `test/uctan.mjs` 37/37. Bilgisayar doluyken tam kontrol 720 saniye sınırına takıldı, 8BallNerd ile RunNerd'in ilk açılışı da süresini aştı. Eski ve yeni kod aynı diskte dönüşümlü koşuldu: RunNerd yük altında eski kodda da düşüyor, yük azalınca ikisi de temiz.
+  - Dikkat: bekleyen sonuçları artık `ortak/js/hesap-menu.js` gönderir, oyuna ayrıca yazma. Bir dosyanın iki ayrı `?v=` ile yüklenmesini `test/surum.mjs` yakalar. `surum.sh` en büyük numaradan devam eder. Satrançtaki yeni "Oturumun kapandı" satırı testte denendi, görünüşüne ekran görüntüsüyle bakılmadı. Gerçek sunucu, telefon ve Safari denenmedi.
+  - Sıradaki: Emirhan'ın iki yeni isteği (`docs/gorevler.md` sonu). Önce yedi oyuna özgü temalar, tasarımı `docs/temalar.md`'de. Sonra skinler; başlamadan Emirhan'a sorular sorulacak.
 
 **Portal ve ortak paket hata ve hız turu (30.12.2026, ortak sürüm 32) BİTTİ** Dokuz hata düzeltildi: bozuk arkadaş kaydında kaybolan düğmeler; ad seçerken kapanan pencere; liste yenilenince düşen klavye odağı; sessizce ölen, reddedilen ve ağ dönünce bekleyen arkadaş bağlantısı; geri tuşunda açık kalan pencere; erken kapanan zil balonu; art arda basışları saymayan asansör. Yönetim paneli (95 KB) artık yalnız yöneticide iniyor, portalın üstünde kare başına iş 9–14 ms'den 5–7 ms'ye indi. Kanıt ve ölçümler `docs/hatalar.md`. Mobil denetimin portaldaki 13 bulgusu yeniden ölçüldü, hiçbiri oluşmuyor.
   - Kontrol: tam `node kontrol.mjs` 41 test dosyası, 176 sayfa açılışı, 0 sorun (588 sn). Yeni `test/portal.mjs` 14/14, düzeltmeden önceki kodda 13'ü düşüyor. Makine doluyken (boş bellek 1 GB) ilk deneme 720 saniye sınırına takıldı; parçalar tek tek koşup geçti, sonra tam kontrol yeniden koştu.

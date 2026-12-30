@@ -1,5 +1,5 @@
 // Koşu sırasında ekrandaki göstergeler: puan tabelası, simit, güç süreleri, harfler, ipucu, uçuşan yazılar.
-import { T } from './dil.js?v=22'; import { D } from './kayit.js?v=22'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=22'; import { TOKEZ } from './motor.js?v=22'; import { gucAdi } from './guc.js?v=22';
+import { T } from './dil.js?v=23'; import { D } from './kayit.js?v=23'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=23'; import { TOKEZ } from './motor.js?v=23'; import { gucAdi } from './guc.js?v=23';
 const TUS = { sol: ['←', 'sol'], sag: ['→', 'sag'], zipla: ['↑', 'yukari'], kay: ['↓', 'asagi'] }, SOZ = { sag: ['Sağa geç', 'Go right'], sol: ['Sola geç', 'Go left'], zipla: ['Zıpla', 'Jump'], kay: ['Altından kay', 'Slide under'] }, DOK = { sag: ['Parmağını sağa kaydır', 'Swipe right'], sol: ['Parmağını sola kaydır', 'Swipe left'], zipla: ['Parmağını yukarı kaydır', 'Swipe up'], kay: ['Parmağını aşağı kaydır', 'Swipe down'] };
 const metreYaz = n => sayi(n) + ' m';
 export class Hud {

@@ -29,17 +29,17 @@ const oyunda = async s => {
 async function ac(t, ekran = masa) {
   const tarayici = await d.tarayici(t);
   const s = await tarayici.ac(adres, { ekran, hazir: "!!document.querySelector('.menu nav a') && !!document.querySelector('#main .ic')" });
-  await s.al("import('./test/surucu.js?v=20').then(() => { const D = surucu.D; D.ayar.ses = D.ayar.muzik = false; D.gordu = new Proxy({}, { get: () => 1 }); surucu.sakla(); })");
+  await s.al("import('./test/surucu.js?v=21').then(() => { const D = surucu.D; D.ayar.ses = D.ayar.muzik = false; D.gordu = new Proxy({}, { get: () => 1 }); surucu.sakla(); })");
   return s;
 }
 const git = async (s, yol) => { await s.al(`location.hash = '#/${yol}'`); await oyunda(s); };
 /** Gelişigüzel hamlelerle oyun bitirilir (her hamle oyunun kendi yolundan geçer) */
-const bitir = s => s.al(`import('./assets/js/motor.js?v=20').then(({ Bot }) => {
+const bitir = s => s.al(`import('./assets/js/motor.js?v=21').then(({ Bot }) => {
   const o = window.__bn, b = new Bot(o.g, { tohum: 5 });
   while (!o.g.bitti) { const h = b.hamle2(); if (!h) break; o.oynat(h); }
   return o.g.bitti;
 })`);
-const kayit = (s, ifade) => s.al(`import('./assets/js/kayit.js?v=20').then(({ D }) => (${ifade}))`);
+const kayit = (s, ifade) => s.al(`import('./assets/js/kayit.js?v=21').then(({ D }) => (${ifade}))`);
 const tahta = s => s.al("JSON.stringify([window.__bn.g.hamle, window.__bn.g.puan, window.__bn.g.kare.map(c => c && c.r)])");
 
 test('Sonsuz: yeni açılan oyunda sayfa yenilenince tahta korunur', async t => {
@@ -75,7 +75,7 @@ test('Bölüm kazanılır kazanılmaz geri dönülse de yazılır', async t => {
   await git(s, 'oyna/1');
   // Kazanan hamlenin hemen ardından, kutlama beklenmeden sayfadan çık
   const sonuc = await s.al(`(async () => {
-    const { Bot } = await import('./assets/js/motor.js?v=20'), o = window.__bn, b = new Bot(o.g, { en: 8 });
+    const { Bot } = await import('./assets/js/motor.js?v=21'), o = window.__bn, b = new Bot(o.g, { en: 8 });
     while (!o.g.bitti) o.oynat(b.hamle());
     location.hash = '#/album';
     return o.g.bitti;
@@ -145,7 +145,7 @@ test('Yarış: moladan dil değişince yarış bitmez, aynı tahtada sürer', as
     qrstuvwxyzabcdef: { kanal: 'qrstuvwxyzabcdef', ad: 'Arkadas', eklendi: Date.now() }
   }, yaris: { kod: 'deneme', kanal: 'qrstuvwxyzabcdef', oyun: 'blocknerd', z: Date.now() } }))`);
   await s.yenile();
-  await s.al("import('./test/surucu.js?v=20')");
+  await s.al("import('./test/surucu.js?v=21')");
   await git(s, 'yaris/deneme');
   await s.al('surucu.oyna(4, 0)');
   const once = await tahta(s), dil = await s.al('document.documentElement.lang');
@@ -174,7 +174,7 @@ test('100 bölümün hepsi açılır ve ilk hamle oynanır', { timeout: 55_000 }
   const s = await ac(t, telefon);
   await s.al('surucu.ac(100)');
   const bozuk = await s.al(`(async () => {
-    const { Bot } = await import('./assets/js/motor.js?v=20'), bozuk = [], bek = () => new Promise(r => setTimeout(r, 15));
+    const { Bot } = await import('./assets/js/motor.js?v=21'), bozuk = [], bek = () => new Promise(r => setTimeout(r, 15));
     for (let no = 1; no <= 100; no++) {
       location.hash = '#/oyna/' + no;
       const son = performance.now() + 5000;
@@ -201,14 +201,14 @@ test('Ölçüm: açılış ve oyun sırasında kare süresi', { skip: !process.e
     await s.olana('!!window.ilkCizim', 20_000);
     await s.al('new Promise(r => setTimeout(r, 2000))');
     const acilis = await s.al(`(() => { const l = performance.getEntriesByType('resource'); return { istek: l.length + 1, kib: +(l.reduce((a, q) => a + q.decodedBodySize, 0) / 1024).toFixed(1), ilkCizim: Math.round(window.ilkCizim) }; })()`);
-    await s.al("import('./test/surucu.js?v=20')");
+    await s.al("import('./test/surucu.js?v=21')");
     await git(s, 'oyna/sonsuz/aqua');
     await s.al('surucu.oyna(9, 0)');
     await s.al('new Promise(r => setTimeout(r, 2500))');
     await s.komut('Performance.enable');
     const olcum = async () => Object.fromEntries((await s.komut('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
     const a = await olcum();
-    const kare = await s.al(`import('./assets/js/oda.js?v=20').then(({ oda }) => new Promise(bitti => {
+    const kare = await s.al(`import('./assets/js/oda.js?v=21').then(({ oda }) => new Promise(bitti => {
       const f = oda.kare, sure = [], ara = []; let once = 0;
       oda.kare = dt => { const t = performance.now(); if (once) ara.push(t - once); once = t; window.__bn.s.uyan(); f(dt); sure.push(performance.now() - t);
         if (sure.length === 200) { oda.kare = f; const oz = l => { l.sort((x, y) => x - y); return [+(l.reduce((x, y) => x + y) / l.length).toFixed(2), +((l.at(-1) + l.at(-2)) / 2).toFixed(2)]; }; bitti({ islev: oz(sure), aralik: oz(ara) }); } };
@@ -221,7 +221,7 @@ test('Ölçüm: açılış ve oyun sırasında kare süresi', { skip: !process.e
 test('Ölçüm: 28 günü oynanmış takvimin açılışı', { skip: !process.env.BLOCKNERD_OLC }, async t => {
   const s = await ac(t, telefon);
   await s.al(`for (let i = 1; i <= 28; i++) surucu.D.gun['2026-11-' + String(i).padStart(2, '0')] = { n: 1, p: 500 };
-    import('./assets/js/kayit.js?v=20').then(({ bugun }) => { for (let i = 1; i <= 28; i++) surucu.D.gun[bugun().slice(0, 8) + String(i).padStart(2, '0')] = { n: 1, p: 500 }; surucu.sakla(); })`);
+    import('./assets/js/kayit.js?v=21').then(({ bugun }) => { for (let i = 1; i <= 28; i++) surucu.D.gun[bugun().slice(0, 8) + String(i).padStart(2, '0')] = { n: 1, p: 500 }; surucu.sakla(); })`);
   await s.al('new Promise(r => setTimeout(r, 300))');
   for (const kez of ['ilk', 'sonraki']) {
     await s.yenile();

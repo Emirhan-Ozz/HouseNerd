@@ -1,8 +1,8 @@
 // Koşunun girdi kaydı ve yeniden oynatılması. Sunucu (hn-dogrula) bu dosyanın kopyasını çalıştırır.
 // Kayıt: her tuş "önceki tuştan bu yana geçen adım (36'lık)" + L R Z K (sol, sağ, zıpla, kay).
 // Puan kalıcı çarpansızdır (motor.js "ham"). Güç yükseltmeleri koşuyu değiştirdiği için kayda yazılır, 0-6 dışı kabul edilmez.
-import { Kosu, ADIM, SURE } from './motor.js?v=22';
-import { karma } from './parkur.js?v=22';
+import { Kosu, ADIM, SURE } from './motor.js?v=23';
+import { karma } from './parkur.js?v=23';
 
 /** 3: Zıpzıp Pabuç'la zıplarken alttaki simitler de toplanır. 2. sürümün kaydı eski kuralla oynatılır: önbellekteki eski sayfadan gelen skor da geçer. */
 export const SURUM = 3, SURUMLER = [2, 3], ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768; // 30 dakika

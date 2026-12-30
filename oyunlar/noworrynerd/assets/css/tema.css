@@ -1,7 +1,7 @@
 /* NoWorryNerd'in temalarla ilişkisi. Temaların kendisi ../ortak/css/ içinde; burada yalnızca iki şey var:
    1) Oyunun kendi görünümü ("tatil") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
    2) Bir tema seçilince (html:not(.kendi)) sayfanın renkleri tema renklerine nasıl bağlanır. Ada, yer resimleri ve oyun sahneleri her temada aynı kalır. */
-:root { --klasik-desen: url("../../noworrynerd/assets/img/tatil-deseni.svg?v=20"); }
+:root { --klasik-desen: url("../../noworrynerd/assets/img/tatil-deseni.svg?v=22"); }
 [data-theme="tatil"] {
     color-scheme: light; --bg: #2bb5ab; --surface: #fffaf0; --surface-2: #f3e6cd; --text: #14304a; --muted: #4c6173; --border: #dccfb2; --accent: #ff6b4a; --on-accent: #ffffff; --accent-ink: #b23c20; --correct: #4fb35a; --present: #ffc933; --shade: 11, 42, 58; --shade-a: .16; --font: Lexend, system-ui, sans-serif;
 }

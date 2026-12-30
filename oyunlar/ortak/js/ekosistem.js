@@ -1,12 +1,12 @@
 // NerdHouse ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, giriş düğmesi, arkadaşlar, NerdHouse'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=32';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=32';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=32';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=32';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=32';
-import { evKoy } from './ev.js?v=32'; import './yakinlik.js?v=32'; import { serinKur } from './serin.js?v=32';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=32';
+import { ikon, BAYRAK } from './ikon.js?v=33';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=33';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=33';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=33';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=33';
+import { evKoy } from './ev.js?v=33'; import './yakinlik.js?v=33'; import { serinKur } from './serin.js?v=33';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=33';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili

@@ -34,7 +34,7 @@ export function hesapTazele() {
 /* ---------- kurulum ---------- */
 
 function yukle() {
-  return yukleme ||= import('./hesap.js?v=32').then(m => {
+  return yukleme ||= import('./hesap.js?v=33').then(m => {
     H = m;
     H.degisince(degisti);
     C.bulutBagla?.(H, C);
@@ -57,7 +57,7 @@ function degisti() {
 /** Oyunun kendi onay penceresi; profil gibi ortak sayfalar da bunu kullanır. */
 export const sor = (...a) => C.sor(...a);
 
-/** c: { pencere gerekmez; sor, bildir, kopyala, T, mesgul() } */
+/** c: { pencere gerekmez; sor, bildir, kopyala, T, mesgul(), girisGerek?() } girisGerek: süren oyun ancak giriş yapılınca devam edebiliyor (puanlı satranç) */
 export function hesapKur(c) {
   C = c; T = c.T;
   c.hesapAdi = () => uye()?.username;
@@ -69,7 +69,8 @@ export function hesapKur(c) {
   });
   const oturumVarsa = () => {
     if (H) return;
-    try { if (localStorage.getItem('wn_auth')) yukle().catch(() => {}); } catch { /* depo kapalı */ }
+    // sonuc.js açılınca sırada bekleyen sonuçları gönderir: oyuncu yalnız ana sayfaya baksa da giderler.
+    try { if (localStorage.getItem('wn_auth')) yukle().then(() => import('./sonuc.js?v=33')).catch(() => {}); } catch { /* depo kapalı */ }
   };
   oturumVarsa();
   addEventListener('storage', e => {
@@ -100,9 +101,10 @@ export function hesapKur(c) {
 }
 
 async function ac() {
-  if (C.mesgul?.()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
+  const engel = () => C.mesgul?.() && !C.girisGerek?.();
+  if (engel()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
-  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=32'), yukle()]); }
+  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=33'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
-  if (!C.mesgul?.()) ekran.hesapAc(C, H);
+  if (!engel()) ekran.hesapAc(C, H);
 }

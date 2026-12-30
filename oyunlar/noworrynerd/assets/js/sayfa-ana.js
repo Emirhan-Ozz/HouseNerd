@@ -1,11 +1,11 @@
 // Ada: karşılama ve harita.
-import { ada, yeniRenk } from './ada.js?v=20';
-import { OYUNLAR, GRUP, OYUN } from './oyunlar.js?v=20';
-import { D, sakla, toplamMadalya, madalya, bugun } from './kayit.js?v=20';
-import { T } from './dil.js?v=20';
-import { $, $$, esc, simge, nerdy, bildir, azHareket, konfeti } from './parca.js?v=20';
-import { cark } from './cark.js?v=20';
-import { ses } from './ses.js?v=20';
+import { ada, yeniRenk } from './ada.js?v=22';
+import { OYUNLAR, GRUP, OYUN } from './oyunlar.js?v=22';
+import { D, sakla, toplamMadalya, madalya, bugun } from './kayit.js?v=22';
+import { T } from './dil.js?v=22';
+import { $, $$, esc, simge, nerdy, bildir, azHareket, konfeti } from './parca.js?v=22';
+import { cark } from './cark.js?v=22';
+import { ses } from './ses.js?v=22';
 export default function (kok, { git }) {
   const dar = matchMedia('(max-width: 760px)'); let sec = ''; const renkli = () => OYUNLAR.filter(o => madalya(o.id)).length, r = renkli(), gb = Object.keys(D.gun[bugun()] || {}).length, soz = !r ? T('Sıkıntı bütün adayı griye boyadı. Bir yere gir, madalya al, rengi geri gelsin.', 'Boredom painted the whole island grey. Pick a place, win a medal and bring its colour back.') : r < 18 ? T(`${r} yer renklendi, ${18 - r} yer hâlâ gri.`, `${r} places are back in colour, ${18 - r} are still grey.`) : T('Ada rengârenk. Şimdi sıra altınlarda.', 'The island is in full colour. Now for the golds.');
   kok.innerHTML = `<section class="kars"><div class="kars-yazi"><h1>NoWorry<i>Nerd</i></h1><p class="ada-say">${r} / 18</p><div class="kars-dug"><button type="button" class="dug ana buyuk" data-cark>${simge('refresh', 22)}${T('Bana bir oyun seç', 'Pick a game for me')}</button><a class="dug buyuk" href="#/gunluk">${simge('calendar', 22)}${T('Günün Üçlüsü', 'Daily Trio')}<small>${gb}/3</small></a></div></div><div class="kars-nerdy">${nerdy(r ? 'wave' : 'idle')}</div></section>

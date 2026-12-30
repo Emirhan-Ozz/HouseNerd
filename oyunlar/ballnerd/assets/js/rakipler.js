@@ -1,6 +1,6 @@
 // On rakip. Bedenleri nerdy3b.js çizer; seviye 1-10 rakip.js'e gider. Her birinin kendi salonu var.
-import { T } from './dil.js?v=21'; import { D, yendiMi } from './kayit.js?v=22'; import { gorunum } from './karakter.js?v=21';
-import { KILIT, esyaAcik } from './kilit.js?v=22';
+import { T } from './dil.js?v=23'; import { D, yendiMi } from './kayit.js?v=23'; import { gorunum } from './karakter.js?v=23';
+import { KILIT, esyaAcik } from './kilit.js?v=23';
 export { KILIT };
 const r = (sev, ad, masa, renk, acik, sapka, sapkaRenk, serit, yelek, papyon, tanit, l) => ({ sev, ad, masa, renk, acik, sapka, sapkaRenk, serit, yelek, papyon, tanit, l });
 /** l: selam, soktu (kendi soktuğunda), kacti (kaçırdığında), sen (oyuncu sokunca), faul (oyuncu faul yapınca), yendi, yenildi */

@@ -186,7 +186,7 @@ describe('puanlı canlı satranç', () => {
       assert.ok(await ev.al('document.documentElement.scrollWidth') <= 390);
       await yol(ev, '#/siralama');
       await tikla(ev, '[data-grup="mod"] [data-v="blitz"]');
-      await metin(ev, '.srl-sunucu', `${ali.puan.toLocaleString('tr-TR')}?`);
+      await metin(ev, '.srl-sunucu', `${Math.round(ali.puan)}?`);
       await metin(ev, '.srl-sunucu', 'veli');
       assert.equal(await ev.al(`!!document.querySelector('[data-grup="donem"]')`), false);
     } finally { await durdur(); }

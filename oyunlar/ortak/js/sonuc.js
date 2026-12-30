@@ -7,7 +7,7 @@
 // Sonuç: { id, oyun, mod, t, sahip, rakip, sonuc, puan, ayrinti, durum }
 // durum: 'yerel' hiç gönderilmeyecek · 'bekliyor' sırada · 'gonderildi' sunucu aldı ('sunucu' alanı onun durumu) · 'ret'
 // Geçmiş IndexedDB'dedir (nerd-sonuc); açılamazsa bellekte durur. Hiçbir işlev oyuna hata fırlatmaz.
-import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=32';
+import { ben, uyeMi, rpc, fonksiyon, degisince } from './hesap.js?v=33';
 
 const DB = 'nerd-sonuc', TABLO = 'sonuc';
 // bitir() anında eşzamanlı yazılır, IndexedDB'ye geçince silinir: kapanan sayfada işlem yarım kalabilir.
@@ -281,7 +281,7 @@ async function bosalt() {
       continue;
     }
     if (k.sahip !== simdikiSahip()) return; // hesap değişti: yanıt bu sonuca sayılmaz
-    if (r.veri?.ok) await guncelle({ ...k, durum: 'gonderildi', sunucu: r.veri.durum });
+    if (r.veri?.ok) await guncelle({ ...k, durum: r.veri.durum === 'reddedildi' ? 'ret' : 'gonderildi', sunucu: r.veri.durum });
     else if (r.veri && r.veri.error !== 'err_rate_limit') {
       // Bilet harcanmış ve daha önce denemiştik: ilk istek ulaşmış, yanıtı kaybolmuş.
       const ulasmis = r.veri.error === 'err_bilet' && onceki > 0;

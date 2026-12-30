@@ -90,7 +90,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
   }
 
   /** Bir "tarayıcı": kendi deposu, kendi sahte sunucusu; ac() ile sekme açılır. Sayfadaki yakalanmamış hata (konsol: true ise console.error da) testi düşürür.
-   *  hazir(yol): sayfanın hazır olduğunu söyleyen ifade · ekran: Emulation.setDeviceMetricsOverride değerleri */
+   *  hazir(yol): sayfanın hazır olduğunu söyleyen ifade · ekran: Emulation.setDeviceMetricsOverride değerleri · sure: beklemelerin sınırı (ms) */
   async function tarayici(t, ayar) {
     const s = sahteSupabase(ayar), hatalar = [];
     const { browserContextId } = await gonder('Target.createBrowserContext');
@@ -99,7 +99,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       assert.deepEqual(hatalar, [], 'sayfada hata');
     });
 
-    async function sekmeAc(yol, { hazir = `document.readyState === 'complete'`, ekran } = {}) {
+    async function sekmeAc(yol, { hazir = `document.readyState === 'complete'`, ekran, sure = 10_000 } = {}) {
       const { targetId } = await gonder('Target.createTarget', { url: 'about:blank', browserContextId });
       const { sessionId } = await gonder('Target.attachToTarget', { targetId, flatten: true });
       const komut = (m, p) => gonder(m, p, sessionId);
@@ -140,7 +140,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
         if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
         return r.result.value;
       };
-      sekme.olana = async (ifade, ms = 10_000) => {
+      sekme.olana = async (ifade, ms = sure) => {
         const son = Date.now() + ms;
         for (;;) {
           const v = await sekme.al(ifade).catch(e => { if (Date.now() > son) throw e; return false; });

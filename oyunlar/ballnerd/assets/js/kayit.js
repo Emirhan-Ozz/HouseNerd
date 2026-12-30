@@ -1,13 +1,14 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=32';
-import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=21';
-import { ILK_KARAKTER, karakterDuzelt } from './karakter.js?v=21';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=33';
+import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=23';
+import { ILK_KARAKTER, karakterDuzelt } from './karakter.js?v=23';
 const ANAHTAR = 'ballnerd-1';
 /** rakip: { '8-3': { g: galibiyet, m: mağlubiyet } }   okul: { atisId: { y: yıldız 1-3, d: deneme } }   gun: { '2026-12-25': { v: vuruş, iz } }   mac: yarım kalan maç */
 const ILK = () => ({ ad: '', dil: '', secim: { masa: 'kahve', ista: 'akca', takim: 'klasik' }, karakter: ILK_KARAKTER(), acik: {}, rakip: {}, okul: {}, gun: {}, dakika: { p: 0, n: 0 }, cikartma: {}, gordu: {}, mac: null, ikiSira: 0, gunYari: null, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sokus: 0, vurus: 0, faul: 0, enSokus: 0, paylas: 0 }, ayar: { ses: true, sakin: false, yardim: 2, bakis: 'vurus', canli: true, bayram: false, gezin: true } });
 const nesne = x => x !== null && typeof x === 'object' && !Array.isArray(x), say = Number.isFinite;
 const izMi = l => Array.isArray(l) && l.every(v => v === 'f' || Array.isArray(v));
 const toplarMi = l => Array.isArray(l) && l.every(t => Array.isArray(t) && t.length === 4 && t.every(say)) && l.some(t => t[0] === 0);
-const macMi = m => nesne(m) && (m.r === 0 || Number.isInteger(m.r) && m.r >= 1 && m.r <= 10) && Array.isArray(m.ad) && nesne(m.d) && (m.d.oyun === 8 || m.d.oyun === 9) && (m.d.sira === 0 || m.d.sira === 1)
+// Eski sürüm bilgisayara karşı maçta adları null yazardı; sayfa-mac.js onları kendisi bulur.
+const macMi = m => nesne(m) && (m.r === 0 || Number.isInteger(m.r) && m.r >= 1 && m.r <= 10) && (m.ad === null || Array.isArray(m.ad)) && nesne(m.d) && (m.d.oyun === 8 || m.d.oyun === 9) && (m.d.sira === 0 || m.d.sira === 1)
   && Array.isArray(m.d.grup) && Array.isArray(m.d.vuruslar) && Array.isArray(m.d.ist) && m.d.ist.length === 2 && m.d.ist.every(nesne) && toplarMi(m.l);
 /** Elle bozulmuş ya da yarım yazılmış kayıt sayfayı açılmaz bırakmasın: tanınmayan parça varsayılana döner */
 function duzelt(d) {

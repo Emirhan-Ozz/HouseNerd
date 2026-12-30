@@ -1,6 +1,6 @@
 // Koşunun sıralama tarafı: tek kullanımlık bilet, bitişte sonuç. Ortak paket açılamazsa oyun etkilenmez.
-import { yapi } from './yapi.js?v=20';
-const depo = await import('../../../ortak/js/sonuc.js?v=32').catch(() => null);
+import { yapi } from './yapi.js?v=21';
+const depo = await import('../../../ortak/js/sonuc.js?v=33').catch(() => null);
 const sunucuModu = o => (o.mod === 'gunluk' ? 'gunluk' : 'kosu');
 
 /** Yeni koşuda bilet istenir. Kayıtlı koşuda yalnız o koşunun eski bileti geçer: yenisi süreyi baştan sayardı. */

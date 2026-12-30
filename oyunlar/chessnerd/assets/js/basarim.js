@@ -1,9 +1,9 @@
 // Başarımlar: yalnızca bu tarayıcıda tutulur.
-import { D, sakla } from './kayit.js?v=30';
-import { T } from './dil.js?v=30';
-import { simge, sakin } from './parca.js?v=30';
-import { cal } from './ses.js?v=30';
-import { BASARIMLAR } from './basarimlar.js?v=31';
+import { D, sakla } from './kayit.js?v=32';
+import { T } from './dil.js?v=32';
+import { simge, sakin } from './parca.js?v=32';
+import { cal } from './ses.js?v=32';
+import { BASARIMLAR } from './basarimlar.js?v=32';
 export { BASARIMLAR };
 const kuyruk = []; let suruyor = false;
 function goster() {

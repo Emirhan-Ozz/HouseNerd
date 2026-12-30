@@ -1,10 +1,10 @@
-import { T } from './dil.js?v=20';
-import { sayi } from './parca.js?v=20';
-import { bugun } from './kayit.js?v=20';
-import { ADIM_SINIRI, KAYIT_SINIRI, SURUM, kademeYaz, girdiYaz } from './tekrar.js?v=20';
-import { KELIME } from './kelime.js?v=20';
-import * as depo from '../../../ortak/js/sonuc.js?v=32';
-import { rpc, ben } from '../../../ortak/js/hesap.js?v=32';
+import { T } from './dil.js?v=21';
+import { sayi } from './parca.js?v=21';
+import { bugun } from './kayit.js?v=21';
+import { ADIM_SINIRI, KAYIT_SINIRI, SURUM, kademeYaz, girdiYaz } from './tekrar.js?v=21';
+import { KELIME } from './kelime.js?v=21';
+import * as depo from '../../../ortak/js/sonuc.js?v=33';
+import { rpc, ben, degisince } from '../../../ortak/js/hesap.js?v=33';
 
 export async function biletAl(mod) {
   const el = depo.basla('fastnerd', mod, { tekrar: true });
@@ -41,7 +41,11 @@ export async function siraYaz(alan, kayit, gun) {
   if (!kayit) return;
   const puan = `${T('Sıralama puanı', 'Ranking score')} <b>${sayi(kayit.puan)}</b>`;
   const yaz = m => { if (alan.isConnected) alan.innerHTML = `${puan} · ${m}`; };
-  if (!kayit.sahip) return yaz(`<button type="button" class="dug" data-hesap-pencere>${T('Giriş yap', 'Sign in')}</button>`);
+  if (!kayit.sahip) {
+    yaz(`<button type="button" class="dug" data-hesap-pencere>${T('Giriş yap', 'Sign in')}</button>`);
+    const birak = degisince(() => { if (alan.isConnected && !ben()) return; birak(); yaz(T('Bir sonraki sürüşün sıralamaya girer', 'Your next drive will be ranked')); });
+    return;
+  }
   if (kayit.durum !== 'bekliyor') return yaz(T('Bu tarayıcıda kaldı', 'Kept in this browser'));
   yaz(T('Sıran hesaplanıyor…', 'Finding your rank…'));
   let z;
@@ -50,7 +54,7 @@ export async function siraYaz(alan, kayit, gun) {
   if (!alan.isConnected) return;
   const s = (await depo.gecmis('fastnerd', { sahip: kayit.sahip, sinir: 20 })).find(x => x.id === kayit.id);
   if (s?.durum === 'ret') return yaz(T('Bu sürüş sıralamaya kabul edilmedi', 'This drive was not accepted'));
-  if (s?.sunucu !== 'onayli') return yaz(T('Doğrulama bekliyor', 'Awaiting verification'));
+  if (s?.sunucu !== 'onayli') return yaz(s?.durum === 'bekliyor' && !s.sunucu ? T('Henüz gönderilemedi, sırada bekliyor', 'Not sent yet, still in the queue') : T('Doğrulama bekliyor', 'Awaiting verification'));
   const gunluk = kayit.mod === 'gunluk', bag = `#/siralama?mod=${kayit.mod}`;
   const onay = () => yaz(`<a href="${bag}">${T('Doğrulandı · Sıralama', 'Verified · Ranking')}</a>`);
   if (ben()?.id !== kayit.sahip || (gunluk && gun !== bugun())) return onay();

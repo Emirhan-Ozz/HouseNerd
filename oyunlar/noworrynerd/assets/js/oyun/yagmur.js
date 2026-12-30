@@ -1,10 +1,10 @@
 // Kelime Yağmuru: bulutlardan kelime yağıyor, suya düşmeden yaz. Telefonda telefonun kendi klavyesi açılır, su onun üstüne çıkar.
-import { LACI, SARI, MERCAN, DENIZ, MOR, yazi, yer, kis, YUM, koyu, GOVDE, bulut, gec } from '../cizgi.js?v=20';
-import { dalga } from '../sahneler.js?v=20';
-import { esya } from '../esya.js?v=20';
-import { dil } from '../dil.js?v=20';
-import { YAGMUR } from '../kelimeler.js?v=20';
-import { klavye, TELEFON } from '../klavye.js?v=20';
+import { LACI, SARI, MERCAN, DENIZ, MOR, yazi, yer, kis, YUM, koyu, GOVDE, bulut, gec } from '../cizgi.js?v=22';
+import { dalga } from '../sahneler.js?v=22';
+import { esya } from '../esya.js?v=22';
+import { dil } from '../dil.js?v=22';
+import { YAGMUR } from '../kelimeler.js?v=22';
+import { klavye, TELEFON } from '../klavye.js?v=22';
 const RENK = [MERCAN, DENIZ, MOR, '#e08a12', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, d = dil(), L = YAGMUR[d], bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), suYeri = () => { const k = klavye.ortulen(o.tuval) / o.k; return k ? Math.max(ust + 110, H - k - 46) : H - 74; }; let SU = suYeri(), serbest = !TELEFON, acildi = false, kel = [], sonra = .3, can = 5, yazilan = 0, hedef = null, g = 0, sev = 1, yanlis = 0, torba = [], harf = 0, bitti = false, ilk = true; const bilgi = () => o.bilgi([{ i: 'kalp', m: can + '', r: can < 2 }, { i: 'yagmur', m: yazilan + '' }]);

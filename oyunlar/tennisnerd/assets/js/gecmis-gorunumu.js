@@ -26,7 +26,7 @@ function satir(k, T, { arkadas = false } = {}) {
   const a = k.ayrinti, zaman = new Date(k.t);
   const tarih = Number.isFinite(+zaman) ? `<time datetime="${zaman.toISOString()}">${zaman.toLocaleString(T('tr-TR', 'en-GB'), { dateStyle: 'medium', timeStyle: 'short' })}</time>` : '';
   const digerTaraf = [1, 2].includes(k.taraf) ? a.adlar[2 - k.taraf] : '';
-  const rakip = (typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad) || digerTaraf || a.adlar.join(' / ');
+  const rakip = (typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad) || digerTaraf || a.adlar[1]; // sunucudaki bot maçında taraf yazmaz, oyuncu ilk addır
   const tur = a.tur === 'kupa' && KUPA_TUR[a.kupa_tur] ? `${T(...TUR.kupa)} (${T(...KUPA_TUR[a.kupa_tur])})` : cevir(T, TUR, a.tur);
   const mod = [arkadas && 'TennisNerd', cevir(T, SPOR, a.spor), tur].filter(Boolean).join(' · ');
   const setS = a.setler.reduce((t, g) => { t[g[0] > g[1] ? 0 : 1]++; return t; }, [0, 0]);
@@ -50,7 +50,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/gecmis.css?v=22', import.meta.url).href;
+  stil.href = new URL('../css/gecmis.css?v=23', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }

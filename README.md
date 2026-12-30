@@ -109,6 +109,8 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
 - `node --test test/hesap-ekran.mjs` portal ve dokuz oyunda hesap penceresini aynı sahte sunucuyla sınar. Tam kontrole dahildir.
 - `node --test test/portal.mjs` portalı (zil, asansör, yönetim panelinin yalnız yöneticide inmesi), ortak pencereleri, arkadaş hattını sahte WebSocket ile ve WordNerd köprüsünü sahte bir WordNerd sayfasında sınar. Tam kontrole dahildir.
+- `node --test test/uctan.mjs` dokuz oyunu baştan sona oynar: misafir, eski kayıtla gelen, üye, oyun ortasında ağ ve oturum kesintisi. Sahte sunucunun arkasında gerçek migration'lar ve gerçek Edge kodu çalışır (`test/gercek-sunucu.mjs`, PGlite). 2-4 dakika sürer, tam kontrole dahil değildir; bir oyunun kaydına, sonucuna ya da sayfalarına dokununca ayrıca çalıştır. Tek oyun: `UCTAN=fastnerd`, süreler: `UCTAN_SURE=1`.
+- `node --test test/surum.mjs` hiçbir dosyanın iki ayrı `?v=` ile yüklenmediğini denetler. Tam kontrole dahildir.
 - `node --test test/bulut.mjs` dokuz oyunda kayıtları sahte sunucuyla, `node supabase/test/calistir.mjs` migration'ları bellekte PostgreSQL ile dener. Tam kontrol ikisini de çalıştırır.
 - `oyunlar/ortak/test/kontrast.js` açık sayfayı bütün temalarda gezip okunmayan yazıları listeler; nasıl çağrılacağı başında yazıyor.
 - Pakette bir dosya değişince `sh oyunlar/ortak/test/surum.sh` çalıştır; paketi kullanan bütün oyunları ve portalı birlikte günceller.

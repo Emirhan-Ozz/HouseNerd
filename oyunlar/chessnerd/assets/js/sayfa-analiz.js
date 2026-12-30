@@ -1,23 +1,23 @@
 // Analiz tahtası: hamle ağacı, motorun önerdiği yollar, bilgisayar incelemesi, hatalarını çözme.
-import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=30';
-import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=30';
-import { Tahta } from './tahta.js?v=30';
-import { D, sakla, oyunBul } from './kayit.js?v=30';
-import { T, figur } from './dil.js?v=30';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=30';
-import { Beyin, kazanma, puanYaz } from './beyin.js?v=30';
-import { acilisAdi, acilisListesi } from './acilislar.js?v=30';
-import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=30';
-import { rakipAdi } from './rakipler.js?v=30';
-import { sonucYazi } from './ekran.js?v=30';
-import { oyunBaslat } from './baslat.js?v=30';
-import { UNLU } from './unlu.js?v=30';
-import { hamleSesi, cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=31';
-import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=30';
+import { Konum, uci, NAG, BASLANGIC } from './satranc.js?v=32';
+import { Agac, anaYap, yol as dal, tehditFen } from './analiz-agaci.js?v=32';
+import { Tahta } from './tahta.js?v=32';
+import { D, sakla, oyunBul } from './kayit.js?v=32';
+import { T, figur } from './dil.js?v=32';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, kopyala, sor } from './parca.js?v=32';
+import { Beyin, kazanma, puanYaz } from './beyin.js?v=32';
+import { acilisAdi, acilisListesi } from './acilislar.js?v=32';
+import { oyunEtiket, analizBag, hamleAyir, konumKur } from './baglanti.js?v=32';
+import { rakipAdi } from './rakipler.js?v=32';
+import { sonucYazi } from './ekran.js?v=32';
+import { oyunBaslat } from './baslat.js?v=32';
+import { UNLU } from './unlu.js?v=32';
+import { hamleSesi, cal } from './ses.js?v=32';
+import { basar } from './basarim.js?v=32';
+import { kayittanOyun, satrancGecmisi, sahipKim } from './gecmis.js?v=32';
 
-import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=30';
-import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=30';
+import { TUR, DUGUM, degerlendir, kayip } from './inceleme.js?v=32';
+import { anahtar, incelemeOku, incelemeYaz } from './inceleme-depo.js?v=32';
 
 const ISARETLER = [null, ['!', 'dogru', ['İyi hamle', 'Good move']], TUR[3], ['!!', 'dogru', ['Harika hamle', 'Brilliant move']], TUR[4], ['!?', 'dogru', ['İlginç hamle', 'Interesting move']], ['?!', 'zayif', ['Zayıf hamle', 'Inaccuracy']]];
 
