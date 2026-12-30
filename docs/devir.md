@@ -2,6 +2,16 @@
 
 ## Şu anki durum
 
+**ChessNerd baştan düzenlendi (30.12.2026, sürüm 31)** Emirhan'ın isteği. Geri dönüş noktası `f42e431`. Ortak paket ve sunucu değişmedi.
+  - Yerleşim: masaüstünde menü solda, telefonda altta (`duzen.css`; eski `menu.css` silindi). Ana sayfa artık lobi. Oynama yolları tek sekme sırasında (`oyna-sekme.js`). Oyunda sol sütun kalktı, tahta büyüdü.
+  - Temalar: on beş sahne Blender'da yeniden çizildi (`cizim/chessnerd3b/`), renkler `tema.css`'te. Klasik inci beyazı ve kobalt, Klasik Koyu obsidyen ve bakır. Eski `manzara/`, `salon.svg`, `tas-deseni.svg` silindi; `kontrol.mjs` ChessNerd'de klasik desen aramaz.
+  - Lobi (`lobi.js`): anlık kanal `chessnerd-lobi`, iletiler `ara, sor, birak, eslesti, tamam`. Kimliği küçük olan odayı açar. Puanlı aramada rakip çağrı ekranı görmeden katılır (`ben.eslesme`). Rating farkı sınırı 200'den başlar, bekledikçe açılır.
+  - Puansız canlı oyunda iki taraf da oynamadan ayrılmak yenilgi değil iptaldir; eşleşmede ilk hamle için 60 sn vardır.
+  - Rating denetimi: sunucudaki Glicko-2 makaledeki örnekle aynı, hata yok. Bulmaca Elo'dan Glicko-2'ye geçti; daha önce görülen bulmaca rating'i değiştirmez. Bilgisayara karşı ayrı rating var (`D.bot`): başlangıç konumundan, ipucu ve geri alma olmadan. Rakiplerin `elo` değerleri 1-6 arasında kendi maçlarından ölçeklendi, 7 ve 8 tahmin; FIDE ya da Lichess karşılığı değildir.
+  - Yeni ayarlar: hamleyi onayla, hep vezire terfi, tahta boyu. Z: yalnız tahta.
+  - Açık: gerçek iki kişiyle canlı Supabase'de lobi ve gerçek telefon denenmedi. Rating sıralamasında "?" işaretli (oturmamış) oyuncular da üst sırada görünebilir; Lichess bunları göstermez, değişmesi SQL ister (`hn_rating_siralama`).
+  - Testler tarayıcının dilini Türkçe varsayar: Linux'ta `LANGUAGE=tr` ile çalıştır.
+
 **Mobil düzeltmeler YAYINDA (28.12.2026)** Buluttan devralındı. Bilgisayarda: tam kontrolde düşen üç test tek başına geçti (sonuc 8/8, hesap-ekran 22/22, motor kopyası yalnız satır sonu farkıydı); 46 sayfa 320, 360, 430 ve 740x360ta yana taşma ve hata vermiyor; 1440 görünümü yayındakiyle aynı. WordNerd yarısı da yayında.
   - Açık: gerçek telefonda deneme. Aşağıdaki listedeki 69 sorun tek tek doğrulanmadı.
   - Bilgisayardaki oturumdan sıradaki: `docs/gorevler.md` (yeni: yönetim panelinde oyuncu sayfası ve düzenleme).

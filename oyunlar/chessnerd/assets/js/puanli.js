@@ -1,10 +1,10 @@
 // Puanlı canlı oyunun sunucu yanı (docs/plan.md bölüm 6). Hakem hn-satranc fonksiyonudur: saat, sıra, sonuç ve
 // rating oradan gelir. Anlık kanal yalnızca hamleyi hızlı göstermek ve "durum değişti" demek içindir.
 import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=30';
-import { D, sakla } from './kayit.js?v=30';
-import { T } from './dil.js?v=30';
-import { $, $$, esc } from './parca.js?v=30';
-import { sureAdi } from './rakipler.js?v=30';
+import { D, sakla } from './kayit.js?v=31';
+import { T } from './dil.js?v=31';
+import { $, $$, esc } from './parca.js?v=31';
+import { sureAdi } from './rakipler.js?v=31';
 
 const YOK = '00000000-0000-0000-0000-000000000000';
 export const turAdi = sure => sureAdi(sure);
@@ -43,7 +43,7 @@ export function degisim(r) {
 
 /* ---------- Puanlı / Puansız seçimi ---------- */
 
-export const secimHtml = () => `<div class="puanli-kutu"><div class="puanli-sec" role="radiogroup" aria-label="${T('Oyun puanlı mı', 'Rated or casual')}">${[['0', T('Puansız', 'Casual')], ['1', T('Puanlı', 'Rated')]].map(([v, a]) => `<button type="button" role="radio" data-puanli="${v}" aria-checked="false">${a}</button>`).join('')}</div><p class="muted small puanli-neden" role="status"></p></div>`;
+export { secimHtml } from './puanli-secim.js?v=31';
 
 /** secim(): şimdiki { secili, sure }; degisti(evet): oyuncu seçti. Dönen tazele() süre ya da oturum değişince çağrılır. */
 export function secimBagla(kok, secim, degisti) {
@@ -56,12 +56,12 @@ export function secimBagla(kok, secim, degisti) {
       $('.puanli-neden', kutu).textContent = neden;
     };
     if (!uyeMi()) return yaz(false, T('Puanlı oyun için giriş yap.', 'Sign in to play rated games.'));
-    if (!sure) return yaz(false, T('Süresiz oyun puansızdır.', 'Games without a clock are not rated.'));
-    yaz(false, T('Puanlı oyun denetleniyor…', 'Checking rated play…'));
+    if (!sure) return yaz(false, '');
+    yaz(false, '');
     const hazir = await puanliHazir();
     if (no !== sira || !kutu.isConnected) return;
     if (!hazir) return yaz(false, T('Puanlı oyun henüz açılmadı.', 'Rated play is not open yet.'));
-    const acikla = r => (secili ? T('Arkadaşın da giriş yapmış olmalı.', 'Your friend needs to be signed in too.') : T('Puansız oyun rating’i değiştirmez.', 'Casual games do not change your rating.')) + (r ? ` ${turAdi(sure)}: ${ratingYazi(r)}` : '');
+    const acikla = r => (r ? `${turAdi(sure)}: ${ratingYazi(r)}` : '');
     yaz(true, acikla());
     if (!secili) return;
     const r = await ratingOku(ben().username);
@@ -85,9 +85,9 @@ export function davetKarti({ davet, renkYazi, kurucu, benim }) {
   const acik = uye && !ayni && davet.oyun;
   return `<h1>${T('Puanlı oyun', 'Rated game')}</h1><p>${davet.sure} · ${turAdi(davet.sure)} · ${renkYazi}</p>
     <ul class="davet-kimler">${kisi(davet.ad, kurucu)}${kisi(uye ? ben().username : T('Sen', 'You'), benim)}</ul>
-    <p class="muted">${!uye ? T('Puanlı oynamak için giriş yap. İstersen puansız da oynayabilirsin.', 'Sign in to play rated. You can also play casual.')
-      : ayni ? T('Bu odayı kendi hesabınla kurdun. Kendine karşı puanlı oynayamazsın.', 'You created this room with this account. You cannot play rated against yourself.')
-        : T('Sonuç ikinizin rating’ini de değiştirir. Saat ve sonuç sunucuda tutulur.', 'The result changes both ratings. The server keeps the clock and the result.')}</p>
+    <p class="muted">${!uye ? T('Puanlı oynamak için giriş yap.', 'Sign in to play rated.')
+      : ayni ? T('Kendine karşı puanlı oynayamazsın.', 'You cannot play rated against yourself.')
+        : ''}</p>
     <div class="davet-dugme">${acik ? `<button type="button" class="btn big primary" data-davet="katil">${T('Puanlı oyuna katıl', 'Join rated game')}</button>` : ''}${!uye ? `<button type="button" class="btn big primary" data-davet="giris">${T('Giriş yap', 'Sign in')}</button>` : ''}<button type="button" class="btn" data-davet="puansiz">${T('Puansız oyna', 'Play casual')}</button></div>`;
 }
 

@@ -1,25 +1,26 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=30';
-import { T, dil } from './dil.js?v=30';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=30';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=31';
+import { T, dil } from './dil.js?v=31';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=31';
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=30';
-import { Tahta, tahtalar } from './tahta.js?v=30';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=30';
-import { cal } from './ses.js?v=30';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=31';
+import { Tahta, tahtalar } from './tahta.js?v=31';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=31';
+import { cal } from './ses.js?v=31';
+import { zerreKur } from './zerre.js?v=31';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter']);
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=30'), oyna: () => import('./sayfa-oyun.js?v=30'), canli: () => import('./sayfa-canli.js?v=30'), bulmaca: () => import('./sayfa-bulmaca.js?v=30'),
-  analiz: () => import('./sayfa-analiz.js?v=30'), kur: () => import('./sayfa-kur.js?v=30'), ogren: () => import('./sayfa-ogren.js?v=30'), defter: () => import('./sayfa-defter.js?v=30'), siralama: () => import('./sayfa-siralama.js?v=30'), profil: () => import('./sayfa-siralama.js?v=30')
+  '': () => import('./sayfa-ana.js?v=31'), oyna: () => import('./sayfa-oyun.js?v=31'), canli: () => import('./sayfa-canli.js?v=31'), bulmaca: () => import('./sayfa-bulmaca.js?v=31'),
+  analiz: () => import('./sayfa-analiz.js?v=31'), kur: () => import('./sayfa-kur.js?v=31'), ogren: () => import('./sayfa-ogren.js?v=31'), defter: () => import('./sayfa-defter.js?v=31'), siralama: () => import('./sayfa-siralama.js?v=31'), profil: () => import('./sayfa-siralama.js?v=31')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
-  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('#main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
-  kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/salon-simge.svg?v=30' }, kendiSahne: true,
+  oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('.arama, #main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
+  kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/tema/salon-kucuk.webp?v=31' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });
 
@@ -39,24 +40,24 @@ function onizleme(yer) {
 export function ayarUygula() {
   const a = D.ayar; kok.dataset.tahta = a.tahta; kok.toggleAttribute('data-doku', dokulu(a.tahta));
   if (renkKoru()) kok.dataset.renkkoru = 'on'; else delete kok.dataset.renkkoru; kok.classList.toggle('ucboyut', a.uc); kok.classList.toggle('koorsuz', !a.koor); kok.classList.toggle('noktasiz', !a.nokta);
-  takimSec(a.takim); kok.dataset.takim = a.takim; tahtalar.forEach(t => t.tazele());
+  takimSec(a.takim); kok.dataset.takim = a.takim; kok.dataset.vezir = a.vezir ? 'on' : 'off'; kok.style.setProperty('--boy', (a.boy || 100) / 100); tahtalar.forEach(t => t.tazele());
 }
 const ANAHTAR = [
   ['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['uc', 'kup', '3B tahta', '3D board'], ['renkkoru', 'contrast', 'Renk körü modu', 'Colour-blind mode'], ['nokta', 'hedef', 'Gidebileceği kareleri göster', 'Show legal moves'], ['koor', 'grid', 'Kare harfleri ve sayıları', 'Board coordinates'],
-  ['onsoz', 'yildirim', 'Ön hamle', 'Premoves'], ['koc', 'ampul', 'Nerdy hatalarımda uyarsın', 'Nerdy warns me about mistakes'], ['nerdy', 'spark', 'Nerdy konuşsun', 'Nerdy talks'], ...eko.ayarlar,
+  ['onsoz', 'yildirim', 'Ön hamle', 'Premoves'], ['onay', 'enter', 'Hamleyi onayla', 'Confirm moves'], ['vezir', 'trophy', 'Hep vezire terfi', 'Always promote to queen'], ['koc', 'ampul', 'Nerdy hatalarımda uyarsın', 'Nerdy warns me about mistakes'], ['nerdy', 'spark', 'Nerdy konuşsun', 'Nerdy talks'], ...eko.ayarlar,
 ];
 function ayarlar() {
   const satir = ([k, s, tr, en]) => `<div class="pref-row">${s[0] === '<' ? s : simge(s, 18)}<span class="pref-text" id="a-${k}">${T(tr, en)}</span><button type="button" class="switch" role="switch" data-a="${k}" aria-checked="${acikMi(k)}" aria-labelledby="a-${k}"></button></div>`;
   const ciz = () => `<h2>${T('Ayarlar', 'Settings')}</h2>
-    <label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="20" value="${esc(D.ad)}" placeholder="${T('Oyuncu', 'Player')}" autocomplete="nickname"></label>
     <div class="gorunum"><div class="onizleme-kutu"></div><button type="button" class="btn small" id="ayRastgele">${simge('spark', 16)}${T('Rastgele dene', 'Try a random look')}</button>
     <h3>${T('Taşlar', 'Pieces')}</h3><div class="secim takimlar">${TAKIMLAR.map(t => `<button type="button" data-takim="${t}" aria-pressed="${D.ayar.takim === t}"><span class="ornek">${tasSvg('wN', t)}${tasSvg('bQ', t)}</span>${T(...TAKIM_AD[t])}</button>`).join('')}</div>
     <h3>${T('Tahta', 'Board')}</h3><div class="secim tahtalar">${TAHTALAR.map(([t, tr, en]) => `<button type="button" data-tahtasec="${t}" aria-pressed="${D.ayar.tahta === t}"><span class="ornek dama" data-tahta="${t}"${t === 'tema' ? ` data-theme="${kok.dataset.theme}"` : ''}></span>${T(tr, en)}</button>`).join('')}</div></div>
-    <div class="pref-list">${eko.gorunum('pref-row', true)}${ANAHTAR.map(satir).join('')}</div>
-    <button type="button" class="btn small danger" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button>`;
+    <div class="ayar-sag"><label class="alan">${T('Adın', 'Your name')}<input id="ayAd" maxlength="20" value="${esc(D.ad)}" placeholder="${T('Oyuncu', 'Player')}" autocomplete="nickname"></label>
+    <div class="pref-list">${eko.gorunum('pref-row', true)}<label class="pref-row boy-satir">${simge('expand', 18)}<span class="pref-text">${T('Tahta boyu', 'Board size')}</span><input type="range" id="ayBoy" min="60" max="100" step="5" value="${D.ayar.boy || 100}"></label>${ANAHTAR.map(satir).join('')}</div>
+    <button type="button" class="btn small danger" id="aySil">${simge('trash', 16)}${T('İlerlememi sil', 'Erase my progress')}</button></div>`;
   const p = pencere(`<div class="ayar">${ciz()}</div>`, { sinif: 'ayar-pencere', ad: T('Ayarlar', 'Settings') }), kutu = $('.ayar', p.d);
   const ornek = onizleme($('.onizleme-kutu', kutu)); p.soz.then(() => ornek.sil());
-  kutu.addEventListener('input', e => { if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 20); sakla(); ustMenu(); } });
+  kutu.addEventListener('input', e => { if (e.target.id === 'ayBoy') { D.ayar.boy = +e.target.value; sakla(); ayarUygula(); } if (e.target.id === 'ayAd') { D.ad = e.target.value.trim().slice(0, 20); sakla(); ustMenu(); } });
   kutu.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tema) $('.dama[data-theme]', kutu).dataset.theme = b.dataset.tema;
@@ -66,8 +67,8 @@ function ayarlar() {
     else if (b.dataset.tahtasec) { D.ayar.tahta = b.dataset.tahtasec; isaretle(); }
     else if (b.id === 'ayRastgele') { const baska = (l, simdiki) => { const k = l.filter(x => x !== simdiki); return k[Math.floor(Math.random() * k.length)]; }; D.ayar.takim = baska(TAKIMLAR, D.ayar.takim); D.ayar.tahta = baska(TAHTALAR.map(t => t[0]), D.ayar.tahta); isaretle(); takimSec(D.ayar.takim); ustMenu(); }
     else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) {
-      const { incelemeleriSil } = await import('./inceleme-depo.js?v=30');
-      const { sahipKim } = await import('./gecmis.js?v=30');
+      const { incelemeleriSil } = await import('./inceleme-depo.js?v=31');
+      const { sahipKim } = await import('./gecmis.js?v=31');
       await incelemeleriSil(sahipKim());
       hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
     sakla(); ayarUygula(); document.dispatchEvent(new Event('cn:ayar'));
@@ -76,17 +77,17 @@ function ayarlar() {
 
 /* ---------- üst menü ---------- */
 
-// Menü tahtanın bir sırasıdır: her sayfanın karesinde kendi taşı durur
-const MENU = [['oyna', 'wN', 'Oyna', 'Play'], ['bulmaca', 'wQ', 'Bulmaca', 'Puzzles'], ['ogren', 'wP', 'Öğren', 'Learn'], ['analiz', 'wB', 'Analiz', 'Analysis'], ['defter', 'wR', 'Defterim', 'My games'], ['siralama', 'wK', 'Sıralama', 'Ranking']];
+// Masaüstünde solda dikey, telefonda altta duran menü; her sayfanın kendi taşı vardır
+const MENU = [['', 'wN', 'Oyna', 'Play'], ['bulmaca', 'wQ', 'Bulmaca', 'Puzzles'], ['ogren', 'wP', 'Öğren', 'Learn'], ['analiz', 'wB', 'Analiz', 'Analysis'], ['defter', 'wR', 'Defterim', 'My games'], ['siralama', 'wK', 'Sıralama', 'Ranking']];
 const simdi = () => (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || '');
 function ustMenu() {
   const s = simdi(), b = $('.topbar'), ilk = !b.firstChild;
-  const aktif = m => (m === s || (m === 'oyna' && s === 'canli') || (m === 'analiz' && s === 'kur') ? ' class="active" aria-current="page"' : '');
+  const aktif = m => (m === s || (m === '' && ['oyna', 'canli', 'kur'].includes(s)) ? ' class="active" aria-current="page"' : '');
   if (ilk) { b.innerHTML = `<a class="atla" href="#main">${T('İçeriğe geç', 'Skip to content')}</a><a class="brand" href="#/" aria-label="ChessNerd">${nerdy('idle', 'brand-nerdy')}<span class="brand-text">Chess<span>Nerd</span></span></a><nav class="nav"></nav><div class="tools"></div>`; canlandir(b); }
   $('.nav', b).setAttribute('aria-label', T('Menü', 'Menu'));
   $('.nav', b).innerHTML = MENU.map(([m, i, tr, en]) => `<a href="#/${m}"${aktif(m)}><i class="m-tas" aria-hidden="true">${tasSvg(i)}</i><span>${T(tr, en)}</span></a>`).join('');
   $('.tools', b).innerHTML = `${eko.arac()}<button type="button" class="icon-btn" id="ayarBtn" title="${T('Ayarlar', 'Settings')}" aria-label="${T('Ayarlar', 'Settings')}">${simge('gear')}</button>`; eko.tazele();
-  $('.alt').innerHTML = `<a href="../../web/#chessnerd">${T('Bütün oyunlar', 'All games')}</a><a href="https://emirhan-ozz.github.io/WordNerdRevolution/">WordNerd</a><span>ChessNerd · Made by Emirhan Öz &amp; Deniz Acar</span>`;
+  $('.alt').innerHTML = `<span>Made by Emirhan Öz &amp; Deniz Acar</span>`;
 }
 document.addEventListener('click', e => {
   const x = s => e.target.closest?.(s);
@@ -97,7 +98,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Nerdy'ye dokununca ---------- */
 
-const LAF = () => [T('Hey, gıdıklanıyorum!', 'Hey, that tickles!'), T('Gözlüğüme dikkat!', 'Mind my glasses!'), T('Atlar L çizer, unutma.', 'Knights move in an L, remember.'), T('Şahını erken rokla, içim rahat etsin.', 'Castle early, please.'), T('Sağ tıkla sürükle: tahtaya ok çizersin.', 'Right-click and drag to draw arrows.'), T('Ayarlardan 3B tahtayı dene!', 'Try the 3D board in settings!'), T('Arkadaşını ekle, oyuna oradan çağır.', 'Add a friend and invite them to a game.')];
+const LAF = () => [T('Hey, gıdıklanıyorum!', 'Hey, that tickles!'), T('Gözlüğüme dikkat!', 'Mind my glasses!'), T('Atlar L çizer, unutma.', 'Knights move in an L, remember.'), T('Şahını erken rokla, içim rahat etsin.', 'Castle early, please.'), T('Z’ye bas: yalnız tahta kalsın.', 'Press Z to see only the board.'), T('Sağ tıkla sürükle: tahtaya ok çizersin.', 'Right-click and drag to draw arrows.'), T('Ayarlardan 3B tahtayı dene!', 'Try the 3D board in settings!'), T('Arkadaşını ekle, oyuna oradan çağır.', 'Add a friend and invite them to a game.')];
 let durtme = 0, durtS = 0;
 function durt(n) {
   durtme = Date.now() - durtS < 900 ? durtme + 1 : 1; durtS = Date.now();
@@ -133,5 +134,6 @@ setInterval(() => {
 
 $('#semboller').innerHTML = sembolSvg(dil());
 ayarUygula();
+zerreKur(() => sakin.matches || kok.classList.contains('sakin'));
 D.girisler++; sakla();
 git();

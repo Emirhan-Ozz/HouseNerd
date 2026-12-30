@@ -23,6 +23,7 @@ test('Defter, alıştırma, yalnız arşivde kalan oyun ve uzak profil', async t
   const { ac, s } = await d.tarayici(t);
   const { al, olana, komut, yenile } = await ac(yol, { ekran });
   await komut('Page.addScriptToEvaluateOnNewDocument', { source: izle });
+  await al('new Promise(r => setTimeout(r, 400))'); // açılıştaki kayıt yazılsın, aşağıdakinin üstüne gelmesin
   await al(`localStorage.setItem('chessnerd-1', JSON.stringify({
     ayar: { motor: false }, oyunlar: [{ id:'deneme', zaman: Date.now(), tur:'canli', ben:'w',
       ad:'Deniz', sonuc: { tur:'mat', kazanan:1 }, hamleler:${JSON.stringify(mat)} }] }));

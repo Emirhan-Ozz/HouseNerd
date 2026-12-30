@@ -1,15 +1,15 @@
 // Rakip, süre ve renk seçimi: ana sayfada ve Oyna sayfasında aynı parça.
-import { D, sakla } from './kayit.js?v=30';
-import { T } from './dil.js?v=30';
-import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=30';
-import { manzara } from './arena.js?v=30';
-import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=30';
+import { D, sakla } from './kayit.js?v=31';
+import { T } from './dil.js?v=31';
+import { $, $$, simge, nerdy, bildir, sec, canlandir } from './parca.js?v=31';
+import { manzara } from './arena.js?v=31';
+import { RAKIPLER, SURELER, sureAdi, rakipAdi } from './rakipler.js?v=31';
 export const sureHtml = () => `<div class="sureler" role="radiogroup" aria-label="${T('Süre', 'Time')}">${SURELER.map(s => `<button type="button" role="radio" aria-checked="${D.son.sure === s}" data-sure="${s}"><b>${s || '∞'}</b><small>${sureAdi(s)}</small></button>`).join('')}</div>`;
 export const renkHtml = () => `<div class="renkler" role="radiogroup" aria-label="${T('Rengin', 'Your colour')}">${[['w', T('Beyaz', 'White')], ['r', T('Rastgele', 'Random')], ['b', T('Siyah', 'Black')]].map(([r, a]) => `<button type="button" role="radio" aria-checked="${D.son.renk === r}" data-renk="${r}" title="${a}" aria-label="${a}"><i class="renk-${r}"></i></button>`).join('')}</div>`;
 /** Seçilen rakip kendi dünyasında: büyük sahne, gücü ve bir satır tanıtımı */
-const sahneHtml = s => { const r = RAKIPLER[s - 1], yendi = D.yenilen[s]; return `${manzara(r.tema)}<div class="arena-yazi"><small>${T(`${s}. seviye`, `Level ${s}`)}${yendi ? ` · ${simge('trophy', 14)}${T('Yendin', 'Beaten')}` : ''}</small><h3>${rakipAdi(s)}</h3><span class="arena-guc" role="img" aria-label="${T(`Güç: 8 üzerinden ${s}`, `Strength: ${s} out of 8`)}">${RAKIPLER.map((_, i) => `<i${i < s ? ' class="dolu"' : ''} style="--i:${i}"></i>`).join('')}</span></div>${nerdy('idle', 'arena-n', r.tema)}`; };
-export const seciciHtml = () => `<div class="karsi"><div class="arena" data-arena>${sahneHtml(D.son.seviye)}</div>
-  <div class="rakipler">${RAKIPLER.map((r, i) => `<button type="button" class="rakip${D.yenilen[i + 1] ? ' yenildi' : ''}" data-seviye="${i + 1}" data-kiyafet="${r.tema}" aria-pressed="${D.son.seviye === i + 1}"><span class="rakip-r">${manzara(r.tema)}${nerdy('idle', '', r.tema)}</span><span class="rakip-no">${i + 1}</span><b>${T(...r.ad)}</b>${D.yenilen[i + 1] ? `<span class="rozet" title="${T('Yendin', 'Beaten')}">${simge('trophy', 15)}</span>` : ''}</button>`).join('')}</div>
+const sahneHtml = s => { const r = RAKIPLER[s - 1], yendi = D.yenilen[s]; return `${manzara(r.tema)}<div class="arena-yazi"><small>${r.elo}${yendi ? ` · ${simge('trophy', 14)}${T('Yendin', 'Beaten')}` : ''}</small><h3>${rakipAdi(s)}</h3><span class="arena-guc" role="img" aria-label="${T(`Güç: 8 üzerinden ${s}`, `Strength: ${s} out of 8`)}">${RAKIPLER.map((_, i) => `<i${i < s ? ' class="dolu"' : ''} style="--i:${i}"></i>`).join('')}</span></div>${nerdy('idle', 'arena-n', r.tema)}`; };
+export const seciciHtml = () => `<div class="karsi"><div class="rakipler">${RAKIPLER.map((r, i) => `<button type="button" class="rakip${D.yenilen[i + 1] ? ' yenildi' : ''}" data-seviye="${i + 1}" data-kiyafet="${r.tema}" aria-pressed="${D.son.seviye === i + 1}"><span class="rakip-r">${manzara(r.tema)}${nerdy('idle', '', r.tema)}</span><span class="rakip-no">${i + 1}</span><b>${T(...r.ad)}</b><small>${r.elo}</small>${D.yenilen[i + 1] ? `<span class="rozet" title="${T('Yendin', 'Beaten')}">${simge('trophy', 15)}</span>` : ''}</button>`).join('')}</div>
+  <div class="arena" data-arena>${sahneHtml(D.son.seviye)}</div>
   <div class="sure-satir"><h3>${T('Süre', 'Time')}</h3>${sureHtml()}<h3>${T('Rengin', 'Your colour')}</h3>${renkHtml()}<button type="button" class="btn primary big basla-btn" data-basla>${simge('play', 20)}<span></span></button></div></div>`;
 /** Süre ve renk düğmeleri */
 export function sureBagla(kok, degisti = () => { }) {
@@ -25,13 +25,13 @@ export function seciciBagla(kok) {
     if (basliyor) return;
     basliyor = true;
     try {
-      const { oyunBaslat } = await import('./baslat.js?v=30');
+      const { oyunBaslat } = await import('./baslat.js?v=31');
       if (kok.isConnected) oyunBaslat();
     } catch {
       if (kok.isConnected) bildir(T('Oyun açılamadı.', 'Could not start the game.'));
     } finally { basliyor = false; }
   }
-  const yaz = () => { $$('.basla-btn span', kok).forEach(b => { b.textContent = T(`${rakipAdi(D.son.seviye)} ile oyna`, `Play ${rakipAdi(D.son.seviye)}`); }); $$('.rakip', kok).forEach(r => r.setAttribute('aria-pressed', +r.dataset.seviye === D.son.seviye)); };
+  const yaz = () => { $$('.basla-btn span', kok).forEach(b => { b.textContent = T('Oyna', 'Play'); }); $$('.rakip', kok).forEach(r => r.setAttribute('aria-pressed', +r.dataset.seviye === D.son.seviye)); };
   yaz(); sureBagla(kok);
   kok.addEventListener('click', e => {
     const r = e.target.closest('.rakip');

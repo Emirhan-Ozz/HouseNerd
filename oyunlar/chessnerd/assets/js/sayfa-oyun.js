@@ -1,44 +1,39 @@
 // Oyna: rakip seçme, Nerdy'ye karşı oyun ve aynı ekranda iki kişilik oyun.
-import { tasSvg } from './taslar.js?v=30';
-import { D, sakla, oyunBul } from './kayit.js?v=30';
-import { T, figur } from './dil.js?v=30';
-import { manzara, kartSahne } from './arena.js?v=30';
-import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=30';
-import { Ekran, sonucYazi } from './ekran.js?v=30';
-import { Beyin, kazanma } from './beyin.js?v=30';
-import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=30';
-import { oyunBaslat } from './baslat.js?v=30';
-import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=30';
-import { miniTahta } from './tahta.js?v=30';
-import { cal } from './ses.js?v=30';
-import { basar } from './basarim.js?v=30';
-import { pgnKopyala } from './baglanti.js?v=30';
+import { oynaSekme } from './oyna-sekme.js?v=31';
+import { isle, yaz } from './glicko.js?v=31';
+import { D, sakla, oyunBul } from './kayit.js?v=31';
+import { T, figur } from './dil.js?v=31';
+import { manzara, kartSahne } from './arena.js?v=31';
+import { $, $$, simge, nerdy, bekle, pencere, sor, konfeti, bildir } from './parca.js?v=31';
+import { Ekran, sonucYazi } from './ekran.js?v=31';
+import { Beyin, kazanma } from './beyin.js?v=31';
+import { RAKIPLER, rakipAdi, laf } from './rakipler.js?v=31';
+import { oyunBaslat } from './baslat.js?v=31';
+import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=31';
+import { cal } from './ses.js?v=31';
+import { basar } from './basarim.js?v=31';
+import { pgnKopyala } from './baglanti.js?v=31';
 
+const isaretli = f => (f > 0 ? '+' + f : f < 0 ? '−' + -f : '±0');
 const h01 = r => (r === 'w' ? 0 : 1);
 
 export default function (ana, { yol, baslik }) {
   if (!yol[0]) return secimSayfasi(ana, baslik);
   if (yol[0] === 'ikili') return ikiliSayfasi(ana, baslik);
   const o = oyunBul(yol[0]);
-  if (!o || o.tur === 'canli') { ana.innerHTML = `<section class="card orta-kart">${kartSahne('granite', nerdy('sad'))}<h2>${T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser')}</h2><p>${T('Oyunlar yalnızca oynandıkları tarayıcıda saklanır.', 'Games are kept only in the browser they were played in.')}</p><a class="btn primary" href="#/oyna">${T('Yeni oyun', 'New game')}</a></section>`; return; }
+  if (!o || o.tur === 'canli') { ana.innerHTML = `<section class="card orta-kart">${kartSahne('granite', nerdy('sad'))}<h2>${T('Bu oyun bu tarayıcıda yok', 'This game is not in this browser')}</h2><a class="btn primary" href="#/oyna">${T('Yeni oyun', 'New game')}</a></section>`; return; }
   return oyunSayfasi(ana, o, baslik);
 }
 
 function secimSayfasi(ana, baslik) {
   baslik(T('Oyna', 'Play'));
-  const suren = D.oyunlar.filter(o => !o.sonuc && o.tur !== 'canli' && o.hamleler.length).slice(0, 4);
-  ana.innerHTML = `<h1>${T('Nasıl oynamak istersin?', 'How do you want to play?')}</h1>
-    <div class="kapilar uc"><a class="kapi k-canli" href="#/canli"><span class="kapi-tas" aria-hidden="true">${tasSvg('wK')}${tasSvg('bK')}</span><span class="kapi-simge">${simge('swords', 34)}</span><b>${T('Arkadaşınla', 'With a friend')}</b><span>${T('Bağlantı yolla, canlı oyna.', 'Send a link, play live.')}</span></a>
-    <a class="kapi k-iki" href="#/oyna/ikili"><span class="kapi-tas" aria-hidden="true">${tasSvg('wN')}${tasSvg('bN')}</span><span class="kapi-simge">${simge('users', 34)}</span><b>${T('Aynı ekranda', 'Same screen')}</b></a>
-    <a class="kapi k-analiz" href="#/kur"><span class="kapi-tas" aria-hidden="true">${tasSvg('wR')}${tasSvg('bB')}</span><span class="kapi-simge">${simge('pen', 34)}</span><b>${T('Konum kur', 'Set up a position')}</b><span>${T('Taşları kendin diz, oradan başla.', 'Place the pieces yourself and start there.')}</span></a></div>
-    ${suren.length ? `<h2>${T('Yarım kalanlar', 'Unfinished')}</h2><div class="son-oyunlar">${suren.map(o => `<a class="son-oyun" href="#/oyna/${o.id}">${miniTahta(o.fen, { yon: o.ben || 'w', son: o.hamleler.at(-1) || '' })}<span><b>${o.tur === 'bot' ? rakipAdi(o.seviye) : T('Aynı ekranda', 'Same screen')}</b><small>${Math.ceil(o.hamleler.length / 2)}. ${T('hamle', 'move')}</small></span></a>`).join('')}</div>` : ''}
-    <h2>${T('Bilgisayara karşı', 'Against the computer')}</h2>${seciciHtml()}`;
+  ana.innerHTML = `<h1 class="sr-only">${T('Bilgisayara karşı', 'Against the computer')}</h1>${oynaSekme('oyna')}${seciciHtml()}`;
   seciciBagla(ana);
 }
 
 function ikiliSayfasi(ana, baslik) {
   baslik(T('Aynı ekranda', 'Same screen'));
-  ana.innerHTML = `<section class="card orta-kart genis-kart">${kartSahne('aqua', nerdy('juggle') + nerdy('wave', '', 'forest'))}<h1>${T('Aynı ekranda iki kişi', 'Two players, one screen')}</h1>${sureHtml()}<div class="pref-row"><span class="pref-text" id="cevEt">${T('Her hamlede tahtayı çevir', 'Flip the board after each move')}</span><button type="button" class="switch" role="switch" id="cev" aria-checked="${!!D.ayar.cevir}" aria-labelledby="cevEt"></button></div><button type="button" class="btn big primary" id="bas">${simge('play', 20)}${T('Başla', 'Start')}</button></section>`;
+  ana.innerHTML = `${oynaSekme('oyna/ikili')}<section class="card orta-kart genis-kart"><h1>${T('Aynı ekranda', 'Same screen')}</h1>${sureHtml()}<div class="pref-row"><span class="pref-text" id="cevEt">${T('Her hamlede tahtayı çevir', 'Flip the board after each move')}</span><button type="button" class="switch" role="switch" id="cev" aria-checked="${!!D.ayar.cevir}" aria-labelledby="cevEt"></button></div><button type="button" class="btn big primary" id="bas">${simge('play', 20)}${T('Başla', 'Start')}</button></section>`;
   sureBagla(ana);
   $('#cev', ana).addEventListener('click', e => { D.ayar.cevir = !D.ayar.cevir; sakla(); e.currentTarget.setAttribute('aria-checked', D.ayar.cevir); });
   $('#bas', ana).addEventListener('click', () => oyunBaslat({ tur: 'ikili', sure: D.son.sure }));
@@ -47,16 +42,16 @@ function ikiliSayfasi(ana, baslik) {
 function oyunSayfasi(ana, o, baslik) {
   const bot = o.tur === 'bot', ben = o.ben, rk = ben === 'w' ? 'b' : 'w', r = bot ? RAKIPLER[o.seviye - 1] : null, ad = bot ? rakipAdi(o.seviye) : '';
   baslik(bot ? ad : T('Aynı ekranda', 'Same screen'));
-  const kisi = bot ? { [ben]: { ad: D.ad || T('Sen', 'You') }, [rk]: { ad, alt: T(`${o.seviye}. seviye`, `Level ${o.seviye}`), tema: r.tema } } : { w: { ad: T('Beyaz', 'White') }, b: { ad: T('Siyah', 'Black') } };
+  const kisi = bot ? { [ben]: { ad: D.ad || T('Sen', 'You'), alt: yaz(D.bot) }, [rk]: { ad, alt: String(r.elo), tema: r.tema } } : { w: { ad: T('Beyaz', 'White') }, b: { ad: T('Siyah', 'Black') } };
   let kapali = false, no = 0;
   const e = new Ekran(ana, o, {
     kisi, yon: bot ? ben : 'w', onsoz: bot && D.ayar.onsoz, benMi: x => !bot || x === ben,
-    yan: bot ? `<div class="rakip-kose">${manzara(r.tema)}${nerdy('idle', 'dev', r.tema)}<b>${ad}</b><p>${T(...r.anlat)}</p></div><div class="koc-yer"></div>` : '<div class="koc-yer"></div>',
+    yan: '<div class="koc-yer"></div>',
     eylem: '<div class="eylem-dugme"></div>',
     onHamle: u => { if (!e.oyna(u)) return; sonra(true); },
     onSure: x => { e.bitir(e.sureSonucu(x)); bitti(); },
   });
-  const buyuk = () => { const n = $('.yan .nerdy', ana); return n && n.offsetWidth ? n : $(`.serit .nerdy`, e.serit[rk] || ana); };
+  const buyuk = () => { return $('.nerdy', e.serit[rk] || ana); };
   const konus = (tur, hal, sans = 1) => { if (!bot || Math.random() > sans) return; const n = buyuk(); if (!n) return; if (hal) WN.nerdyReact(n, hal, 1900); if (D.ayar.nerdy && tur) WN.nerdySay(n, tur.length > 12 || tur.includes(' ') ? tur : laf(tur), 2800); };
 
   /* ---------- düğmeler ---------- */
@@ -137,7 +132,7 @@ function oyunSayfasi(ana, o, baslik) {
     const c = v => (ben === 'w' ? v : 100 - v), a = c(kazanma(y0.yollar[0])), b = c(kazanma(y1.yollar[0])); if (a - b < 17 || a < 12) return;
     const mat = y1.yollar[0].mat && (y1.yollar[0].mat > 0) !== (ben === 'w');
     const yer = $('.koc-yer', ana); yer.innerHTML = `<div class="koc-kutu">${simge('ampul', 20)}<p>${mat ? T(`<b>${figur(san)}</b> mata kapı açtı.`, `<b>${figur(san)}</b> lets your opponent force mate.`) : T(`<b>${figur(san)}</b> hata olabilir, daha iyisi vardı.`, `<b>${figur(san)}</b> may be a mistake. There was something better.`)}</p><div><button type="button" class="btn small primary" data-is="kocGeri">${simge('gerial', 16)}${T('Geri al', 'Take back')}</button><button type="button" class="btn small" data-is="kocKapat">${T('Devam', 'Play on')}</button></div></div>`;
-    $('.orta', ana).classList.add('koclu'); if (!yer.offsetWidth || getComputedStyle($('.yan', ana)).display === 'none') $('.orta', ana).append(yer.firstChild);
+    $('.orta', ana).classList.add('koclu'); if (matchMedia('(max-width: 860px)').matches) $('.orta', ana).append(yer.firstChild);
     clearTimeout(kocS); kocS = setTimeout(kocKapat, 9000);
   }
   let kocS = 0; const kocKapat = () => { clearTimeout(kocS); $$('.koc-kutu', ana).forEach(x => x.remove()); };
@@ -148,12 +143,18 @@ function oyunSayfasi(ana, o, baslik) {
     const k = o.sonuc.kazanan, kazandi = bot && k === h01(ben), kaybetti = bot && k !== null && !kazandi;
     if (Math.ceil(e.sanlar.length / 2) > 80) basar('sabir');
     if (kazandi) { D.yenilen[o.seviye] = Date.now(); sakla(); if (o.bas === BAS) { basar('ilk'); if (o.seviye === 4) basar('dort'); if (o.seviye === 6) basar('alti'); if (o.seviye === 8) basar('sekiz'); if (o.seviye >= 4 && !o.yardim) basar('yalin'); } }
+    // Bilgisayar rating'i: yalnızca başlangıç konumundan, ipucu ve geri alma olmadan oynanan oyun sayılır
+    let fark = null;
+    if (bot && o.bas === BAS && !o.yardim && e.sanlar.length > 1 && !o.puanlandi) {
+      o.puanlandi = true; fark = isle(D.bot, r.elo, 50, k === null ? .5 : kazandi ? 1 : 0); D.bot.oyun++; D.bot.gecmis.push(Math.round(D.bot.puan)); if (D.bot.gecmis.length > 300) D.bot.gecmis.shift(); sakla();
+    }
     if (o.sonuc.tur === 'pat' && bot && farkim() <= -5) basar('pat');
     setTimeout(() => {
       if (kapali) return; cal(kazandi || (!bot && k !== null) ? 'kazan' : kaybetti ? 'kaybet' : 'berabere'); if (kazandi || (!bot && k !== null)) konfeti();
       konus(kazandi ? 'kaybettim' : kaybetti ? 'kazandim' : 'berabere', kazandi ? 'clap' : kaybetti ? 'dance' : 'wave');
       const [b, n] = sonucYazi(o.sonuc, ben);
-      const p = pencere(`<div class="sonuc"><div class="sonuc-sahne${kazandi || !bot ? ' zafer' : ''}">${manzara(r?.tema || 'ruby')}<i class="isin"></i>${nerdy(kazandi || !bot ? 'cheer' : kaybetti ? 'laugh' : 'clap', 'dev', r?.tema || '')}</div><h2>${b}</h2><p>${n}. ${T(`${Math.ceil(e.sanlar.length / 2)} hamle`, `${Math.ceil(e.sanlar.length / 2)} moves`)}${o.hedef ? `<br>${hedefSonuc()}` : ''}</p><div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="yine">${simge('refresh', 20)}${bot ? T('Rövanş', 'Rematch') : T('Yeniden', 'Again')}</button>${e.sanlar.length > 3 ? `<button type="button" class="btn big" data-kapat="incele">${simge('chart', 20)}${T('Oyunu incele', 'Review game')}</button>` : ''}</div>${kazandi && o.seviye < 8 ? `<button type="button" class="siradaki" data-kapat="ust">${manzara(RAKIPLER[o.seviye].tema)}${nerdy('idle', '', RAKIPLER[o.seviye].tema)}<span><small>${T('Sıradaki rakip', 'Next opponent')}</small><b>${rakipAdi(o.seviye + 1)}</b></span>${simge('sonraki', 22)}</button>` : ''}</div>`, { sinif: 'sonuc-pencere', ad: b });
+      if (fark !== null) e.kisiYaz(ben, { ...e.kisi[ben], alt: `${yaz(D.bot)} (${isaretli(fark)})` });
+      const p = pencere(`<div class="sonuc"><div class="sonuc-sahne${kazandi || !bot ? ' zafer' : ''}">${manzara(r?.tema || 'ruby')}<i class="isin"></i>${nerdy(kazandi || !bot ? 'cheer' : kaybetti ? 'laugh' : 'clap', 'dev', r?.tema || '')}</div><h2>${b}</h2><p>${n}. ${T(`${Math.ceil(e.sanlar.length / 2)} hamle`, `${Math.ceil(e.sanlar.length / 2)} moves`)}${o.hedef ? `<br>${hedefSonuc()}` : ''}</p>${fark !== null ? `<p class="puan-degisim">Rating: ${yaz(D.bot)} (${isaretli(fark)})</p>` : ''}<div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="yine">${simge('refresh', 20)}${bot ? T('Rövanş', 'Rematch') : T('Yeniden', 'Again')}</button>${e.sanlar.length > 3 ? `<button type="button" class="btn big" data-kapat="incele">${simge('chart', 20)}${T('Oyunu incele', 'Review game')}</button>` : ''}</div>${kazandi && o.seviye < 8 ? `<button type="button" class="siradaki" data-kapat="ust">${manzara(RAKIPLER[o.seviye].tema)}${nerdy('idle', '', RAKIPLER[o.seviye].tema)}<span><small>${T('Sıradaki rakip', 'Next opponent')}</small><b>${rakipAdi(o.seviye + 1)}</b></span>${simge('sonraki', 22)}</button>` : ''}</div>`, { sinif: 'sonuc-pencere', ad: b });
       p.soz.then(v => { if (kapali) return; if (v === 'yine') IS.yine(); else if (v === 'ust') oyunBaslat({ seviye: o.seviye + 1, sure: o.sure }); else if (v === 'incele') location.hash = '#/analiz/oyun/' + o.id + '?incele=1'; });
     }, o.sonuc.tur === 'mat' ? 1500 : 500);
     beyin?.sil(); koc?.sil(); beyin = koc = null;

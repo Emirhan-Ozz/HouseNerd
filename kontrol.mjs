@@ -14,7 +14,6 @@ const oyunlar = (await readdir(join(kok, 'oyunlar'), { withFileTypes: true }))
 const klasikDesenler = {
   ballnerd: 'bilardo-deseni.svg',
   candynerd: 'seker-deseni.svg',
-  chessnerd: 'tas-deseni.svg',
   noworrynerd: 'tatil-deseni.svg',
   tennisnerd: 'tenis-deseni.svg',
 };

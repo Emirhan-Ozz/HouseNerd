@@ -2,9 +2,9 @@ import { kayitKur } from '../../../ortak/js/bulut.js?v=30';
 const AD = 'chessnerd-1';
 const BOS = {
   ad: '', kiyafet: '', dil: '', tema: '', bayramAtla: '',
-  ayar: { ses: true, tahta: 'tema', takim: 'canli', uc: false, nokta: true, koor: true, onsoz: true, hareket: true, nerdy: true, koc: true, bayram: false, gezin: true, renkkoru: null },
+  ayar: { ses: true, tahta: 'tema', takim: 'canli', uc: false, nokta: true, koor: true, onsoz: true, hareket: true, nerdy: true, koc: true, bayram: false, gezin: true, renkkoru: null, vezir: false, onay: false, boy: 100 },
   son: { seviye: 2, sure: '10+0', renk: 'r' },
-  oyunlar: [], bulmaca: { puan: 800, rd: 200, cozulen: 0, yanlis: 0, gorulen: [], hatali: [], gecmis: [] },
+  oyunlar: [], bot: { puan: 1000, rd: 350, oyun: 0, gecmis: [] }, bulmaca: { puan: 800, rd: 250, cozulen: 0, yanlis: 0, gorulen: [], hatali: [], gecmis: [] },
   gunluk: {}, firtina: { en: 0, son: [] }, seri: { en: 0 }, koor: { en: 0 }, ders: {}, basarim: {}, yenilen: {}, canli: {}, girisler: 0,
 };
 export const oku = ad => { try { return JSON.parse(localStorage.getItem(ad)); } catch { return null; } };

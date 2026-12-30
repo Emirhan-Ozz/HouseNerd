@@ -114,9 +114,9 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 
 ## ChessNerd
 
-WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.
+Lichess ve chess.com düzeninde, kodu ve çizimleri bu depoya özgü satranç sitesi. Masaüstünde menü solda, telefonda alttadır (`assets/css/duzen.css`). Ana sayfa lobidir: süreye basınca aynı süreyi arayan biriyle eşleşirsin.
 
-WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur: alt köşelerde o temanın malzemesinden iki büyük taş (`assets/img/manzara/<tema>.svg`, `.satranc-manzara`). Durağandır, tahtanın ve yazının arkasında kalır; yalnızca seçili temanın dosyası iner.
+On beş temanın arka planı Blender'da çizilen ayrı bir 3B sahnedir: `cizim/chessnerd3b/sahneler.py` (taşlar `taslar3b.py`). Çıktılar `assets/img/tema/<tema>.webp`, telefon için `<tema>-dar.webp`, tema listesi için `<tema>-kucuk.webp`; yalnızca seçili temanınki iner. Sayfa ve tahta renkleri `assets/css/tema.css` içindedir. ChessNerd ortak paketteki `scenery.css` ve `holidays.css` dosyalarını kullanmaz. Sahnenin önünde süzülen zerreler `zerre.js`'tedir.
 
 Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (ceviz, akçaağaç, kiraz, mermer, arduvaz, kâğıt, buz, zümrüt, gece mavisi, mercan, kum, neon ızgara). Dokuların çizimini ve renklerini `test/tahta-uret.mjs` yazar (`assets/img/tahta/`, `assets/css/tahta.css`); elle düzenlenmez. Renk körü modu ayarlardan açılır, seçilmemişse WordNerd'deki seçime uyar; işaretleri renk yanında biçimle de ayırır.
 
@@ -126,8 +126,10 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve yedi taş takımı: `taslar.js` içinde canlı, klasik, harf; `taslar-ek.js` içinde turnuva, cam, ahşap oyma, piksel (hepsi burada çizildi; `test/icerik.mjs` eksiksizliği ve tahtalarda seçilmeyi denetler) |
 | `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
-| `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır; puansız oyunda hamleler veritabanına yazılmaz |
-| `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Uçtan uca denemesi `test/puanli.mjs` |
+| `lobi.js`, `sayfa-ana.js`, `puanli-secim.js` | Lobi: aynı süreyi arayan iki kişiyi anlık kanalda eşler, açık ilanları listeler, arama çubuğunu çizer. Sunucuda kayıt tutmaz |
+| `glicko.js` | Glicko-2; bulmaca ve bilgisayar rating'i tarayıcıda bununla yürür. Sunucudaki `hn.glicko2` ile aynı hesap (`node test/glicko.mjs`) |
+| `canli.js`, `sayfa-canli.js` | Arkadaşla ya da lobide bulunan rakiple canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır; puansız oyunda hamleler veritabanına yazılmaz |
+| `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Lobi dahil uçtan uca denemesi `test/puanli.mjs` |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
 | `sayfa-analiz.js`, `sayfa-kur.js`, `sayfa-ogren.js`, `sayfa-defter.js` | Oyun incelemesi, konum kurma, dersler, kayıtlı oyunlar |
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |

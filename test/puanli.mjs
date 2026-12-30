@@ -310,4 +310,35 @@ describe('puanlı canlı satranç', () => {
       await metin(ev, '.srl-sunucu', 'henüz açılmadı');
     } finally { await durdur(); }
   });
+
+  test('lobi: aynı süreyi arayan iki yabancı eşleşir; puansız iptal ve puanlı oyun', async t => {
+    const { z, ev, konuk, durdur } = await kur(t);
+    const ara = async (a, puanli, sure) => { await yol(a, '#/'); await var_(a, `[data-puanli="1"]:not([disabled])`); await tikla(a, `[data-puanli="${puanli}"]`); await tikla(a, `[data-ara="${sure}"]`); };
+    try {
+      // Süreleri tutmayanlar eşleşmez, birbirinin ilanını görür
+      await ara(ev, 0, '3+2'); await ara(konuk, 0, '5+0');
+      await metin(ev, '.ilanlar', 'veli'); await metin(konuk, '.ilanlar', 'ali');
+      assert.equal(await ev.al('location.hash'), '#/');
+      // İlana basınca oyun başlar
+      await tikla(konuk, '.ilan');
+      for (const a of [ev, konuk]) { await var_(a, '.oyun'); await metin(a, '.ilk-sure', 'ilk hamle için'); assert.equal(await a.al(`!!document.querySelector('.arama')`), false); }
+      assert.equal((await z.sql('select count(*)::int n from public.hn_satranc_oyun'))[0].n, 0);
+      // Kimse oynamadan ayrılınca oyun iki tarafta da iptal olur
+      await tikla(ev, '[data-is="terk"]'); await onayla(ev);
+      for (const a of [ev, konuk]) await metin(a, 'dialog.sonuc-pencere', 'iptal');
+      for (const a of [ev, konuk]) assert.equal(await a.al(`${chess('kayit')}.then(k => k.D.oyunlar.length)`), 0);
+      await pencereleriKapat(ev); await pencereleriKapat(konuk);
+
+      // Puanlı: çağrı ekranı sorulmadan sunucudaki oyun başlar
+      await ara(ev, 1, '5+0'); await ara(konuk, 1, '5+0');
+      for (const a of [ev, konuk]) { await metin(a, '.puanli-etiket', 'Puanlı · Blitz'); await metin(a, '.serit', '1500?'); }
+      const beyaz = await ev.al(`${chess('tahta')}.then(m => [...m.tahtalar][0].yon)`) === 'w';
+      await oyna(beyaz ? [ev, konuk] : [konuk, ev], COBAN);
+      for (const a of [ev, konuk]) { await metin(a, 'dialog[open] .puan-degisim', 'Rating'); await var_(a, 'dialog[open] [data-kapat="rakip"]'); }
+      assert.deepEqual((await ratingler(z)).map(r => r.n), [1, 1]);
+      // Vazgeçilen arama ilandan düşer
+      await tikla(ev, 'dialog[open] [data-kapat="rakip"]'); await var_(ev, '.arama'); await pencereleriKapat(konuk); await yol(konuk, '#/'); await metin(konuk, '.ilanlar', 'ali');
+      await tikla(ev, '[data-arama-dur]'); await metin(konuk, '.ilanlar', 'bekleyen yok');
+    } finally { await durdur(); }
+  });
 });
