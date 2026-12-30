@@ -2,6 +2,8 @@
 
 ## Şu anki durum
 
+**NerdHouse'un üst çubuğu küçüldü (30.12.2026)** Emirhan'ın isteği. Sol üst köşede 8 px boşlukla durur, masaüstünde 48 px yüksek. Dokunmatikte düğmeler 44 px kaldı. 460 px ve altında arama ile giriş düğmesi yalnız simge gösterdiği için simgeyi gizleyen eski 345 px kuralı kaldırıldı. Yönetici düğmesi açıkken 320 px'e sığar.
+
 **Oyuncu arama her sitede; ChessNerd'de varsayılan tema ve tek Nerdy ayarı (30.12.2026, ortak paket 31, ChessNerd 34)** Emirhan'ın isteği. Geri dönüş noktası `89427ae`. Sunucuda değişiklik yok. 30.12.2026'da **yayınlandı** (`6401576`); canlıda misafir olarak denendi.
   - Arama: `ortak/js/ara.js` (düğme) ve `ara-ekran.js` (pencere). NerdHouse'ta ve dokuz oyunun menüsünde durur, WordNerd'in kendi araması kaldı. Sunucuda WordNerd'in `search_users` ve `set_follow` fonksiyonlarını çağırır; giriş yapmayan yalnızca kendi arkadaşlarında arar. Son aramalar WordNerd ile aynı kayıttadır (`wn_searches_<hesap>`). NerdHouse'ta sonuca basınca ChessNerd'deki profil açılır.
   - 1400 pikselden genişte düğmenin adı yazar (FightNerd'de 1600), dar ekranda yalnız simge. Menüye bir düğme daha eklenecekse 320, 768, 900 ve 1400 genişliğe yeniden bakılmalı; yer çok az.
