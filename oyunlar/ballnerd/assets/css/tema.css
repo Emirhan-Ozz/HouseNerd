@@ -2,7 +2,7 @@
    1) Oyunun kendi görünümü ("bilardo") ortak parçalara (arkadaşlar, tema listesi) hangi renkleri verir.
    2) Bir tema seçilince (html:not(.kendi)) yazıların ve kartların renkleri tema renklerine nasıl bağlanır.
    3D tarafı: tema seçilince salonun duvarları çizilmez, masa temanın manzarasında durur (oda.js ve golge.js, "tema" odası). Çuha, bantlar ve toplar seçilen salondan gelir. */
-:root { --klasik-desen: url("../../ballnerd/assets/img/bilardo-deseni.svg?v=21"); }
+:root { --klasik-desen: url("../../ballnerd/assets/img/bilardo-deseni.svg?v=22"); }
 [data-theme="bilardo"] {
     color-scheme: dark; --bg: #11141c; --surface: #1b2029; --surface-2: #2a313d; --text: #fbf4e2; --muted: #c4bda9; --border: #3c4655; --accent: #f6b40e; --on-accent: #11141c; --accent-ink: #ffc83a; --shade: 0, 0, 0; --shade-a: .32; --font: 'Onest', system-ui, sans-serif;
 }

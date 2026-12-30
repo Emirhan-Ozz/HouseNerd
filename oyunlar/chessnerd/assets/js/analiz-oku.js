@@ -1,5 +1,5 @@
 // PGN'deki yasal hamleleri ve varyant konumlarını sayfayı bekletmeden çıkar.
-import { Konum, pgnOku } from './satranc.js?v=33';
+import { Konum, pgnOku } from './satranc.js?v=34';
 
 self.onmessage = ({ data: m }) => {
   try {

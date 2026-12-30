@@ -1,10 +1,10 @@
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=30';
-import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=30';
-import { BASLANGIC, Konum } from './satranc.js?v=33';
-import { acilisAdi } from './acilislar.js?v=33';
-import { RAKIPLER } from './rakipler.js?v=33';
-import { miniTahta } from './tahta.js?v=33';
-import { analizYolu } from './analiz-yolu.js?v=33';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=31';
+import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=31';
+import { BASLANGIC, Konum } from './satranc.js?v=34';
+import { acilisAdi } from './acilislar.js?v=34';
+import { RAKIPLER } from './rakipler.js?v=34';
+import { miniTahta } from './tahta.js?v=34';
+import { analizYolu } from './analiz-yolu.js?v=34';
 
 const OYUN = 'chessnerd', ANAHTAR = OYUN + '-1';
 export const sahipKim = () => uyeMi() ? ben().id : null;

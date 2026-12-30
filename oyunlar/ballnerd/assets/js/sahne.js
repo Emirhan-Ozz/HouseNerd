@@ -1,7 +1,7 @@
 // Site boyunca açık kalan tek 3D oda: masa, toplar, ıstaka, rakip ve kamera. Sayfalar yalnızca "nişan al", "vur", "şuraya bak" der.
-import { M, V } from './gl.js?v=21'; import { Cizer, dx, dz } from './masa3b.js?v=21'; import { Cizer2 } from './masa2b.js?v=21'; import { Nerdy3B } from './nerdy3b.js?v=21';
-import { TELEFON, Seyrek, Olcer, enAzOran } from '../../../ortak/js/kare.js?v=30';
-import { R, UZ, EN, ADIM, AZ, uzak, CEPLER, AYAK, diz, kopya, hafif, adim, durdu, dondur, vur, vurusHizi, onGor, enYakinYer, BASX, bosluk } from './fizik.js?v=21'; import { dusun } from './rakip.js?v=21'; import { D, sakla } from './kayit.js?v=21'; import { ses, titre } from './ses.js?v=21';
+import { M, V } from './gl.js?v=22'; import { Cizer, dx, dz } from './masa3b.js?v=22'; import { Cizer2 } from './masa2b.js?v=22'; import { Nerdy3B } from './nerdy3b.js?v=22';
+import { TELEFON, Seyrek, Olcer, enAzOran } from '../../../ortak/js/kare.js?v=31';
+import { R, UZ, EN, ADIM, AZ, uzak, CEPLER, AYAK, diz, kopya, hafif, adim, durdu, dondur, vur, vurusHizi, onGor, enYakinYer, BASX, bosluk } from './fizik.js?v=22'; import { dusun } from './rakip.js?v=22'; import { D, sakla } from './kayit.js?v=22'; import { ses, titre } from './ses.js?v=22';
 export const IPTAL = Symbol('iptal'); const { sin, cos, min, max, abs, PI, hypot, atan2, tan } = Math, ara = (a, b, t) => a + (b - a) * t, yum = t => t * t * (3 - 2 * t);
 const PX = 1.88, PZ = 1.2, KOSE = [[PX, -PZ], [PX, PZ], [-PX, PZ], [-PX, -PZ]], KEN = [2 * PZ, 2 * PX, 2 * PZ, 2 * PX], TUM = 4 * PX + 4 * PZ;
 /** Masanın çevresindeki yürüyüş yolu: nokta <-> yol uzunluğu */

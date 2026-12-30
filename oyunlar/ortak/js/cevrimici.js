@@ -1,6 +1,6 @@
 // Portal kartlarındaki "çevrimiçi" sayısı. Oyun sayfası ortak bir Realtime kanalında "buradayım" der, portal sayar.
 // Yalnız rastgele bir tarayıcı kimliği ve oyunun adı uçar; hiçbir yere yazılmaz.
-import { Hat, rastKod } from './hat.js?v=30';
+import { Hat, rastKod } from './hat.js?v=31';
 
 const yer = location.pathname;
 const oyun = yer.match(/\/oyunlar\/([a-z]+)\//)?.[1] || (yer.startsWith('/WordNerdRevolution/') ? 'wordnerd' : null);

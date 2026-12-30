@@ -1,15 +1,15 @@
 // Bulmacalar: sınırsız (puanlı), günün bulmacası, Fırtına ve Seri.
-import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina, kapanista } from './kayit.js?v=33';
-import { T, dil } from './dil.js?v=33';
-import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=33';
-import { Cozucu, KONU, konuAdi } from './cozucu.js?v=33';
-import { BULMACALAR } from './bulmacalar.js?v=33';
-import { gunluk } from './gunluk.js?v=33';
-import { cal } from './ses.js?v=33';
-import { basar } from './basarim.js?v=33';
-import { analizYolu } from './baglanti.js?v=33';
-import { miniTahta } from './tahta.js?v=33';
-import { isle, yaz } from './glicko.js?v=33';
+import { D, sakla, gunNo, gunTarihi, gunlukSeri, yarina, kapanista } from './kayit.js?v=34';
+import { T, dil } from './dil.js?v=34';
+import { $, simge, nerdy, canlandir, paylas, konfeti, saatYaz, sec, adresi, pencere } from './parca.js?v=34';
+import { Cozucu, KONU, konuAdi } from './cozucu.js?v=34';
+import { BULMACALAR } from './bulmacalar.js?v=34';
+import { gunluk } from './gunluk.js?v=34';
+import { cal } from './ses.js?v=34';
+import { basar } from './basarim.js?v=34';
+import { analizYolu } from './baglanti.js?v=34';
+import { miniTahta } from './tahta.js?v=34';
+import { isle, yaz } from './glicko.js?v=34';
 
 const dkSn = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 const S = D.bulmaca, sirada = c => (c.ben === 'w' ? T('Beyaz oynar', 'White to move') : T('Siyah oynar', 'Black to move'));

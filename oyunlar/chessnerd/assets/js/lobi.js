@@ -1,12 +1,12 @@
 // Lobi: tanımadığın biriyle eşleşme. Herkes aynı anlık kanalda ne aradığını duyurur; aynı süreyi ve türü arayan iki kişiden
 // kimliği küçük olan odayı açar, öteki "tamam" deyince ikisi de odaya geçer. Sunucuda kayıt tutulmaz, sekme kapanınca ilan düşer.
-import { Oda, kodUret, kodGecerli, odaKur, odaKonuk } from './canli.js?v=33';
-import { D, sakla } from './kayit.js?v=33';
-import { T } from './dil.js?v=33';
-import { $, simge, bildir, nerdy, canlandir } from './parca.js?v=33';
-import { SURELER } from './rakipler.js?v=33';
-import { cal } from './ses.js?v=33';
-import { kayitliUye } from './puanli-secim.js?v=33';
+import { Oda, kodUret, kodGecerli, odaKur, odaKonuk } from './canli.js?v=34';
+import { D, sakla } from './kayit.js?v=34';
+import { T } from './dil.js?v=34';
+import { $, simge, bildir, nerdy, canlandir } from './parca.js?v=34';
+import { SURELER } from './rakipler.js?v=34';
+import { cal } from './ses.js?v=34';
+import { kayitliUye } from './puanli-secim.js?v=34';
 
 const DUYUR = 3000, OMUR = 10_000, BEKLE = 6000;
 const temiz = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
@@ -69,7 +69,7 @@ export async function ara(sure = D.son.sure, puanli = !!D.son.puanli) {
   const uye = kayitliUye(), istek = aranan = { sure, puanli: false, ad: uye?.username || D.ad || T('Misafir', 'Guest'), rating: null, bas: Date.now(), son: Infinity };
   teklif = null; ac(); ciz(); haber();
   if (puanli && sure && uye) {
-    const P = await import('./puanli.js?v=33');
+    const P = await import('./puanli.js?v=34');
     if (await P.puanliHazir()) { istek.rating = Math.round((await P.ratingOku(uye.username))?.[P.turKimligi(sure)]?.puan || 1500); istek.puanli = true; }
   }
   if (aranan !== istek) return;
@@ -94,7 +94,7 @@ function ciz() {
     kutu.innerHTML = `<span class="arama-n" aria-hidden="true"><i class="arama-halka"></i>${nerdy('spy')}</span><span class="arama-yazi"><b></b><small></small></span><button type="button" class="btn small arama-bot">${simge('laptop', 17)}${T('Bilgisayarla oyna', 'Play computer')}</button><button type="button" class="btn small" data-arama-dur>${T('Vazgeç', 'Cancel')}</button>`;
     kutu.addEventListener('click', async e => {
       if (e.target.closest('[data-arama-dur]')) birak();
-      else if (e.target.closest('.arama-bot')) { const sure = aranan?.sure; birak(); (await import('./baslat.js?v=33')).oyunBaslat({ sure }); }
+      else if (e.target.closest('.arama-bot')) { const sure = aranan?.sure; birak(); (await import('./baslat.js?v=34')).oyunBaslat({ sure }); }
     });
     document.body.append(kutu); canlandir(kutu);
   }

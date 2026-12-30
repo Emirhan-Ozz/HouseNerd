@@ -1,5 +1,5 @@
 // Atış Okulu'nda bir atışın hedefi ve tutup tutmadığı. Hem sayfa hem üretici kullanır.
-import { uzak } from './fizik.js?v=21';
+import { uzak } from './fizik.js?v=22';
 /** h: { sok: [no], cep: id, ilk: no, bant: beyazın değmeden önce bant sayısı, topBant: topun bant sayısı, bolge: [x, y, r], degme: [no], carp: [no] } → null ya da olmayan şartın adı */
 export function eksik(h, ol, l) {
   const cep = ol.filter(e => e.t === 'cep'), i = ol.findIndex(e => e.t === 'top' && (!e.a || !e.b)), ilk = i < 0 ? null : ol[i].a || ol[i].b, var2 = n => cep.some(e => e.a === n); if (i < 0) return 'bos';

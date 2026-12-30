@@ -1,6 +1,6 @@
 // elo: bilgisayara karşı rating'in ölçeği. 1-6 arası farklar `node test/motor.mjs turnuva` maçlarından (30-60 oyun), 7 ve 8 tahmindir.
 // Sekiz rakip: hepsi Nerdy, her biri başka bir temanın kıyafetinde. Güçleri motor.js'teki SEVIYELER ile aynı sıradadır.
-import { T } from './dil.js?v=33';
+import { T } from './dil.js?v=34';
 export const RAKIPLER = [
   { ad: ['Çaylak', 'Rookie'], tema: 'classic', elo: 500, selam: ['Bu at neden zıplıyor?', 'Why does the horse jump?'] },
   { ad: ['Yüzücü', 'Swimmer'], tema: 'aqua', elo: 630, selam: ['Derin sularda oynayalım!', "Let's play in deep water!"] },

@@ -2,6 +2,14 @@
 
 ## Şu anki durum
 
+**Oyuncu arama her sitede; ChessNerd'de varsayılan tema ve tek Nerdy ayarı (30.12.2026, ortak paket 31, ChessNerd 34)** Emirhan'ın isteği. Geri dönüş noktası `89427ae`. Sunucuda değişiklik yok.
+  - Arama: `ortak/js/ara.js` (düğme) ve `ara-ekran.js` (pencere). NerdHouse'ta ve dokuz oyunun menüsünde durur, WordNerd'in kendi araması kaldı. Sunucuda WordNerd'in `search_users` ve `set_follow` fonksiyonlarını çağırır; giriş yapmayan yalnızca kendi arkadaşlarında arar. Son aramalar WordNerd ile aynı kayıttadır (`wn_searches_<hesap>`). NerdHouse'ta sonuca basınca ChessNerd'deki profil açılır.
+  - 1400 pikselden genişte düğmenin adı yazar (FightNerd'de 1600), dar ekranda yalnız simge. Menüye bir düğme daha eklenecekse 320, 768, 900 ve 1400 genişliğe yeniden bakılmalı; yer çok az.
+  - ChessNerd: Satranç salonu özel günde de varsayılan (`basla.js` `data-sessiz`), Granit kalktı (`data-yok`; resmi ve sahnesi silindi, Granit seçmiş olan salona döner). Madenci rakibi duruyor. Üç Nerdy ayarı "Nerdy" adıyla tek satır; `D.ayar.nerdy, koc, gezin` kayıtları ayrı kaldı, düğme üçünü birden yazar.
+  - 8BallNerd'in ince nişan çubuğu `.ince` sınıfını kullanıyor, ortak paketin ince düğmesi de aynı adda; o kural artık `.ek-dug`'a değmiyor.
+  - Testler: `test/ara.mjs` yeni (tam kontrole eklendi), `nerdy-tarayici.js`'e iki test eklendi. Gerçek telefonda ve gerçek hesapla denenmedi.
+  - Bu değişiklikten önce de olan dört uyarı: `test/puanli.mjs` lobi testi 26 sn sürüyor, 25 sn sınırına takılır; NoWorryNerd "Kelime Yağmuru: yatay telefonda" testi kalkmış olan çizili klavyeye dokunuyor (oyun telefonun klavyesini açar); RunNerd ana sayfası `kontrol.mjs`'in 8 sn sınırına takılır; motor kopyası yalnız satır sonunda farklı.
+
 **ChessNerd: göz yormayan temalar, sahnede Nerdy, menü sağda ayarı (30.12.2026, sürüm 33)** Emirhan'ın isteği. Geri dönüş noktası `fe06173`. Ortak paket ve sunucu değişmedi. 30.12.2026'da **yayınlandı**; canlıda misafir olarak menü ayarı, sahnedeki Nerdy ve inceleme denendi.
   - Klasik, Klasik Koyu ve Altın: yazı kontrastı 17'den 12-13'e, sahnenin en parlak yerleri koyu temalarda 92-95'ten 49-55'e indi. Renkler `tema.css`'te, sahne `cizim/chessnerd3b/isik.py` ile yumuşatıldı. `sahneler.py` her kayıtta bunu çağırır; elde duran webp'ye ikinci kez uygulama, koyulaşır. Yumuşatılmamış resimler `fe06173`'te.
   - Sahnede Nerdy: `nerdy-arka.js`. `harita()` ekranın boş yerini bulur, Nerdy ona göre bir şey seçer; `.arka-n` katmanı kartların arkasındadır ve tıklamayı kesmez. Oyun ve bulmaca sürerken, pencere açıkken, az harekette ve "Nerdy sayfada gezinsin" kapalıyken çıkmaz. Ayrıca geniş menünün ortasında, boş lobide ve rakip arama çubuğunda durur.

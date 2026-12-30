@@ -1,6 +1,6 @@
 // Üç boyutlu saha: kortu kurar, motorun durumunu çizer, kamerayı yönetir, güzel sayıları yavaş çekimde gösterir.
 // Motor metreyle konuşur; masa tenisinde dünya 1,5 kat büyütülür ki Nerdy'ler masaya yakışsın (yer() çevirir).
-import { Olcer } from '../../../ortak/js/kare.js?v=30';
+import { Olcer } from '../../../ortak/js/kare.js?v=31';
 import * as U from 'three'; import { SAHA, kis, kar, yum, rast, yolla } from './fizik.js?v=19'; import { DUNYA } from './dunyalar.js?v=19'; import { DUNYA2 } from './dunyalar2.js?v=19'; import { Kurucu, yaz } from './kurucu.js?v=19'; import { ORTAK } from './malzeme.js?v=19'; import { yont } from './yontu.js?v=19'; import { Gok } from './gok.js?v=19'; import { Isle } from './isle.js?v=19'; import { Oyuncu } from './nerdy3b.js?v=19'; import { Efekt } from './efekt.js?v=19'; import { gy } from './motor.js?v=19';
 const HER = { ...DUNYA, ...DUNYA2 }, V = (x = 0, y = 0, z = 0) => new U.Vector3(x, y, z), PI = Math.PI, a = V(), b = V(), c = V(), dK = new U.Color('#ff9a2f'), aK = new U.Color('#4fb4ff'), bK = new U.Color('#e8ff6a'), sK = new U.Color('#ff4fd0'), rn = new U.Color(); export const MB = 1.5;
 export const ALAN = { tenis: { x: 9.2, z: 18.4 }, masa: { x: 5.4, z: 7.6 } };

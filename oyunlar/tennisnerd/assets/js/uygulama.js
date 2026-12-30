@@ -1,6 +1,6 @@
 // TennisNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D kort hep aynıdır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=19'; import { T, dil } from './dil.js?v=19'; import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala, azHareket, para } from './parca.js?v=19';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=31';
 import { ses, muzik } from './ses.js?v=19'; import { oda, ayarKur, kaliteKur, tema, odaAc } from './oda.js?v=19';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=19'), tur: () => import('./sayfa-tur.js?v=19'), mac: () => import('./sayfa-mac.js?v=19'), kupa: () => import('./sayfa-kupa.js?v=19'), antrenman: () => import('./sayfa-antrenman.js?v=19'), gun: () => import('./sayfa-gun.js?v=19'), dolap: () => import('./sayfa-dolap.js?v=19'), karne: () => import('./sayfa-karne.js?v=19'), iki: () => import('./sayfa-iki.js?v=19'), canli: () => import('./sayfa-canli.js?v=19'), siralama: () => import('./sayfa-siralama.js?v=19'), profil: () => import('./sayfa-siralama.js?v=19') };

@@ -4,7 +4,7 @@ const modlar = [['tenis-bot', 'Tenis · bilgisayar', 'Tennis · computer'], ['te
   .map(([id, tr, en]) => ({ id, ad: [tr, en], galibiyet: true }));
 const yaz = ({ ayrinti: a }) => ({ deger: '', ek: [typeof a.skor === 'string' && a.skor] });
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=30')
-    : await import('../../../ortak/js/siralama.js?v=30');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=31')
+    : await import('../../../ortak/js/siralama.js?v=31');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'tennisnerd', T, modlar, yaz });
 };

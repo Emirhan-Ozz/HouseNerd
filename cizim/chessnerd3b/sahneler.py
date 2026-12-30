@@ -327,16 +327,6 @@ def neon(dar):
     isiklar(60, ['#ff2bd6', '#19e3ff', '#9d5cff'], (-22, 22), (24, 40), (0, 9), (.03, .1), 14, 7)
 
 
-def granite(dar):
-    """Granit: sisli dağların önünde yontma taş"""
-    gok([(-1, '#5d6b78'), (0, '#c9d6df'), (.1, '#aebfcd'), (.5, '#6f8ba5'), (1, '#3f5c7b')], .85, ('#eef4f8', 2.2, .8))
-    zemin(dama('z', '#aab3ba', '#4d565e', .55, damar='#e4eaee'))
-    dizilis(mat('a', '#d4d8da', .6, tane=.3, tane_olcek=16, koyu='#8f979d', kabart=.25), mat('b', '#3d454c', .5, tane=.3, tane_olcek=16, koyu='#1c2126', kabart=.25), dar)
-    for i, (y, h, c) in enumerate(((30, 10, '#5b6d7c'), (52, 21, '#8fa2b1'), (84, 36, '#b9c9d5'))):
-        arazi(mat(f'd{i}', c, .95), (0, y, -1), 110 + i * 60, 24, h, 5.3 + i * 3.1, 1.9)
-    lamba((-20, 20, 14), (0, 0, 0), 3.2, '#ffe2c2', .03, 'SUN')
-
-
 def chill(dar):
     """Toprak: kumullarda gün batımı, kumtaşı taşlar"""
     gok([(-1, '#6b2f22'), (0, '#ffc07a'), (.08, '#ff9a5a'), (.25, '#d9606a'), (.6, '#6a3a78'), (1, '#2c2354')], .9, ('#ffd9b0', 2, .5), aydinlik=.6)
@@ -544,9 +534,9 @@ def xmas(dar):
     lamba((6, -3, 5), (1, 2, .5), 420, '#ffd9a0', 3)
 
 
-TEMALAR = {'salon': salon, 'classic': classic, 'classic-dark': classic_dark, 'aqua': aqua, 'neon': neon, 'granite': granite, 'chill': chill, 'ruby': ruby,
+TEMALAR = {'salon': salon, 'classic': classic, 'classic-dark': classic_dark, 'aqua': aqua, 'neon': neon, 'chill': chill, 'ruby': ruby,
            'forest': forest, 'retro': retro, 'gold': gold, 'stardust': stardust, 'ekim29': ekim29, 'nisan23': nisan23, 'xmas': xmas}
-KAMERA = {'aqua': dict(f=1.6), 'retro': dict(f=2.2), 'granite': dict(f=1.8), 'stardust': dict(yuk=1.7, f=1.6), 'nisan23': dict(f=1.8), 'ekim29': dict(f=1.6)}
+KAMERA = {'aqua': dict(f=1.6), 'retro': dict(f=2.2), 'stardust': dict(yuk=1.7, f=1.6), 'nisan23': dict(f=1.8), 'ekim29': dict(f=1.6)}
 
 
 ISIK = {'classic': 1.17, 'nisan23': 1.1, 'gold': 1.22, 'ruby': 1.2, 'forest': 1.16, 'classic-dark': 1.12, 'neon': 1.1}

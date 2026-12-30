@@ -57,7 +57,7 @@ test('Nerdy sahnenin boş yerinde çıkar, kartların arkasında kalır, sayfa d
   await s.olana("!document.querySelector('.an')");
 });
 
-test('oyun sürerken ve "Nerdy sayfada gezinsin" kapalıyken sahnede Nerdy yoktur', async t => {
+test('oyun sürerken ve Nerdy ayarı kapalıyken sahnede Nerdy yoktur', async t => {
   const s = await sekme(t, genis);
   await s.git('#/canli');
   await s.al("void N.cik('kale'); 1");
@@ -79,4 +79,31 @@ test('incelemede Nerdy yükleme çubuğuyla çakışmaz', async t => {
     const [n, y] = await s.al("[document.querySelector('.incele-sure .nerdy').getBoundingClientRect().right, document.querySelector('.incele-sure .cizgi').getBoundingClientRect().left]");
     assert.ok(n <= y, `${ekran.width}: Nerdy ${n}, çubuk ${y}`);
   }
+});
+
+test('özel günde bile satranç salonu açılır; Granit yoktur, onu seçmiş olan salona döner', async t => {
+  const { ac } = await d.tarayici(t), s = await ac(yol, { ekran: genis });
+  const yilbasi = "{const D=Date; globalThis.Date=class extends D{constructor(...a){super(...(a.length?a:[D.UTC(2026,11,30,12)]))} static now(){return D.UTC(2026,11,30,12)}}}";
+  await s.komut('Page.addScriptToEvaluateOnNewDocument', { source: yilbasi });
+  const tema = () => s.al('document.documentElement.dataset.theme');
+  for (const kayit of [null, { tema: 'granite' }, { tema: '', bayramAtla: '' }]) {
+    await s.al(kayit ? `localStorage.setItem('chessnerd-1', ${JSON.stringify(JSON.stringify(kayit))})` : 'localStorage.clear()');
+    await s.yenile(); assert.equal(await tema(), 'salon', JSON.stringify(kayit));
+  }
+  await s.olana("!!document.querySelector('#ayarBtn')"); await s.al("document.querySelector('#ayarBtn').click()");
+  await s.al("document.querySelector('dialog[open] .ek-tema-d').click()"); await s.olana("!!document.querySelector('.ek-menu')");
+  const liste = await s.al("[...document.querySelectorAll('.ek-menu [data-tema]')].map(b=>b.dataset.tema)");
+  assert.equal(liste[0], 'salon'); assert.ok(!liste.includes('granite') && liste.includes('xmas'), liste.join());
+  // Yılbaşı teması elle seçilirse yenileyince de kalır
+  await s.al("document.querySelector('.ek-menu [data-tema=xmas]').click()"); await s.yenile(); assert.equal(await tema(), 'xmas');
+});
+
+test('tek Nerdy ayarı konuşmayı, uyarıyı ve gezmeyi birlikte açıp kapatır', async t => {
+  const s = await sekme(t, genis), uc = () => s.al("['nerdy','koc','gezin'].map(k=>S.D.ayar[k])");
+  await s.al("document.querySelector('#ayarBtn').click()"); await s.olana("!!document.querySelector('[data-a=nerdy]')");
+  assert.deepEqual(await s.al("[...document.querySelectorAll('.pref-text')].filter(e=>e.textContent.includes('Nerdy')).map(e=>e.textContent)"), ['Nerdy']);
+  assert.equal(await s.al("document.querySelector('[data-a=nerdy]').getAttribute('aria-checked')"), 'true');
+  await s.al("document.querySelector('[data-a=nerdy]').click()"); assert.deepEqual(await uc(), [false, false, false]);
+  assert.ok(await s.al("document.documentElement.classList.contains('nerdysiz')"));
+  await s.al("document.querySelector('[data-a=nerdy]').click()"); assert.deepEqual(await uc(), [true, true, true]);
 });

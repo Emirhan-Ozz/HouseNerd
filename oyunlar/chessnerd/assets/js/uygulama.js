@@ -1,21 +1,21 @@
 // ChessNerd'ün iskeleti: üst menü, tema ve dil, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=33';
-import { T, dil } from './dil.js?v=33';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=33';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=30';
-import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=33';
-import { Tahta, tahtalar } from './tahta.js?v=33';
-import { TAHTALAR, dokulu } from './tahtalar.js?v=33';
-import { cal } from './ses.js?v=33';
-import { zerreKur } from './zerre.js?v=33';
-import { arkaNerdyKur } from './nerdy-arka.js?v=33';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, oku, gunNo } from './kayit.js?v=34';
+import { T, dil } from './dil.js?v=34';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, kopyala, sec, sakin } from './parca.js?v=34';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=31';
+import { sembolSvg, takimSec, tasSvg, TAKIMLAR } from './taslar.js?v=34';
+import { Tahta, tahtalar } from './tahta.js?v=34';
+import { TAHTALAR, dokulu } from './tahtalar.js?v=34';
+import { cal } from './ses.js?v=34';
+import { zerreKur } from './zerre.js?v=34';
+import { arkaNerdyKur } from './nerdy-arka.js?v=34';
 
 const kok = document.documentElement, UST_SAYFA = new Set(['', 'ogren', 'defter', 'siralama']);
 // Sayfadaki Nerdy'nin arkasından baktığı öge
 const RAF = { ogren: '.ders-izgara', defter: '#liste, .iki-kart, .basarimlar', siralama: '.card', canli: '.orta-kart' };
 const SAYFA = {
-  '': () => import('./sayfa-ana.js?v=33'), oyna: () => import('./sayfa-oyun.js?v=33'), canli: () => import('./sayfa-canli.js?v=33'), bulmaca: () => import('./sayfa-bulmaca.js?v=33'),
-  analiz: () => import('./sayfa-analiz.js?v=33'), kur: () => import('./sayfa-kur.js?v=33'), ogren: () => import('./sayfa-ogren.js?v=33'), defter: () => import('./sayfa-defter.js?v=33'), siralama: () => import('./sayfa-siralama.js?v=33'), profil: () => import('./sayfa-siralama.js?v=33')
+  '': () => import('./sayfa-ana.js?v=34'), oyna: () => import('./sayfa-oyun.js?v=34'), canli: () => import('./sayfa-canli.js?v=34'), bulmaca: () => import('./sayfa-bulmaca.js?v=34'),
+  analiz: () => import('./sayfa-analiz.js?v=34'), kur: () => import('./sayfa-kur.js?v=34'), ogren: () => import('./sayfa-ogren.js?v=34'), defter: () => import('./sayfa-defter.js?v=34'), siralama: () => import('./sayfa-siralama.js?v=34'), profil: () => import('./sayfa-siralama.js?v=34')
 };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
@@ -23,7 +23,7 @@ const SAYFA = {
 const gunSonuc = () => { const g = D.gunluk[gunNo()]; return g?.bitti ? { c: g.kaldi ? 0 : 1, h: g.adim.filter(a => a === 'y').length, ms: Math.min(g.ms, 864e5) } : null; };
 export const eko = ekosistem({
   oyun: 'chessnerd', ad: 'ChessNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, azHareket: () => sakin.matches, pencere, sor, bildir, kopyala, canlandir, sonuc: gunSonuc, mesgul: () => !!$('.arama, #main .oyun:not(.bitti), #main .bulmaca[data-suruyor]'), ipucu: () => LAF().slice(2),
-  kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/tema/salon-kucuk.webp?v=33' }, kendiSahne: true,
+  kendi: { ad: ['Satranç salonu', 'Chess hall'], simge: 'assets/img/tema/salon-kucuk.webp?v=34' }, kendiSahne: true,
   dilSec: d => { D.dil = kok.lang = d; sakla(); $('#semboller').innerHTML = sembolSvg(d); $('.topbar').replaceChildren(); git(true); },
 });
 
@@ -32,7 +32,9 @@ export const eko = ekosistem({
 const TAKIM_AD = { canli: ['Canlı', 'Lively'], klasik: ['Klasik', 'Classic'], turnuva: ['Turnuva', 'Tournament'], cam: ['Cam', 'Glass'], oyma: ['Ahşap oyma', 'Carved wood'], piksel: ['Piksel', 'Pixel'], harf: ['Harf', 'Letters'] };
 // Kendi ayarı yoksa (null) WordNerd'deki renk körü seçimine uyulur
 const renkKoru = () => D.ayar.renkkoru ?? (oku('wn_colorblind') === true || localStorage.getItem('wn_colorblind') === 'on');
-const acikMi = k => !!(k === 'renkkoru' ? renkKoru() : D.ayar[k]);
+// Tek "Nerdy" ayarı üç kaydı birden yönetir: konuşması, hataları söylemesi, sayfada gezmesi. Eskiden ayrı ayrı seçenin seçimi, bu düğmeye basana kadar sürer.
+const NERDY = ['nerdy', 'koc', 'gezin'];
+const acikMi = k => (k === 'nerdy' ? NERDY.some(x => D.ayar[x] !== false) : !!(k === 'renkkoru' ? renkKoru() : D.ayar[k]));
 
 /** Ayarlardaki canlı örnek: iki rengin altı taşı da, son hamle (kale a1'den geldi), şah, seçili at ve gidebileceği kareler aynı anda görünür */
 function onizleme(yer) {
@@ -47,7 +49,7 @@ export function ayarUygula() {
 }
 const ANAHTAR = [
   ['sag', 'menusag', 'Menü sağda', 'Menu on the right'], ['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['uc', 'kup', '3B tahta', '3D board'], ['renkkoru', 'contrast', 'Renk körü modu', 'Colour-blind mode'], ['nokta', 'hedef', 'Gidebileceği kareleri göster', 'Show legal moves'], ['koor', 'grid', 'Kare harfleri ve sayıları', 'Board coordinates'],
-  ['onsoz', 'yildirim', 'Ön hamle', 'Premoves'], ['onay', 'enter', 'Hamleyi onayla', 'Confirm moves'], ['vezir', 'trophy', 'Hep vezire terfi', 'Always promote to queen'], ['koc', 'ampul', 'Nerdy hatalarımda uyarsın', 'Nerdy warns me about mistakes'], ['nerdy', 'spark', 'Nerdy konuşsun', 'Nerdy talks'], ...eko.ayarlar,
+  ['onsoz', 'yildirim', 'Ön hamle', 'Premoves'], ['onay', 'enter', 'Hamleyi onayla', 'Confirm moves'], ['vezir', 'trophy', 'Hep vezire terfi', 'Always promote to queen'], ['nerdy', 'nerdy', 'Nerdy', 'Nerdy'], ...eko.ayarlar.filter(a => a[0] !== 'gezin'),
 ];
 function ayarlar() {
   const satir = ([k, s, tr, en]) => `<div class="pref-row p-${k}">${s[0] === '<' ? s : simge(s, 18)}<span class="pref-text" id="a-${k}">${T(tr, en)}</span><button type="button" class="switch" role="switch" data-a="${k}" aria-checked="${acikMi(k)}" aria-labelledby="a-${k}"></button></div>`;
@@ -65,13 +67,13 @@ function ayarlar() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tema) $('.dama[data-theme]', kutu).dataset.theme = b.dataset.tema;
     const isaretle = () => { $$('[data-takim]', kutu).forEach(x => x.setAttribute('aria-pressed', x.dataset.takim === D.ayar.takim)); $$('[data-tahtasec]', kutu).forEach(x => x.setAttribute('aria-pressed', x.dataset.tahtasec === D.ayar.tahta)); };
-    if (b.dataset.a) { const k = b.dataset.a; D.ayar[k] = !acikMi(k); b.setAttribute('aria-checked', D.ayar[k]); if (k === 'ses') cal('hamle'); eko.ayar(k); }
+    if (b.dataset.a) { const k = b.dataset.a, v = !acikMi(k); for (const x of k === 'nerdy' ? NERDY : [k]) { D.ayar[x] = v; eko.ayar(x); } b.setAttribute('aria-checked', v); if (k === 'ses') cal('hamle'); }
     else if (b.dataset.takim) { D.ayar.takim = b.dataset.takim; isaretle(); takimSec(D.ayar.takim); ustMenu(); }
     else if (b.dataset.tahtasec) { D.ayar.tahta = b.dataset.tahtasec; isaretle(); }
     else if (b.id === 'ayRastgele') { const baska = (l, simdiki) => { const k = l.filter(x => x !== simdiki); return k[Math.floor(Math.random() * k.length)]; }; D.ayar.takim = baska(TAKIMLAR, D.ayar.takim); D.ayar.tahta = baska(TAHTALAR.map(t => t[0]), D.ayar.tahta); isaretle(); takimSec(D.ayar.takim); ustMenu(); }
     else if (b.id === 'aySil') { if (await sor(T('İlerlemen silinsin mi?', 'Erase your progress?'), T('Oyunların, bulmaca puanın ve başarımların bu tarayıcıdan silinir. Geri alınamaz. Arkadaş listen bütün Nerd oyunlarında ortak olduğu için kalır.', 'Your games, puzzle rating and achievements are removed from this browser. This cannot be undone. Your friends list stays because all Nerd games share it.') + silmeNotu(T), T('Sil', 'Erase'), { tehlike: true })) {
-      const { incelemeleriSil } = await import('./inceleme-depo.js?v=33');
-      const { sahipKim } = await import('./gecmis.js?v=33');
+      const { incelemeleriSil } = await import('./inceleme-depo.js?v=34');
+      const { sahipKim } = await import('./gecmis.js?v=34');
       await incelemeleriSil(sahipKim());
       hepsiniSil(); location.hash = '#/'; location.reload(); } return; }
     sakla(); ayarUygula(); document.dispatchEvent(new Event('cn:ayar'));

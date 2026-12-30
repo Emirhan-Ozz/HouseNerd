@@ -1,8 +1,8 @@
 // Nerdy sahnenin içinde: arada bir kartın arkasından bakar, piyon iterek ya da ata binip geçer, kalenin içinden çıkar, balonla süzülür.
 // Sayfanın arkasında çizilir, kartlar hep önünde kalır; o an sahnenin görünen boş yerine göre ne yapacağını seçer.
-// Oyun sürerken, pencere açıkken, az harekette ve "Nerdy sayfada gezinsin" kapalıyken çıkmaz.
-import { nerdy, canlandir, bekle, sec } from './parca.js?v=33';
-import { tasSvg } from './taslar.js?v=33';
+// Oyun sürerken, pencere açıkken, az harekette ve "Nerdy" ayarı kapalıyken çıkmaz.
+import { nerdy, canlandir, bekle, sec } from './parca.js?v=34';
+import { tasSvg } from './taslar.js?v=34';
 
 const kok = document.documentElement, rnd = (a, b) => a + Math.random() * (b - a), HUCRE = 44;
 const TAHTALI = '#main :is(.bulmaca, .analiz, .kur)', KART = '#main :is(.card, .panel, .tahta, .ders, .sayi, .basarim, .oyun-satir)';

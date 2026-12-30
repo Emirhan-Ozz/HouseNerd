@@ -1,5 +1,5 @@
 // Oyunun 3D görüntüsü: tahta, parçalar, sürükleme, kırılma, kutlama, kamera. Kuralları bilmez; motor.js'in söylediğini oynatır.
-import { M, V, doku } from './gl.js?v=19'; import { renk3 } from './cizer.js?v=19'; import { PARCA, N, KARE, DONUK } from './motor.js?v=19'; import { dekorKur } from './dekor.js?v=19'; import { atlasKur } from './atlas.js?v=19'; import { nerdyKur, Surucu } from './nerdy3b.js?v=19'; import { yuzeyKur } from './yuzey.js?v=19'; import { RENK, TAHTA, blokKur, rakamDoku, simgeDoku } from './bloklar.js?v=19'; import { DUNYA, kur, zeminAyar } from './sahneler.js?v=19';
+import { M, V, doku } from './gl.js?v=20'; import { renk3 } from './cizer.js?v=20'; import { PARCA, N, KARE, DONUK } from './motor.js?v=20'; import { dekorKur } from './dekor.js?v=20'; import { atlasKur } from './atlas.js?v=20'; import { nerdyKur, Surucu } from './nerdy3b.js?v=20'; import { yuzeyKur } from './yuzey.js?v=20'; import { RENK, TAHTA, blokKur, rakamDoku, simgeDoku } from './bloklar.js?v=20'; import { DUNYA, kur, zeminAyar } from './sahneler.js?v=20';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, R = Math.random, ys = (a, b) => a + R() * (b - a), kis = (v, a, b) => Math.min(b, Math.max(a, v)), yum = t => t * t * (3 - 2 * t);
 const X = j => j % N - 3.5, Zk = j => (j / N | 0) - 3.5, KUC = .54;
 const GEMR = ['#3fc8ff', '#ffcf2e', '#ff3d74'].map(renk3);

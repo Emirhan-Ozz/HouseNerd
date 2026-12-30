@@ -1,10 +1,10 @@
 // Puanlı canlı oyunun sunucu yanı (docs/plan.md bölüm 6). Hakem hn-satranc fonksiyonudur: saat, sıra, sonuç ve
 // rating oradan gelir. Anlık kanal yalnızca hamleyi hızlı göstermek ve "durum değişti" demek içindir.
-import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=30';
-import { D, sakla } from './kayit.js?v=33';
-import { T } from './dil.js?v=33';
-import { $, $$, esc } from './parca.js?v=33';
-import { sureAdi } from './rakipler.js?v=33';
+import { ben, uyeMi, rpc, fonksiyon } from '../../../ortak/js/hesap.js?v=31';
+import { D, sakla } from './kayit.js?v=34';
+import { T } from './dil.js?v=34';
+import { $, $$, esc } from './parca.js?v=34';
+import { sureAdi } from './rakipler.js?v=34';
 
 const YOK = '00000000-0000-0000-0000-000000000000';
 export const turAdi = sure => sureAdi(sure);
@@ -43,7 +43,7 @@ export function degisim(r) {
 
 /* ---------- Puanlı / Puansız seçimi ---------- */
 
-export { secimHtml } from './puanli-secim.js?v=33';
+export { secimHtml } from './puanli-secim.js?v=34';
 
 /** secim(): şimdiki { secili, sure }; degisti(evet): oyuncu seçti. Dönen tazele() süre ya da oturum değişince çağrılır. */
 export function secimBagla(kok, secim, degisti) {

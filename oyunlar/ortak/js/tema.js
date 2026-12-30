@@ -1,5 +1,5 @@
 // Tema seçimi. Oyunun kendi görünümü ("kendi") varsa listenin ilk sırasında durur.
-import { ikon } from './ikon.js?v=30';
+import { ikon } from './ikon.js?v=31';
 const kok = document.documentElement, surum = new URL(import.meta.url).search, IMG = new URL('../img/', import.meta.url).href;
 export const TEMALAR = [['classic', 'Klasik', 'Classic'], ['classic-dark', 'Klasik Koyu', 'Classic Dark'], ['aqua', 'Okyanus', 'Ocean'], ['neon', 'Neon', 'Neon'], ['granite', 'Granit', 'Granite'], ['chill', 'Toprak', 'Earth'], ['ruby', 'Yakut', 'Ruby'],
   ['forest', 'Orman', 'Forest'], ['retro', 'Retro Dalga', 'Retro Wave'], ['gold', 'Altın', 'Gold'], ['stardust', 'Yıldız Tozu', 'Stardust'], ['ekim29', '29 Ekim', 'Republic Day'], ['nisan23', '23 Nisan', "Children's Day"], ['xmas', 'X-mas', 'X-mas']];
@@ -11,7 +11,7 @@ export const temaGecerli = t => (['seker', 'tatil', 'bilardo'].includes(t) || TE
 let C = null, menu = null, acan = null; // acan: listeyi açan düğme
 export const tema = () => kok.dataset.theme, kendiMi = () => kok.classList.contains('kendi');
 export const temaAcik = t => t === KENDI || !(t in BAYRAM.gunler) || t === BAYRAM.ad || !!C.D.ayar.bayram;
-const liste = () => [...(KENDI ? [[KENDI, ...C.kendi.ad]] : []), ...TEMALAR].filter(x => temaAcik(x[0]));
+const liste = () => [...(KENDI ? [[KENDI, ...C.kendi.ad]] : []), ...TEMALAR].filter(x => temaAcik(x[0]) && !TEMASIZ.includes(x[0]));
 const resim = (t, b) => `<img class="ek-tema-r" src="${t === KENDI ? C.kendi.simge : `${IMG}themes/${t}.svg${surum}`}" width="${b}" height="${b}" alt="">`;
 const adi = t => { const x = liste().find(q => q[0] === t) || TEMALAR[0]; return C.T(x[1], x[2]); };
 /** Tarayıcı çubuğunun rengi: temada temanın, kendi görünümünde sayfanın verdiği renk */
@@ -19,8 +19,8 @@ export function cubukRengi(renk) { const m = document.querySelector('meta[name=t
 function sahne() { const t = tema(), f = document.querySelector('.theme-fx'); if (f) f.innerHTML = '<i></i>'.repeat(kendiMi() ? 0 : PARCA[t] || 0); cubukRengi(); }
 const yumusak = f => { if (C.azHareket() || !document.startViewTransition || document.hidden) return f(); const t = document.startViewTransition(f);[t.ready, t.finished, t.updateCallbackDone].forEach(p => p.catch(() => { })); };
 export function temaSec(t) {
-  const { D } = C; if (BAYRAM.ad) D.bayramAtla = t === BAYRAM.ad ? '' : BAYRAM.atla;
-  if (t !== BAYRAM.ad) D.tema = t;
+  const { D } = C; if (BAYRAM.ad && !BAYRAM.sessiz) D.bayramAtla = t === BAYRAM.ad ? '' : BAYRAM.atla;
+  if (t !== BAYRAM.ad || BAYRAM.sessiz) D.tema = t;
   C.sakla();
   yumusak(() => { kok.dataset.theme = t; kok.classList.toggle('kendi', t === KENDI); if (kendiMi() && !C.kendiSahne) yalniz(false); sahne(); tazele(); document.dispatchEvent(new Event('wn:themechange')); });
 }
