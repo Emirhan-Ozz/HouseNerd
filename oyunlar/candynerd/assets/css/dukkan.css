@@ -214,5 +214,12 @@
     [data-theme="xmas"] .dukkan .uzak { background-position: 30% 100%; } [data-theme="xmas"] .dukkan .sol { left: -26vw; height: 94vw; } [data-theme="xmas"] .dukkan .sag { right: -20vw; } [data-theme="xmas"] .dukkan .ek1 { left: 25vw; height: 17vh; bottom: 9vh; }
 }
 
+/* Geniş ekranda oyun: yazılı ve saygı isteyen şeyler göstergelerin arkasında yarım kalmaz. Retro'nun tabelası çizilmez; 29 Ekim'de pasta iner, tarih puanın altından okunur, bayrak siparişin altında bütün durur */
+@media (min-aspect-ratio: 3/4) and (min-width: 981px) {
+    .oyunda[data-theme="retro"] .dukkan .sag { clip-path: inset(37.1% 0 0); }
+    .oyunda[data-theme="ekim29"] .dukkan i { --g: min(54vh, 118vw); } .oyunda[data-theme="ekim29"] .dukkan .sag { bottom: -10vh; } .oyunda[data-theme="ekim29"] .dukkan .ek1 { bottom: calc(-10vh + var(--p) * .9); }
+}
+@media (min-aspect-ratio: 3/4) and (min-width: 981px) and (max-width: 1180px) { .oyunda[data-theme="ekim29"] .dukkan .sag { right: -12vw; } .oyunda[data-theme="ekim29"] .dukkan .ek1 { right: calc(var(--p) * .256 - 12vw); } } /* dar masaüstünde pasta tepsinin altından çıkar */
+
 .sakin .dukkan i { animation: none !important; transition: none; }
 @media (prefers-reduced-motion: reduce) { .dukkan i { animation: none !important; } }
