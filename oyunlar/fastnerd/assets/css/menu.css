@@ -15,7 +15,7 @@
 /* kilometre sayacı */
 .menu .kese { --tb: #191b21; --tc: #59616f; gap: 7px; padding: 0 9px 0 11px; } .menu .kese b { display: flex; align-items: center; gap: 2px; font-size: 16px; } .menu .kese b i { display: grid; place-items: center; width: 1.260em; height: 28px; border-radius: 3px; font-style: normal; letter-spacing: 0; color: #fff; background: linear-gradient(#0c0d11, #3b404c 48%, #23262e 52%, #0c0d11); box-shadow: inset 0 0 0 1px #000; }
 .menu .kese b i:last-child { color: #17191f; background: linear-gradient(#c9c3b2, #fffdf5 48%, #f2ecdb 52%, #bdb6a3); }
-.menu .yuv { --tb: var(--mavi); } .menu .yuv:not(.ek-ev, .ek-hesap) { width: 46px; } .menu .yuv.ek-ev { --tb: var(--kahve); } .menu :is(.yuv, .ek-ev, .marka):hover { background: var(--tb); filter: brightness(1.16); } .menu .yuv:active { scale: .95; }
+.menu .yuv { --tb: var(--mavi); } .menu .yuv:not(.ek-ev, .ek-hesap, .ek-ara-d) { width: 46px; } .menu .yuv.ek-ev { --tb: var(--kahve); } .menu :is(.yuv, .ek-ev, .marka):hover { background: var(--tb); filter: brightness(1.16); } .menu .yuv:active { scale: .95; }
 .menu :focus-visible { outline: 3px solid var(--sa); outline-offset: 2px; }
 @media (min-width: 761px) and (max-width: 1180px) { .menu .menu-ic { gap: 8px; } .menu nav a { padding-inline: 10px; font-size: 14px; } }
 @media (max-width: 760px) { .menu .menu-ic { gap: 9px 7px; padding: calc(max(0px, env(safe-area-inset-top)) + 24px) 12px 6px; }  .menu nav::before { display: none; } .menu nav a { padding: 0 3px; font-size: 14px; } .menu nav a::after { top: calc(100% - 5px); width: 26px; height: 20px; } .menu .marka { padding-right: 9px; } .menu .kese b { font-size: 14px; } }

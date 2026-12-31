@@ -81,6 +81,7 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 | `js/arkadas.js`, `js/arkadas-ekran.js`, `js/hat.js` | Arkadaş listesi, selam, çağrı, yarış; penceresi; canlı bağlantı |
 | `js/hesap.js`, `js/vendor/supabase.js` | Ortak oturum: WordNerd hesabıyla giriş, kayıt, çıkış, profil özeti, RPC. Kitaplık (supabase-js, MIT) yalnızca gerekince iner |
 | `js/hesap-menu.js`, `js/hesap-ekran.js` | Hesap düğmesi, giriş, kayıt, kurtarma kodu ve çıkış onayı. Pencere ilk tıklamada yüklenir. Oyun sürerken açılmaz. |
+| `js/ara.js`, `js/ara-ekran.js` | Oyuncu arama: portalda ve dokuz oyunun menüsündeki düğme ve penceresi. WordNerd'deki aramayla aynı sunucu fonksiyonlarını (`search_users`, `set_follow`) ve aynı son aramalar kaydını kullanır; arkadaşlar girişsiz de aranır. Testi `test/ara.mjs` |
 | `js/bulut.js` | Dokuz oyunun yerel kaydı, üye değişimi ve hesaptaki ilerlemeyle eşitleme |
 | `js/ev.js` | NerdHouse'e dönüş düğmesi. Üst menüde oyunun adının solunda durur; `eko.tazele()` her çağrıldığında yerinde mi diye bakar |
 | `js/arkadaslik.js`, `css/arkadas.css` | Hafif giriş: arkadaşlar ve NerdHouse'e dönüş düğmesi (RunNerd, FastNerd, BlockNerd, FightNerd, portal, WordNerd). CSS'i `test/arkadas-css.mjs` üretir |
@@ -99,8 +100,8 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 
 **Yeni oyunu bağlamak:**
 
-1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`. Yalnızca arkadaşları isteyen oyun `arkadaslik({ … })` çağırır ve renklerini `:root` altında verir; örnek: `runnerd/`.
-2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri (hesap ve arkadaşlar), `gorunum(sinif)` Ayarlar'ın tema satırı, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
+1. `index.html` başına `ortak/js/basla.js` (`data-kayit` oyunun kayıt adı, `data-kendi` kendi görünümünün adı; `data-sessiz` özel gün teması kendiliğinden açılmasın, `data-yok` oyunda bulunmayan temalar), sonra `ortak` CSS'leri, `nerdy.js`, `themefx.js` ve `<div class="theme-fx">`. Örnek: `candynerd/index.html`. Yalnızca arkadaşları isteyen oyun `arkadaslik({ … })` çağırır ve renklerini `:root` altında verir; örnek: `runnerd/`.
+2. `uygulama.js` içinde `ekosistem({ … })` çağır; dönen `arac()` üst çubuğun düğmeleri (oyuncu arama, hesap ve arkadaşlar), `gorunum(sinif)` Ayarlar'ın tema satırı, `ayarlar` ayar satırları, `sayfa()` sayfa değişince gezen Nerdy içindir.
 3. Oyunun kendi görünümünü `html.kendi` altına al, ortak tema renklerini oyunun değişkenlerine `assets/css/tema.css` içinde bağla.
 4. Oyunun adını `arkadas.js` içindeki `OYUNLAR` listesine ekle. Arkadaş çağrılabilecekse `arkadas-ekran.js` içindeki `CAGRI` listesine de bir satır ekle.
 5. Oyunun `test/surum.sh` betiği `ortak/` geçen satırlara dokunmamalı; ortak paketin sayısı ayrıdır. Bu yüzden `ortak/` içe aktarması kendi satırında durur.
@@ -108,6 +109,7 @@ Portal ve dokuz oyun aynı giriş penceresini ve arkadaş listesini kullanır. C
 - `node oyunlar/ortak/test/hat.mjs` iki kullanıcıyla canlı bağlantıyı (internet ister), `node oyunlar/ortak/test/arkadas.mjs` yarış kaydını dener.
 - `node --test test/hesap.mjs` oturumu WordNerd'ün kendi `auth.js` dosyasıyla iki sekmede dener (kurulu Chrome ve `../DencoreX/urunler/wordnerd` ya da `WORDNERD` ister, yoksa atlar). Sunucu `test/sahte-supabase.mjs`; canlıya gidilmez. Tam `node kontrol.mjs` bunu da çalıştırır.
 - `node --test test/hesap-ekran.mjs` portal ve dokuz oyunda hesap penceresini aynı sahte sunucuyla sınar. Tam kontrole dahildir.
+- `node --test test/ara.mjs` portalda ve dokuz oyunda oyuncu aramayı aynı sahte sunucuyla sınar.
 - `node --test test/portal.mjs` portalı (zil, asansör, yönetim panelinin yalnız yöneticide inmesi), ortak pencereleri, arkadaş hattını sahte WebSocket ile ve WordNerd köprüsünü sahte bir WordNerd sayfasında sınar. Tam kontrole dahildir.
 - `node --test test/uctan.mjs` dokuz oyunu baştan sona oynar: misafir, eski kayıtla gelen, üye, oyun ortasında ağ ve oturum kesintisi. Sahte sunucunun arkasında gerçek migration'lar ve gerçek Edge kodu çalışır (`test/gercek-sunucu.mjs`, PGlite). 2-4 dakika sürer, tam kontrole dahil değildir; bir oyunun kaydına, sonucuna ya da sayfalarına dokununca ayrıca çalıştır. Tek oyun: `UCTAN=fastnerd`, süreler: `UCTAN_SURE=1`.
 - `node --test test/surum.mjs` hiçbir dosyanın iki ayrı `?v=` ile yüklenmediğini denetler. Tam kontrole dahildir.
@@ -142,9 +144,9 @@ Tekrar motoru aynı puanı veren iki geçerli hamle dizisinden hangisinin ekrand
 
 ## ChessNerd
 
-WordNerd'in satranç kardeşi: temalar, manzaralar ve Nerdy WordNerd'den, sayfa düzeni fikri Lichess'ten (kodu ve çizimleri değil, onlar AGPL). Kurallar, motor, taşlar ve bulmacalar bu depoya özgüdür.
+Lichess ve chess.com düzeninde, kodu ve çizimleri bu depoya özgü satranç sitesi. Masaüstünde menü solda, ayardan istenirse sağda, telefonda alttadır (`assets/css/duzen.css`). Ana sayfa lobidir: süreye basınca aynı süreyi arayan biriyle eşleşirsin.
 
-WordNerd'den gelen 12 manzaranın üstünde ChessNerd'e özgü bir katman durur: alt köşelerde o temanın malzemesinden iki büyük taş (`assets/img/manzara/<tema>.svg`, `.satranc-manzara`). Durağandır, tahtanın ve yazının arkasında kalır; yalnızca seçili temanın dosyası iner.
+Varsayılan görünüm Satranç salonudur; özel günlerde de o açılır, günün teması yalnızca listede durur. On dört temanın arka planı Blender'da çizilen ayrı bir 3B sahnedir: `cizim/chessnerd3b/sahneler.py` (taşlar `taslar3b.py`). Çıktılar `assets/img/tema/<tema>.webp`, telefon için `<tema>-dar.webp`, tema listesi için `<tema>-kucuk.webp`; yalnızca seçili temanınki iner. Klasik, Klasik Koyu ve Altın göz yormasın diye `isik.py`'den geçer (yalnız Pillow ister; yumuşatılmamış resme bir kez uygulanır). Sayfa ve tahta renkleri `assets/css/tema.css` içindedir. ChessNerd ortak paketteki `scenery.css` ve `holidays.css` dosyalarını kullanmaz. Sahnenin önünde süzülen zerreler `zerre.js`'tedir.
 
 Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (ceviz, akçaağaç, kiraz, mermer, arduvaz, kâğıt, buz, zümrüt, gece mavisi, mercan, kum, neon ızgara). Dokuların çizimini ve renklerini `test/tahta-uret.mjs` yazar (`assets/img/tahta/`, `assets/css/tahta.css`); elle düzenlenmez. Renk körü modu ayarlardan açılır, seçilmemişse WordNerd'deki seçime uyar; işaretleri renk yanında biçimle de ayırır.
 
@@ -154,10 +156,13 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `tahta.js`, `taslar.js` | Tahta (sürükleme, dokunma, klavye, ok, ön hamle, 3B) ve yedi taş takımı: `taslar.js` içinde canlı, klasik, harf; `taslar-ek.js` içinde turnuva, cam, ahşap oyma, piksel (hepsi burada çizildi; `test/icerik.mjs` eksiksizliği ve tahtalarda seçilmeyi denetler) |
 | `tahtalar.js` | Ayarlardaki tahta listesi |
 | `ekran.js`, `sayfa-oyun.js` | Ortak oyun ekranı, Nerdy'ye karşı ve aynı ekranda oyun |
-| `canli.js`, `sayfa-canli.js` | Arkadaşla canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır; puansız oyunda hamleler veritabanına yazılmaz |
-| `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Uçtan uca denemesi `test/puanli.mjs` |
+| `lobi.js`, `sayfa-ana.js`, `puanli-secim.js` | Lobi: aynı süreyi arayan iki kişiyi anlık kanalda eşler, açık ilanları listeler, arama çubuğunu çizer. Sunucuda kayıt tutmaz |
+| `glicko.js` | Glicko-2; bulmaca ve bilgisayar rating'i tarayıcıda bununla yürür. Sunucudaki `hn.glicko2` ile aynı hesap (`node test/glicko.mjs`) |
+| `canli.js`, `sayfa-canli.js` | Arkadaşla ya da lobide bulunan rakiple canlı oyun. WordNerd'in Supabase projesinin anlık yayın kanalını kullanır; puansız oyunda hamleler veritabanına yazılmaz |
+| `puanli.js`, `rating-profil.js` | Puanlı canlı oyun: hakem `hn-satranc` fonksiyonudur (saat, sonuç, Glicko-2 rating). İki üye ve fonksiyon yayındaysa açılır; profilde tür başına rating ve grafik. Lobi dahil uçtan uca denemesi `test/puanli.mjs` |
 | `bulmacalar.js`, `cozucu.js`, `sayfa-bulmaca.js` | 670 bulmaca; günün bulmacası, Fırtına, Seri, konular |
 | `sayfa-analiz.js`, `sayfa-kur.js`, `sayfa-ogren.js`, `sayfa-defter.js` | Oyun incelemesi, konum kurma, dersler, kayıtlı oyunlar |
+| `nerdy-arka.js`, `zerre.js` | Sahnede yaşayan Nerdy: boş yere göre yürür, piyon iter, ata biner, kaleden çıkar, balonla süzülür, kartın arkasından bakar (`test/nerdy-tarayici.js`); süzülen zerreler |
 | `uygulama.js`, `dil.js`, `kayit.js` | Menü, temalar, ayarlar; Türkçe/İngilizce; tarayıcıdaki kayıt (`chessnerd-1`) |
 
 - `node test/kural.mjs`, `node test/motor.mjs`, `node test/icerik.mjs`: kurallar, motor ve bütün içerik (bulmaca, ders, açılış). Bu dosyalardan biri değişince çalıştır.

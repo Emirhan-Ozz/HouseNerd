@@ -14,7 +14,6 @@ const oyunlar = (await readdir(join(kok, 'oyunlar'), { withFileTypes: true }))
 const klasikDesenler = {
   ballnerd: 'bilardo-deseni.svg',
   candynerd: 'seker-deseni.svg',
-  chessnerd: 'tas-deseni.svg',
   noworrynerd: 'tatil-deseni.svg',
   tennisnerd: 'tenis-deseni.svg',
 };
@@ -508,7 +507,7 @@ async function birimTestleri(oyunListesi, env) {
   // Ortak testler ayrı Chrome açar ve süreye duyarlıdır (25 sn test sınırı, oturum süreleri).
   // Sayfa taraması ve oyun testleriyle aynı anda koşunca birkaç kat yavaşlayıp düşüyorlar:
   // önce onlar biter, sonra bunlar tek tek koşar.
-  const ortak = oyunListesi.length > 1 ? ['hesap', 'hesap-ekran', 'bulut', 'sonuc', 'siralama', 'profil', 'puanli', 'yonetim', 'huni', 'portal', 'surum'].map(ad => join('test', `${ad}.mjs`)) : [];
+  const ortak = oyunListesi.length > 1 ? ['hesap', 'hesap-ekran', 'ara', 'bulut', 'sonuc', 'siralama', 'profil', 'puanli', 'yonetim', 'huni', 'portal', 'surum'].map(ad => join('test', `${ad}.mjs`)) : [];
   return {
     oyunlar: () => testCalistir(dosyalar, env),
     async ortaklar() {

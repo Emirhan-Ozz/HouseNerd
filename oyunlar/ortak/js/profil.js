@@ -304,7 +304,7 @@ export async function arkadasMaclari(alan, f, { T }) {
   stilYukle();
   const sahip = uyeMi() ? ben().id : null;
   const adlar = new Set([f.ad, f.hesap].filter(Boolean).map(ad => ad.toLocaleLowerCase('tr')));
-  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=32');
+  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=35');
   const hepsi = await Promise.all(OYUN.map(o => o === 'chessnerd' ? satranc.satrancGecmisi(sahip) : yerel(o, sahip)));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   const maclar = hepsi.flat().filter(s => {

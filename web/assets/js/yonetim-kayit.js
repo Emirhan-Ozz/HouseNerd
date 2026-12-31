@@ -107,8 +107,8 @@ export async function islemler(oyun, T) {
     }
     case 'chessnerd': {
       const [{ BASARIMLAR }, { TASLAR, GOREVLER, ALISTIRMA }, { RAKIPLER }] = await Promise.all([
-        import('../../../oyunlar/chessnerd/assets/js/basarimlar.js?v=32'), import('../../../oyunlar/chessnerd/assets/js/dersler.js?v=32'),
-        import('../../../oyunlar/chessnerd/assets/js/rakipler.js?v=32'),
+        import('../../../oyunlar/chessnerd/assets/js/basarimlar.js?v=35'), import('../../../oyunlar/chessnerd/assets/js/dersler.js?v=35'),
+        import('../../../oyunlar/chessnerd/assets/js/rakipler.js?v=35'),
       ]);
       const dersler = [...TASLAR.flatMap(d => d.b.map((_, i) => secenek(d.id + i, `${T(...d.ad)} ${i + 1}`))),
         ...GOREVLER.map(d => secenek('g-' + d.id, T(...d.ad))), ...ALISTIRMA.map(d => secenek('a-' + d.id, T(...d.ad)))];

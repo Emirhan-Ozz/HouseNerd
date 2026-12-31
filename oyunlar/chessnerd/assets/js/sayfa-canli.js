@@ -1,38 +1,31 @@
 // Arkadaşla canlı oyun. Oda kodunu bilen girer: ilk giren iki kişi oynar, sonrakiler izler.
 // Puansız oyunda iki tarayıcı birbirinin hamlesini denetler ve iki üye biten maçı aynı kimlikle bildirir.
 // Puanlı oyunda hakem sunucudur (puanli.js): saat, sonuç ve rating oradan gelir, bağlantı kopunca oyun oradan yüklenir.
-import { kartSahne } from './arena.js?v=32';
-import { D, sakla, oyunBul } from './kayit.js?v=32';
-import { T } from './dil.js?v=32';
-import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=32';
-import { Ekran, sonucYazi } from './ekran.js?v=32';
-import { Oda, kodUret, kodGecerli } from './canli.js?v=32';
-import { sureHtml, renkHtml, sureBagla } from './secici.js?v=32';
-import { SURELER } from './rakipler.js?v=32';
-import { BASLANGIC, Konum } from './satranc.js?v=32';
-import { pgnKopyala } from './baglanti.js?v=32';
-import { cal } from './ses.js?v=32';
-import { basar } from './basarim.js?v=32';
+import { kartSahne } from './arena.js?v=35';
+import { D, sakla, oyunBul } from './kayit.js?v=35';
+import { T } from './dil.js?v=35';
+import { $, $$, esc, simge, nerdy, canlandir, bildir, pencere, sor, konfeti, kopyala, adresi } from './parca.js?v=35';
+import { Ekran, sonucYazi } from './ekran.js?v=35';
+import { Oda, kodUret, kodGecerli, odaKur } from './canli.js?v=35';
+import { oynaSekme } from './oyna-sekme.js?v=35';
+import { sureHtml, renkHtml, sureBagla } from './secici.js?v=35';
+import { SURELER } from './rakipler.js?v=35';
+import { BASLANGIC, Konum } from './satranc.js?v=35';
+import { pgnKopyala } from './baglanti.js?v=35';
+import { cal } from './ses.js?v=35';
+import { basar } from './basarim.js?v=35';
 import { ben as hesap, rpc, degisince, dokun } from '../../../ortak/js/hesap.js?v=33';
 import { K } from '../../../ortak/js/arkadas.js?v=33';
-import { arsivle, sahipKim } from './gecmis.js?v=32';
-import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=32';
+import { arsivle, sahipKim } from './gecmis.js?v=35';
+import { hakem, sunucuIstegi, puanliHazir, ratingOku, ratingYazi, degisim, turAdi, turKimligi, secimHtml, secimBagla, davetKarti } from './puanli.js?v=35';
 
 const TEPKI = [['wave', 'Selam!', 'Hi!'], ['clap', 'Güzel hamle!', 'Nice move!'], ['laugh', 'Ha ha!', 'Ha ha!'], ['think', 'Düşünüyorum…', 'Thinking…'], ['surprise', 'Yok artık!', 'No way!'], ['panic', 'Eyvah!', 'Uh-oh!'], ['love', 'Çok iyisin', 'You are great'], ['no', 'Olmaz!', 'Nope!']];
 const temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const SONUC = ['mat', 'pat', 'yetersiz', 'tekrar', 'elli', 'terk', 'sure', 'anlasma'];
 const macIdMi = id => typeof id === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
 
-/** Odayı kuran tarafın kaydı: süre ve renk son seçilenler */
-function odaKur(kod) {
-  const renk = D.son.renk === 'r' ? (Math.random() < .5 ? 'w' : 'b') : D.son.renk, sure = D.son.sure;
-  D.canli[kod] = { ev: true, kimlik: kodUret(), zaman: Date.now(), oyun: { no: 1, sure, w: null, b: null, evRenk: renk, hamleler: [], kalan: null, sonuc: null, puanli: !!D.son.puanli && !!sure } };
-  for (const [k] of Object.entries(D.canli).sort((a, b) => b[1].zaman - a[1].zaman).slice(20)) delete D.canli[k];
-  sakla();
-}
-
 export default function (ana, { yol, sorgu, baslik }) {
-  baslik(T('Arkadaşınla oyna', 'Play a friend'));
+  baslik(kodGecerli(yol[0]) ? T('Canlı oyun', 'Live game') : T('Arkadaşınla oyna', 'Play a friend'));
   if (!kodGecerli(yol[0])) return kurSayfasi(ana);
   // Arkadaş listesinden çağıran kişi buraya ?ev=1 ile gelir
   if (sorgu.get('ev') && !D.canli[yol[0]]) odaKur(yol[0]);
@@ -41,11 +34,10 @@ export default function (ana, { yol, sorgu, baslik }) {
 }
 
 function kurSayfasi(ana) {
-  ana.innerHTML = `<section class="card orta-kart genis-kart">${kartSahne('ruby', nerdy('wave') + nerdy('hop', '', 'ruby'))}<h1>${T('Arkadaşınla canlı oyna', 'Play a friend live')}</h1>
-    
+  ana.innerHTML = `${oynaSekme('canli')}<section class="card orta-kart genis-kart"><h1>${T('Arkadaşınla oyna', 'Play a friend')}</h1>
     <label class="alan">${T('Adın', 'Your name')}<input id="cAd" maxlength="20" autocomplete="nickname" value="${esc(D.ad)}" placeholder="${T('Oyuncu', 'Player')}"></label>
     <h3>${T('Süre', 'Time')}</h3>${sureHtml()}<h3>${T('Rengin', 'Your colour')}</h3>${renkHtml()}
-    <h3>${T('Oyun türü', 'Game type')}</h3>${secimHtml()}
+    ${secimHtml()}
     <button type="button" class="btn big primary" id="olustur">${simge('link', 20)}${T('Bağlantı oluştur', 'Create link')}</button></section>`;
   const tazele = secimBagla(ana, () => ({ secili: !!D.son.puanli, sure: D.son.sure }), () => { });
   sureBagla(ana, () => void tazele());
@@ -102,8 +94,9 @@ function odaSayfasi(ana, kod, ark) {
   /* ---------- bekleme ekranı ---------- */
   function bekleme() {
     const bag = adresi('canli/' + kod);
-    ana.innerHTML = ben.ev ? `<section class="card orta-kart genis-kart">${kartSahne('classic', nerdy('wave'))}<h1>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p>${T('Bu bağlantıyı yolla. Sayfayı açık tut, oyun kendiliğinden başlar.', 'Send this link. Keep this page open and the game will start by itself.')}</p><div class="bag-satir"><input readonly id="bag" value="${esc(bag)}" aria-label="${T('Oyun bağlantısı', 'Game link')}"><button type="button" class="btn primary" id="bagK">${simge('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="btn" id="bagP">${simge('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}</div><p class="muted small">${g().sure || '∞'} · ${g().evRenk === 'w' ? T('Sen beyazsın', 'You are White') : T('Sen siyahsın', 'You are Black')}</p>${secimHtml()}<div class="konuk-kutu" role="status"></div><p class="baglanti-durum small muted"></p></section>`
-      : `<section class="card orta-kart">${kartSahne('stardust', nerdy('think'))}<h1>${T('Oyuna bağlanıyor', 'Joining the game')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p class="ev-yok" hidden>${T('Oyunu kuran kişi şu an sayfada değil. O açınca oyun başlar.', 'The person who created the game is not on the page right now. The game starts when they open it.')}</p><p class="baglanti-durum small muted"></p></section>`;
+    ana.innerHTML = ben.eslesme ? `<section class="card orta-kart eslesme"><i class="arama-halka buyuk" aria-hidden="true"></i><h1>${T('Rakibin geliyor', 'Your opponent is joining')}</h1><div class="konuk-kutu" role="status"></div><p class="baglanti-durum small muted"></p><div class="eylem-dugme"><button type="button" class="btn" data-yeniden-ara>${T('Başka rakip bul', 'Find someone else')}</button></div></section>`
+      : ben.ev ? `<section class="card orta-kart genis-kart">${kartSahne('classic', nerdy('wave'))}<h1>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><div class="bag-satir"><input readonly id="bag" value="${esc(bag)}" aria-label="${T('Oyun bağlantısı', 'Game link')}"><button type="button" class="btn primary" id="bagK">${simge('copy', 18)}${T('Kopyala', 'Copy')}</button>${navigator.share ? `<button type="button" class="btn" id="bagP">${simge('paylas', 18)}${T('Yolla', 'Share')}</button>` : ''}</div><p class="muted small">${g().sure || '∞'} · ${g().evRenk === 'w' ? T('Beyaz', 'White') : T('Siyah', 'Black')}</p>${secimHtml()}<div class="konuk-kutu" role="status"></div><p class="baglanti-durum small muted"></p></section>`
+      : `<section class="card orta-kart">${kartSahne('stardust', nerdy('think'))}<h1>${T('Oyuna bağlanıyor', 'Joining the game')}<span class="noktalar"><i>.</i><i>.</i><i>.</i></span></h1><p class="ev-yok" hidden>${T('Oyunu kuran kişi çevrimdışı.', 'The host is offline.')}</p><p class="baglanti-durum small muted"></p></section>`;
     canlandir(ana);
     $('#bagK', ana)?.addEventListener('click', () => kopyala(bag, T('Bağlantı kopyalandı', 'Link copied'))); $('#bagP', ana)?.addEventListener('click', () => navigator.share({ title: 'ChessNerd', url: bag }).catch(() => { })); $('#bag', ana)?.addEventListener('focus', ev => ev.target.select());
     if (ben.ev) { void secimTazele?.(); konukYaz(); }
@@ -185,7 +178,7 @@ function odaSayfasi(ana, kod, ark) {
     if (m.oyun && o?.sunucu === m.oyun) return gonder({ t: 'katildi', oyun: m.oyun }, false);
     if (o?.w) { if (!rengim() || m.no !== o.no + 1 || !oyuncuMu(m.k)) return; }
     const d = { k: m.k, no: m.no, oyun: m.oyun, sure: m.sure, evRenk: m.evRenk, ad: temizAd(m.ad) };
-    if (o?.w && rovans.ben && d.oyun) return void katil(d); // rövanşı iki taraf da istedi
+    if (d.oyun && (o?.w ? rovans.ben : ben.eslesme)) return void katil(d); // rövanşı iki taraf da istedi ya da lobide puanlı arandı
     if (davet && davet.oyun === d.oyun && davet.no === d.no && davet.k === d.k) return;
     davet = d; davetCiz();
   }
@@ -259,12 +252,15 @@ function odaSayfasi(ana, kod, ark) {
     else if (!sonuc && !iptal) e.izinVer(renk);
     dugmeler(); ilkSureYaz(); sakla();
   }
+  /** Puansız oyunda iki taraf da oynamadan ayrılınca kimse kaybetmez */
+  function iptalYolla() { if (bittiMi() || g().hamleler.length >= 2) return; gonder({ t: 'iptal', no: g().no }); iptalEt(); }
   function iptalEt() {
     const o = g(); o.iptal = true; delete o.ilkSon; delete o.giden; teklif = null; sakla(); iptalGoster(); dugmeler();
     const bas = T('Oyun iptal edildi', 'Game cancelled');
-    const p = pencere(`<div class="sonuc">${nerdy('think', 'dev')}<h2>${bas}</h2><p>${T('İki taraf da ilk hamlesini yapmadı. Rating değişmedi.', 'Both sides did not make a first move. Ratings are unchanged.')}</p><div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="rovans">${simge('refresh', 20)}${T('Rövanş', 'Rematch')}</button></div></div>`, { sinif: 'sonuc-pencere', ad: bas });
-    p.soz.then(v => { if (!kapali && v === 'rovans') IS.rovans(); });
+    const p = pencere(`<div class="sonuc">${nerdy('think', 'dev')}<h2>${bas}</h2><div class="sonuc-dugme"><button type="button" class="btn primary big" data-kapat="rovans">${simge('refresh', 20)}${T('Rövanş', 'Rematch')}</button>${yeniRakip()}</div></div>`, { sinif: 'sonuc-pencere', ad: bas });
+    p.soz.then(v => { if (kapali) return; if (v === 'rovans') IS.rovans(); else if (v === 'rakip') IS.rakip(); });
   }
+  const yeniRakip = () => (ben.eslesme ? `<button type="button" class="btn big" data-kapat="rakip">${simge('swords', 20)}${T('Yeni rakip', 'New opponent')}</button>` : '');
   function iptalGoster() { e.isler = null; e.izinVer(null); e.tahta.onsoz = null; e.tahta.boya(); e.saatYaz(); $('.oyun', ana)?.classList.add('bitti'); }
 
   /* ---------- puanlı: rating ---------- */
@@ -295,12 +291,13 @@ function odaSayfasi(ana, kod, ark) {
   }
   function ilkSureYaz() {
     const y = $('.ilk-sure', ana), o = g(); if (!y || !o) return;
-    const goster = puanli() && !!o.ilkSon && o.hamleler.length < 2 && !bittiMi();
+    if (ben.eslesme && !puanli() && renk && o.hamleler.length < 2 && !bittiMi()) o.ilkSon ||= Date.now() + 60_000;
+    const goster = renk && !!o.ilkSon && o.hamleler.length < 2 && !bittiMi();
     y.hidden = !goster;
     if (!goster) return;
     const sn = Math.max(0, Math.ceil((o.ilkSon - Date.now()) / 1000));
-    y.textContent = T(`Puanlı oyun · ilk hamle için ${sn} sn`, `Rated game · ${sn} s for the first move`);
-    if (!sn) yokla();
+    y.textContent = T(`Oyun · ilk hamle için ${sn} sn`, `${sn} s for the first move`);
+    if (!sn) { if (puanli()) yokla(); else iptalYolla(); }
   }
 
   /* ---------- oyun ekranı ---------- */
@@ -315,7 +312,7 @@ function odaSayfasi(ana, kod, ark) {
     e = new Ekran(ana, kayit, {
       kisi: { w: { ad: o.w.ad, tema: renk === 'b' ? 'ruby' : '' }, b: { ad: o.b.ad, tema: renk === 'b' ? '' : 'ruby' } }, yon: renk || 'w', onsoz: D.ayar.onsoz, benMi: x => x === renk, kayit: !!renk,
       yan: `<div class="canli-durum"><span class="nokta"></span><span></span></div>${renk ? `<div class="tepkiler" role="group" aria-label="${T('Tepki yolla', 'Send a reaction')}">${TEPKI.map(([h, tr, en]) => `<button type="button" class="chip" data-tepki="${h}">${T(tr, en)}</button>`).join('')}</div>` : `<p class="muted">${T('İzliyorsun', 'You are watching')}</p>`}`,
-      eylem: `${o.sunucu || o.izlenenPuanli ? `<p class="hakem-sorun" role="status" hidden></p><p class="ilk-sure" role="status" hidden></p>` : ''}<div class="teklif-yer"></div><div class="eylem-dugme"></div>${o.sunucu || o.izlenenPuanli ? `<p class="puanli-etiket">${T('Puanlı', 'Rated')} · ${turAdi(o.sure)}</p>` : ''}`, onHamle: benimHamlem, onSure: sureBitti, bildirim, rakip,
+      eylem: `${o.sunucu || o.izlenenPuanli || ben.eslesme ? `<p class="hakem-sorun" role="status" hidden></p><p class="ilk-sure" role="status" hidden></p>` : ''}<div class="teklif-yer"></div><div class="eylem-dugme"></div>${o.sunucu || o.izlenenPuanli ? `<p class="puanli-etiket">${T('Puanlı', 'Rated')} · ${turAdi(o.sure)}</p>` : ''}`, onHamle: benimHamlem, onSure: sureBitti, bildirim, rakip,
     });
     e.sahip = o.sahip ?? null;
     e.dondur = () => { }; // canlı oyunda saat, sayfadan çıkınca durmaz
@@ -326,7 +323,7 @@ function odaSayfasi(ana, kod, ark) {
   }
   function dugmeler() {
     if (!e) return; const y = $('.eylem-dugme', ana), d = (is, i, tr, en, s = '') => `<button type="button" class="btn small ${s}" data-is="${is}">${simge(i, 18)}<span>${T(tr, en)}</span></button>`;
-    y.innerHTML = bittiMi() ? (renk ? d('rovans', 'refresh', rovans.ben ? 'Bekleniyor…' : 'Rövanş', rovans.ben ? 'Waiting…' : 'Rematch', 'primary') + (g().sonuc ? `<a class="btn small" href="#/analiz/oyun/${e.o.id}">${simge('chart', 18)}<span>${T('İncele', 'Review')}</span></a>` : '') : '') + d('pgn', 'copy', 'PGN', 'PGN') : renk && !(puanli() && !sahibim()) ? d('berabere', 'el', teklif === 'ben' ? 'Teklif ettin' : 'Beraberlik', teklif === 'ben' ? 'Offered' : 'Draw') + d('terk', 'flag', 'Terk et', 'Resign', 'danger') : '';
+    y.innerHTML = bittiMi() ? (renk ? d('rovans', 'refresh', rovans.ben ? 'Bekleniyor…' : 'Rövanş', rovans.ben ? 'Waiting…' : 'Rematch', 'primary') + (g().sonuc ? `<a class="btn small" href="#/analiz/oyun/${e.o.id}">${simge('chart', 18)}<span>${T('İncele', 'Review')}</span></a>` : '') : '') + (renk && ben.eslesme ? d('rakip', 'swords', 'Yeni rakip', 'New opponent') : '') + d('pgn', 'copy', 'PGN', 'PGN') : renk && !(puanli() && !sahibim()) ? d('berabere', 'el', teklif === 'ben' ? 'Teklif ettin' : 'Beraberlik', teklif === 'ben' ? 'Offered' : 'Draw') + d('terk', 'flag', 'Terk et', 'Resign', 'danger') : '';
     const t = $('.teklif-yer', ana); t.innerHTML = !renk ? '' : teklif === 'o' && !bittiMi() ? `<div class="teklif"><p>${T('Rakibin beraberlik istiyor.', 'Your opponent offers a draw.')}</p>${d('kabul', 'el', 'Kabul', 'Accept', 'primary')}${d('ret', 'close', 'Hayır', 'Decline')}</div>` : rovans.o && !rovans.ben && bittiMi() ? `<div class="teklif"><p>${T('Rakibin rövanş istiyor!', 'Your opponent wants a rematch!')}</p></div>` : '';
   }
   function durumYaz() {
@@ -387,7 +384,8 @@ function odaSayfasi(ana, kod, ark) {
       const s = sonucOku(m.sonuc); if (!s) return; const r = onun === 'w' ? 0 : 1;
       const gecerli = s.tur === 'terk' ? s.kazanan === 1 - r : s.tur === 'anlasma' ? s.kazanan === null && (!renk || teklif === 'ben') : s.tur === 'sure' ? o.sure && e.isler !== null && e.kalan(e.isler) < 4000 && e.sureSonucu(e.isler).kazanan === s.kazanan : false; // mat, pat gibi sonuçları herkes kendisi hesaplar
       if (gecerli) bitir(s); else gonder(durumMesaji(), false);
-    } else if (m.t === 'nabiz') { rakipUye = m.uye === true; void maciAc(); }
+    } else if (m.t === 'iptal' && m.no === o.no && !puanli() && o.hamleler.length < 2 && !bittiMi()) iptalEt();
+    else if (m.t === 'nabiz') { rakipUye = m.uye === true; void maciAc(); }
     else if (m.t === 'berabere' && renk) { teklif = m.v ? 'o' : null; if (!m.v) bildir(T('Beraberliği kabul etmedi', 'Draw declined')); else cal('haber'); dugmeler(); }
     else if (m.t === 'rovans' && renk && bittiMi()) { rovans.o = true; cal('haber'); dugmeler(); if (rovans.ben) yeniOyun(); }
     else if (m.t === 'tepki') { const t = TEPKI.find(x => x[0] === m.h); if (t) tepkiGoster(onun, t); }
@@ -428,8 +426,8 @@ function odaSayfasi(ana, kod, ark) {
     if (puanli()) { delete o.ilkSon; delete o.giden; sakla(); ilkSureYaz(); gonder(durumMesaji(), false); gonder({ t: 'hakem' }, false); }
     setTimeout(() => {
       if (kapali) return; cal(kazandi ? 'kazan' : kaybetti ? 'kaybet' : 'berabere'); if (kazandi) konfeti(); const [b, n] = sonucYazi(s, renk);
-      const p = pencere(`<div class="sonuc">${nerdy(kazandi ? 'cheer' : kaybetti ? 'sad' : 'clap', 'dev')}<h2>${b}</h2><p>${n}.</p>${puanli() ? `<p class="puan-degisim" role="status">${degisimYazi()}</p>` : ''}<div class="sonuc-dugme">${renk ? `<button type="button" class="btn primary big" data-kapat="rovans">${simge('refresh', 20)}${T('Rövanş', 'Rematch')}</button><button type="button" class="btn big" data-kapat="incele">${simge('chart', 20)}${T('Oyunu incele', 'Review game')}</button>` : ''}</div></div>`, { sinif: 'sonuc-pencere', ad: b });
-      p.soz.then(v => { if (kapali) return; if (v === 'rovans') IS.rovans(); else if (v === 'incele') location.hash = '#/analiz/oyun/' + e.o.id + '?incele=1'; });
+      const p = pencere(`<div class="sonuc">${nerdy(kazandi ? 'cheer' : kaybetti ? 'sad' : 'clap', 'dev')}<h2>${b}</h2><p>${n}.</p>${puanli() ? `<p class="puan-degisim" role="status">${degisimYazi()}</p>` : ''}<div class="sonuc-dugme">${renk ? `<button type="button" class="btn primary big" data-kapat="rovans">${simge('refresh', 20)}${T('Rövanş', 'Rematch')}</button><button type="button" class="btn big" data-kapat="incele">${simge('chart', 20)}${T('Oyunu incele', 'Review game')}</button>${yeniRakip()}` : ''}</div></div>`, { sinif: 'sonuc-pencere', ad: b });
+      p.soz.then(v => { if (kapali) return; if (v === 'rovans') IS.rovans(); else if (v === 'rakip') IS.rakip(); else if (v === 'incele') location.hash = '#/analiz/oyun/' + e.o.id + '?incele=1'; });
     }, s.tur === 'mat' ? 1500 : 400);
   }
   function yeniOyun() { // yalnızca kuran kişi yeni oyunu açar, öteki "durum" mesajıyla alır
@@ -440,8 +438,9 @@ function odaSayfasi(ana, kod, ark) {
   function tepkiGoster(r, t) { const n = $('.nerdy', e.serit[r]); WN.nerdyReact(n, t[0], 2200); WN.nerdySay(n, T(t[1], t[2]), 2600); }
   const IS = {
     async terk() {
-      if (!await sor(T('Oyunu bırakıyor musun?', 'Resign the game?'), puanli() && g().hamleler.length < 2 ? T('İlk hamlelerden önce ayrılırsan oyun iptal olur.', 'Leaving before the first moves cancels the game.') : T('Rakibin kazanır.', 'Your opponent wins.'), T('Terk et', 'Resign'), { tehlike: true }) || bittiMi() || kapali) return;
+      if (!await sor(T('Oyunu bırakıyor musun?', 'Resign the game?'), g().hamleler.length < 2 ? T('Oyun iptal olur, kimse kaybetmez.', 'The game is cancelled, nobody loses.') : '', T('Terk et', 'Resign'), { tehlike: true }) || bittiMi() || kapali) return;
       if (puanli()) return hakemIstegi({ is: 'terk' });
+      if (g().hamleler.length < 2) return iptalYolla();
       const s = { tur: 'terk', kazanan: renk === 'w' ? 1 : 0 }; gonder({ t: 'bitti', no: g().no, sonuc: s }); bitir(s);
     },
     berabere() { if (teklif || g().hamleler.length < 2) return; teklif = 'ben'; dugmeler(); if (puanli()) return void hakemIstegi({ is: 'teklif', v: 'teklif' }); gonder({ t: 'berabere', v: 1 }); },
@@ -449,6 +448,8 @@ function odaSayfasi(ana, kod, ark) {
     ret() { teklif = null; dugmeler(); if (puanli()) return void hakemIstegi({ is: 'teklif', v: 'ret' }); gonder({ t: 'berabere', v: 0 }); },
     rovans() { if (rovans.ben) return; rovans.ben = true; gonder({ t: 'rovans' }); dugmeler(); if (rovans.o) yeniOyun(); },
     pgn() { pgnKopyala(e.o); },
+    rakipBul() { const { sure, puanli: p } = g() || { sure: D.son.sure, puanli: !!D.son.puanli }; delete D.canli[kod]; sakla(); location.hash = '#/'; void import('./lobi.js?v=35').then(l => l.ara(sure, !!p)); },
+    rakip() { const o = g(); location.hash = '#/'; void import('./lobi.js?v=35').then(l => l.ara(o.sure, !!o.puanli)); },
   };
   async function hakemIstegi(govde) {
     const r = await h?.istek(govde);
@@ -458,6 +459,7 @@ function odaSayfasi(ana, kod, ark) {
     if (r.hata !== 'kapali') bildir(T('İstek sunucuya iletilemedi.', 'The server did not accept the request.'));
   }
   const tikla = ev => { if (ev.target.closest('[data-puansiz-baslat]')) return oturt();
+    if (ev.target.closest('[data-yeniden-ara]')) { if (ben.ev) davetBirak(); return IS.rakipBul(); }
     const d = ev.target.closest('[data-davet]')?.dataset.davet;
     if (d === 'katil') void katil(davet);
     else if (d === 'giris') document.querySelector('.ek-hesap')?.click();
@@ -488,7 +490,7 @@ function odaSayfasi(ana, kod, ark) {
       if (!bittiMi()) { dokun(); void h?.esitle(); }
       else if (g().sonuc && !g().rating && g().hamleler.length >= 2 && ratingDeneme++ < 6) void h?.esitle();
     }
-    if (rengim()) gonder({ t: 'nabiz', uye: !!g().sahip && g().sahip === sahipKim(), oyun: g().sunucu }, false); else if (!g()?.w && !ben.ev && durum === 'acik') { gonder(merhaba(), false); if (++evYok > 0) { const x = $('.ev-yok', ana); if (x) x.hidden = false; } }
+    if (rengim()) gonder({ t: 'nabiz', uye: !!g().sahip && g().sahip === sahipKim(), oyun: g().sunucu }, false); else if (!g()?.w && (!ben.ev || ben.eslesme) && durum === 'acik') { gonder(merhaba(), false); if (++evYok > 0) { const x = $('.ev-yok', ana); if (x) x.hidden = false; } }
     durumYaz();
   }, 9000);
   return () => { kapali = true; h?.kapat(); birak(); clearInterval(sayac); removeEventListener('online', yenidenBak); document.removeEventListener('visibilitychange', yenidenBak); clearInterval(nabiz); clearTimeout(izin); ana.removeEventListener('click', tikla); oda.kapat(); e?.sil(); };

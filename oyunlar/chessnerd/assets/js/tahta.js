@@ -1,8 +1,8 @@
 // Tahta: taşları çizer, sürükleme ve tıklamayı alır, hamleleri canlandırır. Oyunun kendisini bilmez;
 // kimin hangi hamleyi yapabileceğini sayfa söyler (izin, yasal), oynanmak isteneni onHamle ile sayfaya bildirir.
-import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=32';
-import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=32';
-import { T, tasAdi } from './dil.js?v=32';
+import { Konum, kareAdi, kareNo, nereden, nereye, terfi, alinan, uci } from './satranc.js?v=35';
+import { tasSvg, tasKodu, damaSvg, klasikTasSvg } from './taslar.js?v=35';
+import { T, tasAdi } from './dil.js?v=35';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.2,.85,.25,1)';
@@ -264,8 +264,8 @@ export class Tahta {
       const l = this.konum.hamleler().filter(m => nereden(m) === kareNo(a) && nereye(m) === kareNo(b));
       if (!l.length) return false;
       this.secili = null; this.boya(); this.birakildi = birak;
-      if (terfi(l[0])) { this.terfiSor(a, b, p[0]); return true; }
-      this.onHamle?.(uci(l[0]), l[0]);
+      if (terfi(l[0]) && document.documentElement.dataset.vezir !== 'on') { this.terfiSor(a, b, p[0]); return true; }
+      const m = terfi(l[0]) ? this.konum.uciOku(a + b + 'q') : l[0]; this.onHamle?.(uci(m), m);
       return true;
     }
     if (this.onsozAcik && this.izin === p[0]) { if (birak) this.yerlestir(this.taslar.get(a), a); this.onsoz = a + b; this.secili = null; this.boya(); return true; }

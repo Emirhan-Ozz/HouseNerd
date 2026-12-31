@@ -1,14 +1,15 @@
+// elo: bilgisayara karşı rating'in ölçeği. 1-6 arası farklar `node test/motor.mjs turnuva` maçlarından (30-60 oyun), 7 ve 8 tahmindir.
 // Sekiz rakip: hepsi Nerdy, her biri başka bir temanın kıyafetinde. Güçleri motor.js'teki SEVIYELER ile aynı sıradadır.
-import { T } from './dil.js?v=32';
+import { T } from './dil.js?v=35';
 export const RAKIPLER = [
-  { ad: ['Çaylak', 'Rookie'], tema: 'classic', anlat: ['Taşların nasıl gittiğini yeni öğrendi.', 'Just learned how the pieces move.'], selam: ['Bu at neden zıplıyor?', 'Why does the horse jump?'] },
-  { ad: ['Yüzücü', 'Swimmer'], tema: 'aqua', anlat: ['Taş kaptırır ama yılmaz.', 'Loses pieces, never loses heart.'], selam: ['Derin sularda oynayalım!', "Let's play in deep water!"] },
-  { ad: ['Kovboy', 'Cowboy'], tema: 'chill', anlat: ['Atına güvenir, acele eder.', 'Trusts his horse, plays in a hurry.'], selam: ['Bu tahta ikimize dar, ortak.', "This board ain't big enough for us both."] },
-  { ad: ['Okçu', 'Archer'], tema: 'forest', anlat: ['Boşta kalan taşı affetmez.', 'Punishes every loose piece.'], selam: ['Oklarım hazır. Sen?', 'My arrows are ready. Are you?'] },
-  { ad: ['Madenci', 'Miner'], tema: 'granite', anlat: ['Birkaç hamle ilerisini kazar.', 'Digs a few moves deep.'], selam: ['Kaskını tak, derine iniyoruz.', 'Helmet on, we are going deep.'] },
-  { ad: ['Korsan', 'Pirate'], tema: 'gold', anlat: ['Açılışları bilir, hatayı ganimet sayar.', 'Knows openings, treats mistakes as loot.'], selam: ['Vezirin gözüme altın gibi geldi.', 'Your queen looks like gold to me.'] },
-  { ad: ['Büyücü', 'Wizard'], tema: 'stardust', anlat: ['Görmediğin taktiği görür.', 'Sees tactics you do not.'], selam: ['Küremde bir mat görüyorum…', 'I see a mate in my crystal ball…'] },
-  { ad: ['Kral', 'King'], tema: 'ruby', anlat: ['Motorun bütün gücü. Kolay gelsin.', 'The engine at full strength. Good luck.'], selam: ['Tahtım için mi geldin?', 'Have you come for my throne?'] },
+  { ad: ['Çaylak', 'Rookie'], tema: 'classic', elo: 500, selam: ['Bu at neden zıplıyor?', 'Why does the horse jump?'] },
+  { ad: ['Yüzücü', 'Swimmer'], tema: 'aqua', elo: 630, selam: ['Derin sularda oynayalım!', "Let's play in deep water!"] },
+  { ad: ['Kovboy', 'Cowboy'], tema: 'chill', elo: 930, selam: ['Bu tahta ikimize dar, ortak.', "This board ain't big enough for us both."] },
+  { ad: ['Okçu', 'Archer'], tema: 'forest', elo: 1140, selam: ['Oklarım hazır. Sen?', 'My arrows are ready. Are you?'] },
+  { ad: ['Madenci', 'Miner'], tema: 'granite', elo: 1330, selam: ['Kaskını tak, derine iniyoruz.', 'Helmet on, we are going deep.'] },
+  { ad: ['Korsan', 'Pirate'], tema: 'gold', elo: 1850, selam: ['Vezirin gözüme altın gibi geldi.', 'Your queen looks like gold to me.'] },
+  { ad: ['Büyücü', 'Wizard'], tema: 'stardust', elo: 2050, selam: ['Küremde bir mat görüyorum…', 'I see a mate in my crystal ball…'] },
+  { ad: ['Kral', 'King'], tema: 'ruby', elo: 2200, selam: ['Tahtım için mi geldin?', 'Have you come for my throne?'] },
 ];
 export const rakipAdi = s => T(...RAKIPLER[s - 1].ad) + ' Nerdy';
 export const LAF = {

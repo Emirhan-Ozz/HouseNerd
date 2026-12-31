@@ -1,10 +1,10 @@
 import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=33';
 import { gecmis, gecmiseYaz } from '../../../ortak/js/sonuc.js?v=33';
-import { BASLANGIC, Konum } from './satranc.js?v=32';
-import { acilisAdi } from './acilislar.js?v=32';
-import { RAKIPLER } from './rakipler.js?v=32';
-import { miniTahta } from './tahta.js?v=32';
-import { analizYolu } from './analiz-yolu.js?v=32';
+import { BASLANGIC, Konum } from './satranc.js?v=35';
+import { acilisAdi } from './acilislar.js?v=35';
+import { RAKIPLER } from './rakipler.js?v=35';
+import { miniTahta } from './tahta.js?v=35';
+import { analizYolu } from './analiz-yolu.js?v=35';
 
 const OYUN = 'chessnerd', ANAHTAR = OYUN + '-1';
 export const sahipKim = () => uyeMi() ? ben().id : null;
@@ -152,7 +152,7 @@ export function satirIci(k, T, { arkadas = false } = {}) {
     arkadas && 'ChessNerd',
     tip !== 'ikili' && tip !== 'bot' && cevir(TUR, tip, T),
     renk === 'w' ? T('Beyaz', 'White') : renk === 'b' ? T('Siyah', 'Black') : tip === 'ikili' && T('Beyaz ve siyah', 'White and Black'),
-    sure, gecen, hamleler && `${Math.ceil(hamleler.length / 2)} ${T('hamle', 'moves')}`,
+    sure, gecen, hamleler && `${Math.ceil(hamleler.length / 2)} ${T('hamle', hamleler.length < 3 ? 'move' : 'moves')}`,
     hamleler && (cift(a.ac, T) || T('Açılış belirlenmedi', 'Unknown opening')),
     Number.isFinite(+tarih) && tarih.toLocaleDateString(T('tr-TR', 'en-GB')),
     k.bildirim && cevir(BILDIRIM, k.sunucu || k.durum, T),

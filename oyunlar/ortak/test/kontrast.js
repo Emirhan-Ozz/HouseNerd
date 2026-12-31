@@ -16,7 +16,7 @@ export function bak(esik = 3) {
   } return [...cikan].map(([k, v]) => `${k}  "${v}"`);
 }
 export async function tara({ temalar, sayfalar, esik = 3, ms = 900 } = {}) {
-  const eski = kok.dataset.theme, kendi = window.KENDI, hepsi = temalar || [...(kendi ? [kendi] : []), ...(await import('../js/tema.js')).TEMALAR.map(t => t[0])], st = document.createElement('style'), son = {}; st.textContent = '*, ::before, ::after { transition: none !important; }'; document.head.append(st);
+  const eski = kok.dataset.theme, kendi = window.KENDI, hepsi = temalar || [...(kendi ? [kendi] : []), ...(await import('../js/tema.js')).TEMALAR.map(t => t[0]).filter(t => !window.TEMASIZ?.includes(t))], st = document.createElement('style'), son = {}; st.textContent = '*, ::before, ::after { transition: none !important; }'; document.head.append(st);
   const giy = t => { kok.dataset.theme = t; kok.classList.toggle('kendi', t === kendi); };
   for (const y of sayfalar || [null]) { if (y !== null) { location.hash = '#/' + y; await bekle(ms); } for (const t of hepsi) { giy(t); await new Promise(requestAnimationFrame); const l = bak(esik); (son['ölçülen yazı'] ||= {})[y ?? ''] = olculen; for (const q of l) ((son[(y === null ? '' : '/' + y + ' ')] ||= {})[q.replace(/^~?[\d.]+\s+/, '')] ||= []).push(t + ' ' + q.match(/^~?[\d.]+/)[0]); } }
   giy(eski); st.remove(); return son;

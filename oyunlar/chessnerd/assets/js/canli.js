@@ -1,9 +1,22 @@
 // Arkadaşla canlı oyunun bağlantısı. WordNerd'in Supabase projesinin anlık yayın (Realtime Broadcast) kanalını kullanır:
 // Hamle ve oda mesajları karşı tarafa uçar. Hesaplı maçların sonuç bildirimi ayrı RPC'den gider.
 // Anahtar herkese açık istemci anahtarıdır, WordNerd'in config.js dosyasındakiyle aynıdır.
+import { D, sakla } from './kayit.js?v=35';
 const ADRES = 'wss://zxpyncdaylrmxkyutmkb.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=sb_publishable_ltbejgx7aGrFfGVrD829uA_D5Kx_Pbr';
 export const kodUret = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 export const kodGecerli = k => /^[a-z0-9]{8,16}$/.test(k || '');
+
+const yeniOda = (kod, kayit) => {
+  D.canli[kod] = kayit;
+  for (const [k] of Object.entries(D.canli).sort((a, b) => b[1].zaman - a[1].zaman).slice(20)) delete D.canli[k];
+  sakla();
+};
+/** Odayı kuran tarafın kaydı. Verilmeyenler son seçilenlerdir; eslesme: lobide bulunan rakip */
+export function odaKur(kod, { sure = D.son.sure, renk = D.son.renk, puanli = !!D.son.puanli, eslesme = false } = {}) {
+  if (renk === 'r') renk = Math.random() < .5 ? 'w' : 'b';
+  yeniOda(kod, { ev: true, eslesme, kimlik: kodUret(), zaman: Date.now(), oyun: { no: 1, sure, w: null, b: null, evRenk: renk, hamleler: [], kalan: null, sonuc: null, puanli: puanli && !!sure } });
+}
+export const odaKonuk = kod => yeniOda(kod, { ev: false, eslesme: true, kimlik: kodUret(), zaman: Date.now(), oyun: null });
 
 export class Oda {
   /** @param {{ mesaj: (m) => void, durum: (d: 'baglaniyor'|'acik'|'koptu') => void }} o */

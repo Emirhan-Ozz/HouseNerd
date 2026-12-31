@@ -29,14 +29,8 @@
 .rakip-r { position: relative; isolation: isolate; display: grid; place-items: end center; width: 100%; height: 108px; overflow: hidden; } .rakip-r .manzara { z-index: -1; transition: transform .4s cubic-bezier(.2, .8, .3, 1); } .rakip:hover .rakip-r .manzara { transform: scale(1.1); } .karsi .rakip .nerdy { width: 78px; margin: 0 0 5px; }
 .karsi .rakip-no { background: rgba(12, 14, 28, .72); color: #fff; } .karsi .rakip[aria-pressed="true"] { transform: translateY(-5px); }
 
-.oyun .rakip-kose { position: relative; z-index: 6; isolation: isolate; align-content: end; min-height: 300px; padding: 74px 14px 14px; border-radius: 22px; background: #1d2433; color: #fff; box-shadow: var(--shadow); }
-.oyun .rakip-kose .manzara { z-index: -2; border-radius: 22px; } .oyun .rakip-kose::before { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 46%; border-radius: 0 0 22px 22px; background: linear-gradient(transparent, rgba(12, 14, 28, .86) 52%); }
-.oyun .rakip-kose p { color: #fff; } .oyun .rakip-kose .nerdy { filter: drop-shadow(0 8px 6px rgba(10, 8, 30, .35)); }
-
 /* Mod kartlarının köşesinde iki taş: üstüne gelince birbirine hamle yapar */
-.kapi { min-height: 128px; align-content: end; } .kapi::after { opacity: .7; } .kapi > * { position: relative; z-index: 1; } .kapi > .kapi-tas { position: absolute; z-index: 0; right: 6px; bottom: -14px; width: 148px; height: 118px; opacity: 1; pointer-events: none; }
-.kapi-tas svg { position: absolute; bottom: 0; width: 88px; height: 88px; filter: drop-shadow(0 6px 5px rgba(10, 6, 30, .35)); transition: transform .4s cubic-bezier(.3, 1.6, .4, 1); } .kapi-tas svg:first-child { left: 0; transform: rotate(-9deg); } .kapi-tas svg:last-child { right: 0; bottom: 12px; transform: rotate(8deg); } .kapi:hover .kapi-tas svg:first-child { transform: translate(8px, -12px) rotate(8deg) scale(1.08); } .kapi:hover .kapi-tas svg:last-child { transform: translate(-3px, 4px) rotate(18deg); }
-.kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 128px); text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+
 
 /* Mat anı */
 .mat-isik { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), rgba(255, 226, 130, .3) 0 7%, transparent 14%, rgba(10, 8, 26, .74) 32%); animation: mat-isik 3.2s ease-out both; } @keyframes mat-isik { 0% { opacity: 0; } 14%, 72% { opacity: 1; } 100% { opacity: 0; } }
@@ -59,8 +53,6 @@
 @media (max-width: 720px) {
     .arena { min-height: 264px; border-radius: 22px; } .arena::after { background: linear-gradient(90deg, rgba(12, 14, 28, .78), rgba(12, 14, 28, .5) 46%, transparent 74%); }
     .arena .say { left: auto; right: 14%; max-width: 150px; } .arena .say::after { left: auto; right: 30px; }
-    .kapi { min-height: 84px; } .kapilar.uc .kapi { grid-template-columns: auto 1fr; column-gap: 14px; align-content: center; } .kapilar.uc .kapi-simge { grid-row: span 2; margin: 0; align-self: center; } .kapi > .kapi-tas { width: 112px; height: 84px; bottom: -8px; } .kapi-tas svg { width: 66px; height: 66px; } .kapi > span:not(.kapi-simge, .kapi-tas), .kapi b { max-width: calc(100% - 104px); }
-    .kapilar:not(.uc) .kapi { padding-bottom: 74px; } .kapilar:not(.uc) .kapi > span:not(.kapi-simge, .kapi-tas), .kapilar:not(.uc) .kapi b { max-width: none; }
     .arena-yazi { left: 18px; width: 52%; gap: 6px; } .arena-yazi p { font-size: .96rem; } .arena-n { left: 77%; width: 142px; }
     .kart-sahne { height: 156px; } .kart-sahne .nerdy { width: 104px; }
     .sonuc-sahne { width: calc(100% + 36px); height: 184px; margin-inline: -18px; } .sonuc-sahne .nerdy { width: 138px; }

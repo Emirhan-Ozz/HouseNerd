@@ -159,8 +159,8 @@ footer .gizlilik { max-width: 46em; margin: 0 auto 8px; font-size: 13px; opacity
 footer p:last-child { opacity: .82; letter-spacing: .02em; }
 
 /* ---------- yönetim paneli (assets/js/yonetim.js); düğmesi yalnız yöneticide görünür ---------- */
-.gok .kapi > .yonetim { padding: 5px 9px; }
-.gok .kapi > .yonetim svg { width: 27px; height: 27px; stroke-width: 2; }
+.gok .kapi > .yonetim { padding: 3px 7px; }
+.gok .kapi > .yonetim svg { width: 22px; height: 22px; stroke-width: 2; }
 /* panelin kendisi: yonetim.css */
 
 /* ---------- az hareket ---------- */
@@ -178,9 +178,10 @@ footer p:last-child { opacity: .82; letter-spacing: .02em; }
     .kapi:has(.yonetim:not([hidden])) .hesap span { display: none; } .kapi:has(.yonetim:not([hidden])) > .hesap { padding-inline: 8px; }
 }
 @media (max-width: 374px) {
-    .kapi { left: 8px; gap: 5px; padding-inline: 7px; max-width: calc(100% - 66px); } .gok .kapi > .yonetim { padding-inline: 7px; }
+    .kapi { gap: 5px; padding-inline: 7px; max-width: calc(100% - 66px); } .gok .kapi > .yonetim { padding-inline: 7px; }
     .gunes { width: 44px; height: 44px; right: 12px; }
 }
 /* parmakla basılan dil anahtarı */
-@media (max-width: 760px), (pointer: coarse) { .gok .kapi .dil { padding: 2px; } .gok .kapi .dil button { min-width: 40px; min-height: 40px; } }
-@media (max-width: 345px) { .gok .kapi > .hesap { padding-inline: 8px; } .gok .kapi > .hesap > svg { display: none; } }
+@media (max-width: 760px), (pointer: coarse) { .gok .kapi .dil { padding: 2px; } .gok .kapi .dil button { min-width: 40px; min-height: 40px; font-size: 15px; } }
+@media (max-width: 345px) { .gok .kapi > .hesap { padding-inline: 8px; } }
+@media (max-width: 405px) { .kapi:has(.yonetim:not([hidden])) { gap: 3px; padding-inline: 5px; max-width: calc(100% - 58px); } .gok .kapi:has(.yonetim:not([hidden])) > button { min-width: 40px; padding-inline: 4px; justify-content: center; } .gok .kapi:has(.yonetim:not([hidden])) .dil button { min-width: 34px; padding-inline: 4px; } }

@@ -1,18 +1,19 @@
 // Konum kurma: taşları tahtaya diz, oradan oyna ya da analiz et.
-import { Konum, BASLANGIC } from './satranc.js?v=32';
-import { Tahta } from './tahta.js?v=32';
-import { tasSvg, tasKodu } from './taslar.js?v=32';
-import { T, tasAdi } from './dil.js?v=32';
-import { $, $$, simge, bildir, kopyala } from './parca.js?v=32';
-import { analizYolu } from './baglanti.js?v=32';
-import { oyunBaslat } from './baslat.js?v=32';
-import { seciciHtml, seciciBagla } from './secici.js?v=32';
-import { cal } from './ses.js?v=32';
+import { Konum, BASLANGIC } from './satranc.js?v=35';
+import { Tahta } from './tahta.js?v=35';
+import { tasSvg, tasKodu } from './taslar.js?v=35';
+import { T, tasAdi } from './dil.js?v=35';
+import { $, $$, simge, bildir, kopyala } from './parca.js?v=35';
+import { analizYolu } from './baglanti.js?v=35';
+import { oyunBaslat } from './baslat.js?v=35';
+import { seciciHtml, seciciBagla } from './secici.js?v=35';
+import { cal } from './ses.js?v=35';
+import { oynaSekme } from './oyna-sekme.js?v=35';
 
 export default function (ana, { sorgu, baslik }) {
   baslik(T('Konum kur', 'Set up a position'));
   let taslar = {}, sira = 'w', rok = 'KQkq', elde = null;
-  ana.innerHTML = `<div class="analiz kur"><div class="orta"><div class="palet" data-r="b"></div><div class="tahta-yer"></div><div class="palet" data-r="w"></div></div>
+  ana.innerHTML = `${oynaSekme('kur')}<div class="analiz kur"><div class="orta"><div class="palet" data-r="b"></div><div class="tahta-yer"></div><div class="palet" data-r="w"></div></div>
     <section class="panel card"><h1>${T('Konum kur', 'Set up a position')}</h1>
       <h3>${T('Sıra kimde?', 'Who moves?')}</h3><div class="seg" id="kSira"><button type="button" data-s="w">${T('Beyaz', 'White')}</button><button type="button" data-s="b">${T('Siyah', 'Black')}</button></div>
       <h3>${T('Rok hakkı', 'Castling')}</h3><div class="rok-satir">${[['K', 'Beyaz kısa', 'White O-O'], ['Q', 'Beyaz uzun', 'White O-O-O'], ['k', 'Siyah kısa', 'Black O-O'], ['q', 'Siyah uzun', 'Black O-O-O']].map(([k, tr, en]) => `<label><input type="checkbox" data-rok="${k}"> ${T(tr, en)}</label>`).join('')}</div>
