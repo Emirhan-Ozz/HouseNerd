@@ -1,5 +1,5 @@
 // Gök kubbesi: renk geçişi, güneş ya da ay, bulut, yıldız, kutup ışığı. Aynı kubbeden ortam ışığı ve yansımalar da üretilir.
-import * as U from 'three'; import { ORTAK } from './malzeme.js?v=20';
+import * as U from 'three'; import { ORTAK, GOK } from './malzeme.js?v=21';
 export class Gok {
   constructor(sahne, r) {
     this.r = r; const u = this.u = { ust: { value: new U.Color() }, orta: { value: new U.Color() }, alt: { value: new U.Color() }, gunR: { value: new U.Color() }, gunY: { value: new U.Vector3(0, .3, -1) }, gunB: { value: .03 }, hale: { value: .5 }, bulut: { value: 0 }, bulR: { value: new U.Color('#ffffff') }, yildiz: { value: 0 }, kutup: { value: 0 }, kutR: { value: new U.Color('#3dffb0') }, kutR2: { value: new U.Color('#8f6bff') }, serit: { value: 0 }, ay: { value: 0 }, zaman: ORTAK.zaman };
@@ -10,8 +10,10 @@ export class Gok {
       if (kutup > 0.) { float x = atan(d.x, -d.z) * 2.2; float v = fb(vec2(x * 1.3 + zaman * .03, zaman * .05)); float e = smoothstep(.12, .3, y - v * .18) * smoothstep(.72, .28, y - v * .12); float s = .55 + .45 * sin(x * 16. + v * 22. + zaman * .5); c += mix(kutR, kutR2, smoothstep(.2, .55, y)) * e * s * kutup; }
       float dk = smoothstep(gunB * 1.06, gunB, a); if (serit > 0.) { float q = (d.y - g.y) / gunB; dk *= 1. - step(.0, -q + .25) * step(.5, fract(q * 4.5 + zaman * .12)) * serit; c = mix(c, mix(vec3(1.6, .25, .75), vec3(1.7, 1.15, .3), clamp(q * .5 + .5, 0., 1.)), dk); } else if (ay > 0.) { vec2 q = d.xy * 60.; float kr = smoothstep(.52, .7, gr(q * .55)) * .28; c = mix(c, gunR * (1.25 - kr), dk); } else c = mix(c, gunR * 3., dk);
       if (bulut > 0. && y > .01) { vec2 q = d.xz / (y + .22) * 1.15 + zaman * .006; float n = fb(q * 1.6), e = smoothstep(.62 - bulut * .3, .78 - bulut * .2, n); float ic = fb(q * 1.6 + vec2(.12, -.1)); c = mix(c, bulR * (.86 + .3 * smoothstep(.0, .3, n - ic + .1)), e * smoothstep(.01, .16, y) * .92); }
-      gl_FragColor = vec4(c, 1.); }` }); this.mesh = new U.Mesh(new U.SphereGeometry(200, 48, 24), m); this.mesh.frustumCulled = false; this.mesh.renderOrder = -10; sahne.add(this.mesh); this.pm = new U.PMREMGenerator(r); this.ic = new U.Scene();
+      gl_FragColor = vec4(c, 1.); }` }); this.mesh = new U.Mesh(new U.SphereGeometry(200, 48, 24), m); this.mesh.frustumCulled = false; this.mesh.renderOrder = -10; sahne.add(this.mesh); this.pm = new U.PMREMGenerator(r); this.ic = new U.Scene(); GOK.u = u;
   }
+  /** Göğün tam ufuktaki rengi: sis bununla aynı olunca uzaktaki her şey göğe karışır */
+  ufuk(c) { return c.copy(this.u.alt.value).lerp(this.u.orta.value, .216); }
   /** h: { ust, orta, alt, gunR, gunY, gunB, hale, bulut, bulR, yildiz, kutup, kutR, kutR2, serit, ay } */
   kur(h) { const u = this.u; for (const k of ['ust', 'orta', 'alt', 'gunR', 'bulR', 'kutR', 'kutR2']) if (h[k]) u[k].value.set(h[k]); u.gunY.value.set(...(h.gunY || [0, .3, -1])).normalize(); for (const [k, v] of [['gunB', .03], ['hale', .5], ['bulut', 0], ['yildiz', 0], ['kutup', 0], ['serit', 0], ['ay', 0]]) u[k].value = h[k] ?? v; this.rt?.dispose(); const p = this.mesh.parent; this.ic.add(this.mesh); this.rt = this.pm.fromScene(this.ic, .04, 1, 500); p.add(this.mesh); return this.rt.texture; }
 }

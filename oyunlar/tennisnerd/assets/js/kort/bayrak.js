@@ -1,0 +1,6 @@
+// Türk bayrağı (yalnız iki bayram kortu yükler). Ölçüler Türk Bayrağı Kanunu'ndan: en G, boy 1,5 G; ay ve yıldızın yerleri G'nin oranıdır.
+import { bayrakG, poli } from '../kurucu.js?v=21';
+const PI = Math.PI, B = '#ffffff', KZ = '#e30a17';
+export const bayrak = (c, W, H) => { const G = H, s = (x, r) => { c.beginPath(); c.arc(x * G, H / 2, r * G, 0, PI * 2); c.fill(); }; c.fillStyle = KZ; c.fillRect(0, 0, W, H); c.fillStyle = B; s(.5, .25); c.fillStyle = KZ; s(.5625, .2); const x = .8208 * G, l = []; for (let i = 0; i < 10; i++) { const a = PI + i * PI / 5, q = G * (i % 2 ? .125 * .382 : .125); l.push(x + Math.cos(a) * q, H / 2 + Math.sin(a) * q); } poli(c, l, B); };
+/** Dalgalanan bayraklar. l: [[x, y, z, ry], …] (direk tarafının ortası); h: bayrağın eni; direk: direğin bayrağın altından aşağı uzunluğu */
+export const bayraklar = (k, l, h, direk = 0) => { const { g, t } = bayrakG(h * 1.5, h, bayrak), m = k.mat({ bayrak: 1, cift: 1, puruz: .8 }); t.anisotropy = 8; m.map = t; k.atilacak.push(t); k.cok(g, l, { mal: m }); if (direk) k.cok(q => q.s(0, (h * .6 - direk - h / 2) / 2, 0, .022 * h + .02, .03 * h + .03, h * 1.1 + direk, '#e8ecf2', { n: 9 }).o(0, h * .62, 0, .07 * h, .07 * h, .07 * h, '#ffd23f', { n: 9 }), l.map(q => [q[0], q[1], q[2], q[3]])); };

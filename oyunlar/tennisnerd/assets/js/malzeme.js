@@ -1,6 +1,10 @@
 // Parlak oyuncak malzemesi: köşe renkleri, gökten yansıma, kenar ışığı, köşeden ışıma. Seyirci türü topu gözüyle izler, sayı olunca zıplar.
 import * as U from 'three';
-export const ORTAK = { zaman: { value: 0 }, topY: { value: new U.Vector3() }, cosku: { value: 0 }, kenarR: { value: new U.Color('#ffffff') }, kenarG: { value: .35 }, isiK: { value: 1 } };
+export const ORTAK = { zaman: { value: 0 }, topY: { value: new U.Vector3() }, cosku: { value: 0 }, kenarR: { value: new U.Color('#ffffff') }, kenarG: { value: .35 }, isiK: { value: 1 }, don: { value: 1 } };
+/** Göğün renkleri (gok.js doldurur). Su ve öteki yüzeyler uzakta tam göğün rengine döner, ufukta dikiş kalmaz. don: konuk için dönen kortta -1 */
+export const GOK = { u: null }; export const gokU = () => { const u = GOK.u; return { gUst: u.ust, gOrta: u.orta, gAlt: u.alt, gGunR: u.gunR, gGunY: u.gunY, gHale: u.hale, don: ORTAK.don, zaman: ORTAK.zaman }; };
+export const GOKF = `uniform vec3 gUst, gOrta, gAlt, gGunR, gGunY; uniform float gHale, don, zaman; vec3 gokR(vec3 d){ d = normalize(d); d.xz *= don; float y = max(d.y, 0.); vec3 c = mix(gAlt, mix(gOrta, gUst, smoothstep(.02, .62, y)), smoothstep(-.06, .14, y)); float k = max(dot(d, normalize(gGunY)), 0.); return c + gGunR * gHale * (pow(k, 90.) * .55 + pow(k, 9.) * .28); }
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float gr(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); } float fb(vec2 p){ float a = 0., g = .5; for (int i = 0; i < 4; i++) { a += g * gr(p); p = p * 2.03 + 7.; g *= .5; } return a; }`;
 /** o: { puruz, metal, sallan: rüzgâr payı, seyirci, saydam, cift } */
 export function vinil(o = {}) {
   const m = new U.MeshStandardMaterial({ vertexColors: true, roughness: o.puruz ?? .52, metalness: o.metal ?? 0, transparent: !!o.saydam, opacity: o.saydam || 1, side: o.cift ? U.DoubleSide : U.FrontSide, envMapIntensity: o.yansi ?? .85 }); m.kendi = { parR: { value: new U.Color('#ffffff') }, parG: { value: 0 }, sol: { value: 0 } };
