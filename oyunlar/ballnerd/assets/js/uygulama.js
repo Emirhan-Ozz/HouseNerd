@@ -1,17 +1,17 @@
 // 8BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=22';
-import { T, dil } from './dil.js?v=22';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=22';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=31';
-import { ses } from './ses.js?v=22'; import { oda } from './oda.js?v=22'; import { azHareket } from './parca.js?v=22';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=23';
+import { T, dil } from './dil.js?v=23';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=23';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=32';
+import { ses } from './ses.js?v=23'; import { oda, salonHazir } from './oda.js?v=23'; import { azHareket } from './parca.js?v=23'; import { YER } from './salonlar.js?v=23';
 const kok = document.documentElement;
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=31').catch(() => {});
-const SAYFA = { '': () => import('./sayfa-ana.js?v=22'), rakip: () => import('./sayfa-rakip.js?v=22'), mac: () => import('./sayfa-mac.js?v=22'), ikili: () => import('./sayfa-ikili.js?v=22'), canli: () => import('./sayfa-canli.js?v=22'), okul: () => import('./sayfa-okul.js?v=22'), gunluk: () => import('./sayfa-gunluk.js?v=22'), dakika: () => import('./sayfa-dakika.js?v=22'), dolap: () => import('./sayfa-dolap.js?v=22'), gecmis: () => import('./sayfa-gecmis.js?v=22'), profil: () => import('./sayfa-gecmis.js?v=22') };
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=32').catch(() => {});
+const SAYFA = { '': () => import('./sayfa-ana.js?v=23'), rakip: () => import('./sayfa-rakip.js?v=23'), mac: () => import('./sayfa-mac.js?v=23'), ikili: () => import('./sayfa-ikili.js?v=23'), canli: () => import('./sayfa-canli.js?v=23'), okul: () => import('./sayfa-okul.js?v=23'), gunluk: () => import('./sayfa-gunluk.js?v=23'), dakika: () => import('./sayfa-dakika.js?v=23'), dolap: () => import('./sayfa-dolap.js?v=23'), gecmis: () => import('./sayfa-gecmis.js?v=23'), profil: () => import('./sayfa-gecmis.js?v=23') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
   oyun: 'ballnerd', ad: '8BallNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Bilardo salonu', 'Pool hall'], simge: 'assets/img/simge.svg' }, kendiSahne: true, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
-  sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(),
+  sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(), temaYeri: YER, temaSimge: t => `assets/img/tema/${t}.svg?v=23`,
 });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion'], ...eko.ayarlar], YARDIM = [['Kapalı', 'Off'], ['Kısa', 'Short'], ['Tam', 'Full']];
 export function ayarlar() {
@@ -37,9 +37,9 @@ let kapat = null, sira = 0;
 export async function git(ayni = false) {
   if (location.hash === '#/siralama') history.replaceState(history.state, '', '#/gecmis');
   const [yol, soru] = location.hash.replace(/^#\/?/, '').split('?'), [ad, ...ek] = yol.split('/'), no = ++sira, ana = $('#main'), s = SAYFA[ad] ? ad : ''; try { kapat?.(); } catch (e) { console.error(e); } kapat = null; $$('dialog[open]').forEach(d => d.close()); menu(s, OYUNDA.has(s) || (s === 'okul' || s === 'gunluk') && ek.length > 0);
-  let m; try { m = await SAYFA[s](); } catch (e) { console.error(e); ana.innerHTML = `<section class="levha dar"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; } if (no !== sira) return;
+  let m; try { [m] = await Promise.all([SAYFA[s](), salonHazir]); } catch (e) { console.error(e); ana.innerHTML = `<section class="levha dar"><h1>${T('Sayfa açılamadı', 'Could not open the page')}</h1><p>${T('Bağlantını kontrol edip yenile.', 'Check your connection and reload.')}</p><a class="dug ana" href="./">${T('Yenile', 'Reload')}</a></section>`; return; } if (no !== sira) return;
   const ic = document.createElement('div'); ic.className = 'ic'; ana.replaceChildren(ic); ana.className = 's-' + (s || 'ana'); kok.dataset.sayfa = s || 'ana'; if (!ayni) scrollTo(0, 0); const baslik = b => { document.title = (b ? b + ' · ' : '') + '8BallNerd'; }; baslik('');
-  const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2 }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
+  const k = await m.default(ic, { yol: ad === 'profil' ? ek : ek.map(decodeURIComponent), soru: new URLSearchParams(soru || ''), baslik, sayfa: s, git: git2, temaSec: eko.temaSec }) || null; if (no !== sira) { k?.(); return; } kapat = k; canlandir(ana); const lv = !kok.classList.contains('oyunda') && $('.levha', ic); eko.sayfa({ onune: lv, kap: lv });
 }
 addEventListener('hashchange', () => git());
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };

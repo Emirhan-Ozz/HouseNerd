@@ -1,7 +1,7 @@
 // Kurbağa Korosu: kurbağalar söyler, sen tekrar edersin. Şef "tersten" derse sondan başa.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, sv, koyu, acik } from '../cizgi.js?v=21';
-import { gece } from '../sahneler.js?v=21';
-import { esya } from '../esya.js?v=21';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, sv, koyu, acik } from '../cizgi.js?v=22';
+import { gece } from '../sahneler.js?v=22';
+import { esya } from '../esya.js?v=22';
 const RENK = ['#5fc26b', '#ffc933', '#ff8a4c', '#ff7f9c', '#a98af0', '#56b7f0'], SES = [262, 330, 392, 440, 523, 659];
 export default function (o) {
   const { W, H, T, dik, ust } = o, n = 6, su = ust + (H - ust) * (dik ? .24 : .3), yer6 = i => (dik ? [W * (.27 + .46 * (i % 2)), su + (H - su) * (.2 + .3 * Math.floor(i / 2))] : [W / 2 + (i % 3 - 1) * Math.min(W * .27, 270), su + (H - su) * (i < 3 ? .27 : .74)]), RK = dik ? 96 : 84, YR = Array.from({ length: n }, (_, i) => yer6(i));

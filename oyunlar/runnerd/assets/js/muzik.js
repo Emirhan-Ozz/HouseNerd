@@ -1,6 +1,6 @@
 // Müzik motoru: sarkilar.js'teki notayı çalar. Dosya yok; vurmalılar ve teller bir kez hesaplanıp saklanır, öteki çalgılar osilatörle üretilir.
 // Koşu hızlandıkça tempo artar ve yeni katmanlar girer; mekân değişince ölçü sonunda öteki şarkıya geçilir. Şarkı geri gelince kaldığı yerin ardından sürer.
-import { SARKI, LISTE, ac as notaAc } from './sarkilar.js?v=21';
+import { SARKI, LISTE, ac as notaAc } from './sarkilar.js?v=22';
 const f = m => 440 * 2 ** ((m - 69) / 12), { sin, exp, PI, random: R, min, max, floor } = Math;
 /** Bölümler: [kısım, doluluk]. mola: davul çekilir, dört ölçü sonra yükselip geri gelir */
 const SIRA = [['A', 0], ['A', 1], ['B', 1], ['mola', 0], ['B', 2], ['A', 2], ['mola', 1], ['A', 1], ['B', 2]];

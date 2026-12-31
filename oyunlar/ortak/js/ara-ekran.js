@@ -1,9 +1,9 @@
 // Oyuncu arama penceresi (WordNerd'deki aramanın aynısı). Hesaplar WordNerd ile ortak sunucudadır: search_users bulur, set_follow takip eder.
 // Arkadaşlar bu tarayıcıdaki listeden gelir (arkadas.js). Son aramalar da WordNerd ile ortaktır: localStorage "wn_searches_<hesap>", biçimi suggest.js'teki gibi [{ q, user }].
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=31';
-import { arkadaslar, acikMi, YER, hesapAdiMi } from './arkadas.js?v=31';
-import { arkadasPencere } from './arkadas-ekran.js?v=31';
-import { ikon } from './ikon.js?v=31';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=32';
+import { arkadaslar, acikMi, YER, hesapAdiMi } from './arkadas.js?v=32';
+import { arkadasPencere } from './arkadas-ekran.js?v=32';
+import { ikon } from './ikon.js?v=32';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), kucuk = s => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i');
 const COK = 5, SATIR = 20, SURE = 12000;
@@ -57,7 +57,7 @@ export function araPencere(C) {
   }
   // Kayıtlı avatarı olan Nerdy yerine kendi yüzüyle görünür
   async function yuzler() {
-    if (!$('[data-yuz]')) return; try { await import('./wordnerd-avatar.js?v=31'); } catch { return; }
+    if (!$('[data-yuz]')) return; try { await import('./wordnerd-avatar.js?v=32'); } catch { return; }
     for (const y of d.querySelectorAll('[data-yuz]')) { try { y.innerHTML = window.WN.avatarSVG(JSON.parse(y.dataset.yuz)); y.classList.add('resim'); } catch { /* Nerdy kalır */ } y.removeAttribute('data-yuz'); }
   }
 

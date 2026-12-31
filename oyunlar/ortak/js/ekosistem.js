@@ -1,17 +1,19 @@
 // NerdHouse ekosistemi: bir oyun yalnızca bu dosyayı çağırır. Temalar, dil düğmesi, giriş düğmesi, arkadaşlar, NerdHouse'e dönüş düğmesi ve sayfada gezen Nerdy buradan gelir.
 // Yeni bir oyuna nasıl takılacağı: ../../README.md, "Ortak paket" bölümü.
-import { ikon, BAYRAK } from './ikon.js?v=31';
-import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=31';
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=31';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=31';
-import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=31';
-import { evKoy } from './ev.js?v=31'; import './yakinlik.js?v=31'; import { serinKur } from './serin.js?v=31';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=31'; import { araKur, araDugmesi, araTazele } from './ara.js?v=31';
+import { ikon, BAYRAK } from './ikon.js?v=32';
+import { temaKur, temaDugmeleri, temaSec, tazele, cubukRengi, bayramAyari } from './tema.js?v=32';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=32';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=32';
+import { hayatKur, hayatSayfa, hayatAyari } from './hayat.js?v=32';
+import { evKoy } from './ev.js?v=32'; import './yakinlik.js?v=32'; import { serinKur } from './serin.js?v=32';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=32'; import { araKur, araDugmesi, araTazele } from './ara.js?v=32';
 
 /** c: {
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili
  *    kendi: { ad: ['Şekerci', 'Candy shop'], simge: 'assets/img/simge.svg' },  oyunun kendi görünümü (yoksa verilmez)
  *    kendiSahne: true,                                                göz düğmesi kendi görünümde de işe yarıyorsa
+ *    temaYeri: { aqua: ['Denizaltı', 'Submarine'] },                 temanın bu oyundaki yeri; listede ortak adın altında yazar
+ *    temaSimge: t => 'assets/img/tema/' + t + '.svg',                 listede ortak simgenin yerine oyunun kendi resmi
  *    azHareket, pencere, sor, bildir, kopyala, canlandir,             oyunun parca.js'indeki araçlar
  *    dilSec(yeni), sonuc(), mesgul(), ipucu() }                       dil değişince ne olacağı; günün sonucu; oyun sürüyor mu; Nerdy'nin fısıltıları
  */

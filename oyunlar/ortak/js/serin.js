@@ -2,7 +2,7 @@
 // Dinlenirken <html> "dinlen" sınıfını alır (nerdy.js duran Nerdy'yi çizmez). ekosistem.js ve arkadaslik.js kurar. WordNerd'deki karşılığı common.js'in sonundadır.
 // Oyunların Node'da koşan testleri de bu dosyayı yükler: orada pencere yoktur
 export const TELEFON = !!globalThis.matchMedia?.('(pointer: coarse)').matches;
-const kok = globalThis.document?.documentElement, SUS = '.theme-fx, .gok, .bina, .s-ana', OYUNDA = 6000; let BOSTA = 15000, son = performance.now(), basi = son, duran = [], mesgul = null;
+const kok = globalThis.document?.documentElement, SUS = '.theme-fx, .oyun-manzara, .gok, .bina, .s-ana', OYUNDA = 6000; let BOSTA = 15000, son = performance.now(), basi = son, duran = [], mesgul = null;
 /** Son dokunuştan bu yana geçen süre (ms) */
 export const dokunulmadi = () => performance.now() - son;
 // Yalnız süsler: manzara, çizimlerin içindeki kıpırtılar, ana sayfaların resimleri. Bekleme halkası, sayaç gibi bir şey anlatan hareketler sürer.

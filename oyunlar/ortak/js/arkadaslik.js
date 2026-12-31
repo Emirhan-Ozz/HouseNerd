@@ -1,9 +1,9 @@
 // Ortak paketin hafif girişi: oyuncu arama, giriş düğmesi, arkadaşlar ve NerdHouse'e dönüş düğmesi. Kendi dünyası, kendi menüsü ve kendi renkleri olan oyunlar (RunNerd, FastNerd, BlockNerd, FightNerd),
 // apartmanın ana sayfası ve WordNerd bunu çağırır; temaları ve sayfada gezen Nerdy'yi de isteyenler ekosistem.js'i kullanır.
-import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=31';
-import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=31';
-import { evKoy } from './ev.js?v=31'; import './yakinlik.js?v=31'; import { serinKur } from './serin.js?v=31';
-import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=31'; import { araKur, araDugmesi, araTazele } from './ara.js?v=31';
+import { arkadasKur, sonucYaz, bilgiYenile } from './arkadas.js?v=32';
+import { ekranKur, arkadasDugmesi, arkadasPencere, rozet, yaris } from './arkadas-ekran.js?v=32';
+import { evKoy } from './ev.js?v=32'; import './yakinlik.js?v=32'; import { serinKur } from './serin.js?v=32';
+import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=32'; import { araKur, araDugmesi, araTazele } from './ara.js?v=32';
 
 /** c: { oyun, ad, D, sakla, T, pencere, sor, bildir, kopyala, sonuc(), mesgul() }: ekosistem.js'teki adlarla aynı, yalnızca daha azı. bosta: süslerin kaç ms sonra dineceği (serin.js).
  *  canlandir verilmezse Nerdy'leri kendisi çizer; bunun için sayfada ortak/js/nerdy.js ve ortak/css/arkadas.css bulunmalıdır. */

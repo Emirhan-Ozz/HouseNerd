@@ -1,6 +1,6 @@
 /* TennisNerd: arayüz kort boyasıyla çizilir. Düz renk, kalın beyaz çizgi, köşeler keskin; tek yuvarlak şey toptur (ana düğme). Renkler arka plandaki 3D korttan gelir. */
 :root { --bf: 'Anybody', 'Arial Black', Impact, sans-serif; --gf: 'Albert Sans', system-ui, sans-serif; --bar: 60px; --top: #dfff3f; --ty: #1c2606; --yay: cubic-bezier(.2, 1.5, .4, 1); --topdoku: radial-gradient(circle at -13px 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px), radial-gradient(circle at calc(100% + 13px) 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px); color-scheme: dark }
-:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=19"); }
+:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=20"); }
 /* koyulaştırılmış kort renkleri: üstlerine beyaz yazı okunur (en az 4,9'a 1) */
 [data-theme=classic] { --kort: #367c50; --dis: #2f6f86; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #143028 }
 [data-theme=nisan23] { --kort: #2872ab; --dis: #71608a; --masa: #a0538b; --vurgu: #ffd23f; --koyu: #12406b }

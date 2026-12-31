@@ -1,7 +1,7 @@
 // Yeni oyun kaydı açar ve oyun sayfasına gider.
-import { D, sakla, yeniId, oyunEkle } from './kayit.js?v=34';
-import { BASLANGIC } from './satranc.js?v=34';
-import { eskiGecmisiAktar } from './gecmis.js?v=34';
+import { D, sakla, yeniId, oyunEkle } from './kayit.js?v=35';
+import { BASLANGIC } from './satranc.js?v=35';
+import { eskiGecmisiAktar } from './gecmis.js?v=35';
 export function oyunBaslat({ tur = 'bot', fen = BASLANGIC, seviye = D.son.seviye, sure = D.son.sure, renk = D.son.renk } = {}) {
   void eskiGecmisiAktar();
   if (tur === 'bot') Object.assign(D.son, { seviye, sure });

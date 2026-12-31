@@ -5,113 +5,113 @@
   --bg-top: #1d4a3c; --bg: #17352c; --bg-bottom: #0f241e; --surface: #17352c; --surface-2: #214639; --text: #fdf4e3; --muted: #bccfc0; --border: #3a6453;
   --accent: #f0b45c; --on-accent: #2e1a05; --accent-ink: #ffcf85; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #f1dcb4; --koyu: #7d4f2f; --son: 255, 190, 70; --sahne: url("../img/tema/salon.webp?v=34"); --sahne-dar: url("../img/tema/salon-dar.webp?v=34");
+  --acik: #f1dcb4; --koyu: #7d4f2f; --son: 255, 190, 70; --sahne: url("../img/tema/salon.webp?v=35"); --sahne-dar: url("../img/tema/salon-dar.webp?v=35");
 }
-[data-tema="salon"] .ek-tema-r, [data-theme="salon"] .ek-tema-d .ek-tema-r { content: url("../img/tema/salon-kucuk.webp?v=34"); }
+[data-tema="salon"] .ek-tema-r, [data-theme="salon"] .ek-tema-d .ek-tema-r { content: url("../img/tema/salon-kucuk.webp?v=35"); }
 [data-theme="classic"] {
   color-scheme: light; --shade: 24, 44, 96; --shade-a: .13;
   --bg-top: #dde4f1; --bg: #d3dbea; --bg-bottom: #c3cee2; --surface: #f3f5fa; --surface-2: #e5eaf4; --text: #222b45; --muted: #55607d; --border: #c5cfe2;
   --accent: #3d5fb3; --on-accent: #ffffff; --accent-ink: #34529c; --ok-ink: #1c7a3c; --danger: #c01f33;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #e2e7f0; --koyu: #7189bb; --son: 226, 170, 96; --sahne: url("../img/tema/classic.webp?v=34"); --sahne-dar: url("../img/tema/classic-dar.webp?v=34");
+  --acik: #e2e7f0; --koyu: #7189bb; --son: 226, 170, 96; --sahne: url("../img/tema/classic.webp?v=35"); --sahne-dar: url("../img/tema/classic-dar.webp?v=35");
 }
-[data-tema="classic"] .ek-tema-r, [data-theme="classic"] .ek-tema-d .ek-tema-r { content: url("../img/tema/classic-kucuk.webp?v=34"); }
+[data-tema="classic"] .ek-tema-r, [data-theme="classic"] .ek-tema-d .ek-tema-r { content: url("../img/tema/classic-kucuk.webp?v=35"); }
 [data-theme="classic-dark"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #332a26; --bg: #1f1a18; --bg-bottom: #181412; --surface: #2a2421; --surface-2: #372f2b; --text: #ebe1d9; --muted: #b8a89d; --border: #4b403a;
   --accent: #d3936f; --on-accent: #2a1308; --accent-ink: #e0ab8d; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #d8c3b3; --koyu: #8c6350; --son: 214, 178, 104; --sahne: url("../img/tema/classic-dark.webp?v=34"); --sahne-dar: url("../img/tema/classic-dark-dar.webp?v=34");
+  --acik: #d8c3b3; --koyu: #8c6350; --son: 214, 178, 104; --sahne: url("../img/tema/classic-dark.webp?v=35"); --sahne-dar: url("../img/tema/classic-dark-dar.webp?v=35");
 }
-[data-tema="classic-dark"] .ek-tema-r, [data-theme="classic-dark"] .ek-tema-d .ek-tema-r { content: url("../img/tema/classic-dark-kucuk.webp?v=34"); }
+[data-tema="classic-dark"] .ek-tema-r, [data-theme="classic-dark"] .ek-tema-d .ek-tema-r { content: url("../img/tema/classic-dark-kucuk.webp?v=35"); }
 [data-theme="aqua"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #0a5a80; --bg: #063a55; --bg-bottom: #032638; --surface: #06334f; --surface-2: #0c4767; --text: #eafcff; --muted: #a6d6e4; --border: #1d6a8a;
   --accent: #35dcd4; --on-accent: #00302f; --accent-ink: #7ff0ea; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #dcf5f2; --koyu: #2f8db0; --son: 255, 214, 110; --sahne: url("../img/tema/aqua.webp?v=34"); --sahne-dar: url("../img/tema/aqua-dar.webp?v=34");
+  --acik: #dcf5f2; --koyu: #2f8db0; --son: 255, 214, 110; --sahne: url("../img/tema/aqua.webp?v=35"); --sahne-dar: url("../img/tema/aqua-dar.webp?v=35");
 }
-[data-tema="aqua"] .ek-tema-r, [data-theme="aqua"] .ek-tema-d .ek-tema-r { content: url("../img/tema/aqua-kucuk.webp?v=34"); }
+[data-tema="aqua"] .ek-tema-r, [data-theme="aqua"] .ek-tema-d .ek-tema-r { content: url("../img/tema/aqua-kucuk.webp?v=35"); }
 [data-theme="neon"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #1a0b3a; --bg: #0c0620; --bg-bottom: #050210; --surface: #120b24; --surface-2: #1f1539; --text: #f7f0ff; --muted: #b9acda; --border: #3f2d6b;
   --accent: #ff4fd4; --on-accent: #30002a; --accent-ink: #ff8ae4; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #dccfff; --koyu: #6b3fd6; --son: 0, 255, 213; --sahne: url("../img/tema/neon.webp?v=34"); --sahne-dar: url("../img/tema/neon-dar.webp?v=34");
+  --acik: #dccfff; --koyu: #6b3fd6; --son: 0, 255, 213; --sahne: url("../img/tema/neon.webp?v=35"); --sahne-dar: url("../img/tema/neon-dar.webp?v=35");
 }
-[data-tema="neon"] .ek-tema-r, [data-theme="neon"] .ek-tema-d .ek-tema-r { content: url("../img/tema/neon-kucuk.webp?v=34"); }
+[data-tema="neon"] .ek-tema-r, [data-theme="neon"] .ek-tema-d .ek-tema-r { content: url("../img/tema/neon-kucuk.webp?v=35"); }
 [data-theme="chill"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #7a3a3a; --bg: #3e1f2a; --bg-bottom: #24121c; --surface: #381d27; --surface-2: #4b2a35; --text: #fff2e6; --muted: #e0bbab; --border: #70495a;
   --accent: #ff9a5a; --on-accent: #3a1400; --accent-ink: #ffb88a; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #f6dcb8; --koyu: #b5653f; --son: 255, 232, 120; --sahne: url("../img/tema/chill.webp?v=34"); --sahne-dar: url("../img/tema/chill-dar.webp?v=34");
+  --acik: #f6dcb8; --koyu: #b5653f; --son: 255, 232, 120; --sahne: url("../img/tema/chill.webp?v=35"); --sahne-dar: url("../img/tema/chill-dar.webp?v=35");
 }
-[data-tema="chill"] .ek-tema-r, [data-theme="chill"] .ek-tema-d .ek-tema-r { content: url("../img/tema/chill-kucuk.webp?v=34"); }
+[data-tema="chill"] .ek-tema-r, [data-theme="chill"] .ek-tema-d .ek-tema-r { content: url("../img/tema/chill-kucuk.webp?v=35"); }
 [data-theme="ruby"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #5e0c25; --bg: #2c0714; --bg-bottom: #14020a; --surface: #2b0815; --surface-2: #410e21; --text: #fff0f3; --muted: #e6aebb; --border: #6d1d37;
   --accent: #ff5f82; --on-accent: #35000f; --accent-ink: #ff9bb0; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #fbdfe3; --koyu: #b3284a; --son: 255, 214, 110; --sahne: url("../img/tema/ruby.webp?v=34"); --sahne-dar: url("../img/tema/ruby-dar.webp?v=34");
+  --acik: #fbdfe3; --koyu: #b3284a; --son: 255, 214, 110; --sahne: url("../img/tema/ruby.webp?v=35"); --sahne-dar: url("../img/tema/ruby-dar.webp?v=35");
 }
-[data-tema="ruby"] .ek-tema-r, [data-theme="ruby"] .ek-tema-d .ek-tema-r { content: url("../img/tema/ruby-kucuk.webp?v=34"); }
+[data-tema="ruby"] .ek-tema-r, [data-theme="ruby"] .ek-tema-d .ek-tema-r { content: url("../img/tema/ruby-kucuk.webp?v=35"); }
 [data-theme="forest"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #2f6a4c; --bg: #173626; --bg-bottom: #0c2016; --surface: #142b20; --surface-2: #1f3f2f; --text: #f1f8ec; --muted: #b4ceb8; --border: #37634d;
   --accent: #b6e36a; --on-accent: #1b2c05; --accent-ink: #cbef8e; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #ecebcd; --koyu: #5b8551; --son: 255, 226, 90; --sahne: url("../img/tema/forest.webp?v=34"); --sahne-dar: url("../img/tema/forest-dar.webp?v=34");
+  --acik: #ecebcd; --koyu: #5b8551; --son: 255, 226, 90; --sahne: url("../img/tema/forest.webp?v=35"); --sahne-dar: url("../img/tema/forest-dar.webp?v=35");
 }
-[data-tema="forest"] .ek-tema-r, [data-theme="forest"] .ek-tema-d .ek-tema-r { content: url("../img/tema/forest-kucuk.webp?v=34"); }
+[data-tema="forest"] .ek-tema-r, [data-theme="forest"] .ek-tema-d .ek-tema-r { content: url("../img/tema/forest-kucuk.webp?v=35"); }
 [data-theme="retro"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #6a1f8a; --bg: #2a1056; --bg-bottom: #120530; --surface: #1c0c3e; --surface-2: #2d175a; --text: #fdf0ff; --muted: #cdb4ee; --border: #582e98;
   --accent: #ff6bb0; --on-accent: #3a001c; --accent-ink: #ff9ccb; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #ffdcee; --koyu: #a044b8; --son: 95, 243, 255; --sahne: url("../img/tema/retro.webp?v=34"); --sahne-dar: url("../img/tema/retro-dar.webp?v=34");
+  --acik: #ffdcee; --koyu: #a044b8; --son: 95, 243, 255; --sahne: url("../img/tema/retro.webp?v=35"); --sahne-dar: url("../img/tema/retro-dar.webp?v=35");
 }
-[data-tema="retro"] .ek-tema-r, [data-theme="retro"] .ek-tema-d .ek-tema-r { content: url("../img/tema/retro-kucuk.webp?v=34"); }
+[data-tema="retro"] .ek-tema-r, [data-theme="retro"] .ek-tema-d .ek-tema-r { content: url("../img/tema/retro-kucuk.webp?v=35"); }
 [data-theme="gold"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #352d1e; --bg: #201b13; --bg-bottom: #18140d; --surface: #2a241a; --surface-2: #383023; --text: #ebe3d0; --muted: #b9ac8f; --border: #4d432f;
   --accent: #d3b26a; --on-accent: #2a2008; --accent-ink: #dcc289; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #ddd0b1; --koyu: #94784a; --son: 236, 236, 222; --sahne: url("../img/tema/gold.webp?v=34"); --sahne-dar: url("../img/tema/gold-dar.webp?v=34");
+  --acik: #ddd0b1; --koyu: #94784a; --son: 236, 236, 222; --sahne: url("../img/tema/gold.webp?v=35"); --sahne-dar: url("../img/tema/gold-dar.webp?v=35");
 }
-[data-tema="gold"] .ek-tema-r, [data-theme="gold"] .ek-tema-d .ek-tema-r { content: url("../img/tema/gold-kucuk.webp?v=34"); }
+[data-tema="gold"] .ek-tema-r, [data-theme="gold"] .ek-tema-d .ek-tema-r { content: url("../img/tema/gold-kucuk.webp?v=35"); }
 [data-theme="stardust"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #4a1f8a; --bg: #1c0d44; --bg-bottom: #0c0424; --surface: #180b3a; --surface-2: #281650; --text: #f8f0ff; --muted: #c8b7ec; --border: #4d3289;
   --accent: #ff8ad0; --on-accent: #3d0026; --accent-ink: #ffb0e0; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #e5dfff; --koyu: #6a55c9; --son: 255, 214, 120; --sahne: url("../img/tema/stardust.webp?v=34"); --sahne-dar: url("../img/tema/stardust-dar.webp?v=34");
+  --acik: #e5dfff; --koyu: #6a55c9; --son: 255, 214, 120; --sahne: url("../img/tema/stardust.webp?v=35"); --sahne-dar: url("../img/tema/stardust-dar.webp?v=35");
 }
-[data-tema="stardust"] .ek-tema-r, [data-theme="stardust"] .ek-tema-d .ek-tema-r { content: url("../img/tema/stardust-kucuk.webp?v=34"); }
+[data-tema="stardust"] .ek-tema-r, [data-theme="stardust"] .ek-tema-d .ek-tema-r { content: url("../img/tema/stardust-kucuk.webp?v=35"); }
 [data-theme="ekim29"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #7a1022; --bg: #3a0710; --bg-bottom: #1c0308; --surface: #38070f; --surface-2: #520e1b; --text: #fff6f4; --muted: #f2bfbf; --border: #86232f;
   --accent: #ffffff; --on-accent: #a3001a; --accent-ink: #ffd0d0; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #fff0ee; --koyu: #c62035; --son: 255, 212, 90; --sahne: url("../img/tema/ekim29.webp?v=34"); --sahne-dar: url("../img/tema/ekim29-dar.webp?v=34");
+  --acik: #fff0ee; --koyu: #c62035; --son: 255, 212, 90; --sahne: url("../img/tema/ekim29.webp?v=35"); --sahne-dar: url("../img/tema/ekim29-dar.webp?v=35");
 }
-[data-tema="ekim29"] .ek-tema-r, [data-theme="ekim29"] .ek-tema-d .ek-tema-r { content: url("../img/tema/ekim29-kucuk.webp?v=34"); }
+[data-tema="ekim29"] .ek-tema-r, [data-theme="ekim29"] .ek-tema-d .ek-tema-r { content: url("../img/tema/ekim29-kucuk.webp?v=35"); }
 [data-theme="nisan23"] {
   color-scheme: light; --shade: 24, 44, 96; --shade-a: .13;
   --bg-top: #bfe6ff; --bg: #e2f4ff; --bg-bottom: #cdeec0; --surface: #ffffff; --surface-2: #ecf7ff; --text: #10293f; --muted: #425c76; --border: #bfdcef;
   --accent: #ff6b5e; --on-accent: #380500; --accent-ink: #b3262c; --ok-ink: #1c7a3c; --danger: #c01f33;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #fff6da; --koyu: #4bb0df; --son: 255, 130, 130; --sahne: url("../img/tema/nisan23.webp?v=34"); --sahne-dar: url("../img/tema/nisan23-dar.webp?v=34");
+  --acik: #fff6da; --koyu: #4bb0df; --son: 255, 130, 130; --sahne: url("../img/tema/nisan23.webp?v=35"); --sahne-dar: url("../img/tema/nisan23-dar.webp?v=35");
 }
-[data-tema="nisan23"] .ek-tema-r, [data-theme="nisan23"] .ek-tema-d .ek-tema-r { content: url("../img/tema/nisan23-kucuk.webp?v=34"); }
+[data-tema="nisan23"] .ek-tema-r, [data-theme="nisan23"] .ek-tema-d .ek-tema-r { content: url("../img/tema/nisan23-kucuk.webp?v=35"); }
 [data-theme="xmas"] {
   color-scheme: dark; --shade: 0, 0, 0; --shade-a: .34;
   --bg-top: #1c3a78; --bg: #0e1d3f; --bg-bottom: #071029; --surface: #0e1d3f; --surface-2: #1a2f5c; --text: #f4f8ff; --muted: #b4c6e8; --border: #305088;
   --accent: #ff6670; --on-accent: #30000a; --accent-ink: #ffa8ad; --ok-ink: #86e5a6; --danger: #ffa0a0;
   --correct: #4fbf67; --on-correct: #04240c; --present: #ffc53d; --on-present: #372600; --pill: var(--surface-2);
-  --acik: #f3f6fb; --koyu: #3d7f5d; --son: 255, 205, 60; --sahne: url("../img/tema/xmas.webp?v=34"); --sahne-dar: url("../img/tema/xmas-dar.webp?v=34");
+  --acik: #f3f6fb; --koyu: #3d7f5d; --son: 255, 205, 60; --sahne: url("../img/tema/xmas.webp?v=35"); --sahne-dar: url("../img/tema/xmas-dar.webp?v=35");
 }
-[data-tema="xmas"] .ek-tema-r, [data-theme="xmas"] .ek-tema-d .ek-tema-r { content: url("../img/tema/xmas-kucuk.webp?v=34"); }
+[data-tema="xmas"] .ek-tema-r, [data-theme="xmas"] .ek-tema-d .ek-tema-r { content: url("../img/tema/xmas-kucuk.webp?v=35"); }
 .ek-tema-r { border-radius: 8px !important; object-fit: cover; }
 
 /* Seçilen tahta temanın renginin yerine geçer */

@@ -37,6 +37,7 @@ dialog .ek-gor + .ek-menu { position: static; width: auto; max-width: none; max-
 .ek-menu { position: fixed; z-index: 95; width: 384px; max-width: calc(100vw - 20px); max-height: calc(100svh - 90px); overflow: auto; overscroll-behavior: contain; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-l), inset 0 0 0 1px var(--border); font-family: var(--font); animation: ek-ac .18s var(--ease); }
 @keyframes ek-ac { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
 .ek-tema { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 9px; border: 0; border-radius: 11px; background: none; color: var(--text); font: inherit; font-size: .95rem; font-weight: 650; line-height: 1.15; text-align: left; cursor: pointer; }
+.ek-tema small { display: block; margin-top: 2px; color: var(--muted); font-size: .8em; font-weight: 550; }
 .ek-tema:hover { background: var(--surface-2); }
 .ek-tema:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -2px; }
 .ek-tema[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); }

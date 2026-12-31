@@ -1,8 +1,8 @@
 // BlockNerd'in iskeleti: üst menü, ayarlar, konuşma balonu, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D sahne hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, yildizTop, siradaki, bugun } from './kayit.js?v=20'; import { T, dil } from './dil.js?v=20'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=20'; import { ses, sesHazirla, sesDunya, muzik } from './ses.js?v=20'; import { oda, odaAc, kaliteKur } from './oda.js?v=20'; import { DUNYA, RENK } from './dunya-ad.js?v=20'; import { BOLUMLER } from './bolumler.js?v=20'; import { ROZET, rozetBak } from './rozet.js?v=20';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=31';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, yildizTop, siradaki, bugun } from './kayit.js?v=21'; import { T, dil } from './dil.js?v=21'; import { $, $$, simge, canlandir, pencere, sor, sec, sayi, azHareket, bildir, kopyala } from './parca.js?v=21'; import { ses, sesHazirla, sesDunya, muzik } from './ses.js?v=21'; import { oda, odaAc, kaliteKur } from './oda.js?v=21'; import { DUNYA, RENK } from './dunya-ad.js?v=21'; import { BOLUMLER } from './bolumler.js?v=21'; import { ROZET, rozetBak } from './rozet.js?v=21';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=32';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=20'), album: () => import('./sayfa-album.js?v=20'), sonsuz: () => import('./sayfa-sonsuz.js?v=20'), gunluk: () => import('./sayfa-gunluk.js?v=20'), skorlar: () => import('./sayfa-skorlar.js?v=20'), oyna: () => import('./sayfa-oyun.js?v=20'), yaris: () => import('./sayfa-oyun.js?v=20'), siralama: () => import('./sayfa-siralama.js?v=20'), profil: () => import('./sayfa-siralama.js?v=20') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=21'), album: () => import('./sayfa-album.js?v=21'), sonsuz: () => import('./sayfa-sonsuz.js?v=21'), gunluk: () => import('./sayfa-gunluk.js?v=21'), skorlar: () => import('./sayfa-skorlar.js?v=21'), oyna: () => import('./sayfa-oyun.js?v=21'), yaris: () => import('./sayfa-oyun.js?v=21'), siralama: () => import('./sayfa-siralama.js?v=21'), profil: () => import('./sayfa-siralama.js?v=21') };
 /** Arkadaşlar ortak pakettendir; Günün Tahtası'nın puanı listelerinde görünür */
 export const eko = arkadaslik({ oyun: 'blocknerd', ad: 'BlockNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, pencere, sor, bildir, kopyala, sonuc: () => { const p = D.gun[bugun()]?.p; return p ? { p } : null; }, mesgul: () => kok.classList.contains('oyunda') });
 /** Arayüzün renkleri, Nerdy'nin kıyafeti ve blok sesleri seçili dünyadan gelir */
@@ -53,7 +53,7 @@ function hata3b(ana, e) { perde(); ana.innerHTML = `<section class="yaprak dar">
 addEventListener('hashchange', () => git());
 // Üye ana menüye döndüğünde de bekleyen doğrulamalar devam etsin.
 try {
-  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=31').catch(() => {});
+  if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=32').catch(() => {});
 } catch { /* depo kapalı */ }
 export const git2 = yol => { if (location.hash === '#/' + yol) git(); else location.hash = '#/' + yol; };
 $('#perdeYazi').textContent = T('Nerdy blokları diziyor', 'Nerdy is stacking the blocks'); dunyaKur(evDunya()); odaAc().catch(() => 0); git();

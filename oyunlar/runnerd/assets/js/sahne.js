@@ -1,7 +1,7 @@
 // Tek 3B sahne: sokak, Nerdy, kitap ve kamera. Sayfalar değişse de tuval aynı kalır; koşuyu da burası oynatır.
-import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=31';
-import { M, V } from './gl.js?v=21'; import { Cizer, renk } from './cizer.js?v=21'; import { atlasCiz, ufukCiz } from './atlas.js?v=21'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=21'; import { Kosan, BUYUK } from './kosan.js?v=21'; import { KIYAFET } from './kiyafet.js?v=21'; import { Dunya, temaOrguleri } from './dunya.js?v=21'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=21';
-import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=21'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=21';
+import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=32';
+import { M, V } from './gl.js?v=22'; import { Cizer, renk } from './cizer.js?v=22'; import { atlasCiz, ufukCiz } from './atlas.js?v=22'; import { yukle, ustlukAd, ORGULER } from './esyalar2.js?v=22'; import { Kosan, BUYUK } from './kosan.js?v=22'; import { KIYAFET } from './kiyafet.js?v=22'; import { Dunya, temaOrguleri } from './dunya.js?v=22'; import { TEMA, temaBul, isik, semtNo } from './mekan.js?v=22';
+import { Kosu, ADIM, TOKEZ, UCUS } from './motor.js?v=22'; import { TUR, X, KAYMA, VMIN, VMAX, nesneYeri, nesneX } from './parkur.js?v=22';
 const { sin, cos, PI, abs, min, max } = Math, yum = t => t * t * (3 - 2 * t), AZ = (a, v, b) => min(b, max(a, v)), RNK = ['#e23b2e', '#ffcf3d', '#2f9ed8', '#5cb85c', '#ff8a3d', '#ffffff'].map(renk), SARI = renk('#ffd23f'), TOZ = renk('#d9c8ab'), BEYAZ = [1, 1, 1];
 
 /** Yalnız bir temada görünen örgüler başta değil, tema seçilince yüklenir */

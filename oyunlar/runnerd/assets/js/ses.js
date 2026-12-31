@@ -1,5 +1,5 @@
 // Sesler ve müzik dosyadan gelmez, tarayıcıda üretilir. ses('simit', sıra)   muzik(true)
-import { D } from './kayit.js?v=21'; import { Muzik } from './muzik.js?v=21';
+import { D } from './kayit.js?v=22'; import { Muzik } from './muzik.js?v=22';
 let ac = null, ana = null, muzikK = null, hisi = null, cikis = null; const son = {};
 function hazirla() {
   if (!ac) {

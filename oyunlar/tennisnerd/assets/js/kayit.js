@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=31';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=32';
 const ANAHTAR = 'tennisnerd-1';
 /** tur: { tenis: { rakipId: yıldız bitleri 1|2|4 }, masa: {…} } · gun: { '2026-12-25': { v: puan, d: deneme } } · kupa: süren turnuva · rekor: { çalışma: puan } */
 const ILK = () => ({ ad: '', dil: '', spor: 'tenis', top: 60, bicim: 'hizli', secim: { raket: 'mahalle', kilik: 'beyaz', sapka: '', sol: false }, acik: { mahalle: 1, beyaz: 1 }, tur: { tenis: {}, masa: {} }, gun: {}, rekor: {}, kupa: null, kupalar: { tenis: 0, masa: 0 }, cikartma: {}, gordu: {}, ist: { mac: 0, galip: 0, seri: 0, enSeri: 0, sayi: 0, as: 0, mukemmel: 0, super: 0, enHiz: { tenis: 0, masa: 0 }, enRalli: { tenis: 0, masa: 0 }, arkadas: 0, dalis: 0 }, ayar: { ses: true, muzik: true, hakem: true, titre: true, sakin: false, yardim: 2, hiz: 1, kosu: true, tekrar: true, kalite: 'oto', bayram: false, gezin: true } });

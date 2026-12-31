@@ -2,6 +2,14 @@
 
 ## Şu anki durum
 
+**8BallNerd ve CandyNerd: oyuna özgü on dört yeni tema (31.12.2026, ortak paket 32, 8BallNerd 23, CandyNerd 24)** Emirhan'ın isteği. Geri dönüş noktası `24d7e0f`. Sunucuda değişiklik yok. 8BallNerd'de her tema ayrı bir salon, CandyNerd'de ayrı bir tatlıcı.
+  - Tema listesinde ortak adın altında oyunun yeri yazar (`ekosistem({ temaYeri, temaSimge })`). Bu iki oyun artık `scenery.css`, `holidays.css` ve `themefx.js` yüklemez. Sahne kökünün sınıfı `oyun-manzara ek-kalir`.
+  - Kural, fizik, puan, tohum ve kayıt biçimi değişmedi; eski tema seçimi çalışır. Oyunların kendi görünümü aynı kaldı.
+  - 8BallNerd'de Ağaç ev, Kervansaray ve Dağ evi ilk açılışta öbür salonlardan geç belirir (derleme %24-34 uzun), sayfa donmaz. Salonun kodu derlenmezse oyun düz renkli arka planla sürer.
+  - Kontrol: `node kontrol.mjs` dokuz oyunda tek tek 0 sorun (BlockNerd telefon açılışı yük altında bir kez 8 sn sınırına takıldı, yeniden koşunca geçti); `test/` altındaki testler ve iki oyunun `tema-tarayici.js` testi geçti.
+  - Gerçek telefon, Safari ve Firefox denenmedi. Tasarım ve kalan beş oyun: `docs/temalar.md` (`gece/hesap-ve-liderlik` dalında).
+  - Yalnız temalar taşındı; o daldaki hesap, sıralama ve hata düzeltmeleri `main`'de değil, SQL ve Edge işleriyle birlikte bekliyor.
+
 **NerdHouse'un üst çubuğu küçüldü (30.12.2026)** Emirhan'ın isteği. Sol üst köşede 8 px boşlukla durur, masaüstünde 48 px yüksek. Dokunmatikte düğmeler 44 px kaldı. 460 px ve altında arama ile giriş düğmesi yalnız simge gösterdiği için simgeyi gizleyen eski 345 px kuralı kaldırıldı. Yönetici düğmesi açıkken 320 px'e sığar.
 
 **Oyuncu arama her sitede; ChessNerd'de varsayılan tema ve tek Nerdy ayarı (30.12.2026, ortak paket 31, ChessNerd 34)** Emirhan'ın isteği. Geri dönüş noktası `89427ae`. Sunucuda değişiklik yok. 30.12.2026'da **yayınlandı** (`6401576`); canlıda misafir olarak denendi.

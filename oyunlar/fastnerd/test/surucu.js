@@ -1,5 +1,5 @@
 // Tarayıcı içi deneme sürücüsü. Oyunda konsoldan: await import('/oyunlar/fastnerd/test/surucu.js'); sonra surucu.bagla() ya da await surucu.hepsi()
-import { Bot, Motor, DUNYALAR } from '../assets/js/motor.js?v=19';
+import { Bot, Motor, DUNYALAR } from '../assets/js/motor.js?v=20';
 const bek = ms => new Promise(r => setTimeout(r, ms));
 /** Bilgisayar sürücüyü açık oyuna bağlar; saniye kadar da ileri sarar. olmez: hep kalkanlı gider */
 function bagla(saniye = 0, olmez = true, bot = {}) {
@@ -22,5 +22,5 @@ async function hepsi() {
 }
 let sm; const simgeler = async () => sm ||= new Set([...(await (await fetch('assets/img/icons.svg')).text()).matchAll(/id="([^"]+)"/g), ...(await (await fetch('assets/img/simge.svg')).text()).matchAll(/id="([^"]+)"/g)].map(q => q[1]));
 /** Her dünyada kısa bir sürüş: hata ve en yavaş kare */
-async function dunyalar(sn = 1.2) { const { D } = await import('../assets/js/kayit.js?v=19'), o = {}, eski = D.secim.dunya; for (const d of DUNYALAR) { D.secim.dunya = d; location.hash = '#/'; await bek(120); location.hash = '#/sur/sonsuz'; await bek(1100); bagla(12); o[d] = Object.values(await hiz(sn)).join(' '); } D.secim.dunya = eski; location.hash = '#/'; return o; }
+async function dunyalar(sn = 1.2) { const { D } = await import('../assets/js/kayit.js?v=20'), o = {}, eski = D.secim.dunya; for (const d of DUNYALAR) { D.secim.dunya = d; location.hash = '#/'; await bek(120); location.hash = '#/sur/sonsuz'; await bek(1100); bagla(12); o[d] = Object.values(await hiz(sn)).join(' '); } D.secim.dunya = eski; location.hash = '#/'; return o; }
 window.surucu = { bagla, birak, hiz, hepsi, dunyalar, bek };

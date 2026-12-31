@@ -1,6 +1,6 @@
 // 14 dünya: her biri boyalı bir zemin, arenanın çevresi, ufuktaki manzara, ışık ve havada uçuşanlar.
 // Arena x: -15..15, z: -10..10. Güneydekiler alçak kalır ki kamera oyuncuyu hep görsün.
-import { benek, kare, daire, poli, yazi, taslar, parke, lekeler, cerceve, KALEM as K } from './kurucu.js?v=20';
+import { benek, kare, daire, poli, yazi, taslar, parke, lekeler, cerceve, KALEM as K } from './kurucu.js?v=21';
 const PI = Math.PI, TAU = PI * 2, B = '#ffffff', dizi = (n, f) => Array.from({ length: n }, (_, i) => f(i)), sec = (r, l) => l[Math.floor(r() * l.length)];
 /** Arenanın kenarına aynı parçadan dizer. y: güneydekinin yükseklik oranı */
 const kenar = (k, f, { adim = 2, guney = .5, x = 15.6, z = 10.6, o } = {}) => { const l = [], nx = Math.round(2 * x / adim), nz = Math.round(2 * z / adim); for (let i = 0; i < nx; i++) { const a = -x + (i + .5) * 2 * x / nx; l.push([a, 0, -z, 0, 1]); if (guney) l.push([a, 0, z, PI, [1, guney, 1]]); } for (let i = 0; i < nz; i++) { const a = -z + (i + .5) * 2 * z / nz; l.push([-x, 0, a, PI / 2, 1], [x, 0, a, -PI / 2, 1]); } return k.cok(f, l, o); };

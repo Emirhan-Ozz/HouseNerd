@@ -1,18 +1,19 @@
 // CandyNerd'in iskeleti: tente (üst menü), ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=23';
-import { T, dil } from './dil.js?v=23';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=23';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=31';
-import { sembolSvg, seker } from './sekerler.js?v=23';
-import { cal } from './ses.js?v=23';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=24';
+import { T, dil } from './dil.js?v=24';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=24';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=32';
+import { sembolSvg, seker } from './sekerler.js?v=24';
+import { cal } from './ses.js?v=24';
+import { YER } from './dukkan.js?v=24';
 
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=23'), harita: () => import('./sayfa-harita.js?v=23'), oyna: () => import('./sayfa-oyun.js?v=23'), gunluk: () => import('./sayfa-oyun.js?v=23'), telas: () => import('./sayfa-oyun.js?v=23'), defter: () => import('./sayfa-defter.js?v=23'), siralama: () => import('./sayfa-siralama.js?v=23'), profil: () => import('./sayfa-siralama.js?v=23') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=24'), harita: () => import('./sayfa-harita.js?v=24'), oyna: () => import('./sayfa-oyun.js?v=24'), gunluk: () => import('./sayfa-oyun.js?v=24'), telas: () => import('./sayfa-oyun.js?v=24'), defter: () => import('./sayfa-defter.js?v=24'), siralama: () => import('./sayfa-siralama.js?v=24'), profil: () => import('./sayfa-siralama.js?v=24') };
 
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = async d => { if (kok.classList.contains('oyunda') && WN.oyun?.suruyor && !await sor(T('Oyun baştan başlasın mı?', 'Restart the game?'), T('Dil değişince süren oyun baştan başlar.', 'Changing the language restarts the game in progress.'), T('Değiştir', 'Change'))) return; D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
 export const eko = ekosistem({
-  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
+  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, temaYeri: YER, temaSimge: t => `assets/img/tema/${t}.svg?v=24`, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
   sonuc: () => { const g = D.gun[bugun()]; return g ? { p: g.p } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF().slice(1),
 });
 
@@ -65,4 +66,4 @@ export const git2 = yol => { if (location.hash === '#/' + yol) git(); else locat
 
 $('#semboller').innerHTML = sembolSvg(); git();
 // Sırada bekleyen sonuçlar oyun açılınca gönderilir.
-if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=31').catch(() => {});
+if (localStorage.getItem('wn_auth')) import('../../../ortak/js/sonuc.js?v=32').catch(() => {});

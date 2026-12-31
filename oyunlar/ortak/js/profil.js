@@ -1,8 +1,8 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=31';
-import { sor } from './hesap-menu.js?v=31';
-import { gecmis } from './sonuc.js?v=31';
-import { OYUNLAR } from './arkadas.js?v=31';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=32';
+import { sor } from './hesap-menu.js?v=32';
+import { gecmis } from './sonuc.js?v=32';
+import { OYUNLAR } from './arkadas.js?v=32';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -23,7 +23,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=31', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=32', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
@@ -133,7 +133,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
     if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=31').then(() => {
+    import('./wordnerd-avatar.js?v=32').then(() => {
       if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
       try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
     }).catch(() => {});
@@ -299,7 +299,7 @@ export async function arkadasMaclari(alan, f, { T }) {
   stilYukle();
   const sahip = uyeMi() ? ben().id : null;
   const adlar = new Set([f.ad, f.hesap].filter(Boolean).map(ad => ad.toLocaleLowerCase('tr')));
-  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=30');
+  const satranc = await import('../../chessnerd/assets/js/gecmis.js?v=35');
   const hepsi = await Promise.all(OYUN.map(o => o === 'chessnerd' ? satranc.satrancGecmisi(sahip) : yerel(o, sahip)));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   const maclar = hepsi.flat().filter(s => {
@@ -310,7 +310,7 @@ export async function arkadasMaclari(alan, f, { T }) {
     return typeof ad === 'string' && adlar.has(ad.toLocaleLowerCase('tr'));
   }).sort((a, b) => b.t - a.t);
   const bilardo = maclar.some(m => m.oyun === 'ballnerd')
-    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=21')).macGorunumu : null;
+    ? (await import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=23')).macGorunumu : null;
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   bilardo?.stilYukle();
   const { satir } = satirArac({ T });
