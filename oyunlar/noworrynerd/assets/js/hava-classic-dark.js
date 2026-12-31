@@ -1,0 +1,10 @@
+// Fener adası: oyunların arka planı. Alanların anlamı sahneler.js'te (HV) yazar.
+import { dai, cok, kut, eli, gec } from './cizgi.js?v=24';
+export default {
+  gok: ['#0f1c38', '#3d5a80'], isin: null, bulut: '#54698c', yildiz: '#ffffff', yazi: '#ffffff', deniz: ['#23466a', '#1c3a5b', '#16304c', '#10253d'], kum: '#8c96aa', duz: ['#a9bbd6', '#98acca'], serit: ['#8398ba', '#94a8c8', '#7489ae'], ortu: '#1f3a5c', tahta: '#5f5a66', cim: ['#7f9a86', '#6a8672', '#97b09c'], gece: ['#0b1530', '#28466e', '#3a5a84', '#153c5c', '#4d6e62'], tas: '#4a5f86', bahce: '#3d5a56',
+  gunes(x, a, b, r) { ['#ffffff0e', '#ffffff12', '#ffffff18'].forEach((c, i) => dai(x, a, b, r * (1.15 - i * .2), c)); dai(x, a, b, r * .56, '#f2ecd2'); for (const [p, q, s] of [[-.2, -.14, .1], [.16, .1, .13], [.06, -.26, .06]]) dai(x, a + p * r, b + q * r, s * r, '#dcd3b0'); },
+  // Kayalıkta fener, ışığı denizi tarar
+  uzak(x, W, u) { const a = W * .2, b = u - 128; for (const [p, q, r, s] of [[W * .9, -150, W * .9, 10], [-W * .3, -90, -W * .3, 70]]) { x.fillStyle = gec(x, a, 0, a + p, 0, [[0, '#ffe9a6a0'], [1, '#ffe9a600']]); x.beginPath(); x.moveTo(a, b); x.lineTo(a + p, b + q); x.lineTo(a + r, b + s); x.fill(); } cok(x, [[a - 120, u + 20], [a - 84, u - 22], [a - 40, u - 40], [a + 44, u - 40], [a + 92, u - 16], [a + 136, u + 20]], '#1a2744'); cok(x, [[a - 19, u - 38], [a - 13, b + 18], [a + 13, b + 18], [a + 19, u - 38]], '#e8e4d8'); kut(x, a - 17, u - 66, 34, 14, 0, '#c9473c'); kut(x, a - 15, u - 96, 30, 13, 0, '#c9473c'); kut(x, a - 19, b + 12, 38, 7, 2, '#22304f'); kut(x, a - 11, b - 10, 22, 23, 3, '#fff0b0'); cok(x, [[a - 16, b - 9], [a, b - 28], [a + 16, b - 9]], '#c9473c'); cok(x, [[W * .7, u + 16], [W * .8, u - 30], [W * .92, u - 12], [W, u - 46], [W, u + 16]], '#1a2744'); },
+  // Rüzgârdan yana yatmış çam
+  agac(x) { cok(x, [[-10, 0], [-4, -60], [22, -118], [62, -150], [66, -144], [34, -108], [12, -56], [12, 0]], '#2c2a38'); for (const [a, b, p, q, c] of [[34, -122, 40, 13, '#28483f'], [70, -148, 56, 17, '#31574c'], [92, -164, 44, 12, '#3f6b5d'], [20, -92, 28, 9, '#28483f']]) eli(x, a, b, p, q, c, -.12); },
+};

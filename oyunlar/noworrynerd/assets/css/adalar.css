@@ -1,0 +1,261 @@
+/* On dört ada: gök, ufuk, deniz ve adanın zemini. Çizimler assets/img/ada içinde (node cizim/adalar.mjs çizer).
+   Yalnız seçili temanın kuralı eşleşir, ötekilerin resmi inmez. Hareketler yalnız transform ve opacity ile: resmin kendisi yeniden çizilmez.
+   Ana sayfada manzara sayfayla birlikte kayar ve ufku (--ufuk, sayfa-ana.js) karşılamanın dibinden geçer; öteki sayfalarda ekrana sabittir. */
+.manzara { --u: 44vh; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(var(--bg-top), var(--gok2, var(--bg)) var(--u), var(--deniz1, var(--bg)) var(--u), var(--deniz2x, var(--bg-bottom)) calc(var(--u) + 900px)); }
+html:not(.kendi) #main { overflow-x: clip; } html:not(.kendi) body { position: relative; } .s-ana ~ .manzara { --u: calc(var(--ufuk, 420px) + 6px); position: absolute; }
+.kendi .manzara, .oyunda .manzara { display: none; }
+.manzara i { position: absolute; display: none; background: 50% 100% / contain no-repeat; }
+/* g1 güneş, ay · g2 bulut ve gökteki öteki şeyler · uz uzaktaki kıyı · dz deniz · yp, yp2 adanın arkasındaki yapı · m1, m2 gezenler · on sayfanın dibi · us tepeden sarkan */
+.manzara .uz { left: 0; right: 0; bottom: calc(100% - var(--u)); height: 30vh; max-height: 300px; background-size: max(100%, 1080px) auto; }
+.manzara .dz { inset: var(--u) 0 0; display: block; } .manzara .dz::before { content: ''; position: absolute; inset: 0; opacity: var(--da, .3); background: var(--dc, #fff); -webkit-mask: var(--dalga) 0 26px / 220px 110px; mask: var(--dalga) 0 26px / 220px 110px; --dalga: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110'%3E%3Cpath d='M12 20q12-10 24 0t24 0t24 0M132 74q12-10 24 0t24 0M70 58q9-7 18 0t18 0M170 26q8-6 16 0t16 0' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.manzara .on { left: 0; right: 0; bottom: 0; height: max(16.3vw, 147px); background-size: max(100%, 900px) auto; }
+/* Yapı: --yh boyu, --yo en/boy oranı, --yf yapının odağı (0-1), --yc odağın ekrandaki yeri (başlıkla Nerdy'nin arası), --yt tabanının ufka değdiği oran. yp2, yp3 yapıya takılı döner parçalar: --px --py yapıdaki yeri, --ps boyu */
+.manzara { --yh: clamp(220px, 25vw, 350px); --yc: 70.5vw; --yf: .5; --yo: 1; --yt: .9; }
+.manzara .yp { left: calc(var(--yc) - var(--yf) * var(--yh) * var(--yo)); top: calc(var(--u) - var(--yh) * var(--yt)); width: calc(var(--yh) * var(--yo)); height: var(--yh); }
+.manzara :is(.yp2, .yp3) { --w: calc(var(--yh) * var(--ps, .4)); width: var(--w); height: var(--w); left: calc(var(--yc) + (var(--px) - var(--yf)) * var(--yh) * var(--yo) - var(--w) / 2); top: calc(var(--u) + (var(--py) - var(--yt)) * var(--yh) - var(--w) / 2); }
+
+/* Adanın zemini: haritanın kutusundan taşan tek resim */
+.a-zemin, .a-ek { display: none; } .ada .a-ek { position: absolute; z-index: 1; pointer-events: none; background: 50% 50% / contain no-repeat; }
+html:not(.kendi) .ada { isolation: isolate; } html:not(.kendi) .ada .a-zemin { display: block; z-index: -2; position: absolute; left: -10%; top: -16.667%; width: 120%; height: 136.667%; background: 0 0 / 100% 100% no-repeat; } html:not(.kendi) .ada.boy .a-zemin { left: -11.538%; top: -7.879%; width: 123.077%; height: 118.788%; }
+html:not(.kendi) .ada.en { margin-top: 6.4%; }
+html:not(.kendi) :is(.kz, .ada-tekne) { display: none; }
+html:not(.kendi) .toprak { fill: var(--tg, #bfc4c4); stroke: var(--tk, #fffdf2); stroke-width: var(--tw, 7); } html:not(.kendi) .toprak.renkli { fill: var(--c); }
+html:not(.kendi) .ada-yol { stroke: var(--yol, #fffaf0); stroke-width: var(--yolw, 11); stroke-dasharray: var(--yold, 1 23); stroke-linecap: var(--yolc, round); }
+html:not(.kendi) .dip { position: relative; z-index: 2; margin-top: 9.5%; }
+/* Göz düğmesi manzarayı açınca ana sayfada ada da görünür, dokunulmaz */
+html.yalniz-tema:not(.kendi) .s-ana .ada { visibility: visible; pointer-events: none; }
+
+/* Karşılama: kart yok, tabela harfleri manzaranın üstünde */
+html:not(.kendi) .kars { position: relative; z-index: 2; margin: 0; padding: 14px 0 12px; min-height: clamp(230px, 24vw, 350px); border-radius: 0; background: none; }
+html:not(.kendi) .kars h1 { position: relative; color: var(--l1, var(--text)); -webkit-text-stroke: .1em var(--l2, var(--surface)); paint-order: stroke fill; text-shadow: .03em .075em 0 var(--l3, var(--border)); } html:not(.kendi) .kars h1 i { color: var(--n1, var(--accent-ink)); }
+html:not(.kendi) .kars .ada-say { width: fit-content; margin: 12px 0 14px; padding: 3px 18px 5px; border-radius: 99px; background: var(--cam); color: var(--text); font-size: clamp(18px, 1.8vw, 24px); box-shadow: inset 0 0 0 1px var(--border); }
+html:not(.kendi) .kars .dug:not(.ana) { background: var(--surface); }
+
+@keyframes m-don { to { transform: rotate(360deg); } }
+@keyframes m-yuz { from { transform: translateY(-2%) rotate(-1.6deg); } to { transform: translateY(3%) rotate(1.8deg); } }
+@keyframes m-sal { from { transform: rotate(calc(var(--sal, 2deg) * -1)); } to { transform: rotate(var(--sal, 2deg)); } }
+@keyframes m-nab { from { opacity: var(--az, .45); } }
+@keyframes m-gez { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
+
+/* ---------- Klasik: Yelken koyu ---------- */
+[data-theme="classic"] { --tg: #c4c8c4; --tk: #fffdf4; --yol: #fffaf0; }
+[data-theme="classic"] .manzara { --gok2: #eaf7f3; --deniz1: #55c3d6; --deniz2x: #1f7fae; --da: .4; --yo: 1.818; --yf: .62; --yt: .945; --yh: clamp(230px, 27vw, 390px); }
+[data-theme="classic"] .manzara :is(.g1, .uz, .yp, .yp2, .yp3, .m1, .on) { display: block; }
+[data-theme="classic"] .manzara .g1 { left: 30vw; top: 56px; width: 660px; height: 226px; background-image: url("../img/ada/classic-gunes.svg?v=24"); }
+[data-theme="classic"] .manzara .uz { background-image: url("../img/ada/classic-uzak.svg?v=24"); }
+[data-theme="classic"] .manzara .yp { background-image: url("../img/ada/classic-yapi.svg?v=24"); }
+[data-theme="classic"] .manzara :is(.yp2, .yp3) { --px: .59; --py: .2227; --ps: .36; background-image: url("../img/ada/classic-kanat.svg?v=24"); animation: m-don 26s linear infinite; } [data-theme="classic"] .manzara .yp3 { --px: .745; --py: .3; --ps: .3; animation-duration: 34s; }
+[data-theme="classic"] .manzara .m1 { left: 0; top: calc(var(--u) - 58px); width: 62px; height: 70px; animation: m-gez 130s -58s linear infinite; background-image: url("../img/ada/classic-gez.svg?v=24"); }
+[data-theme="classic"] .manzara .on { background-image: url("../img/ada/classic-on.svg?v=24"); }
+[data-theme="classic"] .ada.en .a-zemin { background-image: url("../img/ada/classic-en.svg?v=24"); } [data-theme="classic"] .ada.boy .a-zemin { background-image: url("../img/ada/classic-boy.svg?v=24"); }
+[data-theme="classic"] .ada .a1 { display: block; left: -1%; top: 52%; width: 7%; aspect-ratio: 4/3; background-image: url("../img/ada/classic-ek1.svg?v=24"); transform-origin: 50% 120%; animation: yunus 14s ease-in infinite; } [data-theme="classic"] .ada.boy .a1 { left: 76%; top: 104%; width: 17%; }
+@keyframes yunus { 0%, 62% { transform: translate(-60%, 60%) rotate(-50deg); opacity: 0; } 68% { opacity: 1; } 76% { transform: none; } 84% { opacity: 1; } 90%, 100% { transform: translate(70%, 60%) rotate(60deg); opacity: 0; } }
+
+/* ---------- Klasik koyu: Fener adası ---------- */
+[data-theme="classic-dark"] { --tg: #8796ae; --tk: #c5d8f0; --tw: 5; --yol: #ffe2a0; }
+[data-theme="classic-dark"] .manzara { --gok2: #33559a; --deniz1: #2c5590; --deniz2x: #0c1c40; --dc: #cfe2ff; --da: .2; --yo: .885; --yf: .48; --yt: .93; --yh: clamp(250px, 29vw, 420px); }
+[data-theme="classic-dark"] .manzara :is(.g1, .g2, .uz, .yp, .m1, .m2, .on) { display: block; }
+[data-theme="classic-dark"] .manzara .g1 { left: 0; right: 0; top: 0; height: var(--u); background: url("../img/ada/classic-dark-ay.svg?v=24") 50% 100% / auto max(100%, 420px) repeat-x; }
+[data-theme="classic-dark"] .manzara .g2 { right: 1vw; top: 30px; width: 250px; height: 250px; background-image: url("../img/ada/classic-dark-dolunay.svg?v=24"); }
+[data-theme="classic-dark"] .manzara .uz { background-image: url("../img/ada/classic-dark-uzak.svg?v=24"); }
+[data-theme="classic-dark"] .manzara .yp { background-image: url("../img/ada/classic-dark-yapi.svg?v=24"); }
+/* fenerin ışığı: demetin ortası lambada durur */
+[data-theme="classic-dark"] .manzara .m1 { left: calc(var(--yc) - 700px); top: calc(var(--u) - var(--yh) * .7146 - 110px); width: 1400px; height: 220px; animation: m-isin 11s ease-in-out infinite; background-image: url("../img/ada/classic-dark-isin.svg?v=24"); }
+@keyframes m-isin { 0%, 100% { transform: rotate(-9deg) scaleX(1); } 25% { transform: rotate(-3deg) scaleX(.12); } 26% { transform: rotate(-3deg) scaleX(-.12); } 50% { transform: rotate(6deg) scaleX(-1); } 75% { transform: rotate(2deg) scaleX(-.12); } 76% { transform: rotate(2deg) scaleX(.12); } }
+[data-theme="classic-dark"] .manzara .m2 { left: 0; top: calc(var(--u) - 34px); width: 92px; height: 39px; animation: m-gez 90s -24s linear infinite; background-image: url("../img/ada/classic-dark-gez.svg?v=24"); }
+[data-theme="classic-dark"] .manzara .dz { background: radial-gradient(40vw 420px at 74% 0, rgba(255, 233, 160, .34), transparent); }
+[data-theme="classic-dark"] .manzara .on { background-image: url("../img/ada/classic-dark-on.svg?v=24"); }
+[data-theme="classic-dark"] .ada.en .a-zemin { background-image: url("../img/ada/classic-dark-en.svg?v=24"); } [data-theme="classic-dark"] .ada.boy .a-zemin { background-image: url("../img/ada/classic-dark-boy.svg?v=24"); }
+
+/* ---------- Okyanus: Mercan atolü ---------- */
+[data-theme="aqua"] { --tg: #c3c9c9; --tk: #fff; --yol: #e9a24c; }
+[data-theme="aqua"] .manzara { --gok2: #d6f8fb; --deniz1: #37cfe0; --deniz2x: #0f86b4; --da: .4; --yo: 2; --yf: .55; }
+[data-theme="aqua"] .manzara :is(.g1, .uz, .yp, .on) { display: block; }
+[data-theme="aqua"] .manzara .g1 { left: 58vw; top: 60px; width: 210px; height: 210px; background-image: url("../img/ada/aqua-gunes.svg?v=24"); }
+[data-theme="aqua"] .manzara .uz { background-image: url("../img/ada/aqua-uzak.svg?v=24"); }
+[data-theme="aqua"] .manzara .yp { background-image: url("../img/ada/aqua-yapi.svg?v=24"); }
+[data-theme="aqua"] .manzara .on { height: max(18.8vw, 169px); background-image: url("../img/ada/aqua-on.svg?v=24"); }
+[data-theme="aqua"] .ada.en .a-zemin { background-image: url("../img/ada/aqua-en.svg?v=24"); } [data-theme="aqua"] .ada.boy .a-zemin { background-image: url("../img/ada/aqua-boy.svg?v=24"); }
+[data-theme="aqua"] .ada .a1 { display: block; left: 1.5%; top: 30%; width: 5.4%; aspect-ratio: 5/4; background-image: url("../img/ada/aqua-ek1.svg?v=24"); animation: aqua-kap 26s ease-in-out infinite alternate; } [data-theme="aqua"] .ada.boy .a1 { left: 74%; top: 101%; width: 13%; }
+@keyframes aqua-kap { from { transform: translate(0, -60%) rotate(-14deg); } 50% { transform: translate(30%, 60%) rotate(8deg); } to { transform: translate(-10%, 190%) rotate(-8deg); } }
+
+/* ---------- Neon: Gece plajı ---------- */
+[data-theme="neon"] { --tg: #6f6a9c; --tk: #27e6ff; --tw: 4; --yol: #ffd93a; }
+[data-theme="neon"] .manzara { --gok2: #5a1a9a; --deniz1: #35127a; --deniz2x: #0a0424; --dc: #ff3fd0; --da: .32; --yo: 1.909; --yt: .97; --yh: clamp(230px, 26vw, 370px); }
+[data-theme="neon"] .manzara :is(.g1, .uz, .yp, .yp2, .m2, .on) { display: block; }
+[data-theme="neon"] .manzara .g1 { left: 0; right: 0; top: 0; height: var(--u); background: url("../img/ada/neon-gok.svg?v=24") 50% 0 / cover; }
+[data-theme="neon"] .manzara .uz { background-image: url("../img/ada/neon-uzak.svg?v=24"); }
+[data-theme="neon"] .manzara .yp { background-image: url("../img/ada/neon-yapi.svg?v=24"); }
+[data-theme="neon"] .manzara .yp2 { --px: .5; --py: .3; --ps: 2.7; z-index: -1; height: calc(var(--w) / 2); top: calc(var(--u) - var(--yh) * .75 - var(--w) / 2); background-image: url("../img/ada/neon-lazer.svg?v=24"); --sal: 9deg; transform-origin: 50% 98%; animation: m-sal 7s ease-in-out infinite alternate; }
+[data-theme="neon"] .manzara .m2 { left: 0; top: calc(var(--u) - 30px); width: 110px; height: 72px; animation: m-gez 70s -20s linear infinite; background-image: url("../img/ada/neon-gez.svg?v=24"); }
+[data-theme="neon"] .manzara .dz { background: radial-gradient(34vw 420px at 70% 0, rgba(255, 63, 208, .4), transparent), radial-gradient(24vw 300px at 20% 0, rgba(39, 230, 255, .22), transparent); }
+[data-theme="neon"] .manzara .on { background-image: url("../img/ada/neon-on.svg?v=24"); }
+[data-theme="neon"] .ada.en .a-zemin { background-image: url("../img/ada/neon-en.svg?v=24"); } [data-theme="neon"] .ada.boy .a-zemin { background-image: url("../img/ada/neon-boy.svg?v=24"); }
+
+/* ---------- Granit: Fiyort ---------- */
+[data-theme="granite"] { --tg: #aeb6bb; --tk: #eef4f2; --tw: 5; --yol: #f4efe0; }
+[data-theme="granite"] .manzara { --gok2: #e6edec; --deniz1: #55798c; --deniz2x: #16303f; --da: .22; --yo: 1.654; --yf: .6; --yt: .955; --yh: clamp(260px, 31vw, 440px); }
+[data-theme="granite"] .manzara :is(.g1, .g2, .uz, .yp, .m1, .on) { display: block; }
+[data-theme="granite"] .manzara .g1 { left: 40vw; top: 50px; width: 400px; height: 250px; background-image: url("../img/ada/granite-gunes.svg?v=24"); }
+[data-theme="granite"] .manzara .uz { height: 40vh; max-height: 340px; background-image: url("../img/ada/granite-uzak.svg?v=24"); }
+[data-theme="granite"] .manzara .yp { background-image: url("../img/ada/granite-yapi.svg?v=24"); }
+[data-theme="granite"] .manzara .g2 { z-index: 1; left: -20vw; top: calc(var(--u) - 92px); width: 150vw; height: 130px; background-size: 100% 100%; animation: m-sis 40s ease-in-out infinite alternate; background-image: url("../img/ada/granite-sis.svg?v=24"); }
+@keyframes m-sis { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+[data-theme="granite"] .manzara .m1 { z-index: 2; left: 0; top: calc(var(--u) - 14px); width: 84px; height: 34px; animation: m-gez 120s -30s linear infinite; background-image: url("../img/ada/granite-gez.svg?v=24"); }
+[data-theme="granite"] .manzara .on { background-image: url("../img/ada/granite-on.svg?v=24"); }
+[data-theme="granite"] .ada.en .a-zemin { background-image: url("../img/ada/granite-en.svg?v=24"); } [data-theme="granite"] .ada.boy .a-zemin { background-image: url("../img/ada/granite-boy.svg?v=24"); }
+
+/* ---------- Toprak: Çöl vahası (deniz yerine kum tepeleri) ---------- */
+[data-theme="chill"] { --tg: #c9c3b8; --tk: #fff8e8; --yol: #a8642c; --yolw: 9; --yold: 1 19; }
+[data-theme="chill"] .manzara { --gok2: #ffeec6; --deniz1: #f4c888; --deniz2x: #dc9f58; --dc: #b87434; --da: .34; --yo: 1.952; --yt: .945; --yh: clamp(220px, 25vw, 360px); }
+[data-theme="chill"] .manzara :is(.g1, .uz, .m1, .yp, .on) { display: block; }
+[data-theme="chill"] .manzara .g1 { left: 53vw; top: 40px; width: 300px; height: 300px; background-image: url("../img/ada/chill-gunes.svg?v=24"); }
+[data-theme="chill"] .manzara .uz { background-image: url("../img/ada/chill-uzak.svg?v=24"); }
+[data-theme="chill"] .manzara .m1 { left: 0; top: calc(var(--u) - 112px); width: 220px; height: 54px; animation: m-gez 160s -30s linear infinite; background-image: url("../img/ada/chill-kervan.svg?v=24"); }
+[data-theme="chill"] .manzara .yp { background-image: url("../img/ada/chill-yapi.svg?v=24"); }
+[data-theme="chill"] .manzara .on { background-image: url("../img/ada/chill-on.svg?v=24"); }
+[data-theme="chill"] .ada.en .a-zemin { background-image: url("../img/ada/chill-en.svg?v=24"); } [data-theme="chill"] .ada.boy .a-zemin { background-image: url("../img/ada/chill-boy.svg?v=24"); }
+[data-theme="chill"] .ada .a1 { display: block; left: 0; top: 50%; width: 7%; aspect-ratio: 17/13; background-image: url("../img/ada/chill-ek1.svg?v=24"); transform-origin: 50% 100%; animation: m-nefes 3.4s ease-in-out infinite alternate; } [data-theme="chill"] .ada.boy .a1 { left: 44%; top: 102%; width: 17%; }
+@keyframes m-nefes { from { transform: scale(1, .96); } to { transform: scale(1.02, 1.03); } }
+
+/* ---------- Yakut: Yanardağ adası ---------- */
+[data-theme="ruby"] { --tg: #8f8186; --tk: #ff9a4c; --tw: 4; --yol: #ffd36b; }
+[data-theme="ruby"] .manzara { --gok2: #c93a2c; --deniz1: #7a1f30; --deniz2x: #1f0812; --dc: #ff9a5c; --da: .3; --yo: 1.731; --yf: .52; --yt: .96; --yh: clamp(240px, 25.6vw, 380px); }
+[data-theme="ruby"] .manzara :is(.g1, .g2, .uz, .yp, .on) { display: block; }
+[data-theme="ruby"] .manzara .g1 { left: 0; right: 0; top: 0; height: var(--u); background: url("../img/ada/ruby-koz.svg?v=24") 0 0 / 800px 400px; animation: m-nab 3s ease-in-out infinite alternate; }
+[data-theme="ruby"] .manzara .g2 { left: calc(var(--yc) - 170px); top: calc(var(--u) - var(--yh) * .72 - 230px); width: 420px; height: 195px; transform-origin: 30% 100%; animation: m-duman 9s ease-in-out infinite alternate; background-image: url("../img/ada/ruby-duman.svg?v=24"); }
+@keyframes m-duman { from { transform: scale(.92) rotate(-2deg); opacity: .75; } to { transform: scale(1.08) rotate(3deg); } }
+[data-theme="ruby"] .manzara .uz { background-image: url("../img/ada/ruby-uzak.svg?v=24"); }
+[data-theme="ruby"] .manzara .yp { background-image: url("../img/ada/ruby-yapi.svg?v=24"); }
+[data-theme="ruby"] .manzara .dz { background: radial-gradient(36vw 420px at 70% 0, rgba(255, 122, 59, .55), transparent); }
+[data-theme="ruby"] .manzara .on { background-image: url("../img/ada/ruby-on.svg?v=24"); }
+[data-theme="ruby"] .ada.en .a-zemin { background-image: url("../img/ada/ruby-en.svg?v=24"); } [data-theme="ruby"] .ada.boy .a-zemin { background-image: url("../img/ada/ruby-boy.svg?v=24"); }
+/* derelerin nabzı adanın zeminiyle aynı kutuda */
+[data-theme="ruby"] .ada .a1 { display: block; left: -10%; top: -16.667%; width: 120%; height: 136.667%; z-index: -1; background: url("../img/ada/ruby-lav-en.svg?v=24") 0 0 / 100% 100%; animation: m-nab 2.6s ease-in-out infinite alternate; --az: .15; } [data-theme="ruby"] .ada.boy .a1 { left: -11.538%; top: -7.879%; width: 123.077%; height: 118.788%; background-image: url("../img/ada/ruby-lav-boy.svg?v=24"); }
+[data-theme="ruby"] .ada .a2 { display: block; left: 94%; top: 76%; width: 7%; aspect-ratio: 17/10; background-image: url("../img/ada/ruby-ek1.svg?v=24"); animation: m-sal 5s ease-in-out infinite alternate; } [data-theme="ruby"] .ada.boy .a2 { left: 12%; top: 101.5%; width: 18%; }
+
+/* ---------- Orman: Yağmur ormanı ---------- */
+[data-theme="forest"] { --tg: #aab5a4; --tk: #f0f7d0; --tw: 5; --yol: #fff3c4; }
+[data-theme="forest"] .manzara { --gok2: #d8efb4; --deniz1: #3fa39a; --deniz2x: #14504a; --dc: #d6fff0; --da: .28; --yo: 1.731; --yf: .55; --yt: .95; --yh: clamp(250px, 30vw, 430px); }
+[data-theme="forest"] .manzara :is(.g1, .uz, .yp, .m1, .us, .on) { display: block; }
+[data-theme="forest"] .manzara .g1 { z-index: 1; left: 34vw; top: 0; width: 900px; height: 500px; animation: m-nab 7s ease-in-out infinite alternate; background-image: url("../img/ada/forest-huzme.svg?v=24"); }
+[data-theme="forest"] .manzara .uz { height: 38vh; max-height: 330px; background-image: url("../img/ada/forest-uzak.svg?v=24"); }
+[data-theme="forest"] .manzara .yp { background-image: url("../img/ada/forest-yapi.svg?v=24"); }
+[data-theme="forest"] .manzara .us { z-index: 1; left: -10px; top: 56px; width: 430px; height: 173px; transform-origin: 0 0; --sal: .7deg; animation: m-sal 8s ease-in-out infinite alternate; background-image: url("../img/ada/forest-ust.svg?v=24"); }
+[data-theme="forest"] .manzara .m1 { left: 0; top: 96px; width: 74px; height: 57px; animation: m-gez 38s -12s linear infinite; background-image: url("../img/ada/forest-gez.svg?v=24"); }
+[data-theme="forest"] .manzara .on { background-image: url("../img/ada/forest-on.svg?v=24"); }
+[data-theme="forest"] .ada.en .a-zemin { background-image: url("../img/ada/forest-en.svg?v=24"); } [data-theme="forest"] .ada.boy .a-zemin { background-image: url("../img/ada/forest-boy.svg?v=24"); }
+[data-theme="forest"] .ada :is(.a1, .a2) { display: block; left: -1%; top: 78%; width: 9%; aspect-ratio: 19/7; background-image: url("../img/ada/forest-ek1.svg?v=24"); } [data-theme="forest"] .ada .a2 { background-image: url("../img/ada/forest-goz.svg?v=24"); animation: m-kirp 5s steps(1) infinite; } [data-theme="forest"] .ada.boy :is(.a1, .a2) { left: 40%; top: 103%; width: 26%; }
+@keyframes m-kirp { 0%, 100% { opacity: 0; } 94% { opacity: 1; } }
+
+/* ---------- Retro Dalga: Miami 86 ---------- */
+[data-theme="retro"] { --tg: #cfc8d6; --tk: #fff; --yol: #3fc8c0; --yolc: butt; --yold: 16 12; }
+[data-theme="retro"] .manzara { --gok2: #ffe3c9; --deniz1: #7fe0dc; --deniz2x: #3fa9c8; --dc: #ff7fb0; --da: .6; --yo: 1.76; --yf: .47; --yt: .95; --yh: clamp(240px, 26vw, 390px); }
+[data-theme="retro"] .manzara :is(.g1, .uz, .yp, .m2, .on) { display: block; }
+[data-theme="retro"] .manzara .g1 { left: 80vw; top: 50px; width: 260px; height: 260px; background-image: url("../img/ada/retro-gunes.svg?v=24"); }
+[data-theme="retro"] .manzara .uz { background-image: url("../img/ada/retro-uzak.svg?v=24"); }
+[data-theme="retro"] .manzara .yp { background-image: url("../img/ada/retro-yapi.svg?v=24"); }
+[data-theme="retro"] .manzara .m2 { left: 0; top: calc(var(--u) + 10px); width: 120px; height: 47px; animation: m-gez 34s -9s linear infinite; background-image: url("../img/ada/retro-gez.svg?v=24"); }
+[data-theme="retro"] .manzara .on { background-image: url("../img/ada/retro-on.svg?v=24"); }
+[data-theme="retro"] .ada.en .a-zemin { background-image: url("../img/ada/retro-en.svg?v=24"); } [data-theme="retro"] .ada.boy .a-zemin { background-image: url("../img/ada/retro-boy.svg?v=24"); }
+
+/* ---------- Altın: Nil kıyısı ---------- */
+[data-theme="gold"] { --tg: #c6b9a4; --tk: #fff3cf; --tw: 5; --yol: #8a4a14; --yolw: 9; }
+[data-theme="gold"] .manzara { --gok2: #ffcf6e; --deniz1: #e09a3c; --deniz2x: #6a3a1c; --dc: #fff0b8; --da: .42; --yo: 1.92; --yt: .955; --yh: clamp(240px, 28vw, 400px); }
+[data-theme="gold"] .manzara :is(.g1, .uz, .yp, .m1, .on) { display: block; }
+[data-theme="gold"] .manzara .g1 { left: calc(var(--yc) - 8vw); top: calc(var(--u) - 330px); width: 360px; height: 360px; background-image: url("../img/ada/gold-gunes.svg?v=24"); }
+[data-theme="gold"] .manzara .uz { background-image: url("../img/ada/gold-uzak.svg?v=24"); }
+[data-theme="gold"] .manzara .yp { background-image: url("../img/ada/gold-yapi.svg?v=24"); }
+[data-theme="gold"] .manzara .m1 { left: 0; top: calc(var(--u) - 60px); width: 74px; height: 78px; animation: m-gez 110s -26s linear infinite; background-image: url("../img/ada/gold-gez.svg?v=24"); }
+[data-theme="gold"] .manzara .dz { background: radial-gradient(30vw 520px at 72% 0, rgba(255, 246, 190, .75), transparent); }
+[data-theme="gold"] .manzara .on { background-image: url("../img/ada/gold-on.svg?v=24"); }
+[data-theme="gold"] .ada.en .a-zemin { background-image: url("../img/ada/gold-en.svg?v=24"); } [data-theme="gold"] .ada.boy .a-zemin { background-image: url("../img/ada/gold-boy.svg?v=24"); }
+[data-theme="gold"] .ada .a1 { display: block; left: 95%; top: 72%; width: 7.6%; aspect-ratio: 20/11; background-image: url("../img/ada/gold-ek1.svg?v=24"); animation: m-yuz 5s ease-in-out infinite alternate; } [data-theme="gold"] .ada.boy .a1 { left: 44%; top: 102%; width: 20%; }
+
+/* ---------- Yıldız Tozu: Ay tatil köyü (deniz yok, ada boşlukta yüzer) ---------- */
+[data-theme="stardust"] { --tg: #a9a4bc; --tk: #f3efff; --tw: 5; --yol: #ffd96a; }
+[data-theme="stardust"] .manzara { --gok2: #3b2580; --deniz1: #3b2580; --deniz2x: #0d0828; --da: 0; --yo: 1.792; --yf: .52; --yt: .93; --yh: clamp(220px, 25vw, 360px); }
+[data-theme="stardust"] .manzara :is(.g1, .g2, .yp, .m2, .on) { display: block; }
+[data-theme="stardust"] .manzara .g1 { inset: 0; background: url("../img/ada/stardust-gok.svg?v=24") 0 0 / 900px 500px; }
+[data-theme="stardust"] .manzara .g2 { --w: clamp(300px, 33vw, 480px); left: calc(var(--yc) - var(--w) * .42); top: calc(var(--u) - var(--w) * .82); width: var(--w); height: var(--w); background-image: url("../img/ada/stardust-dunya.svg?v=24"); }
+[data-theme="stardust"] .manzara .yp { animation: m-suzul 9s ease-in-out infinite alternate; background-image: url("../img/ada/stardust-yapi.svg?v=24"); }
+@keyframes m-suzul { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+[data-theme="stardust"] .manzara .m2 { left: 0; top: 104px; width: 88px; height: 51px; animation: m-gez 44s -16s linear infinite; background-image: url("../img/ada/stardust-gez.svg?v=24"); }
+[data-theme="stardust"] .manzara .dz { background: radial-gradient(46vw 60vh at 16% 30%, rgba(255, 127, 200, .2), transparent), radial-gradient(40vw 60vh at 88% 60%, rgba(95, 200, 255, .16), transparent); }
+[data-theme="stardust"] .manzara .on { background-image: url("../img/ada/stardust-on.svg?v=24"); }
+[data-theme="stardust"] .ada.en .a-zemin { background-image: url("../img/ada/stardust-en.svg?v=24"); } [data-theme="stardust"] .ada.boy .a-zemin { background-image: url("../img/ada/stardust-boy.svg?v=24"); }
+[data-theme="stardust"] .ada .a1 { display: block; left: 95%; top: 42%; width: 8%; aspect-ratio: 21/17; background-image: url("../img/ada/stardust-ek1.svg?v=24"); animation: m-yuz 7s ease-in-out infinite alternate; } [data-theme="stardust"] .ada.boy .a1 { left: 10%; top: 104%; width: 24%; }
+
+/* ---------- 29 Ekim: Boğaz ---------- */
+[data-theme="ekim29"] { --tg: #c4bcc0; --tk: #fff8ee; --yol: #e30a17; }
+[data-theme="ekim29"] .manzara { --gok2: #ffb48c; --deniz1: #b86a94; --deniz2x: #2c2560; --dc: #ffe0c4; --da: .36; --yf: .56; --yt: .96; --yh: clamp(240px, 26vw, 390px); }
+[data-theme="ekim29"] .manzara :is(.g1, .g2, .uz, .yp, .m1, .m2, .on) { display: block; }
+[data-theme="ekim29"] .manzara .m2 { left: 57vw; top: 92px; width: 200px; height: 200px; background-image: url("../img/ada/ekim29-fisek2.svg?v=24"); animation: m-fisek 5s -2.4s ease-out infinite; }
+[data-theme="ekim29"] .manzara .g1 { right: 1vw; top: 70px; width: 240px; height: 240px; animation: m-fisek 5s ease-out infinite; background-image: url("../img/ada/ekim29-fisek1.svg?v=24"); }
+@keyframes m-fisek { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; } 34%, 60% { transform: scale(1); opacity: 1; } 84%, 100% { transform: scale(1.06) translateY(8px); opacity: 0; } }
+[data-theme="ekim29"] .manzara .uz { height: 24vw; min-height: 210px; max-height: 420px; background-image: url("../img/ada/ekim29-uzak.svg?v=24"); }
+[data-theme="ekim29"] .manzara .yp { background-image: url("../img/ada/ekim29-yapi.svg?v=24"); }
+[data-theme="ekim29"] .manzara .m1 { left: 0; top: calc(var(--u) - 74px); width: 150px; height: 85px; animation: m-gez 96s -40s linear infinite; background-image: url("../img/ada/ekim29-gez.svg?v=24"); }
+[data-theme="ekim29"] .manzara .us { z-index: 1; left: max(24px, calc(50vw - 640px)); top: 82px; width: 440px; height: 87px; background-image: url("../img/ada/ekim29-tarih.svg?v=24"); }
+[data-theme="ekim29"] .manzara .on { background-image: url("../img/ada/ekim29-on.svg?v=24"); }
+[data-theme="ekim29"] .ada.en .a-zemin { background-image: url("../img/ada/ekim29-en.svg?v=24"); } [data-theme="ekim29"] .ada.boy .a-zemin { background-image: url("../img/ada/ekim29-boy.svg?v=24"); }
+[data-theme="ekim29"] .ada .a1 { display: block; left: -2%; top: 46%; width: 7%; aspect-ratio: 16/11; background-image: url("../img/ada/ekim29-ek1.svg?v=24"); animation: m-yuz 4s ease-in-out infinite alternate; } [data-theme="ekim29"] .ada.boy .a1 { left: 42%; top: 101%; width: 17%; }
+
+/* ---------- 23 Nisan: Lunapark adası ---------- */
+[data-theme="nisan23"] { --tg: #c2c9c4; --tk: #ffffff; --yol: #ffffff; --yolw: 12; }
+[data-theme="nisan23"] .manzara { --gok2: #e9f9ff; --deniz1: #58c8ea; --deniz2x: #2a86c8; --da: .5; --yo: 1.652; --yt: .965; --yh: clamp(240px, 26vw, 390px); --px: .5; --py: .413; --ps: .82; }
+[data-theme="nisan23"] .manzara :is(.g2, .uz, .yp, .yp2, .m2, .on) { display: block; }
+[data-theme="nisan23"] .manzara .g2 { right: 1vw; top: 76px; width: 230px; height: 200px; transform-origin: 50% 100%; --sal: 5deg; animation: m-sal 5s ease-in-out infinite alternate; background-image: url("../img/ada/nisan23-ucurtma.svg?v=24"); }
+[data-theme="nisan23"] .manzara .uz { background-image: url("../img/ada/nisan23-uzak.svg?v=24"); }
+[data-theme="nisan23"] .manzara .yp { background-image: url("../img/ada/nisan23-yapi.svg?v=24"); }
+[data-theme="nisan23"] .manzara .yp2 { animation: m-don 60s linear infinite; background-image: url("../img/ada/nisan23-cark.svg?v=24"); }
+[data-theme="nisan23"] .manzara .m2 { left: 0; top: 190px; width: 66px; height: 46px; animation: m-gez 30s -21s linear infinite; background-image: url("../img/ada/nisan23-gez.svg?v=24"); }
+[data-theme="nisan23"] .manzara .us { z-index: 1; left: max(20px, calc(50vw - 644px)); top: 78px; width: 420px; height: 105px; background-image: url("../img/ada/nisan23-tarih.svg?v=24"); }
+[data-theme="nisan23"] .manzara .on { background-image: url("../img/ada/nisan23-on.svg?v=24"); }
+[data-theme="nisan23"] .ada.en .a-zemin { background-image: url("../img/ada/nisan23-en.svg?v=24"); } [data-theme="nisan23"] .ada.boy .a-zemin { background-image: url("../img/ada/nisan23-boy.svg?v=24"); }
+[data-theme="nisan23"] .ada .a1 { display: block; left: -3%; top: 50%; width: 8.4%; aspect-ratio: 18/15; background-image: url("../img/ada/nisan23-ek1.svg?v=24"); animation: m-yuz 5s ease-in-out infinite alternate; } [data-theme="nisan23"] .ada.boy .a1 { left: 40%; top: 102.5%; width: 22%; }
+/* Tarih pankartı başlığın üstünde durur: iki bayramda karşılama o kadar aşağıdan başlar */
+:is([data-theme="ekim29"], [data-theme="nisan23"]) .s-ana ~ .manzara .us { display: block; }
+:is([data-theme="ekim29"], [data-theme="nisan23"]) .s-ana .kars { min-height: clamp(300px, 28.4vw, 410px); padding-top: 116px !important; }
+
+/* ---------- X-mas: Kutup kıyısı ---------- */
+[data-theme="xmas"] { --tg: #b4c2ca; --tk: #ffffff; --yol: #d42f38; }
+[data-theme="xmas"] .manzara { --gok2: #3b93a0; --deniz1: #2a7f94; --deniz2x: #0a2c4c; --dc: #c9f6f4; --da: .24; --yo: 1.864; --yf: .5; --yt: .96; --yh: clamp(230px, 27vw, 390px); }
+[data-theme="xmas"] .manzara :is(.g1, .uz, .yp, .us, .on) { display: block; }
+[data-theme="xmas"] .manzara .g1 { left: -8vw; right: -8vw; top: 40px; height: calc(var(--u) - 60px); background-size: 100% 100%; animation: m-aurora 12s ease-in-out infinite alternate; background-image: url("../img/ada/xmas-isik.svg?v=24"); }
+@keyframes m-aurora { from { transform: translateX(-3%) scaleY(.94); opacity: .7; } to { transform: translateX(3%) scaleY(1.06); } }
+[data-theme="xmas"] .manzara .uz { background-image: url("../img/ada/xmas-uzak.svg?v=24"); }
+[data-theme="xmas"] .manzara .yp { background-image: url("../img/ada/xmas-yapi.svg?v=24"); }
+[data-theme="xmas"] .manzara .us { display: block; z-index: 1; left: 0; right: 0; top: -300px; height: calc(var(--u) + 420px); background: url("../img/ada/xmas-kar.svg?v=24") 0 0 / 300px 300px; animation: m-kar 14s linear infinite; }
+@keyframes m-kar { to { transform: translateY(300px); } }
+[data-theme="xmas"] .manzara .on { background-image: url("../img/ada/xmas-on.svg?v=24"); }
+[data-theme="xmas"] .ada.en .a-zemin { background-image: url("../img/ada/xmas-en.svg?v=24"); } [data-theme="xmas"] .ada.boy .a-zemin { background-image: url("../img/ada/xmas-boy.svg?v=24"); }
+[data-theme="xmas"] .ada .a1 { display: block; left: 95%; top: 46%; width: 5.4%; aspect-ratio: 12/13; background-image: url("../img/ada/xmas-ek1.svg?v=24"); transform-origin: 50% 96%; --sal: 6deg; animation: m-sal 1.6s ease-in-out infinite alternate; } [data-theme="xmas"] .ada.boy .a1 { left: 44%; top: 101.5%; width: 14%; }
+
+/* ---------- oyunun içi: iki sayfa ögeli oyunun duvarı, rafı, tentesi (renkler hava-<tema>.js'ten) ve giriş, sonuç perdesi ---------- */
+html:not(.kendi) .oy { background: var(--bg-bottom); }
+html:not(.kendi) .mutfak { background: var(--hv-duvar) linear-gradient(var(--hv-duvar, #ffb98f) 0 58%, var(--hv-raf, #c47a3c) 58% 60%, var(--hv-acik, #ffdcb8) 60%); } html:not(.kendi) .mt-raf { background: var(--hv-raf, #a8632f); }
+html:not(.kendi) .pazar { background: var(--hv-duvar, #8fe0cf) radial-gradient(circle at 50% 120%, var(--hv-acik, #d9f7ee) 0 34%, var(--hv-duvar2, #b6ecdf) 34% 62%, transparent 62%); } html:not(.kendi) .pz-tente { background: repeating-linear-gradient(90deg, var(--krem) 0 60px, var(--hv-tente, var(--deniz2)) 60px 120px); } html:not(.kendi) .pz-tente::after { background: radial-gradient(circle at 30px 0, var(--krem) 26px, transparent 27px) 0 0 / 120px 26px, radial-gradient(circle at 30px 0, var(--hv-tente, var(--deniz2)) 26px, transparent 27px) 60px 0 / 120px 26px; }
+html:not(.kendi) :is(.giris, .son) { background: color-mix(in srgb, var(--bg-bottom) 62%, transparent); } html:not(.kendi) .oy-perde.sayim { background: color-mix(in srgb, var(--bg-bottom) 30%, transparent); }
+html:not(.kendi) .oy:has(:is(.giris, .son)) .oy-ust { background: linear-gradient(var(--bg-bottom) 65%, transparent); }
+
+
+/* ---------- telefon ---------- */
+@media (max-width: 760px) {
+  html:not(.kendi) .kars { margin: 0; padding: 12px 0 14px; min-height: 0; border-radius: 0; } html:not(.kendi) .kars-nerdy { right: 0; bottom: 4px; } html:not(.kendi) .ada.boy { margin-top: 26px; } html:not(.kendi) .suz-say { width: fit-content; } html:not(.kendi) .dip { margin-top: 112px; }
+  .manzara { --yh: 190px; --yc: 76vw; } .manzara .uz { height: 150px; background-size: 860px auto; } .manzara .on { height: 150px; background-size: 820px auto; }
+  [data-theme="classic"] .manzara { --yh: 220px; } [data-theme="classic"] .manzara .g1 { left: -10vw; top: 130px; width: 420px; height: 144px; }
+  [data-theme="classic-dark"] .manzara { --yh: 250px; --yc: 68vw; } [data-theme="classic-dark"] .manzara .g2 { right: -14vw; top: 96px; width: 210px; height: 210px; }
+  [data-theme="aqua"] .manzara { --yh: 170px; } [data-theme="aqua"] .manzara .g1 { left: 60vw; top: 142px; width: 150px; height: 150px; } [data-theme="aqua"] .manzara .on { height: 200px; }
+  [data-theme="neon"] .manzara { --yh: 210px; } [data-theme="granite"] .manzara { --yh: 260px; } [data-theme="granite"] .manzara .g1 { left: -20vw; top: 150px; width: 300px; } [data-theme="granite"] .manzara .uz { height: 200px; }
+  [data-theme="chill"] .manzara { --yh: 185px; --yc: 72vw; } [data-theme="chill"] .manzara .g1 { left: 48vw; top: 120px; width: 230px; height: 230px; } [data-theme="chill"] .manzara .m1 { width: 150px; height: 37px; top: calc(var(--u) - 66px); }
+  [data-theme="ruby"] .manzara { --yh: 230px; --yc: 74vw; } [data-theme="ruby"] .manzara .g2 { width: 260px; height: 121px; left: calc(var(--yc) - 100px); top: calc(var(--u) - var(--yh) * .72 - 130px); }
+  [data-theme="forest"] .manzara { --yh: 240px; --yc: 74vw; } [data-theme="forest"] .manzara .us { left: auto; right: -20px; top: 108px; width: 250px; height: 101px; scale: -1 1; } [data-theme="forest"] .manzara .g1 { left: -10vw; } [data-theme="forest"] .manzara .uz { height: 190px; }
+  [data-theme="retro"] .manzara { --yh: 235px; --yc: 62.5vw; } [data-theme="retro"] .manzara .g1 { left: -12vw; top: 120px; width: 190px; height: 190px; }
+  [data-theme="gold"] .manzara { --yh: 195px; } [data-theme="gold"] .manzara .g1 { left: 48vw; top: calc(var(--u) - 270px); width: 240px; height: 240px; }
+  [data-theme="stardust"] .manzara { --yh: 185px; } [data-theme="stardust"] .manzara .g2 { --w: 270px; left: 36vw; } [data-theme="stardust"] .manzara .m2 { top: 168px; }
+  [data-theme="ekim29"] .manzara { --yh: 205px; --yc: 74vw; } [data-theme="ekim29"] .manzara .uz { height: 210px; background-size: 960px auto; } [data-theme="ekim29"] .manzara .g1 { right: -8vw; top: 196px; width: 150px; height: 150px; } [data-theme="ekim29"] .manzara .m2 { left: 26vw; top: 250px; width: 130px; height: 130px; }
+  :is([data-theme="ekim29"], [data-theme="nisan23"]) .s-ana .kars { padding-top: 92px !important; } [data-theme="ekim29"] .manzara .us { left: 5vw; top: 116px; width: 90vw; height: 72px; background-position: 50% 0; } [data-theme="nisan23"] .manzara .us { left: 5vw; top: 108px; width: 90vw; height: 90px; background-position: 50% 0; }
+  [data-theme="nisan23"] .manzara { --yh: 215px; --yc: 74vw; } [data-theme="nisan23"] .manzara .g2 { display: none; }
+  [data-theme="xmas"] .manzara { --yh: 200px; --yc: 74vw; }
+}

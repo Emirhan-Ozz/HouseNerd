@@ -1,10 +1,10 @@
 // Kelime Yağmuru: bulutlardan kelime yağıyor, suya düşmeden yaz. Telefonda telefonun kendi klavyesi açılır, su onun üstüne çıkar.
-import { LACI, SARI, MERCAN, DENIZ, MOR, yazi, yer, kis, YUM, koyu, GOVDE, bulut, gec } from '../cizgi.js?v=23';
-import { dalga } from '../sahneler.js?v=23';
-import { esya } from '../esya.js?v=23';
-import { dil } from '../dil.js?v=23';
-import { YAGMUR } from '../kelimeler.js?v=23';
-import { klavye, TELEFON } from '../klavye.js?v=23';
+import { LACI, SARI, MERCAN, DENIZ, MOR, yazi, yer, kis, YUM, koyu, GOVDE, bulut, gec } from '../cizgi.js?v=24';
+import { HV, ton, dalga } from '../sahneler.js?v=24';
+import { esya } from '../esya.js?v=24';
+import { dil } from '../dil.js?v=24';
+import { YAGMUR } from '../kelimeler.js?v=24';
+import { klavye, TELEFON } from '../klavye.js?v=24';
 const RENK = [MERCAN, DENIZ, MOR, '#e08a12', '#3a86d1', '#d1497a'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, d = dil(), L = YAGMUR[d], bh = m => (d === 'tr' ? m.toLocaleUpperCase('tr') : m.toUpperCase()), suYeri = () => { const k = klavye.ortulen(o.tuval) / o.k; return k ? Math.max(ust + 110, H - k - 46) : H - 74; }; let SU = suYeri(), serbest = !TELEFON, acildi = false, kel = [], sonra = .3, can = 5, yazilan = 0, hedef = null, g = 0, sev = 1, yanlis = 0, torba = [], harf = 0, bitti = false, ilk = true; const bilgi = () => o.bilgi([{ i: 'kalp', m: can + '', r: can < 2 }, { i: 'yagmur', m: yazilan + '' }]);
@@ -33,8 +33,8 @@ export default function (o) {
     bot() { serbest = true; if (Math.random() < .07) { const k = hedef || kel.slice().sort((a, b) => b.y - a.y)[0]; if (k) harfGir(Math.random() < .04 ? 'J' : k.m[k.n]); } },
     ciz(x) {
       if (o.dur) suAyari(0);
-      x.fillStyle = gec(x, 0, 0, 0, SU, [[0, '#4f7fae'], [1, '#a9d3df']]); x.fillRect(0, 0, W, H); const yn = o.sakin ? 0 : o.t; x.strokeStyle = '#ffffff44'; x.lineWidth = 3; x.beginPath(); for (let i = 0; i < 60; i++) { const a = (i * 83) % W, b = ((i * 137 + yn * (420 + i % 5 * 60)) % (SU + 60)) - 30; x.moveTo(a, b); x.lineTo(a - 4, b + 20); } x.stroke(); for (let i = 0; i < 6; i++) bulut(x, (i * W / 5 + Math.sin(yn * .4 + i) * 16), ust + 2 + (i % 2) * 16, 1.25, i % 2 ? '#dfeaf2' : '#f4f8fb');
-      dalga(x, W, SU + 6, H, '#1fb3a8', 7, 64, (yn * 26) % 64); esya(x, 'yelken', W * .5 + Math.sin(yn * .3) * W * .3, SU + 4 + Math.sin(yn * 2) * 4, dik ? .8 : 1, Math.sin(yn * 1.6) * .07); dalga(x, W, SU + 28, H, '#12958f', 7, 78, 78 - (yn * 34) % 78); dalga(x, W, SU + 52, H, '#0b757c', 7, 92, (yn * 20) % 92);
+      x.fillStyle = gec(x, 0, 0, 0, SU, [[0, ton('#4f7fae', HV.gok?.[0], .5)], [1, ton('#a9d3df', HV.gok?.[1], .55)]]); x.fillRect(0, 0, W, H); const yn = o.sakin ? 0 : o.t; x.strokeStyle = '#ffffff44'; x.lineWidth = 3; x.beginPath(); for (let i = 0; i < 60; i++) { const a = (i * 83) % W, b = ((i * 137 + yn * (420 + i % 5 * 60)) % (SU + 60)) - 30; x.moveTo(a, b); x.lineTo(a - 4, b + 20); } x.stroke(); for (let i = 0; i < 6; i++) bulut(x, (i * W / 5 + Math.sin(yn * .4 + i) * 16), ust + 2 + (i % 2) * 16, 1.25, i % 2 ? '#dfeaf2' : '#f4f8fb');
+      const dz = HV.su || HV.deniz || ['#1fb3a8', '#12958f', '#0b757c']; dalga(x, W, SU + 6, H, dz[0], 7, 64, (yn * 26) % 64); esya(x, 'yelken', W * .5 + Math.sin(yn * .3) * W * .3, SU + 4 + Math.sin(yn * 2) * 4, dik ? .8 : 1, Math.sin(yn * 1.6) * .07); dalga(x, W, SU + 28, H, dz[1], 7, 78, 78 - (yn * 34) % 78); dalga(x, W, SU + 52, H, dz[2], 7, 92, (yn * 20) % 92);
       for (const k of kel) { const h = hedef === k, sal = k.sal && o.t - k.sal < .25 ? Math.sin(o.t * 70) * 7 : 0, g = YUM.geri(kis((o.t - k.t) / .25)); yer(x, k.x + sal, k.y, x => { x.fillStyle = k.alt ? '#d99a1c' : koyu(k.c, .3); x.beginPath(); x.roundRect(-k.w / 2, -20, k.w, 48, 22); x.fill(); x.fillStyle = k.alt ? SARI : h ? '#fffaf0' : k.c; x.beginPath(); x.roundRect(-k.w / 2, -25, k.w, 48, 22); x.fill(); if (h) { x.strokeStyle = k.c; x.lineWidth = 5; x.stroke(); } x.font = `800 27px ${GOVDE}`; x.textAlign = 'left'; x.textBaseline = 'middle'; let a = -x.measureText(k.m).width / 2; [...k.m].forEach((c, i) => { x.fillStyle = i < k.n ? (h ? '#b9c4d0' : '#ffffff88') : h || k.alt ? LACI : '#fff'; x.fillText(c, a, 0); a += x.measureText(c).width; }); }, { s: g * (h ? 1.08 : 1) }); }
       if (TELEFON) { if (!o.dur && !serbest && !klavye.odakta && !bitti) { const y = ust + (SU - ust) * .5; x.fillStyle = '#0b2e3fb8'; x.beginPath(); x.roundRect(W / 2 - 250, y - 42, 500, 84, 42); x.fill(); yazi(x, T('Yazmak için ekrana dokun', 'Tap the screen to type'), W / 2, y, 32, '#fff'); } } else if (yazilan < 1) yazi(x, T('Klavyeden yaz', 'Type on your keyboard'), W / 2, H - 22, 26, '#fff', { kenar: 6, kenarRenk: '#0b4a50' });
     },

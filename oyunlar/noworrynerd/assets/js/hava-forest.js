@@ -1,0 +1,11 @@
+// Yağmur ormanı: oyunların arka planı. Alanların anlamı sahneler.js'te (HV) yazar.
+import { dai, cok, kut, eli, cz, svc, sv } from './cizgi.js?v=24';
+export default {
+  gok: ['#8ccb7c', '#eaf8c8'], isin: null, bulut: null, deniz: ['#46ac90', '#379580', '#2a7d6c', '#1f6658'], kum: '#cdb880', duz: ['#d2ecb4', '#c0e29e'], serit: ['#bfe0a0', '#d0ebb4', '#aed28e'], ortu: '#2c6a48', tahta: '#8f6a42', cim: ['#7fbf6a', '#69aa56', '#9ad484'], gece: ['#0c2a26', '#2f6a50', '#143a30', '#1c5f58', '#4f9a4a'], tas: '#5c8a58', bahce: '#3a7a44',
+  // Tepeden sızan ışık ve çağlayan
+  gunes(x, a, b, r, W) { for (let i = 0; i < 5; i++) { const p = W * (.18 + i * .16); cok(x, [[p, 0], [p + 44, 0], [p - 60 + i * 12, b + r], [p - 170 + i * 12, b + r]], '#fbffd838'); } eli(x, a, b + r * .3, r * 1.05, r * .9, '#6fae5c'); kut(x, a - r * .24, b - r * .42, r * .48, r * 1.4, 10, '#dff6f0'); for (let i = 0; i < 4; i++) kut(x, a - r * .18 + i * r * .11, b - r * .36, 6, r * 1.3, 3, i % 2 ? '#ffffff' : '#b9e6de'); eli(x, a - r * .5, b - r * .28, r * .42, r * .2, '#5a9a4c'); eli(x, a + r * .5, b - r * .3, r * .42, r * .2, '#5a9a4c'); },
+  // Kat kat ağaç tepesi, arada basamaklı tapınak
+  uzak(x, W, u) { const a = W * .8; for (let i = 0; i < 5; i++) kut(x, a - 88 + i * 17, u - 30 - i * 27, 176 - i * 34, 32, 2, i % 2 ? '#b7b08c' : '#a59e7c'); kut(x, a - 16, u - 162, 32, 28, 2, '#8f8968'); kut(x, a - 13, u - 140, 26, 144, 0, '#cbc4a0'); for (let i = 0; i < 15; i++) { const p = W * i / 14; if (Math.abs(p - a) > 70) dai(x, p, u + 6, 44 + (i * 23) % 30, i % 2 ? '#4f9355' : '#5fa563'); } for (let i = 0; i < 18; i++) dai(x, W * i / 17, u + 18, 28 + (i * 13) % 14, '#3d7f4a'); },
+  // Dev muz yaprakları ve sarmaşık
+  agac(x) { const y = (z, u, w, c) => { x.save(); x.translate(0, -14); x.rotate(z); sv(x, `M0 0Q${w} ${-u * .4} 0 ${-u}Q${-w} ${-u * .4} 0 0Z`, c); cz(x, [[0, 0], [0, -u * .92]], '#d6f2a4', 3); for (let i = 1; i < 6; i++) cz(x, [[0, -u * i * .15], [w * .3, -u * (i * .15 + .08)]], '#2c6a3c66', 2.5); x.restore(); }; y(-1.150, 128, 42, '#3a8a4a'); y(1.150, 128, 42, '#3a8a4a'); y(-.62, 168, 50, '#4aa055'); y(.62, 168, 50, '#4aa055'); y(0, 196, 54, '#63b862'); cok(x, [[-14, 2], [-9, -30], [9, -30], [14, 2]], '#7a5a38'); dai(x, 24, -34, 9, '#ff6f9c'); dai(x, 34, -28, 7, '#ff9cbc'); },
+};

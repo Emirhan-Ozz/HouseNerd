@@ -1,0 +1,11 @@
+// Nil kıyısı: oyunların arka planı. Alanların anlamı sahneler.js'te (HV) yazar.
+import { dai, cok, kut, eli, cz } from './cizgi.js?v=24';
+export default {
+  gok: ['#ea9a3e', '#ffeab4'], isin: '#fff2b03c', bulut: null, deniz: ['#4f9f92', '#3f8a80', '#32746e', '#275f5e'], kum: '#eed08a', duz: ['#ffe39a', '#fbd57e'], serit: ['#f6d58a', '#fde5a8', '#edc670'], ortu: '#8a4a1c', tahta: '#a5702e', cim: ['#e6c67a', '#d6b264', '#f2d896'], gece: ['#1f1a3c', '#a0602c', '#4a2f2c', '#2a6a68', '#a8b04a'], tas: '#a07a3c', bahce: '#b07e2a',
+  // Güneş kursu, çevresinde el el uzanan ışınlar
+  gunes(x, a, b, r) { for (let i = 0; i < 24; i++) { const z = i * Math.PI / 12; cz(x, [[a + Math.cos(z) * r * .7, b + Math.sin(z) * r * .7], [a + Math.cos(z) * r * (i % 2 ? .9 : 1.02), b + Math.sin(z) * r * (i % 2 ? .9 : 1.02)]], '#c97a1c', 7); dai(x, a + Math.cos(z) * r * (i % 2 ? .93 : 1.05), b + Math.sin(z) * r * (i % 2 ? .93 : 1.05), 7, '#fff0b8'); } dai(x, a, b, r * .66, '#c97a1c'); dai(x, a, b, r * .61, '#ffc93c'); dai(x, a, b, r * .48, '#ffe07a'); },
+  // Piramitler, dikilitaş, palmiyeli kıyı
+  uzak(x, W, u) { for (const [q, w, h] of [[.16, 150, 158], [.33, 92, 96], [.86, 128, 132]]) { const a = W * q; cok(x, [[a - w, u + 8], [a, u - h], [a + w * .24, u + 8]], '#f6d482'); cok(x, [[a, u - h], [a + w * .24, u + 8], [a + w, u + 8]], '#c08a3c'); cok(x, [[a - w * .13, u - h * .87], [a, u - h], [a + w * .13, u - h * .87], [a + w * .03, u - h * .84]], '#fff3c4'); } const o = W * .68; cok(x, [[o - 9, u + 6], [o - 6, u - 118], [o, u - 134], [o + 6, u - 118], [o + 9, u + 6]], '#d9a552'); for (let i = 0; i < 5; i++) kut(x, o - 4, u - 104 + i * 20, 8, 7, 1, '#8f5f24'); for (let i = 0; i < 16; i++) eli(x, W * i / 15, u + 8, 40, 12 + (i * 7) % 8, i % 2 ? '#7f9a4a' : '#92ab55'); },
+  // Papirüs
+  agac(x) { for (const [d, h, c] of [[-34, 128, '#6f8a3a'], [34, 134, '#6f8a3a'], [-14, 166, '#86a348'], [20, 178, '#86a348'], [2, 150, '#9ab858']]) { cz(x, [[d * .3, 0], [d * .7, -h * .6], [d, -h]], c, 7); for (let i = 0; i < 9; i++) { const z = -2.9 + i * .33; cz(x, [[d, -h], [d + Math.cos(z) * 34, -h + Math.sin(z) * 30]], i % 2 ? '#c9cf5c' : '#a9b94a', 4); } dai(x, d, -h, 6, '#e8dc7a'); } eli(x, 0, 2, 38, 8, '#0000001c'); },
+};

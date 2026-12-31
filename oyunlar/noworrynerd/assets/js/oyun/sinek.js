@@ -1,7 +1,7 @@
 // Vızıltı: piknik örtüsüne konan sinekleri kovala. Arılar komşumuz, onlara dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=23';
-import { ESYA, parca, esya } from '../esya.js?v=23';
-import { palmiye } from '../sahneler.js?v=23';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, koyu } from '../cizgi.js?v=24';
+import { ESYA, parca, esya } from '../esya.js?v=24';
+import { HV } from '../sahneler.js?v=24';
 const SURE = 45;
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, cy = (H + ust) / 2 + 6, TW = dik ? 520 : Math.min(W - 160, 860), TH = dik ? H - ust - 120 : H - ust - 70, X0 = cx - TW / 2, Y0 = cy - TH / 2;
@@ -34,8 +34,8 @@ export default function (o) {
     bot() { if (Math.random() < .034) { const b = bocek.filter(b => b.tur !== 'ari' && b.hal !== 'kac')[0]; if (b) vur({ x: b.x + (Math.random() - .5) * 74, y: b.y + (Math.random() - .5) * 74 }); } },
     ciz(x) {
       o.zemin('a', x => {
-        x.fillStyle = '#7cc46a'; x.fillRect(0, 0, W, H); for (let i = 0; i < 90; i++) { const a = (i * 229) % W, b = (i * 151) % H; cz(x, [[a - 5, b - 9], [a, b], [a + 5, b - 10]], i % 2 ? '#64ad56' : '#93d67f', 3.4); } for (let i = 0; i < 12; i++) esya(x, 'cicek', (i * 317 + 40) % W, i % 2 ? Y0 - 34 + (i % 3) * 8 : Y0 + TH + 30, .3, i);
-        kut(x, X0 + 6, Y0 + 12, TW, TH, 20, '#3f7a3a55'); x.save(); x.beginPath(); x.roundRect(X0, Y0, TW, TH, 18); x.clip(); x.fillStyle = '#fffaf0'; x.fillRect(X0, Y0, TW, TH); const k = 46; x.fillStyle = '#ff6b4a66'; for (let a = X0; a < X0 + TW; a += k * 2) x.fillRect(a, Y0, k, TH); for (let b = Y0; b < Y0 + TH; b += k * 2) x.fillRect(X0, b, TW, k); x.restore(); x.strokeStyle = '#fffaf0'; x.lineWidth = 8; x.setLineDash([2, 13]); x.lineCap = 'round'; x.beginPath(); x.roundRect(X0 - 5, Y0 - 5, TW + 10, TH + 10, 22); x.stroke(); x.setLineDash([]);
+        const cm = HV.cim || ['#7cc46a', '#64ad56', '#93d67f']; x.fillStyle = cm[0]; x.fillRect(0, 0, W, H); for (let i = 0; i < 90; i++) { const a = (i * 229) % W, b = (i * 151) % H; cz(x, [[a - 5, b - 9], [a, b], [a + 5, b - 10]], i % 2 ? cm[1] : cm[2], 3.4); } for (let i = 0; i < 12; i++) esya(x, 'cicek', (i * 317 + 40) % W, i % 2 ? Y0 - 34 + (i % 3) * 8 : Y0 + TH + 30, .3, i);
+        kut(x, X0 + 6, Y0 + 12, TW, TH, 20, HV.cim ? '#00000024' : '#3f7a3a55'); x.save(); x.beginPath(); x.roundRect(X0, Y0, TW, TH, 18); x.clip(); x.fillStyle = '#fffaf0'; x.fillRect(X0, Y0, TW, TH); const k = 46; x.fillStyle = '#ff6b4a66'; for (let a = X0; a < X0 + TW; a += k * 2) x.fillRect(a, Y0, k, TH); for (let b = Y0; b < Y0 + TH; b += k * 2) x.fillRect(X0, b, TW, k); x.restore(); x.strokeStyle = '#fffaf0'; x.lineWidth = 8; x.setLineDash([2, 13]); x.lineCap = 'round'; x.beginPath(); x.roundRect(X0 - 5, Y0 - 5, TW + 10, TH + 10, 22); x.stroke(); x.setLineDash([]);
         for (const y of yemek) { dai(x, y.x, y.y + 8, 74, '#14304a22'); dai(x, y.x, y.y, 74, '#eef3f5'); dai(x, y.x, y.y, 73, '#ffffff'); x.strokeStyle = '#9fd0d8'; x.lineWidth = 5; x.beginPath(); x.arc(y.x, y.y, 62, 0, PI2); x.stroke(); }
       });
       for (const y of yemek) { const p = y.c / 100; if (p > 0) yer(x, y.x, y.y, x => { x.save(); if (p < 1) { x.beginPath(); x.rect(-60, -60 + 120 * (1 - p) * .85, 120, 130); for (let i = 0; i < 5; i++) x.arc(-44 + i * 22, -60 + 120 * (1 - p) * .85, 12, 0, PI2); x.clip(); } parca(x, ESYA[y.ad]); x.restore(); }, { s: 1.12 }); else { [[-20, 6], [10, -14], [22, 16], [-6, 22]].forEach(([a, b]) => dai(x, y.x + a, y.y + b, 4, '#c98a4b')); } if (p < 1) { x.strokeStyle = p < .35 ? '#e23b3b' : '#4fb35a'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.arc(y.x, y.y, 70, -Math.PI / 2, -Math.PI / 2 + PI2 * p); x.stroke(); } }

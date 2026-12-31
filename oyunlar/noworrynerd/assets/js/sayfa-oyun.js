@@ -1,16 +1,17 @@
 // Oyunun oynandığı yer: giriş kartı, geri sayım, üst çubuk, duraklatma, sonuç ve madalya.
 // Arkadaşla yarış da burada (#/yaris/<kod>): kod iki tarafa da aynı oyunu ve aynı tohumu verir.
-import { Sahne, karma } from './cekirdek.js?v=23';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=23';
-import { YER, yerSvg } from './yerler.js?v=23';
-import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=23';
-import { cikartmaBak } from './cikartma.js?v=23';
-import { esyaSvg } from './esya.js?v=23';
-import { T } from './dil.js?v=23';
-import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=23';
-import { ses, titre } from './ses.js?v=23';
-import { eko } from './uygulama.js?v=23';
-import { skorKutusu } from './skor.js?v=23';
+import { Sahne, karma } from './cekirdek.js?v=24';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=24';
+import { YER, yerSvg } from './yerler.js?v=24';
+import { D, sakla, madalya, bugun, gunBitti } from './kayit.js?v=24';
+import { cikartmaBak } from './cikartma.js?v=24';
+import { esyaSvg } from './esya.js?v=24';
+import { T } from './dil.js?v=24';
+import { $, $$, esc, simge, ikon, nerdy, canlandir, kisa, sayi, uclu, madalyaSvg, madalyaAd, buyukBas, bekle, azHareket, bildir, konfeti, paylas, adresi, pencere, sec, sor } from './parca.js?v=24';
+import { ses, titre } from './ses.js?v=24';
+import { eko } from './uygulama.js?v=24';
+import { havaKur } from './sahneler.js?v=24';
+import { skorKutusu } from './skor.js?v=24';
 import { yarisim } from '../../../ortak/js/arkadas.js?v=34';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
@@ -20,7 +21,7 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
   const davet = kod && yarisim(kod);
   if (kod && !davet) { git(''); bildir(T('Yarış daveti bulunamadı.', 'Race invitation not found.')); return; }
   baslik(T(...og.ad));
-  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=23`), import('../../../ortak/js/sonuc.js?v=34').catch(() => null)]);
+  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=24`), import('../../../ortak/js/sonuc.js?v=34').catch(() => null), havaKur()]);
   if (!kok.isConnected) return;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;
   if (kod && !yaris) { git(''); return; }

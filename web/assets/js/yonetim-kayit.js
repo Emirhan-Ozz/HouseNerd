@@ -118,7 +118,7 @@ export async function islemler(oyun, T) {
     }
     case 'noworrynerd': {
       const [{ OYUNLAR }, { cikartmalar }] = await Promise.all([
-        import('../../../oyunlar/noworrynerd/assets/js/oyunlar.js?v=23'), import('../../../oyunlar/noworrynerd/assets/js/cikartmalar.js?v=23'),
+        import('../../../oyunlar/noworrynerd/assets/js/oyunlar.js?v=24'), import('../../../oyunlar/noworrynerd/assets/js/cikartmalar.js?v=24'),
       ]);
       return [acKapat('cikartma', T('Açılan çıkartmalar', 'Unlocked stickers'), ['cikartma'], cikartmalar().map(([id, , ad]) => secenek(id, T(...ad))), {
         yaz: (v, x, ac) => koy(v, ['cikartma', x.id], ac ? Date.now() : false),
