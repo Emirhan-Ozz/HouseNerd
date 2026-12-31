@@ -3,6 +3,7 @@ import { tekSvg, RENKLER, SEKERLER } from './sekerler.js?v=24';
 import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, KAVANOZ, PAMUK, ozelMi } from './motor.js?v=24';
 import { cal, titre } from './ses.js?v=24';
 import { azHareket } from './parca.js?v=24';
+import { tepsi, desenKur } from './dukkan.js?v=24';
 import { Seyrek } from '../../../ortak/js/kare.js?v=33';
 
 const TIK = 40, PI2 = Math.PI * 2, YON = [[0, 1], [-1, 0], [0, -1], [1, 0]], YAZI = '"Bagel Fat One", "Baloo 2", system-ui, sans-serif';
@@ -28,7 +29,7 @@ export class Sahne {
     this.kutu = kutu; this.c = c; this.tuval = document.createElement('canvas'); this.tuval.className = 'tuval'; this.tuval.setAttribute('aria-hidden', 'true'); kutu.prepend(this.tuval); this.x = this.tuval.getContext('2d');
     this.tas = new Map(); this.olen = new Set(); this.anim = new Set(); this.efekt = new Set(); this.parca = []; this.saat = 0; this.hiz = 1; this.sars = 0; this.mesgul = 0; this.s = 0; this.im = {}; this.sakin = azHareket();
     this.secili = -1; this.imlec = -1; this.ipucu = null; this.hedefKare = null; this.surukle = null; this.sonK = 0; this.parilti = 0; this.yonAci = 0; this.acik = true;
-    this.kare = this.kare.bind(this); this.don(); this.gor = () => { if (!document.hidden) { this.sonK = 0; this.don(); } }; document.addEventListener('visibilitychange', this.gor); this.girdi();
+    this.kare = this.kare.bind(this); this.don(); this.gor = () => { if (!document.hidden) { this.sonK = 0; this.don(); } }; document.addEventListener('visibilitychange', this.gor); this.girdi(); document.addEventListener('wn:themechange', () => { if (this.s) this.tepsiCiz(); }, { signal: this.iptal.signal });
   }
   kapat() { this.acik = false; this.iptal.abort(); document.removeEventListener('visibilitychange', this.gor); }
   don() { clearTimeout(this.zs); cancelAnimationFrame(this.zr); if (!this.acik) return; if (document.hidden) this.zs = setTimeout(() => this.kare(performance.now()), 60); else this.zr = requestAnimationFrame(this.kare); }
@@ -59,19 +60,32 @@ export class Sahne {
     this.kutu.style.width = g + 'px'; this.kutu.style.height = y + 'px'; this.W = g + this.T * 2; this.H = y + this.T * 2; Object.assign(this.tuval.style, { left: -this.T + 'px', top: -this.T + 'px', width: this.W + 'px', height: this.H + 'px' });
     this.tuval.width = Math.round(this.W * o); this.tuval.height = Math.round(this.H * o); this.ox = this.oy = this.T + this.k; this.tepsiCiz(); this.zeminYeni = true;
   }
+  /** Tepsinin kenarı, hücrelerin d piksel dışından dolaşan tek çizgi (boncuk ve şerit bunun üstüne dizilir) */
+  kenarYol(d) {
+    const w = this.w, v = (x, y) => x >= 0 && y >= 0 && x < w && y < this.h && this.v[y * w + x], ileri = new Map(), ekle = (a, b, c, e) => { const k = a + ',' + b; ileri.set(k, [...(ileri.get(k) || []), [c, e]]); }, P = new Path2D(), s = this.s;
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < w; x++) if (v(x, y)) { if (!v(x, y - 1)) ekle(x, y, x + 1, y); if (!v(x + 1, y)) ekle(x + 1, y, x + 1, y + 1); if (!v(x, y + 1)) ekle(x + 1, y + 1, x, y + 1); if (!v(x - 1, y)) ekle(x, y + 1, x, y); }
+    while (ileri.size) {
+      const [k0] = ileri.keys(), l = []; let [x, y] = k0.split(',').map(Number), on = null;
+      for (;;) { const k = x + ',' + y, c = ileri.get(k); if (!c) break; const i = c.length > 1 && on ? Math.max(0, c.findIndex(([a, b]) => (a - x) * on[1] - (b - y) * on[0] > 0)) : 0, [n] = c.splice(i, 1); if (!c.length) ileri.delete(k); const yon = [n[0] - x, n[1] - y]; if (!on || yon[0] !== on[0] || yon[1] !== on[1]) l.push([x, y, yon]); on = yon; [x, y] = n; }
+      if (l.length > 1 && l[0][2][0] === on[0] && l[0][2][1] === on[1]) l.shift();
+      const q = l.map(([a, b, yon], i) => { const e = l.at(i - 1)[2]; return [this.ox + a * s + (yon[1] + e[1]) * d, this.oy + b * s - (yon[0] + e[0]) * d]; }), n = q.length, r = Math.min(d, s * .4); if (n < 3) continue;
+      P.moveTo((q[0][0] + q[n - 1][0]) / 2, (q[0][1] + q[n - 1][1]) / 2); for (let i = 0; i < n; i++) P.arcTo(...q[i], ...q[(i + 1) % n], r); P.closePath();
+    } return P;
+  }
   kavRenk(r) { return SEKERLER.indexOf(this.sekerler[r - 1]) + 1; }
   bosTuval() { const c = document.createElement('canvas'); c.width = this.tuval.width; c.height = this.tuval.height; const x = c.getContext('2d'); x.scale(this.o, this.o); return [c, x]; }
   yolu(f, tas = 0) { const P = new Path2D(), s = this.s; for (let c = 0; c < this.m.n; c++) if (f(c)) P.rect(this.ox + c % this.w * s - tas, this.oy + (c / this.w | 0) * s - tas, s + tas * 2, s + tas * 2); return P; }
   px(x, y) { return [this.ox + (x + .5) * this.s, this.oy + (y + .5) * this.s]; }
 
-  /** Bakır tepsi: bir kez çizilir */
+  /** Bakır tepsi: bir kez çizilir. Bir dükkân seçiliyse çerçevesi onun malzemesindendir (dukkan.js) */
   tepsiCiz() {
-    const [c, x] = this.bosTuval(), s = this.s, k = this.k, P = this.yolu(q => this.v[q]), gec = (l, a = 0, b = this.H) => { const g = x.createLinearGradient(this.W * .1, a, this.W * .5, b); l.forEach((r, i) => g.addColorStop(i / (l.length - 1), r)); return g; };
-    x.lineJoin = 'round'; const kat = (en, renk, dy = 0) => { x.save(); x.translate(0, dy); x.lineWidth = en * 2; x.strokeStyle = x.fillStyle = renk; x.stroke(P); x.fill(P); x.restore(); };
-    x.save(); x.shadowColor = 'rgba(45,8,34,.5)'; x.shadowBlur = s * .5 * this.o; x.shadowOffsetY = s * .2 * this.o; kat(k * .96, '#5f240b', s * .05); x.restore();
-    kat(k * .98, '#6e2c0f', s * .09); kat(k * .98, gec(['#ffe0bd', '#e8965a', '#a9511f', '#e79558', '#ffd2a3', '#b5602c'])); kat(k * .8, '#8d4016'); kat(k * .74, gec(['#c26a34', '#f7bd8b', '#d17a42', '#8f4418', '#f0aa72'])); kat(k * .4, '#6b2a0e'); kat(k * .3, gec(['#fbd0a4', '#c9713a', '#f3b27c']));
-    kat(s * .07, '#2c1026'); x.save(); x.clip(P); x.fillStyle = gec(['#5b2550', '#43193c', '#36122f'], this.T); x.fillRect(0, 0, this.W, this.H); x.restore();
-    for (let q = 0; q < this.m.n; q++) if (this.v[q]) { const X = this.ox + q % this.w * s, Y = this.oy + (q / this.w | 0) * s, cift = (q % this.w + (q / this.w | 0)) % 2; x.fillStyle = cift ? 'rgba(255,214,196,.2)' : 'rgba(255,214,196,.12)'; x.beginPath(); x.roundRect(X + s * .03, Y + s * .03, s * .94, s * .94, s * .2); x.fill(); x.fillStyle = 'rgba(255,240,230,.09)'; x.beginPath(); x.roundRect(X + s * .09, Y + s * .07, s * .82, s * .2, s * .1); x.fill(); }
+    const [c, x] = this.bosTuval(), s = this.s, k = this.k, P = this.yolu(q => this.v[q]), D = tepsi(), gec = (l, a = 0, b = this.H) => { const g = x.createLinearGradient(this.W * .1, a, this.W * .5, b); l.forEach((r, i) => g.addColorStop(i / (l.length - 1), r)); return g; };
+    x.lineJoin = 'round'; const kat = (en, renk, dy = 0) => { x.save(); x.translate(0, dy); x.lineWidth = en * 2; x.strokeStyle = x.fillStyle = renk; x.stroke(P); x.fill(P); x.restore(); }, G = D?.goz || '255,214,196';
+    x.save(); x.shadowColor = 'rgba(45,8,34,.5)'; x.shadowBlur = s * .5 * this.o; x.shadowOffsetY = s * .2 * this.o; kat(k * .96, D?.alt || '#5f240b', s * .05); x.restore();
+    if (D) { kat(k * .98, D.alt, s * .09); kat(k * .98, gec(D.dis)); kat(k * .86, D.hat); kat(k * .81, gec(D.bant)); const d = D.desen && desenKur(D.desen, k * .5); if (d) kat(k * .81, d); D.ek?.(x, this, k); kat(k * .32, D.hat); kat(k * .27, gec(D.ic)); }
+    else { kat(k * .98, '#6e2c0f', s * .09); kat(k * .98, gec(['#ffe0bd', '#e8965a', '#a9511f', '#e79558', '#ffd2a3', '#b5602c'])); kat(k * .8, '#8d4016'); kat(k * .74, gec(['#c26a34', '#f7bd8b', '#d17a42', '#8f4418', '#f0aa72'])); kat(k * .4, '#6b2a0e'); kat(k * .3, gec(['#fbd0a4', '#c9713a', '#f3b27c'])); }
+    kat(s * .07, D ? D.zemin[2] : '#2c1026'); x.save(); x.clip(P); x.fillStyle = gec(D?.zemin || ['#5b2550', '#43193c', '#36122f'], this.T); x.fillRect(0, 0, this.W, this.H); x.restore();
+    for (let q = 0; q < this.m.n; q++) if (this.v[q]) { const X = this.ox + q % this.w * s, Y = this.oy + (q / this.w | 0) * s, cift = (q % this.w + (q / this.w | 0)) % 2; x.fillStyle = `rgba(${G},${cift ? .2 : .12})`; x.beginPath(); x.roundRect(X + s * .03, Y + s * .03, s * .94, s * .94, s * .2); x.fill(); x.fillStyle = D ? `rgba(${G},.08)` : 'rgba(255,240,230,.09)'; x.beginPath(); x.roundRect(X + s * .09, Y + s * .07, s * .82, s * .2, s * .1); x.fill(); }
     for (const b of this.bant) { x.lineCap = 'round'; const L = new Path2D(); b.forEach((q, i) => { const [X, Y] = this.px(q % this.w, q / this.w | 0); i && this.komsu(b[i - 1], q) ? L.lineTo(X, Y) : L.moveTo(X, Y); }); if (b.length > 2 && this.komsu(b[0], b.at(-1))) L.closePath(); for (const [en, r] of [[.96, '#1d0a16'], [.88, '#c57a3c'], [.8, '#3b1a12'], [.7, '#4d2418']]) { x.lineWidth = s * en; x.strokeStyle = r; x.stroke(L); } }
     for (const q of this.sepetler) { const [X, Y] = this.px(q % this.w, q / this.w | 0), g = s * .46, y0 = Y + s * .44; x.fillStyle = '#7a4416'; x.beginPath(); x.moveTo(X - g, y0); x.quadraticCurveTo(X - g * .9, y0 + s * .5, X, y0 + s * .5); x.quadraticCurveTo(X + g * .9, y0 + s * .5, X + g, y0); x.closePath(); x.fill(); x.strokeStyle = '#d99a4e'; x.lineWidth = s * .055; for (let i = -2; i <= 2; i++) { x.beginPath(); x.moveTo(X + i * g * .36, y0 + s * .06); x.lineTo(X + i * g * .3, y0 + s * .42); x.stroke(); } x.strokeStyle = '#f2c07a'; x.lineWidth = s * .1; x.lineCap = 'round'; x.beginPath(); x.moveTo(X - g, y0 + s * .03); x.lineTo(X + g, y0 + s * .03); x.stroke(); x.strokeStyle = 'rgba(255,224,150,.8)'; x.lineWidth = s * .05; x.setLineDash([s * .1, s * .13]); x.beginPath(); x.roundRect(X - s * .44, Y - s * .44, s * .88, s * .86, s * .18); x.stroke(); x.setLineDash([]); }
     this.tepsi = c;

@@ -12,7 +12,7 @@ let C = null, menu = null, acan = null; // acan: listeyi açan düğme
 export const tema = () => kok.dataset.theme, kendiMi = () => kok.classList.contains('kendi');
 export const temaAcik = t => t === KENDI || !(t in BAYRAM.gunler) || t === BAYRAM.ad || !!C.D.ayar.bayram;
 const liste = () => [...(KENDI ? [[KENDI, ...C.kendi.ad]] : []), ...TEMALAR].filter(x => temaAcik(x[0]));
-const resim = (t, b) => `<img class="ek-tema-r" src="${t === KENDI ? C.kendi.simge : `${IMG}themes/${t}.svg${surum}`}" width="${b}" height="${b}" alt="">`;
+const resim = (t, b) => `<img class="ek-tema-r" src="${t === KENDI ? C.kendi.simge : C.temaSimge?.(t) || `${IMG}themes/${t}.svg${surum}`}" width="${b}" height="${b}" alt="">`;
 const adi = t => { const x = liste().find(q => q[0] === t) || TEMALAR[0]; return C.T(x[1], x[2]); };
 /** Tarayıcı çubuğunun rengi: temada temanın, kendi görünümünde sayfanın verdiği renk */
 export function cubukRengi(renk) { const m = document.querySelector('meta[name=theme-color]'); if (renk) C.renk = renk; if (m) m.content = kendiMi() ? C.renk : getComputedStyle(kok).getPropertyValue('--bg-top').trim() || C.renk; }
@@ -42,7 +42,7 @@ const yerlestir = () => { const b = acan; if (!menu || !b || b.closest('dialog')
 export function menuAc(ac = !menu, b = null) {
   if (!ac) { if (menu) { const ic = menu.contains(document.activeElement); menu.remove(); menu = null; if (ic) acan?.focus(); acan = null; } return tazele(); }
   if (menu || !b) return; acan = b; menu = document.createElement('div'); menu.className = 'ek-menu'; menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', C.T('Temalar', 'Themes'));
-  menu.innerHTML = liste().map(([x, tr, en]) => `<button type="button" class="ek-tema${x === KENDI ? ' genis' : ''}" data-tema="${x}">${resim(x, 32)}<span>${C.T(tr, en)}</span></button>`).join('');
+  menu.innerHTML = liste().map(([x, tr, en]) => `<button type="button" class="ek-tema${x === KENDI ? ' genis' : ''}" data-tema="${x}">${resim(x, 32)}<span>${C.T(tr, en)}${C.temaYeri?.[x] ? `<small>${C.T(...C.temaYeri[x])}</small>` : ''}</span></button>`).join('');
   if (b.closest('dialog')) b.closest('.ek-gor').after(menu); else document.body.append(menu); yerlestir(); tazele(); menu.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 function yalniz(ac) {

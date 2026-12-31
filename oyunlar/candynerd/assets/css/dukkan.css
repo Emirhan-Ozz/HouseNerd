@@ -1,0 +1,218 @@
+/* On dört dükkân: ana sayfanın vitrini, pastanın arkası ve tepsinin arkası. Katmanlar assets/img/dukkan içinde (node cizim/dukkan.mjs çizer).
+   Yalnız seçili temanın kuralı eşleşir, ötekilerin resmi inmez. Hareketler yalnız transform ve opacity ile: resmin kendisi yeniden çizilmez. */
+.dukkan { --kam: 0; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--gok, linear-gradient(var(--bg-top), var(--bg) 62%, var(--bg-bottom))); }
+.kendi .dukkan { display: none; }
+.dukkan i { position: absolute; display: none; background: 50% 100% / contain no-repeat; translate: 0 calc(var(--kam) * var(--d, 1vh)); transition: translate 1s var(--ease); }
+.dukkan .uzak { inset: 0; background-size: cover; --d: .5vh; }
+/* Aynı dükkân, üç kadraj: ana sayfada tam karşıdan; pastada başımız yukarıda (öndekiler daha çok iner); oyunda tezgâha eğik ve loş */
+.s-harita ~ .dukkan { --kam: 16; } .oyunda .dukkan { --kam: 5; }
+.dukkan .on { --d: 1.6vh; } .dukkan :is(.sag, .sol) { --d: 1.2vh; } .dukkan :is(.gok1, .gok2, .ust, .hava) { --d: .3vh; }
+.dukkan::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(90% 80% at 50% 50%, rgba(var(--los, 10, 6, 24), var(--la, .46)), rgba(var(--los, 10, 6, 24), calc(var(--la, .46) * .5))); opacity: 0; transition: opacity .8s; } .oyunda .dukkan::after { opacity: 1; }
+[data-theme="classic"] { --los: 34, 58, 44; --la: .4; } [data-theme="aqua"] { --los: 0, 62, 92; --la: .4; } [data-theme="chill"] { --los: 112, 34, 50; --la: .32; } [data-theme="forest"] { --los: 10, 34, 8; --la: .44; } [data-theme="gold"] { --los: 116, 62, 4; --la: .36; } [data-theme="ekim29"] { --los: 122, 14, 22; --la: .24; } [data-theme="nisan23"] { --los: 8, 56, 104; --la: .3; }
+
+@keyframes d-don { to { transform: rotate(360deg); } }
+@keyframes d-yuz { from { transform: translateY(-1.2%) rotate(-1.6deg); } to { transform: translateY(1.6%) rotate(1.8deg); } }
+@keyframes d-sal { from { transform: rotate(calc(var(--sal, 2.2deg) * -1)); } to { transform: rotate(var(--sal, 2.2deg)); } }
+@keyframes d-parla { from { opacity: .45; } }
+@keyframes d-git { to { transform: translateX(var(--yol)); } }
+@keyframes d-gez { from { transform: translateX(-30vw); } to { transform: translateX(125vw); } }
+
+/* Tentenin saçağı */
+[data-theme="classic"] .tente-sacak { background-image: url("../img/dukkan/classic-sacak.svg?v=24"); }
+[data-theme="classic-dark"] .tente-sacak { background-image: url("../img/dukkan/classic-dark-sacak.svg?v=24"); }
+[data-theme="aqua"] .tente-sacak { background-image: url("../img/dukkan/aqua-sacak.svg?v=24"); }
+[data-theme="neon"] .tente-sacak { background-image: url("../img/dukkan/neon-sacak.svg?v=24"); }
+[data-theme="granite"] .tente-sacak { background-image: url("../img/dukkan/granite-sacak.svg?v=24"); }
+[data-theme="chill"] .tente-sacak { background-image: url("../img/dukkan/chill-sacak.svg?v=24"); }
+[data-theme="ruby"] .tente-sacak { background-image: url("../img/dukkan/ruby-sacak.svg?v=24"); }
+[data-theme="forest"] .tente-sacak { background-image: url("../img/dukkan/forest-sacak.svg?v=24"); }
+[data-theme="retro"] .tente-sacak { background-image: url("../img/dukkan/retro-sacak.svg?v=24"); }
+[data-theme="gold"] .tente-sacak { background-image: url("../img/dukkan/gold-sacak.svg?v=24"); }
+[data-theme="stardust"] .tente-sacak { background-image: url("../img/dukkan/stardust-sacak.svg?v=24"); }
+[data-theme="ekim29"] .tente-sacak { background-image: url("../img/dukkan/ekim29-sacak.svg?v=24"); }
+[data-theme="nisan23"] .tente-sacak { background-image: url("../img/dukkan/nisan23-sacak.svg?v=24"); }
+[data-theme="xmas"] .tente-sacak { background-image: url("../img/dukkan/xmas-sacak.svg?v=24"); }
+
+/* Okyanus: dondurma iskelesi */
+[data-theme="aqua"] .dukkan :is(.uzak, .gok1, .orta1, .orta2, .sag, .sol, .ek1, .ek2, .on, .gok2) { display: block; }
+[data-theme="aqua"] .dukkan .uzak { background-image: url("../img/dukkan/aqua-uzak.svg?v=24"); }
+[data-theme="aqua"] .dukkan .gok1 { right: 13vw; top: 9vh; width: 25vh; height: 25vh; background-image: url("../img/dukkan/aqua-gunes.svg?v=24"); animation: d-don 120s linear infinite; }
+[data-theme="aqua"] .dukkan .gok2 { left: 0; top: 15vh; width: 15vh; height: 10vh; background-image: url("../img/dukkan/aqua-marti.svg?v=24"); animation: d-gez 46s linear infinite; }
+[data-theme="aqua"] .dukkan .ek1 { left: 24vw; bottom: 31vh; width: 17vh; height: 18vh; background-image: url("../img/dukkan/aqua-kayik.svg?v=24"); transform-origin: 50% 90%; animation: d-sal 5s ease-in-out infinite alternate; }
+[data-theme="aqua"] .dukkan .orta1 { left: 0; right: -600px; bottom: 11vh; height: 24vh; background: url("../img/dukkan/aqua-dalga1.svg?v=24") 0 0 / 600px 100% repeat-x; --yol: -600px; animation: d-git 40s linear infinite; }
+[data-theme="aqua"] .dukkan .orta2 { left: 50%; bottom: 0; width: 96vh; height: 43vh; margin-left: -48vh; background: url("../img/dukkan/aqua-iskele.svg?v=24") 50% 0 / 100% 100%; }
+[data-theme="aqua"] .dukkan .ek2 { left: 0; right: -600px; bottom: 0; height: 17vh; background: url("../img/dukkan/aqua-dalga2.svg?v=24") -200px 0 / 600px 100% repeat-x; --yol: -600px; animation: d-git 27s linear infinite; }
+[data-theme="aqua"] .dukkan .sol { left: -1vw; bottom: 8vh; height: min(76vh, 120vw); aspect-ratio: 440 / 800; background-image: url("../img/dukkan/aqua-sol.svg?v=24"); }
+[data-theme="aqua"] .dukkan .sag { right: -1vw; bottom: 7vh; height: min(66vh, 88vw); aspect-ratio: 620 / 760; background-image: url("../img/dukkan/aqua-sag.svg?v=24"); }
+[data-theme="aqua"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/aqua-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+
+/* Klasik Koyu: gece fırını */
+[data-theme="classic-dark"] .dukkan :is(.uzak, .gok1, .orta1, .orta2, .sag, .sol, .ek1, .on, .ust) { display: block; }
+[data-theme="classic-dark"] .dukkan .uzak { background-image: url("../img/dukkan/classic-dark-uzak.svg?v=24"); }
+[data-theme="classic-dark"] .dukkan .gok1 { left: 27vw; top: 9vh; width: 32vh; height: 32vh; background-image: url("../img/dukkan/classic-dark-ay.svg?v=24"); animation: d-yuz 9s ease-in-out infinite alternate; }
+[data-theme="classic-dark"] .dukkan .sag { right: -2vw; bottom: 9vh; height: min(82vh, 118vw); aspect-ratio: 700 / 860; background-image: url("../img/dukkan/classic-dark-sag.svg?v=24"); }
+[data-theme="classic-dark"] .dukkan .orta1 { right: calc(min(82vh, 118vw) * .02); bottom: calc(9vh + min(82vh, 118vw) * .93); width: 14vh; height: 30vh; background-image: url("../img/dukkan/classic-dark-duman.svg?v=24"); transform-origin: 50% 100%; animation: d-duman 9s ease-in-out infinite alternate; }
+[data-theme="classic-dark"] .dukkan .orta2 { right: calc(min(82vh, 118vw) * .17); bottom: 5vh; width: 46vh; height: 46vh; background-image: url("../img/dukkan/classic-dark-alev.svg?v=24"); animation: d-parla 2.6s ease-in-out infinite alternate; }
+[data-theme="classic-dark"] .dukkan .sol { left: 0; bottom: 8vh; height: min(70vh, 108vw); aspect-ratio: 430 / 860; background-image: url("../img/dukkan/classic-dark-sol.svg?v=24"); }
+[data-theme="classic-dark"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/classic-dark-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+[data-theme="classic-dark"] .dukkan .ust { left: -2%; right: -2%; top: 78px; height: 120px; background: url("../img/dukkan/classic-dark-ust.svg?v=24") 50% 0 / 443px 100% repeat-x; transform-origin: 50% 0; animation: d-sal 7s ease-in-out infinite alternate; --sal: .35deg; } .oyunda[data-theme="classic-dark"] .dukkan .ust { top: -10px; }
+@keyframes d-duman { from { transform: scaleY(.9) skewX(-4deg); opacity: .55; } to { transform: scaleY(1.06) skewX(5deg); opacity: .95; } }
+
+/* Klasik: mahalle pastanesi */
+[data-theme="classic"] .dukkan :is(.uzak, .gok1, .sag, .sol, .ek1, .on, .ust) { display: block; }
+[data-theme="classic"] .dukkan .uzak { background-image: url("../img/dukkan/classic-uzak.svg?v=24"); }
+[data-theme="classic"] .dukkan .gok1 { left: 0; top: 0; width: 125vh; height: 100vh; background-image: url("../img/dukkan/classic-huzme.svg?v=24"); transform-origin: 10% 0; animation: d-parla 7s ease-in-out infinite alternate; }
+[data-theme="classic"] .dukkan .ust { left: 50%; top: 0; width: 84vh; height: 37vh; margin-left: -42vh; background-image: url("../img/dukkan/classic-ust.svg?v=24"); background-position: 50% 0; transform-origin: 50% 0; animation: d-sal 6s ease-in-out infinite alternate; --sal: .9deg; }
+[data-theme="classic"] .dukkan .sag { right: 1vw; bottom: 9vh; height: min(76vh, 108vw); aspect-ratio: 620 / 840; background-image: url("../img/dukkan/classic-sag.svg?v=24"); }
+[data-theme="classic"] .dukkan .sol { left: 1vw; bottom: 9vh; height: min(66vh, 96vw); aspect-ratio: 470 / 800; background-image: url("../img/dukkan/classic-sol.svg?v=24"); }
+[data-theme="classic"] .dukkan .ek1 { left: 52%; bottom: 9vh; width: 15vh; height: 16.5vh; background-image: url("../img/dukkan/classic-fare.svg?v=24"); animation: d-bak 11s ease-in-out infinite; }
+[data-theme="classic"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/classic-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-bak { 0%, 12%, 88%, 100% { transform: translateY(92%); } 24%, 74% { transform: none; } 50% { transform: translateY(6%) rotate(3deg); } }
+
+/* Neon: patlayan şeker laboratuvarı */
+[data-theme="neon"] .dukkan :is(.uzak, .gok1, .orta1, .orta2, .sag, .sol, .on) { display: block; }
+[data-theme="neon"] .dukkan .uzak { background-image: url("../img/dukkan/neon-uzak.svg?v=24"); }
+[data-theme="neon"] .dukkan .gok1 { left: calc(50% - 24vh); top: 20vh; width: 48vh; height: 48vh; background-image: url("../img/dukkan/neon-cekirdek.svg?v=24"); animation: d-don 90s linear infinite; }
+[data-theme="neon"] .dukkan :is(.orta1, .orta2) { left: 50%; top: 4vh; width: 126vh; height: 84vh; margin-left: -63vh; animation: d-patla 2.8s ease-out infinite; }
+[data-theme="neon"] .dukkan .orta1 { background-image: url("../img/dukkan/neon-pat1.svg?v=24"); } [data-theme="neon"] .dukkan .orta2 { background-image: url("../img/dukkan/neon-pat2.svg?v=24"); animation-delay: -1.4s; }
+[data-theme="neon"] .dukkan .sag { right: 0; bottom: 6vh; height: min(62vh, 84vw); aspect-ratio: 620 / 700; background-image: url("../img/dukkan/neon-sag.svg?v=24"); }
+[data-theme="neon"] .dukkan .sol { left: 0; bottom: 6vh; height: min(82vh, 122vw); aspect-ratio: 480 / 860; background-image: url("../img/dukkan/neon-sol.svg?v=24"); }
+[data-theme="neon"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/neon-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-patla { from { transform: scale(.8); opacity: 0; } 18% { opacity: 1; } 60%, to { transform: scale(1.1); opacity: 0; } }
+
+/* Granit: çikolata ocağı */
+[data-theme="granite"] { --gok: linear-gradient(#54301f, #a8653c 40%, #f0b26c 72%); }
+[data-theme="granite"] .dukkan :is(.uzak, .orta1, .orta2, .sag, .sol, .ek1, .on) { display: block; }
+[data-theme="granite"] .dukkan .uzak { background-image: url("../img/dukkan/granite-uzak.svg?v=24"); }
+[data-theme="granite"] .dukkan :is(.orta1, .orta2) { left: calc(50% - 9vh); bottom: 17vh; width: 18vh; height: 47vh; --d: .5vh; animation: d-ak 2.4s linear infinite; } @media (min-aspect-ratio: 2) { [data-theme="granite"] .dukkan :is(.orta1, .orta2) { bottom: 9vw; width: 10vw; height: 26vw; left: 45vw; } }
+[data-theme="granite"] .dukkan .orta1 { background-image: url("../img/dukkan/granite-akis1.svg?v=24"); } [data-theme="granite"] .dukkan .orta2 { background-image: url("../img/dukkan/granite-akis2.svg?v=24"); animation-delay: -1.2s; }
+[data-theme="granite"] .dukkan .sag { right: 0; bottom: 8vh; height: min(84vh, 118vw); aspect-ratio: 560 / 860; background-image: url("../img/dukkan/granite-sag.svg?v=24"); }
+[data-theme="granite"] .dukkan .ek1 { right: calc(min(84vh, 118vw) * .488); bottom: calc(8vh + min(84vh, 118vw) * .37); height: calc(min(84vh, 118vw) * .488); aspect-ratio: 240 / 420; background-image: url("../img/dukkan/granite-kalip.svg?v=24"); transform-origin: 50% 0; animation: d-sal 5s ease-in-out infinite alternate; --sal: 3.4deg; --d: 1.2vh; }
+[data-theme="granite"] .dukkan .sol { left: 0; bottom: 8vh; height: min(60vh, 72vw); aspect-ratio: 620 / 760; background-image: url("../img/dukkan/granite-sol.svg?v=24"); }
+[data-theme="granite"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/granite-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-ak { from { transform: translateY(-3%); opacity: 0; } 25%, 70% { opacity: 1; } to { transform: translateY(16%); opacity: 0; } }
+
+/* Bej: lokumcu */
+[data-theme="chill"] .dukkan :is(.uzak, .orta1, .orta2, .sag, .sol, .ek1, .ust, .on) { display: block; }
+[data-theme="chill"] .dukkan .uzak { background-image: url("../img/dukkan/chill-uzak.svg?v=24"); }
+[data-theme="chill"] .dukkan .orta1 { left: 50%; top: 0; bottom: 0; width: max(160vh, 100vw); margin-left: calc(max(160vh, 100vw) / -2); background: url("../img/dukkan/chill-kemer.svg?v=24") 50% 0 / 100% auto no-repeat; --d: .9vh; }
+[data-theme="chill"] .dukkan .orta2 { left: 58%; top: 26vh; width: 26vh; height: 58vh; background-image: url("../img/dukkan/chill-pudra.svg?v=24"); transform-origin: 50% 0; animation: d-dok 5s ease-in-out infinite alternate; }
+[data-theme="chill"] .dukkan .ek1 { left: calc(58% - 2vh); top: 15vh; width: 30vh; height: 14.3vh; background-image: url("../img/dukkan/chill-elek.svg?v=24"); transform-origin: 100% 40%; animation: d-sal .9s ease-in-out infinite alternate; --sal: 1.6deg; }
+[data-theme="chill"] .dukkan .ust { left: 0; top: 0; width: 60vh; height: 41vh; background-image: url("../img/dukkan/chill-ust.svg?v=24"); background-position: 0 0; transform-origin: 0 0; animation: d-sal 8s ease-in-out infinite alternate; --sal: .8deg; }
+[data-theme="chill"] .dukkan .sag { right: 0; bottom: 6vh; height: min(60vh, 78vw); aspect-ratio: 700 / 620; background-image: url("../img/dukkan/chill-sag.svg?v=24"); }
+[data-theme="chill"] .dukkan .sol { left: 1vw; bottom: 7vh; height: min(56vh, 72vw); aspect-ratio: 430 / 640; background-image: url("../img/dukkan/chill-sol.svg?v=24"); }
+[data-theme="chill"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/chill-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-dok { from { transform: scaleX(.86); opacity: .35; } to { transform: scaleX(1.06); opacity: 1; } }
+
+/* Yakut: elma şekeri panayırı. --c: çarkın kutusu; ayağı aynı ölçekten hesaplanır */
+[data-theme="ruby"] .dukkan :is(.uzak, .orta1, .orta2, .sag, .sol, .ust, .on) { display: block; --c: min(74vh, 125vw); }
+[data-theme="ruby"] .dukkan .uzak { background-image: url("../img/dukkan/ruby-uzak.svg?v=24"); }
+[data-theme="ruby"] .dukkan .orta1 { left: calc(50% - var(--c) * .3335); bottom: calc(15vh - var(--c) * .033); width: calc(var(--c) * .667); height: calc(var(--c) * .6222); background-image: url("../img/dukkan/ruby-ayak.svg?v=24"); --d: .7vh; }
+[data-theme="ruby"] .dukkan .orta2 { left: calc(50% - var(--c) / 2); bottom: calc(15vh + var(--c) * .078); width: var(--c); height: var(--c); background-image: url("../img/dukkan/ruby-cark.svg?v=24"); animation: d-don 110s linear infinite; --d: .7vh; }
+[data-theme="ruby"] .dukkan .sag { right: 0; bottom: 6vh; height: min(66vh, 84vw); aspect-ratio: 560 / 660; background-image: url("../img/dukkan/ruby-sag.svg?v=24"); }
+[data-theme="ruby"] .dukkan .sol { left: 0; bottom: 6vh; height: min(74vh, 104vw); aspect-ratio: 520 / 760; background-image: url("../img/dukkan/ruby-sol.svg?v=24"); }
+[data-theme="ruby"] .dukkan .ust { left: -2%; right: -2%; top: 74px; height: 150px; background: url("../img/dukkan/ruby-ust.svg?v=24") 50% 0 / 474px 100% repeat-x; transform-origin: 50% 0; animation: d-sal 6s ease-in-out infinite alternate; --sal: .4deg; } .oyunda[data-theme="ruby"] .dukkan .ust { top: -10px; }
+[data-theme="ruby"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/ruby-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+
+/* Orman: bal evi */
+[data-theme="forest"] .dukkan :is(.uzak, .gok1, .sag, .sol, .ek1, .ek2, .ust, .on) { display: block; }
+[data-theme="forest"] .dukkan .uzak { background-image: url("../img/dukkan/forest-uzak.svg?v=24"); }
+[data-theme="forest"] .dukkan .gok1 { left: 0; top: 44vh; width: 27vh; height: 18vh; background-image: url("../img/dukkan/forest-ari.svg?v=24"); animation: d-gez 34s linear infinite; }
+[data-theme="forest"] .dukkan :is(.ek1, .ek2) { left: 0; top: 0; height: 100vh; aspect-ratio: .8; background-image: url("../img/dukkan/forest-petek.svg?v=24"); --d: 0vh; } [data-theme="forest"] .dukkan .ek2 { left: auto; right: 0; scale: -1 1; }
+[data-theme="forest"] .dukkan .sag { right: 5vw; bottom: 8vh; height: min(72vh, 104vw); aspect-ratio: 600 / 780; background-image: url("../img/dukkan/forest-sag.svg?v=24"); }
+[data-theme="forest"] .dukkan .sol { left: 2vw; bottom: 7vh; height: min(50vh, 66vw); aspect-ratio: 560 / 620; background-image: url("../img/dukkan/forest-sol.svg?v=24"); }
+[data-theme="forest"] .dukkan .ust { right: 16vw; top: 0; width: 66vh; height: 34vh; background-image: url("../img/dukkan/forest-ust.svg?v=24"); background-position: 100% 0; transform-origin: 100% 0; animation: d-sal 7s ease-in-out infinite alternate; --sal: 1deg; }
+[data-theme="forest"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/forest-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+
+/* Retro: milkshake büfesi */
+[data-theme="retro"] { --gok: linear-gradient(#3b2a86, #8c4bb0 34%, #ff8fae 58%, #ffc79a 66%); }
+[data-theme="retro"] .dukkan :is(.uzak, .gok1, .sag, .sol, .on) { display: block; }
+[data-theme="retro"] .dukkan .uzak { background-image: url("../img/dukkan/retro-uzak.svg?v=24"); }
+[data-theme="retro"] .dukkan .gok1 { left: 0; top: 13vh; width: 23vh; height: 24vh; background-image: url("../img/dukkan/retro-daire.svg?v=24"); animation: d-gez 52s linear -14s infinite; }
+[data-theme="retro"] .dukkan .sag { right: 0; bottom: 7vh; height: min(59vh, 100vw); aspect-ratio: 620 / 780; background-image: url("../img/dukkan/retro-sag.svg?v=24"); }
+[data-theme="retro"] .dukkan .sol { left: 0; bottom: 7vh; height: min(80vh, 118vw); aspect-ratio: 460 / 820; background-image: url("../img/dukkan/retro-sol.svg?v=24"); }
+[data-theme="retro"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 20vh; background: url("../img/dukkan/retro-on.svg?v=24") 50% 100% / auto 100% repeat-x; }
+
+/* Altın: baklavacı */
+[data-theme="gold"] { --gok: linear-gradient(#ffc23a, #ffdf80 50%, #fff0b8 76%); }
+[data-theme="gold"] .dukkan :is(.uzak, .orta1, .ek1, .ek2, .sag, .sol, .on) { display: block; }
+[data-theme="gold"] .dukkan .uzak { background-image: url("../img/dukkan/gold-uzak.svg?v=24"); }
+[data-theme="gold"] .dukkan :is(.ek1, .ek2) { left: 0; top: 0; height: 100vh; aspect-ratio: .56; background-image: url("../img/dukkan/gold-perde.svg?v=24"); transform-origin: 50% 0; animation: d-perde 9s ease-in-out infinite alternate; --d: .2vh; } [data-theme="gold"] .dukkan .ek2 { left: auto; right: 0; scale: -1 1; }
+[data-theme="gold"] .dukkan .sag { right: 3vw; bottom: 7vh; height: min(58vh, 78vw); aspect-ratio: 660 / 700; background-image: url("../img/dukkan/gold-sag.svg?v=24"); }
+[data-theme="gold"] .dukkan .orta1 { right: calc(3vw + min(58vh, 78vw) * .33); bottom: calc(7vh + min(58vh, 78vw) * .56); height: calc(min(58vh, 78vw) * .62); aspect-ratio: 420 / 640; background-image: url("../img/dukkan/gold-serbet.svg?v=24"); transform-origin: 90% 0; animation: d-sal 4s ease-in-out infinite alternate; --sal: 1deg; --d: 1.2vh; }
+[data-theme="gold"] .dukkan .sol { left: 3vw; bottom: 7vh; height: min(66vh, 88vw); aspect-ratio: 480 / 720; background-image: url("../img/dukkan/gold-sol.svg?v=24"); }
+[data-theme="gold"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/gold-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-perde { from { transform: skewX(-.8deg) scaleX(.97); } to { transform: skewX(1.2deg) scaleX(1.03); } }
+
+/* Yıldız Tozu: pamuk şekeri bulutları */
+[data-theme="stardust"] { --gok: linear-gradient(#1f1558, #4b2f9c 36%, #a866c8 62%, #ffb0d4 82%); }
+[data-theme="stardust"] .dukkan :is(.uzak, .gok1, .gok2, .orta1, .orta2, .sag, .sol, .ust, .on) { display: block; }
+[data-theme="stardust"] .dukkan .uzak { background-image: url("../img/dukkan/stardust-uzak.svg?v=24"); }
+[data-theme="stardust"] .dukkan .gok1 { left: 50%; margin-left: -26vh; top: 9vh; width: 46vh; height: 57vh; background-image: url("../img/dukkan/stardust-ay.svg?v=24"); background-position: 50% 0; transform-origin: 50% 0; animation: d-sal 8s ease-in-out infinite alternate; --sal: 1.6deg; }
+[data-theme="stardust"] .dukkan .gok2 { left: 0; top: 50vh; width: 19vh; height: 15vh; background-image: url("../img/dukkan/stardust-koyun.svg?v=24"); scale: -1 1; animation: d-zipla 48s linear -8s infinite; }
+[data-theme="stardust"] .dukkan .orta1 { left: 0; right: -1000px; bottom: 15vh; height: 24vh; background: url("../img/dukkan/stardust-bulut1.svg?v=24") 0 0 / 1000px 100% repeat-x; --yol: -1000px; animation: d-git 110s linear infinite; }
+[data-theme="stardust"] .dukkan .orta2 { left: 0; right: -1000px; bottom: 3vh; height: 25vh; background: url("../img/dukkan/stardust-bulut2.svg?v=24") 0 0 / 1000px 100% repeat-x; --yol: -1000px; animation: d-git 70s linear infinite; }
+[data-theme="stardust"] .dukkan .sag { right: 0; bottom: 8vh; height: min(70vh, 96vw); aspect-ratio: 640 / 760; background-image: url("../img/dukkan/stardust-sag.svg?v=24"); }
+[data-theme="stardust"] .dukkan .sol { left: 0; bottom: 8vh; height: min(74vh, 104vw); aspect-ratio: 520 / 780; background-image: url("../img/dukkan/stardust-sol.svg?v=24"); }
+[data-theme="stardust"] .dukkan .ust { left: 0; right: 0; top: 60px; height: 210px; background: url("../img/dukkan/stardust-ust.svg?v=24") 50% 0 / 566px 100% repeat-x; transform-origin: 50% 0; animation: d-sal 5s ease-in-out infinite alternate; --sal: .5deg; } .oyunda[data-theme="stardust"] .dukkan .ust { top: -30px; }
+[data-theme="stardust"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/stardust-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-zipla { 0% { transform: translate(30vw, 0); } 12.5% { transform: translate(7vw, -14vh); } 25% { transform: translate(-16vw, 0); } 37.5% { transform: translate(-39vw, -14vh); } 50% { transform: translate(-62vw, 0); } 62.5% { transform: translate(-85vw, -14vh); } 75% { transform: translate(-108vw, 0); } 87.5% { transform: translate(-120vw, -14vh); } to { transform: translate(-130vw, 0); } }
+
+/* 29 Ekim: bayram pastası */
+[data-theme="ekim29"] { --gok: linear-gradient(#cfe6f7, #fff 44%, #ffe9dc 66%); }
+[data-theme="ekim29"] .dukkan :is(.uzak, .orta1, .gok2, .sag, .sol, .ek1, .ust, .hava, .on) { display: block; --p: min(76vh, 104vw); --g: min(78vh, 118vw); --b: min(8.4vw, 24vh); }
+[data-theme="ekim29"] .dukkan .uzak { background-image: url("../img/dukkan/ekim29-uzak.svg?v=24"); }
+[data-theme="ekim29"] .dukkan .sag { right: 0; bottom: 7vh; height: var(--p); aspect-ratio: 640 / 860; background-image: url("../img/dukkan/ekim29-sag.svg?v=24"); }
+[data-theme="ekim29"] .dukkan .ek1 { right: calc(var(--p) * .256); bottom: calc(7vh + var(--p) * .9); height: calc(var(--p) * .279); aspect-ratio: 200 / 240; background-image: url("../img/dukkan/ekim29-alev.svg?v=24"); transform-origin: 50% 92%; animation: d-alev 1.7s ease-in-out infinite alternate; --d: 1.2vh; }
+[data-theme="ekim29"] .dukkan .sol { left: 2vw; bottom: 7vh; height: var(--g); aspect-ratio: 120 / 860; background-image: url("../img/dukkan/ekim29-gonder.svg?v=24"); }
+[data-theme="ekim29"] .dukkan .orta1 { left: calc(2vw + var(--g) * .069); bottom: calc(7vh + var(--g) * .918 - var(--b)); height: var(--b); aspect-ratio: 480 / 330; background-image: url("../img/dukkan/ekim29-bayrak.svg?v=24"); transform-origin: 0 50%; animation: d-sal 5s ease-in-out infinite alternate; --sal: .9deg; --d: 1.2vh; } /* logonun altına girmeyecek boyda */
+[data-theme="ekim29"] .dukkan .ust { left: 0; right: 0; top: 60px; height: 120px; background: url("../img/dukkan/ekim29-ust.svg?v=24") 50% 0 / 576px 100% repeat-x; transform-origin: 50% 0; animation: d-sal 7s ease-in-out infinite alternate; --sal: .3deg; } .oyunda[data-theme="ekim29"] .dukkan .ust { top: 0; }
+[data-theme="ekim29"] .dukkan .hava { left: 0; right: 0; top: -900px; bottom: 0; background: url("../img/dukkan/ekim29-konfeti.svg?v=24") 50% 0 / 1200px 900px repeat; animation: d-yag 38s linear infinite; }
+[data-theme="ekim29"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/ekim29-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-yag { to { transform: translateY(900px); } }
+@keyframes d-alev { from { transform: scale(.96, .9) skewX(-3deg); } 60% { transform: scale(1.03, 1.06) skewX(2deg); } to { transform: scale(.98, 1) skewX(4deg); } }
+
+/* 23 Nisan: çocuk panayırı */
+[data-theme="nisan23"] { --gok: linear-gradient(#3fb0f5, #9adcff 46%, #e9f8ff 72%); }
+[data-theme="nisan23"] .dukkan :is(.uzak, .gok1, .gok2, .orta1, .orta2, .sag, .sol, .ust, .on) { display: block; --p: min(62vh, 92vw); }
+[data-theme="nisan23"] .dukkan .uzak { background-image: url("../img/dukkan/nisan23-uzak.svg?v=24"); }
+[data-theme="nisan23"] .dukkan .gok1 { left: 27vw; top: 11vh; width: 27vh; height: 27vh; background-image: url("../img/dukkan/nisan23-gunes.svg?v=24"); animation: d-don 60s linear infinite; }
+[data-theme="nisan23"] .dukkan .gok2 { left: 1vw; top: 15vh; width: min(17vw, 40vh); aspect-ratio: 4 / 3; background-image: url("../img/dukkan/nisan23-balon.svg?v=24"); animation: d-yuz 8s ease-in-out infinite alternate; } .oyunda[data-theme="nisan23"] .dukkan .gok2 { display: none; } /* sipariş kâğıdının altında yarım kalırdı */
+[data-theme="nisan23"] .dukkan .sag { right: 0; bottom: 7vh; height: var(--p); aspect-ratio: 700 / 800; background-image: url("../img/dukkan/nisan23-sag.svg?v=24"); }
+[data-theme="nisan23"] .dukkan :is(.orta1, .orta2) { z-index: 1; right: 0; bottom: calc(7vh + var(--p) * .11); height: calc(var(--p) * .575); aspect-ratio: 700 / 460; background-image: url("../img/dukkan/nisan23-at1.svg?v=24"); animation: d-in 3.2s ease-in-out infinite alternate; --d: 1.2vh; } [data-theme="nisan23"] .dukkan .orta2 { background-image: url("../img/dukkan/nisan23-at2.svg?v=24"); animation-delay: -3.2s; }
+[data-theme="nisan23"] .dukkan .sol { left: 1vw; bottom: 7vh; height: min(56vh, 40vw); aspect-ratio: 480 / 800; background-image: url("../img/dukkan/nisan23-sol.svg?v=24"); }
+[data-theme="nisan23"] .dukkan .ust { left: 0; right: 0; top: 78px; height: 116px; background: url("../img/dukkan/nisan23-ust.svg?v=24") 50% 0 / 642px 100% repeat-x; transform-origin: 50% 0; animation: d-sal 6s ease-in-out infinite alternate; --sal: .35deg; } .oyunda[data-theme="nisan23"] .dukkan .ust { top: -4px; }
+[data-theme="nisan23"] .dukkan .on { z-index: 1; left: 0; right: 0; bottom: 0; height: 14vh; background: url("../img/dukkan/nisan23-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-in { from { transform: translateY(-2.4%); } to { transform: translateY(4%); } }
+
+/* Yılbaşı: zencefilli kurabiye evi */
+[data-theme="xmas"] { --gok: linear-gradient(#142a5c, #3f68ab 40%, #a8b8de 60%, #ffd9c4 72%); }
+[data-theme="xmas"] .dukkan :is(.uzak, .sag, .sol, .ek1, .on, .hava, .gok2) { display: block; }
+[data-theme="xmas"] .dukkan .uzak { background-image: url("../img/dukkan/xmas-uzak.svg?v=24"); }
+[data-theme="xmas"] .dukkan .sag { right: 1vw; bottom: 7vh; height: min(76vh, 110vw); aspect-ratio: 680 / 860; background-image: url("../img/dukkan/xmas-sag.svg?v=24"); }
+[data-theme="xmas"] .dukkan .sol { left: 0; bottom: 7vh; height: min(76vh, 106vw); aspect-ratio: 520 / 820; background-image: url("../img/dukkan/xmas-sol.svg?v=24"); }
+[data-theme="xmas"] .dukkan .ek1 { left: calc(50% - 6vh); bottom: 10vh; height: 24vh; aspect-ratio: .75; background-image: url("../img/dukkan/xmas-adam.svg?v=24"); transform-origin: 50% 94%; animation: d-sal 1.6s ease-in-out infinite alternate; --sal: 5deg; --d: 1.2vh; }
+[data-theme="xmas"] .dukkan :is(.hava, .gok2) { left: 0; right: 0; top: -700px; bottom: 0; background: url("../img/dukkan/xmas-kar1.svg?v=24") 0 0 / 700px 700px repeat; animation: d-kar 34s linear infinite; } [data-theme="xmas"] .dukkan .hava { z-index: 1; background-image: url("../img/dukkan/xmas-kar2.svg?v=24"); animation-duration: 21s; }
+[data-theme="xmas"] .dukkan .on { left: 0; right: 0; bottom: 0; height: 15vh; background: url("../img/dukkan/xmas-on.svg?v=24") 50% 0 / auto 100% repeat-x; }
+@keyframes d-kar { to { transform: translateY(700px); } }
+
+/* Dik ekran: iki yandaki parçalar küçülüp kenara çekilir, ortadaki görünür; birbirini örten küçükler çizilmez (resmi de inmez) */
+@media (max-aspect-ratio: 3/4) {
+    [data-theme="aqua"] .dukkan .ek1 { display: none; } [data-theme="aqua"] .dukkan .sol { left: -9vw; height: 106vw; } [data-theme="aqua"] .dukkan .sag { right: -26vw; height: 96vw; }
+    [data-theme="classic"] .dukkan .sol { left: -12vw; height: 86vw; } [data-theme="classic"] .dukkan .sag { right: -12vw; height: 106vw; } [data-theme="classic"] .dukkan .ek1 { left: 30%; }
+    [data-theme="classic-dark"] .dukkan .sol { left: -8vw; height: 96vw; } [data-theme="classic-dark"] .dukkan .sag { right: -20vw; } [data-theme="classic-dark"] .dukkan .orta1 { right: calc(118vw * .02 - 18vw); } [data-theme="classic-dark"] .dukkan .orta2 { right: calc(118vw * .17 - 20vw); }
+    [data-theme="neon"] .dukkan .sol { left: -12vw; height: 108vw; } [data-theme="neon"] .dukkan .sag { right: -28vw; height: 88vw; }
+    [data-theme="granite"] .dukkan .sol { left: -16vw; } [data-theme="granite"] .dukkan :is(.sag, .ek1) { translate: 22vw calc(var(--kam) * var(--d)); }
+    [data-theme="chill"] .dukkan .sol { left: -12vw; } [data-theme="chill"] .dukkan .sag { right: -14vw; } [data-theme="chill"] .dukkan .orta1 { width: 128vh; margin-left: -64vh; } [data-theme="chill"] .dukkan .ust { width: 44vh; height: 30vh; }
+    [data-theme="ruby"] .dukkan .sol { left: -18vw; height: 90vw; } [data-theme="ruby"] .dukkan .sag { right: -28vw; height: 88vw; }
+    [data-theme="forest"] .dukkan :is(.ek1, .ek2) { height: 62vh; } [data-theme="forest"] .dukkan .sol { left: -18vw; height: 58vw; } [data-theme="forest"] .dukkan .sag { right: -4vw; } [data-theme="forest"] .dukkan .ust { right: 0; width: 50vh; height: 26vh; }
+    [data-theme="retro"] .dukkan .sol { left: -13vw; height: 108vw; } [data-theme="retro"] .dukkan .sag { right: -5vw; height: 78vw; }
+    [data-theme="gold"] .dukkan :is(.ek1, .ek2) { height: 70vh; } [data-theme="gold"] .dukkan .sol { left: -12vw; height: 80vw; }
+    [data-theme="stardust"] .dukkan .sol { left: -22vw; height: 92vw; } [data-theme="stardust"] .dukkan .sag { right: -20vw; height: 88vw; } [data-theme="stardust"] .dukkan .gok1 { margin-left: -20vh; width: 38vh; height: 47vh; }
+    [data-theme="ekim29"] .dukkan.dukkan i { --p: 113vw; --g: 122vw; --b: 24vw; } [data-theme="ekim29"] .dukkan .sag { right: -18vw; } [data-theme="ekim29"] .dukkan .ek1 { right: calc(113vw * .256 - 18vw); }
+    [data-theme="nisan23"] .dukkan .sol { left: -20vw; height: 74vw; } [data-theme="nisan23"] .dukkan .gok2 { left: calc(50% - 15vh); top: 33vh; width: 30vh; } [data-theme="nisan23"] .dukkan.dukkan i { --p: 74vw; }
+    [data-theme="xmas"] .dukkan .uzak { background-position: 30% 100%; } [data-theme="xmas"] .dukkan .sol { left: -26vw; height: 94vw; } [data-theme="xmas"] .dukkan .sag { right: -20vw; } [data-theme="xmas"] .dukkan .ek1 { left: 25vw; height: 17vh; bottom: 9vh; }
+}
+
+.sakin .dukkan i { animation: none !important; transition: none; }
+@media (prefers-reduced-motion: reduce) { .dukkan i { animation: none !important; } }

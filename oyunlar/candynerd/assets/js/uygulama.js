@@ -5,6 +5,7 @@ import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=33';
 import { sembolSvg, seker } from './sekerler.js?v=24';
 import { cal } from './ses.js?v=24';
+import { YER } from './dukkan.js?v=24';
 
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=24'), harita: () => import('./sayfa-harita.js?v=24'), oyna: () => import('./sayfa-oyun.js?v=24'), gunluk: () => import('./sayfa-oyun.js?v=24'), telas: () => import('./sayfa-oyun.js?v=24'), defter: () => import('./sayfa-defter.js?v=24'), siralama: () => import('./sayfa-siralama.js?v=24'), profil: () => import('./sayfa-siralama.js?v=24') };
@@ -12,7 +13,7 @@ const SAYFA = { '': () => import('./sayfa-ana.js?v=24'), harita: () => import('.
 /* ---------- ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy ---------- */
 const dilSec = async d => { if (kok.classList.contains('oyunda') && WN.oyun?.suruyor && !await sor(T('Oyun baştan başlasın mı?', 'Restart the game?'), T('Dil değişince süren oyun baştan başlar.', 'Changing the language restarts the game in progress.'), T('Değiştir', 'Change'))) return; D.dil = kok.lang = d; sakla(); $('.tente').replaceChildren(); git(true); };
 export const eko = ekosistem({
-  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
+  oyun: 'candynerd', ad: 'CandyNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Şekerci dükkânı', 'Candy shop'], simge: 'assets/img/simge.svg' }, temaYeri: YER, temaSimge: t => `assets/img/tema/${t}.svg?v=24`, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
   sonuc: () => { const g = D.gun[bugun()]; return g ? { p: g.p } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF().slice(1),
 });
 

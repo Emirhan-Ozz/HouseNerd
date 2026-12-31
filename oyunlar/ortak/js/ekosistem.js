@@ -12,6 +12,8 @@ import { hesapKur, hesapDugmesi, hesapTazele } from './hesap-menu.js?v=33';
  *    oyun: 'candynerd', ad: 'CandyNerd', D, sakla, T, dil,           oyunun kaydı ve dili
  *    kendi: { ad: ['Şekerci', 'Candy shop'], simge: 'assets/img/simge.svg' },  oyunun kendi görünümü (yoksa verilmez)
  *    kendiSahne: true,                                                göz düğmesi kendi görünümde de işe yarıyorsa
+ *    temaYeri: { aqua: ['Denizaltı', 'Submarine'] },                 temanın bu oyundaki yeri; listede ortak adın altında yazar
+ *    temaSimge: t => 'assets/img/tema/' + t + '.svg',                 listede ortak simgenin yerine oyunun kendi resmi
  *    azHareket, pencere, sor, bildir, kopyala, canlandir,             oyunun parca.js'indeki araçlar
  *    dilSec(yeni), sonuc(), mesgul(), ipucu() }                       dil değişince ne olacağı; günün sonucu; oyun sürüyor mu; Nerdy'nin fısıltıları
  */

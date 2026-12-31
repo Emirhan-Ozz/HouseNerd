@@ -14,12 +14,14 @@ export const M = {
 /** '#rrggbb' → doğrusal ışık değeri */
 export const dogrusal = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 
-export function program(gl, vs, fs, ad) {
-  const p = gl.createProgram(); for (const [t, k] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\n' + k); gl.compileShader(s); gl.attachShader(p, s); p[t] = s; }
-  ['aP', 'aN', 'aU', 'aC'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p);
+const baslat = (gl, vs, fs) => { const p = gl.createProgram(); for (const [t, k] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\n' + k); gl.compileShader(s); gl.attachShader(p, s); p[t] = s; } ['aP', 'aN', 'aU', 'aC'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p); return p; };
+function bitir(gl, p, ad) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) { const s = [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].map(t => gl.getShaderInfoLog(p[t])).join('\n'); throw new Error(`gölgelendirici ${ad}: ${s || gl.getProgramInfoLog(p)}`); }
   const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace('[0]', '')] = gl.getUniformLocation(p, name); } return { p, u };
 }
+export const program = (gl, vs, fs, ad) => bitir(gl, baslat(gl, vs, fs), ad);
+/** Kareyi bekletmeden derler: hazir() doğru dönene dek kullanılmaz, eklentisi olmayan tarayıcıda ilk soruşta biter. Derlenmezse oyun salonsuz sürer */
+export function programSonra(gl, vs, fs, ad) { const p = baslat(gl, vs, fs), e = gl.getExtension('KHR_parallel_shader_compile'), o = { p: null, bozuk: false, hazir() { if (o.p || o.bozuk) return !o.bozuk; if (gl.isContextLost() || e && !gl.getProgramParameter(p, e.COMPLETION_STATUS_KHR)) return false; try { Object.assign(o, bitir(gl, p, ad)); } catch (h) { console.error(h); o.bozuk = true; } return !o.bozuk; } }; return o; }
 
 /** Örgü kurucu: parçalar tek listede birikir, renk ve malzeme köşelerde taşınır, hepsi tek çizimde gider */
 export class Orgu {
@@ -43,4 +45,4 @@ export function yukle(gl, o, dinamik = false, eski = null) {
   const g = eski || { vao: gl.createVertexArray(), vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindVertexArray(g.vao); gl.bindBuffer(gl.ARRAY_BUFFER, g.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(o.v), dinamik ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(o.i), dinamik ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
   if (!eski) [[3, 0], [3, 12], [2, 24], [4, 32]].forEach(([n, b], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 48, b); }); gl.bindVertexArray(null); g.n = o.i.length; return g;
 }
-export function doku(gl, kaynak, { tekrar = false, eski = null, mip = true } = {}) { const t = eski || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, kaynak); const s = tekrar ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, s); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, s); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if (a && mip) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+export function doku(gl, kaynak, { tekrar = false, eski = null, mip = true, carpik = false } = {}) { const t = eski || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, carpik); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, kaynak); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); const s = tekrar ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, s); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, s); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if (a && mip) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
