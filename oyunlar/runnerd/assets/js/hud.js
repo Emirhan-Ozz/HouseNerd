@@ -1,5 +1,5 @@
 // Koşu sırasında ekrandaki göstergeler: puan tabelası, simit, güç süreleri, harfler, ipucu, uçuşan yazılar.
-import { T } from './dil.js?v=22'; import { D } from './kayit.js?v=22'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=22'; import { TOKEZ } from './motor.js?v=22'; import { gucAdi } from './guc.js?v=22';
+import { T } from './dil.js?v=23'; import { D } from './kayit.js?v=23'; import { $, simge, cizim, sayi, dokunmatik, azHareket } from './parca.js?v=23'; import { TOKEZ } from './motor.js?v=23'; import { gucAdi } from './guc.js?v=23';
 const TUS = { sol: ['←', 'sol'], sag: ['→', 'sag'], zipla: ['↑', 'yukari'], kay: ['↓', 'asagi'] }, SOZ = { sag: ['Sağa geç', 'Go right'], sol: ['Sola geç', 'Go left'], zipla: ['Zıpla', 'Jump'], kay: ['Altından kay', 'Slide under'] }, DOK = { sag: ['Parmağını sağa kaydır', 'Swipe right'], sol: ['Parmağını sola kaydır', 'Swipe left'], zipla: ['Parmağını yukarı kaydır', 'Swipe up'], kay: ['Parmağını aşağı kaydır', 'Swipe down'] };
 export class Hud {
   constructor(kok, { hedef, hedefAd }) {
@@ -15,10 +15,10 @@ export class Hud {
   }
   simitZipla() { const s = this.e.simit; s.classList.remove('zip'); void s.offsetWidth; s.classList.add('zip'); }
   harf({ n, tam, soz, odul }) { const h = this.e.harf; h.style.setProperty('--n', soz.length + (tam ? 2 : 0)); h.innerHTML = [...soz].map((c, i) => `<i class="${i < n ? 'on' : ''}${i === n - 1 ? ' yeni' : ''}">${c}</i>`).join('') + (tam ? `<b>+${odul} ${cizim('simit')}</b>` : ''); h.classList.add('var'); clearTimeout(this.hS); this.hS = setTimeout(() => h.classList.remove('var'), tam ? 3200 : 2200); }
-  semt(ad, ust) { const s = this.e.semt; s.innerHTML = `<small>${ust}</small><b>${ad}</b>`; s.classList.remove('var'); void s.offsetWidth; s.classList.add('var'); clearTimeout(this.sS); this.sS = setTimeout(() => s.classList.remove('var'), 2300); }
-  /** Üstten inen haber; üst üste gelirse sıraya girer */
+  semt(ad, ust) { const s = this.e.semt; s.innerHTML = `<small>${ust}</small><b>${ad}</b>`; s.classList.remove('var'); void s.offsetWidth; s.classList.add('var'); clearTimeout(this.sS); this.sS = setTimeout(() => s.classList.remove('var'), 2300); this.semtSon = performance.now() + 2400; if (this.e.gorev.classList.contains('var')) { this.e.gorev.classList.remove('var'); clearTimeout(this.gS); this.siradaki(); } }
+  /** Üstten inen haber; üst üste gelirse sıraya girer, mekân tabelası dururken bekler */
   haber(html) { this.kuyruk.push(html); if (this.kuyruk.length === 1) this.siradaki(); }
-  siradaki() { const g = this.e.gorev; if (!this.kuyruk.length) return; g.innerHTML = this.kuyruk[0]; g.classList.add('var'); this.gS = setTimeout(() => { g.classList.remove('var'); this.gS = setTimeout(() => { this.kuyruk.shift(); this.siradaki(); }, 320); }, 2300); }
+  siradaki() { const g = this.e.gorev; if (!this.kuyruk.length) return; const b = this.semtSon - performance.now(); if (b > 0) { this.gS = setTimeout(() => this.siradaki(), b); return; } g.innerHTML = this.kuyruk[0]; g.classList.add('var'); this.gS = setTimeout(() => { g.classList.remove('var'); this.gS = setTimeout(() => { this.kuyruk.shift(); this.siradaki(); }, 320); }, 2300); }
   ucan(yazi, p, sinif = '') { if (!p) return; const u = document.createElement('span'); u.className = sinif; u.textContent = yazi; u.style.left = Math.min(innerWidth - 70, Math.max(70, p[0])) + 'px'; u.style.top = p[1] + 'px'; this.e.ucan.append(u); setTimeout(() => u.remove(), azHareket() ? 900 : 1100); }
   ipucu(is, bekler) { const i = this.e.ipucu, im = is ? is + !!bekler : ''; if (this.son.ip === im) return; this.son.ip = im; if (!is) { i.classList.remove('var'); return; } const d = dokunmatik(); i.innerHTML = `<i class="${is}">${d ? simge(TUS[is][1], 34) : `<kbd>${TUS[is][0]}</kbd>`}</i><b>${T(...SOZ[is])}</b>${d ? `<span>${T(...DOK[is])}</span>` : ''}`; i.classList.add('var'); i.classList.toggle('bekler', !!bekler); }
   say(n) { const s = this.e.say; s.textContent = n || ''; s.classList.remove('var'); if (n) { void s.offsetWidth; s.classList.add('var'); } }

@@ -1,5 +1,5 @@
 // Koşunun kuralları: hareket, çarpışma, simit, güçler, puan. Ekranı bilmez; olan biteni olay listesi olarak döndürür.
-import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, SEMT_BOY, hiz, nesneYeri, nesneX, rng } from './parkur.js?v=22';
+import { Parkur, TUR, X, SERIT, CATI, YER, V0, KAYMA, ZIP, SEMT_BOY, hiz, nesneYeri, nesneX, rng } from './parkur.js?v=23';
 /** UCUS: martının yüksekliği. Sokağı kesen her şeyin (en yükseği su kemeri, 10,6 m) üstündedir; test/orgu.mjs bakar */
 export const ADIM = 1 / 120, UCUS = 13.5, TOKEZ = 6, KILPAYI = 25, KADEME = 6, HARF_ODUL = 10;
 const BOY = 1.5, EGIK = .78, EN = .36, ON = .28, SAGA = SERIT / .165;
