@@ -1,12 +1,23 @@
 // Sürüş sayfası: motoru sabit adımla yürütür, tuşları ve dokunmayı dinler, sahneye ve göstergelere haber verir, sonunda hesabı çıkarır.
-import { D, sakla, bugun, skorYaz, yildiz, YILDIZ, enUzak } from './kayit.js?v=20'; import { T, dil } from './dil.js?v=20'; import { $, $$, simge, sayi, bildir, paylas, adresi, konfeti, esc, nerdy, canlandir, pencere, sor } from './parca.js?v=20'; import { ses, titre, motorSes, muzik, bpm, sesHazirla } from './ses.js?v=20'; import { oda, odaAc } from './oda.js?v=20'; import { hudKur } from './hud.js?v=20'; import { MOD, YARIS, HAK, madalya, MADALYA, MADAD, motorKur, GUCAD } from './modlar.js?v=20'; import { ADIM } from './motor.js?v=20'; import { kelime } from './kelime.js?v=20'; import { RENKLER as RENK } from './araba3b.js?v=20'; import { ARABA } from './araclar.js?v=20'; import { DUNYA } from './dunyalar.js?v=20'; import { bitenler, kapat as gorevKapat, tanim, deger, seviye, unvan, carpan } from './gorev.js?v=20'; import { cikartmaBak, cikartmaAd } from './cikartma.js?v=20'; import { KAMERA } from './sahne.js?v=20'; import { ayarlar, vurguKur, eko } from './uygulama.js?v=20';
+import { D, sakla, bugun, skorYaz, yildiz, YILDIZ, enUzak } from './kayit.js?v=21'; import { T, dil } from './dil.js?v=21'; import { $, $$, simge, sayi, bildir, paylas, adresi, konfeti, esc, nerdy, canlandir, pencere, sor } from './parca.js?v=21'; import { ses, titre, motorSes, muzik, bpm, sesHazirla } from './ses.js?v=21'; import { oda, odaAc } from './oda.js?v=21'; import { hudKur } from './hud.js?v=21'; import { MOD, YARIS, HAK, madalya, MADALYA, MADAD, motorKur, GUCAD } from './modlar.js?v=21'; import { ADIM } from './motor.js?v=21'; import { kelime } from './kelime.js?v=21'; import { RENKLER as RENK } from './araba3b.js?v=21'; import { ARABA } from './araclar.js?v=21'; import { DUNYA, yuklu, dunyaBekle } from './dunyalar.js?v=21'; import { bitenler, kapat as gorevKapat, tanim, deger, seviye, unvan, carpan } from './gorev.js?v=21'; import { cikartmaBak, cikartmaAd } from './cikartma.js?v=21'; import { KAMERA } from './sahne.js?v=21'; import { ayarlar, vurguKur, eko } from './uygulama.js?v=21';
 const DEVAM = [200, 500, 1200];
 export default async function (ic, { yol, git, baslik, sayfa }) {
   const yaris = sayfa === 'yaris' ? eko.yaris(yol[0], { ust: true, kapaninca: () => git('') }) : null; if (sayfa === 'yaris' && (!yaris || yaris.bittiMi)) { yaris?.kapat(); bildir(T('Bu yarış bitmiş', 'This race is over')); git(''); return; }
   let mod = yaris ? 'yaris' : MOD[yol[0]] ? yol[0] : D.secim.mod; if (!MOD[mod] && !yaris) mod = 'sonsuz'; const M = yaris ? YARIS : MOD[mod]; baslik(T(...M.ad)); const s = await odaAc(); if (!ic.isConnected) { yaris?.kapat(); return; } let m, h, hal = 'hazir', bir = 0, geri = 0, agir = 0, gT = 0, kazaT = 0, para0 = 0, sonuc = null, kapandi = false, duraklat = null, dersNo = 0, nitroSay = 0, odul = 0, yeniCik = [], bitenG = [], parN = 0, parT = 0, azS = 99;
   const kok = document.documentElement;
-  function basla() {
-    if (mod === 'gunluk') { const g = D.gun[bugun()] ||= { n: 0, p: 0, m: 0 }; if (g.n >= HAK) { git('gunluk'); return; } g.n++; sakla(); } m = motorKur(mod, yaris ? { kod: yol[0] } : {}); s.sifirla(m, { renk: mod === 'gunluk' || yaris ? undefined : renkOku(m.arabaId), tema: D.secim.kiyafet || undefined }); s.kamera = D.ayar.kamera; s.k.ilk = undefined; vurguKur(m.dunya); h = hudKur(ic, m, { dur: () => durakla(), nitro: nitroBas, korna: kornaBas, kamera: kameraDeg, dokun: git_ });
+  async function basla() {
+    hal = 'hazir';
+    const gun = bugun(); if (mod === 'gunluk' && D.gun[gun]?.n >= HAK) { git('gunluk'); return; }
+    const yeniM = motorKur(mod, yaris ? { kod: yol[0] } : {});
+    // Yol çizilebilir olmadan motor işlemez, günlük hak da gitmez. Dünya inmezse eldekiyle sürülür, o da yoksa sürüş başlamaz.
+    if (!yuklu(yeniM.dunya)) {
+      const z = setTimeout(() => bildir(T('Yol hazırlanıyor…', 'Getting the road ready…')), 700);
+      const oldu = await dunyaBekle(yeniM.dunya, 8000); clearTimeout(z);
+      if (kapandi || !ic.isConnected) return;
+      if (!oldu && !s.son) { yaris?.kapat(); bildir(T('Yol inemedi. Bağlantını kontrol et.', 'The road could not load. Check your connection.')); git(''); return; }
+    }
+    if (mod === 'gunluk') { (D.gun[gun] ||= { n: 0, p: 0, m: 0 }).n++; sakla(); }
+    m = yeniM; s.sifirla(m, { renk: mod === 'gunluk' || yaris ? undefined : renkOku(m.arabaId), tema: D.secim.kiyafet || undefined }); s.kamera = D.ayar.kamera; s.k.ilk = undefined; vurguKur(m.dunya); h = hudKur(ic, m, { dur: () => durakla(), nitro: nitroBas, korna: kornaBas, kamera: kameraDeg, dokun: git_ });
     hal = 'sur'; bir = 0; agir = 0; gT = 0; kazaT = 0; geri = 0; sonuc = null; nitroSay = 0; odul = 0; yeniCik = []; bitenG = []; azS = 99; parN = 0; dersNo = D.gordu.ders ? 9 : 0; kok.classList.add('surus'); ses('basla'); h.yazi(T(...M.ad), mod === 'tur' || mod === 'sonsuz' || mod === 'ters' ? T(...DUNYA[m.dunya].ad) : T(...M.soz), 1.8); s.beyaz = .5;
   }
   const renkOku = id => { const k = D.araba[id]?.renk || 0; return k ? RENK[k - 1] : undefined; };
@@ -53,6 +64,7 @@ export default async function (ic, { yol, git, baslik, sayfa }) {
   /* ---------- her kare ---------- */
   const DERS = () => [T('<kbd>←</kbd> <kbd>→</kbd> ile şerit değiştir', '<kbd>←</kbd> <kbd>→</kbd> to change lanes'), T('Araçların hemen önünden kaç, nitro dolsun', 'Dodge cars at the last moment to fill nitro'), T('Nitro hazır: <kbd>Boşluk</kbd>', 'Nitro is ready: <kbd>Space</kbd>')], DERSD = () => [T('Sola ya da sağa dokun', 'Tap left or right'), T('Araçların hemen önünden kaç, nitro dolsun', 'Dodge cars at the last moment to fill nitro'), T('Nitro hazır, düğmesine bas', 'Nitro is ready, tap the button')];
   function kare(dt) {
+    if (hal === 'hazir') return;
     let td = dt; if (hal === 'geri') { geri -= dt; td = 0; if (geri <= 0) hal = 'sur'; } if (hal === 'dur') td = 0; if (hal === 'sur') {
       bir += dt; while (bir >= ADIM) { bir -= ADIM; m.adim(ADIM); if (m.bitti) break; } olaylar(); if (hal === 'sur') {
         h.guncelle(dt); if (s.c.vp) h.isaretle(m.tehlike(), (x, y, z) => s.c.ekrana(x, y, z), dt); td = dt * (m.zaman ?? 1); const n = Math.min(1, m.v / 55), ner = m.nerdT > 0; motorSes(true, { araba: m.arabaId, v: m.v, ust: m.ust, nitro: m.nitroT > 0 ? 1 : 0, hava: m.havaT > 0 }); muzik(m.dunya, ner ? 1 : Math.min(1, .16 + n * .8 + m.kombo * .02), (1 + n * .16 + (ner ? .1 : 0)) * (m.guc.yavas > 0 ? .8 : 1), 1); if (parT > 0) parT -= dt;

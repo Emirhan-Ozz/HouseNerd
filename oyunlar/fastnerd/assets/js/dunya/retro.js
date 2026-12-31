@@ -1,0 +1,55 @@
+// Atari Kabini: yol, kumanda panelinin üstündeki şerit. Solda ekranın kendisi, sağda jeton kapısı; dev düğmeler kendi kendine basılır, pikseller yürür.
+import { M, at, MAT, BOYA, METAL, PARLAK, ISIL, ATL, ATLI, RITIM, ISILB, B, PI, hs, cember, pankart, uzun, uzunY } from '../dekor.js?v=21';
+import { iki, serit } from '../yuzey.js?v=21'; import { T } from '../dil.js?v=21';
+const sin = Math.sin, cos = Math.cos, PEM = '#ff4fa3', CAMG = '#2ad9ca', SARI = '#ffd23f', MOR = '#7a3bff';
+const UZAY = [['..#.....#..', '...#...#...', '..#######..', '.##.###.##.', '###########', '#.#######.#', '#.#.....#.#', '...##.##...'], ['...##...', '..####..', '.######.', '##.##.##', '########', '..#..#..', '.#.##.#.', '#.#..#.#'], ['....####....', '.##########.', '############', '###..##..###', '############', '...##..##...', '..##.##.##..', '##........##']];
+/** Piksel resmi: f(sütun, satır) her dolu kare için */
+const piksel = (r, f) => r.forEach((s, j) => [...s].forEach((h, i) => { if (h === '#') f(i - s.length / 2 + .5, r.length / 2 - j - .5); }));
+export default {
+  yuzey: {
+    yol(b) {
+      b.dol('#1c1130'); b.sac(5200, (k, i) => { k.globalAlpha = .22; k.fillStyle = i % 2 ? '#5a3a86' : '#07030f'; k.fillRect(0, 0, .09, .05); }); for (let i = 0; i < 4; i++) { const y = i * b.B / 4; b.yol([[-7, y + 1], [0, y + 4.4], [7, y + 1]], 'rgba(122,59,255,.17)', 1.1).yol([[-7, y + 3], [0, y + 6.4], [7, y + 3]], 'rgba(255,79,163,.12)', .7); }
+      serit(b, '#f4f0ff', { f: (x, y, h) => { for (let j = 0; j < 7; j++) b.kare(x - .17, y + j * h / 7, .34, h / 7 - .12, '#f4f0ff'); } });
+      iki(s => { [[7.3, .5, PEM], [7.84, .42, '#ff8a2a'], [8.3, .36, SARI], [8.7, .5, CAMG]].forEach(([x, w, c]) => b.kare(s > 0 ? x : -x - w, 0, w, b.B, c)); b.kare(s * 7.05 - .08, 0, .16, b.B, '#f4f0ff'); });
+    },
+    isi(b) { serit(b, '', { f: (x, y, h) => { for (let j = 0; j < 7; j++) b.kare(x - .17, y + j * h / 7, .34, h / 7 - .12, '#8a86a0'); } }); iki(s => { [[7.3, .5, '#a01e60'], [7.84, .42, '#8a4210'], [8.3, .36, '#7a6014'], [8.7, .5, '#107a70']].forEach(([x, w, c]) => b.kare(s > 0 ? x : -x - w, 0, w, b.B, c)); }); },
+    yer(b) {
+      b.dol('#2a1550'); const k = b.k, g = k.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, '#1a0c3c'); g.addColorStop(.5, '#3a1a66'); g.addColorStop(1, '#5a1550'); b.kare(-20, 0, 40, b.B, g);
+      for (let i = 0; i < 16; i++) { const y = i * 2.5, c = [PEM, CAMG, SARI, MOR][i % 4]; b.yol([[-20, y], [-13, y + 2.5], [-13, y + 5], [-20, y + 7.5]], c, .34); b.yol([[20, y], [13, y + 2.5], [13, y + 5], [20, y + 7.5]], c, .34); } b.sac(4200, (q, i) => { q.globalAlpha = .13; q.fillStyle = i % 2 ? '#ffffff' : '#000000'; q.fillRect(0, 0, .12, .05); });
+      b.sac(26, (q, i) => { q.fillStyle = [PEM, CAMG, SARI][i % 3]; const r = UZAY[i % 3]; piksel(r, (x, y) => q.fillRect(x * .16 - .08, -y * .16 - .08, .165, .165)); });
+    },
+    yerIsi(b) { for (let i = 0; i < 16; i++) { const y = i * 2.5, c = ['#7a1c4c', '#0f6a62', '#6a5410', '#3a1a80'][i % 4]; b.yol([[-20, y], [-13, y + 2.5], [-13, y + 5], [-20, y + 7.5]], c, .22); b.yol([[20, y], [13, y + 2.5], [13, y + 5], [20, y + 7.5]], c, .22); } },
+  },
+  resim: {
+    ekran: [256, 256, ({ k, dol, yaz }, w, h) => { dol('#070a24', w, h); for (let i = 0; i < 40; i++) { k.fillStyle = i % 3 ? '#5a6ad0' : '#ffffff'; k.fillRect(hs(i) * w, hs(i, 2) * h, 2, 2); } for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { k.fillStyle = [PEM, CAMG, SARI, '#ffffff'][j]; piksel(UZAY[j % 3], (x, y) => k.fillRect(34 + i * 38 + x * 2.6, 62 + j * 30 - y * 2.6, 2.7, 2.7)); } k.fillStyle = CAMG; for (let i = 0; i < 4; i++) k.fillRect(26 + i * 60, 190, 26, 14); k.fillRect(116, 226, 24, 8); k.fillRect(125, 218, 6, 8); k.fillStyle = '#ffffff'; k.fillRect(127, 170, 3, 14); yaz(T('PUAN 08850', 'SCORE 08850'), w, h, '#ffffff', { b: 20, y: 20, en: 220 }); for (let i = 0; i < h; i += 4) { k.fillStyle = 'rgba(0,0,0,.28)'; k.fillRect(0, i, w, 1.6); } }],
+    tabela: [384, 72, ({ k, yaz }, w, h) => { const g = k.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3a0f66'); g.addColorStop(1, '#a01e60'); k.fillStyle = g; k.fillRect(0, 0, w, h); yaz('FASTNERD', w, h, SARI, { b: 50, en: 330 }); }],
+    jetonyeri: [200, 120, ({ k, dol, yaz }, w, h) => { dol('#c3202e', w, h, 10); k.fillStyle = '#1a0508'; k.fillRect(88, 14, 24, 56); k.fillStyle = '#ffd23f'; k.fillRect(97, 20, 6, 44); yaz(T('JETON AT', 'INSERT COIN'), w, h, '#ffffff', { b: 26, y: 96, en: 180 }); }],
+    'dug-1': [96, 96, ({ yaz, k }, w, h) => { k.clearRect(0, 0, w, h); yaz('1', w, h, '#ffffff', { b: 64 }); }], 'dug-2': [96, 96, ({ yaz, k }, w, h) => { k.clearRect(0, 0, w, h); yaz('2', w, h, '#ffffff', { b: 64 }); }],
+  },
+  dekor: {
+    '*ekranlik': o => { o.renk('#0b0716', PARLAK); uzun(o, -23.4, 1.4, 2.6, 3, { r: .5 }); o.renk('#150c28', MAT); uzunY(o, -25, 3, -30.5, 34); for (let i = 0; i < 3; i++) o.renk(B, ATLI).iken(M.zincir(M.tasi(-26.2, 14.4, -8 - i * 16), M.dy(PI / 2), M.dx(-.18)), q => q.levha(0, 0, 0, 15, 20, at('ekran'), true)); o.renk(CAMG, RITIM); uzun(o, -22.6, 2.95, .3, .2); },
+    '*yan': o => { o.renk('#1a0f30', PARLAK); uzun(o, 24.6, 9, 2, 20, { r: .3 }); o.renk('#0a0614', PARLAK); uzun(o, 23.6, .8, 1.4, 1.8, { r: .4 }); [[3.4, 1.1, PEM], [5.2, .8, '#ff8a2a'], [6.8, .6, SARI], [8.2, 1, CAMG]].forEach(([yy, h, c]) => { o.renk(c, ISIL); uzun(o, 23.56, yy, .12, h * .5); }); for (let i = 0; i < 4; i++) { const r = UZAY[i % 3]; o.renk([PEM, CAMG, SARI, '#ffffff'][i], ISIL); piksel(r, (x, yy) => o.k(23.5, 14 + yy * .75, -6 - i * 12 + x * .75, .12, .74, .74)); } },
+    dugme: o => { o.renk(B, BOYA).torna([[4.4, 0], [4.5, .7], [4, 1.2], [3.3, 1.2], [3.2, .4]], 40); }, kubbe: o => { o.renk(B, BOYA).torna([[3.15, 0], [3.1, 1.3], [2.7, 1.75], [1.4, 1.62], [.001, 1.52]], 38); }, '*hale': o => { o.renk(B, ISILB).torna([[3.32, 1.28], [3.95, 1.3]], 40); },
+    no1: o => o.renk(B, ATL).levha(0, 1.86, 0, 3, 3, at('dug-1')), no2: o => o.renk(B, ATL).levha(0, 1.86, 0, 3, 3, at('dug-2')),
+    kolluk: o => { o.renk('#c9d2dc', METAL).torna([[5, 0], [5, .3], [4.4, .7], [2.6, .8]], 40); cember(4, a => o.renk('#8f98a4', METAL).top(cos(a) * 3.9, .75, sin(a) * 3.9, .34, 9, 6), .78); o.renk('#17121f', MAT).torna([[2.9, .7], [2.3, 1.7], [1.3, 2.3], [.7, 2.6]], 28); }, kol: o => { o.renk('#d9dfe8', METAL).sil(0, 0, 0, .55, .5, 9.4, 16); o.renk('#e5283a', PARLAK).top(0, 10.4, 0, 2.5, 28, 20); o.renk('#ff9aa4', PARLAK).top(-.8, 11.9, .9, .5, 10, 8); },
+    jeton: o => { o.renk('#e0b03a', METAL).torna([[.001, 0], [1.9, 0], [2, .12], [2, .32], [1.9, .44], [1.6, .44], [1.56, .36], [.001, .36]], 28).k(0, .4, 0, .34, .1, 1.7).k(-.5, .4, 0, .3, .1, 1.7).k(.5, .4, 0, .3, .1, 1.7); }, yigin: o => { for (let i = 0; i < 9; i++) o.renk(i % 2 ? '#e0b03a' : '#f0c456', METAL).iken(M.tasi((hs(i) - .5) * .5, i * .46, (hs(i, 2) - .5) * .5), q => q.torna([[1.9, 0], [2, .1], [2, .34], [1.9, .44], [.001, .44]], 26)); },
+    kapi: o => { o.renk('#c9d2dc', METAL).k(0, 4.6, 0, 11, 9.2, 1.2, .4); o.renk('#17121f', PARLAK).k(0, 4.6, .3, 10, 8.2, 1.2, .2); for (const s of [-1, 1]) o.iken(M.tasi(s * 2.4, 6, .96), q => { q.renk('#ff3a4a', RITIM).k(0, 0, -.06, 4.3, 2.8, .1, .1); q.renk(B, ATLI).levha(0, 0, .02, 4, 2.4, at('jetonyeri'), true); }); o.renk('#2b2438', PARLAK).k(0, 2.3, .95, 6, 2.2, .3, .15); o.renk('#07040c', MAT).k(0, 2.3, 1.1, 5.2, 1.5, .1); o.renk('#e0b03a', METAL).iken(M.zincir(M.tasi(1, 1.95, 1.2), M.dx(1.1)), q => q.sil(0, 0, 0, .8, .8, .2, 18)); },
+    bilet: o => { for (let i = 0; i < 9; i++) o.renk(i % 2 ? '#ff8a2a' : '#ffb04a', MAT).izgara(3, 1, (s, t) => { const u = i + s, x = sin(u * .8) * 1.3 + u * .5; return [[x + (t - .5) * 2.6, .16 + Math.abs(sin(u * 1.4)) * 1.1, -u * 1.7], [0, 1, sin(u) * .3]]; }); },
+    marki: o => { for (const s of [-1, 1]) { o.renk('#0b0716', PARLAK).k(s * 10.8, 3.6, 0, 1, 7.6, 1.4, .2); o.renk(s > 0 ? PEM : CAMG, ISIL).k(s * 10.25, 3.6, 0, .1, 6.6, .3).k(s * 10.8, 3.6, .72, .3, 6.6, .06); } o.renk('#0b0716', PARLAK).k(0, 7.5, 0, 22.6, .5, 1.2, .15); pankart(o, 'tabela', 13.6, 2.5, 8.5, .3, { cer: '#0b0716', mc: PARLAK, m: ATLI }); },
+    uzayli0: o => { o.renk(B, ISILB); piksel(UZAY[0], (x, y) => o.k(x * .5, 2.2 + y * .5, 0, .49, .49, .8)); }, uzayli1: o => { o.renk(B, ISILB); piksel(UZAY[1], (x, y) => o.k(x * .5, 2.2 + y * .5, 0, .49, .49, .8)); }, uzayli2: o => { o.renk(B, ISILB); piksel(UZAY[2], (x, y) => o.k(x * .5, 2.2 + y * .5, 0, .49, .49, .8)); },
+  },
+  parca(y) {
+    y.koy('*ekranlik', 0, 0, { y: 0 }); y.koy('*yan', 0, 0, { y: 0 }); const k = y.tur(4); y.kapi('marki', 4, 3, 26);
+    const RL = { '#e5283a': [.9, .03, .06], '#2f7bff': [.03, .16, 1], '#ffd23f': [1, .55, .03], '#1fc46a': [.02, .6, .16], '#ff4fa3': [1, .08, .36], '#f4f0ff': [.7, .66, .9] };
+    // düğme: ara sıra kendi kendine basılır, basılınca çevresi yanar
+    const dugme = (x, s, c, no = 0, olc = 1) => { if (!y.koy('dugme', x, s, { y: 0, renk: '#17121f', olc, R: 4.6 * olc })) return; const f = y.r() * 9; y.canli((q, z, t) => { const b = Math.max(0, sin(t * .9 + f)) ** 8, yy = (.75 - b * .75) * olc; y.ek(q, 'kubbe', x, yy, z - s, { renk: c, olc }); if (no) y.ek(q, 'no' + no, x, yy, z - s, { olc }); y.ek(q, '*hale', x, 0, z - s, { renk: RL[c].map(v => v * (.35 + b * 1.6)), olc }); if (b > .2) q.yere(x, .06, z - s, 0, 0, 13 * olc, 13 * olc, RL[c], b * .5, true); }); };
+    const kol = (x, s) => { if (!y.koy('kolluk', x, s, { y: 0, R: 5.4 })) return; const f = y.r() * 6; y.canli((c, z, t) => y.mat(c, 'kol', M.zincir(M.tasi(x, 1.4, z - s), M.dz(sin(t * .8 + f) * .2 - Math.sign(x) * .1), M.dx(cos(t * .6 + f) * .16)), null)); };
+    if (k === 0) { dugme(15, 11, '#e5283a'); dugme(15.6, 21.6, SARI); dugme(15, 32.4, '#2f7bff'); kol(-15.8, 16); y.koy('yigin', -13, 32, { y: 0, R: 2.3 }); y.koy('yigin', -17, 34.6, { y: 0, R: 2.3, don: 2 }); }
+    if (k === 1) { y.koy('kapi', 17.4, 14, { y: 0, don: -.55, R: 6 }); y.koy('yigin', 13, 23, { y: 0, R: 2.3 }); dugme(-14.6, 12, '#1fc46a', 1); dugme(-14.6, 24, PEM, 2); y.koy('bilet', 14, 32, { y: 0, don: -.4, R: 5 }); }
+    if (k === 2) { kol(15.8, 15); dugme(-15.4, 10, SARI); dugme(-15.4, 20.6, '#e5283a'); dugme(-15.4, 31.2, '#1fc46a'); y.koy('yigin', 13.4, 28, { y: 0, R: 2.3 }); }
+    if (k === 3) { dugme(15.2, 12, '#f4f0ff', 1); y.koy('bilet', -12.6, 18, { y: 0, don: .3, R: 5 }); y.koy('yigin', -13.4, 40, { y: 0, R: 2.3 }); dugme(15.2, 39, '#2f7bff', 2); }
+    y.sac(4, 10.8, 20, (x, s) => y.koy('jeton', x, s, { y: 0, don: y.r() * 6, R: 2 }));
+    // ekrandan kaçan pikseller: sıra hâlinde, tık tık yürür
+    const t0 = k % 2 ? 1 : -1, r = [CAMG, PEM, SARI, '#ffffff'][k], L = [CAMG, PEM, SARI].includes(r) ? RL[r === CAMG ? '#1fc46a' : r] : RL['#f4f0ff'], c0 = r === CAMG ? [.03, .62, .56] : L; y.canli((c, z, t) => { const q = Math.floor(t * 2.2), u = q % 40; for (let i = 0; i < 4; i++) { const s = 6 + ((i * 7 + u * .55 + k * 9) % 44); y.ek(c, 'uzayli' + k % 3, t0 * (11.6 + (q + i) % 2 * .5), .1 + (q + i) % 2 * .35, z - s, { yat: -.55, renk: c0, olc: .82 }); c.yere(t0 * 11.8, .05, z - s + .6, 0, 0, 5, 3, c0, .4, true); } });
+  },
+};
