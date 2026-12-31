@@ -183,12 +183,14 @@ Ayarlarda 17 tahta vardır: beşi yalnız renk, on ikisi dokulu ve çerçeveli (
 | `tekrar.js` | Hamle kaydını yeniden oynatır. Oyun kaydı tutar, `hn-dogrula` aynı dosyayla puanı kendisi hesaplar |
 | `sayfa-ana.js`, `sayfa-harita.js`, `sayfa-defter.js` | Vitrin, pasta haritası, şeker defteri |
 | `uygulama.js`, `basarim.js`, `dil.js`, `kayit.js` | Menü ve ayarlar, çıkartmalar, Türkçe/İngilizce, tarayıcıdaki kayıt (`candynerd-1`) |
+| `dukkan.js` | On dört temanın tatlıcısı: yer adları, tepsinin çerçevesi. Katmanların kuralları `css/dukkan.css`, resimleri `img/dukkan/` |
 
 - Sıralama: üyenin bölüm ve Telaş oyunu sunucunun tohumuyla kurulur, sonuç `hn-dogrula`'da yeniden oynatılınca sayılır. Bölümler sırayla sayılır (n için n-1 doğrulanmış geçilmiş olmalı). Sunucu oyuncunun alet sayısını bilmez, bir geçişte en çok 30 alet kabul eder; hamleleri bilgisayarın seçmesi de engellenemez. `motor.js` ya da `bolumler.js` değişince `node supabase/motor-kopyala.mjs` çalıştır, fonksiyonu yeniden yayınla ve kural değiştiyse `tekrar.js` içindeki `SURUM`'u artır. Tarayıcı testi: `node --test test/siralama-tarayici.js`.
 - `node test/motor.mjs` kuralları, `node test/bolum-dene.mjs` 200 bölümün hepsinin kazanılabildiğini dener. Kural ya da bölüm değişince ikisini de çalıştır.
 - `node test/bolum-uret.mjs` bölümleri ve hamle sayılarını yeniden üretir. Zorluk bilgisayar oyuncuyla ölçülür (`bolumler.js` içindeki `OLCUM`); gerçek oyuncu verisi değildir.
 - `node test/gunluk.mjs` ve `node test/telas.mjs` günlük tepsinin ve Telaş'ın puan aralığını gösterir; `test/surucu.js` tarayıcıda oyunu kendi kendine oynar.
 - Kat manzaraları `node cizim/candynerd-oyun.mjs`, portaldaki daire `node cizim/candynerd.mjs` ile çizilir.
+- Temaların dükkân resimleri elle düzenlenmez: `cizim/` altındaki betik değiştirilir, sonra `oyunlar/candynerd` içinden `node cizim/dukkan.mjs [tema]` çalıştırılır. Tema başına sınır 120 KB. Denemesi: `node --test test/tema-tarayici.js`.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
 ## NoWorryNerd
@@ -220,6 +222,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `sahne.js`, `nerdy3b.js`, `oda.js` | Tek 3B oda: kamera, ıstaka, vuruşun oynatılması, masanın çevresinde yürüyen rakip ve oyuncunun kendisi |
 | `karakter.js`, `kostum.js`, `vitrin.js`, `kendim.js`, `yuz.js` | Oyuncunun karakteri: on bölümde 96 parça, üç boyutlu parçalar, dolaptaki önizleme ve "Karakterim" bölümü, iki boyutlu yüz |
 | `mekan.js`, `rakipler.js` | Altı salon, altı ıstaka, dört top takımı; on rakip ve kilitler |
+| `salonlar.js`, `salon-<tema>.js`, `salon-cizim.js` | On dört temanın salonu: limonluk, caz kulübü, denizaltı... Yalnız seçilen temanın dosyası iner, arka planda derlenir. Altı kendi salonu temada çıkmaz |
 | `akis.js`, `hud.js` | Bir maçın akışı; güç, falso, ince ayar ve klavye |
 | `sayfa-*.js` | Maç, Atış Okulu (48 atış), Günün Masası, Doksan Saniye, iki kişi, canlı maç, Dolap |
 | `canli.js` | WordNerd'in Supabase projesinin anlık yayın kanalı; veritabanına yazmaz. Vuran hesaplar, karşı taraf aynı vuruşu oynatır |
@@ -230,6 +233,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 - `node test/fizik.mjs`, `node test/icerik.mjs`, `node test/ana.mjs`: fizik ve kurallar, bütün içerik (48 atışın çözümü, 400 günün masası, çıkartmalar), ana sayfadaki menü topları.
 - `node test/rakip.mjs 40 8 3-5` iki seviyeyi 40 maç kapıştırır. `node test/atis-uret.mjs <kurs>` yeni atış üretir.
 - `test/surucu.js` tarayıcıda maçı kendi kendine oynar; `test/masa.html` salonları, ıstakaları ve karakterleri tek tek gösterir.
+- Temada çuha ya da ahşap rengi değişirse `salon-<tema>.js` ile `tema.css`'teki `--masa-cuha` ve `--masa-ah` birlikte değişir (`test/icerik.mjs` denetler). Denemesi: `node --test test/tema-tarayici.js`.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 
 ## RunNerd

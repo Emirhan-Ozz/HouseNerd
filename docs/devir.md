@@ -8,6 +8,15 @@
 
 ## Şu anki durum
 
+**8BallNerd ve CandyNerd: oyuna özgü on dört yeni tema (31.12.2026, ortak sürüm 34, 8BallNerd 24, CandyNerd 25) BİTTİ** Yedi oyundan ilk ikisi. 8BallNerd'de her tema ayrı bir salon, CandyNerd'de ayrı bir tatlıcı.
+  - Tema listesinde ortak adın altında oyunun yeri yazar (`ekosistem({ temaYeri, temaSimge })`). Bu iki oyun artık `scenery.css`, `holidays.css` ve `themefx.js` yüklemez. Sahne kökünün sınıfı `oyun-manzara ek-kalir`.
+  - Kural, fizik, puan, tohum ve kayıt biçimi değişmedi; eski tema seçimi çalışır. Oyunların kendi görünümü aynı kaldı.
+  - 8BallNerd'de Ağaç ev, Kervansaray ve Dağ evi ilk açılışta öbür salonlardan geç belirir (derleme %24-34 uzun), sayfa donmaz. Salonun kodu derlenmezse oyun düz renkli arka planla sürer.
+  - Kontrol: `node kontrol.mjs` dokuz oyunda tek tek 0 sorun; ortak testler, SQL ve Edge testleri, `test/uctan.mjs` ve iki oyunun `tema-tarayici.js` testi geçti. `test/portal.mjs` üç iş birden koşarken bir kez düştü, tek başına 14/14. On dört temaya telefon ve masaüstü boyunda ekran görüntüsüyle bakıldı.
+  - Gerçek telefon, Safari ve Firefox denenmedi. Tasarım ve kalan beş oyun: `docs/temalar.md`.
+  - Emirhan istediği için yalnız bu temalar `main`'e ayrıca taşındı (orada ortak 32, 8BallNerd 23, CandyNerd 24). Dalın geri kalanı yayında değil. Sonraki birleştirmede `?v=` sayıları yine `main`'dekinden büyük kalmalı.
+  - Sıradaki: NoWorryNerd, RunNerd, FastNerd, BlockNerd ve TennisNerd'in temaları, sonra skinler için Emirhan'a sorular.
+
 **`main` bu dala alındı (31.12.2026, ortak sürüm 33, ChessNerd 35, web `apartman.css` 32 ve `guzel.css` 30) BİTTİ** 30 Aralık'taki yedi kayıt (`24d7e0f`'e kadar: ChessNerd'in yeni hâli, her sitede oyuncu arama, NerdHouse'un küçük üst çubuğu) artık bu dalda. Ters yön yapılmadı, `main` ve yayındaki site aynı. 253 dosya çakıştı, 247'sinde tek fark `?v=` idi. Satrançta `main`'in lobisi ile bu dalın `girisGerek` düzeltmesi birlikte duruyor.
 - Kontrol, birleşmiş hâlde: `test/uctan.mjs` 37/37. Ortak testler (hesap, giriş ekranı, arama, bulut, sonuç, sıralama, profil, puanlı, yönetim, huni, portal, sürüm) geçti. SQL ve Edge testlerinin 39'u da geçti, "20 bitmiş BlockNerd oyunu" yük altında 750 ms sınırına takılıp tek başına geçti. `kontrol.mjs` yedi oyunda tek tek 0 sorun. BlockNerd ve RunNerd'de ana sayfanın ilk açılışı 8 saniye sınırını aştı; birleşmeden önceki kod aynı anda koşunca o da aştı (yeni tarayıcıda ilk açılış iki kodda da 6,6-9,9 sn, sonrakiler 0,3-2,1 sn). Bilgisayar doluydu, tek seferlik tam `node kontrol.mjs` bu birleşmede koşulmadı.
   - Portal, arama penceresi, ChessNerd, BlockNerd, RunNerd ve NoWorryNerd ana sayfasına ekran görüntüsüyle bakıldı. Gerçek telefon ve gerçek hesap denenmedi.
