@@ -1,6 +1,6 @@
 // Koşu: tuşlar ve parmak, duraklatma, gecikme cezası, sonuç. Kurallar motor.js'te, görüntü sahne.js'tedir.
-import { D, sakla, hemenSakla, bugun, hak, carpan } from './kayit.js?v=23'; import { T, dil } from './dil.js?v=23'; import { $, simge, cizim, sayi, simit, pencere, sor, konfeti, bekle, azHareket, bildir } from './parca.js?v=23'; import { S } from './sahnem.js?v=23'; import { ses, titre, muzik, tempo } from './ses.js?v=23'; import { Hud } from './hud.js?v=23'; import { hiz, VMIN, VMAX } from './parkur.js?v=23'; import { KELIME } from './kelime.js?v=23'; import { temaBul, temaSec } from './mekan.js?v=23';
-import { takim, canliBak, gorevYazi, ODUL } from './gorevler.js?v=23'; import { kosuYaz } from './sonuc.js?v=23'; import { gorevSatir } from './sayfa-gorev.js?v=23'; import { eko } from './uygulama.js?v=23'; import { gunTuru, yarisTuru, gunPaylas } from './sayfa-gunluk.js?v=23'; import { meydanCoz, meydanOku } from './sayfa-meydan.js?v=23'; import { CIKARTMA } from './cikartma.js?v=23'; import { esc } from './parca.js?v=23'; import { SURUM, ADIM_SINIRI, girdiYaz, kademeYaz } from './tekrar.js?v=23';
+import { D, sakla, hemenSakla, bugun, hak, carpan } from './kayit.js?v=24'; import { T, dil } from './dil.js?v=24'; import { $, simge, cizim, sayi, simit, pencere, sor, konfeti, bekle, azHareket, bildir } from './parca.js?v=24'; import { S } from './sahnem.js?v=24'; import { ses, titre, muzik, tempo } from './ses.js?v=24'; import { Hud } from './hud.js?v=24'; import { hiz, VMIN, VMAX } from './parkur.js?v=24'; import { KELIME } from './kelime.js?v=24'; import { temaBul, temaSec } from './mekan.js?v=24';
+import { takim, canliBak, gorevYazi, ODUL } from './gorevler.js?v=24'; import { kosuYaz } from './sonuc.js?v=24'; import { gorevSatir } from './sayfa-gorev.js?v=24'; import { eko } from './uygulama.js?v=24'; import { gunTuru, yarisTuru, gunPaylas } from './sayfa-gunluk.js?v=24'; import { meydanCoz, meydanOku } from './sayfa-meydan.js?v=24'; import { CIKARTMA } from './cikartma.js?v=24'; import { esc } from './parca.js?v=24'; import { SURUM, ADIM_SINIRI, girdiYaz, kademeYaz } from './tekrar.js?v=24';
 const SEBEP = { kasa: ['Sebze kasası', 'Vegetable crate'], karpuz: ['Karpuz', 'Watermelon'], koni: ['Trafik konisi', 'Traffic cone'], saksi: ['Saksı', 'Flower pot'], bariyer: ['Bariyer', 'Barrier'], bariyerUzun: ['Bariyer', 'Barrier'], camasir: ['Çamaşır ipi', 'Washing line'], camasirUzun: ['Çamaşır ipi', 'Washing line'], tente: ['Tente', 'Awning'], tabela: ['Tabela', 'Signboard'], konteyner: ['Çöp konteyneri', 'Dumpster'], bufe: ['Gazete büfesi', 'Newsstand'], dolmus: ['Dolmuş', 'Minibus'], kurye: ['Motorlu kurye', 'Courier'], tramvay: ['Tramvay', 'Tram'], rampa: ['Rampa', 'Ramp'] };
 const TUSLAR = { ArrowLeft: 'sol', ArrowRight: 'sag', ArrowUp: 'zipla', ArrowDown: 'kay', KeyA: 'sol', KeyD: 'sag', KeyW: 'zipla', KeyS: 'kay', Space: 'zipla' };
 export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
@@ -11,7 +11,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
   /* ---------- sıralama ---------- */
   /** Serbest ve Günün Koşusu geçmişe yazılır; üyeyse sunucunun bileti (serbestte tohumu da) istenir. Bilet 1,2 saniyede gelmezse koşu yerel kalır */
   async function biletAl(mod) {
-    depo ||= await import('../../../ortak/js/sonuc.js?v=33').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
+    depo ||= await import('../../../ortak/js/sonuc.js?v=34').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
     let z; await Promise.race([e.bilet, new Promise(r => { z = setTimeout(r, 1200); })]); clearTimeout(z); return e;
   }
   /** Sıralamaya ilk düşüşe (ya da koşunun bırakıldığı ana) kadarki çarpansız puan gider; gecikme cezasıyla sürdürülen kısım sayılmaz */
@@ -24,7 +24,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     const yaz = m => { if (p.isConnected) p.innerHTML = `${puan} · ${m}`; };
     if (!kayit.sahip) {
       yaz(`<button type="button" class="ince-dug" data-hesap-pencere>${T('Giriş yap, sıralamaya gir', 'Sign in to get ranked')}</button>`);
-      const { degisince, ben } = await import('../../../ortak/js/hesap.js?v=33'), birak = degisince(() => { if (p.isConnected && !ben()) return; birak(); yaz(T('Bir sonraki koşun sıralamaya girer', 'Your next run will be ranked')); });
+      const { degisince, ben } = await import('../../../ortak/js/hesap.js?v=34'), birak = degisince(() => { if (p.isConnected && !ben()) return; birak(); yaz(T('Bir sonraki koşun sıralamaya girer', 'Your next run will be ranked')); });
       return;
     }
     if (kayit.durum !== 'bekliyor') return yaz(T('Bu tarayıcıda kaldı', 'Kept in this browser'));
@@ -32,7 +32,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     const s = (await depo.gecmis('runnerd', { sahip: kayit.sahip, sinir: 20 })).find(x => x.id === kayit.id);
     if (s?.durum === 'ret') return yaz(T('Bu koşu sıralamaya kabul edilmedi', 'This run was not accepted'));
     if (s?.sunucu !== 'onayli') return yaz(s?.durum === 'bekliyor' && !s.sunucu ? T('Henüz gönderilemedi, sırada bekliyor', 'Not sent yet, still in the queue') : T('Doğrulama bekliyor', 'Awaiting verification'));
-    const { rpc } = await import('../../../ortak/js/hesap.js?v=33');
+    const { rpc } = await import('../../../ortak/js/hesap.js?v=34');
     const r = await rpc('hn_siralama', { p_oyun: 'runnerd', p_mod: mod, p_donem: mod === 'gunluk' ? 'gun' : 'tum', p_kapsam: 'herkes', p_sayfa: 1, p_boyut: 1 }), ben = r.veri?.ok && r.veri.ben;
     yaz(ben ? `<a href="#/siralama?mod=${mod}">${mod === 'gunluk' ? T(`Bugün ${ben.sira}. sıradasın`, `You are #${ben.sira} today`) : T(`Sıran ${ben.sira}.`, `You are #${ben.sira}`)}</a>` : `<a href="#/siralama?mod=${mod}">${T('Sıralama', 'Ranking')}</a>`);
   }
@@ -72,7 +72,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     panel(`<section class="levha son ceza"><p class="ust-yazi">${cizim('kitap')}${T('Kütüphaneden', 'From the library')}</p><h1>${T('Gecikme cezası', 'Overdue fine')}</h1><p>${T(`Ödersen kitap biraz bekler, kaldığın yerden koşarsın. Cebinde ${sayi(var_)} simit var.`, `Pay up and the book waits a little. You carry on from here. You have ${sayi(var_)} simit.`)}</p><div class="dugler"><button type="button" class="dug ana buyuk" id="ode">${T('Öde', 'Pay')} ${simit(c)}</button><button type="button" class="dug" id="odeme">${T('Koşuyu bitir', 'End the run')}</button></div></section>`);
     $('#ode', ana).focus({ preventScroll: true }); $('#ode', ana).addEventListener('click', () => { k.odenen += c; D.ist.ceza++; for (const id of c >= 400 ? ['ceza', 'borc'] : ['ceza']) cikartmaVer(id); sakla(); panel(''); acik = false; hud.gizle(false); ses('para'); ses('semt', 0, .15); S.canlan(); canli = true; muzik(true); }); $('#odeme', ana).addEventListener('click', sonuc);
   }
-  const cikartmaVer = id => { import('./cikartma.js?v=23').then(m => { const a = m.ver(id); if (a) hud.haber(`${simge('spark', 20)}<b>${T('Yeni çıkartma', 'New sticker')}: ${a}</b>`); }); };
+  const cikartmaVer = id => { import('./cikartma.js?v=24').then(m => { const a = m.ver(id); if (a) hud.haber(`${simge('spark', 20)}<b>${T('Yeni çıkartma', 'New sticker')}: ${a}</b>`); }); };
   const panel = html => { let p = $('.h-panel', ana); if (!p) { p = document.createElement('div'); p.className = 'h-panel'; ana.append(p); } p.innerHTML = html; p.classList.toggle('var', !!html); return p; };
 
   /* ---------- sonuç ---------- */

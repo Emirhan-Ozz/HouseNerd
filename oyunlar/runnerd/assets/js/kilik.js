@@ -1,5 +1,5 @@
 // Kıyafetlerin parçaları: başlık, sırt, desen, kanat, pelerin. Gövde merkezi (0, 0, 0)'dadır, yüz +z'ye bakar; koşarken sırtı görünür.
-import { M, dogrusal } from './gl.js?v=23'; import { MAL as L } from './cizer.js?v=23'; import { baretOrgu } from './esyalar.js?v=23';
+import { M, dogrusal } from './gl.js?v=24'; import { MAL as L } from './cizer.js?v=24'; import { baretOrgu } from './esyalar.js?v=24';
 export const BX = .3, BY = .33, BZ = .19, BR = .1; const { sin, cos, PI, abs } = Math, T = BY - .012, KOYU = '#15161a', KREM = '#fff3dc', ALTIN = '#ffc42e', BEYAZ = '#ffffff', GOKK = ['#ff4d5e', '#ff9a3d', '#ffd83d', '#4fd06a', '#3fa8ff', '#a368ff'];
 /** Gövdeyi saran kuşak: y tabanı, h boyu, e gövdeden taşması; arka: yalnız yanlar ve sırt */
 export const kusak = (o, renk, y, h, e = .009, mal = L.mat, arka = false) => o.renk(renk, mal).yr(M.tasi(0, y, 0)).izgara(1, 48, (u, w) => { const q = arka ? PI * (.94 + 1.12 * w) : w * PI * 2, c = cos(q), d = sin(q), n = 5, f = (abs(c / (BX + e)) ** n + abs(d / (BZ + e)) ** n) ** (-1 / n); return [[c * f, u * h, d * f], [c, 0, d]]; });

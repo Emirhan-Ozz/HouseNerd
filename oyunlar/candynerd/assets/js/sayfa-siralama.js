@@ -1,7 +1,7 @@
 // Kimin kaçıncı bölümde olduğu ve Telaş puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=24';
-import { bolumListesi } from './bolum-listesi.js?v=24';
-import { D, toplamYildiz } from './kayit.js?v=24';
+import { T } from './dil.js?v=25';
+import { bolumListesi } from './bolum-listesi.js?v=25';
+import { D, toplamYildiz } from './kayit.js?v=25';
 const sonBolum = () => Math.max(0, ...Object.keys(D.bolum).map(Number));
 const modlar = [{ id: 'bolum', ad: ['Bölümler', 'Levels'], donemsiz: true, eski: () => sonBolum() && { puan: sonBolum(), ayrinti: { toplam: toplamYildiz() } } },
 { id: 'telas', ad: ['Telaş', 'Rush'], eski: () => D.telas.en && { puan: D.telas.en } }];
@@ -15,8 +15,8 @@ const cagri = (s, sayfa, boyut) => s.mod === 'bolum'
   ? ['hn_candy_siralama', { p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }]
   : ['hn_siralama', { p_oyun: 'candynerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=33')
-    : await import('../../../ortak/js/siralama.js?v=33');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=34')
+    : await import('../../../ortak/js/siralama.js?v=34');
   if (!ic.isConnected) return;
   const kapat = await ac(ic, { ...k, oyun: 'candynerd', T, modlar, yaz, cagri });
   return k.sayfa === 'profil' ? bolumleriGoster(ic, k.yol, kapat) : kapat;
@@ -24,7 +24,7 @@ export default async (ic, k) => {
 
 // Kendi profilinde bu cihazdaki (üyede hesap kopyasındaki) kayıtlar; başkasınınkinde sunucunun doğruladıkları.
 async function bolumleriGoster(ic, yol, kapat) {
-  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=33');
+  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=34');
   const profil = ic.querySelector('.hn-profil');
   if (!profil) return kapat;
   const alan = document.createElement('section');

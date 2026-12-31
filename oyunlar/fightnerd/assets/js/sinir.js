@@ -1,6 +1,6 @@
 // Sıralama sınırları: sayfa başına en az süre ve günün sayısının kuralı. Ekran bilmez; sunucu denetimi bunlardan üretilir.
-import { tohumla } from './motor.js?v=21';
-import { SILAHLAR } from './silahlar.js?v=21';
+import { tohumla } from './motor.js?v=22';
+import { SILAHLAR } from './silahlar.js?v=22';
 
 export const GUNLUK_MASA = { can: 3, hasar: 3, diril: 1, zirh: 1, fikir: 1, cizim: 1 };
 /** Günün sayısı: herkese aynı tohum, silah ve masa */

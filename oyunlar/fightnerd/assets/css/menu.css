@@ -26,3 +26,7 @@
 @media (max-width: 345px) { .menu nav a { font-size: 10.500px; letter-spacing: -.02em; } .menu nav { gap: 3px; } }
 /* yatay telefon: üst çubuk sayfayla kayar, alttaki sekmeler tek satır */
 @media (max-width: 860px) and (max-height: 560px) and (orientation: landscape) { .menu { position: relative; } .menu nav { padding-block: 5px calc(5px + env(safe-area-inset-bottom)); border-top-width: 3px; } .menu nav a { flex-direction: row; gap: 5px; min-height: 42px; } .menu nav a .smg { width: 18px; height: 18px; } main { padding-bottom: 62px; } }
+/* Oyuncu ara: ada yer olmayan genişlikte yalnız simge */
+@media (min-width: 1400px) and (max-width: 1599px) { .menu .ek-ara-d.ek-ara-d.ek-ara-d { width: 44px; padding: 0; justify-content: center; } .menu .ek-ara-d span { display: none; } }
+@media (max-width: 374px) { .menu { gap: 4px; } .menu .marka { font-size: 15px !important; } }
+@media (max-width: 344px) { .menu .kese { display: none; } }

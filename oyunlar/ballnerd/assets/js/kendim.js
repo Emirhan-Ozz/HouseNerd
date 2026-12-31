@@ -1,5 +1,5 @@
 // Dolabın ilk bölümü: oyuncunun kendi karakteri. Solda dönen canlı hâli, sağda on bölümün parçaları.
-import { oda } from './oda.js?v=23'; import { T } from './dil.js?v=23'; import { $, $$, simge } from './parca.js?v=23'; import { D, sakla } from './kayit.js?v=23'; import { BOLUM, BOLUMLER, gorunum, rastgele } from './karakter.js?v=23'; import { acikMi, nasil, benGor } from './rakipler.js?v=23'; import { manken, kesitKam, parcaResmi } from './vitrin.js?v=23'; import { yuzSvg } from './yuz.js?v=23'; import { ses } from './ses.js?v=23';
+import { oda } from './oda.js?v=24'; import { T } from './dil.js?v=24'; import { $, $$, simge } from './parca.js?v=24'; import { D, sakla } from './kayit.js?v=24'; import { BOLUM, BOLUMLER, gorunum, rastgele } from './karakter.js?v=24'; import { acikMi, nasil, benGor } from './rakipler.js?v=24'; import { manken, kesitKam, parcaResmi } from './vitrin.js?v=24'; import { yuzSvg } from './yuz.js?v=24'; import { ses } from './ses.js?v=24';
 /** kok içine kurulur, geriye temizleyen işlev döner. bolum: ilk açılan bölüm */
 export function kendim(kok, bolum = 'renk') {
   if (!BOLUM[bolum]) bolum = 'renk'; const duz = oda.duz; let n = null, don = 0, donH = 0, kam = null, kuyruk = [], z = 0, basla = 0;

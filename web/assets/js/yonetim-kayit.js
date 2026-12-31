@@ -27,8 +27,8 @@ export async function islemler(oyun, T) {
     case 'fastnerd': return [bakiye('para', T('Para', 'Coins'))];
     case 'fightnerd': {
       const [{ SILAH }, { LUTUF }] = await Promise.all([
-        import('../../../oyunlar/fightnerd/assets/js/silahlar.js?v=21'),
-        import('../../../oyunlar/fightnerd/assets/js/konuklar.js?v=21'),
+        import('../../../oyunlar/fightnerd/assets/js/silahlar.js?v=22'),
+        import('../../../oyunlar/fightnerd/assets/js/konuklar.js?v=22'),
       ]);
       return [bakiye('murekkep', T('Mürekkep', 'Ink')),
         acKapat('silahlar', T('Silahlar', 'Weapons'), ['silahlar'], katalog(SILAH).filter(x => x.id !== 'kalem'), {
@@ -38,8 +38,8 @@ export async function islemler(oyun, T) {
     case 'blocknerd':
     case 'candynerd': {
       const candy = oyun === 'candynerd';
-      const { BOLUMLER } = candy ? await import('../../../oyunlar/candynerd/assets/js/bolumler.js?v=24')
-        : await import('../../../oyunlar/blocknerd/assets/js/bolumler.js?v=21');
+      const { BOLUMLER } = candy ? await import('../../../oyunlar/candynerd/assets/js/bolumler.js?v=25')
+        : await import('../../../oyunlar/blocknerd/assets/js/bolumler.js?v=22');
       const alan = candy ? 'alet' : 'guc';
       const gucler = candy ? [adet('kasik', T('Kaşık', 'Spoon'), 3), adet('masa', T('Maşa', 'Tongs'), 3), adet('cirpici', T('Çırpıcı', 'Whisk'), 2)]
         : [adet('cekic', T('Çekiç', 'Hammer'), 3), adet('dondur', T('Döndür', 'Rotate'), 3), adet('yenile', T('Yenile', 'Refresh'), 3)];
@@ -61,7 +61,7 @@ export async function islemler(oyun, T) {
     }
     case 'tennisnerd': {
       const [{ RAKET, KILIK }, { RAKIP }] = await Promise.all([
-        import('../../../oyunlar/tennisnerd/assets/js/esya.js?v=23'), import('../../../oyunlar/tennisnerd/assets/js/rakipler.js?v=23'),
+        import('../../../oyunlar/tennisnerd/assets/js/esya.js?v=24'), import('../../../oyunlar/tennisnerd/assets/js/rakipler.js?v=24'),
       ]);
       const kilik = KILIK.map(k => ({ ...secenek(k.id, T(...k.ad)), kilit: k.sart ? 'k-' + k.id : k.id, alan: 'kilik', ilk: 'beyaz' }));
       const sapka = RAKIP.map(r => ({ ...secenek(r.dunya, T(`${r.ad} şapkası`, `${r.ad}’s hat`)), kilit: 'sapka-' + r.dunya, alan: 'sapka', ilk: '' }));
@@ -79,8 +79,8 @@ export async function islemler(oyun, T) {
     }
     case 'ballnerd': {
       const [{ BOLUM, ILK_KARAKTER }, { MEKAN, ISTAKA, TAKIM }, { KILIT, esyaAcik }] = await Promise.all([
-        import('../../../oyunlar/ballnerd/assets/js/karakter.js?v=23'), import('../../../oyunlar/ballnerd/assets/js/mekan.js?v=23'),
-        import('../../../oyunlar/ballnerd/assets/js/kilit.js?v=23'),
+        import('../../../oyunlar/ballnerd/assets/js/karakter.js?v=24'), import('../../../oyunlar/ballnerd/assets/js/mekan.js?v=24'),
+        import('../../../oyunlar/ballnerd/assets/js/kilit.js?v=24'),
       ]);
       const ilk = ILK_KARAKTER();
       const gruplar = Object.entries(BOLUM).map(([alan, q]) => ({ ad: T(...q.ad), alan, secenekler: katalog(q.l).map(x => ({ ...x, alan })) }));
@@ -107,8 +107,8 @@ export async function islemler(oyun, T) {
     }
     case 'chessnerd': {
       const [{ BASARIMLAR }, { TASLAR, GOREVLER, ALISTIRMA }, { RAKIPLER }] = await Promise.all([
-        import('../../../oyunlar/chessnerd/assets/js/basarimlar.js?v=32'), import('../../../oyunlar/chessnerd/assets/js/dersler.js?v=32'),
-        import('../../../oyunlar/chessnerd/assets/js/rakipler.js?v=32'),
+        import('../../../oyunlar/chessnerd/assets/js/basarimlar.js?v=36'), import('../../../oyunlar/chessnerd/assets/js/dersler.js?v=36'),
+        import('../../../oyunlar/chessnerd/assets/js/rakipler.js?v=36'),
       ]);
       const dersler = [...TASLAR.flatMap(d => d.b.map((_, i) => secenek(d.id + i, `${T(...d.ad)} ${i + 1}`))),
         ...GOREVLER.map(d => secenek('g-' + d.id, T(...d.ad))), ...ALISTIRMA.map(d => secenek('a-' + d.id, T(...d.ad)))];
@@ -118,7 +118,7 @@ export async function islemler(oyun, T) {
     }
     case 'noworrynerd': {
       const [{ OYUNLAR }, { cikartmalar }] = await Promise.all([
-        import('../../../oyunlar/noworrynerd/assets/js/oyunlar.js?v=22'), import('../../../oyunlar/noworrynerd/assets/js/cikartmalar.js?v=22'),
+        import('../../../oyunlar/noworrynerd/assets/js/oyunlar.js?v=23'), import('../../../oyunlar/noworrynerd/assets/js/cikartmalar.js?v=23'),
       ]);
       return [acKapat('cikartma', T('Açılan çıkartmalar', 'Unlocked stickers'), ['cikartma'], cikartmalar().map(([id, , ad]) => secenek(id, T(...ad))), {
         yaz: (v, x, ac) => koy(v, ['cikartma', x.id], ac ? Date.now() : false),

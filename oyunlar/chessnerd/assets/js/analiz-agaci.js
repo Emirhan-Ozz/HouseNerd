@@ -1,4 +1,4 @@
-import { BASLANGIC, Konum, uci, pgnBaslik, NAG } from './satranc.js?v=32';
+import { BASLANGIC, Konum, uci, pgnBaslik, NAG } from './satranc.js?v=36';
 
 // Bir düğümden geçmişe ve seçili dalın sonuna. İlk çocuk her zaman ana devamdır.
 export function yol(d) {

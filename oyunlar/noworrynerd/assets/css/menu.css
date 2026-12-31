@@ -29,3 +29,5 @@ html.kendi .menu .ek-harf { background: #bd3a1f; }
 /* dar telefon: ad iki satır, simgeler ve sekmeler birer satır */
 @media (max-width: 420px) { .menu .marka { display: grid; font-size: 16px !important; line-height: .95; } .menu .ek-arac { gap: 7px; } .menu nav { gap: 1px; } .menu nav a, .menu:has(.ek-hesap) nav a, html .menu nav a[aria-current], html:not(.kendi) .menu nav a[aria-current] { padding: 3px 9px 4px 4px; font-size: 12.500px; } }
 @media (max-width: 350px) { .menu .marka { font-size: 14px !important; } .menu nav a, .menu:has(.ek-hesap) nav a, html .menu nav a[aria-current], html:not(.kendi) .menu nav a[aria-current] { padding: 3px 6px 4px 2px; font-size: 11.500px; } }
+@media (min-width: 421px) and (max-width: 520px) { .menu .marka { display: grid; font-size: 17px !important; line-height: .95; } }
+@media (max-width: 374px) { .menu .menu-ic { column-gap: 5px; padding-inline: 8px; } .menu .ek-arac { gap: 6px; } .menu .marka { font-size: 13px !important; } }

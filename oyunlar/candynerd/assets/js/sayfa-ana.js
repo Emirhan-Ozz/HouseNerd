@@ -1,11 +1,11 @@
 // Vitrin: şeker yığını, oyna düğmesi, sonra aşağı doğru pastanın kesiti (her bölüm bir kat).
-import { D, toplamYildiz, katYildiz, bugun, gunSeri } from './kayit.js?v=24';
-import { T } from './dil.js?v=24';
-import { nerdy, sayi, damla } from './parca.js?v=24';
-import { seker } from './sekerler.js?v=24';
-import { katNo, katAd } from './katlar.js?v=24';
-import { yigin } from './yigin.js?v=24';
-import { adaHarita } from './ada-harita.js?v=24';
+import { D, toplamYildiz, katYildiz, bugun, gunSeri } from './kayit.js?v=25';
+import { T } from './dil.js?v=25';
+import { nerdy, sayi, damla } from './parca.js?v=25';
+import { seker } from './sekerler.js?v=25';
+import { katNo, katAd } from './katlar.js?v=25';
+import { yigin } from './yigin.js?v=25';
+import { adaHarita } from './ada-harita.js?v=25';
 
 const TARIF = [
   ['oklava-yat', ['Oklava', 'Rolling pin'], ['Dördü yan yana', 'Four in a line'], ['Bütün sırayı ezer geçer.', 'Flattens the whole line.'], 'horoz', ['1111']],

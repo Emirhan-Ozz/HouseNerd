@@ -1,7 +1,7 @@
 // Taş çizimleri. canli (gözlüklü, Nerdy'nin akrabaları), klasik ve harf (WordNerd kareleri) burada; turnuva, cam, oyma, piksel taslar-ek.js'te.
 // Her taş 100x100'lük kutuya çizilir, tabanı y=90'dadır. Sayfaya bir kez <symbol> olarak konur, tahtada <use> ile çağrılır;
 // göz bebekleri --gx, --gy değişkenlerini, göz kırpma sırası --d değişkenini tahtadan alır.
-import { EK_TAKIMLAR, ekTas, ekGecisler } from './taslar-ek.js?v=32';
+import { EK_TAKIMLAR, ekTas, ekGecisler } from './taslar-ek.js?v=36';
 export const TAKIMLAR = ['canli', 'klasik', ...EK_TAKIMLAR, 'harf'];
 
 const TABAN = '<path d="M25 90H75Q81 90 81 85Q81 78 72 78H28Q19 78 19 85Q19 90 25 90Z"/>';

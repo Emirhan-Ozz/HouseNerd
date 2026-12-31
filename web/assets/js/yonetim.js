@@ -3,7 +3,7 @@
 // Kelimeler admin_words, admin_word_save, admin_word_remove;
 // sözlük admin_dictionary, admin_dictionary_review; skorlar admin_scores, admin_score_delete; yedekler admin_backups, admin_backup_now, admin_backup_get.
 // Bağlantısı: web/#yonetim, web/#yonetim/skorlar. WordNerd'deki eski admin.html buraya yollar.
-import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=33';
+import { pencereKur } from '../../../oyunlar/ortak/js/pencere.js?v=34';
 import { DUZENLENEN_OYUNLAR, islemler, degerOku, kaydiDegistir, kayitFarki } from './yonetim-kayit.js?v=31';
 
 const en = document.documentElement.lang === 'en';
@@ -62,7 +62,7 @@ const GENEL = T('Sunucuya ulaşılamadı. Bağlantını kontrol edip yeniden den
 /** { veri } ya da { hata: okunur yazı } */
 async function cagir(ad, args, ham = false) {
   try {
-    H ||= await import('../../../oyunlar/ortak/js/hesap.js?v=33');
+    H ||= await import('../../../oyunlar/ortak/js/hesap.js?v=34');
     const r = await H.rpc(ad, args);
     if (r.hata) return { hata: HATA[r.hata] || GENEL };
     if (!ham && !r.veri?.ok) return { hata: HATA[r.veri?.error] || GENEL };

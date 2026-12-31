@@ -1,5 +1,5 @@
 // Oyun odası, 23 Nisan: masa oyuncaklar kadar küçük, küpler ve ayıcık dev gibi. Tahta tren masanın çevresinde döner, altıgen uçurtmalar gökkuşağının önünde süzülür; yer yapboz halısı.
-import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, bayrak, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, bayrak, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24';
 const R = ['#ff5a4f', '#ff9f2e', '#ffd93b', '#58c65a', '#3fa9f5', '#8f6bea'];
 const bulut = (x, a, b, s, c = '#fff') => { for (const [i, j, r] of [[-62, 8, 30], [-26, -14, 40], [22, -20, 46], [62, 6, 32], [0, 12, 40]]) dai(x, a + i * s, b + j * s, r * s, c); };
 /** Altıgen uçurtma, kuyruğuyla */

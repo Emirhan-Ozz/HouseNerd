@@ -1,10 +1,10 @@
 // Şeker yığını: açılışta ekranın en altına düşer, sayfa kaydıkça düşmeye devam eder, en sonda tabağın üstünde kalır.
 // Tutulup fırlatılır, dokununca patlar. Kartların arkasında durur, hiçbir yazıyı örtmez.
-import { resim } from './sahne.js?v=24';
-import { SEKERLER, RENKLER } from './sekerler.js?v=24';
-import { azHareket } from './parca.js?v=24';
-import { cal } from './ses.js?v=24';
-import { tatlilar } from './dukkan.js?v=24';
+import { resim } from './sahne.js?v=25';
+import { SEKERLER, RENKLER } from './sekerler.js?v=25';
+import { azHareket } from './parca.js?v=25';
+import { cal } from './ses.js?v=25';
+import { tatlilar } from './dukkan.js?v=25';
 const EK = ['biskuvi2', 'yumurta', 'karamel', 'dahi', 'ari', 'kazan'];
 export function yigin(kutu) {
   const t = document.createElement('canvas'), x = t.getContext('2d'); t.className = 'yigin'; t.setAttribute('aria-hidden', 'true'); kutu.prepend(t);

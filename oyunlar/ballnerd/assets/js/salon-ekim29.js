@@ -1,5 +1,5 @@
 // Cumhuriyet balosu, 29 Ekim 1923: çinili, sivri kemerli salonda avizelerin altında küpler vals yapar; pencerelerin ardında Ankara Kalesi'nin üstünde havai fişekler açar.
-import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, bayrak, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, bayrak, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24';
 const YZ = ['#fff0b8', '#e0b04a', '#94661a'], EL = 'Georgia, "Times New Roman", serif';
 /** Vals yapan bir küp: r gövde, e elbise */
 const kup = (x, a, b, w, r, k) => { yol(x, `M${a - w / 2} ${b + 22}q0 -22 22 -22h${w - 44}q22 0 22 22v${w * .86 - 22}q0 22 -22 22h${-(w - 44)}q-22 0 -22 -22z`, gec(x, a - w / 2, b, a + w / 2, b + w, r), 'rgba(40,20,20,.55)', 4); gozluklu(x, a + k * w * .07, b + w * .36, w * .36); yol(x, `M${a + k * w * .07 - 12} ${b + w * .62}q12 11 24 0`, 0, '#3a1c1c', 5); for (const q of [-1, 1]) elips(x, a + k * w * .07 + q * w * .32, b + w * .60, 11, 7, 'rgba(255,90,110,.45)'); };

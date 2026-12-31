@@ -240,6 +240,10 @@ describe('ortak profil', () => {
     await konuk.al(`${chess('tahta')}.then(m => [...m.tahtalar][0].onHamle('e2e4'))`);
     await ilet();
     await ev.olana(`document.querySelector('.hamleler').textContent.includes('e4')`);
+    // İki taraf da oynadıktan sonra bırakmak yenilgidir; öncesinde oyun iptal olur
+    await ev.al(`${chess('tahta')}.then(m => [...m.tahtalar][0].onHamle('e7e5'))`);
+    await ilet();
+    await konuk.olana(`document.querySelector('.hamleler').textContent.includes('e5')`);
     await terk(ev);
     for (let i = 0; i < 80 && bildirilen.size < 2; i++) {
       await ilet();
@@ -248,7 +252,7 @@ describe('ortak profil', () => {
     assert.equal(bildirilen.size, 2);
     assert.deepEqual(bildirilen.get('ali'), bildirilen.get('selin'));
     assert.equal(bildirilen.get('ali').p_kazanan, 2);
-    assert.deepEqual(bildirilen.get('ali').p_ayrinti.hamleler, ['e2e4']);
+    assert.deepEqual(bildirilen.get('ali').p_ayrinti.hamleler, ['e2e4', 'e7e5']);
     await Promise.all(taraflar.map(a => yol(a, '#/defter')));
     await metin(ev, '#liste', 'Kaybettin');
     await metin(konuk, '#liste', 'Kazandın');

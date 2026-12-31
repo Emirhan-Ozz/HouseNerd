@@ -1,5 +1,5 @@
 // Gözlemevi: kubbenin aralığından samanyolu görünür, dev teleskop oraya bakar. Duvarda gözlüklü takımyıldızlar parlar, küçük güneş sistemi döner; arada bir yıldız kayar.
-import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24';
 const gezegen = (x, a, b, r, l, halka) => { if (halka) { x.save(); x.translate(a, b); x.rotate(-.35); x.beginPath(); x.ellipse(0, 0, r * 1.75, r * .42, 0, PI, TAU); x.strokeStyle = halka; x.lineWidth = r * .24; x.stroke(); x.restore(); } dai(x, a, b, r, gec(x, a - r * .4, b - r * .4, r * 1.7, l)); if (halka) { x.save(); x.translate(a, b); x.rotate(-.35); x.beginPath(); x.ellipse(0, 0, r * 1.75, r * .42, 0, 0, PI); x.strokeStyle = halka; x.lineWidth = r * .24; x.stroke(); x.restore(); } };
 /** Gezegenler: [yörünge, hız, boy, levhadaki yeri] */
 const GEZ = [[.34, .62, .055, 0], [.52, .41, .075, 1], [.70, .29, .080, 2], [.90, .19, .13, 3], [1.12, .13, .12, 4]], MER = [.75, 1.62, 2.5];

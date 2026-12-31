@@ -1,18 +1,21 @@
 // Oyun ekranı: tahta, iki oyuncunun şeridi, saatler, hamle listesi. Bilgisayara karşı, aynı ekranda ve canlı oyun bunu paylaşır.
-import { Konum, uci } from './satranc.js?v=32';
-import { Tahta } from './tahta.js?v=32';
-import { acilisAdi } from './acilislar.js?v=32';
-import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=32';
-import { oyunEkle, sakla, kapanista } from './kayit.js?v=32';
-import { T, figur, oku } from './dil.js?v=32';
-import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=32';
-import { hamleSesi, cal, titre } from './ses.js?v=32';
-import { tasSvg } from './taslar.js?v=32';
+import { Konum, uci } from './satranc.js?v=36';
+import { Tahta } from './tahta.js?v=36';
+import { acilisAdi } from './acilislar.js?v=36';
+import { arsivle, eskiGecmisiAktar, sahipKim, sonucYazi as bitisYazisi } from './gecmis.js?v=36';
+import { D, oyunEkle, sakla, kapanista } from './kayit.js?v=36';
+import { T, figur, oku } from './dil.js?v=36';
+import { $, $$, esc, simge, nerdy, saatYaz } from './parca.js?v=36';
+import { hamleSesi, cal, titre } from './ses.js?v=36';
+import { tasSvg } from './taslar.js?v=36';
 
 const DEG = { P: 1, N: 3, B: 3, R: 5, Q: 9 }, harf = i => (i ? 'b' : 'w');
 /** Bitiş yazısı: [başlık, neden] */
 export const sonucYazi = (s, renk) => bitisYazisi(s, renk, T);
 export const sonucKisa = s => (!s ? '*' : s.kazanan === null ? '½-½' : s.kazanan === 0 ? '1-0' : '0-1');
+
+/** Yalnızca tahta: menü ve panel gizlenir */
+export const odak = (ac = !document.documentElement.classList.contains('odak')) => { document.documentElement.classList.toggle('odak', ac); };
 
 export class Ekran {
   /**
@@ -25,12 +28,12 @@ export class Ekran {
     this.sahip = sahipKim();
     if (s.kayit !== false) void eskiGecmisiAktar(this.sahip);
     this.ilkSiyah = this.k.sira === 1; this.ilkNo = this.k.tam;
-    ana.innerHTML = `<div class="oyun"><aside class="yan">${s.yan || ''}</aside>
+    ana.innerHTML = `<div class="oyun">
       <div class="orta"><div class="serit-yer ust"></div><div class="tahta-yer"></div><div class="serit-yer alt-yer"></div></div>
-      <section class="panel card" aria-label="${T('Oyun', 'Game')}"><p class="acilis" title="${T('Açılış', 'Opening')}"></p><div class="hamleler" tabindex="0" aria-label="${T('Hamleler', 'Moves')}"></div>
-        <div class="gezin">${[['ilk', 'ilk', 'İlk konum', 'First position'], ['once', 'once', 'Önceki hamle', 'Previous move'], ['sonraki', 'sonraki', 'Sonraki hamle', 'Next move'], ['son', 'son', 'Son konum', 'Last position'], ['cevir', 'cevir', 'Tahtayı çevir (F)', 'Flip the board (F)']].map(([g, i, tr, en]) => `<button type="button" class="icon-btn" data-gezin="${g}" title="${T(tr, en)}" aria-label="${T(tr, en)}">${simge(i, 22)}</button>`).join('')}</div>
+      <section class="panel card" aria-label="${T('Oyun', 'Game')}"><div class="yan">${s.yan || ''}</div><p class="acilis" title="${T('Açılış', 'Opening')}"></p><div class="hamleler" tabindex="0" aria-label="${T('Hamleler', 'Moves')}"></div>
+        <div class="gezin">${[['ilk', 'ilk', 'İlk konum', 'First position'], ['once', 'once', 'Önceki hamle', 'Previous move'], ['sonraki', 'sonraki', 'Sonraki hamle', 'Next move'], ['son', 'son', 'Son konum', 'Last position'], ['cevir', 'cevir', 'Tahtayı çevir (F)', 'Flip the board (F)'], ['odak', 'expand', 'Yalnızca tahta (Z)', 'Board only (Z)']].map(([g, i, tr, en]) => `<button type="button" class="icon-btn" data-gezin="${g}" title="${T(tr, en)}" aria-label="${T(tr, en)}">${simge(i, 22)}</button>`).join('')}</div>
         <div class="eylem">${s.eylem || ''}</div></section></div>`;
-    this.tahta = new Tahta($('.tahta-yer', ana), { yon: s.yon || 'w', onHamle: (u, m) => s.onHamle(u, m), onsoz: s.onsoz !== false });
+    this.tahta = new Tahta($('.tahta-yer', ana), { yon: s.yon || 'w', onHamle: (u, m) => (D.ayar.onay ? this.onayla(u) : s.onHamle(u, m)), onsoz: s.onsoz !== false });
     this.serit = {};
     for (const r of 'wb') { const el = document.createElement('div'), p = this.kisi[r]; el.className = 'serit'; el.innerHTML = `<span class="yuz"></span><span class="kisi"><b></b><small></small><span class="alinan"></span></span><span class="dusunuyor" aria-hidden="true"><i></i><i></i><i></i></span>${o.kalan ? `<span class="saat" role="timer"></span>` : ''}`; this.serit[r] = el; this.kisiYaz(r, p); }
     this.seritKoy();
@@ -38,19 +41,26 @@ export class Ekran {
     this.bakilan = this.fenler.length - 1;
     this.tahta.kur(this.k, { son: l.at(-1), animasyon: false });
     this.listele(); this.malzeme(); this.saatYaz();
-    ana.addEventListener('click', this.tikla = e => { const g = e.target.closest('[data-gezin]')?.dataset.gezin, p = e.target.closest('[data-h]')?.dataset.h; if (p !== undefined) this.goster(+p); else if (g === 'cevir') this.cevir(); else if (g) this.goster({ ilk: 0, once: this.bakilan - 1, sonraki: this.bakilan + 1, son: this.fenler.length - 1 }[g]); });
+    ana.addEventListener('click', this.tikla = e => { const g = e.target.closest('[data-gezin]')?.dataset.gezin, p = e.target.closest('[data-h]')?.dataset.h; if (p !== undefined) this.goster(+p); else if (g === 'cevir') this.cevir(); else if (g === 'odak') odak(); else if (g) this.goster({ ilk: 0, once: this.bakilan - 1, sonraki: this.bakilan + 1, son: this.fenler.length - 1 }[g]); });
     document.addEventListener('keydown', this.tus = e => {
       if (e.target.closest?.('input, textarea, select, dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
       const h = { ArrowLeft: this.bakilan - 1, ArrowRight: this.bakilan + 1, ArrowUp: 0, ArrowDown: this.fenler.length - 1, Home: 0, End: this.fenler.length - 1 }[e.key];
-      if (h !== undefined) { e.preventDefault(); this.goster(h); } else if (e.key === 'f' || e.key === 'F') this.cevir();
+      if (h !== undefined) { e.preventDefault(); this.goster(h); } else if (e.key === 'f' || e.key === 'F') this.cevir(); else if (e.key === 'z' || e.key === 'Z' || (e.key === 'Escape' && document.documentElement.classList.contains('odak'))) odak();
     });
     this.sayac = setInterval(() => this.tik(), 100);
     // Sayfa yenilenir ya da kapanırsa sil() çağrılmaz: işleyen süre o anda kayda yazılır, yoksa yenilemek süreyi geri verir.
     this.sabitle = () => this.saatSabitle();
     this.birakKapanis = kapanista(this.sabitle); document.addEventListener('visibilitychange', this.sabitle);
   }
-  sil() { this.birakKapanis(); document.removeEventListener('visibilitychange', this.sabitle); clearInterval(this.sayac);document.removeEventListener('keydown', this.tus); this.ana.removeEventListener('click', this.tikla); this.dondur(); this.tahta.sil(); }
+  sil() { odak(false); this.birakKapanis(); document.removeEventListener('visibilitychange', this.sabitle); clearInterval(this.sayac);document.removeEventListener('keydown', this.tus); this.ana.removeEventListener('click', this.tikla); this.dondur(); this.tahta.sil(); }
 
+  /** "Hamleyi onayla" ayarı: oynanmadan önce ok çizilir, ✓ ile oynanır */
+  onayla(u) {
+    const t = this.tahta, say = this.sanlar.length; t.geriKoy(); t.oklar([{ a: u.slice(0, 2), b: u.slice(2, 4), renk: 'iyi' }]); $('.onay', this.ana)?.remove();
+    const k = document.createElement('div'); k.className = 'onay'; k.innerHTML = `<button type="button" class="btn primary">${T('Oyna', 'Play')}</button><button type="button" class="btn">${T('Vazgeç', 'Cancel')}</button>`;
+    k.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; k.remove(); t.oklar([]); if (b.classList.contains('primary') && this.sanlar.length === say) this.s.onHamle(u); });
+    $('.orta', this.ana).append(k); k.firstChild.focus({ preventScroll: true });
+  }
   kisiYaz(r, p) { this.kisi[r] = p; const el = this.serit[r]; $('b', el).textContent = p.ad; $('small', el).textContent = p.alt || ''; const y = $('.yuz', el); if (y.dataset.k !== (p.tema || '-')) { y.dataset.k = p.tema || '-'; y.innerHTML = nerdy('idle', '', p.tema || ''); if (el.isConnected) WN.nerdy(y.firstChild, 'idle'); } }
   seritKoy() { const y = this.tahta.yon; $('.ust', this.ana).append(this.serit[y === 'w' ? 'b' : 'w']); $('.alt-yer', this.ana).append(this.serit[y]); }
   cevir(yon) { this.tahta.cevir(yon); this.seritKoy(); }
@@ -64,7 +74,7 @@ export class Ekran {
     const san = this.isle(m, uci(m)); o.saatler.push(o.kalan ? o.kalan[r] : 0); o.fen = this.k.fen(); this.isler = null;
     hamleSesi(san, rakip); if (/[x+#]/.test(san)) titre(san.includes('x') ? 18 : 35);
     if (this.bakilan >= this.fenler.length - 2) { this.bakilan = this.fenler.length - 1; this.tahta.kur(this.k, { son: uci(m), birak: !rakip && this.tahta.birakildi }); } // geçmişe bakıyorsa yeri değişmesin
-    this.tahta.birakildi = false; this.tahta.oklar([]); this.tahta.isaretle([]);
+    $('.onay', this.ana)?.remove(); this.tahta.birakildi = false; this.tahta.oklar([]); this.tahta.isaretle([]);
     this.tahta.sesli?.((r ? T('Siyah: ', 'Black: ') : T('Beyaz: ', 'White: ')) + oku(san));
     this.listele(); this.malzeme(); this.saatBaslat(); this.sakla();
     return san;
@@ -90,7 +100,7 @@ export class Ekran {
     const dugme = j => `<button type="button" data-h="${j + 1}">${figur(esc(this.sanlar[j]))}</button>`;
     if (this.ilkSiyah && this.sanlar.length) { o.push(`<span class="no">${no++}</span><span class="bos">…</span>${dugme(0)}`); i = 1; }
     for (; i < this.sanlar.length; i += 2) o.push(`<span class="no">${no++}</span>${dugme(i)}${i + 1 < this.sanlar.length ? dugme(i + 1) : '<span></span>'}`);
-    y.innerHTML = o.join('') + (this.o.sonuc ? `<p class="son-satir"><b>${sonucKisa(this.o.sonuc)}</b> ${sonucYazi(this.o.sonuc, null)[1]}</p>` : o.length ? '' : `<p class="bos-liste">${T('Hamleler burada görünecek.', 'Moves will appear here.')}</p>`);
+    y.innerHTML = o.join('') + (this.o.sonuc ? `<p class="son-satir"><b>${sonucKisa(this.o.sonuc)}</b> ${sonucYazi(this.o.sonuc, null)[1]}</p>` : o.length ? '' : '');
     $('.acilis', this.ana).textContent = this.acilis ? T(...this.acilis) : '';
     this.isaretleHamle();
   }

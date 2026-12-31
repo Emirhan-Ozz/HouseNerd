@@ -1,5 +1,5 @@
 // Tema salonlarının ortak araçları: tuvalde resim çizen küçük işlevler ve gölgelendiricide ışın hesabı yapan parçalar (S). Yalnız bir tema salonuyla birlikte iner.
-import { TELEFON } from '../../../ortak/js/kare.js?v=33';
+import { TELEFON } from '../../../ortak/js/kare.js?v=34';
 const { PI, cos, sin } = Math, TAU = PI * 2;
 export { PI, TAU, cos, sin, TELEFON };
 /* ---------- tuval ---------- */

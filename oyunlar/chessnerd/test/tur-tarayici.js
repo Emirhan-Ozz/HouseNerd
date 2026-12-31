@@ -100,6 +100,8 @@ test('fırtına sonucu kapatılınca yeniden başlanabilir', async t => {
 
 test('yanıt vermeyen ya da ağ değişince ölen canlı bağlantı yenilenir', async t => {
   const s = await sekme(t);
+  // Ana sayfanın lobi bağlantısı sayımı karıştırmasın: sayfadan çıkınca 4 sn sonra kapanır
+  await s.git('#/ogren', "!!document.querySelector('.ders-izgara')"); await bekle(4500);
   await s.al(`(async()=>{
     window.soketler=[]; window.WebSocket=class{constructor(){this.readyState=0; soketler.push(this); setTimeout(()=>{this.readyState=1; this.onopen?.()},10)}
       send(v){const m=JSON.parse(v); if(!this.olu) setTimeout(()=>this.onmessage?.({data:JSON.stringify({topic:m.topic,event:'phx_reply',payload:{status:'ok'},ref:m.ref})}),5)}

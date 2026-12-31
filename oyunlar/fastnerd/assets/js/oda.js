@@ -1,13 +1,13 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Sayfa oda.kare'ye kendi işini koyar; oda çizim sırasını, boyutu ve kaliteyi yönetir.
-import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=33';
-import { D, sakla } from './kayit.js?v=21'; const seyrek = new Seyrek(); import { azHareket } from './parca.js?v=21'; import { ses } from './ses.js?v=21'; import { DUNYALAR } from './motor.js?v=21';
+import { TELEFON, Seyrek } from '../../../ortak/js/kare.js?v=34';
+import { D, sakla } from './kayit.js?v=22'; const seyrek = new Seyrek(); import { azHareket } from './parca.js?v=22'; import { ses } from './ses.js?v=22'; import { DUNYALAR } from './motor.js?v=22';
 export const oda = { sahne: null, kare: null, sure: 0 };
 const SEV = [[2, 1], [2, .8], [1, .85], [1, .68], [0, .8], [0, .6]], sev0 = () => { const k = D.ayar.kalite; if (k !== 'oto') return [0, 2, 4][2 - k]; return D.oto ?? (matchMedia('(pointer: coarse)').matches ? 2 : 0); }; const olc = new Float64Array(60); let sev = 0, soz = null, once = 0, n = 0, yavas = 0, iyi = 0, tavan = 0, bosa = 0, onceki = 0, bekle = 1.5, sonKare = null;
 export const kaliteKur = () => { const s = oda.sahne; if (!s) return; sev = sev0(); uygula(); }; const uygula = () => { const s = oda.sahne; s.kalite = s.c.kalite = SEV[sev][0]; s.c.boyut(SEV[sev][1]); ciz(); n = 0; bekle = .5; };
 const ciz = () => { try { oda.kare?.(.001); } catch { /* döngü yazar */ } }; // boyu değişen tuval boşalır; aynı karede yeniden çizilmezse ekran bir an kararır
 export function odaAc() {
   return soz ||= (async () => {
-    await Promise.race([Promise.all(['900 40px Unbounded', '700 40px Unbounded', '800 40px Onest'].map(f => document.fonts.load(f, 'NĞŞİnerd').catch(() => 0))), new Promise(r => setTimeout(r, 2500))]); const { Sahne } = await import('./sahne.js?v=21'), tuval = document.getElementById('yol'); sev = sev0(); const s = oda.sahne = new Sahne(tuval, { kalite: SEV[sev][0], sakin: azHareket() }); s.c.boyut(SEV[sev][1]); s.simsekSes = () => ses('gok'); s.fisekSes = x => ses('fisek', 0, x / 20); new ResizeObserver(() => { s.c.boyut(); ciz(); }).observe(tuval);
+    await Promise.race([Promise.all(['900 40px Unbounded', '700 40px Unbounded', '800 40px Onest'].map(f => document.fonts.load(f, 'NĞŞİnerd').catch(() => 0))), new Promise(r => setTimeout(r, 2500))]); const { Sahne } = await import('./sahne.js?v=22'), tuval = document.getElementById('yol'); sev = sev0(); const s = oda.sahne = new Sahne(tuval, { kalite: SEV[sev][0], sakin: azHareket() }); s.c.boyut(SEV[sev][1]); s.simsekSes = () => ses('gok'); s.fisekSes = x => ses('fisek', 0, x / 20); new ResizeObserver(() => { s.c.boyut(); ciz(); }).observe(tuval);
     tuval.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); }); requestAnimationFrame(dongu); return s;
   })();
 }

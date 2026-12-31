@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { after, before, describe, test } from 'node:test';
 import { setTimeout as bekle } from 'node:timers/promises';
 import { duzenek } from '../../../test/tarayici.mjs';
-import { YER } from '../assets/js/salonlar.js?v=23';
+import { YER } from '../assets/js/salonlar.js?v=24';
 
 const D = duzenek({ konsol: true, sayfalar: { '/bos.html': '<!doctype html><title>boş</title>' } }), yol = '/oyunlar/ballnerd/';
 const v = (await readFile(new URL('../index.html', import.meta.url), 'utf8')).match(/uygulama\.js\?v=(\d+)/)[1];

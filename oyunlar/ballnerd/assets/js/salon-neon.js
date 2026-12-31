@@ -1,5 +1,5 @@
 // Karaoke barı: iç içe ışıklı kemerlerin önünde küçük bir sahne, ayna küreden dönen ışık benekleri, sözleri akan ekran ve neon tabelalar. Parlak zemin hepsini yansıtır.
-import { salon, yol, dai, elips, kutu, gec, yaz, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23'; import { T } from './dil.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, yaz, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24'; import { T } from './dil.js?v=24';
 /** Neon boru: dışı renkli ve bulanık, içi beyaza yakın */
 const neon = (x, d, c, w = 9) => { const p = new Path2D(d); x.lineCap = x.lineJoin = 'round'; x.save(); x.shadowColor = c; x.shadowBlur = 26; x.strokeStyle = c; x.lineWidth = w; x.stroke(p); x.stroke(p); x.restore(); x.strokeStyle = '#fff'; x.globalAlpha = .82; x.lineWidth = w * .36; x.stroke(p); x.globalAlpha = 1; };
 const neonYaz = (x, t, a, b, boy, c) => { x.save(); x.font = `800 ${boy}px Unbounded, Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.shadowColor = c; x.shadowBlur = 28; x.strokeStyle = c; x.lineWidth = 9; x.strokeText(t, a, b); x.strokeText(t, a, b); x.shadowBlur = 0; x.strokeStyle = '#fff'; x.lineWidth = 2.6; x.strokeText(t, a, b); x.restore(); };

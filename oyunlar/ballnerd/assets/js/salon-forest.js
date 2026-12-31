@@ -1,5 +1,5 @@
 // Ağaç ev: ormanın tepesinde, dalların arasında bir teras. İp köprü pencereleri yanan öteki eve gider; ateşböcekleri dolaşır, korkuluktaki gözlüklü baykuş göz kırpar.
-import { salon, yol, dai, elips, kutu, gec, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24';
 const YES = ['#1d4a30', '#2c6a3a', '#3f8a44', '#69ad4e', '#17382a'];
 const yaprak = (x, a, b, u, q, c) => { x.save(); x.translate(a, b); x.rotate(q); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(u * .5, -u * .42, u, 0); x.quadraticCurveTo(u * .5, u * .42, 0, 0); x.fillStyle = c; x.fill(); x.restore(); };
 const obek = (x, r, a, b, R, S, n, u) => { for (let i = 0; i < n; i++) { const q = r() * TAU, k = Math.sqrt(r()); yaprak(x, a + cos(q) * k * R, b + sin(q) * k * S, u * (.6 + r() * .7), r() * TAU, YES[i < n * .35 ? (i % 2 ? 4 : 0) : i < n * .7 ? 1 : 2 + (r() < .3)]); } };

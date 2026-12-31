@@ -5,9 +5,9 @@ export const YER = {
   stardust: ['Gözlemevi', 'Observatory'], ekim29: ['Cumhuriyet balosu', 'Republic ball'], nisan23: ['Oyun odası', 'Playroom'], xmas: ['Dağ evi', 'Mountain cabin'],
 };
 export const DOSYA = {
-  classic: () => import('./salon-classic.js?v=23'), 'classic-dark': () => import('./salon-classic-dark.js?v=23'), aqua: () => import('./salon-aqua.js?v=23'), neon: () => import('./salon-neon.js?v=23'), granite: () => import('./salon-granite.js?v=23'),
-  chill: () => import('./salon-chill.js?v=23'), ruby: () => import('./salon-ruby.js?v=23'), forest: () => import('./salon-forest.js?v=23'), retro: () => import('./salon-retro.js?v=23'), gold: () => import('./salon-gold.js?v=23'),
-  stardust: () => import('./salon-stardust.js?v=23'), ekim29: () => import('./salon-ekim29.js?v=23'), nisan23: () => import('./salon-nisan23.js?v=23'), xmas: () => import('./salon-xmas.js?v=23'),
+  classic: () => import('./salon-classic.js?v=24'), 'classic-dark': () => import('./salon-classic-dark.js?v=24'), aqua: () => import('./salon-aqua.js?v=24'), neon: () => import('./salon-neon.js?v=24'), granite: () => import('./salon-granite.js?v=24'),
+  chill: () => import('./salon-chill.js?v=24'), ruby: () => import('./salon-ruby.js?v=24'), forest: () => import('./salon-forest.js?v=24'), retro: () => import('./salon-retro.js?v=24'), gold: () => import('./salon-gold.js?v=24'),
+  stardust: () => import('./salon-stardust.js?v=24'), ekim29: () => import('./salon-ekim29.js?v=24'), nisan23: () => import('./salon-nisan23.js?v=24'), xmas: () => import('./salon-xmas.js?v=24'),
 };
 /** Seçili tema; oyunun kendi görünümünde null */
 export const temada = () => { const k = document.documentElement, t = k.dataset.theme; return !k.classList.contains('kendi') && Object.hasOwn(DOSYA, t) ? t : null; };

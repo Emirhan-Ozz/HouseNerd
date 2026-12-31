@@ -1,5 +1,5 @@
 // Denizaltı: perçinli bakır gövde, pirinç çerçeveli lombozlar. Dışarıda gözlüklü bir balina yavaşça geçer; kumanda bölmesinde sonar döner.
-import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23'; import { T } from './dil.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, yaz, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24'; import { T } from './dil.js?v=24';
 const kadran = (x, a, b, r, yazi, renk = '#f6ead0') => { dai(x, a, b, r, gec(x, a - r * .3, b - r * .4, r * 1.7, ['#ffe2a0', '#c98a34', '#6d4212'])); dai(x, a, b, r * .8, renk, '#4d300f', r * .05); for (let i = 0; i <= 20; i++) { const q = PI * .75 + i / 20 * PI * 1.5, k = i % 5 ? .66 : .56; x.beginPath(); x.moveTo(a + cos(q) * r * .72, b + sin(q) * r * .72); x.lineTo(a + cos(q) * r * k, b + sin(q) * r * k); x.strokeStyle = i > 15 ? '#c4301f' : '#2b2320'; x.lineWidth = r * (i % 5 ? .025 : .05); x.stroke(); } yaz(x, yazi, a, b + r * .42, r * .2, '#2b2320'); };
 export const SALON = salon({
   cuha: '#0f6fae', ah: ['#3a1a0c', '#a65a2a'], sedef: '#ffe0a0', metal: '#e3a44c', lam: [1.12, .98, .76], gok: [.10, .21, .25], yer: [.05, .10, .11], serit: [0, 0, 0], gece: '#0f7fb0', kap: '#c17a35', yazi: 1, zemin: ['#1d5563', '#06202d'],

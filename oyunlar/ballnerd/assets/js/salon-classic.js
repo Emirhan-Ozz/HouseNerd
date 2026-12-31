@@ -1,5 +1,5 @@
 // Limonluk: camlı sera. Sabah güneşi camların arkasından vurur, çıtaların gölgesi çinilere düşer. Dallarda limonlar, bankta uyuyan kedi, dolaşan kelebekler.
-import { salon, yol, dai, elips, kutu, gec, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=23';
+import { salon, yol, dai, elips, kutu, gec, zar, parca, gozluklu, PI, TAU, cos, sin } from './salon-cizim.js?v=24';
 const yaprak = (x, a, b, u, w, aci, c, d) => { x.save(); x.translate(a, b); x.rotate(aci); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(u * .45, -w, u, 0); x.quadraticCurveTo(u * .45, w, 0, 0); x.fillStyle = c; x.fill(); x.beginPath(); x.moveTo(u * .08, 0); x.lineTo(u * .92, 0); x.strokeStyle = d; x.lineWidth = Math.max(1, w * .13); x.stroke(); x.restore(); };
 const YES = [['#2f7d3c', '#6fbf62'], ['#3f9648', '#8ed36f'], ['#266b38', '#58a853'], ['#57ab4a', '#b2e07f']];
 const saksi = (x, a, b, w, h, c = '#c96f45', k = '#8f4526', a2 = '#eba06f') => { yol(x, `M${a - w * .42} ${b}L${a - w * .3} ${b + h}H${a + w * .3}L${a + w * .42} ${b}Z`, gec(x, a - w / 2, 0, a + w / 2, 0, [k, a2, c, k])); kutu(x, a - w / 2, b - h * .12, w, h * .24, gec(x, a - w / 2, 0, a + w / 2, 0, [k, a2, c, k]), 8); };

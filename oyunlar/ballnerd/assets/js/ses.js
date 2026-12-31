@@ -1,5 +1,5 @@
 // Sesler dosyadan gelmez, tarayıcıda üretilir. ses('top', şiddet 0-1, yön -1..1)
-import { D } from './kayit.js?v=23';
+import { D } from './kayit.js?v=24';
 let ac = null, ana = null, hisi = null, cikis = null; const son = {};
 function hazirla() {
   if (!ac) {

@@ -1,7 +1,7 @@
 // Kat Kat: deniz fenerine kat çık. Taşan kısım kırılır, tam denk gelen kat feneri genişletir.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik, gec, bulut, ara } from '../cizgi.js?v=22';
-import { gunesHalka, isinlar, dalga, kumsal } from '../sahneler.js?v=22';
-import { esya } from '../esya.js?v=22';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik, gec, bulut, ara } from '../cizgi.js?v=23';
+import { gunesHalka, isinlar, dalga, kumsal } from '../sahneler.js?v=23';
+import { esya } from '../esya.js?v=23';
 const RENK = ['#ff6b4a', '#fffaf0', '#12a59b', '#fffaf0', '#ffc933', '#fffaf0', '#3f9be8', '#fffaf0'], GOK = [['#ffd9a0', '#ffe9c4'], ['#ffb38a', '#ffd9a0'], ['#c98ac9', '#ffb38a'], ['#5a5fb8', '#c98ac9'], ['#1e2f6b', '#5a5fb8'], ['#0c1638', '#1e2f6b']];
 export default function (o) {
   const { W, H, T, dik, ust } = o, HK = dik ? 54 : 46, TAB = dik ? 300 : 270, y0 = H * (dik ? .84 : .86), cx = W / 2; let kat = [{ x: cx, w: TAB }], ak = null, yon = 1, kam = 0, kop = [], zincir = 0, enZ = 0, tam = 0, bitti = false, isik = 0, bk = null; const bilgi = () => o.bilgi([{ i: 'kat', m: kat.length - 1 + '' }, { i: 'zincir', m: zincir + '' }]);

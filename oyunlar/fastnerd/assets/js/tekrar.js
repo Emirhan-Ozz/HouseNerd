@@ -1,7 +1,7 @@
 // Tarayıcı ve hn-dogrula aynı motoru ve girdi biçimini kullanır.
-import { Motor, ADIM, DUNYALAR, rastgele, tohumla } from './motor.js?v=21';
-import { ARABA, GELISTIRME } from './araclar.js?v=21';
-import { KELIME } from './kelime.js?v=21';
+import { Motor, ADIM, DUNYALAR, rastgele, tohumla } from './motor.js?v=22';
+import { ARABA, GELISTIRME } from './araclar.js?v=22';
+import { KELIME } from './kelime.js?v=22';
 
 export const SURUM = 1, ADIM_SINIRI = 120 * 60 * 30, KAYIT_SINIRI = 32768;
 export const MODLAR = ['sonsuz', 'ters', 'tur', 'sure', 'gunluk'];

@@ -1,9 +1,9 @@
 // Bölümlerin en iyi geçişi: yıldız eşikleri ve 200 bölümlük liste (Defter ve profil).
 // Kayıt D.bolum[n] = { y: yıldız, p: puan, h: hamle, k: en uzun kombo }. Eski kayıtta h ve k yoktur, boş görünür.
-import { D } from './kayit.js?v=24';
-import { T } from './dil.js?v=24';
-import { sayi, yildizlar } from './parca.js?v=24';
-import { BOLUMLER } from './bolumler.js?v=24';
+import { D } from './kayit.js?v=25';
+import { T } from './dil.js?v=25';
+import { sayi, yildizlar } from './parca.js?v=25';
+import { BOLUMLER } from './bolumler.js?v=25';
 
 export const esikler = b => b.yildiz || [15000, 30000];
 /** "★ bölümü bitir · ★★ 12.000 · ★★★ 16.000"; puan verilirse ulaşılanlar işaretlenir */

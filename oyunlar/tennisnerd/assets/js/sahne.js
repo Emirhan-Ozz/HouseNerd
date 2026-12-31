@@ -1,7 +1,7 @@
 // Üç boyutlu saha: kortu kurar, motorun durumunu çizer, kamerayı yönetir, güzel sayıları yavaş çekimde gösterir.
 // Motor metreyle konuşur; masa tenisinde dünya 1,5 kat büyütülür ki Nerdy'ler masaya yakışsın (yer() çevirir).
-import { Olcer } from '../../../ortak/js/kare.js?v=33';
-import * as U from 'three'; import { SAHA, kis, kar, yum, rast, yolla } from './fizik.js?v=23'; import { DUNYA } from './dunyalar.js?v=23'; import { DUNYA2 } from './dunyalar2.js?v=23'; import { Kurucu, yaz } from './kurucu.js?v=23'; import { ORTAK } from './malzeme.js?v=23'; import { yont } from './yontu.js?v=23'; import { Gok } from './gok.js?v=23'; import { Isle } from './isle.js?v=23'; import { Oyuncu } from './nerdy3b.js?v=23'; import { Efekt } from './efekt.js?v=23'; import { gy } from './motor.js?v=23';
+import { Olcer } from '../../../ortak/js/kare.js?v=34';
+import * as U from 'three'; import { SAHA, kis, kar, yum, rast, yolla } from './fizik.js?v=24'; import { DUNYA } from './dunyalar.js?v=24'; import { DUNYA2 } from './dunyalar2.js?v=24'; import { Kurucu, yaz } from './kurucu.js?v=24'; import { ORTAK } from './malzeme.js?v=24'; import { yont } from './yontu.js?v=24'; import { Gok } from './gok.js?v=24'; import { Isle } from './isle.js?v=24'; import { Oyuncu } from './nerdy3b.js?v=24'; import { Efekt } from './efekt.js?v=24'; import { gy } from './motor.js?v=24';
 const HER = { ...DUNYA, ...DUNYA2 }, V = (x = 0, y = 0, z = 0) => new U.Vector3(x, y, z), PI = Math.PI, a = V(), b = V(), c = V(), dK = new U.Color('#ff9a2f'), aK = new U.Color('#4fb4ff'), bK = new U.Color('#e8ff6a'), sK = new U.Color('#ff4fd0'), rn = new U.Color(); export const MB = 1.5;
 export const ALAN = { tenis: { x: 9.2, z: 18.4 }, masa: { x: 5.4, z: 7.6 } };
 export class Sahne {

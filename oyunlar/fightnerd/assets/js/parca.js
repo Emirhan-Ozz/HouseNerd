@@ -1,5 +1,5 @@
 // Sayfaların ortak küçük parçaları: bildirim, pencere, paylaşma, sayaç, konfeti.
-import { T } from './dil.js?v=21'; import { D } from './kayit.js?v=21'; import { simge } from './simge.js?v=21'; import { resimle } from './resim.js?v=21';
+import { T } from './dil.js?v=22'; import { D } from './kayit.js?v=22'; import { simge } from './simge.js?v=22'; import { resimle } from './resim.js?v=22';
 export { simge }; export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
 const ortam = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }; export const azHareket = () => ortam.matches || D.ayar.sakin;

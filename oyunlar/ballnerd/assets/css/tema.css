@@ -3,7 +3,7 @@
    2) On dört temanın renkleri; her tema başka bir salondur (assets/js/salonlar.js).
    3) Bir tema seçilince (html:not(.kendi)) yazıların ve kartların renkleri tema renklerine nasıl bağlanır.
    3D tarafı: tema seçilince masa o temanın salonunda durur; çuha, ahşap ve lamba salon-<tema>.js'ten gelir, ıstaka ve toplar oyuncunun seçtiğidir. */
-:root { --klasik-desen: url("../../ballnerd/assets/img/bilardo-deseni.svg?v=23"); }
+:root { --klasik-desen: url("../../ballnerd/assets/img/bilardo-deseni.svg?v=24"); }
 [data-theme="bilardo"] {
     color-scheme: dark; --bg: #11141c; --surface: #1b2029; --surface-2: #2a313d; --text: #fbf4e2; --muted: #c4bda9; --border: #3c4655; --accent: #f6b40e; --on-accent: #11141c; --accent-ink: #ffc83a; --shade: 0, 0, 0; --shade-a: .32; --font: 'Onest', system-ui, sans-serif;
 }

@@ -1,5 +1,5 @@
 // Sonsuz oyun: 14 dünyadan biri seçilir, seçilen dünya arkada canlı görünür.
-import { D, sakla, enPuan } from './kayit.js?v=21'; import { T } from './dil.js?v=21'; import { $, $$, simge, sayi, sor } from './parca.js?v=21'; import { ses } from './ses.js?v=21'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=21'; import { gosteri } from './gosteri.js?v=21';
+import { D, sakla, enPuan } from './kayit.js?v=22'; import { T } from './dil.js?v=22'; import { $, $$, simge, sayi, sor } from './parca.js?v=22'; import { ses } from './ses.js?v=22'; import { DUNYA, RENK, TEMALAR } from './dunya-ad.js?v=22'; import { gosteri } from './gosteri.js?v=22';
 export default async function (ic, { baslik, git }) {
   baslik(T('Sonsuz', 'Endless')); if (!TEMALAR.includes(D.dunya)) D.dunya = 'classic'; let gec = 0; const y = D.yarim;
   ic.innerHTML = `<section class="yaprak defter so"><h1>${T('Sonsuz', 'Endless')}</h1>

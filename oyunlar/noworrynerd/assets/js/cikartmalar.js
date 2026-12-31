@@ -1,4 +1,4 @@
-import { OYUNLAR } from './oyunlar.js?v=22';
+import { OYUNLAR } from './oyunlar.js?v=23';
 
 export function cikartmalar({ D, madalya, toplamMadalya, gunSeri } = {}) {
   const say = m => OYUNLAR.filter(o => madalya(o.id) >= m).length, grup = (g, m) => OYUNLAR.filter(o => o.grup === g).every(o => madalya(o.id) >= m);

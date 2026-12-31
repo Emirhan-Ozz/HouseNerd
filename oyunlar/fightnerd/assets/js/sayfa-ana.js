@@ -1,5 +1,5 @@
 // Kapak: çizgi romanın ön yüzü. Arkada bilgisayar gerçek bir sayfayı oynar.
-import { D, alinir, bugun, fiyat } from './kayit.js?v=21'; import { T } from './dil.js?v=21'; import { $, simge, sayi, azHareket } from './parca.js?v=21'; import { oda, odaAc } from './oda.js?v=21'; import { muzik } from './ses.js?v=21'; import { resim } from './resim.js?v=21'; import { SILAH } from './silahlar.js?v=21'; import { DUSMAN, KUTUK, TEMALAR } from './dusmanlar.js?v=21'; import { dunyaNo } from './dalgalar.js?v=21';
+import { D, alinir, bugun, fiyat } from './kayit.js?v=22'; import { T } from './dil.js?v=22'; import { $, simge, sayi, azHareket } from './parca.js?v=22'; import { oda, odaAc } from './oda.js?v=22'; import { muzik } from './ses.js?v=22'; import { resim } from './resim.js?v=22'; import { SILAH } from './silahlar.js?v=22'; import { DUSMAN, KUTUK, TEMALAR } from './dusmanlar.js?v=22'; import { dunyaNo } from './dalgalar.js?v=22';
 const AY = { tr: ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'], en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'] };
 export const tarih = (g = bugun()) => { const [, a, d] = g.split('-').map(Number); return `${d} ${T(AY.tr, AY.en)[a - 1]}`; };
 /** Çentikli çizgi roman patlaması */
@@ -17,7 +17,7 @@ export default async function (k, { gecerli }) {
         <a class="kk gun" href="#/gunluk">${barkod('fn' + bugun())}<span><small>${T('Günün sayısı', 'Daily issue')}</small><b>${son ? T(`Bugün ${son.n}. sayfa`, `Page ${son.n} today`) : T('Henüz oynamadın', 'Not played yet')}</b></span></a></div>
       </div></section>`;
   const caldir = () => muzik(TEMALAR[dn], .42, { guc: .8 }); document.addEventListener('fn:muzik', caldir); caldir();
-  const [s, { Oyun, DT }, { Bot }] = await Promise.all([odaAc(), import('./motor.js?v=21'), import('./bot.js?v=21')]); if (!gecerli()) return () => { document.removeEventListener('fn:muzik', caldir); };
+  const [s, { Oyun, DT }, { Bot }] = await Promise.all([odaAc(), import('./motor.js?v=22'), import('./bot.js?v=22')]); if (!gecerli()) return () => { document.removeEventListener('fn:muzik', caldir); };
   let o, b, bi = 0, t = 0; const kur = () => { o = new Oyun({ tohum: Math.floor(Math.random() * 1e6), silah: D.silah, masa: { can: 6, hasar: 4 } }); o.dalga = dn * 5 + Math.floor(Math.random() * 3); o.lutufEkle(['w_vur', 'c_vur', 's_vur', 'b_vur', 'k_vur'][Math.floor(Math.random() * 5)], 1); o.gec(); b = new Bot(o, { us: .85, tohum: 3 }); s.nerdy.silahTak(D.silah); s.kaydir(); isle(); };
   const isle = () => { for (const q of o.olaylar.splice(0)) s.olay(q, o); }; kur(); const dar = () => innerWidth < 760;
   // Kahraman kapağın boş yarısında dursun

@@ -1,16 +1,16 @@
 // 8BallNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır; arkadaki 3D oda hep aynıdır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=23';
-import { T, dil } from './dil.js?v=23';
-import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=23';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=33';
-import { ses } from './ses.js?v=23'; import { oda, salonHazir } from './oda.js?v=23'; import { azHareket } from './parca.js?v=23'; import { YER } from './salonlar.js?v=23';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=24';
+import { T, dil } from './dil.js?v=24';
+import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=24';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=34';
+import { ses } from './ses.js?v=24'; import { oda, salonHazir } from './oda.js?v=24'; import { azHareket } from './parca.js?v=24'; import { YER } from './salonlar.js?v=24';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=23'), rakip: () => import('./sayfa-rakip.js?v=23'), mac: () => import('./sayfa-mac.js?v=23'), ikili: () => import('./sayfa-ikili.js?v=23'), canli: () => import('./sayfa-canli.js?v=23'), okul: () => import('./sayfa-okul.js?v=23'), gunluk: () => import('./sayfa-gunluk.js?v=23'), dakika: () => import('./sayfa-dakika.js?v=23'), dolap: () => import('./sayfa-dolap.js?v=23'), gecmis: () => import('./sayfa-gecmis.js?v=23'), profil: () => import('./sayfa-gecmis.js?v=23') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=24'), rakip: () => import('./sayfa-rakip.js?v=24'), mac: () => import('./sayfa-mac.js?v=24'), ikili: () => import('./sayfa-ikili.js?v=24'), canli: () => import('./sayfa-canli.js?v=24'), okul: () => import('./sayfa-okul.js?v=24'), gunluk: () => import('./sayfa-gunluk.js?v=24'), dakika: () => import('./sayfa-dakika.js?v=24'), dolap: () => import('./sayfa-dolap.js?v=24'), gecmis: () => import('./sayfa-gecmis.js?v=24'), profil: () => import('./sayfa-gecmis.js?v=24') };
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy. Göz düğmesi kendi görünümde de çalışır: yalnız masa kalır
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
   oyun: 'ballnerd', ad: '8BallNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Bilardo salonu', 'Pool hall'], simge: 'assets/img/simge.svg' }, kendiSahne: true, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
-  sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(), temaYeri: YER, temaSimge: t => `assets/img/tema/${t}.svg?v=23`,
+  sonuc: () => { const v = D.gun[bugun()]?.v; return v ? { v } : null; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(), temaYeri: YER, temaSimge: t => `assets/img/tema/${t}.svg?v=24`,
 });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion'], ...eko.ayarlar], YARDIM = [['Kapalı', 'Off'], ['Kısa', 'Short'], ['Tam', 'Full']];
 export function ayarlar() {

@@ -1,5 +1,5 @@
 // Tek 3D oda: ilk sayfa istediğinde kurulur, sonra bütün sayfalar aynı odayı kullanır.
-import { Sahne } from './sahne.js?v=23'; import { azHareket } from './parca.js?v=23'; import { DOSYA, temada } from './salonlar.js?v=23'; import { dil } from './dil.js?v=23';
+import { Sahne } from './sahne.js?v=24'; import { azHareket } from './parca.js?v=24'; import { DOSYA, temada } from './salonlar.js?v=24'; import { dil } from './dil.js?v=24';
 const kok = document.documentElement;
 export const oda = new Sahne(document.getElementById('masa'), !!temada()); oda.balonKok = document.getElementById('balonlar'); oda.az = azHareket();
 /** Tema seçiliyse masa temanın salonundadır (salon-*.js); dosya inmezse oyuncunun seçtiği salonda oynanır */

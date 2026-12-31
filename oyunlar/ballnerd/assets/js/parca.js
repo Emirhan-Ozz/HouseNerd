@@ -1,7 +1,7 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=23';
-import { D } from './kayit.js?v=23';
-import { TAKIM } from './mekan.js?v=23';
+import { T } from './dil.js?v=24';
+import { D } from './kayit.js?v=24';
+import { TAKIM } from './mekan.js?v=24';
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
@@ -14,7 +14,7 @@ export const sayi = n => Math.round(n).toLocaleString(document.documentElement.l
 /** Bilardo topu: arayüzdeki bütün küçük toplar bununla çizilir */
 export function topSvg(no, sinif = '') {
   const r = no ? TAKIM[D.secim.takim].renk[no < 9 ? no - 1 : no - 9] : '#fbf5e6', c = no > 8; return `<svg class="tp ${sinif}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${c || !no ? '#fbf5e6' : r}"/>${c ? `<path d="M4.5 14A22 22 0 0 0 4.5 34H43.5A22 22 0 0 0 43.5 14Z" fill="${r}"/>` : ''}<path d="M3 29A22 22 0 0 0 45 29A24 20 0 0 1 3 29Z" fill="#000" opacity=".22"/>${no ? `<circle cx="24" cy="24" r="10.5" fill="#fbf5e6"/><text x="24" y="28.6" text-anchor="middle" font-size="${no > 9 ? 11.5 : 13.5}" font-weight="800" fill="#14151a" style="font-family:var(--bf)">${no}</text>` : '<circle cx="28" cy="28" r="2.2" fill="#dd1f1f"/>'}<ellipse cx="16" cy="12" rx="6.5" ry="3.6" transform="rotate(-32 16 12)" fill="#fff" opacity=".85"/></svg>`; }
-export { yuzSvg } from './yuz.js?v=23';
+export { yuzSvg } from './yuz.js?v=24';
 export const yildizlar = (y, n = 3) => `<span class="yildizlar" role="img" aria-label="${T(`${n} yıldızdan ${y}`, `${y} of ${n} stars`)}">${Array.from({ length: n }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < y ? 'dolu' : ''}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.900-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>`).join('')}</span>`;
 
 let bEl = null, bS = 0;

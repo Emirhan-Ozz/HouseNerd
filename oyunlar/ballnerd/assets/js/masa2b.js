@@ -1,5 +1,5 @@
 // Yedek çizer: ekran kartı WebGL2 vermiyorsa aynı oyun üstten, düz çizimle sürer. Cizer ile aynı işlevleri taşır.
-import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=23'; import { R, UZ, EN, BANTLAR, CEPLER } from './fizik.js?v=23'; import { dogrusal } from './gl.js?v=23';
+import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=24'; import { R, UZ, EN, BANTLAR, CEPLER } from './fizik.js?v=24'; import { dogrusal } from './gl.js?v=24';
 export class Cizer2 {
   constructor(t) { this.tuval = t; this.x = t.getContext('2d'); this.oran = Math.min(2, devicePixelRatio || 1); this.renk = { cuha: [0, .3, .1] }; this.pay = { ust: 60, alt: 60, sag: 60, sol: 0 }; }
   tema(id) { this.giydir(id, MEKAN[id]); } giydir(_, t) { this.t = t; this.renk = { cuha: dogrusal(t.cuha) }; } takim(id) { this.s = TAKIM[id]; } istaka(id) { this.i = ISTAKA[id]; } yazitipi() { }

@@ -13,7 +13,7 @@ export const dukkan = () => { const t = document.documentElement.dataset.theme; 
 let tatliSon = ['', null];
 export async function tatlilar(boy) {
   const t = dukkan(), k = t + boy; if (!t) return null; if (tatliSon[0] === k) return tatliSon[1];
-  try { const g = new Image(); g.src = new URL(`../img/dukkan/${t}-tatli.svg?v=24`, import.meta.url).href; await g.decode(); const c = document.createElement('canvas'); c.width = boy * 3; c.height = boy; c.getContext('2d').drawImage(g, 0, 0, boy * 3, boy); tatliSon = [k, c]; return dukkan() === t ? c : tatlilar(boy); } catch { return null; }
+  try { const g = new Image(); g.src = new URL(`../img/dukkan/${t}-tatli.svg?v=25`, import.meta.url).href; await g.decode(); const c = document.createElement('canvas'); c.width = boy * 3; c.height = boy; c.getContext('2d').drawImage(g, 0, 0, boy * 3, boy); tatliSon = [k, c]; return dukkan() === t ? c : tatlilar(boy); } catch { return null; }
 }
 
 /* ---------- tepsinin çerçevesi ----------
