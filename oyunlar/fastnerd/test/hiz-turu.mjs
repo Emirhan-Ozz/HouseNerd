@@ -120,7 +120,7 @@ test('Dünyanın dosyası hiç gelmezse perde kalkar, sürüş ve günlük hak b
   const dunyalar = ['classic', 'classic-dark', 'aqua', 'neon', 'granite', 'chill', 'ruby', 'forest', 'retro', 'gold', 'stardust', 'ekim29', 'nisan23', 'xmas'], yol = id => `/oyunlar/fastnerd/assets/js/dunya/${id}.js`;
   t.after(() => { for (const id of dunyalar) delete sayfalar[yol(id)]; });
   for (const id of dunyalar) sayfalar[yol(id)] = 'await new Promise(() => {}); export default {};';
-  const { ac: yeni } = await d.tarayici(t), s = await yeni('/oyunlar/fastnerd/', { ekran: EKRAN, hazir: HAZIR, sure: 20_000 });
+  const { ac: yeni } = await d.tarayici(t), s = await yeni('/oyunlar/fastnerd/', { ekran: EKRAN, hazir: HAZIR, sure: 20_000, kisaSure: true });
   await s.al("location.hash = '#/sur/gunluk'");
   await s.olana("/Bağlantını kontrol et|Check your connection/.test(document.body.textContent)", 15_000);
   await s.olana("!location.hash.startsWith('#/sur')");

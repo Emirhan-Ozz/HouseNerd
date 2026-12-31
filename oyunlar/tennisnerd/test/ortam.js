@@ -25,9 +25,9 @@ export const git = (s, y) => s.al(`location.hash = '#/${y}'`);
 export const ana = `document.documentElement.dataset.sayfa === 'ana' && !!document.querySelector('.menu nav a')`;
 /** Açık maçın akışını (window.A) yakalar; sayfa yenilense de geçerlidir */
 export const kanca = s => s.al(`${oyun('akis')}.then(({ Akis }) => { const e = Akis.prototype.kare; Akis.prototype.kare = function (dt) { window.A = this; return e.call(this, dt); }; })`);
-export async function ac(t, { ekran = masa, ek = {}, tarayici } = {}) {
+export async function ac(t, { ekran = masa, ek = {}, tarayici, kisaSure } = {}) {
   const b = tarayici ?? await D.tarayici(t);
-  const s = await b.ac(yol, { ekran, hazir: `!!document.querySelector('.menu nav a') && !!document.querySelector('#main .ic > *')` });
+  const s = await b.ac(yol, { ekran, kisaSure, hazir: `!!document.querySelector('.menu nav a') && !!document.querySelector('#main .ic > *')` });
   await s.al(`localStorage.setItem('tennisnerd-1', ${JSON.stringify(JSON.stringify({ dil: 'tr', ad: 'Ada', ayar: AYAR, ...ek }))})`);
   await s.yenile();
   await kanca(s);

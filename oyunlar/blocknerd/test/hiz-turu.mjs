@@ -84,7 +84,7 @@ test('Hiçbir dünya inmezse perde kalkar, Günün Tahtası hakkı gitmez', { ti
   for (const id of hepsi) sayfalar[DOSYA(id)] = 'await new Promise(() => {}); export default {};';
   const sessiz = duzenek({ sayfalar, konsol: false }); await sessiz.ac(); // hata ekranı nedenini konsola yazar
   const { ac: yeni } = await sessiz.tarayici(t); t.after(() => sessiz.kapat());
-  const s = await yeni(adres + '#/oyna/gunluk', { ekran: masa, hazir: "!!document.querySelector('#main .ic')" });
+  const s = await yeni(adres + '#/oyna/gunluk', { kisaSure: true, ekran: masa, hazir: "!!document.querySelector('#main .ic')" });
   await s.olana("/Tahta kurulamadı|could not be set up/.test(document.querySelector('#main').textContent) && !document.querySelector('#perde:not(.git)')", 25_000);
   assert.deepEqual(await kayit(s, 'Object.values(D.gun).filter(q => q.n)'), []);
 });
@@ -131,7 +131,7 @@ test('Tahta her ekran boyunda sığar; bayrak ve tarih kesilmez, göstergenin al
       await s.komut('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
       const kotu = await s.al(`import('./assets/js/gl.js?v=23').then(async ({ M }) => {
         document.querySelector('.h-kombo').classList.toggle('var', ${kombo});
-        const q = window.__bn.s, kotu = [], yari = { pano: [1.75, 1.25], levha: [1.65, .51], tabak: [2.12, 2.12], masaBayrak: [1.35, .93], afis: [3.1, .95] }, bek = () => new Promise(r => setTimeout(r, 120));
+        const q = window.__bn.s, kotu = [], yari = { pano: [1.75, 1.25], levha: [1.65, .51], tabak: [2.12, 2.12], masaBayrak: [1.35, .93], afis: [3.1, .95] }, bek = () => new Promise(r => setTimeout(() => requestAnimationFrame(r), 50));
         const yer = () => [...q.c.ekran, ...q.c.ekrana(-4.4, 0, -4.4), document.querySelector('.h-kart').offsetHeight].map(Math.round).join();
         await bek(); for (let ayni = 0, son = ''; ayni < 3;) { await bek(); const y = yer(); ayni = y === son && q.c.ekran[0] === innerWidth ? ayni + 1 : 0; son = y; } // kamera ve gösterge yerine otursun
         const kart = [...document.querySelectorAll('.h-sol .yuv, .h-kart')].map(e => e.getBoundingClientRect());

@@ -99,7 +99,7 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       assert.deepEqual(hatalar, [], 'sayfada hata');
     });
 
-    async function sekmeAc(yol, { hazir = `document.readyState === 'complete'`, ekran, sure = 10_000 } = {}) {
+    async function sekmeAc(yol, { hazir = `document.readyState === 'complete'`, ekran, sure = 10_000, kisaSure = false } = {}) {
       const { targetId } = await gonder('Target.createTarget', { url: 'about:blank', browserContextId });
       const { sessionId } = await gonder('Target.attachToTarget', { targetId, flatten: true });
       const komut = (m, p) => gonder(m, p, sessionId);
@@ -129,6 +129,8 @@ export function duzenek({ sayfalar = {}, dizinler = [['/', kok]], konsol = true 
       // da yerel vekil durdurur. İstemci dosyası çevrimdışı testte engellenebilir.
       await komut('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }, { urlPattern: '*vendor/supabase.js*' }] });
       await komut('Network.enable');
+      // Dünya dosyası beklenirken konan 5 ve 8 saniyelik sınırlar onda birine iner; başka süreye dokunulmaz.
+      if (kisaSure) await komut('Page.addScriptToEvaluateOnNewDocument', { source: '{ const e = window.setTimeout; window.setTimeout = (f, ms, ...a) => e(f, ms === 5000 || ms === 8000 ? ms / 10 : ms, ...a); }' });
       await komut('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] });
       if (ekran) {
         await komut('Emulation.setDeviceMetricsOverride', { deviceScaleFactor: 1, mobile: false, ...ekran });

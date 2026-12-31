@@ -253,7 +253,7 @@ async function geciken(t, id) {
 
 test('Kortun dosyası gelmezse maç açık olan kortta başlar, inince kort yerine geçer', { timeout: 60_000 }, async t => {
   await geciken(t, 'ruby');
-  const s = await ac(t), ilk = await s.al('document.documentElement.dataset.kort');
+  const s = await ac(t, { kisaSure: true }), ilk = await s.al('document.documentElement.dataset.kort');
   await git(s, 'mac/iki?k=ruby');
   await macta(s);
   assert.deepEqual(await s.al('[document.documentElement.dataset.kort, A.c.dunya, document.documentElement.classList.contains("oyunda")]'), [ilk, 'ruby', true]);
@@ -281,7 +281,7 @@ test('Hiçbir kort inmezse perde kalkar ve neden yazılır', { timeout: 60_000 }
   for (const id of hepsi) sayfalar[KORT(id)] = 'await new Promise(() => {}); export default {};';
   const sessiz = duzenek({ sayfalar, konsol: false }); await sessiz.ac(); // hata ekranı nedenini konsola yazar
   const { ac: yeni } = await sessiz.tarayici(t); t.after(() => sessiz.kapat());
-  const s = await yeni(yol, { ekran: masa, hazir: "!!document.querySelector('.menu nav a')" });
+  const s = await yeni(yol, { kisaSure: true, ekran: masa, hazir: "!!document.querySelector('.menu nav a')" });
   await s.olana("/Sayfa açılamadı|Could not open the page/.test(document.querySelector('#main').textContent) && !document.querySelector('#perde:not(.git)')", 25_000);
 });
 
