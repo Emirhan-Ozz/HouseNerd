@@ -1,7 +1,7 @@
 // Aşağı Yukarı: cetvel yok, saat yok. Sekiz tahmin, her biri en çok 1000 puan.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
-import { isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=22';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MAVI, PI2, dai, eli, kut, cz, yazi, yer, kis, uzak, YUM, GOVDE, koyu, ara, gec } from '../cizgi.js?v=23';
+import { esya } from '../esya.js?v=23';
+import { HV, isinlar, tahta, dugmeCiz, icinde } from '../sahneler.js?v=23';
 const TUR = 8, not = (h, tam, us = 1.25) => Math.round(1000 * Math.max(0, 1 - Math.abs(h) / tam) ** us);
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2, PY = ust + (dik ? 128 : 100), PH = H - PY - (dik ? 170 : 104), cy = PY + PH / 2, DW = 250, DH = 62, DX = cx - DW / 2, DY = H - (dik ? 116 : 82), GW = Math.min(W - 60, 780), G0 = cx - GW / 2;
@@ -48,7 +48,7 @@ export default function (o) {
     bas(p) { if (hal !== 'oyna' || !s) return; if (dugVar() && icinde(p, DX, DY, DW, DH + 10)) { basili = 1; return; } if (p.y > ust) s.bas?.(p); }, surukle(p) { if (!basili && hal === 'oyna') s?.surukle?.(p); }, birak(p) { if (basili) { basili = 0; if (icinde(p, DX, DY - 20, DW, DH + 50)) { o.ses('dugme'); bitir(); } } else if (hal === 'oyna') s?.birak?.(p); },
     tus(e) { if (e.key === 'Enter' && dugVar()) return bitir(); if (hal === 'oyna') s?.tus?.(e); }, bot() { if (hal === 'oyna' && s && o.t - z0 > .2) s.bot(); },
     ciz(x) {
-      o.zemin('a', x => { x.fillStyle = '#ffe3b0'; x.fillRect(0, 0, W, H); isinlar(x, cx, cy, W + H, '#ffd58c', 20); for (let i = 0; i < 5; i++) { x.strokeStyle = '#ffffff66'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, 120 + i * 90, 0, PI2); x.stroke(); } tahta(x, cx - Math.min(W - 30, 720) / 2, ust + 4, Math.min(W - 30, 720), dik ? 84 : 66, '#c98a4b'); });
+      o.zemin('a', x => { x.fillStyle = HV.duz?.[0] || '#ffe3b0'; x.fillRect(0, 0, W, H); isinlar(x, cx, cy, W + H, HV.duz?.[1] || '#ffd58c', 20); for (let i = 0; i < 5; i++) { x.strokeStyle = '#ffffff66'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, 120 + i * 90, 0, PI2); x.stroke(); } tahta(x, cx - Math.min(W - 30, 720) / 2, ust + 4, Math.min(W - 30, 720), dik ? 84 : 66, '#c98a4b'); });
       if (!s) return; const b = hal === 'goster', so = typeof s.soru === 'function' ? s.soru() : s.soru; yazi(x, so, cx, ust + (dik ? 48 : 39), 32, '#fffaf0', { gen: Math.min(W - 80, 660), kenar: 7, kenarRenk: '#6e4420' }); const g = YUM.cik(kis((o.t - z0) / .3)); yer(x, 0, (1 - g) * 40, x => s.ciz(x, b), { a: g });
       if (dugVar()) dugmeCiz(x, DX, DY, DW, DH, DENIZ, (x, a, c) => yazi(x, T('Tamam', 'Done'), a, c, 34, '#fff'), basili);
       if (b) { const p = kis((o.t - sonuc.t) / .35), y = DY + DH / 2 - 6; yer(x, cx, y, x => { const w = Math.min(W - 30, 620); kut(x, -w / 2, -40, w, 92, 24, koyu(sonuc.p >= 700 ? YESIL : sonuc.p >= 350 ? '#f5a01c' : MERCAN, .3)); kut(x, -w / 2, -46, w, 90, 24, sonuc.p >= 700 ? YESIL : sonuc.p >= 350 ? '#f5a01c' : MERCAN); yazi(x, '+' + sonuc.p, 0, -16, 46, '#fff'); yazi(x, sonuc.m, 0, 23, 21, '#fff', { font: GOVDE, kalin: 700, gen: w - 40 }); }, { s: YUM.geri(p) }); }

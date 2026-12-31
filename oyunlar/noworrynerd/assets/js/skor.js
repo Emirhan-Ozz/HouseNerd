@@ -1,9 +1,9 @@
 // Sonuç satırının yazımı (sıralama ve profil) ile oyun sayfasının girişinde ve sonunda duran kutu: o oyunun ilk beşi ve kendi sıran.
-import { T } from './dil.js?v=22';
-import { OYUN } from './oyunlar.js?v=22';
-import { D } from './kayit.js?v=22';
-import { esc } from './parca.js?v=22';
-import { kisalt } from './oyun/cay.js?v=22';
+import { T } from './dil.js?v=23';
+import { OYUN } from './oyunlar.js?v=23';
+import { D } from './kayit.js?v=23';
+import { esc } from './parca.js?v=23';
+import { kisalt } from './oyun/cay.js?v=23';
 // Sonuç ayrıntısındaki sayılar, satırın altında bu sırayla yazılır.
 const EK = [['kat', 'kat', 'floors'], ['kelime', 'kelime', 'words'], ['tur', 'tur', 'rounds'], ['toplam_galibiyet', 'galibiyet', 'wins'],
   ['tam', 'tam isabet', 'spot on'], ['kaplumbaga', 'kaplumbağa', 'turtles'], ['ortalama_ms', 'ms ortalama', 'ms on average'], ['parca', 'parça', 'items'], ['tezgah', 'tezgâh', 'stands'],

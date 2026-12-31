@@ -1,10 +1,10 @@
 // Her mini oyunun kendi sıralaması (#/siralama/<oyun>) ve profil. Sayfaların kendisi ortak/js/siralama.js ve profil.js'tedir.
-import { T } from './dil.js?v=22';
-import { OYUN, OYUNLAR } from './oyunlar.js?v=22';
-import { yerSvg } from './yerler.js?v=22';
-import { D } from './kayit.js?v=22';
-import { esc } from './parca.js?v=22';
-import { yaz } from './skor.js?v=22';
+import { T } from './dil.js?v=23';
+import { OYUN, OYUNLAR } from './oyunlar.js?v=23';
+import { yerSvg } from './yerler.js?v=23';
+import { D } from './kayit.js?v=23';
+import { esc } from './parca.js?v=23';
+import { yaz } from './skor.js?v=23';
 const modlar = () => OYUNLAR.map(o => ({ id: o.id, ad: o.ad, yon: o.tablo.yon, ozet: o.id === 'zar', tekil: !!o.kalici, resim: yerSvg(o.id) }));
 // Zarda kazanma sayısı da görünür: aynı yanıtı veren, galibiyetleri ekleyen ayrı okuma.
 const cagri = (s, sayfa, boyut) => (s.mod === 'zar'

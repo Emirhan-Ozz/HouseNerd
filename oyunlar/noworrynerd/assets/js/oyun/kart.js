@@ -1,7 +1,7 @@
 // Kaypak Kartlar: eşleri bul. Üç yanlışta bir iki kapalı kart gözünün önünde yer değiştirir.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
-import { tahta } from '../sahneler.js?v=22';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, yazi, yer, kis, YUM, gozluk, ara } from '../cizgi.js?v=23';
+import { esya } from '../esya.js?v=23';
+import { HV, tahta } from '../sahneler.js?v=23';
 const RESIM = ['karpuz', 'yildizi', 'dondurma', 'yelken', 'papagan', 'capa', 'hindistan', 'semsiye', 'balik', 'fener', 'cicek', 'top', 'kabuk', 'ananas', 'yengec', 'limon'], FON = ['#ffd8dc', '#cfeef2', '#fff0b8', '#d9ebff', '#dcf3cf', '#e6dcff', '#ffe0c2', '#d3f4e6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, AS = dik ? [[4, 4], [4, 5], [4, 6]] : [[6, 3], [7, 4], [8, 4]]; const EL = dik ? [[4, 3], [4, 4], [4, 5]] : [[4, 3], [6, 3], [6, 4]];
@@ -26,7 +26,7 @@ export default function (o) {
     tus(e) { const [a, b] = EL[Math.max(0, el)], d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -a, ArrowDown: a }[e.key]; if (d) { im = im < 0 ? 0 : (im + d + a * b) % (a * b); } else if ((e.key === ' ' || e.key === 'Enter') && im >= 0) ac(kart.find(k => k.i === im)); },
     bot() { if (kilit) return; if (tasi) return; const l = kart.filter(k => !k.bul && !acik.includes(k)); for (const k of acik) hafiza.set(k, k.ad); if (acik.length === 1) { const e = l.find(k => hafiza.has(k) && k.ad === acik[0].ad && Math.random() < .85); return ac(e || l[Math.floor(Math.random() * l.length)]); } const bil = l.filter(k => hafiza.has(k)), c = bil.find(k => bil.some(m => m !== k && m.ad === k.ad)); ac(c && Math.random() < .85 ? c : l.filter(k => !hafiza.has(k))[0] || l[0]); },
     ciz(x) {
-      o.zemin('a', x => { x.fillStyle = '#12a59b'; x.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#ffffff14' : '#00000010'; x.fillRect(i * W / 9, 0, W / 9, H); } tahta(x, 10, ust, W - 20, H - ust - 12, '#d9a066', 26); });
+      o.zemin('a', x => { x.fillStyle = HV.ortu || '#12a59b'; x.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#ffffff14' : '#00000010'; x.fillRect(i * W / 9, 0, W / 9, H); } tahta(x, 10, ust, W - 20, H - ust - 12, '#d9a066', 26); });
       const h = B / .82; for (const k of kart.slice().sort((a, b) => a.h - b.h)) {
         const w = Math.cos(kis(k.a) * Math.PI), on = w < 0, bitti = k.bul ? kis((o.t - k.bul) / .4) : 0, s = k.bul ? 1 + Math.sin(bitti * Math.PI) * .16 : k.h ? 1.08 : 1;
         yer(x, k.x, k.y, x => { x.globalAlpha = k.bul ? 1 - bitti * .5 : 1; const a = B * .9, b = h * .92; kut(x, -a / 2, -b / 2 + 7 + k.h * 10, a, b, 16, '#6e442066'); x.scale(Math.max(.03, Math.abs(w)), 1); kut(x, -a / 2, -b / 2, a, b, 16, '#fffaf0'); if (on) { kut(x, -a / 2 + 6, -b / 2 + 6, a - 12, b - 12, 11, k.f); esya(x, k.ad, 0, 0, a / 118); } else { kut(x, -a / 2 + 6, -b / 2 + 6, a - 12, b - 12, 11, MERCAN); x.save(); x.beginPath(); x.roundRect(-a / 2 + 6, -b / 2 + 6, a - 12, b - 12, 11); x.clip(); x.fillStyle = '#ff8a6d'; for (let i = -4; i < 5; i++) { x.beginPath(); x.moveTo(i * 26, -b); x.lineTo(i * 26 + 13, -b); x.lineTo(i * 26 + 13 + b, b); x.lineTo(i * 26 + b, b); x.fill(); } x.restore(); dai(x, 0, 0, a * .27, '#fffaf0'); gozluk(x, 0, -2, a * .1, a * .11, { bx: k.h ? Math.sin(o.t * 20) : Math.sin(o.t + k.i) * .7, by: .2 }); x.strokeStyle = LACI; x.lineWidth = 3; x.beginPath(); x.arc(0, a * .1, a * .06, .2, Math.PI - .2); x.stroke(); } if (im === k.i) { x.strokeStyle = LACI; x.lineWidth = 6; x.beginPath(); x.roundRect(-a / 2, -b / 2, a, b, 16); x.stroke(); } }, { s, r: k.h ? Math.sin(o.t * 24) * .05 : 0 });

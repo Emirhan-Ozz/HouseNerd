@@ -1,7 +1,7 @@
 // Kazma Kürek: kazdığın yer en yakın sandığa kaç adım olduğunu söyler. Üç ada, her adada üç sandık.
-import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
-import { deniz, palmiye } from '../sahneler.js?v=22';
+import { LACI, SARI, MERCAN, DENIZ, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, karis, koyu, acik } from '../cizgi.js?v=23';
+import { esya } from '../esya.js?v=23';
+import { HV, deniz, palmiye } from '../sahneler.js?v=23';
 const ADA = [[7, 3, 20], [8, 3, 21], [9, 4, 26]], ISI = ['#ff3f3f', '#ff7a2e', '#ffb52e', '#ffe08a', '#bfe6e0', '#8fc7e6', '#7a9fd6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o; let ada = -1, N, B, X0, Y0, k = [], sandik = [], kurek = 0, bul = 0, kilit = true, im = null, giris = 0, toplam = 0, son = null;
@@ -23,7 +23,7 @@ export default function (o) {
     ciz(x) {
       o.zemin('a', x => { deniz(x, W, -30, H + 60, ['#5fd0c4', '#3fbdb4', '#26a9a4', '#169a98', '#0f8a8c', '#0b757c']); esya(x, 'yelken', W * (dik ? .84 : .1), ust + (dik ? 26 : 90), .7); esya(x, 'balik', W * .07, H * .9, .6); esya(x, 'balik', W * .94, H * .72, .5); }); if (ada < 0) return; const s = N * B, g = YUM.geri(kis((o.t - giris) / .5));
       yer(x, W / 2, Y0 + s / 2, x => {
-        x.translate(-W / 2, -Y0 - s / 2); kut(x, X0 - 30, Y0 - 24, s + 60, s + 62, 60, '#ffffff66'); kut(x, X0 - 18, Y0 - 14, s + 36, s + 40, 46, '#d9a85c'); kut(x, X0 - 18, Y0 - 18, s + 36, s + 36, 46, '#f7d795'); if (!dik) { palmiye(x, X0 - 46, Y0 + s * .5, .9, -1); palmiye(x, X0 + s + 50, Y0 + s * .96, 1, 1); esya(x, 'yengec', X0 + s + 76, Y0 + s * .2 + Math.sin(o.t * 2) * 4, .7); }
+        x.translate(-W / 2, -Y0 - s / 2); kut(x, X0 - 30, Y0 - 24, s + 60, s + 62, 60, '#ffffff66'); kut(x, X0 - 18, Y0 - 14, s + 36, s + 40, 46, HV.kum ? koyu(HV.kum, .2) : '#d9a85c'); kut(x, X0 - 18, Y0 - 18, s + 36, s + 36, 46, HV.kum || '#f7d795'); if (!dik) { palmiye(x, X0 - 46, Y0 + s * .5, .9, -1); palmiye(x, X0 + s + 50, Y0 + s * .96, 1, 1); esya(x, 'yengec', X0 + s + 76, Y0 + s * .2 + Math.sin(o.t * 2) * 4, .7); }
         for (const h of k) {
           const a = X0 + h.a * B, b = Y0 + h.b * B, sn = sandik.find(q => q.a === h.a && q.b === h.b), uzr = im && im[0] === h.a && im[1] === h.b && !kilit;
           if (h.kaz) { const p = kis((o.t - h.kaz) / .25), r = 10; kut(x, a + 3, b + 3, B - 6, B - 6, r, '#b9823f'); kut(x, a + 3, b + 9, B - 6, B - 12, r, '#c99550'); if (sn) { yer(x, a + B / 2, b + B / 2 - 4 * Math.sin(kis((o.t - sn.bul) / .4) * Math.PI) * 4, x => esya(x, 'sandik', 0, 0, B / 100), { s: YUM.geri(p) }); } else if (h.d) { const c = ISI[Math.min(6, h.d - 1)], z = h.yeni ? 1 + Math.sin(kis((o.t - h.yeni) / .4) * Math.PI) * .25 : 1; yer(x, a + B / 2, b + B / 2 + 2, x => { dai(x, 0, 0, B * .33, koyu(c, .25)); dai(x, 0, -2, B * .32, c); yazi(x, h.d + '', 0, 0, B * .42, LACI); }, { s: YUM.geri(p) * z }); } else dai(x, a + B / 2, b + B / 2, 5, '#8a5a34'); }

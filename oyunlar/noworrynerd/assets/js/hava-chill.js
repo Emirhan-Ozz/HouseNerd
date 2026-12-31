@@ -1,0 +1,11 @@
+// Çöl vahası: oyunların arka planı. Alanların anlamı sahneler.js'te (HV) yazar.
+import { dai, cok, kut, eli, cz, koyu } from './cizgi.js?v=23';
+const deve = (x, a, b, s, c) => { x.save(); x.translate(a, b); x.scale(s, s); for (const p of [-17, -9, 11, 18]) cz(x, [[p, -22], [p - 1, 0]], c, 4.5); eli(x, 0, -30, 25, 12, c); eli(x, -8, -42, 9, 9, c); eli(x, 9, -42, 9, 9, c); cz(x, [[21, -33], [33, -36], [36, -54]], c, 7); eli(x, 41, -56, 9, 5, c, .2); x.restore(); };
+export default {
+  gok: ['#ffb978', '#ffebc6'], isin: '#fff3d03a', bulut: null, deniz: ['#efb869', '#e4a354', '#d58f42', '#c47d34'], su: ['#5cc7b6', '#3fb0a2', '#2f998e', '#23827a'], kum: '#f8dda2', duz: ['#ffe2ae', '#fbd596'], serit: ['#f8d79c', '#fde6b8', '#f0c884'], ortu: '#c2603c', tahta: '#b06a3a', cim: ['#ecc27a', '#dcae64', '#f6d596'], gece: ['#2a2350', '#8a5a7a', '#4a345c', '#2f7a80', '#6f8f4a'], tas: '#a8744a', bahce: '#c08a3e',
+  gunes(x, a, b, r) { dai(x, a, b, r * 1.02, '#ffcf7a66'); dai(x, a, b, r * .84, '#ff9d4a'); dai(x, a, b, r * .68, '#ffb95f'); dai(x, a, b, r * .5, '#ffd98c'); },
+  // Kumullar ve sırtlarında kervan
+  uzak(x, W, u) { x.fillStyle = '#f3c581'; x.beginPath(); x.moveTo(0, u + 20); x.lineTo(0, u - 50); x.quadraticCurveTo(W * .2, u - 110, W * .4, u - 28); x.quadraticCurveTo(W * .62, u - 64, W * .78, u - 40); x.quadraticCurveTo(W * .9, u - 92, W, u - 78); x.lineTo(W, u + 20); x.fill(); for (let i = 0; i < 4; i++) deve(x, W * .52 + i * 62, u - 46 + (i % 2) * 3, .8, '#8a5230'); x.fillStyle = '#e9b268'; x.beginPath(); x.moveTo(0, u + 20); x.quadraticCurveTo(W * .24, u - 46, W * .5, u - 10); x.quadraticCurveTo(W * .8, u - 34, W, u - 16); x.lineTo(W, u + 20); x.fill(); },
+  // Çiçekli dev kaktüs
+  agac(x) { const c = '#4f9a63', k = koyu(c, .22); for (const [d, w] of [[[[0, 0], [0, -150]], 34], [[[0, -60], [-40, -64], [-42, -108]], 21], [[[0, -84], [40, -88], [42, -140]], 21]]) { cz(x, d, k, w); cz(x, d.map(([a, b]) => [a - 4, b]), c, w - 9); } for (let i = 0; i < 8; i++) cz(x, [[-6, -14 - i * 18], [-12, -18 - i * 18]], '#e8f6d0', 2.5); for (const [a, b, r] of [[0, -168, 12], [-42, -121, 9], [42, -153, 9]]) { dai(x, a - r * .6, b, r * .8, '#ff6fa5'); dai(x, a + r * .6, b, r * .8, '#ff6fa5'); dai(x, a, b - r * .5, r * .8, '#ff9cc2'); dai(x, a, b, r * .45, '#ffe27a'); } eli(x, 0, 2, 46, 9, '#0000001c'); },
+};

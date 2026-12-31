@@ -1,7 +1,7 @@
 // O Düğmeye Basma! Kırk basış, kırk bahane. Kayıt tutulur, kaldığın yerden sürer.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, gozluk, ara, yildiz, GOVDE } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
-import { isinlar, icinde } from '../sahneler.js?v=22';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, KIRMIZI, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, gozluk, ara, yildiz, GOVDE } from '../cizgi.js?v=23';
+import { esya } from '../esya.js?v=23';
+import { HV, isinlar, icinde } from '../sahneler.js?v=23';
 const SON = 40;
 export default function (o) {
   const { W, H, T, dik, ust } = o, k = o.c.kalici; k.n ||= 0; if (k.n > SON) k.n = 0; const cx = W / 2, cy = ust + (H - ust) * (dik ? .56 : .62), R0 = dik ? 128 : 112;
@@ -39,7 +39,7 @@ export default function (o) {
     tus(e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { const h = hal(); if (h === 'kum') { d.kum.splice(0, 14); o.ses('cizik'); if (d.kum.length) return; } if (h === 'tut') return gecti(); if (h === 'cok') [b.x, b.y] = ust6(d.g); dokun(h === 'cok' ? { x: b.x, y: b.y } : h === 'soz' && !d.imza ? { x: cx, y: cy + 40 } : { x: b.x, y: b.y }); } },
     bot() { if (!kilit && Math.random() < .3) this.tus({ key: ' ' }); },
     ciz(x) {
-      const h = hal(), s = SOZ[Math.min(SON - 1, k.n)], g = kis((o.t - t0) / .3); o.zemin('a', x => { x.fillStyle = '#ffd34d'; x.fillRect(0, 0, W, H); isinlar(x, cx, cy, W + H, '#ffc02e', 18); eli(x, cx, cy + 60, R0 * 2.3, R0 * .9, '#e8a01c55'); });
+      const h = hal(), s = SOZ[Math.min(SON - 1, k.n)], g = kis((o.t - t0) / .3); o.zemin('a', x => { x.fillStyle = HV.duz?.[0] || '#ffd34d'; x.fillRect(0, 0, W, H); isinlar(x, cx, cy, W + H, HV.duz?.[1] || '#ffc02e', 18); eli(x, cx, cy + 60, R0 * 2.3, R0 * .9, HV.duz ? '#00000018' : '#e8a01c55'); });
       if (h === 'karanlik' && !d.isik) { x.fillStyle = '#0b1424'; x.fillRect(0, 0, W, H); }
       const px = Math.min(W - 30, 760), py = ust + (dik ? 74 : 60); yer(x, cx, py, x => { cz(x, [[-px * .36, -60], [-px * .36, -120]], '#7a4a2c', 7); cz(x, [[px * .36, -60], [px * .36, -120]], '#7a4a2c', 7); kut(x, -px / 2, -44, px, 96, 20, '#8a5226'); kut(x, -px / 2, -52, px, 96, 20, '#fffaf0'); x.strokeStyle = MERCAN; x.lineWidth = 6; x.beginPath(); x.roundRect(-px / 2 + 9, -43, px - 18, 78, 13); x.stroke(); yazi(x, s[0], 0, -2, 33, LACI, { gen: px - 50 }); }, { r: Math.sin(o.t * 1.6) * .012, s: .9 + .1 * YUM.geri(g) });
       if (h === 'dev' || h === 'dev2') { }

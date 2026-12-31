@@ -1,15 +1,20 @@
 // NoWorryNerd'in iskeleti: üst menü, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
-import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=22';
-import { T, dil } from './dil.js?v=22';
-import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=22';
+import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun, gunBitti } from './kayit.js?v=23';
+import { T, dil } from './dil.js?v=23';
+import { $, $$, esc, simge, nerdy, canlandir, pencere, sor, sec, bildir, kopyala, azHareket } from './parca.js?v=23';
 import { ekosistem } from '../../../ortak/js/ekosistem.js?v=32';
-import { ses } from './ses.js?v=22';
+import { ses } from './ses.js?v=23';
 const kok = document.documentElement;
-const SAYFA = { '': () => import('./sayfa-ana.js?v=22'), oyunlar: () => import('./sayfa-liste.js?v=22'), oyna: () => import('./sayfa-oyun.js?v=22'), yaris: () => import('./sayfa-oyun.js?v=22'), gunluk: () => import('./sayfa-gunluk.js?v=22'), defter: () => import('./sayfa-defter.js?v=22'), siralama: () => import('./sayfa-siralama.js?v=22'), profil: () => import('./sayfa-siralama.js?v=22') };
+const SAYFA = { '': () => import('./sayfa-ana.js?v=23'), oyunlar: () => import('./sayfa-liste.js?v=23'), oyna: () => import('./sayfa-oyun.js?v=23'), yaris: () => import('./sayfa-oyun.js?v=23'), gunluk: () => import('./sayfa-gunluk.js?v=23'), defter: () => import('./sayfa-defter.js?v=23'), siralama: () => import('./sayfa-siralama.js?v=23'), profil: () => import('./sayfa-siralama.js?v=23') };
+// Her tema başka bir ada (çizimleri cizim/adalar.mjs, yerleşimi assets/css/adalar.css)
+export const ADALAR = {
+  classic: ['Yelken koyu', 'Sailing cove'], 'classic-dark': ['Fener adası', 'Lighthouse island'], aqua: ['Mercan atolü', 'Coral atoll'], neon: ['Gece plajı', 'Night beach'], granite: ['Fiyort', 'Fjord'], chill: ['Çöl vahası', 'Desert oasis'], ruby: ['Yanardağ adası', 'Volcano island'],
+  forest: ['Yağmur ormanı', 'Rainforest'], retro: ['Miami 86', 'Miami 86'], gold: ['Nil kıyısı', 'Banks of the Nile'], stardust: ['Ay tatil köyü', 'Moon resort'], ekim29: ['Boğaz', 'Bosphorus'], nisan23: ['Lunapark adası', 'Funfair island'], xmas: ['Kutup kıyısı', 'Polar shore'],
+};
 // Ortak paket: temalar, dil düğmesi, arkadaşlar, sayfada gezen Nerdy
 const dilSec = d => { D.dil = kok.lang = d; sakla(); $('.menu').replaceChildren(); git(true); };
 export const eko = ekosistem({
-  oyun: 'noworrynerd', ad: 'NoWorryNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Tatil adası', 'Holiday island'], simge: 'assets/img/simge.svg' }, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
+  oyun: 'noworrynerd', ad: 'NoWorryNerd', D, sakla, bulutBagla, kayitDegisti: () => git(true), T, dil, kendi: { ad: ['Tatil adası', 'Holiday island'], simge: 'assets/img/simge.svg' }, temaYeri: ADALAR, temaSimge: t => `assets/img/tema/${t}.svg?v=23`, azHareket, pencere, sor, bildir, kopyala, canlandir, dilSec,
   sonuc: () => { const g = bugun(); if (!gunBitti(g)) return null; const l = Object.values(D.gun[g]).slice(0, 3); return { m: l.map(x => x.m || 0), p: l.reduce((a, x) => a + (x.p || 0), 0) }; }, mesgul: () => kok.classList.contains('oyunda'), ipucu: () => LAF(),
 });
 const ANAHTAR = [['ses', 'sound', 'Ses ve titreşim', 'Sound and vibration'], ['sakin', 'eye', 'Az hareket', 'Reduce motion'], ...eko.ayarlar];

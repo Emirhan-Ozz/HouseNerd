@@ -2,6 +2,9 @@
 
 ## Şu anki durum
 
+**Kalan beş oyunun temaları (31.12.2026)** Biten oyun hemen `main`'e ve yayına taşınır, dalın geri kalanı yayında değildir. Yalnız görüntü değişir: kural, puan, tohum ve kayıt biçimi aynıdır. Gerçek telefon, Safari ve Firefox denenmedi.
+  - NoWorryNerd 23: her tema başka bir ada (Yelken koyu, Fener adası, Mercan atolü, Gece plajı, Fiyort, Çöl vahası, Yanardağ adası, Yağmur ormanı, Miami 86, Nil kıyısı, Ay tatil köyü, Boğaz, Lunapark adası, Kutup kıyısı). On sekiz oyunun gökyüzü, denizi ve ağacı da temaya uyar; kurallar ve kendi görünümü aynı. `tur-tarayici.js`'teki "Kelime Yağmuru" yatay telefon testi temalardan önce de kırmızıydı.
+
 **8BallNerd ve CandyNerd: oyuna özgü on dört yeni tema (31.12.2026, ortak paket 32, 8BallNerd 23, CandyNerd 24)** Emirhan'ın isteği. Geri dönüş noktası `24d7e0f`. Sunucuda değişiklik yok. 8BallNerd'de her tema ayrı bir salon, CandyNerd'de ayrı bir tatlıcı.
   - Tema listesinde ortak adın altında oyunun yeri yazar (`ekosistem({ temaYeri, temaSimge })`). Bu iki oyun artık `scenery.css`, `holidays.css` ve `themefx.js` yüklemez. Sahne kökünün sınıfı `oyun-manzara ek-kalir`.
   - Kural, fizik, puan, tohum ve kayıt biçimi değişmedi; eski tema seçimi çalışır. Oyunların kendi görünümü aynı kaldı.

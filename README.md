@@ -173,6 +173,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | --- | --- |
 | `oyun/*.js` | On sekiz oyunun her biri kendi dosyasında; `oyunlar.js` adlarını, kurallarını ve madalya eşiklerini tutar |
 | `cekirdek.js`, `cizgi.js`, `esya.js`, `sahneler.js` | Ortak oyun döngüsü, tuval çizimi, eşya ve manzara çizimleri |
+| `hava-<tema>.js` | On dört temanın her biri başka bir ada: oyunların içindeki gök, deniz, kum ve ağaç. Yalnız seçilen inerek `sahneler.js`'teki `HV`'ye yazılır; boşsa oyunun kendi görünümü çizilir |
 | `ada.js`, `yerler.js`, `cark.js` | Ana sayfadaki ada haritası, on sekiz yerin çizimi, sıkıntı çarkı |
 | `sayfa-*.js`, `uygulama.js` | Ana sayfa, liste, oyun, Günün Üçlüsü, defter; menü ve ayarlar |
 | `oyunlar.js` `tablo` alanı | Her mini oyunun sıralama ölçüsü, birimi, tavanı ve en az süresi. Değişince `node supabase/noworry-uret.mjs` |
@@ -180,6 +181,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `skor.js`, `sayfa-siralama.js` | Oyun girişinde ve sonunda ilk beş ile kendi sıran; `#/siralama/<oyun>` seçicisi ve profilde oyun başına en iyi. Tarayıcı testi: `node --test test/tablo-tarayici.js` |
 
 - `node test/icerik.mjs` bütün içeriği denetler; `test/surucu.js` tarayıcıda oyunları kendi kendine oynar.
+- Ana sayfadaki adaların yerleşimi `assets/css/adalar.css`'te, resimleri `assets/img/ada/` içindedir. Resimler elle düzenlenmez: `cizim/adalar-1.mjs`, `-2` ya da `-3` değiştirilir, sonra `node cizim/adalar.mjs [tema]` çalıştırılır. Denemesi: `node --test test/tema-tarayici.js`.
 - Madalya eşikleri bilgisayar denemesine göre seçildi, gerçek oyuncu verisi değildir.
 - CSS ya da betik değişince `sh test/surum.sh` bütün `?v=` sayılarını birlikte artırır.
 

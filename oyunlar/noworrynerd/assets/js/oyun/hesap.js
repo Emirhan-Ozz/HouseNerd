@@ -1,7 +1,7 @@
 // Kafadan: bakkal kasasının başındasın, hesap makinesi bozuk. Doğru cevap süre kazandırır.
-import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
-import { tahta, icinde } from '../sahneler.js?v=22';
+import { LACI, SARI, MERCAN, DENIZ, YESIL, MOR, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik, GOVDE } from '../cizgi.js?v=23';
+import { esya } from '../esya.js?v=23';
+import { HV, odun, tahta, icinde } from '../sahneler.js?v=23';
 const SURE = 40, MAL = ['elma', 'limon', 'muz', 'cilek', 'portakal', 'karpuz', 'ananas', 'hindistan', 'dondurma', 'kiraz'], DR = ['#ff6b4a', '#12a59b', '#f5a01c', '#7a5cd6'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, cx = W / 2; let kalan = SURE, s = null, no = 0, dogru = 0, seri = 0, enSeri = 0, son = null, kilit = 0, ilk = true, usta = 0; const PW = Math.min(W - 40, 720), PH = dik ? H * .36 : (H - ust) * .5, PY = ust + 8, DG = 14, DW = dik ? (W - 40 - DG) / 2 : (Math.min(W - 40, 980) - DG * 3) / 4, DH = dik ? Math.min(150, (H - PY - PH - 90) / 2) : Math.min(150, H - PY - PH - 74), dy0 = PY + PH + (dik ? 50 : 42), dug = i => (dik ? [20 + (i % 2) * (DW + DG), dy0 + Math.floor(i / 2) * (DH + DG)] : [cx - Math.min(W - 40, 980) / 2 + i * (DW + DG), dy0]);
@@ -21,7 +21,7 @@ export default function (o) {
     kare(dt) { if (ilk) { ilk = false; soru(); bilgi(); } usta *= 1 - dt * 2; const e = Math.ceil(kalan); kalan -= dt; if (Math.ceil(kalan) !== e) { bilgi(); if (kalan < 5 && kalan > 0) o.ses('sayac'); } if (kalan <= 0) o.bitir({ satir: T(`${dogru} doğru, en uzun seri ${enSeri}`, `${dogru} right, best streak ${enSeri}`), ayrinti: { dogru, seri: enSeri, soru: no } }); },
     bas(p) { for (let i = 0; i < 4; i++) { const [a, b] = dug(i); if (icinde(p, a, b, DW, DH + 8)) sec(i); } }, tus(e) { if (/^[1-4]$/.test(e.key) && !e.repeat) sec(+e.key - 1); }, bot() { if (!kilit && s && o.t - s.t > 1.3 + (1 + dogru * .045) * Math.random() * 1.6) sec(Math.random() < .93 ? s.l.indexOf(s.c) : o.ri(4)); },
     ciz(x) {
-      o.zemin('a', x => { x.fillStyle = '#ffd9a0'; x.fillRect(0, 0, W, H); for (let i = 0; i < W / 60; i++) { x.fillStyle = i % 2 ? '#ffcf8a' : '#ffe1b0'; x.fillRect(i * 60, 0, 60, H); } for (let r = 0; r < 2; r++) { const y = ust + 60 + r * (PH * .52); if (!dik || r === 0) { kut(x, 0, y + 44, W, 12, 0, '#8a5226'); for (let i = 0; i < W / 74; i++) esya(x, MAL[(i * 3 + r * 4) % MAL.length], 36 + i * 74, y, .74); } } tahta(x, -10, dy0 - 26, W + 20, H - dy0 + 60, '#a8632f', 0); });
+      o.zemin('a', x => { const sr = HV.serit || ['#ffcf8a', '#ffe1b0']; for (let i = 0; i < W / 60; i++) { x.fillStyle = HV.serit ? sr[i % 3] : i % 2 ? sr[0] : sr[1]; x.fillRect(i * 60, 0, 60, H); } for (let r = 0; r < 2; r++) { const y = ust + 60 + r * (PH * .52); if (!dik || r === 0) { kut(x, 0, y + 44, W, 12, 0, odun('#8a5226')); for (let i = 0; i < W / 74; i++) esya(x, MAL[(i * 3 + r * 4) % MAL.length], 36 + i * 74, y, .74); } } tahta(x, -10, dy0 - 26, W + 20, H - dy0 + 60, '#a8632f', 0); });
       kut(x, cx - PW / 2, PY + 10, PW, PH, 30, '#0a3f38'); kut(x, cx - PW / 2, PY, PW, PH, 30, '#c98a4b'); kut(x, cx - PW / 2 + 12, PY + 12, PW - 24, PH - 24, 20, '#155e52'); if (!s) return; const g = YUM.geri(kis((o.t - s.t) / .25)), my = PY + PH * (s.alt ? .56 : .5);
       if (s.alt) yazi(x, s.alt, cx, PY + PH * .23, 24, '#cfeee4', { font: GOVDE, kalin: 700, gen: PW - 60 }); yer(x, cx, my, x => yazi(x, s.m, 0, 0, dik ? 82 : 92, '#fffaf0', { gen: PW - 80 }), { s: g }); if (s.mal) for (let i = 0; i < s.mal[1]; i++) esya(x, s.mal[0], cx + (i - (s.mal[1] - 1) / 2) * 50, PY + PH * .84, .42); if (kilit && son && !son.d) yazi(x, `= ${s.c}`, cx, PY + PH * .83, 40, SARI);
       const q = kis(kalan / SURE); kut(x, cx - PW / 2 + 26, PY + PH - 30, PW - 52, 9, 4, '#0a3f38'); kut(x, cx - PW / 2 + 26, PY + PH - 30, (PW - 52) * q, 9, 4, q < .25 ? MERCAN : SARI);

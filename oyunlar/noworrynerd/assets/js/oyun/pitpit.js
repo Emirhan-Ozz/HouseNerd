@@ -1,6 +1,7 @@
 // Pıt Pıt: balonlu naylon. Parmağını gezdir, hepsini patlat, naylon değişsin. Dikenlilere dokunma.
-import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=22';
-import { esya } from '../esya.js?v=22';
+import { LACI, SARI, MERCAN, PI2, dai, eli, kut, cz, yazi, yer, kis, YUM, koyu, acik } from '../cizgi.js?v=23';
+import { HV, ton } from '../sahneler.js?v=23';
+import { esya } from '../esya.js?v=23';
 const SURE = 45, FON = [['#7fd3e6', '#5cbdd6', '#c7f1fa'], ['#ff9fb2', '#f0809a', '#ffd8e0'], ['#a6dd8f', '#84c86c', '#dcf6cf'], ['#c4aef5', '#a48ce6', '#e9defd'], ['#ffc37a', '#f5a850', '#ffe6c4']], ICI = ['yelken', 'papagan', 'hindistan', 'ananas', 'fener', 'balik', 'semsiye', 'yildizi', 'dondurma', 'capa'];
 export default function (o) {
   const { W, H, T, dik, ust } = o, R = dik ? 33 : 29, DX = R * 2.16, DY = R * 1.9, kolon = Math.floor((W - 60) / DX - .5), satir = Math.floor((H - ust - 50) / DY), X0 = (W - (kolon + .5) * DX) / 2 + DX / 2, Y0 = ust + 14 + (H - ust - 26 - satir * DY) / 2 + DY / 2;
@@ -19,7 +20,7 @@ export default function (o) {
     bas(p) { son = p; dene(p); }, surukle(p) { if (son) { const u = Math.hypot(p.x - son.x, p.y - son.y), n = Math.max(1, Math.ceil(u / (R * .7))); for (let i = 1; i <= n; i++) dene({ x: son.x + (p.x - son.x) * i / n, y: son.y + (p.y - son.y) * i / n }, R * .8); } son = p; }, birak() { son = null; },
     bot() { if (gecis) return; if (Math.random() < .3) { const k = l.find(k => !k.p && k.t !== 1); if (k) pit(k); } },
     ciz(x) {
-      if (naylon < 0) return; const f = FON[naylon % 5]; o.zemin('z' + naylon % 5, x => { x.fillStyle = f[1]; x.fillRect(0, 0, W, H); for (let i = 0; i < 40; i++) { x.fillStyle = '#ffffff12'; x.fillRect(0, i * 34, W, 14); } });
+      if (naylon < 0) return; const f = HV.duz ? FON[naylon % 5].map((c, i) => ton(c, HV.duz[1], i > 1 ? .2 : .4)) : FON[naylon % 5]; o.zemin('z' + naylon % 5, x => { x.fillStyle = f[1]; x.fillRect(0, 0, W, H); for (let i = 0; i < 40; i++) { x.fillStyle = '#ffffff12'; x.fillRect(0, i * 34, W, 14); } });
       const g = YUM.cik(kis((o.t - giris) / .5)), c = gecis ? YUM.gir(kis((o.t - gecis) / .7)) : 0; esya(x, ici, W / 2, ust + (H - ust) / 2, Math.min(W, H - ust) / 125, Math.sin(o.t) * .03); x.save(); x.translate((1 - g) * W - c * W * 1.1, 0); x.rotate((1 - g) * .1 - c * .1); kut(x, X0 - R - 14, Y0 - R - 12, (kolon + .5) * DX + 22, (satir - 1) * DY + R * 2 + 24, 22, '#ffffff66'); x.strokeStyle = '#ffffffaa'; x.lineWidth = 4; x.stroke();
       for (const k of l) {
         if (k.p) { const p = kis((o.t - k.p) / .15); x.globalAlpha = .7; x.strokeStyle = koyu(f[1], .16); x.lineWidth = 3; x.beginPath(); x.arc(k.x, k.y, R * (.84 - .08 * p), 0, PI2); x.stroke(); cz(x, [[k.x - R * .4, k.y - R * .1], [k.x - R * .05, k.y + R * .16], [k.x + R * .1, k.y - R * .2], [k.x + R * .42, k.y + R * .12]], koyu(f[1], .16), 3); x.globalAlpha = 1; continue; }
