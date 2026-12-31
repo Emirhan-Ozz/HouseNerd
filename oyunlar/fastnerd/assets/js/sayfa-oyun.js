@@ -1,6 +1,6 @@
 // Sürüş sayfası: motoru sabit adımla yürütür, tuşları ve dokunmayı dinler, sahneye ve göstergelere haber verir, sonunda hesabı çıkarır.
-import { D, sakla, bugun, skorYaz, yildiz, YILDIZ, enUzak, kapanis } from './kayit.js?v=22'; import { T, dil } from './dil.js?v=22'; import { $, $$, simge, sayi, bildir, paylas, adresi, konfeti, esc, nerdy, canlandir, pencere, sor } from './parca.js?v=22'; import { ses, titre, motorSes, muzik, bpm, sesHazirla } from './ses.js?v=22'; import { oda, odaAc } from './oda.js?v=22'; import { hudKur } from './hud.js?v=22'; import { MOD, YARIS, HAK, madalya, MADALYA, MADAD, motorKur, GUCAD } from './modlar.js?v=22'; import { ADIM } from './motor.js?v=22'; import { kelime } from './kelime.js?v=22'; import { RENKLER as RENK } from './araba3b.js?v=22'; import { ARABA } from './araclar.js?v=22'; import { DUNYA } from './dunyalar.js?v=22'; import { bitenler, kapat as gorevKapat, tanim, deger, seviye, unvan, carpan } from './gorev.js?v=22'; import { cikartmaBak, cikartmaAd } from './cikartma.js?v=22'; import { KAMERA } from './sahne.js?v=22'; import { ayarlar, vurguKur, eko } from './uygulama.js?v=22';
-import { biletAl, surusKaydi, siraYaz } from './sonuc.js?v=22';
+import { D, sakla, bugun, skorYaz, yildiz, YILDIZ, enUzak, kapanis } from './kayit.js?v=23'; import { T, dil } from './dil.js?v=23'; import { $, $$, simge, sayi, bildir, paylas, adresi, konfeti, esc, nerdy, canlandir, pencere, sor } from './parca.js?v=23'; import { ses, titre, motorSes, muzik, bpm, sesHazirla } from './ses.js?v=23'; import { oda, odaAc } from './oda.js?v=23'; import { hudKur } from './hud.js?v=23'; import { MOD, YARIS, HAK, madalya, MADALYA, MADAD, motorKur, GUCAD } from './modlar.js?v=23'; import { ADIM } from './motor.js?v=23'; import { kelime } from './kelime.js?v=23'; import { RENKLER as RENK } from './araba3b.js?v=23'; import { ARABA } from './araclar.js?v=23'; import { DUNYA, yuklu, dunyaBekle } from './dunyalar.js?v=23'; import { bitenler, kapat as gorevKapat, tanim, deger, seviye, unvan, carpan } from './gorev.js?v=23'; import { cikartmaBak, cikartmaAd } from './cikartma.js?v=23'; import { KAMERA } from './sahne.js?v=23'; import { ayarlar, vurguKur, eko } from './uygulama.js?v=23';
+import { biletAl, surusKaydi, siraYaz } from './sonuc.js?v=23';
 const DEVAM = [200, 500, 1200];
 export default async function (ic, { yol, git, baslik, sayfa }) {
   const yaris = sayfa === 'yaris' ? eko.yaris(yol[0], { ust: true, kapaninca: () => git('') }) : null; if (sayfa === 'yaris' && (!yaris || yaris.bittiMi)) { yaris?.kapat(); bildir(T('Bu yarış bitmiş', 'This race is over')); git(''); return; }
@@ -17,13 +17,17 @@ export default async function (ic, { yol, git, baslik, sayfa }) {
     // hn_basla bileti 24 saat geçerli kılar. Gece yarısını geçerse sürüş biletin gününe aittir.
     gun = mod === 'gunluk' && bilet?.son
       ? new Date(bilet.son - 864e5 + 108e5).toISOString().slice(0, 10) : bugun();
-    if (mod === 'gunluk') {
-      const g = D.gun[gun] ||= { n: 0, p: 0, m: 0 };
-      if (g.n >= HAK) { git('gunluk'); return; }
-      g.n++;
-      sakla();
+    if (mod === 'gunluk' && D.gun[gun]?.n >= HAK) { git('gunluk'); return; }
+    const yeniM = motorKur(mod, { kod: yaris ? yol[0] : '', gun, tohum });
+    // Yol çizilebilir olmadan motor işlemez, günlük hak da gitmez. Dünya inmezse eldekiyle sürülür, o da yoksa sürüş başlamaz.
+    if (!yuklu(yeniM.dunya)) {
+      const z = setTimeout(() => bildir(T('Yol hazırlanıyor…', 'Getting the road ready…')), 700);
+      const oldu = await dunyaBekle(yeniM.dunya, 8000); clearTimeout(z);
+      if (kapandi || !ic.isConnected) return;
+      if (!oldu && !s.son) { yaris?.kapat(); bildir(T('Yol inemedi. Bağlantını kontrol et.', 'The road could not load. Check your connection.')); git(''); return; }
     }
-    m = motorKur(mod, { kod: yaris ? yol[0] : '', gun, tohum });
+    if (mod === 'gunluk') { (D.gun[gun] ||= { n: 0, p: 0, m: 0 }).n++; sakla(); }
+    m = yeniM;
     adim = 0; lig = null; kayit = el ? surusKaydi(el, m) : null;
     s.sifirla(m, { renk: mod === 'gunluk' || yaris ? undefined : renkOku(m.arabaId), tema: D.secim.kiyafet || undefined }); s.kamera = D.ayar.kamera; s.k.ilk = undefined; vurguKur(m.dunya); h = hudKur(ic, m, { dur: () => durakla(), nitro: nitroBas, korna: kornaBas, kamera: kameraDeg, dokun: git_ });
     hal = 'sur'; bir = 0; agir = 0; gT = 0; kazaT = 0; geri = 0; sonuc = null; nitroSay = 0; odul = 0; yeniCik = []; bitenG = []; azS = 99; parN = 0; dersNo = D.gordu.ders ? 9 : 0; kok.classList.add('surus'); ses('basla'); h.yazi(T(...M.ad), mod === 'tur' || mod === 'sonsuz' || mod === 'ters' ? T(...DUNYA[m.dunya].ad) : T(...M.soz), 1.8); s.beyaz = .5; if (document.hidden) durakla();

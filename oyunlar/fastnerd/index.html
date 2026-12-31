@@ -14,7 +14,7 @@
     <script>
         // Sayfa çizilmeden önce dil: önce kendi kaydı, yoksa WordNerd'de seçilen
         window.WN = {};
-        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('fastnerd-1')) || {}; } catch (e) { } d.lang = /^tr/i.test(o('wn_ui_lang') || k.dil || navigator.language) ? 'tr' : 'en'; if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); d.dataset.theme = (k.secim && k.secim.dunya) || 'classic'; })(document.documentElement);
+        (function (d) { var o = function (a) { try { return localStorage.getItem(a); } catch (e) { return null; } }, k = {}; try { k = JSON.parse(o('fastnerd-1')) || {}; } catch (e) { } d.lang = /^tr/i.test(o('wn_ui_lang') || k.dil || navigator.language) ? 'tr' : 'en'; if (k.ayar && k.ayar.sakin) d.classList.add('sakin'); var t = d.dataset.theme = (k.secim && k.secim.dunya) || 'classic', l; if (/^[a-z0-9-]+$/.test(t)) { l = document.createElement('link'); l.rel = 'modulepreload'; l.href = 'assets/js/dunya/' + t + '.js?v=23'; document.head.append(l); } })(document.documentElement);
     </script>
     <link rel="stylesheet" href="../ortak/css/gecis.css?v=34">
     <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
@@ -23,10 +23,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&family=Onest:wght@450..800&display=swap">
     <link rel="stylesheet" href="../ortak/css/arkadas.css?v=34">
     <link rel="stylesheet" href="../ortak/css/ekosistem.css?v=34">
-    <link rel="stylesheet" href="assets/css/fastnerd.css?v=22">
-    <link rel="stylesheet" href="assets/css/menu.css?v=22">
+    <link rel="stylesheet" href="assets/css/fastnerd.css?v=23">
+    <link rel="stylesheet" href="assets/css/menu.css?v=23">
     <script defer src="../ortak/js/nerdy.js?v=34"></script>
-    <script type="module" src="assets/js/uygulama.js?v=22"></script>
+    <script type="module" src="assets/js/uygulama.js?v=23"></script>
 </head>
 <body>
 <canvas id="yol" aria-hidden="true"></canvas>

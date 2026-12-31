@@ -99,17 +99,42 @@ test('Sıradaki dünya tek karede değil adım adım kurulur; 14 dünyada sürü
   const s = await ac(t);
   await sur(s);
   const o = await s.al(`(async () => {
-    const v = '?v=${await sv(s)}', { oda } = await import('./assets/js/oda.js' + v), { DUNYALAR } = await import('./assets/js/motor.js' + v), sh = oda.sahne;
-    const yeni = DUNYALAR.find(id => !sh.kur.has(id));
+    const v = '?v=${await sv(s)}', { oda } = await import('./assets/js/oda.js' + v), { DUNYALAR } = await import('./assets/js/motor.js' + v), { dunyaYukle } = await import('./assets/js/dunyalar.js' + v), sh = oda.sahne;
+    const yeni = DUNYALAR.find(id => !sh.kur.has(id)); await dunyaYukle(yeni);
     let adim = 0; while (!sh.kur.has(yeni) && adim < 40) { sh.hazirla(yeni); adim++; }
     const dokular = ['yol', 'yer'].every(a => sh.kur.get(yeni).doku[a]);
     const hata = [];
+    await Promise.all(DUNYALAR.map(dunyaYukle));
     for (const id of DUNYALAR) { const d = sh.dunya(id); d.ciz(10, 0, 100, 1); if (!d.doku.yol || !d.doku.yer) hata.push(id); }
-    return { adim, dokular, hata, sayi: DUNYALAR.length, onbellek: sh.kur.size, gl: sh.c.gl.getError() };
+    return { adim, dokular, hata, sayi: DUNYALAR.length, onbellek: sh.kur.size, kalan: [...sh.c.top_.keys()].filter(a => DUNYALAR.some(id => !sh.kur.has(id) && (a.startsWith('d-' + id + '-') || a.startsWith('*d-' + id + '-')) && !DUNYALAR.some(y => sh.kur.has(y) && y.startsWith(id + '-') && a.includes('d-' + y + '-')))), gl: sh.c.gl.getError() };
   })()`);
   assert.ok(o.adim >= 8, `adım ${o.adim}`);
   assert.ok(o.dokular);
   assert.deepEqual(o.hata, []);
   assert.equal(o.sayi, 14);
   assert.ok(o.onbellek <= 6, `önbellek ${o.onbellek}`);
+  assert.deepEqual(o.kalan, [], 'bellekten çıkan dünyanın örgüleri de silinir');
+});
+
+test('Dünyanın dosyası hiç gelmezse perde kalkar, sürüş ve günlük hak boşa başlamaz', { timeout: 90_000 }, async t => {
+  const dunyalar = ['classic', 'classic-dark', 'aqua', 'neon', 'granite', 'chill', 'ruby', 'forest', 'retro', 'gold', 'stardust', 'ekim29', 'nisan23', 'xmas'], yol = id => `/oyunlar/fastnerd/assets/js/dunya/${id}.js`;
+  t.after(() => { for (const id of dunyalar) delete sayfalar[yol(id)]; });
+  for (const id of dunyalar) sayfalar[yol(id)] = 'await new Promise(() => {}); export default {};';
+  const { ac: yeni } = await d.tarayici(t), s = await yeni('/oyunlar/fastnerd/', { ekran: EKRAN, hazir: HAZIR, sure: 20_000 });
+  await s.al("location.hash = '#/sur/gunluk'");
+  await s.olana("/Bağlantını kontrol et|Check your connection/.test(document.body.textContent)", 15_000);
+  await s.olana("!location.hash.startsWith('#/sur')");
+  assert.deepEqual(Object.values((await kayit(s)).gun ?? {}).filter(g => g.n), []);
+});
+
+test('Yalnız seçilen dünyanın dosyası iner; başkası seçilince o da iner ve çizilir', async t => {
+  const s = await ac(t), inen = () => [...new Set(s.istekler.map(u => /\/assets\/js\/dunya\/([\w-]+)\.js/.exec(u)?.[1]).filter(Boolean))].sort();
+  await s.olana("import('./assets/js/oda.js?v=" + await sv(s) + "').then(m => !!m.oda.sahne?.kur.size)");
+  const ilk = inen(), secili = await s.al("document.documentElement.dataset.theme");
+  assert.deepEqual(ilk, [secili]);
+  const yeni = secili === 'neon' ? 'forest' : 'neon';
+  await s.al(`document.querySelector('[data-dn="${yeni}"]').click()`);
+  await s.olana(`import('./assets/js/oda.js?v=${await sv(s)}').then(m => m.oda.sahne.kur.has('${yeni}'))`);
+  assert.deepEqual(inen(), [secili, yeni].sort());
+  assert.equal(await s.al("document.documentElement.dataset.theme"), yeni);
 });

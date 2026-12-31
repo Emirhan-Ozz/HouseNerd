@@ -272,7 +272,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | `motor.js`, `modlar.js`, `gorev.js` | Yol, trafik, çarpışma, puan ve güçler; beş sürüş biçimi, günün yolu, görevler. Ekranı bilmezler |
 | `kelime.js` | Yolda harf harf toplanan 40 kelime; aynı sıradaki Türkçe ve İngilizce kelime aynı uzunlukta |
 | `araclar.js`, `kasa.js`, `araba3b.js` | Trafik modelleri ve Nerdy'nin on dört arabası: sayıları ve üç boyutlu gövdeleri |
-| `dunyalar.js`, `dekor.js`, `yuzey.js` | On dört dünya, yol kenarı ve yolun boyası |
+| `dunyalar.js`, `dunya/<kimlik>.js`, `dekor.js`, `yuzey.js` | On dört dünya: oyuncak araba kocaman bir evin içinde gider. Her dünyanın sahnesi kendi dosyasında, yalnız seçilince iner; ortak eşya ve yol boyası öteki ikisinde |
 | `cizer.js`, `golge.js`, `gl.js`, `sahne.js`, `oda.js` | WebGL2 çizici, gölgelendiriciler ve bütün sayfaların arkasında duran tek sahne |
 | `sayfa-*.js`, `hud.js` | Ana sayfa, sürüş, garaj, Günün Yolu, skorlar |
 | `kayit.js`, `dil.js`, `cikartma.js` | Tarayıcıdaki kayıt (`fastnerd-1`), Türkçe/İngilizce, çıkartmalar |
