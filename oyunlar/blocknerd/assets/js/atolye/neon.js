@@ -1,0 +1,62 @@
+// Neon: mekanik klavye yapan bir gece laboratuvarı. Bloklar ışığı alttan vuran tuşlar, boş gözler basılmayı bekleyen anahtarlar.
+import { M, PI, sin, cos, B, zar, MAT, METAL, PARLAK, ISIL, LAKE, KUMAS, SEFC, OZ, OZ1, OZ2, OZ3, OZ4 } from '../kurucu.js?v=22'; import { RENK } from '../dunya-ad.js?v=22';
+const R = RENK.neon, tus = (o, a, b, h, r = .06) => { const L = [[a, 0], [a, .05], [b + .02, h - .05], [b, h - .012]]; const kose = (w, y) => { const l = []; for (let c = 0; c < 4; c++) for (let i = 0; i <= 3; i++) { const g = (c + i / 3) * PI / 2, sx = c === 0 || c === 3 ? 1 : -1, sz = c < 2 ? 1 : -1; l.push([sx * (w - r) + cos(g) * r, y, sz * (w - r) + sin(g) * r]); } l.push(l[0]); return l; }, H = L.map(([w, y]) => kose(w, y)); o.izgara(L.length - 1, 16, (s, t) => { const i = Math.round(s * (L.length - 1)), j = Math.round(t * 16), p = H[i][j], g = (Math.min(3, Math.floor(Math.min(j, 15) / 4)) + Math.min(j % 4, 3) / 3) * PI / 2; return [p, [cos(g), .22, sin(g)], [t, s]]; }); o.izgara(8, 8, (s, t) => { const x = (s - .5) * 2, z = (t - .5) * 2; return [[x * b, h - .012 - .05 * (1 - x * x), z * b], [-x * .30, 1, 0], [s, t]]; }); return o; };
+export default {
+  isik: { gun: [-.35, 1, .42], gunR: [.62, .60, .86], gokR: [.13, .11, .26], yerR: [.09, .04, .14], sis: [.020, .012, .050], sisK: [14, 12], gece: 1, isima: 1.25, esik: .85, parla: .42, ton: [1, 1, 1.03], koyu: [.36, .30, .72] },
+  hava: { n: 40, h1: [.06, .1, .4, .5], h2: [.05, 0, .5, .4], r1: '#ff5ae0', r2: '#5af0ff', sek: 0, top: true, guc: .55 },
+  kam: { e: [.4, .54], d: [33, 68], don: .14, sal: .32 },
+  kir: [6, 1, null, .13, 8], yag: [6, 1, ['#ff2bd6', '#19e7ff', '#9d5cff', '#b6ff3c']], koy: [4, null, .20, .8, 2],
+  giyim: ['#ff2bd6', '#9d5cff', '#19e7ff'],
+  sapka(o) { o.renk('#15131f', LAKE).boru(Array.from({ length: 13 }, (_, i) => { const a = i / 12 * PI; return [cos(a) * .36, -.24 + sin(a) * .36, 0]; }), .038, 8); o.renk('#19e7ff', ISIL).boru(Array.from({ length: 11 }, (_, i) => { const a = .3 + i / 10 * (PI - .6); return [cos(a) * .395, -.24 + sin(a) * .395, 0]; }), .014, 6); for (const s of [-1, 1]) { o.renk('#2a2440', LAKE).yat(s * .365, -.26, 0, .135, .10, 'x', 20); o.renk('#ff2bd6', ISIL).iken(M.zincir(M.tasi(s * .418, -.26, 0), M.dy(PI / 2)), q => q.halka(.085, .015, 20, 6)); } o.renk('#15131f', LAKE).boru([[.36, -.3, .08], [.34, -.4, .22], [.18, -.43, .28]], .014, 6).top(.17, -.43, .28, .03, 8, 6); },
+  glsl: {
+    // 50 tuş kapağı, 51 anahtar yuvası, 52 kod akan ekran, 53 renk dolaşan ışık şeridi, 54 fırçalanmış koyu metal
+    blok: `if(m==50){float is=smoothstep(.0,.55,p.y),ce=max(abs(q.x),abs(q.y));bool up=ust&&p.y>.40;a=R*(up?.42:.30)+.010;e=R*(up?.20:.10+.95*pow(1.-is,2.2))*uIsima;e+=R*pow(1.-nv,3.)*.35;sp=.9;ruf=up?.34:.24;f0=.05;
+if(up){vec2 s=q/.70+.5;float T=simge(s,vE.y).a*step(max(abs(s.x-.5),abs(s.y-.5)),.49);e=mix(e,(R*.35+.85)*1.05,T);a*=1.-T*.8;e+=R*ciz(ce-.335,.007)*.65;}}
+else if(m==51){float c=max(abs(q.x),abs(q.y));a*=1.;e=vec3(0);if(vC.r>.5){a=R*.3;e=R*(.30+.12*sin(t*1.6+vP.x*.8+vP.z*.6))+R*vE.x*1.6;}else{e+=mix(vec3(.55,.05,.42),vec3(.05,.42,.60),.5+.5*sin(vP.x*.45+vP.z*.3+t*.4))*(smoothstep(.30,.46,c)*.30)+R*vE.x*.5;}sp=.6;ruf=.3;}
+else if(m==52){vec2 g=vec2(vU.x*46.,vU.y*22.);float s=floor(g.y+t*.9),x=floor(g.x),gi=floor(hs(vec2(s,3.))*4.)*2.+1.,u=gi+4.+floor(hs(vec2(s,9.))*26.);vec2 f=vec2(fract(g.x),fract(g.y+t*.9));float k=step(gi,x)*step(x,u)*step(.16,hs(vec2(floor(x*.34),s)))*step(.22,f.y)*step(f.y,.74)*step(.08,f.x);float r=hs(vec2(floor(x*.34),s+5.));vec3 c=r<.3?vec3(1.,.22,.80):r<.55?vec3(.15,.90,1.):r<.8?vec3(.72,.66,1.):vec3(.65,1.,.30);a=vec3(.01);e=(vec3(.018,.012,.05)+c*k*.85+vec3(.10,.35,.42)*step(x,1.)*step(.3,f.y)*step(f.y,.6)*.5)*1.1;float im=step(abs(vU.x-.16-.3*fract(t*.13)),.006)*step(abs(fract(vU.y*22.)-.5),.4)*step(.86,vU.y)*step(vU.y,.90)*step(.5,fract(t));e+=im*2.;sp=1.;ruf=.05;f0=.04;}
+else if(m==53){float w=vP.x*.16+vP.z*.12-t*.22;vec3 c=.5+.5*cos(6.283*(w+vec3(.86,.45,.12)));c=mix(vec3(1.,.10,.78),vec3(.06,.80,1.),.5+.5*sin(w*6.283));a=vec3(.05);e=c*uIsima*1.05;}
+else{a*=.85+.25*gr(vec2(vP.x*2.,vP.z*60.)+p.y*30.);sp=1.;ruf=.30;f0=.28;}`,
+    zemin: `void zemin(vec2 s,float kt,vec3 v,inout vec3 al,inout vec3 n,inout vec3 e,inout float sp,inout float ruf,inout float f0){vec2 w=s*9.;float do_=sin(w.x)*sin(w.y);al=vec3(.030,.024,.058)*(1.+.35*do_);n=normalize(vec3(cos(w.x)*.10,1.,cos(w.y)*.10));
+float t=uZaman;vec2 b=s/3.2;vec2 bi=floor(b),bf=fract(b)-.5;float yol=hs(bi);float cz=yol<.34?max(ciz(bf.y,.010),ciz(bf.x,.010)):yol<.67?max(ciz(length(bf-vec2(.5,.5))-.5,.010),ciz(length(bf+vec2(.5,.5))-.5,.010)):max(ciz(length(bf-vec2(.5,-.5))-.5,.010),ciz(length(bf+vec2(.5,-.5))-.5,.010));float nk=dol(length(bf)-.07)*step(.82,hs(bi+4.));float ak=pow(.5+.5*sin(s.x*.55+s.y*.35-t*1.1+yol*5.),6.);vec3 c=mix(vec3(1.,.08,.72),vec3(.05,.72,1.),.5+.5*sin(s.x*.13-s.y*.1));float uz=smoothstep(.1,1.4,kt);e=c*(cz*(.10+1.0*ak)+nk*.8)*uz;e+=c*exp(-max(kt,0.)*1.15)*.20*step(0.,kt);sp=.35;ruf=.5;}`,
+  },
+  simge(k, i) {
+    k.lineWidth = 20; const ok = a => { k.rotate(a); k.beginPath(); k.moveTo(0, 62); k.lineTo(0, -52); k.moveTo(-46, -12); k.lineTo(0, -60); k.lineTo(46, -12); k.stroke(); };
+    if (i < 4) ok([0, -PI / 2, PI / 2, PI][i]); else if (i === 4) { k.beginPath(); k.moveTo(58, -50); k.lineTo(58, 16); k.lineTo(-50, 16); k.moveTo(-14, -20); k.lineTo(-54, 16); k.lineTo(-14, 52); k.stroke(); } else if (i === 5) { k.beginPath(); for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { k.moveTo(x * 26, y * 44 + (y > 0 ? -18 : 18)); k.arc(x * 44, y * 44, 18, y > 0 ? (x < 0 ? 0 : PI) : (x < 0 ? 0 : PI), 9); } k.stroke(); k.strokeRect(-26, -26, 52, 52); } else if (i === 6) { k.font = '700 92px "Rowdies","Arial Black",sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText('esc', 0, 0, 150); }
+  },
+  blok: o => tus(o.renk(B, OZ), .466, .362, .60),
+  kirik: o => tus(o.renk(B, OZ), .30, .22, .34),
+  goz(o) { o.renk('#14121f', OZ1).iken(M.tasi(0, -.012, 0), q => q.kutu(.474, .03, .474, .012, 1)); o.renk('#201c30', OZ1).k(0, .05, 0, .56, .10, .56, .04, 1); o.renk('#ffffff', OZ1).k(0, .12, 0, .24, .08, .07).k(0, .12, 0, .07, .08, .24); },
+  tahta: {
+    taban: ['#0d0b16', OZ4], hucre: '#7f6bff', tepsi: '#1b1732',
+    kenar(o, u, y, s) { o.renk('#2b2640', OZ4).k(0, .13, 0, u + .5, .42, .46, .07, 2); o.renk(B, OZ3).k(0, .345, 0, u - .2, .03, .07).k(0, -.03, .245 * (y ? s : s), u + .1, .06, .03); },
+    kose(o, x, z) { o.renk('#3a3355', OZ4).k(0, .15, 0, .54, .46, .54, .12, 3); o.renk('#8d86a8', METAL).sil(0, .37, 0, .12, .11, .03, 18); o.renk('#0d0b16', MAT).sil(0, .39, 0, .06, .06, .015, 6); },
+  },
+  dekor: {
+    /** Sarmal kablo ve fişi */
+    kablo(o) { const t = []; for (let i = 0; i <= 230; i++) { const s = i / 230, a = s * 15 * 2 * PI, x = -4.6 + s * 9.2; t.push([x, .52 + sin(a) * .36, cos(a) * .36 + sin(s * PI) * -.9]); } o.renk('#c22bff', LAKE).boru(t, .105, 7); o.boru([[4.6, .52, .36], [5.1, .3, .1], [5.8, .16, -.6], [7.4, .14, -2.6], [9, .14, -5]], .11, 7).boru([[-4.6, .52, .36], [-5.2, .22, .7], [-6.2, .14, 1.0], [-8.5, .14, .4], [-12, .14, -.6]], .11, 7); o.renk('#b9b3d0', METAL).yat(-6.0, .24, .94, .24, 1.0, 'x', 18).yat(-5.5, .24, .9, .29, .3, 'x', 18); },
+    /** Tuş çekici: telden çatal */
+    cekici(o) { o.renk('#ff2bd6', LAKE).k(-1.6, .22, 0, 1.9, .34, .74, .16, 3); o.renk('#19e7ff', ISIL).k(-1.6, .40, 0, 1.0, .02, .08); o.renk('#c9c4dc', METAL); for (const s of [-1, 1]) o.boru([[-.7, .2, s * .16], [.1, .2, s * .52], [1.4, .2, s * .56], [1.7, .2, s * .42], [1.72, .05, s * .30]], .05, 7); },
+    /** Oyuncu faresi */
+    fare(o) { o.renk('#1c1830', LAKE).izgara(16, 22, (s, t) => { const f = s * PI / 2, g = t * 2 * PI, x = sin(f) * cos(g), z = sin(f) * sin(g), w = 1.02 - .12 * cos(z * 2.4); return [[x * w, cos(f) * 1.0 * (1 - .22 * z), z * 1.72], [x, cos(f) * 1.4, z * .5]]; }); o.renk(B, OZ3).k(0, .84, -.72, .16, .34, .62, .07, 2); o.boru(Array.from({ length: 33 }, (_, i) => { const a = i / 32 * 2 * PI; return [cos(a) * 1.04, .12, sin(a) * 1.74]; }), .05, 6); o.renk('#0a0812', MAT).k(0, .80, -1.05, .03, .5, 1.0); },
+    /** Dev tuş: üstünde NERD yazan boşluk tuşu, kavanozda anahtarlar */
+    bosluk(o) { o.renk('#241d3c', LAKE).loft([[1.0, 4.2, 0, .05, .02, 4.2], [.95, 4.15, 0, .7, .1, 3.85], [-.95, 4.15, 0, .7, .1, 3.85], [-1.0, 4.2, 0, .05, .02, 4.2]]); o.renk(B, OZ3).k(0, .71, 0, 5.4, .02, .12); },
+    anahtar(o) { o.renk('#17142a', LAKE).k(0, .26, 0, .92, .5, .92, .08, 2); o.renk('#322b52', LAKE).k(0, .62, 0, .74, .28, .74, .1, 2); o.renk(B, ISIL).k(0, .88, 0, .36, .26, .11).k(0, .88, 0, .11, .26, .36); o.renk('#ffcf5a', METAL).k(-.2, -.1, .1, .05, .3, .03).k(.2, -.1, -.1, .05, .3, .03); },
+    '~kavanoz'(o) { o.renk('#8fdcff', SEFC).torna([[.001, .02], [1.4, .02], [1.52, .14], [1.52, 2.3], [1.3, 2.6], [1.3, 2.9]], 30); }, kapak(o) { o.renk('#ff2bd6', LAKE).torna([[1.4, 2.8], [1.4, 3.2], [1.3, 3.28], [.001, 3.3]], 30); },
+    yigin(o) { const r = zar(9); for (let i = 0; i < 22; i++) { const a = r() * 7, q = Math.sqrt(r()) * .95, c = R[i % 6]; o.iken(M.zincir(M.tasi(cos(a) * q, .3 + r() * 1.7, sin(a) * q), M.dy(r() * 6), M.dx(r() * 6), M.olc(.62)), w => { w.renk('#241d3c', LAKE).k(0, 0, 0, .9, .5, .9, .1, 2); w.renk(c, ISIL).k(0, .36, 0, .34, .24, .12).k(0, .36, 0, .12, .24, .34); }); } },
+    /** Lehim standı: bobin ve havya */
+    havya(o) { o.renk('#2b2640', OZ4).k(0, .14, 0, 2.6, .28, 1.8, .1, 2); o.renk('#c9c4dc', METAL).boru(Array.from({ length: 80 }, (_, i) => { const a = i * .55; return [-.4 + i * .018, .8 + sin(a) * .34 + i * .006, cos(a) * .34]; }), .035, 5); o.iken(M.zincir(M.tasi(-.8, .7, 0), M.dz(.32)), q => { q.renk('#ff2bd6', LAKE).yat(3.0, 0, 0, .24, 2.4, 'x', 16); q.renk('#c9c4dc', METAL).yat(1.0, 0, 0, .12, 1.8, 'x', 12); q.renk('#ff9a3a', ISIL).yat(-.05, 0, 0, .07, .34, 'x', 8); }); o.renk('#ffcf5a', KUMAS).k(.7, .32, .5, .7, .14, .5, .06, 2); },
+    /** Arkada: iki ekran ve ışıklı duvar */
+    duvar(o) { o.renk('#0f0c1c', MAT).k(0, 3, -1.2, 60, 8, .3); o.renk(B, OZ3).k(0, .12, -.9, 60, .08, .08); const hex = (x, y, r) => o.iken(M.zincir(M.tasi(x, y, -.98), M.dz(PI / 6)), q => q.boru(Array.from({ length: 7 }, (_, i) => [cos(i * PI / 3) * r, sin(i * PI / 3) * r, 0]), .045, 5)); for (const [x, y] of [[8.9, 3.5], [10.5, 2.6], [10.5, 4.4], [12.1, 3.5], [-7.2, 3.2], [-8.8, 4.1]]) hex(x, y, .84); },
+    ekran(o) { o.renk('#1c1830', OZ4).k(0, 2.75, 0, 7.6, 4.1, .34, .12, 2).k(0, .5, -.3, .8, 1.2, .3, .05, 1).k(0, .06, 0, 3, .12, 1.8, .05, 2); o.renk('#fff', OZ2).levha(0, 2.78, .18, 7.2, 3.7, [0, 0, 1, 1], true); },
+    hoparlor(o) { o.renk('#1c1830', LAKE).k(0, 1.7, 0, 1.9, 3.4, 1.8, .16, 3); for (const [y, r] of [[1.15, .62], [2.5, .36]]) o.iken(M.zincir(M.tasi(0, y, .92), M.dx(PI / 2)), q => { q.renk(B, OZ3).iken(M.dx(PI / 2), w => w.halka(r, .05, 26, 6)); q.renk('#0a0812', PARLAK).torna([[r * .92, .02], [r * .3, -.14], [.001, -.05]].reverse(), 22); }); },
+  },
+  kur(y) {
+    const yt = y.yatay; y.koy('duvar', 0, -11.6, { ana: 1 }); y.koy('ekran', yt ? 3.4 : 0, -10.4, { ana: 1, don: -.06 }); y.koy('ekran', yt ? -5.0 : -8, -10.0, { ana: 1, don: .3 }); y.koy('hoparlor', yt ? 8.6 : 5.6, -10.2, { ana: 1, don: -.3 });
+    y.iki('kablo', [1.8, -6.35], [-1.6, -7.0, { olc: .78 }]); y.iki('fare', [-9.4, .6, { don: .3 }], [-7.0, 5.2, { don: .3 }]); y.iki('cekici', [7.6, 7.2, { don: .16 }], [1.4, 10.0, { don: -.25 }]); y.iki('bosluk', [.4, 7.4, { don: .05, oyun: 1 }], [-2.2, 13.0, { don: .12 }]); y.iki('havya', [11.6, 5.9, { don: 2.5 }], [5.9, 11.8, { don: 2.4 }]);
+    const [jx, jz] = yt ? [11.8, -6.6] : [6.0, -9.6]; y.koy('yigin', jx, jz); y.koy('~kavanoz', jx, jz); y.koy('kapak', jx, jz);
+    const A = yt ? [[-11.4, -5.6], [-9.7, -6.6], [-7.6, -5.4], [-11.9, 4.0], [9.9, -4.1], [12.7, -2.9], [10.6, 7.2], [-4.9, 7.3]] : [[-4.4, -8.6], [.6, -9.4], [-5.2, 9.7], [-3.6, 10.3], [4.4, 9.8], [5.6, 2.0]]; A.forEach(([x, z], i) => y.koy('anahtar', x, z, { renk: R[i % 6], don: i * 1.7 }));
+    y.lamba(0, 3, -7, 9, [1.3, .12, 1.0]); y.lamba(yt ? 11 : 5, 3, 3, 8, [.10, .75, 1.2]); y.lamba(yt ? -10 : -5, 3, 4, 8, [.75, .18, 1.35]);
+    // Kendi kendine basılan tuşlar: dalga gibi inip kalkar, NERD yazar
+    const [tx, tz] = yt ? [-10.4, 6.0] : [-3.0, -5.7]; y.canli((ek, t, c) => { for (let i = 0; i < 4; i++) { const b = Math.max(0, sin(t * 2.4 - i * .7)) ** 6; c.ekle('b-neon', M.zincir(M.tasi(tx + i * 1.02, .02 - b * .2, tz), M.olc(.96)), [[1, .02, .55], [1, .28, .01], [.85, .75, .02], [.04, .8, 1]][i], .3, 0, i, 0, b * .35); } }, 'oyun');
+  },
+};

@@ -1,12 +1,16 @@
 // Sayfaların ortak küçük parçaları: simge, Nerdy, piksel tablo, bildirim, pencere, paylaşma, konfeti.
-import { T } from './dil.js?v=21';
-import { D } from './kayit.js?v=21';
+import { T } from './dil.js?v=22';
+import { D } from './kayit.js?v=22';
 
 export const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const bekle = ms => new Promise(r => setTimeout(r, ms)), sec = l => l[Math.floor(Math.random() * l.length)];
 const ortam = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }; export const azHareket = () => ortam.matches || D.ayar.sakin;
 const surum = new URL(import.meta.url).search;
+/** Temanın küçük resmi: ortak adın yanında durur */
+/** Rengi, üstündeki beyaz yazı okunana dek (4,6) koyultur */
+export const koyu = r => { let k = [1, 3, 5].map(i => parseInt(r.slice(i, i + 2), 16)); const isik = () => k.reduce((t, v, i) => t + [.2126, .7152, .0722][i] * ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), 0); while (1.05 / (isik() + .05) < 4.6) k = k.map(v => v * .97); return `rgb(${k.map(Math.round).join(' ')})`; };
+export const temaIm = (t, b = 24) => `<img class="tema-i" src="assets/img/tema/${t}.svg${surum}" alt="" width="${b}" height="${b}">`;
 export const simge = (ad, b = 20) => `<svg class="ico" width="${b}" height="${b}" aria-hidden="true"><use href="assets/img/icons.svg${surum}#${ad}"/></svg>`;
 export const nerdy = (hal = 'idle', sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}" aria-hidden="true"></span>`;
 export const canlandir = k => $$('.nerdy', k).forEach(el => { if (!WN.nerdyKnown(el)) WN.nerdy(el, el.dataset.anim); });
@@ -36,7 +40,7 @@ const HARF = 'roygbpw', EMOJI = { r: '🟥', o: '🟧', y: '🟨', g: '🟩', b:
 /** Bölüm resmini kareli deftere boyanmış gibi çizer. hal: 'tam' boyalı, 'iz' kurşun kalem izi */
 export function tablo(resim, renk, { hal = 'tam', sinif = '', ad = '' } = {}) {
   const l = resim.split('/'), y = {}, kare = (i, j, g = .045) => `M${i + g} ${j + g}h${1 - 2 * g}v${1 - 2 * g}h-${1 - 2 * g}z`; let alt = '', ust = ''; l.forEach((s, j) => [...s].forEach((c, i) => { if (c === '.') return; y[c] = (y[c] || '') + kare(i, j); alt += `M${i + .045} ${j + .78}h.91v.175h-.91z`; ust += `M${i + .16} ${j + .15}h.4v.13h-.4z`; }));
-  return `<svg class="tablo ${hal} ${sinif}" viewBox="0 0 8 8" ${ad ? `role="img" aria-label="${esc(ad)}"` : 'aria-hidden="true"'}>${hal === 'iz' ? `<path class="iz-k" d="${Object.values(y).join('')}"/>` : Object.entries(y).map(([c, d]) => `<path fill="${renk[HARF.indexOf(c)]}" d="${d}"/>`).join('') + `<path fill="#000" opacity=".17" d="${alt}"/><path fill="#fff" opacity=".5" d="${ust}"/>`}</svg>`;
+  return `<svg class="tablo ${hal} ${sinif}" viewBox="0 0 8 8" ${ad ? `role="img" aria-label="${esc(ad)}"` : 'aria-hidden="true"'}>${hal === 'iz' ? `<path class="iz-k" d="${Object.values(y).join('')}"/>` : Object.entries(y).map(([c, d]) => `<path fill="${renk[HARF.indexOf(c)]}"${c === 'w' ? ' stroke="#a9b7d3" stroke-width=".06"' : ''} d="${d}"/>`).join('') + `<path fill="#000" opacity=".17" d="${alt}"/><path fill="#fff" opacity=".5" d="${ust}"/>`}</svg>`;
 }
 /** Paylaşırken resmi renkli karelerle yazar */
 export const emojiTablo = resim => resim.split('/').map(s => [...s].map(c => EMOJI[c]).join('')).filter(s => /[^▫️]/u.test(s.replaceAll('▫️', ''))).join('\n');

@@ -261,7 +261,7 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | --- | --- |
 | `motor.js`, `kurallar.js`, `gunluk.js` | Tahta, tepsi, kırılma, özel taşlar, hedefler, günün tahtası. Ekranı bilmezler |
 | `bolumler.js` | Yüz bölüm. Elle değiştirme: `node test/bolum-uret.mjs` yazar, zorluğu bilgisayar oyuncuyla ölçer |
-| `sahneler.js`, `dunya-ad.js`, `dekor.js`, `yuzey.js` | On dört dünya: ışık, eşyalar, zemin, adlar ve renkler |
+| `atolye.js`, `atolye/<kimlik>.js`, `kurucu.js`, `dunya-ad.js` | On dört atölye: her birinin tezgâhı, blok malzemesi, eşyası, ışığı ve Nerdy'nin kılığı kendi dosyasında, yalnız açılınca iner. Ortak örgüler `kurucu.js`'te, adlar ve renkler `dunya-ad.js`'te |
 | `sahne.js`, `bloklar.js`, `cizer.js`, `golge.js`, `gl.js` | Tahtanın üç boyutlu görüntüsü ve WebGL2 çizici |
 | `sayfa-*.js` | Ana sayfa, piksel albümü, oyun, sonsuz, Günün Tahtası, skorlar |
 | `kayit.js`, `dil.js`, `rozet.js` | Tarayıcıdaki kayıt (`blocknerd-1`), Türkçe/İngilizce, rozetler |
