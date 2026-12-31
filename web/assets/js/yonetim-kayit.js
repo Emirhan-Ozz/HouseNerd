@@ -39,7 +39,7 @@ export async function islemler(oyun, T) {
     case 'candynerd': {
       const candy = oyun === 'candynerd';
       const { BOLUMLER } = candy ? await import('../../../oyunlar/candynerd/assets/js/bolumler.js?v=25')
-        : await import('../../../oyunlar/blocknerd/assets/js/bolumler.js?v=22');
+        : await import('../../../oyunlar/blocknerd/assets/js/bolumler.js?v=23');
       const alan = candy ? 'alet' : 'guc';
       const gucler = candy ? [adet('kasik', T('Kaşık', 'Spoon'), 3), adet('masa', T('Maşa', 'Tongs'), 3), adet('cirpici', T('Çırpıcı', 'Whisk'), 2)]
         : [adet('cekic', T('Çekiç', 'Hammer'), 3), adet('dondur', T('Döndür', 'Rotate'), 3), adet('yenile', T('Yenile', 'Refresh'), 3)];

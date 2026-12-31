@@ -21,3 +21,5 @@
 @media (max-width: 389px) { .menu nav { gap: 3px; padding-inline: 4px; } .menu nav a { padding-inline: 2px; } }
 @media (max-width: 345px) { .menu nav { gap: 1px; padding-inline: 2px; } .menu nav a { padding-inline: 1px; font-size: 12.500px; } }
 @media (min-width: 761px) and (max-width: 900px) { .menu .menu-ic { gap: 6px; } .menu nav { gap: 3px; padding-inline: 4px; } .menu nav a, .menu:has(.ek-hesap) nav a { padding-inline: 4px; font-size: 13px; } }
+/* Yıldız sayısı üç haneye çıkınca ayar düğmesi alt satıra düşmesin */
+@media (max-width: 429px) { .menu .menu-ic { column-gap: 4px; padding-inline: 7px } .menu .menu-ic .kese { gap: 3px } .menu .menu-ic .kese svg { width: 17px } }

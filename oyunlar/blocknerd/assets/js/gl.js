@@ -15,10 +15,13 @@ export const M = {
 const uzat = h => h.length === 4 ? '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3] : h;
 export const dogrusal = q => [1, 3, 5].map(i => { const v = parseInt(uzat(q).slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 
-export function program(gl, vs, fs, ad) {
+/** Derlemeyi başlatır, sonucu beklemez: tarayıcı birkaç gölgelendiriciyi yan yana derleyebilir. bitir() sonucu alır. */
+export function derle(gl, vs, fs, ad) {
   const p = gl.createProgram(); for (const [t, k] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\n' + k); gl.compileShader(s); gl.attachShader(p, s); p[t] = s; }
-  ['aP', 'aN', 'aU', 'aC', 'aM', 'aM1', 'aM2', 'aM3', 'aT', 'aE'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) { const s = [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].map(t => gl.getShaderInfoLog(p[t])).join('\n'); throw new Error(`gölgelendirici ${ad}: ${s || gl.getProgramInfoLog(p)}`); }
+  ['aP', 'aN', 'aU', 'aC', 'aM', 'aM1', 'aM2', 'aM3', 'aT', 'aE'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p); p.ad = ad; return p;
+}
+export function bitir(gl, p) {
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) { const s = [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].map(t => gl.getShaderInfoLog(p[t])).join('\n'); throw new Error(`gölgelendirici ${p.ad}: ${s || gl.getProgramInfoLog(p)}`); }
   const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace('[0]', '')] = gl.getUniformLocation(p, name); } return { p, u };
 }
 

@@ -1,5 +1,5 @@
 // Bütün sesler tarayıcıda üretilir: her dünyanın kendi blok sesi, kendi kırılma sesi ve kendi müziği. Dosya indirilmez.
-import { D } from './kayit.js?v=22'; import { rastgele, tohumla } from './motor.js?v=22';
+import { D } from './kayit.js?v=23'; import { rastgele, tohumla } from './motor.js?v=23';
 let ac = null, ana = null, hisi = null, muz = null, cikis = null; const son = {};
 export function sesHazirla() {
   if (!ac) {
@@ -15,20 +15,25 @@ const N = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319, 1
 /* ---------- dünyaların sesi ---------- */
 /** Blok konunca ve kırılınca çıkan ses: her malzemenin kendi tınısı. f: nota */
 const TINI = {
-  classic: { koy: t => { ton(t, 190, .07, .3, 'triangle', 120); hisir(t, 1500, .03, .2, 1.4); }, kir: (t, f) => { ton(t, f, .22, .16, 'sine'); ton(t, f * 4, .05, .06, 'sine'); hisir(t, 2300, .04, .10, 1.5); } },
-  'classic-dark': { koy: t => { ton(t, 150, .1, .24, 'sine', 100); hisir(t, 900, .06, .14, .8); }, kir: (t, f) => { ton(t, f, .5, .12, 'sine'); ton(t, f * 2, .3, .04, 'triangle'); hisir(t, 3200, .12, .07, .6, 1200); } },
-  aqua: { koy: t => { ton(t, 210, .13, .3, 'sine', 90); ton(t + .03, 330, .07, .1, 'sine', 520); }, kir: (t, f) => { ton(t, f * .6, .14, .2, 'sine', f * 1.5); hisir(t, 800, .08, .10, 2, 2200); } },
-  neon: { koy: t => { ton(t, 120, .08, .16, 'sawtooth', 70); ton(t, 960, .03, .06, 'square'); }, kir: (t, f) => { ton(t, f * 2, .16, .07, 'sawtooth', f * .5); ton(t, f, .2, .09, 'square'); } },
-  granite: { koy: t => { hisir(t, 420, .10, .5, .8, 160); ton(t, 95, .09, .34, 'triangle', 60); }, kir: (t, f) => { hisir(t, 900, .14, .34, .7, 260); ton(t, f * .5, .14, .12, 'triangle'); } },
-  chill: { koy: t => { ton(t, 540, .06, .14, 'triangle', 470); hisir(t, 1900, .03, .16, 2); }, kir: (t, f) => { ton(t, f * 1.5, .16, .12, 'triangle'); hisir(t, 3400, .09, .16, 2.4, 2200); } },
-  ruby: { koy: t => { ton(t, 1250, .1, .08, 'sine'); hisir(t, 2600, .03, .12, 2); }, kir: (t, f) => { ton(t, f * 3, .5, .08, 'sine'); ton(t, f * 5.3, .3, .03, 'sine'); hisir(t, 6200, .08, .08, 1.5); } },
-  forest: { koy: t => { ton(t, 240, .06, .32, 'triangle', 170); ton(t, 480, .03, .12, 'sine'); }, kir: (t, f) => { ton(t, f * .75, .09, .24, 'triangle', f * .6); hisir(t, 1200, .07, .2, 1.6, 600); } },
-  retro: { koy: t => { ton(t, 180, .05, .12, 'square'); ton(t + .045, 120, .06, .12, 'square'); }, kir: (t, f) => { ton(t, f, .06, .09, 'square'); ton(t + .05, f * 1.5, .1, .09, 'square'); } },
-  gold: { koy: t => { ton(t, 1750, .12, .07, 'sine'); ton(t, 340, .06, .2, 'triangle'); }, kir: (t, f) => { ton(t, f * 2, .3, .07, 'square'); ton(t + .04, f * 3, .34, .06, 'sine'); } },
-  stardust: { koy: t => { ton(t, 300, .2, .16, 'sine', 420); ton(t, 902, .14, .04, 'sine'); }, kir: (t, f) => { ton(t, f, .7, .08, 'sine', f * 1.02, undefined, .02); ton(t, f * 2.01, .6, .05, 'sine', 0, undefined, .04); } },
-  ekim29: { koy: t => { ton(t, 620, .05, .12, 'triangle'); ton(t, 130, .09, .26, 'sine', 80); }, kir: (t, f) => { ton(t, f, .2, .07, 'sawtooth', 0, undefined, .02); ton(t, f * 1.5, .16, .06, 'square'); hisir(t, 2800, .05, .10, 2); } },
-  nisan23: { koy: t => ton(t, 300, .10, .26, 'sine', 210), kir: (t, f) => { ton(t, f * .8, .07, .22, 'sine', f * 2.2); hisir(t, 1700, .03, .2, .9); } },
-  xmas: { koy: t => { hisir(t, 2500, .06, .2, 1.1, 1500); ton(t, 200, .07, .2, 'triangle', 140); }, kir: (t, f) => { ton(t, f * 2, .5, .09, 'sine'); ton(t, f * 5.4, .2, .03, 'sine'); hisir(t, 8000, .05, .06, 1.5); } },
+  // boyalı tahta küp: iki tok vuruş · kurşun harf: metal tıkırtı, pres sesi · deniz camı: yumuşak çınlama, arkasından köpük
+  classic: { koy: t => { ton(t, 205, .07, .32, 'triangle', 150); ton(t + .004, 610, .035, .13, 'sine', 520); hisir(t, 1500, .025, .18, 1.4); }, kir: (t, f) => { ton(t, f, .16, .18, 'triangle', f * .94); ton(t, f * 2.7, .04, .06, 'sine'); hisir(t, 2600, .07, .10, .8, 1100); } },
+  'classic-dark': { koy: t => { ton(t, 2150, .035, .07, 'square', 1700); ton(t + .012, 118, .11, .32, 'sine', 70); hisir(t, 1200, .05, .16, .9); }, kir: (t, f) => { ton(t, f, .30, .13, 'triangle'); ton(t, f * 5.1, .05, .05, 'square'); hisir(t, 3600, .045, .13, 2.2); } },
+  aqua: { koy: t => { ton(t, 1480, .10, .10, 'sine'); ton(t + .012, 2230, .07, .05, 'sine'); ton(t, 190, .07, .22, 'sine', 120); }, kir: (t, f) => { ton(t, f * 2, .26, .11, 'sine'); ton(t, f * 5.2, .12, .03, 'sine'); hisir(t + .02, 1100, .20, .08, .6, 3200); } },
+  // mekanik tuş: önce tık, sonra dip vuruşu · taş · yün yumak: neredeyse sessiz, saz teli gibi
+  neon: { koy: t => { hisir(t, 4600, .010, .30, 3); ton(t + .018, 172, .05, .26, 'triangle', 118); hisir(t + .018, 1700, .03, .22, 1.6); }, kir: (t, f) => { hisir(t, 4800, .010, .20, 3); ton(t, f * 2, .15, .06, 'sawtooth', f); ton(t, f, .2, .09, 'square'); } },
+  granite: { koy: t => { hisir(t, 420, .10, .5, .8, 160); ton(t, 95, .09, .34, 'triangle', 60); }, kir: (t, f) => { ton(t, f * 3.1, .05, .06, 'triangle'); hisir(t, 900, .14, .34, .7, 260); ton(t, f * .5, .14, .12, 'triangle'); } },
+  chill: { koy: t => { ton(t, 150, .09, .28, 'sine', 96); hisir(t, 520, .07, .16, .6, 300); }, kir: (t, f) => { ton(t, f, .34, .13, 'triangle'); ton(t, f * 2.01, .14, .05, 'sawtooth'); hisir(t, 1900, .10, .09, .7, 900); } },
+  // kurşunlu cam · yosunlu toprak ve damla · kartuş: takılma sesi, iki kare dalga
+  ruby: { koy: t => { ton(t, 1250, .1, .08, 'sine'); hisir(t, 2600, .03, .12, 2); ton(t, 170, .06, .16, 'triangle', 120); }, kir: (t, f) => { ton(t, f * 3, .5, .08, 'sine'); ton(t, f * 5.3, .3, .03, 'sine'); hisir(t, 6200, .08, .08, 1.5); } },
+  forest: { koy: t => { ton(t, 132, .08, .34, 'sine', 84); hisir(t, 760, .06, .18, .7, 380); }, kir: (t, f) => { ton(t, f * .9, .11, .2, 'sine', f * 1.7); hisir(t, 1300, .10, .16, 1.1, 2600); } },
+  retro: { koy: t => { hisir(t, 2400, .018, .24, 2); ton(t + .02, 180, .05, .12, 'square'); ton(t + .06, 120, .06, .12, 'square'); }, kir: (t, f) => { ton(t, f, .06, .09, 'square'); ton(t + .05, f * 1.5, .1, .09, 'square'); } },
+  // külçe · içi boş göktaşı: uzayan cam · sırlı çini: kısa, temiz porselen
+  gold: { koy: t => { ton(t, 1750, .16, .07, 'sine'); ton(t, 2630, .10, .03, 'sine'); ton(t, 240, .07, .24, 'triangle', 190); }, kir: (t, f) => { ton(t, f * 2, .34, .10, 'sine'); ton(t + .04, f * 3, .40, .06, 'sine'); ton(t, f * 6.7, .12, .02, 'sine'); } },
+  stardust: { koy: t => { hisir(t, 700, .06, .18, 1, 320); ton(t, 300, .2, .16, 'sine', 420); ton(t, 902, .14, .04, 'sine'); }, kir: (t, f) => { ton(t, f, .7, .08, 'sine', f * 1.02, undefined, .02); ton(t, f * 2.01, .6, .05, 'sine', 0, undefined, .04); } },
+  ekim29: { koy: t => { ton(t, 1120, .09, .11, 'sine', 1090); ton(t, 2870, .04, .04, 'sine'); ton(t, 210, .05, .2, 'triangle', 160); }, kir: (t, f) => { ton(t, f * 1.5, .22, .12, 'sine'); ton(t, f * 4.1, .10, .05, 'sine'); hisir(t, 3400, .05, .12, 2); } },
+  // kâğıt: kat yeri ve hışırtı · kurabiye: çıtırtı, üstünde küçük bir çan
+  nisan23: { koy: t => { hisir(t, 2600, .05, .24, .7, 1500); hisir(t + .05, 3800, .02, .20, 2); }, kir: (t, f) => { hisir(t, 1800, .09, .20, .8, 4200); ton(t, f, .20, .13, 'triangle'); } },
+  xmas: { koy: t => { hisir(t, 1900, .04, .28, 1.2, 1100); hisir(t + .03, 2700, .025, .18, 1.8); ton(t, 180, .06, .2, 'triangle', 130); }, kir: (t, f) => { [0, .02, .045].forEach((g, i) => hisir(t + g, 2100 + i * 700, .02, .16, 1.8)); ton(t, f * 2, .45, .09, 'sine'); ton(t, f * 5.4, .2, .03, 'sine'); } },
 };
 let dunya = 'classic'; export const sesDunya = id => { dunya = TINI[id] ? id : 'classic'; };
 const CAL = {

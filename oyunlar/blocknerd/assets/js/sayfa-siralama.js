@@ -1,10 +1,10 @@
 // Kimin hangi bölümde olduğu, bölüm bölüm sıra ve Sonsuz puanları. Sayfanın kendisi ortak/js/siralama.js'tedir.
-import { T } from './dil.js?v=22';
-import { evDunya } from './uygulama.js?v=22';
-import { gosteri } from './gosteri.js?v=22';
-import { D, SAYI, bitenSay, yildizTop } from './kayit.js?v=22';
-import { BOLUMLER } from './bolumler.js?v=22';
-import { bolumListesi } from './bolum-listesi.js?v=22';
+import { T } from './dil.js?v=23';
+import { evDunya } from './uygulama.js?v=23';
+import { gosteri } from './gosteri.js?v=23';
+import { D, SAYI, bitenSay, yildizTop } from './kayit.js?v=23';
+import { BOLUMLER } from './bolumler.js?v=23';
+import { bolumListesi } from './bolum-listesi.js?v=23';
 
 const bolumAdi = n => T(`${n}. bölüm: ${BOLUMLER[n - 1].ad[0]}`, `Level ${n}: ${BOLUMLER[n - 1].ad[1]}`);
 const hamleYazi = n => `${n} ${T('hamle', n === 1 ? 'move' : 'moves')}`;
@@ -43,7 +43,7 @@ export default async (ic, k) => {
   if (k.sayfa === 'profil') kapat = await bolumleriGoster(ic, k.yol, kapat);
   // Arkadaki masa, Skorlar'daki gibi. Sahne açılamasa da liste okunur.
   let gitti = false, sahneKapat = null;
-  gosteri(evDunya(), { hiz: .7, kay: yat => yat ? [.02, -.06] : [0, .45] })
+  gosteri(evDunya(), { ic, hiz: .7, kay: yat => yat ? [.02, -.06] : [0, .45] })
     .then(v => { if (gitti) v?.kapat?.(); else sahneKapat = v?.kapat; }).catch(e => console.warn('sıralama sahnesi', e));
   return () => { gitti = true; sahneKapat?.(); kapat?.(); };
 };
