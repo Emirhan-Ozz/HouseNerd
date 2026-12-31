@@ -1,5 +1,23 @@
 # Hata günlüğü
 
+## Yeni temaların yayın öncesi denetimi (31.12.2026)
+
+Hatalar yeni tema kodundaydı, yayına çıkmadan bulundu. Dik tablet ve üst çubuk satırları eski BlockNerd'de de vardı. Denemeler oyunların `test/hiz-turu.mjs`'indedir.
+
+| Hata ve tekrarlama | Düzeltme |
+| --- | --- |
+| FastNerd, BlockNerd, TennisNerd: seçilen temanın dosyası hiç gelmez. | Perde ya da maç sonsuza dek bekliyordu. En çok 8 saniye beklenir, açık tema kullanılır, günlük hak gitmez. |
+| BlockNerd, TennisNerd: tema inerken başka sayfaya geçilir. | Geç gelen sayfa sahneyi, TennisNerd'de günlük hakkı da alıyordu. Bırakılan sayfa artık durur. |
+| FastNerd, BlockNerd: çok tema gezilir. | Bellekten çıkan dünyanın örgüleri ekran kartında kalıyordu, siliniyor. |
+| BlockNerd: 29 Ekim ve 23 Nisan, yatay iPad. | Bayrak ve tarih oyunda hiç görünmüyordu, puan kartının altına kondu. |
+| BlockNerd: dik tablette bölüm sayfası. | Tahta görünmüyordu (768, 820 ve 1024 piksel), görünür. |
+| BlockNerd: üç haneli yıldızla 412 pikselden dar telefon. | Ayar düğmesi ikinci satıra düşüyordu, tek satırda kalır. |
+| TennisNerd: Güverte'de geminin köpük izi. | Negatif sayının kuvveti alınıyordu, bazı ekran kartlarında bozulabilirdi. Kendisiyle çarpılıyor. |
+
+**Bilerek bırakıldı:** birkaç gölgelendiricide `smoothstep` sınırları büyükten küçüğe yazılı. Tanımı belirsiz sayılır, bu bilgisayarda doğru çizildi ve yayındaki eski kodda da var.
+
+**Denenmedi:** gerçek telefon, Safari, Firefox.
+
 ## Uçtan uca test (31.12.2026, ortak sürüm 33)
 
 `test/uctan.mjs` dokuz oyunu dört durumda baştan sona oynuyor: misafir, eski kayıtla gelen oyuncu, gerçek SQL'e bağlı üye, oyun ortasında ağ ve oturum kesintisi. "Kanıt" sütunu düzeltmeden önceki koddan (`cf8d6b6`) okundu. Orada 37 testin 18'i düştü; bunların bir kısmı testin kendi beklentisi ve bekleme süresiydi, aşağıdakiler gerçek hatalardı. Düzeltmeden sonra 37/37.
