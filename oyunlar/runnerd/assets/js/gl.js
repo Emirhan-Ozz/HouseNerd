@@ -14,12 +14,16 @@ export const M = {
 /** '#rrggbb' → doğrusal ışık değeri */
 export const dogrusal = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 
-export function program(gl, vs, fs, ad) {
-  const p = gl.createProgram(); for (const [t, k] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\n' + k); gl.compileShader(s); gl.attachShader(p, s); p[t] = s; }
-  ['aP', 'aN', 'aU', 'aC'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) { const s = [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].map(t => gl.getShaderInfoLog(p[t])).join('\n'); throw new Error(`gölgelendirici ${ad}: ${s || gl.getProgramInfoLog(p)}`); }
-  const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace('[0]', '')] = gl.getUniformLocation(p, name); } return { p, u };
+/** Derlemeyi başlatır. hazir(): sürücü bitirdi mi (soramıyorsa evet)   bitir(): bekler, adresleri toplar */
+export function programBasla(gl, vs, fs, ad) {
+  const p = gl.createProgram(), ek = gl.getExtension('KHR_parallel_shader_compile'), g = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, k]) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\n' + k); gl.compileShader(s); gl.attachShader(p, s); return s; });
+  ['aP', 'aN', 'aU', 'aC', 'iA', 'iB', 'iC', 'iT'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p);
+  return { hazir: () => !ek || gl.getProgramParameter(p, ek.COMPLETION_STATUS_KHR), sil: () => gl.deleteProgram(p), bitir() {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(`gölgelendirici ${ad}: ${g.map(s => gl.getShaderInfoLog(s)).join('\n') || gl.getProgramInfoLog(p)}`); for (const s of g) gl.deleteShader(s);
+    const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace('[0]', '')] = gl.getUniformLocation(p, name); } return { p, u };
+  } };
 }
+export const program = (...a) => programBasla(...a).bitir();
 
 /** Örgü kurucu: parçalar tek listede birikir, renk ve malzeme köşelerde taşınır, hepsi tek çizimde gider */
 export class Orgu {

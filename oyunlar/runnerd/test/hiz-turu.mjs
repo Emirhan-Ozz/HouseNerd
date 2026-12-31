@@ -136,6 +136,64 @@ test('Yarış: sekme ve geri tuşu, çıkarken son tam puan bir kez kaydedilir',
   assert.deepEqual(await s.al("JSON.parse(localStorage.getItem('nerd-1')).yaris.ben"), { p: 80, b: 1 });
 });
 
+test('Şehirler: yalnız seçilen iner, karışıkta sıradaki koşarken hazırlanır', async t => {
+  const s = await ac(t, masa);
+  const inen = "[...new Set(performance.getEntriesByType('resource').map(r => r.name.match(/sehir-([\\w-]+)\\.js/)?.[1]).filter(Boolean))].sort().join()";
+  assert.equal(await s.al(inen), '');
+  const tema = async ad => {
+    await s.al(`D.tema = '${ad}'; sakla()`);
+    await s.olana(`JSON.parse(localStorage.getItem('runnerd-1'))?.tema === '${ad}'`);
+    await s.yenile();
+    await s.al(`import('./test/surucu.js').then(m => m.kur())`);
+    await s.olana("!!document.querySelector('.kapi')");
+  };
+  await tema('yilbasi'); // eski kayıt Laponya'da açılır
+  assert.equal(await s.al('S.temaAd'), 'xmas');
+  assert.equal(await s.al(inen), 'ortak,xmas');
+  await tema('karisik');
+  const ilk = await s.al('S.temaAd');
+  assert.equal(await s.al(inen), ilk === 'istanbul' ? '' : [ilk, 'ortak'].sort().join());
+  await kos(s);
+  assert.equal(await s.al('S.k.tema'), ilk);
+  await s.olana('!!S.yedek && !S.sira.length');
+  assert.notEqual(await s.al('S.yedek === S.tema'), true);
+  assert.ok((await s.al(inen)).split(',').length <= 3);
+});
+
+test('Şehir hiç gelmezse ya da derlenemezse İstanbul açılır; günlük hak ancak koşu başlayınca gider', { timeout: 90_000 }, async t => {
+  sayfalar[adres + 'assets/js/sehir-gold.js'] = 'await new Promise(() => {}); export default {};';
+  t.after(() => { delete sayfalar[adres + 'assets/js/sehir-gold.js']; });
+  const s = await ac(t, masa);
+  const n = "(Object.values(D.gun)[0]?.n ?? 0)";
+  // menüde gölgelendiricisi bozuk şehir
+  await s.al(`import('./assets/js/sehir-forest.js' + new URL([...performance.getEntriesByType('resource')].find(r => /\\/sehir\\.js\\?/.test(r.name)).name).search).then(m => { m.default.glsl = { ...m.default.glsl, gok: 'bozuk;' }; })`);
+  assert.equal(await s.al(`import('./assets/js/sahnem.js' + new URL([...performance.getEntriesByType('resource')].find(r => /\\/sahnem\\.js\\?/.test(r.name)).name).search).then(m => m.temaGoster('forest'))`), false);
+  assert.equal(await s.al('S.temaAd'), 'istanbul');
+  // koşuda hiç gelmeyen şehir
+  await s.al(`D.tema = 'gold'; D.gun = {}; sakla(); location.hash = '#/kos?gun=1'; location.hash = '#/gunluk'`);
+  await s.olana("!!document.querySelector('.levha a[href^=\"#/kos\"], .levha button')");
+  await s.al(`location.hash = document.querySelector('.levha a[href^="#/kos"]').getAttribute('href')`);
+  await bekle(1500);
+  assert.equal(await s.al(n), 0, 'şehir beklenirken hak gitmemeli');
+  await s.olana("!!document.querySelector('#durBtn') && S.mod === 'kosu'", 15_000);
+  assert.equal(await s.al(n), 1);
+  assert.equal(await s.al('S.k.tema'), 'istanbul');
+});
+
+test('Anıta takılı bayrak, saat ve ışık yalnız kendi anıtıyla çizilir', async t => {
+  const s = await ac(t, masa);
+  for (const [tema, parca, anit] of [['ekim29', 'anBuyuk', /^an(Anit|Kale)$/], ['nisan23', 'oyBuyuk', /^oyMeclis$/], ['granite', 'edFlama', /^edKale$/], ['classic-dark', 'loAkrep', /^loKule$/], ['classic', 'paIsikci', /^paKuleG$/]]) {
+    const y = await s.al(`(async () => {
+      const m = await import('./assets/js/sahnem.js' + new URL([...performance.getEntriesByType('resource')].find(r => /\\/sahnem\\.js\\?/.test(r.name)).name).search);
+      if (!await m.temaGoster('${tema}')) return 'açılmadı';
+      const c = S.c, eski = c.koy, kotu = []; let gorulen = 0;
+      try { for (let s = 0; s < 2300; s += 4) { const l = []; c.koy = (ad, mt) => l.push([ad, mt[14]]); S.d.ciz(s, 1); const p = l.filter(x => x[0] === '${parca}'), a = l.find(x => ${anit}.test(x[0])); gorulen += p.length; if (p.length > 1 || p.length && (!a || Math.abs(a[1] - p[0][1]) > 40)) kotu.push(s); } } finally { delete c.koy; S.dunyaKur(1, 0); }
+      return gorulen > 100 ? kotu.join() : 'hiç çizilmedi';
+    })()`);
+    assert.equal(y, '', tema);
+  }
+});
+
 test('Serbest koşu: eski ve bozuk kayıt, tema, ceza, yenileme ve ESC', async t => {
   const s = await ac(t, masa);
   await s.olana("JSON.parse(localStorage.getItem('runnerd-1'))?.ogrendi === true");
@@ -164,19 +222,20 @@ test('Serbest koşu: eski ve bozuk kayıt, tema, ceza, yenileme ve ESC', async t
   await s.al("const e = new Event('beforeunload', { cancelable: true }); dispatchEvent(e); window.cikisSoruldu = e.defaultPrevented");
   assert.equal(await s.al('cikisSoruldu'), true);
   await s.olana("JSON.parse(localStorage.getItem('runnerd-1')).ist.ceza === 1");
+  const toplanan = await s.al('S.k.simit'); // sokak rastgele: canlanınca yolda bir simit kapılmış olabilir
   const sonuc = await s.al(`(() => {
     dispatchEvent(new PageTransitionEvent('pagehide'));
     const kayit = JSON.parse(localStorage.getItem('runnerd-1'));
     return { simit: kayit.simit, kosu: kayit.ist.kosu };
   })()`);
-  assert.deepEqual(sonuc, { simit: 400, kosu: 1 });
+  assert.deepEqual(sonuc, { simit: 400 + toplanan, kosu: 1 });
   await s.komut('Network.emulateNetworkConditions', {
     offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
   });
   await s.al('window.eski = true');
   await s.komut('Page.reload');
   await s.olana("!window.eski && !!document.querySelector('#durBtn')");
-  assert.equal(await s.al("JSON.parse(localStorage.getItem('runnerd-1')).simit"), 400);
+  assert.equal(await s.al("JSON.parse(localStorage.getItem('runnerd-1')).simit"), 400 + toplanan);
 });
 
 test('3000 m, kare süresi ve bellek', { skip: !process.env.RUNNERD_OLC }, async t => {

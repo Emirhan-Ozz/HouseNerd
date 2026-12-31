@@ -246,7 +246,8 @@ Bir adada on sekiz küçük oyun. Oyun fikirlerinin çoğu `DeenizAcar/Mbp281Pro
 | --- | --- |
 | `motor.js`, `parkur.js` | Koşunun kuralları ve parkur üreticisi. Ekranı bilmezler; aynı tohum herkese aynı sokağı verir. `Surucu` parkuru kendi kendine koşar |
 | `gl.js`, `cizer.js`, `orgu.js`, `atlas.js` | WebGL2 çizici, gölge, 3B modelleri kuran araçlar, tabela ve yüz dokuları |
-| `mekan.js`, `esyalar.js`, `esyalar2.js`, `dunya.js`, `kosan.js`, `kilik.js` | Beş tema ve mekânları, araçlar ve engeller, sokağın dizilişi, Nerdy'nin 3B hâli |
+| `mekan.js`, `esyalar.js`, `esyalar2.js`, `dunya.js`, `kosan.js`, `kilik.js` | Şehir listesi ve semtler, araçlar ve engeller, sokağın dizilişi, Nerdy'nin 3B hâli |
+| `sehir.js`, `sehir-<tema>.js`, `sehir-ortak.js` | İstanbul'dan başka on dört şehir: her birinin binaları, yolu, göğü ve şarkısı kendi dosyasında. Yalnız seçilen iner; "Karışık"ta sıradaki koşarken hazırlanır |
 | `sahne.js`, `sahnem.js` | Kamera, koşunun oynatılması, sayfa değişince aynı kalan tek tuval |
 | `sayfa-*.js`, `hud.js`, `uygulama.js` | Ana sayfa, koşu, Günün Koşusu, görevler, dolap, defter, meydan okuma; göstergeler; menü ve ayarlar |
 | `gorevler.js`, `guc.js`, `kiyafet.js`, `cikartma.js` | 40 görev takımı ve kalıcı çarpan, güçler (altı kademe), 62 kıyafet, 36 çıkartma |

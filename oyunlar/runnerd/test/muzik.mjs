@@ -1,5 +1,6 @@
 // Müzik denetimi: node test/muzik.mjs — her şarkının her bölümü sahte bir ses kartında çalınır; bozuk sayı, geçmişe konan nota, çok fazla ses var mı
-import { Muzik, SARKI } from '../assets/js/muzik.js'; import { LISTE, ac as notaAc } from '../assets/js/sarkilar.js'; import { TEMA } from '../assets/js/mekan.js';
+import { Muzik, SARKI } from '../assets/js/muzik.js?v=25'; import { LISTE, ac as notaAc } from '../assets/js/sarkilar.js?v=25'; import { TEMA } from '../assets/js/mekan.js?v=25'; import { DOSYA, sehirYukle } from '../assets/js/sehir.js?v=25';
+for (const id in DOSYA) await sehirYukle(id);
 let ok = 0, kotu = 0; const bak = (k, m) => { if (k) ok++; else { kotu++; if (kotu < 30) console.log('  ✗', m); } };
 function kart() {
   const K = { currentTime: 0, sampleRate: 8000, ses: 0, hata: [], frekans: [] }, sayi = (...l) => l.forEach(x => { if (!Number.isFinite(x)) K.hata.push('sayı değil'); }), par = (v = 0) => ({ value: v, setValueAtTime(x, t) { sayi(x, t); }, linearRampToValueAtTime(x, t) { sayi(x, t); }, exponentialRampToValueAtTime(x, t) { sayi(x, t); if (!(x > 0)) K.hata.push('üstel iniş sıfıra'); }, setTargetAtTime(x, t, s) { sayi(x, t, s); if (!(s > 0)) K.hata.push('süre sabiti'); }, cancelScheduledValues(t) { sayi(t); } });
@@ -12,5 +13,5 @@ for (const ad in SARKI) {
 }
 // mekân geçişi: yeni şarkı ölçü sonunda girer, eskisi sonra kaldığı bölümün ardından sürer
 { const K = kart(), m = new Muzik(K, {}); m.basla('istanbul', 0); m.cal_(); const l = []; for (; K.currentTime < 90; K.currentTime += .06) { const n = Math.floor(K.currentTime / 18); m.basla('istanbul', [0, 3, 0, 7, 0][n]); m.planla(K.currentTime + .28); if (l.at(-1)?.[0] !== m.sarki.ad) l.push([m.sarki.ad, m.h.b, +(K.currentTime % 18).toFixed(1)]); } bak(l.map(x => x[0]).join() === 'mahalle,gececarsi,mahalle,lunapark,mahalle', 'geçiş sırası ' + JSON.stringify(l)); bak(l[2][1] !== l[0][1], 'şarkı başa döndü'); bak(l.slice(1).every(x => x[2] < 9), 'geçiş geç kaldı ' + JSON.stringify(l)); bak(!K.hata.length, 'geçiş: ' + K.hata[0]); }
-for (const t in TEMA) bak(LISTE[t]?.every(a => SARKI[a]), t + ' temasının şarkısı yok'); bak(Object.values(LISTE).flat().length === Object.keys(SARKI).length, 'çalınmayan şarkı var');
+for (const t in TEMA) bak(LISTE[t]?.every(a => SARKI[a]), t + ' temasının şarkısı yok'); bak(new Set(Object.values(LISTE).flat()).size === Object.keys(SARKI).length, 'çalınmayan şarkı var');
 console.log(`${Object.keys(SARKI).length} şarkı, ${ok} denetim geçti, ${kotu} sorun`); process.exit(kotu ? 1 : 0);
