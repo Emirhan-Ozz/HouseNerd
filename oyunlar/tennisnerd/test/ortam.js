@@ -7,7 +7,7 @@ import { duzenek } from '../../../test/tarayici.mjs';
 export const yol = '/oyunlar/tennisnerd/';
 const onceki = process.env.TENNISNERD_ONCE;
 const eskisi = y => execFileSync('git', ['show', `${onceki}:${y}`], { maxBuffer: 1 << 26 });
-const sayfalar = {};
+export const sayfalar = {};
 if (onceki) {
   const dosyalar = execFileSync('git', ['diff', '--name-only', onceki, '--', 'oyunlar/tennisnerd', 'oyunlar/ortak'], { encoding: 'utf8' });
   for (const y of dosyalar.trim().split(/\r?\n/).filter(y => y && !y.includes('/test/'))) sayfalar['/' + y] = eskisi(y);

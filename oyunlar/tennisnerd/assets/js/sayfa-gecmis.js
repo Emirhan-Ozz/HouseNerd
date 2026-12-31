@@ -1,5 +1,5 @@
 // Maç geçmişi: bu tarayıcıda oynanan bütün maçlar, spora ve rakibe göre süzülür.
-import { odaAc, vitrin } from './oda.js?v=24'; import { T } from './dil.js?v=24'; import { macGorunumu, bicimGrubu } from './gecmis-gorunumu.js?v=24'; import { sahipKim } from './mac-gecmisi.js?v=24';
+import { odaAc, vitrin } from './oda.js?v=25'; import { T } from './dil.js?v=25'; import { macGorunumu, bicimGrubu } from './gecmis-gorunumu.js?v=25'; import { sahipKim } from './mac-gecmisi.js?v=25';
 import { gecmis } from '../../../ortak/js/sonuc.js?v=34';
 
 const BOYUT = 25;
@@ -32,5 +32,5 @@ export default async function (ana, { baslik }) {
     if (!ana.isConnected) return;
     maclar = l.flat().filter(macMi).sort((a, b) => b.t - a.t); hazir = true; alan.removeAttribute('aria-busy'); ciz();
   });
-  await odaAc(); vitrin('ana');
+  await odaAc(); if (!ana.isConnected) return null; vitrin('ana');
 }

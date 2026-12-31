@@ -329,7 +329,7 @@ Sonu olmayan üç boyutlu dövüş (roguelite): sayfa sayfa gelen kötüler, kon
 | `fizik.js`, `kural.js`, `motor.js` | Topun uçuşu, falsosu ve sekmesi; iki sporun sayısı; maçın kendisi. Ekranı bilmezler, saniyede 240 adım |
 | `rakip.js`, `rakipler.js` | Bilgisayar oyuncu ve on dört rakibin huyu, gücü, sözleri |
 | `sahne.js`, `isle.js`, `malzeme.js`, `efekt.js`, `gok.js` | Üç boyutlu sahne, kameralar, tekrarlar, seyirci, gökyüzü |
-| `dunyalar.js`, `dunyalar2.js`, `dunya-ad.js`, `kurucu.js` | On dört kort ve masa: eşyalar, zeminin topa etkisi, adlar |
+| `kortlar.js`, `kort/<kimlik>.js`, `kort/bayrak.js`, `kurucu.js`, `dunya-ad.js` | On dört kort ve masa: her birinin yeri, eşyası ve göğü kendi dosyasında, yalnız seçilince iner. Adlar, renkler ve zeminin topa etkisi (`e`, `mu`; oyunu etkiler, değiştirilmez) `dunya-ad.js`'te |
 | `nerdy3b.js`, `raket.js`, `sapka.js`, `esya.js` | Oyuncular, raketler, kılıklar, şapkalar |
 | `akis.js`, `hud.js`, `girdi.js`, `dril.js` | Maçın akışı (ağır çekim, tekrar, çizgi incelemesi), göstergeler, fare/dokunma/klavye/oyun kolu, antrenmanlar |
 | `canli.js`, `sayfa-canli.js` | Arkadaşla canlı maç. WordNerd'in Supabase projesinin anlık yayın kanalı; veritabanına yazmaz |

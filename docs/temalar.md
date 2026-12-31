@@ -54,7 +54,7 @@ Emirhan'ın isteği (30.12.2026): temaların adı oyunlarda çoğunlukla ortak k
 | Altın | Kumbara: paralar, saat çarkları | Kuyumcu: külçe, altın yaldızlı çatlak | Güneş tapınağı: altın basamaklar, sarmaşık |
 | Yıldız Tozu | Tavandaki yıldızlar: gece lambası, asılı gezegenler | Göktaşı: kristal kesit, küçük gökada | Satürn'ün halkası: buz taşları, uydular |
 | 29 Ekim | Bayram sofrası ve vitrin: küçük bayraklar, fener alayı | Çini atölyesi: lale, karanfil, kırmızı beyaz | Boğaz'da duba: köprü, vapurlar, havai fişek |
-| 23 Nisan | Doğum günü masası: pasta, mum, balon | Origami: katlanmış renkli kâğıt, turna | Şişme park: kaydırak, uçurtma, balon |
+| 23 Nisan | Doğum günü masası: pasta, mum, balon | Origami: katlanmış renkli kâğıt, turna | Atlıkarınca: tahta atlar, dönme dolap, okul |
 | X-mas | Ağacın altı: paketler, oyuncak tren, ışık | Kurabiye: zencefil, krema, şeker | Buzdağı: kutup ışığı, penguen seyirciler |
 
 ## Yapılırken

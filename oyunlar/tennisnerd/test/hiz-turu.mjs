@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { setTimeout as bekle } from 'node:timers/promises';
-import { ac, adresten, ana, D, git, ilkRakip, kanca, kayit, macSayisi, macta, masa, oyun, telefon } from './ortam.js';
+import { readFile } from 'node:fs/promises';
+import { duzenek } from '../../../test/tarayici.mjs';
+import { ac, adresten, ana, AYAR, D, git, ilkRakip, kanca, kayit, macSayisi, macta, masa, oyun, sayfalar, telefon, yol } from './ortam.js';
 
 before(D.ac);
 after(D.kapat);
@@ -216,7 +218,8 @@ test('canlı maç: biten maçın sayfası yenilenince karne ikinci kez artmaz', 
 
 /* ---------- bellek ---------- */
 /** On dört kortu iki sporda kurup birer kare çizer; sonra three.js'in tuttuğu kaynakları sayar */
-const kortTuru = s => s.al(`${oyun('dunya-ad')}.then(async ({ TEMALAR }) => { const { oda, vitrin } = await ${oyun('oda')}, sure = [];
+const kortTuru = s => s.al(`${oyun('dunya-ad')}.then(async ({ TEMALAR }) => { const { oda, vitrin } = await ${oyun('oda')}, sure = [], al = await ${oyun('kortlar')}.then(q => q.kortAl, () => null);
+  if (al) await Promise.all(TEMALAR.map(d => al(d).catch(() => null)));
   for (const spor of ['tenis', 'masa']) for (const d of TEMALAR) { const t = performance.now(); vitrin('ana', { d, spor }); oda.kare(1 / 60); sure.push(performance.now() - t); }
   const b = oda.sahne.r.info.memory; return { kort: sure.length, geo: b.geometries, doku: b.textures, program: oda.sahne.r.info.programs.length, ms: Math.round(sure.reduce((a, q) => a + q) / sure.length) }; })`);
 
@@ -227,6 +230,69 @@ test('Kort değiştirdikçe three.js kaynakları birikmez', { timeout: 120_000 }
   assert.ok(l[2].geo - l[1].geo <= 2, `geometri birikiyor: ${l.map(q => q.geo).join(' → ')}`);
   assert.ok(l[2].doku - l[1].doku <= 2, `doku birikiyor: ${l.map(q => q.doku).join(' → ')}`);
   assert.equal(l[2].program, l[1].program, 'gölgelendirici birikiyor');
+});
+
+test('Yalnız seçili kortun dosyası iner; tema değişince yenisi gelir ve kort değişir', async t => {
+  const s = await ac(t), inen = () => s.al(`performance.getEntriesByType('resource').map(q => q.name.match(/\\/js\\/kort\\/([\\w-]+)\\.js/)?.[1]).filter(q => q && q !== 'bayrak')`);
+  const ilk = await s.al('document.documentElement.dataset.theme'), yeni = ilk === 'aqua' ? 'neon' : 'aqua';
+  await s.olana(`document.documentElement.dataset.kort === '${ilk}'`, 20_000);
+  assert.deepEqual([...new Set(await inen())], [ilk]);
+  await s.al(`(document.documentElement.dataset.theme = '${yeni}', document.dispatchEvent(new CustomEvent('wn:themechange')), 1)`);
+  await s.olana(`document.documentElement.dataset.kort === '${yeni}'`, 20_000);
+  assert.deepEqual([...new Set(await inen())].sort(), [ilk, yeni].sort());
+  assert.equal(await s.al(`${oyun('oda')}.then(({ oda }) => oda.dunya)`), yeni);
+});
+
+const KORT = id => `${yol}assets/js/kort/${id}.js`;
+/** Kort dosyası testte birak() denene kadar gelmez */
+async function geciken(t, id) {
+  t.after(() => { delete sayfalar[KORT(id)]; delete sayfalar[KORT(id + '-asil')]; });
+  sayfalar[KORT(id + '-asil')] = await readFile(new URL(`../assets/js/kort/${id}.js`, import.meta.url), 'utf8');
+  sayfalar[KORT(id)] = `await new Promise(r => { globalThis.birak = r; }); const m = await import('./${id}-asil.js'); export default m.default;`;
+}
+
+test('Kortun dosyası gelmezse maç açık olan kortta başlar, inince kort yerine geçer', { timeout: 60_000 }, async t => {
+  await geciken(t, 'ruby');
+  const s = await ac(t), ilk = await s.al('document.documentElement.dataset.kort');
+  await git(s, 'mac/iki?k=ruby');
+  await macta(s);
+  assert.deepEqual(await s.al('[document.documentElement.dataset.kort, A.c.dunya, document.documentElement.classList.contains("oyunda")]'), [ilk, 'ruby', true]);
+  await s.al('birak()');
+  await s.olana(`document.documentElement.dataset.kort === 'ruby'`, 10_000);
+  assert.deepEqual(await s.al(`${oyun('oda')}.then(({ oda }) => [oda.dunya, String(oda.hata || ''), A.kapandi || false])`), ['ruby', '', false]);
+});
+
+test('Kort beklenirken geri çıkılırsa bırakılan maç açılan sayfanın sahnesini almaz', async t => {
+  await geciken(t, 'ruby');
+  const s = await ac(t);
+  await git(s, 'mac/iki?k=ruby');
+  await s.olana('!!globalThis.birak', 8000);
+  await git(s, 'karne');
+  await s.olana(`document.documentElement.dataset.sayfa === 'karne' && !!document.querySelector('.sayilar')`, 8000);
+  await bekle(500);
+  await s.al(`${oyun('oda')}.then(({ oda }) => { window.oncekiKare = oda.kare; window.A = null; birak(); })`);
+  await bekle(1500);
+  assert.deepEqual(await s.al(`${oyun('oda')}.then(({ oda }) => [oda.kare === window.oncekiKare, !!window.A, document.documentElement.classList.contains('oyunda'), document.documentElement.dataset.kort !== 'ruby'])`), [true, false, false, true]);
+});
+
+test('Hiçbir kort inmezse perde kalkar ve neden yazılır', { timeout: 60_000 }, async t => {
+  const hepsi = ['classic', 'classic-dark', 'aqua', 'neon', 'granite', 'chill', 'ruby', 'forest', 'retro', 'gold', 'stardust', 'ekim29', 'nisan23', 'xmas'];
+  t.after(() => { for (const id of hepsi) delete sayfalar[KORT(id)]; });
+  for (const id of hepsi) sayfalar[KORT(id)] = 'await new Promise(() => {}); export default {};';
+  const sessiz = duzenek({ sayfalar, konsol: false }); await sessiz.ac(); // hata ekranı nedenini konsola yazar
+  const { ac: yeni } = await sessiz.tarayici(t); t.after(() => sessiz.kapat());
+  const s = await yeni(yol, { ekran: masa, hazir: "!!document.querySelector('.menu nav a')" });
+  await s.olana("/Sayfa açılamadı|Could not open the page/.test(document.querySelector('#main').textContent) && !document.querySelector('#perde:not(.git)')", 25_000);
+});
+
+test('Az hareket açıkken kort durur', async t => {
+  const s = await ac(t), fark = () => s.al(`(async () => { const { oda } = await ${oyun('oda')}, r = oda.sahne.r, gl = r.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight >> 1, al = () => { oda.kare(1 / 60); const p = new Uint8Array(W * H * 4); gl.readPixels(0, H, W, H, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; }; for (let i = 0; i < 20; i++) oda.kare(1 / 60); const a = al(); for (let i = 0; i < 60; i++) oda.kare(1 / 60); const b = al(); let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) n++; return n / (W * H); })()`);
+  const durgun = await fark();
+  await s.al(`Promise.all([${oyun('kayit')}, ${oyun('oda')}]).then(([{ D }, { ayarKur }]) => { D.ayar.sakin = false; document.documentElement.classList.remove('sakin'); ayarKur(); })`);
+  const canli = await fark();
+  if (process.env.TENNISNERD_OLC) console.log('# hareket', durgun, canli);
+  assert.ok(durgun < .02, `durgun değil: ${durgun}`);
+  assert.ok(canli > durgun * 2, `hareket açılınca kort canlanmıyor: ${canli}`);
 });
 
 test('Pencere boyu değiştikçe doku birikmez', async t => {

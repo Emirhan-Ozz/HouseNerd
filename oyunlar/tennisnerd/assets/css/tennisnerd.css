@@ -1,35 +1,35 @@
 /* TennisNerd: arayüz kort boyasıyla çizilir. Düz renk, kalın beyaz çizgi, köşeler keskin; tek yuvarlak şey toptur (ana düğme). Renkler arka plandaki 3D korttan gelir. */
 :root { --bf: 'Anybody', 'Arial Black', Impact, sans-serif; --gf: 'Albert Sans', system-ui, sans-serif; --bar: 60px; --top: #dfff3f; --ty: #1c2606; --yay: cubic-bezier(.2, 1.5, .4, 1); --topdoku: radial-gradient(circle at -13px 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px), radial-gradient(circle at calc(100% + 13px) 50%, transparent 29px, #fff 30px 32.5px, transparent 33.5px); color-scheme: dark }
-:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=24"); }
+:root { --klasik-desen: url("../../tennisnerd/assets/img/tenis-deseni.svg?v=25"); }
 /* koyulaştırılmış kort renkleri: üstlerine beyaz yazı okunur (en az 4,9'a 1) */
-[data-theme=classic] { --kort: #367c50; --dis: #2f6f86; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #143028 }
-[data-theme=nisan23] { --kort: #2872ab; --dis: #71608a; --masa: #a0538b; --vurgu: #ffd23f; --koyu: #12406b }
-[data-theme=chill] { --kort: #936649; --dis: #8d5c3f; --masa: #b05045; --vurgu: #ff6f5e; --koyu: #5a2f2a }
-[data-theme=forest] { --kort: #437b32; --dis: #397433; --masa: #2f7d4f; --vurgu: #ffe27a; --koyu: #16301a }
-[data-theme=aqua] { --kort: #127896; --dis: #0d6f93; --masa: #9b615e; --vurgu: #ff8a6a; --koyu: #06344d }
-[data-theme=retro] { --kort: #5b2fa8; --dis: #2b1552; --masa: #bf3d7f; --vurgu: #ff5fa8; --koyu: #1c0d38 }
-[data-theme=xmas] { --kort: #477492; --dis: #386b96; --masa: #c8262f; --vurgu: #ff5a5a; --koyu: #0f2c4a }
-[data-theme=classic-dark] { --kort: #2456a8; --dis: #16335f; --masa: #1f55b8; --vurgu: #7ed482; --koyu: #0b1526 }
-[data-theme=ruby] { --kort: #bf472e; --dis: #8f2a2c; --masa: #7d1024; --vurgu: #ffc83d; --koyu: #3d0d18 }
-[data-theme=ekim29] { --kort: #c4202f; --dis: #7d1220; --masa: #c4202f; --vurgu: #ffffff; --koyu: #3a0710 }
-[data-theme=granite] { --kort: #5d6878; --dis: #434c5a; --masa: #3a4a5c; --vurgu: #8fd8ff; --koyu: #171c26 }
-[data-theme=neon] { --kort: #1b1a4a; --dis: #120f30; --masa: #1b1a4a; --vurgu: #23f0ff; --koyu: #080618 }
-[data-theme=stardust] { --kort: #5a63b0; --dis: #62667f; --masa: #4a54b0; --vurgu: #ffd27a; --koyu: #0c0f28 }
-[data-theme=gold] { --kort: #926720; --dis: #7a5220; --masa: #1f5fa8; --vurgu: #ffe27a; --koyu: #2f1c08 }
-[data-kort=classic] { --kort: #367c50; --dis: #2f6f86; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #143028 }
-[data-kort=nisan23] { --kort: #2872ab; --dis: #71608a; --masa: #a0538b; --vurgu: #ffd23f; --koyu: #12406b }
-[data-kort=chill] { --kort: #936649; --dis: #8d5c3f; --masa: #b05045; --vurgu: #ff6f5e; --koyu: #5a2f2a }
-[data-kort=forest] { --kort: #437b32; --dis: #397433; --masa: #2f7d4f; --vurgu: #ffe27a; --koyu: #16301a }
-[data-kort=aqua] { --kort: #127896; --dis: #0d6f93; --masa: #9b615e; --vurgu: #ff8a6a; --koyu: #06344d }
-[data-kort=retro] { --kort: #5b2fa8; --dis: #2b1552; --masa: #bf3d7f; --vurgu: #ff5fa8; --koyu: #1c0d38 }
-[data-kort=xmas] { --kort: #477492; --dis: #386b96; --masa: #c8262f; --vurgu: #ff5a5a; --koyu: #0f2c4a }
-[data-kort=classic-dark] { --kort: #2456a8; --dis: #16335f; --masa: #1f55b8; --vurgu: #7ed482; --koyu: #0b1526 }
-[data-kort=ruby] { --kort: #bf472e; --dis: #8f2a2c; --masa: #7d1024; --vurgu: #ffc83d; --koyu: #3d0d18 }
-[data-kort=ekim29] { --kort: #c4202f; --dis: #7d1220; --masa: #c4202f; --vurgu: #ffffff; --koyu: #3a0710 }
-[data-kort=granite] { --kort: #5d6878; --dis: #434c5a; --masa: #3a4a5c; --vurgu: #8fd8ff; --koyu: #171c26 }
-[data-kort=neon] { --kort: #1b1a4a; --dis: #120f30; --masa: #1b1a4a; --vurgu: #23f0ff; --koyu: #080618 }
-[data-kort=stardust] { --kort: #5a63b0; --dis: #62667f; --masa: #4a54b0; --vurgu: #ffd27a; --koyu: #0c0f28 }
-[data-kort=gold] { --kort: #926720; --dis: #7a5220; --masa: #1f5fa8; --vurgu: #ffe27a; --koyu: #2f1c08 }
+[data-theme=classic] { --kort: #2f7a4a; --dis: #276d87; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #13313f }
+[data-theme=nisan23] { --kort: #2f62c4; --dis: #b83a76; --masa: #1f6f5f; --vurgu: #ffd23f; --koyu: #16306b }
+[data-theme=chill] { --kort: #7a5a9c; --dis: #96603f; --masa: #17737d; --vurgu: #ffb45e; --koyu: #3a2850 }
+[data-theme=forest] { --kort: #437b32; --dis: #86592f; --masa: #1f5f49; --vurgu: #ffe27a; --koyu: #1f2f16 }
+[data-theme=aqua] { --kort: #1a73ab; --dis: #8a5c34; --masa: #14508c; --vurgu: #ff8a6a; --koyu: #0d2a4d }
+[data-theme=retro] { --kort: #1b7572; --dis: #5a2173; --masa: #a5321f; --vurgu: #ff9a3d; --koyu: #270e36 }
+[data-theme=xmas] { --kort: #2a6aa6; --dis: #416f95; --masa: #1f6b46; --vurgu: #ff6a62; --koyu: #0f2c4a }
+[data-theme=classic-dark] { --kort: #2f5fbe; --dis: #2f4180; --masa: #7d2636; --vurgu: #ffc46a; --koyu: #131b38 }
+[data-theme=ruby] { --kort: #b03a30; --dis: #4a3a44; --masa: #23636f; --vurgu: #ffb03d; --koyu: #2b1115 }
+[data-theme=ekim29] { --kort: #b3202a; --dis: #1d3168; --masa: #1d3f8c; --vurgu: #ffffff; --koyu: #101c42 }
+[data-theme=granite] { --kort: #51677f; --dis: #6f6456; --masa: #8f2433; --vurgu: #9fdcff; --koyu: #1c2430 }
+[data-theme=neon] { --kort: #241e6c; --dis: #120e34; --masa: #1a1650; --vurgu: #23f0ff; --koyu: #0b0822 }
+[data-theme=stardust] { --kort: #8c3a78; --dis: #4f6796; --masa: #3a2a78; --vurgu: #ffd27a; --koyu: #160f30 }
+[data-theme=gold] { --kort: #1a765f; --dis: #865e2c; --masa: #7c2f26; --vurgu: #ffe27a; --koyu: #2b1c0d }
+[data-kort=classic] { --kort: #2f7a4a; --dis: #276d87; --masa: #1f6f8f; --vurgu: #ffd23f; --koyu: #13313f }
+[data-kort=nisan23] { --kort: #2f62c4; --dis: #b83a76; --masa: #1f6f5f; --vurgu: #ffd23f; --koyu: #16306b }
+[data-kort=chill] { --kort: #7a5a9c; --dis: #96603f; --masa: #17737d; --vurgu: #ffb45e; --koyu: #3a2850 }
+[data-kort=forest] { --kort: #437b32; --dis: #86592f; --masa: #1f5f49; --vurgu: #ffe27a; --koyu: #1f2f16 }
+[data-kort=aqua] { --kort: #1a73ab; --dis: #8a5c34; --masa: #14508c; --vurgu: #ff8a6a; --koyu: #0d2a4d }
+[data-kort=retro] { --kort: #1b7572; --dis: #5a2173; --masa: #a5321f; --vurgu: #ff9a3d; --koyu: #270e36 }
+[data-kort=xmas] { --kort: #2a6aa6; --dis: #416f95; --masa: #1f6b46; --vurgu: #ff6a62; --koyu: #0f2c4a }
+[data-kort=classic-dark] { --kort: #2f5fbe; --dis: #2f4180; --masa: #7d2636; --vurgu: #ffc46a; --koyu: #131b38 }
+[data-kort=ruby] { --kort: #b03a30; --dis: #4a3a44; --masa: #23636f; --vurgu: #ffb03d; --koyu: #2b1115 }
+[data-kort=ekim29] { --kort: #b3202a; --dis: #1d3168; --masa: #1d3f8c; --vurgu: #ffffff; --koyu: #101c42 }
+[data-kort=granite] { --kort: #51677f; --dis: #6f6456; --masa: #8f2433; --vurgu: #9fdcff; --koyu: #1c2430 }
+[data-kort=neon] { --kort: #241e6c; --dis: #120e34; --masa: #1a1650; --vurgu: #23f0ff; --koyu: #0b0822 }
+[data-kort=stardust] { --kort: #8c3a78; --dis: #4f6796; --masa: #3a2a78; --vurgu: #ffd27a; --koyu: #160f30 }
+[data-kort=gold] { --kort: #1a765f; --dis: #865e2c; --masa: #7c2f26; --vurgu: #ffe27a; --koyu: #2b1c0d }
 *, *::before, *::after { box-sizing: border-box }
 html { height: 100%; background: var(--koyu); -webkit-text-size-adjust: 100%; scrollbar-color: #fff6 transparent }
 body { margin: 0; min-height: 100dvh; font: 500 17px/1.45 var(--gf); color: #fff; background: none; overflow-x: hidden; -webkit-tap-highlight-color: transparent }
@@ -67,7 +67,7 @@ kbd { display: inline-block; font: 700 13px/1 var(--gf); border: 2px solid curre
 .yuz { width: 54px; height: 54px; flex: none } .yuz.iri { width: 92px; height: 92px }
 .yildizlar { display: inline-flex; gap: 1px } .yildizlar svg { width: 17px; height: 17px; fill: none; stroke: #fffc; stroke-width: 1.8 } .yildizlar .dolu { fill: var(--top); stroke: var(--top) }
 /* ---------- ana sayfa: menü bir kort ---------- */
-.ana-duz { min-height: calc(100dvh - var(--bar)); padding: 18px clamp(14px, 4vw, 64px) 26px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: 14px } .dev { font-size: clamp(44px, 7vw, 92px); font-stretch: 145%; line-height: .84; letter-spacing: -.035em; filter: drop-shadow(0 3px 0 var(--koyu)) } .dev i { color: var(--top) }
+.ana-duz { min-height: calc(100dvh - var(--bar)); padding: 18px clamp(14px, 4vw, 64px) 26px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: 14px } .dev { font-size: clamp(44px, 7vw, 92px); font-stretch: 145%; line-height: .84; letter-spacing: -.035em; filter: drop-shadow(0 3px 0 var(--koyu)); -webkit-text-stroke: .1em var(--koyu); paint-order: stroke fill } .dev i { color: var(--top) }
 .kortm { width: min(470px, 100%); display: grid; grid-template-columns: 44px 1fr 1fr 44px; grid-template-rows: 70px 86px 58px 92px 104px; border: 3px solid #fff; background: var(--kort) } .kortm > a, .k-oyna { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; text-align: center; transition: background .14s } .kortm > a:hover, .k-oyna:hover { background: #fff3 } .kortm b { font: italic 900 17px/1.05 var(--bf); font-stretch: 112%; display: block } .kortm small { font-weight: 600; font-size: 13.5px }
 .kortm > .k-yan { justify-content: flex-start; padding-top: 16px } .k-yan { grid-row: 1 / -1; background: var(--dis); flex-direction: column } .k-yan span { writing-mode: vertical-rl; font-weight: 750 } .k-sol { grid-column: 1; border-right: 3px solid #fff } .k-sol span { rotate: 180deg } .k-sag { grid-column: 4; border-left: 3px solid #fff } .k-arka { grid-column: 2 / 4; grid-row: 1; border-bottom: 3px solid #fff } .k-arka span { text-align: left } .k-k1, .k-k2 { grid-row: 2 } .k-k3, .k-k4 { grid-row: 4 } .kortm > :is(.k-k1, .k-k2, .k-k3, .k-k4) { flex-direction: column; gap: 4px } .k-k1, .k-k3 { grid-column: 2; border-right: 3px solid #fff } .k-k2, .k-k4 { grid-column: 3 } .k-yan { grid-row: 1 / 6 }
 .k-file { grid-column: 1 / -1; grid-row: 3; z-index: 2; margin: 0 -14px; display: grid; grid-template-columns: 1fr 1fr; border-top: 9px solid #fff; background: repeating-linear-gradient(90deg, #0008 0 2px, transparent 2px 9px), repeating-linear-gradient(#0008 0 2px, transparent 2px 9px), #0005; box-shadow: 0 8px 10px -4px #0006 } .k-file::before, .k-file::after { content: ''; position: absolute } .k-file button { border: 0; background: none; font: italic 900 19px/1 var(--bf); font-stretch: 122%; text-shadow: 0 1px 3px #000a } .k-file button[aria-pressed=true] { background: var(--top); color: var(--ty); text-shadow: none } .k-file button:not([aria-pressed=true]):hover { background: #fff3 }
@@ -107,7 +107,7 @@ kbd { display: inline-block; font: 700 13px/1 var(--gf); border: 2px solid curre
 .ralli { position: absolute; left: 50%; top: 14px; translate: -50% 0; display: flex; align-items: baseline; gap: 6px; padding: 5px 14px; background: var(--koyu); font-weight: 700 } .ralli b { font: italic 900 26px/1 var(--bf); font-stretch: 120% } .ralli.sicak b { color: var(--top) } .ralli[hidden] { display: none } @media (max-width: 700px) { .ralli { top: 122px } }
 .radar { position: absolute; right: 16px; top: 76px; display: flex; align-items: baseline; gap: 5px; padding: 6px 12px; background: var(--koyu); border-right: 6px solid var(--top); opacity: 0 } .radar b { font: italic 900 30px/1 var(--bf); font-stretch: 120% } .radar em { color: var(--top); font-weight: 800; margin-left: 5px } .radar.var { animation: radar 1.9s both } @keyframes radar { 0% { opacity: 0; transform: translateX(30px) } 10%, 80% { opacity: 1; transform: none } 100% { opacity: 0 } }
 .not { position: absolute; translate: -50% -100%; font: italic 900 21px/1 var(--bf); font-stretch: 118%; -webkit-text-stroke: 5px var(--koyu); paint-order: stroke fill; white-space: nowrap; animation: not .9s both } .not.mukemmel { color: var(--top); font-size: 28px } .not.iyi { color: #fff } .not:is(.erken, .gec, .uzak) { color: #ffb0a0 } .not.dal { color: #9fe0ff } @keyframes not { 0% { opacity: 0; transform: scale(.6) } 14% { opacity: 1; transform: scale(1.1) } 70% { opacity: 1 } 100% { opacity: 0; transform: translateY(-34px) } }
-.super { position: absolute; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 78px; text-align: center; font-weight: 750; font-size: 14px; text-shadow: 0 1px 4px #000 } .super svg { display: block; width: 78px } .super circle, .super path { fill: none } .super .st circle { fill: var(--koyu) } .super .st path { stroke: #fff7; stroke-width: 3 } .sz { stroke: var(--koyu); stroke-width: 9 } .sd { stroke: var(--top); stroke-width: 6; stroke-dasharray: 0 100; transform: rotate(-90deg); transform-origin: center; transition: stroke-dasharray .3s } .super.dolu .st circle { fill: var(--top) } .super.dolu .st path { stroke: #fff } .super.dolu svg { animation: nabiz .6s infinite alternate } @keyframes nabiz { to { transform: scale(1.1) } } .super.sag { left: auto; right: 16px }
+.super { position: absolute; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 78px; text-align: center; font-weight: 750; font-size: 14px; -webkit-text-stroke: 4px var(--koyu); paint-order: stroke fill } .super svg { display: block; width: 78px } .super circle, .super path { fill: none } .super .st circle { fill: var(--koyu) } .super .st path { stroke: #fff7; stroke-width: 3 } .sz { stroke: var(--koyu); stroke-width: 9 } .sd { stroke: var(--top); stroke-width: 6; stroke-dasharray: 0 100; transform: rotate(-90deg); transform-origin: center; transition: stroke-dasharray .3s } .super.dolu .st circle { fill: var(--top) } .super.dolu .st path { stroke: #fff } .super.dolu svg { animation: nabiz .6s infinite alternate } @keyframes nabiz { to { transform: scale(1.1) } } .super.sag { left: auto; right: 16px }
 .guc { position: absolute; left: 50%; bottom: 26px; width: min(260px, 44vw); height: 16px; translate: -50% 0; border: 2.5px solid #fff; background: var(--koyu); opacity: 0 } .guc.var { opacity: 1 } .guc i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--top) 60%, #ff7a3f) }
 .turler { position: absolute; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); display: grid; gap: 7px } .turler button { display: flex; align-items: center; gap: 8px; min-width: 104px; min-height: 42px; padding: 5px 12px; border: 2.5px solid #fff; background: var(--koyu); font-weight: 750 } .turler button[aria-pressed=true] { background: var(--top); color: var(--ty) } @media (pointer: coarse) { .turler kbd { display: none } .turler button { min-height: 50px; justify-content: center; min-width: 78px } }
 .ipucu { position: absolute; left: 50%; bottom: 60px; translate: -50% 0; width: max-content; max-width: min(560px, calc(100vw - 230px)); padding: 10px 18px; background: var(--koyu); border: 2.5px solid #fff; text-align: center; font-weight: 600 } .ipucu b { color: var(--top) } .ipucu[hidden] { display: none } @media (max-width: 700px) { .ipucu { bottom: 190px; max-width: calc(100vw - 40px) } }

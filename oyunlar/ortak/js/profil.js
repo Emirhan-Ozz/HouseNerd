@@ -317,7 +317,7 @@ export async function arkadasMaclari(alan, f, { T }) {
   // Kendi maç kartı olan oyunlar; yalnız o oyunun maçı varsa yüklenir.
   const kartlar = Object.fromEntries(await Promise.all(Object.entries({
     ballnerd: () => import('../../ballnerd/assets/js/gecmis-gorunumu.js?v=24'),
-    tennisnerd: () => import('../../tennisnerd/assets/js/gecmis-gorunumu.js?v=24'),
+    tennisnerd: () => import('../../tennisnerd/assets/js/gecmis-gorunumu.js?v=25'),
   }).filter(([o]) => maclar.some(m => m.oyun === o)).map(async ([o, al]) => [o, (await al()).macGorunumu])));
   if (!alan.isConnected || (uyeMi() ? ben().id : null) !== sahip) return;
   for (const k of Object.values(kartlar)) k.stilYukle();

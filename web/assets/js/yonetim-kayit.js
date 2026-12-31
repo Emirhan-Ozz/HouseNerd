@@ -61,7 +61,7 @@ export async function islemler(oyun, T) {
     }
     case 'tennisnerd': {
       const [{ RAKET, KILIK }, { RAKIP }] = await Promise.all([
-        import('../../../oyunlar/tennisnerd/assets/js/esya.js?v=24'), import('../../../oyunlar/tennisnerd/assets/js/rakipler.js?v=24'),
+        import('../../../oyunlar/tennisnerd/assets/js/esya.js?v=25'), import('../../../oyunlar/tennisnerd/assets/js/rakipler.js?v=25'),
       ]);
       const kilik = KILIK.map(k => ({ ...secenek(k.id, T(...k.ad)), kilit: k.sart ? 'k-' + k.id : k.id, alan: 'kilik', ilk: 'beyaz' }));
       const sapka = RAKIP.map(r => ({ ...secenek(r.dunya, T(`${r.ad} şapkası`, `${r.ad}’s hat`)), kilit: 'sapka-' + r.dunya, alan: 'sapka', ilk: '' }));
