@@ -234,7 +234,7 @@ html:not(.kendi) .kars .dug:not(.ana) { background: var(--surface); }
 
 /* ---------- oyunun içi: iki sayfa ögeli oyunun duvarı, rafı, tentesi (renkler hava-<tema>.js'ten) ve giriş, sonuç perdesi ---------- */
 html:not(.kendi) .oy { background: var(--bg-bottom); }
-html:not(.kendi) .mutfak { background: var(--hv-duvar) linear-gradient(var(--hv-duvar, #ffb98f) 0 58%, var(--hv-raf, #c47a3c) 58% 60%, var(--hv-acik, #ffdcb8) 60%); } html:not(.kendi) .mt-raf { background: var(--hv-raf, #a8632f); }
+html:not(.kendi) .mutfak { background: var(--hv-duvar, #ffcfa8) linear-gradient(var(--hv-duvar, #ffb98f) 0 58%, var(--hv-raf, #c47a3c) 58% 60%, var(--hv-acik, #ffdcb8) 60%); } html:not(.kendi) .mt-raf { background: var(--hv-raf, #a8632f); }
 html:not(.kendi) .pazar { background: var(--hv-duvar, #8fe0cf) radial-gradient(circle at 50% 120%, var(--hv-acik, #d9f7ee) 0 34%, var(--hv-duvar2, #b6ecdf) 34% 62%, transparent 62%); } html:not(.kendi) .pz-tente { background: repeating-linear-gradient(90deg, var(--krem) 0 60px, var(--hv-tente, var(--deniz2)) 60px 120px); } html:not(.kendi) .pz-tente::after { background: radial-gradient(circle at 30px 0, var(--krem) 26px, transparent 27px) 0 0 / 120px 26px, radial-gradient(circle at 30px 0, var(--hv-tente, var(--deniz2)) 26px, transparent 27px) 60px 0 / 120px 26px; }
 html:not(.kendi) :is(.giris, .son) { background: color-mix(in srgb, var(--bg-bottom) 62%, transparent); } html:not(.kendi) .oy-perde.sayim { background: color-mix(in srgb, var(--bg-bottom) 30%, transparent); }
 html:not(.kendi) .oy:has(:is(.giris, .son)) .oy-ust { background: linear-gradient(var(--bg-bottom) 65%, transparent); }

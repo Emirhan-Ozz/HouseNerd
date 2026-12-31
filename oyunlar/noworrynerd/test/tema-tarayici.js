@@ -5,7 +5,7 @@ import { after, before, describe, test } from 'node:test';
 import { setTimeout as bekle } from 'node:timers/promises';
 import { duzenek } from '../../../test/tarayici.mjs';
 
-const D = duzenek({ sayfalar: { '/bos.html': '<!doctype html><title>boş</title>' } });
+const D = duzenek({ sayfalar: { '/bos.html': '<!doctype html><title>boş</title>', '/oyunlar/noworrynerd/assets/js/hava-granite.js': 'await new Promise(() => {}); export default {};' /* hiç gelmeyen dosya */ } });
 const KAYIT = { dil: 'tr', ayar: { ses: false, bayram: true, gezin: false } }, TELEFON = { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 }, MASAUSTU = { width: 1280, height: 800 };
 // Sayım son belge isteğinden başlar: ilk açılışın (özel gün temasının) geç kalan istekleri karışmaz
 function inen(s) {
@@ -54,6 +54,16 @@ describe('NoWorryNerd adaları', () => {
       assert.equal(await s.al(yerler), once, tema);
       assert.ok(await s.al('Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) <= innerWidth'), tema + ' yatay taşıyor');
       assert.deepEqual(await s.al(`(async () => { const kotu = []; for (const a of document.querySelectorAll('.ada a')) { a.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(requestAnimationFrame); const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); if (!a.contains(e)) kotu.push(a.getAttribute('href')); } return kotu; })()`), [], tema + ' üstü kapalı yer');
+    }
+  });
+
+  test('oyun havası hiç gelmese ya da bulunamasa da oyun kendi renkleriyle açılır', { timeout: 90_000 }, async t => {
+    for (const tema of ['granite', 'yok-boyle-tema']) {
+      const s = await ac(t, 'aqua', '#/', { ekran: MASAUSTU });
+      await s.al(`(document.documentElement.dataset.theme = '${tema}', location.hash = '#/oyna/mutfak', 1)`);
+      await s.olana(`!!document.querySelector('.oy')`, 12_000);
+      await s.al(`(location.hash = '#/oyna/yengec', 1)`);
+      await s.olana(`!!window.WN?.oyunT && !!WN.sahne`, 12_000);
     }
   });
 

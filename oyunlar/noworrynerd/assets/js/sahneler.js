@@ -5,20 +5,22 @@ import { PI2, dai, eli, kut, cok, cz, gec, yer, bulut, koyu, acik, karis } from 
  *  duz: düz zemin, ışını · serit: çizgili duvar · ortu: örtü, tente · tahta · cim: zemin, koyu, açık · gece: üst, alt, tepe, su, saz · tas: mağara · bahce: çerçeve
  *  gunes(x, a, b, r, W): gökteki büyük şekil · uzak(x, W, ufuk): ufuk çizgisi · agac(x, yon): palmiyenin yerine geçen, tabanı (0,0), boyu 180 dolayı */
 export const HV = {};
-let havaSira = 0; // art arda tema değişince geç inen eski hava yenisinin üstüne yazmaz
-export async function havaKur(tema = globalThis.document?.documentElement.dataset.theme) {
-  const sira = ++havaSira, kendi = !tema || document.documentElement.classList.contains('kendi'), h = kendi ? {} : (await import(`./hava-${tema}.js?v=24`).catch(() => ({}))).default || {}; if (sira !== havaSira) return;
+// Yalnız son istek yazılır; beklerken tema değiştiyse yenisi istenir. Açık oyunun durağan zeminleri yeni renklerle bir daha çizilir.
+let havaSira = 0; const etkin = () => { const k = globalThis.document?.documentElement; return k && !k.classList.contains('kendi') && k.dataset.theme || ''; };
+export async function havaKur() {
+  const sira = ++havaSira, tema = etkin(), h = !tema ? {} : (await import(`./hava-${tema}.js?v=24`).catch(() => ({}))).default || {}; if (sira !== havaSira) return; if (tema !== etkin()) return havaKur();
   for (const k in HV) delete HV[k];
   Object.assign(HV, h);
   // Sayfa ögesiyle kurulan iki oyunun (Sahil Mutfağı, Yok mu İndirim?) duvarı, rafı ve tentesi de aynı renklerden
   const st = document.documentElement.style, y = (ad, d) => (h.duz ? st.setProperty('--hv-' + ad, d) : st.removeProperty('--hv-' + ad)), d = h.duz;
   y('duvar', d?.[1]); y('duvar2', d?.[0]); y('acik', d && acik(d[0], .5)); y('raf', d && odun('#a8632f')); y('tente', h.ortu);
+  const s = globalThis.WN?.sahne; if (s) { s.zeminler?.clear(); s.kirli = true; }
 }
 /** Oyunun ahşabı temanın ahşabına (kayasına, buzuna) döner; koyusu koyu, açığı açık kalır */
 export const odun = c => (HV.tahta ? karis(c, HV.tahta, .7) : c);
 export const ton = (c, renk, t = .5) => (renk ? karis(c, renk, t) : c);
-/** Tema oyun açıkken değişirse durağan zeminler yeni renklerle bir daha çizilir */
-globalThis.document?.addEventListener('wn:themechange', async () => { if (!document.querySelector('.oy')) return; await havaKur(); const s = globalThis.WN?.sahne; if (s) { s.zeminler?.clear(); s.kirli = true; } });
+/** Tema oyun açıkken değişirse */
+globalThis.document?.addEventListener('wn:themechange', () => { if (document.querySelector('.oy')) havaKur(); });
 export function isinlar(x, a, b, r, renk, n = 16, d = 0) { x.fillStyle = renk; x.beginPath(); for (let i = 0; i < n; i++) { const z = d + i * PI2 / n; x.moveTo(a, b); x.arc(a, b, r, z, z + Math.PI / n); x.closePath(); } x.fill(); }
 export function gunesHalka(x, a, b, r, l = ['#ffb25a', '#ffc65c', '#ffdc7a', '#fff0b0']) { l.forEach((c, i) => dai(x, a, b, r * (1 - i * .2), c)); }
 export function dalga(x, W, y, h, renk, genlik = 7, boy = 56, kay = 0) { x.fillStyle = renk; x.beginPath(); x.moveTo(0, y + h); x.lineTo(0, y); for (let i = -kay; i < W + boy; i += boy) x.quadraticCurveTo(i + boy / 2, y - genlik, i + boy, y); x.lineTo(W, y + h); x.fill(); }
