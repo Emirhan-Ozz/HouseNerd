@@ -14,7 +14,7 @@
   - 8BallNerd ve ChessNerd'de bilgisayara karşı maç, üye oynarsa artık sunucuya gider (skin açmak için; sıralamaları yok).
   - Sunucuda kaydı olmayan eski başarımlar skin açmaz, yeniden yapılmaları gerekir.
   - FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine sayılmaz; şart pencerede yazar.
-  - **BlockNerd'de eski bir hata düzeldi, yayındaki sitede duruyor:** Sonsuz'da 20 çizgi ödülü iki kez veriliyordu, sunucu böyle oyunları reddedebiliyor. Düzeltme yalnız bu dalda.
+  - **BlockNerd'de eski bir hata düzeldi, yayındaki sitede duruyor:** Sonsuz'da 20 çizgi ödülü iki kez veriliyordu, sunucu böyle oyunları reddedebiliyor. Düzeltme yalnız bu dalda, skinlerle birlikte yayınlanacak (Emirhan'ın kararı).
   - Kontrol: tam `node kontrol.mjs` 46 test dosyası, 176 sayfa açılışı, 0 sorun (579 sn; ortak testler artık ikişer koşar). SQL iki düzende 44/44, `test/uctan.mjs` 39/39. Denetimde bulunan hatalar `docs/hatalar.md`'nin başında. Gerçek telefon, Safari, Firefox ve canlı sunucu denenmedi.
 
 **Kalan beş oyunun temaları (31.12.2026)** BİTTİ, hepsi yayında. Yalnız temalar `main`'e ayrı kayıtlarla taşındı (orada NoWorryNerd 23, RunNerd 23, FastNerd 21, BlockNerd 22, TennisNerd 21, ortak 32); dalın geri kalanı yayında değildir. Sonraki birleştirmede `?v=` sayıları `main`'dekinden büyük kalmalı. Yalnız görüntü değişir: kural, puan, tohum ve kayıt biçimi aynıdır. Gerçek telefon, Safari ve Firefox denenmedi.

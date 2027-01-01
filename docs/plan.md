@@ -215,3 +215,4 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 01.01.2027: Başka oyuncunun ChessNerd profilinde "Kazandın" yerine kazanan rengin adı yazar.
 - 01.01.2027: Bilgisayara karşı biletli 8BallNerd maçında oyuncunun adı hesap adıyla kaydedilir ("Sen" ya da cihazdaki ad değil), çünkü bu geçmiş profilde herkese görünür.
 - 01.01.2027: FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine de sayılmaz (sıralamadaki kural). Oyun kendi çıkartmasını yine verir; farkı skinin şartı söyler. Toplam metreyi tarayıcıdan almak ya da devamı sunucuda oynatmak istenirse bu karar değişir.
+- 01.01.2027: BlockNerd'deki çift ödül düzeltmesi ayrıca yayınlanmaz, skinlerle birlikte çıkar. Emirhan karar verdi.
