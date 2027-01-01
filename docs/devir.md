@@ -2,22 +2,22 @@
 
 ## Emirhan'a devir (29.12.2026)
 
-- Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan işler `docs/gorevler.md`'de işaretsiz duruyor.
-- Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22, 23. maddeler en yenileri).
+- `gece/hesap-ve-liderlik` 01.01.2027'de `main`'e birleştirildi ve yayında. Yeni işe `main`'den başlanır. Kalan işler `docs/gorevler.md`'de işaretsiz duruyor.
+- Canlı veritabanı da güncel: 1-23. maddelerin hepsi kurulu, iki Edge işlevi yayında. Yedek, geri dönüş ve üye hesabıyla denenecekler `docs/emirhan.md` "Yayın" başlığında. Bundan eski notlardaki "canlıya uygulanmadı" ve "yayında değil" sözleri o günün durumudur.
 - Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
 
 ## Şu anki durum
 
-**Skinler (01.01.2027, dalda, yayında değil)** Profilin görünüşü artık yalnız NerdHouse ana sayfasında düzenlenir. Dokuz oyunun her biri 3 ücretsiz ve 7 başarımla açılan skin verir. Kurallar, çizim ölçüleri ve yeni skin ekleme: `docs/skinler.md`.
-  - Bitti: Skinler penceresi, 90 skinin çizimi, profil, sıralama, arama, arkadaş ve hesap ekranlarında görünüş, kilitleri sunucuda hesaplayan SQL, WordNerd tarafı (`WordNerdRevolution` deposunda `skinler` dalı; düzenleyici kalktı, "Skinler" düğmesi buraya getirir).
-  - Bekleyen: canlıya geçiş. Emirhan ve Deniz onayladı (01.01.2027), Supabase bağlantısı 02.01.2027'de kurulacak. Sıra `docs/emirhan.md` "Yayın günü sırası" başlığında.
+**Skinler (01.01.2027, yayında)** Profilin görünüşü artık yalnız NerdHouse ana sayfasında düzenlenir. Dokuz oyunun her biri 3 ücretsiz ve 7 başarımla açılan skin verir. Kurallar, çizim ölçüleri ve yeni skin ekleme: `docs/skinler.md`.
+  - Bitti: Skinler penceresi, 90 skinin çizimi, profil, sıralama, arama, arkadaş ve hesap ekranlarında görünüş, kilitleri sunucuda hesaplayan SQL, WordNerd tarafı (düzenleyici kalktı, "Skinler" düğmesi buraya getirir).
+  - Bekleyen: üye hesabıyla canlıda skin seçmek, iki üyeyle 8BallNerd ve TennisNerd maçı, yönetim panelindeki yeni sekmeler. Misafir olarak canlıda denendi, hata yok.
   - 8BallNerd ve ChessNerd'de bilgisayara karşı maç, üye oynarsa artık sunucuya gider (skin açmak için; sıralamaları yok).
   - Sunucuda kaydı olmayan eski başarımlar skin açmaz, yeniden yapılmaları gerekir.
   - FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine sayılmaz; şart pencerede yazar.
-  - **BlockNerd'de eski bir hata düzeldi, yayındaki sitede duruyor:** Sonsuz'da 20 çizgi ödülü iki kez veriliyordu, sunucu böyle oyunları reddedebiliyor. Düzeltme yalnız bu dalda, skinlerle birlikte yayınlanacak (Emirhan'ın kararı).
-  - Kontrol: tam `node kontrol.mjs` 46 test dosyası, 176 sayfa açılışı, 0 sorun (579 sn; ortak testler artık ikişer koşar). SQL iki düzende 44/44, `test/uctan.mjs` 39/39. Denetimde bulunan hatalar `docs/hatalar.md`'nin başında. Gerçek telefon, Safari, Firefox ve canlı sunucu denenmedi.
+  - **BlockNerd'de eski bir hata düzeldi, düzeltme yayında:** Sonsuz'da 20 çizgi ödülü iki kez veriliyordu, sunucu böyle oyunları reddedebiliyor.
+  - Kontrol: tam `node kontrol.mjs` 46 test dosyası, 176 sayfa açılışı, 0 sorun (579 sn; ortak testler artık ikişer koşar). SQL iki düzende 44/44, `test/uctan.mjs` 39/39. Denetimde bulunan hatalar `docs/hatalar.md`'nin başında. Gerçek telefon, Safari ve Firefox denenmedi.
 
-**Kalan beş oyunun temaları (31.12.2026)** BİTTİ, hepsi yayında. Yalnız temalar `main`'e ayrı kayıtlarla taşındı (orada NoWorryNerd 23, RunNerd 23, FastNerd 21, BlockNerd 22, TennisNerd 21, ortak 32); dalın geri kalanı yayında değildir. Sonraki birleştirmede `?v=` sayıları `main`'dekinden büyük kalmalı. Yalnız görüntü değişir: kural, puan, tohum ve kayıt biçimi aynıdır. Gerçek telefon, Safari ve Firefox denenmedi.
+**Kalan beş oyunun temaları (31.12.2026)** BİTTİ, hepsi yayında. Yalnız görüntü değişir: kural, puan, tohum ve kayıt biçimi aynıdır. Gerçek telefon, Safari ve Firefox denenmedi.
   - NoWorryNerd 24: her tema başka bir ada (Yelken koyu, Fener adası, Mercan atolü, Gece plajı, Fiyort, Çöl vahası, Yanardağ adası, Yağmur ormanı, Miami 86, Nil kıyısı, Ay tatil köyü, Boğaz, Lunapark adası, Kutup kıyısı). On sekiz oyunun gökyüzü, denizi ve ağacı da temaya uyar; kurallar ve kendi görünümü aynı. `tur-tarayici.js`'teki "Kelime Yağmuru" yatay telefon testi temalardan önce de kırmızıydı.
   - RunNerd 25: İstanbul aynı kaldı, yanına on dört şehir geldi (Paris, Londra gecesi, Venedik, Tokyo, Edinburgh, Marakeş, Pekin, Rize, Los Angeles 86, Kahire, Mars kolonisi, Ankara, Oyuncak şehir, Laponya). Eski kayıtta yilbasi Laponya'ya, bahar Oyuncak şehre gider. Örgülerde renk altı haneli yazılır, üç haneli renk modeli bozar. Tek sahne: `test/sahne.html?tema=<tema>&semt=<0-3>`.
   - FastNerd 23: on dört dünya baştan yapıldı, oyuncak araba kocaman bir evin içinde gider (Çocuk Odası, Gece Masası, Köpüklü Banyo, Kasanın İçi, Mutfak Tezgâhı, Kum Havuzu, Mücevher Kutusu, Çim Ormanı, Atari Kabini, Kumbara, Tavan Yıldızları, Bayram Sofrası, Pasta Masası, Ağacın Altı). Kimlikler, yıldız sınırları ve kayıtlar aynı. Yeni gölgelendirici `cizer.js`'teki listeye de yazılır, birlikte derlenirler.
