@@ -2,14 +2,11 @@
 // Pencerenin kendisi (geri tuşu, yarım form sorusu) hesap-ekran.js'teki kutu()'dur; yalnızca girili oyuncu açınca yüklenir.
 import { ikon } from './ikon.js?v=34';
 import { OYUNLAR } from './arkadas.js?v=34';
-import { PARCA, BASARIM } from './avatar-ad.js?v=34';
+import { renkVer, stilYukle, unvan, yuzCiz as avatarCiz } from './gorunum.js?v=34';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
-const RENKLI = ['skin', 'hairColor'];
-const TUR = { face: ['Yüz', 'Face'], skin: ['Ten', 'Skin'], hair: ['Saç', 'Hair'], hairColor: ['Saç rengi', 'Hair color'], outfit: ['Kıyafet', 'Outfit'],
-  hat: ['Şapka', 'Hat'], glasses: ['Gözlük', 'Glasses'], bg: ['Arka plan', 'Background'], frame: ['Çerçeve', 'Frame'] };
 
-export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
+export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, skinlereGit, pen }) {
   const ben = () => H.ben(), kim = ben().id, sabit = ben().role !== 'user' || ben().is_demo;
   const ilkSekme = C.oyun === 'housenerd' ? 'profil' : 'ayar';
   let sekme = ilkSekme, sayfa = null, kirli = () => false, gonderiliyor = false, kod = '';
@@ -30,12 +27,8 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
     istekler = null; // yeniden denenebilsin
     return null;
   });
-  const cizici = () => import('./wordnerd-avatar.js?v=34').then(() => window.WN.avatarSVG);
   async function yuzCiz(alan, avatar) {
-    if (!alan) return;
-    if (avatar && Object.keys(avatar).length) {
-      try { const svg = await cizici(); if (alan.isConnected) alan.innerHTML = svg(avatar); return; } catch { /* Nerdy çizilir */ }
-    }
+    if (await avatarCiz(alan, avatar)) return;
     alan.innerHTML = '<span class="nerdy" data-anim="still"></span>';
     window.WN?.nerdy?.(alan.firstElementChild, 'still');
   }
@@ -43,7 +36,7 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
   /* ---------- ilk sayfa: Profil | Ayarlar ---------- */
 
   const AYAR = [
-    ['avatar', 'palet', 'Avatar', 'Avatar'],
+    ['skinler', 'palet', 'Skinler', 'Skins'],
     !sabit && ['ad', 'kisi', 'Kullanıcı adı', 'Username'],
     !ben().is_demo && ['sifre', 'anahtar', 'Şifre', 'Password'],
     !ben().is_demo && ['kurtarma', 'can', 'Kurtarma kodu', 'Recovery code'],
@@ -61,7 +54,7 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
     bul('[data-cik]').addEventListener('click', cik);
     for (const b of d.querySelectorAll('[data-bolum]')) b.addEventListener('click', () => { sekme = b.dataset.bolum; bolum(); });
     bolum();
-    if (odak) (bul(`[data-ayar="${odak}"]`) || bul('.ek-hs-yuz'))?.focus();
+    if (odak) bul(`[data-ayar="${odak}"]`)?.focus();
   }
 
   function bolum() {
@@ -74,9 +67,10 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
   }
 
   async function profilCiz(alan) {
-    alan.innerHTML = `<div class="ek-hs-kim"><button type="button" class="ek-hs-yuz" aria-label="${T('Avatarı düzenle', 'Edit avatar')}"></button><p class="ek-hs-takip"></p></div><div class="ek-hs-oyunlar"></div>`;
+    alan.innerHTML = `<div class="ek-hs-kim"><button type="button" class="ek-hs-yuz" aria-label="${T('Skinlerini değiştir', 'Change your skins')}"></button><div><span class="hn-unvan">${esc(unvan(ben().avatar, T))}</span><p class="ek-hs-takip"></p><button type="button" class="ek-dug ince ana" data-skin>${ikon('palet', 17)}${T('Skinler', 'Skins')}</button></div></div><div class="ek-hs-oyunlar"></div>`;
     alan.setAttribute('aria-busy', 'true');
-    alan.querySelector('.ek-hs-yuz').addEventListener('click', () => avatar());
+    for (const b of alan.querySelectorAll('.ek-hs-yuz, [data-skin]')) b.addEventListener('click', SAYFA.skinler);
+    renkVer(alan.querySelector('.ek-hs-kim'), ben().avatar);
     void yuzCiz(alan.querySelector('.ek-hs-yuz'), ben().avatar);
     const v = await verileriAl(), oyunlar = alan.querySelector('.ek-hs-oyunlar');
     if (!oyunlar?.isConnected || sekme !== 'profil') return;
@@ -155,7 +149,7 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
   }
 
   const SAYFA = {
-    avatar: () => avatar(),
+    skinler: () => k.iste(skinlereGit), // düzenleyici yalnız NerdHouse ana sayfasındadır
     ad: () => form('ad', T('Kullanıcı adı', 'Username'),
       alan('ad', 'Yeni kullanıcı adı', 'New username', `maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(ben().username)}"`)
       + `<small class="ek-soluk">${T('3-20 karakter: İngilizce harf, rakam, alt çizgi (_).', '3-20 characters: English letters, digits, underscore (_).')}</small>` + SIMDIKI,
@@ -199,83 +193,7 @@ export function hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen }) {
     },
   };
 
-  /* ---------- avatar ---------- */
-
-  async function avatar() {
-    sayfa = 'avatar'; kirli = () => false;
-    k.ciz('Avatar', `<div class="ek-hp-govde" aria-busy="true"><p>${T('Yükleniyor…', 'Loading…')}</p></div>`);
-    bul('[data-geri]').focus();
-    const acik = bul('.ek-hp-govde');
-    const [v, svg] = await Promise.all([verileriAl(), cizici().catch(() => null)]);
-    if (!acik.isConnected) return; // beklerken geri dönüldü
-    if (!v || !svg) {
-      acik.removeAttribute('aria-busy');
-      acik.innerHTML = `<p>${T('Avatar alınamadı.', 'Could not load your avatar.')}</p><button type="button" class="ek-dug">${T('Yeniden dene', 'Try again')}</button>`;
-      acik.querySelector('button').addEventListener('click', avatar);
-      return;
-    }
-    const { w } = v, ilk = w.avatar, secim = { ...ilk };
-    const acilan = new Set(w.achievements.filter(a => a.unlocked).map(a => a.id));
-    const kilitli = need => !!need && !w.unlock_all && !acilan.has(need);
-    // Açık olanlar önce gelir. Unvan ve WordNerd kapağı burada seçilmez; kayıtta olduğu gibi kalır.
-    const parcalar = t => w.items.filter(i => i[0] === t).sort((a, b) => kilitli(a[2]) - kilitli(b[2]));
-    const ad = (t, i) => { const a = PARCA[`${t}_${i}`]; return a ? T(...a) : i; };
-    let tur = 'face';
-    k.ciz('Avatar', `<div class="ek-hs-onizleme"><span class="ek-hs-yuz buyuk"></span><button type="button" class="ek-dug yuv" data-zar aria-label="${T('Rastgele', 'Random')}" title="${T('Rastgele', 'Random')}">${ikon('zar', 20)}</button></div>
-      <div class="ek-hs-turler" role="group" aria-label="${T('Avatar parçaları', 'Avatar parts')}">${Object.entries(TUR).filter(([t]) => parcalar(t).length).map(([t, a]) => `<button type="button" data-tur="${t}">${T(...a)}</button>`).join('')}</div>
-      <div class="ek-hp-govde"><div class="ek-hs-parca"></div></div>
-      <div class="ek-hp-alt"><p class="ek-hs-not" role="status"></p><p class="ek-hp-hata" role="alert"></p><button type="button" class="ek-dug ana" data-kaydet>${T('Kaydet', 'Save')}</button></div>`);
-    const kaydet = bul('[data-kaydet]'), not = bul('.ek-hs-not');
-    kirli = () => kaydet.isConnected && Object.keys(TUR).some(t => secim[t] !== ilk[t]);
-    const goster = () => {
-      bul('.ek-hs-yuz').innerHTML = svg(secim);
-      kaydet.disabled = !kirli();
-      for (const b of d.querySelectorAll('[data-parca]')) b.setAttribute('aria-pressed', String(secim[tur] === b.dataset.parca));
-    };
-    const turCiz = () => {
-      for (const b of d.querySelectorAll('[data-tur]')) b.setAttribute('aria-pressed', String(b.dataset.tur === tur));
-      not.textContent = '';
-      bul('.ek-hs-parca').className = 'ek-hs-parca' + (RENKLI.includes(tur) ? ' renk' : '');
-      bul('.ek-hs-parca').innerHTML = parcalar(tur).map(([t, i, need]) => {
-        const kapali = kilitli(need), yazi = esc(ad(t, i));
-        const ic = RENKLI.includes(t) ? `<i style="background:${window.WN.avatarSwatch(t, i)}"></i>` : t === 'bg' ? window.WN.avatarPart('bg', i) : svg({ ...secim, ...(t === 'frame' ? {} : { frame: 'none' }), [t]: i });
-        return `<button type="button" data-parca="${esc(i)}"${kapali ? ` data-kilit="${esc(need)}"` : ''} aria-label="${yazi}${kapali ? T(', kilitli', ', locked') : ''}" title="${yazi}"><span aria-hidden="true">${ic}</span>${kapali ? `<em>${ikon('kilit', 14)}</em>` : ''}</button>`;
-      }).join('');
-      bul('.ek-hs-parca').closest('.ek-hp-govde').scrollTop = 0;
-      goster();
-    };
-    bul('.ek-hs-turler').addEventListener('click', e => { const b = e.target.closest('[data-tur]'); if (!b || gonderiliyor) return; tur = b.dataset.tur; turCiz(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-    bul('.ek-hs-parca').addEventListener('click', e => {
-      const b = e.target.closest('[data-parca]');
-      if (!b || gonderiliyor) return;
-      const a = b.dataset.kilit && BASARIM[b.dataset.kilit];
-      not.textContent = a ? 'WordNerd: ' + T(...a) : '';
-      if (b.dataset.kilit) return;
-      secim[tur] = b.dataset.parca;
-      goster();
-    });
-    bul('[data-zar]').addEventListener('click', () => {
-      if (gonderiliyor) return;
-      for (const t of Object.keys(TUR)) { const l = parcalar(t).filter(i => !kilitli(i[2])); if (l.length) secim[t] = l[Math.floor(Math.random() * l.length)][1]; }
-      turCiz();
-    });
-    kaydet.addEventListener('click', async () => {
-      if (gonderiliyor || !kirli()) return;
-      const hata = bul('.ek-hp-hata');
-      hata.textContent = '';
-      gonderiliyor = kaydet.disabled = true;
-      const r = await H.rpc('save_avatar', { avatar: secim });
-      if (r.veri?.ok) await H.profil();
-      gonderiliyor = kaydet.disabled = false;
-      if (!kaydet.isConnected) return;
-      if (!r.veri?.ok) { hata.textContent = r.veri?.error === 'err_rate_limit' ? T('Çok fazla deneme oldu. Biraz sonra yeniden dene.', 'Too many attempts. Please try again later.') : T('Avatar kaydedilemedi. Yeniden dene.', 'Could not save your avatar. Please try again.'); return; }
-      istekler = null;
-      ana('avatar');
-      C.bildir(T('Yeni avatarın hazır.', 'Your new avatar is ready.'));
-    });
-    turCiz();
-  }
-
+  stilYukle();
   ana();
   k.goster();
 }

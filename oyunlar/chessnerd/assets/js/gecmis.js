@@ -57,22 +57,26 @@ function konumBilgisi(o) {
   return { fen, ac: ac || null };
 }
 
-export function sonucKaydi(o, sahip, { bildirim } = {}) {
+const PUAN = { kazandi: 1, berabere: .5, kaybetti: 0 };
+export function sonucKaydi(o, sahip, { bildirim, bilet } = {}) {
   const mod = o.tur;
+  // Bilgisayara karşı oyunun sonucu biletle gider: skin kilitlerini sunucu buradan açar.
+  const biletli = mod === 'bot' && sahip && bilet;
   const { fen, ac } = konumBilgisi(o);
   return {
     id: kayitId(o.id, sahip), oyun: OYUN, mod, sahip, t: o.bitis || o.zaman,
     rakip: mod === 'canli' ? o.rakip || { ad: o.ad } : mod === 'bot' ? { ad: 'Nerdy' } : null,
-    sonuc: oyunSonucu(o), puan: null, durum: bildirim ? 'bekliyor' : 'yerel', ...(bildirim && { bildirim, dogrulama: 'iki_taraf' }),
+    sonuc: oyunSonucu(o), puan: biletli ? PUAN[oyunSonucu(o)] : null, durum: bildirim || biletli ? 'bekliyor' : 'yerel',
+    ...(bildirim && { bildirim, dogrulama: 'iki_taraf' }), ...(biletli && { bilet: bilet.bilet, son: bilet.son, deneme: 0, dogrulama: 'sinir' }),
     ayrinti: { id: o.id, ben: o.ben, kazanan: o.sonuc?.kazanan, neden: o.sonuc?.tur, sure: o.sure,
       sure_ms: o.bitis ? Math.max(0, o.bitis - o.zaman) : null, ac, fen, bas: o.bas || BASLANGIC,
       hamleler: o.hamleler.slice(), seviye: o.seviye },
   };
 }
 
-export function arsivle(o, sahip, bildirim) {
+export function arsivle(o, sahip, bildirim, bilet) {
   globalThis.dispatchEvent?.(new Event('nerd:tur'));
-  return gecmiseYaz(sonucKaydi(o, sahip, { bildirim }), true);
+  return gecmiseYaz(sonucKaydi(o, sahip, { bildirim, bilet }), true);
 }
 
 const aktarilan = new Map();
@@ -122,7 +126,12 @@ export function kayittanOyun(k) {
     bas: a.bas, fen: a.fen, sure: a.sure, hamleler: a.hamleler, sonuc: { kazanan: a.kazanan, tur: a.neden } };
 }
 
-export const macKimligi = k => k.tur === 'mac' ? k.id : k.bildirim?.id;
+/** Aynı oyunun sunucudaki ve tarayıcıdaki kaydını eşler. Bilgisayara karşı oyunun ortak kimliği yoktur, hamlelerinden tanınır. */
+export const macKimligi = k => k.tur === 'mac' ? k.id : k.mod === 'bot'
+  ? 'bot:' + [k.ayrinti?.ben, k.ayrinti?.seviye, k.ayrinti?.kazanan, k.ayrinti?.hamleler].join() : k.bildirim?.id;
+/** hn_gecmis satırı: iki oyunculu maç sonucuyla gelir, bilgisayara karşı oyunun sonucu puanındadır. */
+export const sunucuSatiri = k => k.tur === 'mac' ? k : k.mod === 'bot'
+  ? { ...k, sonuc: Object.keys(PUAN).find(s => PUAN[s] === Number(k.puan)) } : null;
 const tur = k => k.tur === 'mac' ? 'canli' : k.mod;
 export function suzgec(T) {
   stilYukle();
@@ -135,7 +144,8 @@ export function suz(alan, kayitlar) {
   return kayitlar.filter(k => (!sonuc || k.sonuc === sonuc) && (!tip || k.oyun === OYUN && tur(k) === tip));
 }
 
-export function satirIci(k, T, { arkadas = false } = {}) {
+/** baskasi: başka oyuncunun profili; "Kazandın" yerine kazanan rengin adı yazar. */
+export function satirIci(k, T, { arkadas = false, baskasi = false } = {}) {
   stilYukle();
   const a = k.ayrinti || {}, tip = tur(k), sunucu = k.tur === 'mac';
   const renk = sunucu && ['w', 'b'].includes(a.ev_renk)
@@ -147,7 +157,7 @@ export function satirIci(k, T, { arkadas = false } = {}) {
   const sure = a.sure === '' ? T('Süresiz', 'Unlimited') : typeof a.sure === 'string' ? a.sure : '';
   const gecen = Number.isFinite(ms) && ms >= 0 ? `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` : '';
   const sonuc = devam ? T('Sürüyor', 'In progress') : [0, 1, null].includes(a.kazanan)
-    ? sonucYazi({ kazanan: a.kazanan, tur: a.neden }, renk, T)[0] : cevir(SONUC, k.sonuc, T);
+    ? sonucYazi({ kazanan: a.kazanan, tur: a.neden }, baskasi ? '' : renk, T)[0] : cevir(SONUC, k.sonuc, T);
   const bilgi = [
     arkadas && 'ChessNerd',
     tip !== 'ikili' && tip !== 'bot' && cevir(TUR, tip, T),

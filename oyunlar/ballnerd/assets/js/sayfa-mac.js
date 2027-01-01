@@ -1,6 +1,7 @@
 // Maç: bilgisayara karşı ya da aynı cihazda iki kişi. Her vuruştan sonra kaydedilir, yarım kalan maç sürdürülür.
 import { oda, odaya } from './oda.js?v=24'; import { IPTAL } from './sahne.js?v=24'; import { T } from './dil.js?v=24'; import { $, esc, topSvg, yuzSvg, nerdy, canlandir, simge, bildir, konfeti } from './parca.js?v=24'; import { D, sakla } from './kayit.js?v=24'; import { RAKIPLER, rakipAdi, laf, acikMi, benGor } from './rakipler.js?v=24'; import { Hud } from './hud.js?v=24'; import { macOyna } from './akis.js?v=24'; import { macKur } from './kural.js?v=24'; import { diz, topKur, dondur } from './fizik.js?v=24'; import { ses } from './ses.js?v=24'; import { vurusBak, macBak } from './cikartma.js?v=24'; import { kurallar } from './kurallar.js?v=24'; import { MEKAN } from './mekan.js?v=24';
-import { maciYaz, sahipKim } from './mac-gecmisi.js?v=24';
+import { hesapAdi, maciYaz, sahipKim } from './mac-gecmisi.js?v=24';
+import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=34';
 /** Yanındaki arkadaşın karakteri; seninki dolaptan gelir */
 export const BEN2 = { sev: 11, kod: 'arkadas', acik: '#8fe08a', renk: '#1f8f4d', yelek: '#1d2333', papyon: '#dd1f1f', sapka: 'kep', sapkaRenk: '#14522e', serit: '#ffe07a' };
 const BEN3 = { ...BEN2, kod: 'arkadas2', acik: '#ffa27c', renk: '#e2542f' };
@@ -28,10 +29,14 @@ export default function (ana, { yol, soru, baslik, git }) {
     if (!k && !D.gordu['k' + oyun]) { D.gordu['k' + oyun] = 1; sakla(); await kurallar(oyun); }
     if (kapali) return;
     gecmis ||= { id: crypto.randomUUID(), sahip: sahipKim(), bas: Date.now(), eksik_sure: !!k };
+    // Bilet maçla birlikte saklanır; yarım kalan maç sonra aynı biletle biter. Maç başka hesapta başladıysa bilet alınmaz.
+    const el = r && gecmis.sahip && gecmis.sahip === sahipKim() ? sonucBasla('ballnerd', String(oyun), { onceki: gecmis.bilet && { ...gecmis.bilet, sahip: gecmis.sahip } }) : null;
+    if (el) gecmis.hesap = hesapAdi(); // maç sürerken başka sekmede hesap değişebilir
+    void el?.bilet.then(b => { if (b && !kapali) { gecmis.bilet = { bilet: b.bilet, son: b.son }; if (D.mac?.gecmis === gecmis) sakla(); } });
     if (k) kaydet(d);
     if (r && !k) oda.konus(laf(r, 'selam'), 3.2); ses('tebesir'); d = await macOyna({ hud, d, kim, ciz, sonra });
     const bitis = Date.now();
-    void maciYaz(d, { ...gecmis, tur: r ? 'bot' : 'ikili', adlar: [ad1, ad2], taraf: r ? 0 : null,
+    void maciYaz(d, { ...gecmis, tur: r ? 'bot' : 'ikili', seviye: r?.sev, bilet: el?.biletAl(), adlar: [ad1, ad2], taraf: r ? 0 : null,
       bitis, sure: Math.max(0, bitis - gecmis.bas) });
     D.mac = null; const kz = d.kazanan === 0; let yeni = []; if (!r) D.ikiSira = D.ikiSira ? 0 : 1;
     if (r) { const a = D.rakip[oyun + '-' + r.sev] ||= { g: 0, m: 0 }; a[kz ? 'g' : 'm']++; D.ist.mac++; if (kz) { D.ist.galip++; D.ist.seri++; D.ist.enSeri = Math.max(D.ist.enSeri, D.ist.seri); } else D.ist.seri = 0; yeni = macBak({ d, r, oyun, kz, sure: k ? 1e9 : Date.now() - once0 }); } yeni = [...sonC, ...yeni]; sakla();

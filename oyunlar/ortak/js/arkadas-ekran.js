@@ -3,7 +3,7 @@ import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim,
 import { rastKod, kodMu } from './hat.js?v=34';
 import { ikon } from './ikon.js?v=34';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
-const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${tema}"` : ''} aria-hidden="true"></span>`;
+const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${esc(tema)}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
 const simge = o => `<img src="${new URL(o === 'wordnerd' ? '../img/wordnerd.svg' : `../../${o}/assets/img/simge.svg`, import.meta.url).href}" alt="${OYUNLAR[o]}" title="${OYUNLAR[o]}">`;
 const git = (oyun, yol) => { C.giderken?.(); if (oyun === 'wordnerd') { if (C.oyun !== oyun) location.href = WORDNERD; } else if (oyun === C.oyun) { if (location.hash === '#/' + yol) location.reload(); else location.hash = '#/' + yol; } else location.href = new URL(`../../${oyun}/#/${yol}`, import.meta.url).href; };
@@ -52,12 +52,19 @@ function macPencere(f) {
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });
 }
+// Hesabı olan arkadaş NerdHouse'taki görünüşüyle durur; gelene kadar temasının Nerdy'si görünür. WordNerd'in oturumu ayrı olduğu için orada sorulmaz.
+const gorunus = new Map(); // hesap → { yuz, unvan }
+async function gorunusAl() {
+  const l = arkadaslar().filter(f => !f.bekliyor && hesapAdiMi(f.hesap)); if (!l.length || C.oyun === 'wordnerd') return;
+  try { const m = await import('./gorunum.js?v=34'); await Promise.all(l.map(async f => { const g = await m.hesapGorunusu(f.hesap, T); if (g) gorunus.set(f.hesap, g); })); } catch { return; }
+  if (gorunus.size) ciz();
+}
 function kisi(f) {
-  if (f.bekliyor) return `<li class="ek-kisi"><span class="ek-yuz">${ner('think', 'classic')}</span><div><b>${T('Davet açıldı', 'Invite opened')}</b><small>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}</small></div><div class="ek-is"><button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T('Daveti sil', 'Remove invite')}" title="${T('Daveti sil', 'Remove invite')}">${ikon('trash', 18)}</button></div></li>`;
-  const a = acikMi(f), ac = acilan === f.kanal && a;
-  return `<li class="ek-kisi${a ? ' acik' : ''}"><span class="ek-yuz">${ner(a ? 'idle' : 'sleep', f.tema)}</span><div><b>${esc(f.ad)}</b><small>${a ? (YER[f.oyun] ? T(`Çevrimiçi · ${YER[f.oyun]}`, `Online · ${YER[f.oyun]}`) : T('Çevrimiçi', 'Online')) : T(`Son görülme: ${gecen(f.son || f.eklendi)}`, `Last seen ${gecen(f.son || f.eklendi)}`)}</small></div>
-    <div class="ek-is"><button type="button" class="ek-dug ince" data-maclar="${f.kanal}">${T('Maçlar', 'Matches')}</button>${a ? `<button type="button" class="ek-dug yuv" data-salla="${f.kanal}" aria-label="${T('El salla', 'Wave')}" title="${T('El salla', 'Wave')}">${ikon('el', 20)}</button><button type="button" class="ek-dug ince ana" data-ac="${f.kanal}" aria-expanded="${ac}">${ikon('play', 16)}${T('Çağır', 'Invite')}</button>` : ''}<button type="button" class="ek-dug yuv" data-sil="${f.kanal}" aria-label="${T(`${esc(f.ad)}: arkadaşlıktan çıkar`, `Remove ${esc(f.ad)}`)}" title="${T('Arkadaşlıktan çıkar', 'Remove friend')}">${ikon('trash', 18)}</button></div>
-    ${ac ? `<div class="ek-cagir">${[...CAGRI].sort((a, b) => (b[0] === C.oyun) - (a[0] === C.oyun)).map(([o, tr, en, , , tur]) => `<button type="button" class="ek-dug" data-cagir="${o}" data-tur="${tur || ''}" data-kim="${f.kanal}">${simge(o)}<span>${T(tr, en)}<br><small>${OYUNLAR[o]}</small></span></button>`).join('')}</div>` : ''}</li>`;
+  if (f.bekliyor) return `<li class="ek-kisi"><span class="ek-yuz">${ner('think', 'classic')}</span><div><b>${T('Davet açıldı', 'Invite opened')}</b><small>${T('Arkadaşın bekleniyor', 'Waiting for your friend')}</small></div><div class="ek-is"><button type="button" class="ek-dug yuv" data-sil="${esc(f.kanal)}" aria-label="${T('Daveti sil', 'Remove invite')}" title="${T('Daveti sil', 'Remove invite')}">${ikon('trash', 18)}</button></div></li>`;
+  const a = acikMi(f), ac = acilan === f.kanal && a, g = gorunus.get(f.hesap);
+  return `<li class="ek-kisi${a ? ' acik' : ''}"><span class="ek-yuz${g ? ' resim' : ''}">${g?.yuz || ner(a ? 'idle' : 'sleep', f.tema)}</span><div><b>${esc(f.ad)}</b><small>${g?.unvan ? `<em class="ek-unvan">${esc(g.unvan)}</em>` : ''}${a ? (YER[f.oyun] ? T(`Çevrimiçi · ${YER[f.oyun]}`, `Online · ${YER[f.oyun]}`) : T('Çevrimiçi', 'Online')) : T(`Son görülme: ${gecen(f.son || f.eklendi)}`, `Last seen ${gecen(f.son || f.eklendi)}`)}</small></div>
+    <div class="ek-is"><button type="button" class="ek-dug ince" data-maclar="${esc(f.kanal)}">${T('Maçlar', 'Matches')}</button>${a ? `<button type="button" class="ek-dug yuv" data-salla="${esc(f.kanal)}" aria-label="${T('El salla', 'Wave')}" title="${T('El salla', 'Wave')}">${ikon('el', 20)}</button><button type="button" class="ek-dug ince ana" data-ac="${esc(f.kanal)}" aria-expanded="${ac}">${ikon('play', 16)}${T('Çağır', 'Invite')}</button>` : ''}<button type="button" class="ek-dug yuv" data-sil="${esc(f.kanal)}" aria-label="${T(`${esc(f.ad)}: arkadaşlıktan çıkar`, `Remove ${esc(f.ad)}`)}" title="${T('Arkadaşlıktan çıkar', 'Remove friend')}">${ikon('trash', 18)}</button></div>
+    ${ac ? `<div class="ek-cagir">${[...CAGRI].sort((a, b) => (b[0] === C.oyun) - (a[0] === C.oyun)).map(([o, tr, en, , , tur]) => `<button type="button" class="ek-dug" data-cagir="${o}" data-tur="${tur || ''}" data-kim="${esc(f.kanal)}">${simge(o)}<span>${T(tr, en)}<br><small>${OYUNLAR[o]}</small></span></button>`).join('')}</div>` : ''}</li>`;
 }
 function govde() {
   const l = arkadaslar(), d = Object.keys(K.davet)[0];
@@ -77,7 +84,7 @@ function ciz() {
   const kay = pen.d.scrollTop, yana = $('.ek-tas', k)?.scrollLeft; k.innerHTML = govde(); C.canlandir(k); pen.d.scrollTop = kay; if (yana) $('.ek-tas', k)?.scrollTo(yana, 0); const y = id ? $('#' + id, k) : sec ? $(sec, k) || $('[data-ekle], [data-kopya]', k) : null; if (y) { if (deg !== null) y.value = deg; y.focus({ preventScroll: true }); if (typeof yer === 'number') try { y.setSelectionRange(yer, yer); } catch { /* seçilemeyen alan */ } }
 }
 export function arkadasPencere() {
-  if (pen) return; acilan = ''; kodAc = false; pen = C.pencere(`<div class="ek-kutu"></div>`, { sinif: 'ek-ark', ad: T('Arkadaşlar', 'Friends') }); const { d } = pen; ciz(); yokla(); pen.soz.then(() => { pen = null; bilgiYenile(); if (kart && !kart.isConnected) { document.body.append(kart); C.canlandir(kart); } });
+  if (pen) return; acilan = ''; kodAc = false; pen = C.pencere(`<div class="ek-kutu"></div>`, { sinif: 'ek-ark', ad: T('Arkadaşlar', 'Friends') }); const { d } = pen; ciz(); yokla(); void gorunusAl(); pen.soz.then(() => { pen = null; bilgiYenile(); if (kart && !kart.isConnected) { document.body.append(kart); C.canlandir(kart); } });
   d.addEventListener('input', e => { if (e.target.id !== 'ekAd') return; const a = temizAd(e.target.value); C.D.ad = a; C.sakla(); clearTimeout(adS); adS = setTimeout(() => { degis(k => { k.ad = a; }); bilgiYenile(); }, 600); });
   d.addEventListener('focusin', e => { if (e.target.id === 'ekBag') e.target.select(); });
   d.addEventListener('submit', e => { if (e.target.id !== 'ekKodF') return; e.preventDefault(); const v = $('#ekKod', d).value.trim().toLowerCase(), kod = v.split('/').pop().replace(/[^a-z0-9]/g, ''); if (ac(kod)) { kodAc = false; ciz(); } });

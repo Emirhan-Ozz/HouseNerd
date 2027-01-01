@@ -54,6 +54,18 @@ test('Sonsuz: yeni açılan oyunda sayfa yenilenince tahta korunur', async t => 
   assert.equal(await tahta(s), once);
 });
 
+test('Sonsuz: 20 çizginin ödülü bir güçtür, sunucunun tekrarıyla aynı', async t => {
+  const s = await ac(t);
+  await git(s, 'oyna/sonsuz/classic');
+  const r = await s.al(`import('./assets/js/motor.js?v=23').then(({ Bot }) => {
+    const { g, oynat } = window.__bn, say = () => g.guc.cekic + g.guc.dondur + g.guc.yenile, b = new Bot(g, { en: 8 }), ilk = say();
+    for (let i = 0; i < 400 && g.cizgi < 20 && !g.bitti; i++) { const h = b.hamle(); if (!h) break; oynat(h, false); }
+    return { cizgi: g.cizgi, bitti: !!g.bitti, artan: say() - ilk };
+  })`);
+  assert.ok(r.cizgi >= 20 && !r.bitti, JSON.stringify(r));
+  assert.equal(r.artan, 1);
+});
+
 test('Tema: yalnız açılan dünyanın dosyası ve simgesi iner', async t => {
   const s = await ac(t);
   await s.yenile();

@@ -506,20 +506,25 @@ async function birimTestleri(oyunListesi, env) {
   if (oyunListesi.length > 1) dosyalar.push(join('supabase', 'test', 'calistir.mjs'));
   // Ortak testler ayrı Chrome açar ve süreye duyarlıdır (25 sn test sınırı, oturum süreleri).
   // Sayfa taraması ve oyun testleriyle aynı anda koşunca birkaç kat yavaşlayıp düşüyorlar:
-  // önce onlar biter, sonra bunlar tek tek koşar.
-  const ortak = oyunListesi.length > 1 ? ['hesap', 'hesap-ekran', 'ara', 'bulut', 'sonuc', 'siralama', 'profil', 'puanli', 'yonetim', 'huni', 'portal', 'surum'].map(ad => join('test', `${ad}.mjs`)) : [];
+  // önce onlar biter, sonra bunlar ikişer koşar. Uzun olanlar başta: iki sıra birlikte bitsin.
+  const ortak = oyunListesi.length > 1 ? ['portal', 'hesap-ekran', 'yonetim', 'skin', 'puanli', 'hesap', 'bulut', 'profil', 'ara', 'sonuc', 'huni', 'siralama', 'surum'].map(ad => join('test', `${ad}.mjs`)) : [];
   return {
     oyunlar: () => testCalistir(dosyalar, env),
     async ortaklar() {
-      // Giriş ekranı testi ara sıra tek başına da düşüyor: düşen dosya bir kez daha denenir.
-      for (const dosya of ortak) await testCalistir([dosya], env, 1);
+      // Giriş ekranı testi ara sıra tek başına da düşüyor: düşen dosya en sonda, yanında başka test yokken bir kez daha denenir.
+      const sira = [...ortak], dusen = [];
+      await Promise.all([0, 1].map(async () => {
+        while (sira.length) { const dosya = sira.shift(); if (!await testCalistir([dosya], env, true)) dusen.push(dosya); }
+      }));
+      for (const dosya of dusen) await testCalistir([dosya], env);
       if (!sorunlar.size) console.log(`Birim testleri: ${dosyalar.length + ortak.length} dosya geçti.`);
     },
   };
 }
 
-async function testCalistir(dosyalar, env, tekrar = 0) {
-  if (!dosyalar.length) return;
+/** Testler geçtiyse true. sessiz: düşerse sorun yazılmaz, çağıran yeniden dener. */
+async function testCalistir(dosyalar, env, sessiz = false) {
+  if (!dosyalar.length) return true;
   const cocuk = spawn(process.execPath, ['--test', '--test-concurrency=1', '--test-timeout=60000', ...dosyalar], {
     cwd: kok, env, stdio: ['ignore', 'pipe', 'pipe'], signal: sure.signal,
   });
@@ -531,8 +536,8 @@ async function testCalistir(dosyalar, env, tekrar = 0) {
   const [kod] = await once(cocuk, 'close').catch(e => {
     throw new Error(`${dosyalar.join(', ')}: ${sure.signal.reason?.message ?? hataMetni(e)}`, { cause: e });
   });
-  if (kod !== 0 && tekrar) return testCalistir(dosyalar, env, tekrar - 1);
-  if (kod !== 0) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
+  if (kod !== 0 && !sessiz) bildir('Birim testleri', cikti.trim() || `çıkış kodu ${kod}`);
+  return kod === 0;
 }
 
 let sunucu, chrome, cdp, profil, chromeCikis;

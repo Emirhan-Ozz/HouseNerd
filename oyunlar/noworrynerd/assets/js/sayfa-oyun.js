@@ -41,7 +41,7 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
     if (og.kalici && el && hal === 'oyun') {
       const z = s.oyun.ozet(), p = Math.floor(z.puan);
       if (p > ilkPuan && p > ((D.ara ||= {})[id] || 0)) {
-        if (depo.bitir(el, { ...z, puan: p }).durum === 'bekliyor') { D.ara[id] = p; sakla(); }
+        if (depo.bitir(el, { ...z, puan: p, ayrinti: { ...z.ayrinti, ara: 1 } }).durum === 'bekliyor') { D.ara[id] = p; sakla(); }
         ilkPuan = p; araS = Date.now(); el = ayriliyor ? null : depo.basla('noworrynerd', id);
       }
     }

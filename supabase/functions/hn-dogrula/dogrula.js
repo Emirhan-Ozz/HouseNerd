@@ -25,7 +25,7 @@ export function blocknerd({ mod, tohum, ayrinti, puan }, sonZaman = performance.
   if (mod === 'bolum') {
     if (ayrinti.bolum !== puan) return null;
     const s = bolumOyna(puan, tohum, ayrinti.guc, ayrinti.hamleler, sonZaman);
-    return s && { puan, ayrinti: { bolum: puan, yildiz: s.yildiz, hamle: s.g.hamle, guc: s.kullanilan, skor: s.g.puan } };
+    return s && { puan, ayrinti: { bolum: puan, yildiz: s.yildiz, hamle: s.g.hamle, guc: s.kullanilan, skor: s.g.puan, kombo: s.g.enKombo } };
   }
   const g = yenidenOyna(tohum, ayrinti.hamleler, sonZaman);
   if (!g?.bitti || g.puan !== puan) return null;

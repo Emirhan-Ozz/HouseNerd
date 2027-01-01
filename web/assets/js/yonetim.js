@@ -108,6 +108,7 @@ const OYUNCU_MOD = {
   ...MOD, 'timed-1': T('Zamanlı · 1 dk', 'Timed · 1 min'), 'timed-2': T('Zamanlı · 2 dk', 'Timed · 2 min'),
   bo1: T('Tek tur', 'One round'), bo3: T('Üç turluk seri', 'Best of three'),
   bo5: T('Beş turluk seri', 'Best of five'), endless: T('Sınırsız', 'Endless'),
+  bot: T('Nerdy’ye karşı', 'Against Nerdy'), 8: T('8 Top', '8-ball'), 9: T('9 Top', '9-ball'),
   canli: T('Canlı', 'Live'), 'canli-8': T('Canlı 8 Top', 'Live 8-ball'), 'canli-9': T('Canlı 9 Top', 'Live 9-ball'),
   sonsuz: T('Sonsuz', 'Endless'), kosu: T('Koşu', 'Run'), gunluk: T('Günlük', 'Daily'),
   firtina: T('Bulmaca Fırtınası', 'Puzzle Storm'), dakika: T('Doksan Saniye', 'Ninety Seconds'),

@@ -6,7 +6,7 @@ const ingilizce = document.documentElement.lang === 'en';
 const T = (tr, en) => ingilizce ? en : tr;
 const eko = arkadaslik({ oyun: 'housenerd', ad: 'NerdHouse', D: { ad: '' }, sakla() { }, bosta: 8000, T, ...pencereKur(T) });
 document.getElementById('arkadaslar').querySelector('span').textContent = T('Arkadaşlar', 'Friends');
-document.getElementById('arkadaslar').hidden = document.getElementById('ara').hidden = false; document.getElementById('hesap').hidden = false; eko.tazele();
+document.getElementById('arkadaslar').hidden = document.getElementById('ara').hidden = false; document.getElementById('hesap').hidden = document.getElementById('skinler').hidden = false; document.querySelector('#skinler span').textContent = T('Skinler', 'Skins'); document.getElementById('skinler').setAttribute('aria-label', T('Skinler', 'Skins')); /* telefonda yazısı gizli */ eko.tazele();
 
 // Yönetim paneli (yonetim.js, yonetim-kayit.js ve yonetim.css, 95 KB) yalnız yöneticide iner. Düğmeyi ve #yonetim bağlantısını panelin kendisi açar.
 let panel = false; const yoneticiMi = () => { try { return !!localStorage.getItem('wn_auth') && JSON.parse(localStorage.getItem('wn_me'))?.role === 'admin'; } catch { return false; } };

@@ -4,6 +4,7 @@ import { ben, uyeMi, rpc, degisince } from './hesap.js?v=34';
 import { arkadaslar, acikMi, YER, hesapAdiMi } from './arkadas.js?v=34';
 import { arkadasPencere } from './arkadas-ekran.js?v=34';
 import { ikon } from './ikon.js?v=34';
+import { unvan, yuzCiz } from './gorunum.js?v=34';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), kucuk = s => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i');
 const COK = 5, SATIR = 20, SURE = 12000;
@@ -33,7 +34,8 @@ export function araPencere(C) {
   const takipci = u => T(`${u.followers} takipçi`, `${u.followers} follower${u.followers === 1 ? '' : 's'}`);
   function kisiSatir(u, arklar) {
     const f = arklar.find(x => x.hesap && kucuk(x.hesap) === kucuk(u.username));
-    return satir('@' + u.username, u.me ? T('Sen', 'You') : `${f ? esc(durum(f)) + ' · ' : ''}<span data-takipci="${esc(u.username)}">${takipci(u)}</span>`, yuz(u.avatar), !!f && acikMi(f), profil(u.username), takip(u));
+    const rutbe = unvan(u.avatar, T);
+    return satir('@' + u.username, (rutbe ? `<em class="ek-unvan">${esc(rutbe)}</em>` : '') + (u.me ? T('Sen', 'You') : `${f ? esc(durum(f)) + ' · ' : ''}<span data-takipci="${esc(u.username)}">${takipci(u)}</span>`), yuz(u.avatar), !!f && acikMi(f), profil(u.username), takip(u));
   }
   const bolum = (ad, satirlar, yan = '') => (satirlar.length ? `<section><h3>${ad}${yan}</h3><ul class="ek-liste">${satirlar.join('')}</ul></section>` : '');
   const bos = (yazi, hal, ek = '') => `<div class="ek-bos"><span class="nerdy" data-anim="${hal}" aria-hidden="true"></span><p class="ek-soluk">${yazi}</p>${ek}</div>`;
@@ -57,8 +59,7 @@ export function araPencere(C) {
   }
   // Kayıtlı avatarı olan Nerdy yerine kendi yüzüyle görünür
   async function yuzler() {
-    if (!$('[data-yuz]')) return; try { await import('./wordnerd-avatar.js?v=34'); } catch { return; }
-    for (const y of d.querySelectorAll('[data-yuz]')) { try { y.innerHTML = window.WN.avatarSVG(JSON.parse(y.dataset.yuz)); y.classList.add('resim'); } catch { /* Nerdy kalır */ } y.removeAttribute('data-yuz'); }
+    await Promise.all([...d.querySelectorAll('[data-yuz]')].map(async y => { const a = JSON.parse(y.dataset.yuz); y.removeAttribute('data-yuz'); if (await yuzCiz(y, a)) y.classList.add('resim'); }));
   }
 
   /* ---------- arama ---------- */

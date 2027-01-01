@@ -3,6 +3,8 @@ import { ben, uyeMi, rpc, degisince } from './hesap.js?v=34';
 import { sor } from './hesap-menu.js?v=34';
 import { gecmis } from './sonuc.js?v=34';
 import { OYUNLAR } from './arkadas.js?v=34';
+import { EV } from './ev.js?v=34';
+import { kapakHtml, renkVer, stilYukle as gorunumStili, unvan, yuzCiz } from './gorunum.js?v=34';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -71,7 +73,7 @@ const liste = (satirlar, satir, bos) => satirlar.length
 // enIyi: her modun en iyi sonucu ayrı bölümde, hiç oynanmamışlar da. { baglanti(mod) → adres, kayit?() → { mod: puan } (bu oyuncunun eski rekorları) }
 export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc, ek, enIyi, macGorunumu, detay, detayAdi }) {
   let takipte = null;
-  stilYukle();
+  stilYukle(); gorunumStili();
   macGorunumu?.stilYukle();
   baslik(T('Profil', 'Profile'));
   let ad = null, gecersiz = false;
@@ -81,7 +83,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
   } catch { gecersiz = true; }
   const kutu = document.createElement('article');
   kutu.className = 'hn-profil';
-  kutu.innerHTML = `<header class="hn-profil-kim"><span class="hn-profil-yuz" aria-hidden="true"></span><div><h1></h1><p data-takip></p></div></header>
+  kutu.innerHTML = `<header class="hn-profil-kim"><span class="hn-kapak" aria-hidden="true" hidden></span><span class="hn-profil-yuz" aria-hidden="true"></span><div><h1></h1><span class="hn-unvan"></span><p data-takip></p></div></header>
     <div data-hesap-eylem></div><p role="status" data-profil-durum></p>
     <section data-ek></section><section data-eniyi></section><section data-ozet></section>${satranc ? `<div data-satranc-suz hidden>${satranc.suzgec(T)}</div>` : ''}
     <section data-gecmis></section><section data-yerel></section>
@@ -89,12 +91,12 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
   ic.replaceChildren(kutu);
   const bul = s => kutu.querySelector(s);
   const { sayi, modAdi, olcu, satir } = satirArac({ T, modlar, yaz, detay, detayAdi });
-  const hesapDugmesi = uye => `<button type="button" data-hesap-pencere>${uye ? T('Hesabı yönet', 'Manage account') : T('Giriş yap', 'Sign in')}</button>`;
+  const hesapDugmesi = uye => `<button type="button" data-hesap-pencere>${uye ? T('Hesabı yönet', 'Manage account') : T('Giriş yap', 'Sign in')}</button>${uye ? ` <a class="hn-dugme" href="${EV}#skinler">${T('Skinler', 'Skins')}</a>` : ''}`;
   const bos = macGorunumu ? T(...macGorunumu.bos) : T('Henüz sonuç yok.', 'No results yet.');
   const gecmisBaslik = macGorunumu ? T(...macGorunumu.baslik) : T('Sonuç geçmişi', 'Result history');
   let sira = 0, gecmisSira = 0, kendi = false, sayfa = 1, yerelAdet = BOYUT, yerelListe = [], hazir = false;
   const gecerli = no => kutu.isConnected && no === sira;
-  const macSatiri = k => `<li>${satranc.satirIci(k, T)}</li>`;
+  const macSatiri = k => `<li>${satranc.satirIci(k, T, { baskasi: !kendi })}</li>`;
   const ozelSatir = macGorunumu ? k => `<li>${macGorunumu.satir(k, T)}</li>` : null;
   const yerelCiz = () => {
     const y = satranc ? satranc.suz(kutu, yerelListe) : yerelListe;
@@ -134,11 +136,12 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     yuz.innerHTML = '<span class="nerdy" data-anim="still"></span>';
     const nerdy = yuz.firstElementChild;
     window.WN?.nerdy?.(nerdy, 'still');
-    if (!avatar || typeof avatar !== 'object' || !Object.keys(avatar).length) return;
-    import('./wordnerd-avatar.js?v=34').then(() => {
-      if (!gecerli(no) || yuz.firstElementChild !== nerdy) return;
-      try { yuz.innerHTML = window.WN.avatarSVG(avatar); } catch { /* Nerdy görünür kalır. */ }
-    }).catch(() => {});
+    const kapak = bul('.hn-kapak'), resim = kapakHtml(avatar?.banner);
+    if (kapak.ekIc !== resim) kapak.innerHTML = kapak.ekIc = resim;
+    renkVer(kutu, avatar);
+    kapak.hidden = !resim && !kutu.classList.contains('hn-renkli');
+    bul('.hn-unvan').textContent = unvan(avatar, T);
+    void yuzCiz(yuz, avatar, () => gecerli(no) && yuz.firstElementChild === nerdy);
   }
 
   function oyunlar(kullanici) {
@@ -172,7 +175,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
     const alan = bul('[data-gecmis]'), istekNo = ++gecmisSira;
     const guncel = () => gecerli(no) && istekNo === gecmisSira;
     const yerelMaclar = new Set(yerelListe.map(satranc.macKimligi).filter(Boolean));
-    const secilen = () => satranc.suz(kutu, uzak.filter(k => !yerelMaclar.has(k.id)));
+    const secilen = () => satranc.suz(kutu, uzak.filter(k => !yerelMaclar.has(satranc.macKimligi(k))));
     if (!devam) uzakAdet = BOYUT;
     alan.setAttribute('aria-busy', 'true');
     while (!uzakHazir || uzakDaha && secilen().length < uzakAdet) {
@@ -181,7 +184,7 @@ export default function profil(ic, { T, oyun, yol, baslik, modlar, yaz, satranc,
       uzakHata = !!hata || !veri?.ok;
       if (uzakHata) break;
       uzakHazir = true;
-      uzak.push(...(veri.satirlar || []).filter(k => k.tur === 'mac' && k.sonuc));
+      uzak.push(...(veri.satirlar || []).map(satranc.sunucuSatiri).filter(k => k?.sonuc));
       uzakDaha = !!veri.satirlar?.length && uzakSayfa * BOYUT < veri.toplam;
       uzakSayfa++;
     }

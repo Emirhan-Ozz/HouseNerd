@@ -14,6 +14,7 @@
 // SQL, ağ ya da oturum yokken de açılır; bu tarayıcıdaki sonuçlar her durumda görünür.
 import { uyeMi, rpc, degisince } from './hesap.js?v=34';
 import { gecmis } from './sonuc.js?v=34';
+import { renkVer, unvan, yuzCiz } from './gorunum.js?v=34';
 
 const BOYUT = 25, BEKLEME = 12_000;
 const DONEMLER = [['gun', 'Bugün', 'Today'], ['hafta', 'Bu hafta', 'This week'], ['ay', 'Bu ay', 'This month'], ['tum', 'Tüm zamanlar', 'All time']];
@@ -121,8 +122,8 @@ export default async function siralama(ic, c) {
       const n = o.ayrinti.mac_sayisi, oran = Math.round(100 * puan / n);
       a.ek = T(`${sayi(n)} maç · %${oran} galibiyet`, `${sayi(n)} ${n === 1 ? 'match' : 'matches'} · ${oran}% wins`);
     }
-    const ad = String(r.ad ?? '?');
-    return `<li class="${[r.ben && 'srl-ben', detay && 'srl-acilir'].filter(Boolean).join(' ')}"><b class="srl-n">${sayi(Number(r.sira))}</b><i class="srl-harf" aria-hidden="true">${esc([...ad][0]?.toLocaleUpperCase(T('tr-TR', 'en-GB')) || '?')}</i><span class="srl-kim"><span class="srl-adk"><a class="srl-ad" href="#/profil/${encodeURIComponent(ad)}" title="${esc(ad)}">${esc(ad)}</a>${r.ben ? ` <em>${T('(sen)', '(you)')}</em>` : ''}${a.rozet}</span><small>${esc([a.ek, tarih(r.t)].filter(Boolean).join(' · '))}</small></span><span class="srl-deger" title="${esc(tam(puan))}">${esc(a.deger)}</span>${detay}</li>`;
+    const ad = String(r.ad ?? '?'), rutbe = unvan(r.avatar, T);
+    return `<li class="${[r.ben && 'srl-ben', detay && 'srl-acilir'].filter(Boolean).join(' ')}"><b class="srl-n">${sayi(Number(r.sira))}</b><i class="srl-harf" aria-hidden="true">${esc([...ad][0]?.toLocaleUpperCase(T('tr-TR', 'en-GB')) || '?')}</i><span class="srl-kim"><span class="srl-adk"><a class="srl-ad" href="#/profil/${encodeURIComponent(ad)}" title="${esc(ad)}">${esc(ad)}</a>${r.ben ? ` <em>${T('(sen)', '(you)')}</em>` : ''}${a.rozet}</span><small>${rutbe ? `<b>${esc(rutbe)}</b> · ` : ''}${esc([a.ek, tarih(r.t)].filter(Boolean).join(' · '))}</small></span><span class="srl-deger" title="${esc(tam(puan))}">${esc(a.deger)}</span>${detay}</li>`;
   }
 
   /* ---------- sunucu ---------- */
@@ -180,8 +181,16 @@ export default async function siralama(ic, c) {
       ? `<ol class="srl-liste" aria-label="${T('Sıralama', 'Leaderboard')}">${v.satirlar.map(satir).join('')}</ol>`
       : `<div class="srl-ileti"><h2>${T('Henüz sonuç yok', 'No results yet')}</h2><p>${s.donem === 'tum' ? T('İlk sırayı sen al.', 'Be the first on the list.') : T('Bu dönemde henüz kimse oynamadı.', 'Nobody has played in this period yet.')}</p></div>`;
     const sayfalar = sayfaSayisi > 1 ? `<div class="srl-sayfa"><button type="button" class="srl-dug" data-sayfa="-1"${sayfa <= 1 ? ' disabled' : ''}>${T('Önceki', 'Previous')}</button><span>${sayi(sayfa)} / ${sayi(sayfaSayisi)}</span><button type="button" class="srl-dug" data-sayfa="1"${sayfa >= sayfaSayisi ? ' disabled' : ''}>${T('Sonraki', 'Next')}</button></div>` : '';
+    const no = sira;
     goster(v.satirlar.length ? 'liste' : 'bos', liste + sayfalar + altNot + takipNotu + sinirNotu,
       toplam ? T(`${tam(toplam)} oyuncu`, `${tam(toplam)} ${toplam === 1 ? 'player' : 'players'}`) : T('Henüz sonuç yok', 'No results yet'));
+    // Satırlar baş harfle çizilir, avatarlar sonra gelir.
+    const kisiler = [...v.satirlar, v.ben], gecerli = () => !kapali && no === sira;
+    kutu.querySelectorAll('.srl-sunucu .srl-liste > li').forEach((li, i) => {
+      const avatar = kisiler[i]?.avatar, harf = li.querySelector('.srl-harf');
+      renkVer(li, avatar);
+      void yuzCiz(harf, avatar, gecerli).then(oldu => oldu && harf.classList.add('resim'));
+    });
   }
 
   /* ---------- bu tarayıcıdaki sonuçlar ---------- */

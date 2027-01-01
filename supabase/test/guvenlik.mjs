@@ -10,7 +10,7 @@ import { supabase } from '../functions/_shared/istek.js';
 const acik = new Set(`blocknerd_bolumler blocknerd_siralama candy_bolumler candy_siralama huni
   fastnerd_en_iyi fightnerd_en_iyi gecmis noworry_zar profil rating_oku rating_seyri
   rating_siralama runnerd_en_iyi siralama`.split(/\s+/));
-const uye = new Set(`basla bitir kayit_oku kayit_yaz mac_ac mac_bildir mac_katil yonetim_ad_degistir
+const uye = new Set(`basla bitir kayit_oku kayit_yaz mac_ac mac_bildir mac_katil skinler yonetim_ad_degistir
   yonetim_geri_al yonetim_gunluk_oku yonetim_huni yonetim_hesap_sil yonetim_oyuncu_oku yonetim_oyuncu_sayfa
   yonetim_oyuncu_yaz`.split(/\s+/));
 const servis = new Set(`satranc_ac satranc_bekleyen satranc_oku satranc_rating satranc_yaz
@@ -46,7 +46,7 @@ async function katalog(db, bolum) {
       or exists (select from pg_inherits i join pg_class ana on ana.oid=i.inhparent
         where i.inhrelid=c.oid and left(ana.relname,3)='hn_'))
     order by 1,2`);
-  assert.equal(tablolar.length, bolum ? 67 : 12);
+  assert.equal(tablolar.length, bolum ? 70 : 15);
   for (const t of tablolar) {
     const ad = t.nspname + '.' + t.relname;
     assert.equal(t.kuran_sahip, true, ad);

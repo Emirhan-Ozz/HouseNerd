@@ -133,6 +133,7 @@ test('Yarış: sekme ve geri tuşu, çıkarken son tam puan bir kez kaydedilir',
   await s.al('S.k.puan = 80.9; S.k.s = 20');
   await tikla(s, 'dialog [data-kapat=bitir]');
   assert.equal(await s.olana("document.querySelector('.ek-yaris p')?.textContent"), 'It is a tie!');
+  assert.equal(await s.al("getComputedStyle(document.querySelector('.ek-yaris')).position"), 'fixed');
   assert.deepEqual(await s.al("JSON.parse(localStorage.getItem('nerd-1')).yaris.ben"), { p: 80, b: 1 });
 });
 

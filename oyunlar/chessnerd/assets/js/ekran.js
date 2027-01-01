@@ -147,7 +147,7 @@ export class Ekran {
     const o = this.o; if (o.kalan && this.isler !== null) o.kalan[this.isler] = this.kalan(this.isler);
     this.isler = null; o.sonuc = sonuc; o.fen = this.k.fen(); o.ac = this.acilis || null; o.bitis ||= Date.now();
     if (this.s.kayit !== false) {
-      void arsivle({ ...o, rakip: this.s.rakip }, this.sahip, this.s.bildirim?.(o));
+      void arsivle({ ...o, rakip: this.s.rakip }, this.sahip, this.s.bildirim?.(o), this.s.bilet?.());
     }
     this.izinVer(null); this.tahta.onsoz = null; this.tahta.boya(); this.saatYaz(); this.listele(); this.sakla();
     if (sonuc.tur === 'mat' && !sessiz) { setTimeout(() => { this.tahta.devir(harf(1 - sonuc.kazanan)); this.tahta.salla(); }, 260); }

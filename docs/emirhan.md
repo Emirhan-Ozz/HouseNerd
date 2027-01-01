@@ -41,6 +41,10 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 22. Deniz onayladığında 19. adımdan sonra `supabase/migrations/20261229000100_hn_tennisnerd_siralama.sql` uygulanmalı. Dört modda galibiyet, maç ve oranı kontrol et. Aynı iki hesapla dördüncü maçın yalnız geçmişte göründüğünü doğrula. Edge yayını gerekmez.
 
+23. Skinler (`docs/skinler.md`). Emirhan ve Deniz birlikte onayladıktan sonra, yedek alınıp 20. ve 22. maddeden sonra sırayla uygulanır: `supabase/migrations/20270101000000_hn_skin.sql`, `supabase/migrations/20270101000100_hn_skin_liste.sql`. İlki WordNerd'in `private.clean_avatar` ve `public.save_avatar` işlevlerine birer satır ekler; işlevler beklenen gibi değilse hiçbir şey değiştirmeden durur, o zaman zorlama. Uygulamadan önce bu iki işlevin `pg_get_functiondef` çıktısını sakla. Geri dönüş: bu iki tanımı geri yükle ve `drop function public.hn_skinler();` çalıştır; işlev kalırsa Skinler penceresi kaydedemediği oyun skinlerini sunmaya devam eder. Takılmış oyun skinleri geri dönünce varsayılana döner. Ardından `hn-dogrula` fonksiyonunu yeniden yayınla (7. adım; 20. maddedekiyle birlikte tek sefer yeter). Yayınlanmazsa BlockNerd'in bölümlerindeki kombo skine sayılmaz, gerisi çalışır.
+    - Sonra HouseNerd dalı, hemen ardından WordNerd'in `skinler` dalı yayınlanır (ikisi arasında bekleme).
+    - Canlıda dene: bir üyeyle ana sayfada Skinler'i aç, ücretsiz bir şapka, renk ve unvan kaydet; oyun profilinde ve WordNerd profilinde görünmeli. 8BallNerd'de bilgisayarı yen, "İlk galibiyet" skini açılmalı. Kilitli bir skin seçilememeli.
+
 ## Canlıda denenecekler
 
 - FastNerd için `20261227200300_hn_fastnerd.sql` dosyasını uygula ve site sürümü 19'dan önce `hn-dogrula`yı yeniden yayınla (7. adım). Sonra bir üyeyle normal sürüş ve Günün Yolu'nda bitiş sırasını, sıralamadaki metre ve arabayı, profildeki en iyi sürüşleri doğrula.

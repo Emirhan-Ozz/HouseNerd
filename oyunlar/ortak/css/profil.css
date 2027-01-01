@@ -29,8 +29,11 @@
 }
 .hn-profil-yuz > svg { width: 100%; height: 100%; display: block; }
 .hn-profil-yuz .nerdy { width: 64px; height: 64px; }
+.hn-profil-kim > .hn-kapak { --bosluk: clamp(14px, 4vw, 28px); flex: 0 0 calc(100% + 2 * var(--bosluk)); height: clamp(92px, 24vw, 168px); margin: calc(-1 * var(--bosluk)) calc(-1 * var(--bosluk)) 0; border-radius: 24px 24px 0 0; }
+.hn-kapak:not([hidden]) + .hn-profil-yuz { position: relative; z-index: 1; flex-basis: 104px; height: 104px; align-self: flex-start; margin-top: -56px; box-sizing: border-box; padding: 4px; background: var(--skin, var(--surface)); }
+.hn-profil .hn-unvan { margin-top: 5px; }
 .hn-profil h1, .hn-profil h2, .hn-profil p { margin: 0; color: inherit; }
-.hn-profil h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.hn-profil h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); text-transform: none; } /* hesap adı büyük harfe çevrilince başka ad gibi okunur */
 .hn-profil h2 { font-size: 1.1rem; margin-bottom: 8px; }
 .hn-profil section, .hn-profil nav { border-top: 1px solid var(--border); padding-top: 14px; }
 .hn-profil [data-takip], .hn-profil nav > div, .hn-profil-sayfa {
@@ -43,7 +46,8 @@
 .hn-profil a, .hn-profil button { border-radius: 8px; }
 .hn-profil :is(nav, [data-takip]) a { padding-block: 10px; } .hn-profil li b > a { display: inline-block; margin-block: -9px; padding-block: 9px; }
 .hn-profil :is(a, button):focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
-.hn-profil button {
+.hn-profil a.hn-dugme { display: inline-flex; box-sizing: border-box; align-items: center; color: var(--text); text-decoration: none; }
+.hn-profil :is(button, a.hn-dugme) {
   padding: 8px 12px;
   min-height: 44px;
   border: 1px solid var(--border);

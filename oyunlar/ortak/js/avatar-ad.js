@@ -1,4 +1,5 @@
 // Avatar parçalarının ve onları açan başarımların adları [Türkçe, İngilizce]. Hangi parçanın kime açık olduğunu sunucu söyler (get_profile).
+import { skinBul } from './skin-liste.js?v=34';
 export const PARCA = {
   // Yüz ifadesi
   face_smile: ['Gülümseme', 'Smile'],
@@ -164,6 +165,46 @@ export const PARCA = {
   frame_flame: ['Alev', 'Flame'],
   frame_gold: ['Altın', 'Gold'],
   frame_diamond: ['Elmas', 'Diamond'],
+  // Kapak: resimleri WordNerd'dedir
+  banner_none: ['Sade', 'Plain'],
+  banner_drift: ['Akan renkler', 'Flowing colors'],
+  banner_ripple: ['Mehtaplı göl', 'Moonlit lake'],
+  banner_dots: ['Çizgi roman', 'Comic book'],
+  banner_grid: ['Retro ufuk', 'Retro horizon'],
+  banner_shimmer: ['Kristal', 'Crystal'],
+  banner_bubbles: ['Mercan resifi', 'Coral reef'],
+  banner_stripes: ['Şeker diyarı', 'Candy land'],
+  banner_glow: ['Dilek fenerleri', 'Sky lanterns'],
+  banner_tiles: ['Harf duvarı', 'Letter wall'],
+  banner_aurora: ['Kutup ışığı', 'Aurora'],
+  banner_starfield: ['Galaksi', 'Galaxy'],
+  banner_flames: ['Yanardağ', 'Volcano'],
+  banner_istanbul: ['İstanbul', 'Istanbul'],
+  banner_sakura: ['Kiraz çiçekleri', 'Cherry blossoms'],
+  banner_city: ['Şehir gecesi', 'City night'],
+  banner_sunset: ['Sahilde akşam', 'Beach sunset'],
+  banner_snow: ['Karlı köy', 'Snowy village'],
+  banner_forest: ['Sisli orman', 'Misty forest'],
+  banner_desert: ['Çöl', 'Desert'],
+  banner_rain: ['Yağmurlu pencere', 'Rainy window'],
+  banner_fireworks: ['Havai fişek', 'Fireworks'],
+  banner_balloons: ['Kapadokya', 'Cappadocia'],
+  banner_arcade: ['Piksel dünyası', 'Pixel world'],
+  banner_library: ['Kütüphane', 'Library'],
+  banner_rocket: ['Roket', 'Rocket'],
+  // Unvan
+  title_rookie: ['Çaylak', 'Rookie'],
+  title_brave: ['Cesur', 'Brave'],
+  title_bookworm: ['Kitap Kurdu', 'Bookworm'],
+  title_social: ['Sosyal', 'Social'],
+  title_challenger: ['Meydan Okuyan', 'Challenger'],
+  title_none: ['Unvan yok', 'No title'],
+  title_warming: ['Isınıyor', 'Warming Up'],
+  title_weekly: ['Haftalık Seri', 'Weekly Streak'],
+  title_oneshot: ['Tek Seferde', 'One Shot'],
+  title_bilingual: ['İki Dilli', 'Bilingual'],
+  title_star: ['Ayın Yıldızı', 'Star of the Month'],
+  title_legend: ['Efsane', 'Legend'],
 };
 export const BASARIM = {
   first_game: ['İlk oyununu bitir', 'Finish your first game'],
@@ -200,3 +241,12 @@ export const BASARIM = {
   challenge_series10: ['10 meydan okuma serisi kazan', 'Win 10 challenge series'],
   wins100: ['Toplam 100 galibiyet', '100 wins in total'],
 };
+const SEZON = { daily: ['Günlük', 'Daily'], unlimited: ['Sınırsız', 'Unlimited'], challenge: ['Meydan okuma', 'Challenge'], timed1: ['Zamanlı 1 dk', 'Timed 1 min'], timed2: ['Zamanlı 2 dk', 'Timed 2 min'] };
+const SIRA = [['birincisi', 'champion'], ['ikincisi', 'runner-up'], ['üçüncüsü', 'third place']];
+/** Unvanın adı [Türkçe, İngilizce]; unvan yoksa ya da tanınmıyorsa null. WordNerd'in sezon unvanları: s3_daily_1 */
+export function unvanAdi(id) {
+  if (typeof id !== 'string' || id === 'none') return null;
+  const m = /^s(\d+)_(daily|unlimited|challenge|timed1|timed2)_([123])$/.exec(id);
+  if (m) return [0, 1].map(d => `S${m[1]} ${SEZON[m[2]][d]} ${SIRA[m[3] - 1][d]}`);
+  return skinBul('title', id)?.[2] || (Object.hasOwn(PARCA, 'title_' + id) ? PARCA['title_' + id] : null);
+}

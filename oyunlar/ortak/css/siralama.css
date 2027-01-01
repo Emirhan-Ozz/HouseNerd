@@ -32,6 +32,8 @@
 .srl-rozet { flex: none; align-self: center; padding: 1px 8px; border: 1px solid currentColor; border-radius: 99px; font-size: .72rem; font-style: normal; font-weight: 750; white-space: nowrap; }
 .srl-n { text-align: center; font-variant-numeric: tabular-nums; }
 .srl-harf { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-style: normal; font-weight: 800; line-height: 1; }
+.srl-harf.resim { width: 42px; height: 42px; margin: -3px 0; background: none; } .srl-harf.resim > svg { display: block; width: 100%; height: 100%; }
+.srl .hn-renkli .srl-harf { box-shadow: 0 0 0 3px var(--skin1); }
 .srl-kim { display: grid; min-width: 0; }
 .srl-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
 .srl a.srl-ad { min-width: 0; margin-block: -9px; padding-block: 9px; color: var(--accent-ink, var(--text)); text-decoration: underline; }
@@ -57,6 +59,6 @@
   .srl-suzgec .srl-grup { width: 100%; }
   .srl-grup button { padding-inline: 8px; font-size: .86rem; }
   .srl-liste li { gap: 7px; padding-inline: 4px 8px; }
-  .srl-harf { width: 28px; height: 28px; }
+  .srl-harf { width: 28px; height: 28px; } .srl-harf.resim { width: 38px; height: 38px; }
 }
 .srl-bilgi { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: 10px; border-radius: 50%; background: var(--line, #8883); color: var(--ink); font-weight: 800; font-style: italic; cursor: help; }

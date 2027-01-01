@@ -266,8 +266,7 @@ describe('ortak profil', () => {
     await metin(ev, '[data-gecmis]', 'Henüz sonuç yok');
     assert.equal(await ev.al(`document.querySelectorAll('.hn-profil .hn-satranc-satir').length`), 1);
     await yol(ev, '#/profil/selin');
-    await metin(ev, '[data-gecmis]', 'Beyaz');
-    await metin(ev, '[data-gecmis]', 'Kazandın');
+    await metin(ev, '[data-gecmis]', 'Beyaz kazandı'); // başkasının maçında "Kazandın" yazmaz
     await suz(ev, '.hn-profil', 'sonuc', 'kaybetti');
     await metin(ev, '[data-gecmis]', 'Henüz sonuç yok');
     await suz(ev, '.hn-profil', 'sonuc', 'kazandi');

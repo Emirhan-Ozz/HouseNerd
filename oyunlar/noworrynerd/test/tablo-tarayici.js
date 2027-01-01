@@ -189,6 +189,7 @@ describe('NoWorryNerd sıralaması ekranlarda', () => {
       let l = await sayilan(1);
       assert.equal(l.at(-1), Math.floor(ilk));
       assert.equal(new Set(l).size, l.length, 'yinelenen değer ' + l);
+      assert.ok(gelen.every(g => g.ayrinti.ara === 1), 'ara durum bitmiş oyun sayılmaz');
       // Değer değişmeden bekle, duraklat, sekmeyi arkaya al, çık, geri gel: hiçbiri yeni gönderim yapmaz.
       const n = l.length;
       await a.al(`document.querySelector('[data-dur]').click()`);

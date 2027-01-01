@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { uygula, zemin, BOLUM } from './zemin.mjs';
 import './guvenlik.mjs';
+import './skin.mjs';
 import { dogrulayici, blocknerd, candynerd } from '../functions/hn-dogrula/dogrula.js';
 import { Motor, enIyiHamle } from '../../oyunlar/candynerd/assets/js/motor.js';
 import { BOLUMLER } from '../../oyunlar/candynerd/assets/js/bolumler.js';
@@ -96,6 +97,8 @@ test('BlockNerd bölümleri · gerçek kayıt doğrulanır, kurcalanan reddedili
   };
 
   for (const no of [1, 2, 9, 25, 40]) assert.equal((await oyna('uye', no)).durum, 'onayli', no + '. bölüm');
+  const enIyiKombo = Number((await db.query(`select max((ayrinti->>'kombo')::int) k from public.hn_sonuc where oyun = 'blocknerd' and mod = 'bolum' and durum = 'onayli'`)).rows[0].k);
+  assert.ok(enIyiKombo >= 1, 'bölümün kombosu saklanır');
   for (const boz of [o => o.ayrinti.hamleler.pop(), o => { o.puan = 7; }, o => { o.puan = o.ayrinti.bolum = 7; },
     o => { o.ayrinti.tohum = (o.ayrinti.tohum + 1) >>> 0; }, o => { o.ayrinti.guc = [999, 3, 3]; }, o => { o.ayrinti.guc = null; }]) {
     assert.equal((await oyna('uye', 1, {}, boz)).durum, 'reddedildi');
@@ -906,8 +909,8 @@ test('sonuç tabloları · dört kullanıcı durumu, veri bütünlüğü ve ikin
       const oyunlar = await oku('hn_oyun', 'oyun, mod', 'oyun, mod');
       assert.deepEqual(oyunlar.filter(o => o.oyun === 'tennisnerd').map(o => o.mod),
         ['masa-bot', 'masa-mac', 'tenis-bot', 'tenis-mac', 'test']);
-      assert.deepEqual(oyunlar.map(o => o.oyun), ['ballnerd', 'ballnerd', 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
-        'chessnerd', ...Array(5).fill('fastnerd'), 'fightnerd', 'fightnerd', ...Array(18).fill('noworrynerd'),
+      assert.deepEqual(oyunlar.map(o => o.oyun), [...Array(4).fill('ballnerd'), 'blocknerd', 'blocknerd', 'candynerd', 'candynerd',
+        'chessnerd', 'chessnerd', ...Array(5).fill('fastnerd'), 'fightnerd', 'fightnerd', ...Array(18).fill('noworrynerd'),
         'runnerd', 'runnerd', 'runnerd', ...Array(5).fill('tennisnerd')]);
       if (!id) {
         for (const tablo of Object.keys(tablolar).filter(ad => ad !== 'hn_oyun')) {

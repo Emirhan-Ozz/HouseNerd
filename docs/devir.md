@@ -3,10 +3,19 @@
 ## Emirhan'a devir (29.12.2026)
 
 - Bu dal (`gece/hesap-ve-liderlik`) `main`'e birleştirilmedi, yayında değil. Kalan işler `docs/gorevler.md`'de işaretsiz duruyor.
-- Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22. maddeler en yenileri).
+- Canlı veritabanına bu daldaki yeni SQL'ler uygulanmadı. Uygulama, Edge yayını ve `main`'e birleştirme yedek alınıp Emirhan ve Deniz birlikte onaylayınca. Sıra `docs/emirhan.md`'de (20, 21, 22, 23. maddeler en yenileri).
 - Aşağıdaki notlarda geçen "bekçi", işleri sırayla yaptıran yerel bir araçtı. Artık çalışmıyor, commit ve push elle yapılır.
 
 ## Şu anki durum
+
+**Skinler (01.01.2027, dalda, yayında değil)** Profilin görünüşü artık yalnız NerdHouse ana sayfasında düzenlenir. Dokuz oyunun her biri 3 ücretsiz ve 7 başarımla açılan skin verir. Kurallar, çizim ölçüleri ve yeni skin ekleme: `docs/skinler.md`.
+  - Bitti: Skinler penceresi, 90 skinin çizimi, profil, sıralama, arama, arkadaş ve hesap ekranlarında görünüş, kilitleri sunucuda hesaplayan SQL, WordNerd tarafı (`WordNerdRevolution` deposunda `skinler` dalı; düzenleyici kalktı, "Skinler" düğmesi buraya getirir).
+  - Bekleyen: canlıya geçiş Emirhan ile Deniz'in ortak onayını bekliyor. Sıra `docs/emirhan.md` 23. maddede: SQL, `hn-dogrula`, HouseNerd, hemen ardından WordNerd.
+  - 8BallNerd ve ChessNerd'de bilgisayara karşı maç, üye oynarsa artık sunucuya gider (skin açmak için; sıralamaları yok).
+  - Sunucuda kaydı olmayan eski başarımlar skin açmaz, yeniden yapılmaları gerekir.
+  - FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine sayılmaz; şart pencerede yazar.
+  - **BlockNerd'de eski bir hata düzeldi, yayındaki sitede duruyor:** Sonsuz'da 20 çizgi ödülü iki kez veriliyordu, sunucu böyle oyunları reddedebiliyor. Düzeltme yalnız bu dalda.
+  - Kontrol: tam `node kontrol.mjs` 46 test dosyası, 176 sayfa açılışı, 0 sorun (579 sn; ortak testler artık ikişer koşar). SQL iki düzende 44/44, `test/uctan.mjs` 39/39. Denetimde bulunan hatalar `docs/hatalar.md`'nin başında. Gerçek telefon, Safari, Firefox ve canlı sunucu denenmedi.
 
 **Kalan beş oyunun temaları (31.12.2026)** BİTTİ, hepsi yayında. Yalnız temalar `main`'e ayrı kayıtlarla taşındı (orada NoWorryNerd 23, RunNerd 23, FastNerd 21, BlockNerd 22, TennisNerd 21, ortak 32); dalın geri kalanı yayında değildir. Sonraki birleştirmede `?v=` sayıları `main`'dekinden büyük kalmalı. Yalnız görüntü değişir: kural, puan, tohum ve kayıt biçimi aynıdır. Gerçek telefon, Safari ve Firefox denenmedi.
   - NoWorryNerd 24: her tema başka bir ada (Yelken koyu, Fener adası, Mercan atolü, Gece plajı, Fiyort, Çöl vahası, Yanardağ adası, Yağmur ormanı, Miami 86, Nil kıyısı, Ay tatil köyü, Boğaz, Lunapark adası, Kutup kıyısı). On sekiz oyunun gökyüzü, denizi ve ağacı da temaya uyar; kurallar ve kendi görünümü aynı. `tur-tarayici.js`'teki "Kelime Yağmuru" yatay telefon testi temalardan önce de kırmızıydı.
@@ -16,7 +25,6 @@
   - TennisNerd 25: kort, kimsenin kort yapmayacağı bir yere kurulur (Açık Kitap, Gece Peronu, Güverte, Metro, Kale Burcu, Peribacaları, Yanardağ Ağzı, Ağacın Tepesi, Tilt Makinesi, Güneş Tapınağı, Satürn’ün Halkası, Boğaz Dubası, Atlıkarınca, Buzdağı). Kortun dosyası 8 saniyede gelmezse maç açık olan kortta başlar, inince yerine geçer; topun sekmesi hep maçın kendi kortuna göredir.
   - FastNerd, BlockNerd ve TennisNerd'de seçilen temanın dosyası en çok 8 saniye beklenir, sonra açık olan temayla başlanır. Denemeleri üç oyunun `test/hiz-turu.mjs`'indedir.
   - Kontrol: her oyun dalda ve yayın kopyasında `node kontrol.mjs <oyun>` ile 0 sorun verdi, yayındaki sayfalara masaüstü ve telefon boyunda bakıldı. Beş oyun birlikteyken tam `node kontrol.mjs` 45 test dosyası, 176 sayfa açılışı, 0 sorun (637 sn; sınır 720 sn, uzun bekleyen yeni test eklenirse aşılır). Tema dosyası bekleyen testler `tarayici.mjs`'teki `kisaSure` ile kısalır. Bilgisayar çok doluyken BlockNerd'in "100 bölüm" testi süre sınırına takılabilir; önce yüke bakılmalı.
-  - Sıradaki: skinler. Başlamadan Emirhan'ın dört kararı gerekiyor: skin profilin görünüşü müdür (arka plan, renk, unvan, çerçeve, giysi); WordNerd'deki düzenleyici bütünüyle NerdHouse ana sayfasına mı taşınır; kilitleri sunucu mu denetler (canlı veritabanı ister, Deniz'in onayı gerekir); oyun başına kaç ücretsiz, kaç başarıyla açılan parça olur.
 
 **8BallNerd ve CandyNerd: oyuna özgü on dört yeni tema (31.12.2026, ortak sürüm 34, 8BallNerd 24, CandyNerd 25) BİTTİ** Yedi oyundan ilk ikisi. 8BallNerd'de her tema ayrı bir salon, CandyNerd'de ayrı bir tatlıcı.
   - Tema listesinde ortak adın altında oyunun yeri yazar (`ekosistem({ temaYeri, temaSimge })`). Bu iki oyun artık `scenery.css`, `holidays.css` ve `themefx.js` yüklemez. Sahne kökünün sınıfı `oyun-manzara ek-kalir`.

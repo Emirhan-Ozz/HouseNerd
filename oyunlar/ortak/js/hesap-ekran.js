@@ -1,24 +1,35 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
 import { ikon } from './ikon.js?v=34';
+import { EV } from './ev.js?v=34';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
-let C, T, H, pen;
+let C, T, H, pen, sonra = null; // sonra: giriş yapılınca açılacak pencere
 
 export function hesapAc(c, hesap) {
   if (pen) return;
-  C = c; T = c.T; H = hesap;
+  C = c; T = c.T; H = hesap; sonra = null;
   if (!H.uyeMi()) return girisPenceresi();
-  import('./hesap-ayar.js?v=34').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, pen: p => { pen = p; } }); },
+  import('./hesap-ayar.js?v=34').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, skinlereGit, pen: p => { pen = p; } }); },
     () => C.bildir(T('Hesap penceresi yüklenemedi. Bağlantını kontrol et.', 'The account window could not load. Check your connection.')));
 }
+
+/** Skin düzenleyicisi (yalnız NerdHouse ana sayfasında). Misafir önce giriş yapar. */
+export function skinAc(c, hesap) {
+  if (pen) return;
+  C = c; T = c.T; H = hesap; sonra = null;
+  if (!H.uyeMi()) { sonra = () => skinAc(c, hesap); return girisPenceresi(); }
+  import('./skin-ekran.js?v=34').then(m => { if (!pen && H.uyeMi()) m.skinPenceresi({ C, T, H, kutu, esc, pen: p => { pen = p; } }); },
+    () => C.bildir(T('Skinler yüklenemedi. Bağlantını kontrol et.', 'Skins could not load. Check your connection.')));
+}
+const skinlereGit = () => { if (C.oyun === 'housenerd') skinAc(C, H); else { C.giderken?.(); location.href = EV + '#skinler'; } };
 
 /* ---------- pencere ---------- */
 
 /** kirli(): yazılmış ama gönderilmemiş bir şey var mı. kilit(): doluysa kapanmaz, dönen yazı gösterilir.
  * adim: pencerenin iç sayfası varken Esc ve geri tuşu pencereyi kapatmaz, bir önceki sayfaya döner. */
-function kutu({ kirli = () => false, kilit = () => '', adim = null } = {}) {
+function kutu({ kirli = () => false, kilit = () => '', adim = null, uyari = T('Yazdıkların silinecek.', 'What you typed will be lost.') } = {}) {
   const d = document.createElement('dialog');
   d.lang = T('tr', 'en');
   d.className = 'ek-hp';
@@ -45,7 +56,7 @@ function kutu({ kirli = () => false, kilit = () => '', adim = null } = {}) {
     if (kilit()) return void C.bildir(kilit());
     if (kirli()) {
       soruyor = true;
-      const evet = await C.sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), T('Yazdıkların silinecek.', 'What you typed will be lost.'), T('Çık', 'Leave'));
+      const evet = await C.sor(T('Kaydetmeden çıkılsın mı?', 'Leave without saving?'), uyari, T('Çık', 'Leave'));
       soruyor = false;
       if (!evet || bitti) return;
     }
@@ -222,7 +233,7 @@ function girisPenceresi(ilkAd = '') {
     if (!d.isConnected) return; // pencere beklerken kapatıldı
     if (r.kod) return kodGoster(r.kod, ad.value.trim(), !!r.ben);
     if (r.hata || !r.ben) { yaz(); return soyle(r.hata || 'oturum'); }
-    k.kapat();
+    birak = true; k.iste(sonra);
     C.bildir(T(`Hoş geldin, ${esc(r.ben.username)}`, `Welcome, ${esc(r.ben.username)}`));
   });
 
@@ -231,7 +242,7 @@ function girisPenceresi(ilkAd = '') {
     sifre.value = sifre2.value = '';
     kodCiz(k, kod, () => {
       kod = '';
-      k.kapat();
+      birak = true; k.iste(girdi ? sonra : null);
       if (girdi) C.bildir(T(`Hoş geldin, ${esc(kimin)}`, `Welcome, ${esc(kimin)}`));
     }, girdi ? '' : T('Hesabın açıldı ama giriş yapılamadı. Kodu kaydettikten sonra “Giriş yap” ile dene.', 'Your account was created but signing in failed. Save the code, then use “Sign in”.'));
   }
@@ -282,7 +293,7 @@ function unuttumPenceresi(ilkAd) {
     if (!k.d.isConnected) return;
     if (!r.kod) return hataYaz(f, r.hata);
     yeniKod = r.kod;
-    kodCiz(k, yeniKod, () => { yeniKod = ''; k.kapat(); if (g.ben) C.bildir(T(`Hoş geldin, ${esc(g.ben.username)}`, `Welcome, ${esc(g.ben.username)}`)); },
+    kodCiz(k, yeniKod, () => { yeniKod = ''; birak = true; k.iste(g.ben ? sonra : null); if (g.ben) C.bildir(T(`Hoş geldin, ${esc(g.ben.username)}`, `Welcome, ${esc(g.ben.username)}`)); },
       g.ben ? '' : T('Şifren yenilendi ama giriş yapılamadı. Kodu kaydettikten sonra “Giriş yap” ile dene.', 'Your password was reset but signing in failed. Save the code, then use “Sign in”.'));
   });
   k.goster();

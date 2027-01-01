@@ -67,6 +67,12 @@ export async function gercekSunucu() {
     sql('insert into public.profiles(id, username, role) values ($1, $2, $3)', [u.id, u.ad, u.role]);
     return u;
   }
+  // Kaydedilen görünüş sahte sunucunun okuduğu profile de geçer.
+  const cagirYaz = async (u, ad, args) => {
+    const r = await cagir(u ? 'authenticated' : 'anon', u?.id, ad, args);
+    if (ad === 'save_avatar' && r?.ok) u.avatar = r.avatar;
+    return r;
+  };
   /** Bir tarayıcının sahte Supabase'ini bu veritabanına bağlar. */
   function bagla(s) {
     for (const [ad, u] of uyeler) s.kullanicilar.set(ad, u);
@@ -74,7 +80,7 @@ export async function gercekSunucu() {
     s.uye = (...a) => uyeYaz(asil(...a)); // pencereden kaydolan da veritabanına yazılır
     s.rpc = new Proxy({}, {
       getOwnPropertyDescriptor: (elle, ad) => (ad in elle || islevler.has(ad) ? { configurable: true, enumerable: true, writable: true, value: null } : undefined),
-      get: (elle, ad) => elle[ad] ?? ((args, u) => cagir(u ? 'authenticated' : 'anon', u?.id, ad, args)),
+      get: (elle, ad) => elle[ad] ?? ((args, u) => cagirYaz(u, ad, args)),
       defineProperty: (elle, ad, t) => { elle[ad] = t.value; return true; },
       set: (elle, ad, v) => { elle[ad] = v; return true; },
     });

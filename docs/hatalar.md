@@ -1,5 +1,30 @@
 # Hata günlüğü
 
+## Skinlerin denetimi (01.01.2027)
+
+Hiçbiri yayına çıkmadı. "Eski" yazan satırlar skinlerden önce de vardı. Denemeler `test/skin.mjs`, `supabase/test/skin.mjs`, `test/profil.mjs` ve `test/uctan.mjs`'tedir.
+
+| Hata ve tekrarlama | Düzeltme |
+| --- | --- |
+| FightNerd sıralaması: satırında build listesi olan oyuncudan sonrakiler. | Avatar ve renk başka oyuncunun satırına kayıyordu; yalnız listenin kendi satırları alınır. |
+| Skinler: kayıt sürerken başka sekmede hesap değişir. | Pencere açık kalıyor, sonraki kayıt öbür hesaba gidebiliyordu; pencere kapanır. |
+| Skinler, yönetici: seçim yapıp "Hepsini aç"a basmak. | Seçim siliniyordu; durur, kilitlenen parça bırakılır. İki işlem aynı anda gönderilmez. |
+| 8BallNerd: maç sürerken başka sekmede hesap değişir. | Sonuçta öbür hesabın adı kalıyordu; ad maç başında alınır. |
+| ChessNerd profili: bilgisayara karşı maç başka cihazdan ya da başkasınca açılır. | Sunucudaki maç geçmişte görünmüyordu; görünür, bu tarayıcıdakiyle iki kez yazılmaz. |
+| ChessNerd (eski): başkasının profili. | "Kazandın" yazıyordu; kazanan rengin adı yazar. |
+| NoWorryNerd: süren bir oyunda uzun kalmak. | İki dakikada bir giden ara durum "Elli oyun oyna"ya sayılıyordu; sayılmaz. |
+| TennisNerd: masa tenisinde 11-1'lik set, eksik set kaydı. | "Simit" ilkinde açılmıyor, ikincisinde açılıyordu; oyundaki kuralla aynı. |
+| 8BallNerd: iki galibiyetin arasında canlı yenilgi. BlockNerd: bölümde ×5 kombo. | Seri bozuluyor, kombo sayılmıyordu; ikisi de oyundaki gibi. |
+| NerdHouse `web/#skinler` ile açılınca. | Adres temizlenince apartman kodu boş öğeye kaydırıyordu (konsol hatası); öğe yoksa kaydırmaz. |
+| Skinler: 320×480 ekran. | İki sütuna geçip yana taşıyordu; iki sütun yalnız yan tutulan telefonda. |
+| Ana sayfadaki Skinler düğmesi telefonda. | Ekran okuyucuda adı yoktu, eklendi. |
+| Oyundayken arkadaş daveti gelir ya da yarış başlar. | Eski düzenleyicinin stilleri silinirken davet kartı, yarış çubuğu, gezen Nerdy ve dar ekran kuralları da gitmişti; kart sayfanın altına düşüyor, arkadaş listesinde adlar kesiliyordu. Geri kondu. |
+| Altı oyunda, skin seçmemiş ya da misafir oyuncunun profili. | Başta boş gri bir şerit duruyordu; gizli kapak artık yer tutmaz. |
+| RunNerd profili. | Kullanıcı adı büyük harfe çevriliyordu; yazıldığı gibi görünür. |
+| BlockNerd (eski, yayında da var): Sonsuz'da 20 çizgiyi geçmek. | Ödül gücü iki kez veriliyordu. Sunucu bir tane saydığı için fazladan güç harcanınca sonuç reddediliyor, puan sıralamaya girmiyordu. Ödülü yalnız `cizgiOdulu` verir. Düzeltmeden önce yarım kalmış oyun yine reddedilebilir. |
+
+Düzeltilmedi: 8BallNerd geçmişinde rakibin adı maçın oynandığı dilde kalır. TennisNerd'de 20. vuruşu rakip yapsa da "20 vuruşluk ralli" sayılır.
+
 ## Yeni temaların yayın öncesi denetimi (31.12.2026)
 
 Hatalar yeni tema kodundaydı, yayına çıkmadan bulundu. Dik tablet ve üst çubuk satırları eski BlockNerd'de de vardı. Denemeler oyunların `test/hiz-turu.mjs`'indedir.

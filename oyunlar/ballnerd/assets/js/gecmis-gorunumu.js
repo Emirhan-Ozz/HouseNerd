@@ -32,7 +32,7 @@ function satir(k, T, { arkadas = false } = {}) {
   const zaman = new Date(k.t), tarih = Number.isFinite(+zaman) ? `<time datetime="${zaman.toISOString()}">
     ${zaman.toLocaleString(T('tr-TR', 'en-GB'), { dateStyle: 'medium', timeStyle: 'short' })}</time>` : '';
   const digerTaraf = [1, 2].includes(k.taraf) ? a.adlar[2 - k.taraf] : '';
-  const rakip = (typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad) || digerTaraf || a.adlar.join(' / ');
+  const rakip = (typeof k.rakip === 'string' ? k.rakip : k.rakip?.ad) || (a.tur === 'bot' ? a.adlar[1] : digerTaraf) || a.adlar.join(' / ');
   const rakipEtiket = a.tur === 'ikili' ? T('Oyuncular', 'Players') : T('Rakip', 'Opponent');
   const mod = [arkadas && '8BallNerd', T(`${a.oyun} Top`, `${a.oyun}-Ball`), cevir(T, TUR, a.tur)].filter(Boolean).join(' · ');
   const durum = k.bildirim || k.tur === 'mac' ? cevir(T, BILDIRIM, k.sunucu || k.durum) : '';

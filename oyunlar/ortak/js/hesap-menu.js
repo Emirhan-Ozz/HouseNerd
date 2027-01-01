@@ -63,6 +63,7 @@ export function hesapKur(c) {
   c.hesapAdi = () => uye()?.username;
   document.addEventListener('click', e => {
     if (e.target.closest?.('[data-hesap-pencere]')) return void ac();
+    if (e.target.closest?.('[data-skinler]')) return void ac(true);
     if (!e.target.closest?.('.ek-hesap')) return;
     if (!C.mesgul?.() && profileGider(uye()) && !/^#\/profil\/?$/.test(location.hash)) location.hash = '#/profil';
     else void ac();
@@ -73,6 +74,12 @@ export function hesapKur(c) {
     try { if (localStorage.getItem('wn_auth')) yukle().then(() => import('./sonuc.js?v=34')).catch(() => {}); } catch { /* depo kapalı */ }
   };
   oturumVarsa();
+  // Skin düzenleyicisi yalnız NerdHouse ana sayfasındadır; oyunlar ve WordNerd #skinler bağlantısıyla gelir.
+  if (c.oyun === 'housenerd') {
+    const adres = () => { if (location.hash !== '#skinler') return; history.replaceState(history.state, '', location.pathname + location.search); void ac(true); };
+    addEventListener('hashchange', adres);
+    adres();
+  }
   addEventListener('storage', e => {
     if (H || (e.key !== null && e.key !== 'wn_auth' && e.key !== 'wn_me')) return;
     hesapTazele(); // Arka plandaki sekmede modülün inmesini bekleme.
@@ -100,11 +107,11 @@ export function hesapKur(c) {
   }, 20000);
 }
 
-async function ac() {
+async function ac(skinler = false) {
   const engel = () => C.mesgul?.() && !C.girisGerek?.();
   if (engel()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
   try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=34'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
-  if (!engel()) ekran.hesapAc(C, H);
+  if (!engel()) ekran[skinler ? 'skinAc' : 'hesapAc'](C, H);
 }

@@ -13,9 +13,11 @@ import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=36';
 import { cal } from './ses.js?v=36';
 import { basar } from './basarim.js?v=36';
 import { pgnKopyala } from './baglanti.js?v=36';
+import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=34';
 
 const isaretli = f => (f > 0 ? '+' + f : f < 0 ? '−' + -f : '±0');
 const h01 = r => (r === 'w' ? 0 : 1);
+const BAS = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 export default function (ana, { yol, baslik }) {
   if (!yol[0]) return secimSayfasi(ana, baslik);
@@ -49,8 +51,11 @@ function oyunSayfasi(ana, o, baslik) {
     yan: '<div class="koc-yer"></div>',
     eylem: '<div class="eylem-dugme"></div>',
     onHamle: u => { if (!e.oyna(u)) return; sonra(true); },
-    onSure: x => { e.bitir(e.sureSonucu(x)); bitti(); },
+    onSure: x => { e.bitir(e.sureSonucu(x)); bitti(); }, bilet: () => el?.biletAl(),
   });
+  // Bilet oyunla birlikte saklanır; yarım kalan oyun sonra aynı biletle biter. Kurulmuş konumdan oynanan sayılmaz.
+  const el = bot && !o.sonuc && o.bas === BAS && e.sahip ? sonucBasla('chessnerd', 'bot', { onceki: o.bilet }) : null;
+  void el?.bilet.then(b => { if (b && !o.sonuc) { o.bilet = { bilet: b.bilet, son: b.son, sahip: el.sahip }; sakla(); } });
   const buyuk = () => { return $('.nerdy', e.serit[rk] || ana); };
   const konus = (tur, hal, sans = 1) => { if (!bot || Math.random() > sans) return; const n = buyuk(); if (!n) return; if (hal) WN.nerdyReact(n, hal, 1900); if (D.ayar.nerdy && tur) WN.nerdySay(n, tur.length > 12 || tur.includes(' ') ? tur : laf(tur), 2800); };
 
@@ -159,7 +164,6 @@ function oyunSayfasi(ana, o, baslik) {
     }, o.sonuc.tur === 'mat' ? 1500 : 500);
     beyin?.sil(); koc?.sil(); beyin = koc = null;
   }
-  const BAS = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const farkim = () => { let f = 0; for (const c of e.k.fen().split(' ')[0]) { const v = { p: 1, n: 3, b: 3, r: 5, q: 9 }[c.toLowerCase()]; if (v) f += (c === c.toUpperCase()) === (ben === 'w') ? v : -v; } return f; };
   const hedefSonuc = () => { const oldu = o.sonuc.kazanan === h01(ben) || (o.hedef === 'berabere' && o.sonuc.kazanan === null); if (oldu && o.alistirma) { D.ders['a-' + o.alistirma] = 1; sakla(); } return oldu ? T('Alıştırma tamam!', 'Practice complete!') : T('Hedefe ulaşamadın, bir daha dene.', 'Goal not reached. Try again.'); };
 

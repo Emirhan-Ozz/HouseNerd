@@ -92,7 +92,7 @@ const OYUN = {
     kayit: { ayar: { ses: false, sakin: true } }, hazir: `!!document.querySelector('.menu nav')`,
     async basla(a) { await bilardoKur(a); await git(a, '#/mac/9/1'); await a.olana('!!window.A?.vur', 40_000); },
     async bitir(a) { await dokuzuSok(a); await var_(a, '.sonuc'); return { puan: null }; },
-    yerelMod: '9',
+    yerelMod: '9', botPuan: 1, skin: ['ballnerd-gece', 'ballnerd-salon'], uzak: ['Rakip: Pofuduk', 'Kazanan: ballnerd_bot'], // ilk galibiyet ve beş dakikadan kısa maç
     kendi: () => ['#/gecmis', '[data-mac-liste] details', ['Rakip: Pofuduk', '9 Top']],
     profil: () => ['Rakip: Pofuduk'],
     eski: {
@@ -153,7 +153,7 @@ const OYUN = {
       await var_(a, '.hamleler button');
     },
     async bitir(a) { await tikla(a, '[data-is="terk"]'); await tikla(a, 'dialog[open] [data-kapat="evet"]'); await var_(a, '.oyun.bitti'); return { puan: null }; },
-    yerelMod: 'bot',
+    yerelMod: 'bot', botPuan: 0, skin: [], uzak: ['Nerdy’ye karşı', '1 mağlubiyet'], // terk edilen oyun kilit açmaz
     kendi: () => ['#/defter', '#liste .oyun-satir', ['Nerdy', 'Kaybettin', 'Terk etti']],
     profil: () => ['Nerdy', 'Kaybettin', 'Terk etti'],
     // Sıralama yalnız puanlı oyunların rating'idir; bilgisayara karşı oyun oraya girmez.
@@ -416,6 +416,33 @@ describe('uçtan uca', { concurrency: 4 }, () => {
     await a.yenile();
     await eskiler();
     assert.deepEqual(await satirlar(u.id), [], 'misafirken oynanan oyun üyenin sonucu sayılmaz');
+  });
+
+  // Sıralaması olmayan bilgisayara karşı maç da biletle sunucuya gider; skin kilitleri oradan açılır.
+  for (const ad of secili.filter(x => OYUN[x].botPuan !== undefined)) sureli(`üye, bota karşı maç skine sayılır: ${ad}`, async t => {
+    const { s, a, o } = await ac(t, ad, { sunucu: true });
+    const u = s.uye(ad + '_bot', 'sifre123');
+    await giris(a, u.ad);
+    const r = await oyna(a, o, { uye: true, ortada: async () => {
+      const son = Date.now() + 20_000;
+      // Deneme saniyede biter; sunucu birkaç saniyeden kısa maçı saymadığı için bilet geriye alınır.
+      while (!(await z.sql(`update public.hn_bilet set baslangic = baslangic - interval '1 minute' where sahip = $1 returning id`, [u.id])).length) { assert.ok(Date.now() < son, 'bilet alınmadı'); await bekle(50); }
+      if (ad !== 'chessnerd') return;
+      await a.olana(`JSON.parse(localStorage.getItem('chessnerd-1:uye:${u.id}')).veri.oyunlar.some(x => x.bilet)`);
+      await a.al('window.eski = true; location.reload()'); // yarım kalan oyun aynı biletle biter
+      await a.olana(`!window.eski && !!document.querySelector('[data-is="terk"]')`);
+    } });
+    await durumda(a, ad, u.id, 'gonderildi', 'onayli');
+    assert.deepEqual(await satirlar(u.id), [{ oyun: ad, mod: o.yerelMod, puan: o.botPuan, durum: 'onayli' }]);
+    assert.equal((await z.sql('select count(*)::int adet from public.hn_bilet where sahip = $1', [u.id]))[0].adet, 1, 'bir maça bir bilet');
+    const { skinler, sartlar } = await z.cagir('authenticated', u.id, 'hn_skinler');
+    assert.deepEqual(skinler.filter(x => x[2] && sartlar[x[2]].acik).map(x => x[1]).sort(), o.skin, 'açılan skinler');
+    await gor(a, '#/profil', ':is([data-gecmis], [data-yerel]) :is(li, details, a)', o.profil(r));
+    // Başkası profili açınca da maç, oyuncunun hesap adıyla görünür.
+    const { s: s2, a: a2 } = await ac(t, ad, { sunucu: true });
+    await gor(a2, '#/profil/' + u.ad, ad === 'ballnerd' ? '[data-gecmis] details' : '[data-ozet] li', o.uzak);
+    if (ad === 'chessnerd') await gor(a2, null, '[data-gecmis] .hn-satranc-satir', ['Nerdy', ' kazandı', '1 hamle']);
+    assert.equal(s2.sayi('/rest/v1/rpc/hn_basla'), 0);
   });
 
   for (const ad of secili.filter(x => OYUN[x].mod)) sureli(`üye, gerçek sunucu: ${ad}`, async t => {

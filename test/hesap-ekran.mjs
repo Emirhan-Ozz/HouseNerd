@@ -373,22 +373,26 @@ describe('giriş ekranı', { concurrency: 2 }, () => {
     assert.equal(await s.al(`JSON.stringify(localStorage).includes('yeni1234')`), false);
   });
 
-  test('avatar: kilitli parça seçilmez, unvan ve kapak korunur, yarım kalırsa sorar', async t => {
+  // Skinlerin kendisi test/skin.mjs'dedir. Burada hn_skinler sunucuda henüz yokken pencere WordNerd'in parçalarıyla açılır.
+  test('skinler: kilitli parça seçilmez, unvan ve kapak korunur, yarım kalırsa sorar', async t => {
     const { o, s } = await girisli(t, '/web/', { width: 320, height: 640, mobile: true });
     await s.tikla('.ek-hs-yuz');
-    await s.tikla('.ek-hs-parca [data-kilit="streak2"]');
+    await s.tikla('.ek-skinler [data-parca="cool"][data-kilit]');
     assert.equal(await s.al(`document.querySelector('.ek-hs-not').textContent`), 'WordNerd: 2 günlük seri');
     assert.equal(await s.al(`document.querySelector('[data-kaydet]').disabled`), true);
-    await s.tikla('.ek-hs-parca [data-parca="love"]');
+    assert.equal(await s.al(`!!document.querySelector('[data-gorunus]')`), false);
+    await s.tikla('.ek-skinler [data-parca="love"]');
     await s.tikla('.ek-hs-turler [data-tur="skin"]');
-    await s.tikla('.ek-hs-parca [data-parca="s5"]');
+    await s.tikla('.ek-skinler [data-parca="s5"]');
     await s.esc();
     await s.onay('Kaydetmeden çıkılsın mı?', false);
     assert.equal(await s.al(`document.documentElement.scrollWidth <= 320 && document.querySelector('.ek-hp').scrollWidth <= 320`), true);
     await s.tikla('[data-kaydet]');
-    await s.olana(`!!document.querySelector('.ek-hp [data-bolum]') && document.body.textContent.includes('Yeni avatarın hazır.')`);
+    await s.olana(`document.body.textContent.includes('Yeni görünüşün hazır.')`);
     assert.deepEqual(o.s.kullanicilar.get('ali').avatar, { ...AVATAR, face: 'love', skin: 's5' });
     assert.equal(await s.al(`JSON.parse(localStorage.getItem('wn_me')).avatar.face`), 'love');
+    await s.esc();
+    await s.kapali();
   });
 
   test('kurtarma kodu, diğer cihazlar, şifremi unuttum ve hesap silme', async t => {
@@ -452,7 +456,7 @@ describe('giriş ekranı', { concurrency: 2 }, () => {
     await s.tikla('.ek-hs-oyunlar .ek-dug');
     await s.olana(`document.querySelector('.ek-hs-oyunlar small')?.textContent === '1,240 points · 5-day streak'`);
     await ayara(s);
-    assert.deepEqual(await s.al(`[...document.querySelectorAll('.ek-hs-liste button')].map(b => b.textContent.trim())`), ['Avatar', 'Password', 'Recovery code', 'Sign out other devices']);
+    assert.deepEqual(await s.al(`[...document.querySelectorAll('.ek-hs-liste button')].map(b => b.textContent.trim())`), ['Skins', 'Password', 'Recovery code', 'Sign out other devices']);
   });
 
 });

@@ -233,5 +233,6 @@
   $('vakit').onclick = () => vakit(adlar[(adlar.indexOf(root.dataset.vakit) + 1) % 4]);
 
   // Adreste daire varsa (#chessnerd) çizim bitince oraya in.
-  if (location.hash && $(location.hash.slice(1))) requestAnimationFrame(() => $(location.hash.slice(1)).scrollIntoView());
+  const inilecek = $(location.hash.slice(1));
+  if (inilecek) requestAnimationFrame(() => inilecek.scrollIntoView());
 })();
