@@ -262,6 +262,8 @@ footer { position: relative; z-index: 1; padding: 26px 24px 34px; background: #1
 .kapi .dil button { min-width: 31px; min-height: 32px; padding: 0 6px; border: 0; border-radius: 7px; background: none; color: #3a1420; font: 800 13.500px/1 var(--govde); cursor: pointer; }
 .kapi .dil button[aria-pressed="true"] { background: #b3262f; color: #fff; } .kapi .dil button:not([aria-pressed="true"]):hover { background: #f3dfb0; }
 @media (max-width: 560px) { .kapi > .arkadaslar span:not(.ek-rozet) { display: none; } }
-/* Çevrimiçi oyuncu sayısı: kartın sol üst köşesi (oyunlar/ortak/js/cevrimici.js) */
-.cevrimici { position: absolute; top: 4px; left: 4px; display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; background: #fffdf5; color: #1d2b6b; font-size: 13px; font-weight: 700; line-height: 1.2; box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+/* Çevrimiçi oyuncu sayısı: kat numarasının satırında, ışık anahtarının solunda (oyunlar/ortak/js/cevrimici.js) */
+.cevrimici { position: absolute; top: 37px; right: 72px; display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; background: #fffdf5; color: #1d2b6b; font-size: 13px; font-weight: 700; line-height: 1.2; box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+@media (min-width: 720px) and (max-width: 1120px) { .cevrimici { top: 35px; right: 74px; } .kat:nth-child(odd) .cevrimici { right: calc(50% + 64px); } }
+@media (max-width: 719px) { .cevrimici { top: 31px; right: 62px; } }
 .cevrimici i { width: 8px; height: 8px; border-radius: 50%; background: #1fbf5b; box-shadow: 0 0 0 3px rgba(31, 191, 91, .25); }
