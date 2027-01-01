@@ -10,6 +10,23 @@ Emirhan'ın hesabı gereken ya da bu repoda yapılamayan her şey buraya yazıl�
 
 > **29.12.2026:** Emirhan, Deniz'i Supabase projesine ekledi. Veritabanı ve Edge Function işleri için artık Emirhan beklenmez; Deniz tarafında yapılır. Canlıya uygulamadan önce yine Deniz'in onayı ve yedek gerekir.
 
+### Yayın günü sırası (01.01.2027)
+
+Emirhan ve Deniz onayladı. Deniz canlıya baktı: 17-22. maddeler, iki yönetim dosyası ve `hn_fastnerd` kurulu değil. Yayın bitene kadar canlı veritabanına, iki deponun `main` dalına ve iki yayın dalına başka kimse dokunmuyor.
+
+1. Yedek al. `private.clean_avatar` ile `public.save_avatar` tanımlarını ayrıca sakla (23. madde).
+2. Canlıdaki işlevleri depodakiyle karşılaştır. 1-16. maddelerde fark çıkarsa kuruluma başlama.
+3. SQL dosyalarını dosya adı sırasıyla kur: `20261227200100_hn_yonetim`, `20261227200200_hn_yonetim_oyuncu`, `20261227200300_hn_fastnerd`, `20261227200400_hn_blocknerd`, `20261227200500_hn_fightnerd`, `20261227200600_hn_tennisnerd`, `20261227200700_hn_sayac`, `20261229000000_hn_huni`, `20261229000100_hn_tennisnerd_siralama`, `20270101000000_hn_skin`, `20270101000100_hn_skin_liste`.
+4. `hn-dogrula` ve `hn-satranc` işlevlerini yayınla.
+5. HouseNerd `gece/hesap-ve-liderlik` dalını, hemen ardından WordNerd `skinler` dalını yayınla.
+6. "Canlıda denenecekler" ile 17-23. maddelerdeki denemeleri yap. İki üyeli maçlar için Deniz hazır.
+
+- `hn_sayac` bu sırada doğru yerde: değiştirdiği yedi işlevi sonraki dosyalar yeniden kurmuyor.
+- Ortak paket şartı (en az 29) 01.01.2027'de tamam: canlıdaki ana sayfa ve dokuz oyun 32 veriyor.
+- Prova: WordNerd'in gerçek kurulum dosyaları ve taşınmış düzenle kurulan yerel veritabanında, içinde eski avatar ve RunNerd sonucu varken denendi. Üye, sonuç ve avatar satırları değişmedi, dosyalar ikinci kez de kuruldu, 23. maddedeki geri dönüş çalıştı. Canlıda denenmedi.
+
+### Ayrıntılar
+
 - Oyuncu yönetimi RPC'leri için `supabase/migrations/20261227200100_hn_yonetim.sql`. Deniz'in onayıyla, oynayan cihazların ortak paket 29'a erişebildiği doğrulandıktan sonra uygulanacak.
 - Oyuncu sayfasında skor gizleme, ilerleme sıfırlama ve ad değişikliği için güncel `20261227200100_hn_yonetim.sql` ve `20261227200200_hn_yonetim_oyuncu.sql` dosyalarını bu sırayla uygula. Ad değişikliği WordNerd'ün mevcut `public.rename_user(uuid, text)` işlevini kullanır.
 

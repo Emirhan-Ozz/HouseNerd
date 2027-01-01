@@ -10,7 +10,7 @@
 
 **Skinler (01.01.2027, dalda, yayında değil)** Profilin görünüşü artık yalnız NerdHouse ana sayfasında düzenlenir. Dokuz oyunun her biri 3 ücretsiz ve 7 başarımla açılan skin verir. Kurallar, çizim ölçüleri ve yeni skin ekleme: `docs/skinler.md`.
   - Bitti: Skinler penceresi, 90 skinin çizimi, profil, sıralama, arama, arkadaş ve hesap ekranlarında görünüş, kilitleri sunucuda hesaplayan SQL, WordNerd tarafı (`WordNerdRevolution` deposunda `skinler` dalı; düzenleyici kalktı, "Skinler" düğmesi buraya getirir).
-  - Bekleyen: canlıya geçiş Emirhan ile Deniz'in ortak onayını bekliyor. Sıra `docs/emirhan.md` 23. maddede: SQL, `hn-dogrula`, HouseNerd, hemen ardından WordNerd.
+  - Bekleyen: canlıya geçiş. Emirhan ve Deniz onayladı (01.01.2027), Supabase bağlantısı 02.01.2027'de kurulacak. Sıra `docs/emirhan.md` "Yayın günü sırası" başlığında.
   - 8BallNerd ve ChessNerd'de bilgisayara karşı maç, üye oynarsa artık sunucuya gider (skin açmak için; sıralamaları yok).
   - Sunucuda kaydı olmayan eski başarımlar skin açmaz, yeniden yapılmaları gerekir.
   - FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine sayılmaz; şart pencerede yazar.
