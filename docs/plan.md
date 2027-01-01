@@ -216,3 +216,7 @@ Her mini oyunun ölçüsü `oyunlar.js` içinde yeni `tablo` alanında durur: `{
 - 01.01.2027: Bilgisayara karşı biletli 8BallNerd maçında oyuncunun adı hesap adıyla kaydedilir ("Sen" ya da cihazdaki ad değil), çünkü bu geçmiş profilde herkese görünür.
 - 01.01.2027: FastNerd'de "Devam et"ten, RunNerd'de gecikme cezasından sonraki yol skine de sayılmaz (sıralamadaki kural). Oyun kendi çıkartmasını yine verir; farkı skinin şartı söyler. Toplam metreyi tarayıcıdan almak ya da devamı sunucuda oynatmak istenirse bu karar değişir.
 - 01.01.2027: BlockNerd'deki çift ödül düzeltmesi ayrıca yayınlanmaz, skinlerle birlikte çıkar. Emirhan karar verdi.
+- 01.01.2027: Apartmanda tanıtım panelleri sırayla solda ve sağda durur (en üstte solda). Dar ekranda sıra değişmez: oda üstte, panel altta. Emirhan istedi.
+- 01.01.2027: Odaların penceresi ve ışığı, çatıdaki İstanbul ve sokak günün saatine uyar. Bütün çizimler SVG kalır, dışarıdan görsel alınmaz.
+- 01.01.2027: Oyunun ekranı panelde kendi malzemesinden bir çerçevede oynar; ekranın ortasındaki kat "sahnede"dir (ışık, yaklaşan görüntü, zıplayan başlık). Az hareket isteyende hepsi durur.
+- 01.01.2027: Skinler penceresindeki oyun şeridi oklarla, tekerle, sürükleyerek ve klavyeyle ilerler; art arda basışlar eklenir.

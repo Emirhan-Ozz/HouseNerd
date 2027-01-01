@@ -2,7 +2,7 @@
 // Hiçbiri sayfanın işleyişine karışmaz; bu dosya inmezse apartman eskisi gibi görünür.
 (function () {
   const root = document.documentElement, gok = document.querySelector('.gok');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const az = matchMedia('(prefers-reduced-motion: reduce)'), calm = az.matches;
   root.classList.add('gz');
   const ekle = (html, yer = gok) => { const t = document.createElement('template'); t.innerHTML = html; const e = t.content.firstElementChild; e.setAttribute('aria-hidden', 'true'); yer.insertBefore(e, yer.querySelector('.sehir')); return e; };
 
@@ -30,25 +30,67 @@
     new IntersectionObserver(l => gok.classList.toggle('durgun', !l.at(-1).isIntersecting)).observe(gok); // görünmeyen gökyüzü durur
   }
 
-  /* ---------- odada imleç gezdikçe sahne hafifçe kayar ---------- */
+  /* ---------- ekranın ortasındaki kat sahnededir: ışığı yanar, ekranı ve başlığı canlanır ---------- */
+  if ('IntersectionObserver' in window) {
+    const s = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('sahnede', e.isIntersecting)), { rootMargin: '-46% 0px -46% 0px' });
+    katlar.forEach(k => s.observe(k));
+  }
+
+  /* ---------- çizimlerin içi saniyede 30 kare oynar ----------
+     Tarayıcı, içinde bir şey kıpırdayan SVG'yi baştan çizer; 144 Hz ekranda bu saniyede 144 kez demektir. Sonsuz dönen hareketler burada durdurulur,
+     zamanları hep birlikte ve 33 ms'de bir ilerletilir. Zil gibi bir kez oynayanlara ve görünmeyen (.durgun) çizimlere dokunulmaz. */
+  if (!calm && Element.prototype.getAnimations) {
+    const CIZIM = '.oda > svg, .kasa > svg, .zerre > svg:not(.isinlar), [data-cizim] > svg';
+    let ARA = 1000 / 30, oynayan = [], son = 0, once = 0, yoklama = 0, kare = 0, ort = 16;
+    const topla = () => {
+      oynayan = [];
+      for (const s of document.querySelectorAll(CIZIM)) {
+        if (s.closest('.durgun')) continue;
+        const l = [];
+        for (const a of s.getAnimations({ subtree: true })) {
+          if (a.playState === 'running' && a.effect.getTiming().iterations === Infinity) { a.pause(); a.kare = true; }
+          if (a.kare) l.push(a);
+        }
+        if (l.length) oynayan.push([s, l]);
+      }
+    };
+    const adim = t => {
+      requestAnimationFrame(adim);
+      // Ortalama kare süresi 34 ms'yi geçen zayıf cihazda uçuşan süsler kapanır (.hafif), çizimler saniyede 20 kare oynar.
+      ort += (Math.min(t - kare, 100) - ort) * .01; kare = t;
+      if (ort > 34 && ARA < 50) { ARA = 50; root.classList.add('hafif'); }
+      if (t - son < ARA - 2) return; // pay: 60 Hz ekranda iki kare 33,3 ms'nin kıl payı altında kalabilir
+      const ms = Math.min(t - once, 100); once = t; son = Math.max(son + ARA, t - ARA);
+      if (t > yoklama) { yoklama = t + 400; topla(); }
+      // zamanı boş olan, tarayıcının iptal ettiği harekettir (zil çalınca değişir); ona zaman yazmak onu yeniden başlatırdı
+      for (const [s, l] of oynayan) if (!s.closest('.durgun')) for (const a of l) if (a.currentTime !== null) a.currentTime += ms;
+    };
+    requestAnimationFrame(adim);
+  }
+
+  /* ---------- odada imleç gezdikçe sahne hafifçe kayar, tanıtım ekranı imlece doğru eğilir ---------- */
   if (!calm && matchMedia('(hover: hover)').matches) {
-    let oda = null, bekle = false, x = 0, y = 0;
-    const birak = () => { if (oda) { oda.style.removeProperty('--px'); oda.style.removeProperty('--py'); oda = null; } };
+    // ne: izlenen kutu, hedef: değişkenlerin yazıldığı öge, ad: değişkenlerin adı
+    const IZ = [{ ne: '.oda', hedef: k => k, ad: ['--px', '--py'] }, { ne: '.sahanlik', hedef: k => k.querySelector('.cerceve'), ad: ['--ex', '--ey'] }];
+    let kutu = null, oge = null, ad = null, bekle = false, x = 0, y = 0;
+    const birak = () => { if (oge) ad.forEach(a => oge.style.removeProperty(a)); kutu = oge = null; };
     document.addEventListener('pointermove', e => {
-      const o = e.target.closest ? e.target.closest('.oda') : null;
-      if (o !== oda) birak();
-      if (!o) return;
-      oda = o; x = e.clientX; y = e.clientY;
+      if (az.matches) return;
+      const z = e.target.closest && IZ.find(i => e.target.closest(i.ne)), k = z ? e.target.closest(z.ne) : null;
+      if (k !== kutu) { birak(); kutu = k; if (k) { oge = z.hedef(k); ad = z.ad; } }
+      if (!oge) return;
+      x = e.clientX; y = e.clientY;
       if (bekle) return;
       bekle = true;
       requestAnimationFrame(() => {
         bekle = false;
-        if (!oda) return;
-        const k = oda.getBoundingClientRect();
-        oda.style.setProperty('--px', ((x - k.left) / k.width - .5).toFixed(3));
-        oda.style.setProperty('--py', ((y - k.top) / k.height - .5).toFixed(3));
+        if (!oge) return;
+        const r = oge.getBoundingClientRect(), pay = (v, b, u) => Math.max(-.6, Math.min(.6, (v - b) / u - .5)).toFixed(3);
+        oge.style.setProperty(ad[0], pay(x, r.left, r.width));
+        oge.style.setProperty(ad[1], pay(y, r.top, r.height));
       });
     }, { passive: true });
     document.addEventListener('pointerleave', birak);
+    az.addEventListener('change', birak);
   }
 })();

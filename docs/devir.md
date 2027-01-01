@@ -8,6 +8,13 @@
 
 ## Şu anki durum
 
+**Ana ekran yenilendi (01.01.2027)** Çizimler, tanıtım panelleri ve Skinler penceresindeki oyun şeridi.
+  - Katlar sırayla döner: en üstte panel solda, altındakinde sağda. Telefonda sıra aynı (oda üstte, panel altta).
+  - On oda, çatıdaki İstanbul (köprü, vapur, kuleler) ve sokak yeniden çizildi; pencereler, lambalar ve gölgeler günün saatine uyar. Ortak ışık ve derinlik parçaları `cizim/isik.mjs`, kurallar `cizim/REHBER.md`.
+  - Tanıtım ekranı: her oyunun kendi malzemesinden hareketli çerçevesi var (`cizim/cerceve.mjs`), ekran imlece doğru eğilir, ekranın ortasındaki kat "sahnede" olur. On oyunun görüntüsü 720x450 yeniden çekildi; WordNerd ve ChessNerd artık yanları bulanık dolgu olmadan.
+  - Hız: sonsuz dönen SVG hareketlerini `web/assets/js/guzel.js` durdurup 33 ms'de bir birlikte ilerletir (tarayıcı her karede bütün çizimi boyamasın). Beşte birinden azı görünen kat durur; zayıf cihazda `.hafif` sınıfı uçuşan süsleri kapatır. Yeni çizim eklenince ayrıca bir şey yapmak gerekmez.
+  - Skinler'deki şerit: oklar, fare tekeri, sürükleme ve klavye. Art arda basışlar eklenir; yavaş bilgisayarda kayma yarıda kalıp baştan başlıyordu.
+
 **Skinler (01.01.2027, yayında)** Profilin görünüşü artık yalnız NerdHouse ana sayfasında düzenlenir. Dokuz oyunun her biri 3 ücretsiz ve 7 başarımla açılan skin verir. Kurallar, çizim ölçüleri ve yeni skin ekleme: `docs/skinler.md`.
   - Bitti: Skinler penceresi, 90 skinin çizimi, profil, sıralama, arama, arkadaş ve hesap ekranlarında görünüş, kilitleri sunucuda hesaplayan SQL, WordNerd tarafı (düzenleyici kalktı, "Skinler" düğmesi buraya getirir).
   - Bekleyen: üye hesabıyla canlıda skin seçmek, iki üyeyle 8BallNerd ve TennisNerd maçı, yönetim panelindeki yeni sekmeler. Misafir olarak canlıda denendi, hata yok.

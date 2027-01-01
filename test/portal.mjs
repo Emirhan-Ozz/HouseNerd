@@ -85,12 +85,14 @@ describe('portal ve ortak paket', () => {
       const s = await ac(t), sus = `document.getAnimations().filter(a => a.effect.getComputedTiming().iterations === Infinity)`;
       await s.olana(`!!document.querySelector('.sokak svg')`);
       assert.deepEqual(await s.al(`${sus}.filter(a => a.animationName === 'gz-parilti').flatMap(a => a.effect.getKeyframes()).filter(k => 'left' in k).length`), 0);
-      const yurur = secici => `${sus}.filter(a => a.playState === 'running' && a.effect.target.closest(${JSON.stringify(secici)})).length`;
-      await s.olana(`${yurur('.sokak')} === 0 && ${yurur('.sahanlik, .oda')} === 0`); // bu ekranda ilk kat 80 piksel aşağıdadır
+      // gerçekten ilerleyenler sayılır: çizimlerin içini guzel.js 33 ms'de bir ilerletir, tarayıcının gözünde duruyor görünürler
+      const yurur = secici => `(await (async () => { const l = ${sus}.filter(a => a.effect.target.closest(${JSON.stringify(secici)})).map(a => [a, a.currentTime]); await new Promise(r => setTimeout(r, 250)); return l.filter(([a, t]) => a.currentTime !== t).length; })())`, olur = ifade => s.olana(`(async () => ${ifade})()`);
+      await olur(`${yurur('.sokak')} === 0 && ${yurur('.sahanlik, .oda')} === 0`); // bu ekranda ilk kat 80 piksel aşağıdadır
       await s.al(`document.querySelectorAll('.kat')[4].scrollIntoView({ block: 'center', behavior: 'instant' })`);
-      await s.olana(`${yurur('#liste .kat:nth-child(5) .sahanlik')} > 0`);
+      await olur(`${yurur('#liste .kat:nth-child(5) .sahanlik')} > 0`);
       await s.al(`document.querySelector('.sokak').scrollIntoView({ behavior: 'instant' })`);
-      await s.olana(`${yurur('.sokak')} > 0`);
+      await olur(`${yurur('.sokak')} > 0`);
+      await olur(`${yurur('.sokak svg')} > 0 && ${sus}.filter(a => a.playState === 'running' && a.effect.target.closest('.sokak svg')).length === 0`); // saniyede 30 kare
     });
   });
 

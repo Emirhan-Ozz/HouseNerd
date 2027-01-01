@@ -18,7 +18,7 @@ const enIyi = {
 };
 export default async (ic, k) => {
   const profil = k.sayfa === 'profil';
-  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=34') : await import('../../../ortak/js/siralama.js?v=34');
+  const { default: ac } = profil ? await import('../../../ortak/js/profil.js?v=35') : await import('../../../ortak/js/siralama.js?v=35');
   if (ic.isConnected) return ac(ic, { ...k, oyun: 'noworrynerd', T, modlar: modlar(), yaz, cagri,
     ...(profil ? { enIyi } : { mod: k.yol[0], altBaslik, secildi: id => history.replaceState(history.state, '', '#/siralama/' + id) }) });
 };

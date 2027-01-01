@@ -1,5 +1,5 @@
 // Tek 3D sahne bütün sayfaların arkasında durur. Kort, sitenin temasıdır: tema değişince arena değişir. Sayfa oda.kare'ye kendi işini koyar.
-import { Seyrek } from '../../../ortak/js/kare.js?v=34';
+import { Seyrek } from '../../../ortak/js/kare.js?v=35';
 import { D, sakla } from './kayit.js?v=25'; import { DUNYA } from './dunya-ad.js?v=25'; import { giyim, rakipGiyim } from './esya.js?v=25'; import { RAKIP } from './rakipler.js?v=25'; import { azHareket, bildir } from './parca.js?v=25'; import { T } from './dil.js?v=25'; import { KORT, kortAl } from './kortlar.js?v=25';
 export const oda = { sira: 0, sahne: null, kare: null, hata: null, dunya: '', spor: '', kilit: false, sakin: false }; const seyrek = new Seyrek(); // sakin: maç durduruldu, telefonda kareler seyrelsin
 let soz = null, once = 0; const yaziTipi = () => Promise.race([Promise.all(['italic 900 40px Anybody', '600 20px "Albert Sans"'].map(f => document.fonts.load(f, 'NĞŞİnerd0123').catch(() => 0))), new Promise(r => setTimeout(r, 1800))]);

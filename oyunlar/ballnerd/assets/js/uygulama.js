@@ -2,7 +2,7 @@
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, bugun } from './kayit.js?v=24';
 import { T, dil } from './dil.js?v=24';
 import { $, $$, esc, simge, canlandir, pencere, sor, sec, bildir, kopyala } from './parca.js?v=24';
-import { ekosistem } from '../../../ortak/js/ekosistem.js?v=34';
+import { ekosistem } from '../../../ortak/js/ekosistem.js?v=35';
 import { ses } from './ses.js?v=24'; import { oda, salonHazir } from './oda.js?v=24'; import { azHareket } from './parca.js?v=24'; import { YER } from './salonlar.js?v=24';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=24'), rakip: () => import('./sayfa-rakip.js?v=24'), mac: () => import('./sayfa-mac.js?v=24'), ikili: () => import('./sayfa-ikili.js?v=24'), canli: () => import('./sayfa-canli.js?v=24'), okul: () => import('./sayfa-okul.js?v=24'), gunluk: () => import('./sayfa-gunluk.js?v=24'), dakika: () => import('./sayfa-dakika.js?v=24'), dolap: () => import('./sayfa-dolap.js?v=24'), gecmis: () => import('./sayfa-gecmis.js?v=24'), profil: () => import('./sayfa-gecmis.js?v=24') };

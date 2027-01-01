@@ -9,7 +9,7 @@ const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: Math.round(puan) + (a.
 const cagri = (s, sayfa, boyut) => ['hn_rating_siralama', { p_tur: s.mod, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 export default async (ic, k) => {
   const [m, satranc, rating] = k.sayfa === 'profil'
-    ? await Promise.all([import('../../../ortak/js/profil.js?v=34'), import('./gecmis.js?v=36'), import('./rating-profil.js?v=36')])
-    : [await import('../../../ortak/js/siralama.js?v=34')];
+    ? await Promise.all([import('../../../ortak/js/profil.js?v=35'), import('./gecmis.js?v=36'), import('./rating-profil.js?v=36')])
+    : [await import('../../../ortak/js/siralama.js?v=35')];
   if (ic.isConnected) return m.default(ic, { ...k, oyun: 'chessnerd', T, modlar: k.sayfa === 'profil' ? profilModlari : modlar, yaz, satranc, ek: rating?.default, cagri, donemsiz: true });
 };

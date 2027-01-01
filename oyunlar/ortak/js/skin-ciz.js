@@ -1,7 +1,7 @@
 // Oyunların skin çizimlerini gerektiğinde yükler ve avatar çizicisine (WN) ekler.
 //   const WN = await avatarHazir(avatar1, avatar2);  yuz.innerHTML = WN.avatarSVG(avatar1);
 // WordNerd de bu dosyayı canlı yükler (assets/js/skin.js); orada çizici zaten sayfadadır. avatarHazir, kapakResmi, skinBul ve skinRenk'in adı değişmez.
-import { SKIN, skinBul, skinOyunu, skinRenk } from './skin-liste.js?v=34';
+import { SKIN, skinBul, skinOyunu, skinRenk } from './skin-liste.js?v=35';
 export { skinBul, skinRenk };
 
 const yuklenen = new Map(); // oyun → söz
@@ -23,7 +23,7 @@ export const gereken = avatar => (avatar && typeof avatar === 'object'
 
 /** Verilen avatarların çizilebildiği WN'yi döndürür. */
 export async function avatarHazir(...avatarlar) {
-  if (!window.WN?.avatarSVG) await import('./wordnerd-avatar.js?v=34');
+  if (!window.WN?.avatarSVG) await import('./wordnerd-avatar.js?v=35');
   if (window.WN.avatarEk) await Promise.all([...new Set(avatarlar.flatMap(gereken))].map(oyunYukle));
   return window.WN;
 }

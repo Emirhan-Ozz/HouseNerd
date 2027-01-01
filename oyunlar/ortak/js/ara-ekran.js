@@ -1,10 +1,10 @@
 // Oyuncu arama penceresi (WordNerd'deki aramanın aynısı). Hesaplar WordNerd ile ortak sunucudadır: search_users bulur, set_follow takip eder.
 // Arkadaşlar bu tarayıcıdaki listeden gelir (arkadas.js). Son aramalar da WordNerd ile ortaktır: localStorage "wn_searches_<hesap>", biçimi suggest.js'teki gibi [{ q, user }].
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=34';
-import { arkadaslar, acikMi, YER, hesapAdiMi } from './arkadas.js?v=34';
-import { arkadasPencere } from './arkadas-ekran.js?v=34';
-import { ikon } from './ikon.js?v=34';
-import { unvan, yuzCiz } from './gorunum.js?v=34';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=35';
+import { arkadaslar, acikMi, YER, hesapAdiMi } from './arkadas.js?v=35';
+import { arkadasPencere } from './arkadas-ekran.js?v=35';
+import { ikon } from './ikon.js?v=35';
+import { unvan, yuzCiz } from './gorunum.js?v=35';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), kucuk = s => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i');
 const COK = 5, SATIR = 20, SURE = 12000;

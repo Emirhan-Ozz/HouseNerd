@@ -11,7 +11,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
   /* ---------- sıralama ---------- */
   /** Serbest ve Günün Koşusu geçmişe yazılır; üyeyse sunucunun bileti (serbestte tohumu da) istenir. Bilet 1,2 saniyede gelmezse koşu yerel kalır */
   async function biletAl(mod) {
-    depo ||= await import('../../../ortak/js/sonuc.js?v=34').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
+    depo ||= await import('../../../ortak/js/sonuc.js?v=35').catch(() => null); if (!depo) return null; const e = depo.basla('runnerd', mod, { tekrar: true });
     let z; await Promise.race([e.bilet, new Promise(r => { z = setTimeout(r, 1200); })]); clearTimeout(z); return e;
   }
   /** Sıralamaya ilk düşüşe (ya da koşunun bırakıldığı ana) kadarki çarpansız puan gider; gecikme cezasıyla sürdürülen kısım sayılmaz */
@@ -24,7 +24,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     const yaz = m => { if (p.isConnected) p.innerHTML = `${puan} · ${m}`; };
     if (!kayit.sahip) {
       yaz(`<button type="button" class="ince-dug" data-hesap-pencere>${T('Giriş yap, sıralamaya gir', 'Sign in to get ranked')}</button>`);
-      const { degisince, ben } = await import('../../../ortak/js/hesap.js?v=34'), birak = degisince(() => { if (p.isConnected && !ben()) return; birak(); yaz(T('Bir sonraki koşun sıralamaya girer', 'Your next run will be ranked')); });
+      const { degisince, ben } = await import('../../../ortak/js/hesap.js?v=35'), birak = degisince(() => { if (p.isConnected && !ben()) return; birak(); yaz(T('Bir sonraki koşun sıralamaya girer', 'Your next run will be ranked')); });
       return;
     }
     if (kayit.durum !== 'bekliyor') return yaz(T('Bu tarayıcıda kaldı', 'Kept in this browser'));
@@ -32,7 +32,7 @@ export default function (ana, { yol, sayfa, baslik, git, cuzdan }) {
     const s = (await depo.gecmis('runnerd', { sahip: kayit.sahip, sinir: 20 })).find(x => x.id === kayit.id);
     if (s?.durum === 'ret') return yaz(T('Bu koşu sıralamaya kabul edilmedi', 'This run was not accepted'));
     if (s?.sunucu !== 'onayli') return yaz(s?.durum === 'bekliyor' && !s.sunucu ? T('Henüz gönderilemedi, sırada bekliyor', 'Not sent yet, still in the queue') : T('Doğrulama bekliyor', 'Awaiting verification'));
-    const { rpc } = await import('../../../ortak/js/hesap.js?v=34');
+    const { rpc } = await import('../../../ortak/js/hesap.js?v=35');
     const r = await rpc('hn_siralama', { p_oyun: 'runnerd', p_mod: mod, p_donem: mod === 'gunluk' ? 'gun' : 'tum', p_kapsam: 'herkes', p_sayfa: 1, p_boyut: 1 }), ben = r.veri?.ok && r.veri.ben;
     yaz(ben ? `<a href="#/siralama?mod=${mod}">${mod === 'gunluk' ? T(`Bugün ${ben.sira}. sıradasın`, `You are #${ben.sira} today`) : T(`Sıran ${ben.sira}.`, `You are #${ben.sira}`)}</a>` : `<a href="#/siralama?mod=${mod}">${T('Sıralama', 'Ranking')}</a>`);
   }

@@ -1,6 +1,6 @@
 // FightNerd'in iskeleti: üst bant, ayarlar, sayfalar arası geçiş. Sayfaların kendisi sayfa-*.js dosyalarındadır.
 import { D, sakla, hepsiniSil, silmeNotu, bulutBagla, alinir, bugun } from './kayit.js?v=22'; import { T, dil } from './dil.js?v=22'; import { $, $$, simge, canlandir, pencere, sor, sayi, bildir, kopyala, azHareket } from './parca.js?v=22'; import { ses, sesHazirla, muzik } from './ses.js?v=22'; import { oda, kaliteKur, ayarKur } from './oda.js?v=22'; import { ROZET, rozetBak } from './rozet.js?v=22';
-import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=34'; import { dilSec } from '../../../ortak/js/arkadas.js?v=34';
+import { arkadaslik } from '../../../ortak/js/arkadaslik.js?v=35'; import { dilSec } from '../../../ortak/js/arkadas.js?v=35';
 const kok = document.documentElement;
 const SAYFA = { '': () => import('./sayfa-ana.js?v=22'), masa: () => import('./sayfa-masa.js?v=22'), kalemlik: () => import('./sayfa-kalemlik.js?v=22'), kotuler: () => import('./sayfa-kotuler.js?v=22'), gunluk: () => import('./sayfa-gunluk.js?v=22'), skorlar: () => import('./sayfa-skorlar.js?v=22'), oyna: () => import('./sayfa-oyun.js?v=22'), yaris: () => import('./sayfa-oyun.js?v=22'), siralama: () => import('./sayfa-siralama.js?v=22'), profil: () => import('./sayfa-siralama.js?v=22') };
 /** Arkadaşlar ortak pakettendir; günün sayısında ulaşılan sayfa listelerinde görünür */

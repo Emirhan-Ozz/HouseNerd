@@ -34,8 +34,8 @@ const cagri = (s, sayfa, boyut) => s.mod === 'bolum'
   : ['hn_siralama', { p_oyun: 'blocknerd', p_mod: s.mod, p_donem: s.donem, p_kapsam: s.kapsam, p_sayfa: sayfa, p_boyut: boyut }];
 
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=34')
-    : await import('../../../ortak/js/siralama.js?v=34');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=35')
+    : await import('../../../ortak/js/siralama.js?v=35');
   if (!ic.isConnected) return;
   const no = +k.soru?.get('bolum');
   const secim = no >= 1 && no <= SAYI ? { mod: 'bolum', alt: no } : {};
@@ -50,7 +50,7 @@ export default async (ic, k) => {
 
 // Kendi profilinde bu cihazdaki (üyede hesap kopyasındaki) kayıtlar; başkasınınkinde sunucunun doğruladıkları.
 async function bolumleriGoster(ic, yol, kapat) {
-  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=34');
+  const { uyeMi, ben, rpc, degisince } = await import('../../../ortak/js/hesap.js?v=35');
   const profil = ic.querySelector('.hn-profil');
   if (!profil) return kapat;
   const alan = document.createElement('section');

@@ -34,7 +34,7 @@ export function hesapTazele() {
 /* ---------- kurulum ---------- */
 
 function yukle() {
-  return yukleme ||= import('./hesap.js?v=34').then(m => {
+  return yukleme ||= import('./hesap.js?v=35').then(m => {
     H = m;
     H.degisince(degisti);
     C.bulutBagla?.(H, C);
@@ -71,7 +71,7 @@ export function hesapKur(c) {
   const oturumVarsa = () => {
     if (H) return;
     // sonuc.js açılınca sırada bekleyen sonuçları gönderir: oyuncu yalnız ana sayfaya baksa da giderler.
-    try { if (localStorage.getItem('wn_auth')) yukle().then(() => import('./sonuc.js?v=34')).catch(() => {}); } catch { /* depo kapalı */ }
+    try { if (localStorage.getItem('wn_auth')) yukle().then(() => import('./sonuc.js?v=35')).catch(() => {}); } catch { /* depo kapalı */ }
   };
   oturumVarsa();
   // Skin düzenleyicisi yalnız NerdHouse ana sayfasındadır; oyunlar ve WordNerd #skinler bağlantısıyla gelir.
@@ -111,7 +111,7 @@ async function ac(skinler = false) {
   const engel = () => C.mesgul?.() && !C.girisGerek?.();
   if (engel()) return void C.bildir(T('Oyun sürüyor. Giriş penceresini oyun bitince açabilirsin.', 'A game is in progress. You can sign in when it ends.'));
   let ekran;
-  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=34'), yukle()]); }
+  try { [ekran] = await Promise.all([import('./hesap-ekran.js?v=35'), yukle()]); }
   catch { return C.bildir(T('Giriş ekranı yüklenemedi. Bağlantını kontrol et.', 'The sign-in screen could not load. Check your connection.')); }
   if (!engel()) ekran[skinler ? 'skinAc' : 'hesapAc'](C, H);
 }

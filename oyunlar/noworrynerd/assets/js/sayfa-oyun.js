@@ -12,7 +12,7 @@ import { ses, titre } from './ses.js?v=24';
 import { eko } from './uygulama.js?v=24';
 import { havaKur } from './sahneler.js?v=24';
 import { skorKutusu } from './skor.js?v=24';
-import { yarisim } from '../../../ortak/js/arkadas.js?v=34';
+import { yarisim } from '../../../ortak/js/arkadas.js?v=35';
 const YARISLIK = OYUNLAR.filter(o => !o.sonsuz && !o.kalici);
 export default async function (kok, { yol, git, baslik, sayfa }) {
   const kod = sayfa === 'yaris' ? yol[0] || '-' : null, [id, mod] = kod ? [YARISLIK[karma('yaris ' + kod) % YARISLIK.length].id] : yol, og = OYUN[id], gun = mod === 'gun' ? bugun() : null;
@@ -21,7 +21,7 @@ export default async function (kok, { yol, git, baslik, sayfa }) {
   const davet = kod && yarisim(kod);
   if (kod && !davet) { git(''); bildir(T('Yarış daveti bulunamadı.', 'Race invitation not found.')); return; }
   baslik(T(...og.ad));
-  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=24`), import('../../../ortak/js/sonuc.js?v=34').catch(() => null), Promise.race([havaKur(), new Promise(r => setTimeout(r, 2500))])]); // hava yavaş inerse oyun beklemez, gelince boyanır
+  const [m, depo] = davet?.ben?.b ? [] : await Promise.all([import(`./oyun/${id}.js?v=24`), import('../../../ortak/js/sonuc.js?v=35').catch(() => null), Promise.race([havaKur(), new Promise(r => setTimeout(r, 2500))])]); // hava yavaş inerse oyun beklemez, gelince boyanır
   if (!kok.isConnected) return;
   const yaris = kod ? eko.yaris(kod, { kapaninca: () => git('') }) : null;
   if (kod && !yaris) { git(''); return; }

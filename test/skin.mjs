@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { setTimeout as bekle } from 'node:timers/promises';
 import { after, before, describe, test } from 'node:test';
 import { SART, SKIN, YUVALAR } from '../oyunlar/ortak/js/skin-liste.js';
 import { gercekSunucu } from './gercek-sunucu.mjs';
@@ -136,7 +137,7 @@ describe('skin düzenleyicisi', { concurrency: 3 }, () => {
     // Bütün türler dar telefonda taşmadan ve adıyla görünür
     for (const tur of await s.al(`[...document.querySelectorAll('[data-tur]')].map(b => b.dataset.tur)`)) {
       await s.tik(`[data-tur="${tur}"]`);
-      assert.equal(await s.al(`document.documentElement.scrollWidth <= 320 && [...document.querySelectorAll('.ek-hp, .ek-sk-liste')].every(k => k.scrollWidth <= k.clientWidth + 1)`), true, `${tur} taşıyor`);
+      assert.deepEqual(await s.al(`[document.documentElement, ...document.querySelectorAll('.ek-hp, .ek-sk-liste')].filter((k, i) => k.scrollWidth > (i ? k.clientWidth + 1 : 320)).map(k => [k.className || 'sayfa', k.scrollWidth, k.clientWidth, [...k.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > k.getBoundingClientRect().right + 1).slice(0, 4).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + ' ' + Math.round(e.getBoundingClientRect().right))])`), [], `${tur} taşıyor`);
       assert.deepEqual(await s.al(`[...document.querySelectorAll('[data-parca]')].filter(b => !b.getAttribute('aria-label') || !b.firstElementChild.innerHTML).map(b => b.dataset.parca)`), [], tur);
     }
     await s.tik('[data-kaydet]');
@@ -184,6 +185,42 @@ describe('skin düzenleyicisi', { concurrency: 3 }, () => {
     await s.al('history.back()');
     await s.sorulan(true);
     await s.kapali();
+  });
+
+  test('oyun şeridi: oklar, fare tekeri, sürükleme ve klavye ilerletir; sürüklemek seçmez', async t => {
+    const { sekme } = await kur(t), s = await sekme('/web/#skinler');
+    await s.gir();
+    await s.acik();
+    await s.tik('[data-gorunus="oyun"]');
+    const yer = `Math.round(document.querySelector('.ek-hs-turler').scrollLeft)`, son = `(e => e.scrollWidth - e.clientWidth)(document.querySelector('.ek-hs-turler'))`, ok = y => `document.querySelector('[data-kay="${y}"]')`;
+    await s.olana(`${yer} === 0 && ${ok(-1)}.disabled && !${ok(1)}.disabled`);
+    assert.ok(await s.al(son) > 300, 'şerit taşmıyor');
+    for (let i = 0; i < 3; i++) await s.al(`${ok(1)}.click()`); // art arda basışlar eklenir
+    await s.olana(`${yer} >= ${son} - 1 && ${ok(1)}.disabled && !${ok(-1)}.disabled`);
+    const [x, y] = await s.al(`(r => [r.left + r.width / 2, r.top + r.height / 2])(document.querySelector('.ek-hs-turler').getBoundingClientRect())`);
+    const fare = (type, ek) => s.komut('Input.dispatchMouseEvent', { type, x, y, button: 'none', ...ek });
+    await fare('mouseWheel', { deltaX: 0, deltaY: -200 });
+    await s.olana(`${yer} < ${son} - 100`);
+    await bekle(300);
+    const once = await s.al(yer), secili = () => s.al(`document.querySelector('.ek-hs-turler [aria-pressed="true"]').dataset.oyun`), ilk = await secili();
+    await fare('mousePressed', { button: 'left', buttons: 1, clickCount: 1 });
+    for (const k of [10, 40, 90]) await fare('mouseMoved', { x: x + k, button: 'left', buttons: 1 });
+    await fare('mouseReleased', { x: x + 90, button: 'left', clickCount: 1 });
+    await s.olana(`Math.abs(${yer} - ${once - 90}) < 3`);
+    assert.equal(await secili(), ilk, 'sürüklemek seçmez');
+    assert.equal(await s.al(`document.querySelector('.ek-hs-turler .oyun > :first-child').dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true }))`), false, 'simge resim olarak sürüklenmez');
+    await s.al(`${ok(1)}.click()`);
+    await fare('mouseWheel', { deltaX: -3000, deltaY: 0 });
+    await bekle(900); // okun hedefi yana kaydırmayı geri almaz
+    assert.equal(await s.al(yer), 0, 'yana kaydırma kalır');
+    await s.tik('[data-oyun="ballnerd"]');
+    await bekle(900); // kayma bitsin
+    const orta = await s.al(yer);
+    assert.ok(orta > 60, 'seçilen oyun ortaya gelir');
+    await s.al(`void (window.dugme = document.activeElement)`);
+    for (const type of ['keyDown', 'keyUp']) await s.komut('Input.dispatchKeyEvent', { type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
+    await s.olana(`document.activeElement.matches('[data-oyun][aria-pressed="true"]') && document.activeElement === dugme.nextElementSibling`);
+    await s.olana(`${yer} > ${orta} + 40`);
   });
 
   test('skin listesi alınamazsa yeniden denenir; İngilizce; oyundan ana sayfaya gelinir', async t => {

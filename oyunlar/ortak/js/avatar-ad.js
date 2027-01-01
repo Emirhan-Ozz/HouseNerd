@@ -1,5 +1,5 @@
 // Avatar parçalarının ve onları açan başarımların adları [Türkçe, İngilizce]. Hangi parçanın kime açık olduğunu sunucu söyler (get_profile).
-import { skinBul } from './skin-liste.js?v=34';
+import { skinBul } from './skin-liste.js?v=35';
 export const PARCA = {
   // Yüz ifadesi
   face_smile: ['Gülümseme', 'Smile'],

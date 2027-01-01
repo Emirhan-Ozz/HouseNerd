@@ -1,7 +1,7 @@
 // Arkadaşla canlı maç. Kodu bilen girer: ilk iki kişi oynar, sonrakiler skoru izler. Sunucuda maç tutulmaz.
 // Her iki tarayıcı da aynı maçı kendi içinde yürütür; vuran vuruşunu, karşılayan sayının nasıl bittiğini yollar. Şaşarsa kuran kişinin skoru geçer.
 import { odaAc, vitrin, oda, tema } from './oda.js?v=25'; import { Akis } from './akis.js?v=25'; import { D, sakla } from './kayit.js?v=25'; import { T } from './dil.js?v=25'; import { $, esc, nerdy, canlandir, simge, bildir, kopyala, adresi } from './parca.js?v=25'; import { Oda, kodUret, kodGecerli } from './canli.js?v=25'; import { giyim, RAKET, KILIK } from './esya.js?v=25'; import { DUNYA } from './dunya-ad.js?v=25'; import { BICIM } from './kural.js?v=25'; import { sonucKart, setler } from './sonuc.js?v=25'; import { ses } from './ses.js?v=25'; import { ver } from './cikartma.js?v=25'; import { kis } from './fizik.js?v=25'; import { maciYaz, sahipKim, macIdMi, ozetAl, ozetOku } from './mac-gecmisi.js?v=25';
-import { rpc } from '../../../ortak/js/hesap.js?v=34';
+import { rpc } from '../../../ortak/js/hesap.js?v=35';
 const TEPKI = [['Güzel vuruş!', 'Nice shot!'], ['Yok artık!', 'No way!'], ['Az kaldı!', 'So close!'], ['Ha ha!', 'Ha ha!'], ['Yoruldum!', 'I need a break!'], ['Bir daha!', 'Again!']], temizAd = a => String(a ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16), S = Number.isFinite, TUR = ['ust', 'kes', 'lob', 'kisa'], KAL = ['mukemmel', 'iyi', 'erken', 'gec', 'uzak', 'dal'], NEDEN = ['as', 'cift', 'kazandiran', 'disari', 'ag', 'servisHata', 'let'];
 const RENK = [{ renk: '#63c05f', koyu: '#2b7430' }, { renk: '#5fb8ff', koyu: '#1d5a9a' }];
 /* Karşıdan gelen hiçbir şeye olduğu gibi güvenilmez */

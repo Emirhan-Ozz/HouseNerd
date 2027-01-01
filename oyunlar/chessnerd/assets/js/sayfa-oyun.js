@@ -13,7 +13,7 @@ import { seciciHtml, seciciBagla, sureHtml, sureBagla } from './secici.js?v=36';
 import { cal } from './ses.js?v=36';
 import { basar } from './basarim.js?v=36';
 import { pgnKopyala } from './baglanti.js?v=36';
-import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=34';
+import { basla as sonucBasla } from '../../../ortak/js/sonuc.js?v=35';
 
 const isaretli = f => (f > 0 ? '+' + f : f < 0 ? '−' + -f : '±0');
 const h01 = r => (r === 'w' ? 0 : 1);

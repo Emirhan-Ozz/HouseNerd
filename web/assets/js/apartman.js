@@ -27,8 +27,9 @@
     try {
       const yanit = await fetch(src);
       if (!yanit.ok) throw new Error(yanit.status);
-      kutu.insertAdjacentHTML('afterbegin', await yanit.text());
-      kutu.querySelector('svg').setAttribute('focusable', 'false');
+      kutu.insertAdjacentHTML(yol.startsWith('cerceve/') ? 'beforeend' : 'afterbegin', await yanit.text()); // çerçeve ekranın önünde durur
+      kutu.querySelectorAll('svg').forEach(s => s.setAttribute('focusable', 'false'));
+      if (T(0, 1)) kutu.querySelectorAll('text[data-en]').forEach(t => { t.textContent = t.dataset.en; });
     } catch (e) { // dosyadan açılınca fetch çalışmaz: düz resim göster
       const img = new Image();
       img.alt = '';
@@ -64,19 +65,22 @@
   const KIS = x => `<circle cx="${x}" cy="7.500" r="4"/><path d="M${x - 7} 21q0-8 7-8t7 8z"/>`;
   const KISI = { 1: `<svg viewBox="0 0 24 24">${KIS(12)}</svg>`, 2: `<svg viewBox="0 0 34 24">${KIS(9)}${KIS(25)}</svg>`, c: '<svg class="hat" viewBox="0 0 26 24"><path d="M3 10a14 14 0 0 1 20 0M7 14.500a8.500 8.500 0 0 1 12 0"/><circle cx="13" cy="19" r="2.200"/></svg>' };
   const KISI_AD = k => k.split(' ').map(x => ({ 1: T('Tek kişi', 'Single player'), 2: T('iki kişi', 'two players'), c: T('çevrimiçi', 'online') }[x])).join(', ');
+  // ekranın arkasında dönen ışınlar: 15 dilim
+  const ISIN = Array.from({ length: 15 }, (_, i) => [i * 24, i * 24 + 9].map(a => a * Math.PI / 180).map(a => `${(Math.cos(a) * 100).toFixed(1)} ${(Math.sin(a) * 100).toFixed(1)}`)).map(([a, b]) => `M0 0L${a}L${b}Z`).join('');
   $('liste').innerHTML = oyunlar.map((o, i) => `
     <li class="kat" id="${o.id}" style="--duvar:${o.renk.duvar};--lambri:${o.renk.lambri};--yazi:${o.renk.yazi};--vurgu:${o.renk.vurgu};--vurgu-yazi:${o.renk.vurguYazi}">
       <article class="sahanlik" aria-labelledby="${o.id}-ad">
         <p class="no"><b>${katNo(i)}</b><span class="kisiler" role="img" aria-label="${o.kisi ? KISI_AD(o.kisi) : ''}">${(o.kisi || '').split(' ').map(k => KISI[k] || '').join('')}</span>
           <button type="button" class="anahtar" role="switch" aria-checked="true" data-isik="${i}" title="${T('Işık', 'Light')}" aria-label="${T(`${esc(o.ad)} odasının ışığı`, `Light in the ${esc(o.ad)} room`)}"><i></i></button></p>
-        <h2 id="${o.id}-ad"${o.ad.length > 10 ? ' class="uzun"' : ''}>${esc(o.ad)}</h2>
+        <h2 id="${o.id}-ad"${o.ad.length > 10 ? ' class="uzun"' : ''} aria-label="${esc(o.ad)}">${[...o.ad].map((h, k) => `<i aria-hidden="true" style="--i:${k}">${esc(h)}</i>`).join('')}</h2>
         ${o.tek ? `<p class="tek">${esc(T(...o.tek))}</p>` : ''}
-        ${o.durum === 'acik' && o.link ? `<a class="cerceve oyna" href="${esc(o.link)}" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/oyun/${o.id}.webp${surum}" data-src="assets/oyun/${o.id}.webm${surum}" width="560" height="350"></video><span class="cerceve-ok"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a>` : ''}
+        ${o.durum === 'acik' && o.link ? `<a class="cerceve oyna" href="${esc(o.link)}" tabindex="-1" aria-hidden="true"><span class="kasa"><span class="ekran"><video muted loop playsinline preload="none" poster="assets/oyun/${o.id}.webp${surum}" data-src="assets/oyun/${o.id}.webm${surum}" width="720" height="450"></video><span class="cerceve-ok"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></span></span></a>` : ''}
         <div class="isler">
           ${o.durum === 'acik' && o.link ? `<a class="dugme ana oyna" href="${esc(o.link)}" aria-label="${T(`${esc(o.ad)} oyna`, `Play ${esc(o.ad)}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>${T('Oyna', 'Play')}</a>` : ''}
           <button type="button" class="dugme zil${o.durum === 'acik' ? '' : ' ana'}" data-zil="${i}" title="${T('Zili çal', 'Ring the bell')}" aria-label="${T(`${esc(o.ad)} zilini çal`, `Ring the ${esc(o.ad)} bell`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 0-2 2v.6A7 7 0 0 0 5 11v5l-2 3h18l-2-3v-5a7 7 0 0 0-5-6.400V4a2 2 0 0 0-2-2zm-2.500 18a2.500 2.500 0 0 0 5 0z"/></svg></button>
         </div>
         <div class="paspas" aria-hidden="true">${paspas(o)}</div>
+        <div class="zerre" aria-hidden="true"><svg class="isinlar" viewBox="-100 -100 200 200"><radialGradient id="isin-${o.id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="92"><stop offset=".2" stop-color="var(--vurgu)"/><stop offset="1" stop-color="var(--vurgu)" stop-opacity="0"/></radialGradient><path d="${ISIN}" fill="url(#isin-${o.id})"/></svg></div>
       </article>
       <div class="oda durgun" data-i="${i}" role="img" aria-label="${T(`${esc(o.sakin[0])} adlı karakterin odası`, `The room of ${esc(o.sakin[1])}`)}">
         ${DURUM[o.durum] ? `<span class="durum ${o.durum}">${DURUM[o.durum]}</span>` : ''}
@@ -91,9 +95,12 @@
   const yukleyici = new IntersectionObserver(list => list.forEach(e => {
     if (!e.isIntersecting) return;
     yukleyici.unobserve(e.target);
-    ciz(e.target, 'daireler/' + oyunlar[e.target.dataset.i].id);
+    const { id } = oyunlar[e.target.dataset.i], kat = e.target.closest('.kat'), kasa = kat.querySelector('.kasa');
+    ciz(e.target, 'daireler/' + id);
+    if (kasa) { ciz(kasa, 'cerceve/' + id); ciz(kat.querySelector('.zerre'), 'cerceve/zerre-' + id); }
   }), { rootMargin: '900px 0px' });
-  const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting)));
+  // Katların beşte birinden azı görünüyorsa da durur: çizimin kıpırdaması pahalıdır, kenardan görünen komşu kat boşuna yük olmasın.
+  const izleyici = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('durgun', !e.isIntersecting || (!!e.target.closest('.kat') && e.intersectionRatio < .2))), { threshold: [0, .2] });
   odalar.forEach(o => { yukleyici.observe(o); izleyici.observe(o); });
   [maskot, ...document.querySelectorAll('.sahanlik, .sokak')].forEach(e => izleyici.observe(e));
   // Oyun görüntüsü yalnızca ekrandayken indirilir ve oynar; az hareket isteyende resmi kalır.

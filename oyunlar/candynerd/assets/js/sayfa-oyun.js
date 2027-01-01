@@ -86,7 +86,7 @@ export default async function (kok, { yol, baslik, sayfa, git }) {
   async function biletAl() {
     bilet = kayit = null;
     if (kip === 'gunluk' || yaris) return null;
-    depo ||= await import('../../../ortak/js/sonuc.js?v=34').catch(() => null);
+    depo ||= await import('../../../ortak/js/sonuc.js?v=35').catch(() => null);
     const e = depo?.basla('candynerd', kip, { tekrar: true }); if (!e) return null;
     let sure; await Promise.race([e.bilet, new Promise(ok => { sure = setTimeout(ok, 1200); })]); clearTimeout(sure);
     const t = e.tohumAl(); bilet = e; if (!tohumMu(t)) return null;

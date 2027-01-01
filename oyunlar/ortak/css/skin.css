@@ -13,7 +13,14 @@
 .ek-sk-kart .yuv { position: absolute; top: 8px; right: 8px; width: 44px; min-height: 44px; }
 .ek-sk-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .ek-sk-sec > .ek-hp-sek { flex: none; }
-.ek-sk-sec > .ek-hs-turler { margin: 0 -5px; padding: 5px; }
+/* Oyun ve parça şeridi: iki ucunda ok, gizli kalan uç solar */
+.ek-sk-serit { display: grid; flex: none; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 4px; }
+.ek-sk-serit > [data-kay] { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); cursor: pointer; transition: opacity .15s, translate .15s; }
+.ek-sk-serit > [data-kay]:disabled { opacity: .28; cursor: default; }
+.ek-sk-serit > [data-kay="-1"]:not(:disabled):active { translate: -3px 0; } .ek-sk-serit > [data-kay="1"]:not(:disabled):active { translate: 3px 0; }
+.ek-sk-serit > .ek-hs-turler { --sol: 22px; --sag: 22px; padding: 5px; overscroll-behavior-x: contain; user-select: none; mask-image: linear-gradient(90deg, transparent, #000 var(--sol), #000 calc(100% - var(--sag)), transparent); }
+.ek-sk-serit:has(> [data-kay="-1"]:disabled) > .ek-hs-turler { --sol: 0px; } .ek-sk-serit:has(> [data-kay="1"]:disabled) > .ek-hs-turler { --sag: 0px; }
+.ek-sk-serit.sigar { grid-template-columns: minmax(0, 1fr); } .ek-sk-serit.sigar > [data-kay] { display: none; }
 .ek-hs-turler .oyun { display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 7px; text-align: left; }
 .ek-hs-turler .oyun img { width: 30px; height: 30px; }
 .ek-hs-turler .oyun small { display: block; font-size: .78rem; font-weight: 650; opacity: .85; }
@@ -90,7 +97,7 @@
   .ek-skinler header { min-height: 0; padding-block: 0; margin-bottom: -4px; }
   .ek-sk-sec { display: grid; grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); gap: 4px 10px; }
   .ek-sk-sec > .ek-hp-sek { align-self: center; padding: 3px; } .ek-sk-sec .ek-hp-sek button { min-height: 38px; padding: 0 11px; font-size: .9rem; }
-  .ek-sk-sec > .ek-hs-turler:first-child, .ek-sk-liste { grid-column: 1 / -1; }
+  .ek-sk-sec > .ek-sk-serit:first-child, .ek-sk-liste { grid-column: 1 / -1; }
   .ek-sk-satirlar button { min-height: 64px; grid-template-columns: 52px minmax(0, 1fr); } .ek-sk-ornek { width: 52px; height: 52px; }
   .ek-skinler .ek-hp-alt { grid-template-columns: minmax(0, 1fr) auto; padding: 5px 12px; } .ek-skinler .ek-hs-not { display: block !important; grid-column: 1 !important; grid-row: 1 !important; min-height: 0; text-align: left; } .ek-skinler [data-kaydet] { grid-area: 1 / 2 !important; min-width: 130px; }
 }

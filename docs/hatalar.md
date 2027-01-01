@@ -1,5 +1,20 @@
 # Hata günlüğü
 
+## Ana ekranın yenilenmesi (01.01.2027, ortak sürüm 35)
+
+İlk satır yayındaydı, öbürleri yayına çıkmadan bulundu. Denemeler `test/skin.mjs` ve `test/portal.mjs`'tedir.
+
+| Hata ve tekrarlama | Düzeltme |
+| --- | --- |
+| Skinler, oyun şeridi: bilgisayarda yana kaydırmak. | Şeridi ilerletecek ok yoktu, fare tekeri de işlemiyordu. Ok, teker, sürükleme ve klavye eklendi. |
+| Aynı yerde oka art arda basmak. | Her basış kaymayı baştan başlatıyor, yavaş bilgisayarda beş basış bir adım ediyordu; basışlar eklenir. |
+| Oka basıp hemen yana kaydırmak ya da simgeden tutup sürüklemek. | Şerit okun hedefine dönüyor, simge resim olarak sürükleniyordu. |
+| 320 piksellik telefonda çift katların tanıtım paneli ekrana girerken. | Panel sağdan geldiği için sayfa bir an 20 piksel genişliyordu; dar ekranda soldan gelir. |
+| Zile basmak. | Çizimleri 30 karede ilerleten kod, iptal edilmiş hareketi yeniden başlatıyordu; ona dokunmaz. |
+| WordNerd ve ChessNerd tanıtım görüntüleri. | Yanları bulanık dolguydu; ekranın kendisinden 16:10 kesit alındı. |
+
+Hız (1600×900, 165 Hz ekran, aynı bilgisayarda art arda): CandyNerd katında 132 → 73, WordNerd katında 161 → 98, ChessNerd katında 134 → 97 kare/sn. Sahne zenginleştiği için düştü. Kare süresi ortalaması 34 ms'yi geçen cihazda `guzel.js` `.hafif` sınıfını ekler, uçuşan süsler kapanır.
+
 ## Skinlerin denetimi (01.01.2027)
 
 Hiçbiri yayına çıkmadı. "Eski" yazan satırlar skinlerden önce de vardı. Denemeler `test/skin.mjs`, `supabase/test/skin.mjs`, `test/profil.mjs` ve `test/uctan.mjs`'tedir.

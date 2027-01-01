@@ -1,7 +1,7 @@
 // Arkadaşların ekranda görünen kısmı: liste penceresi, gelen davet kartı, selamlar ve yarış çubuğu.
-import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=34';
-import { rastKod, kodMu } from './hat.js?v=34';
-import { ikon } from './ikon.js?v=34';
+import { K, temam, OYUNLAR, YER, TEPKI, GUN, arkadaslar, acikMi, acikSayi, adim, temizAd, hesapAdiMi, bugun, dinle, degis, davetYap, davetIptal, davetAc, arkadasSil, tepkiYolla, cagir, cevapla, gorunAyar, bilgiYenile, yokla, yarisKur, yarisim, yarisPuan, yarisBirak } from './arkadas.js?v=35';
+import { rastKod, kodMu } from './hat.js?v=35';
+import { ikon } from './ikon.js?v=35';
 let C = null, T = null; const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), $ = (s, k = document) => k.querySelector(s);
 const ner = (hal, tema = document.documentElement.dataset.theme ? '' : temam(), sinif = '') => `<span class="nerdy ${sinif}" data-anim="${hal}"${tema ? ` data-theme="${esc(tema)}"` : ''} aria-hidden="true"></span>`;
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/'; // kendi deposunda durur, adresi aynı site olduğu için kaydı ortaktır
@@ -47,7 +47,7 @@ function macPencere(f) {
     if (!e.target.closest('a') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     p.kapat(); pen?.kapat();
   });
-  import('./profil.js?v=34').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
+  import('./profil.js?v=35').then(m => m.arkadasMaclari(alan, f, C)).catch(() => {
     alan.removeAttribute('aria-busy');
     alan.textContent = T('Maçlar alınamadı.', 'Could not load matches.');
   });
@@ -56,7 +56,7 @@ function macPencere(f) {
 const gorunus = new Map(); // hesap → { yuz, unvan }
 async function gorunusAl() {
   const l = arkadaslar().filter(f => !f.bekliyor && hesapAdiMi(f.hesap)); if (!l.length || C.oyun === 'wordnerd') return;
-  try { const m = await import('./gorunum.js?v=34'); await Promise.all(l.map(async f => { const g = await m.hesapGorunusu(f.hesap, T); if (g) gorunus.set(f.hesap, g); })); } catch { return; }
+  try { const m = await import('./gorunum.js?v=35'); await Promise.all(l.map(async f => { const g = await m.hesapGorunusu(f.hesap, T); if (g) gorunus.set(f.hesap, g); })); } catch { return; }
   if (gorunus.size) ciz();
 }
 function kisi(f) {

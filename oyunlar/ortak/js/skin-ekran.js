@@ -1,12 +1,12 @@
 // Skinler: profilin görünüşünü değiştiren tek yer. Yalnız NerdHouse ana sayfasında açılır (docs/skinler.md).
 // Hangi skinin var ve açık olduğunu sunucu söyler: get_profile WordNerd'inkileri, hn_skinler öteki oyunlarınkini.
 // Pencerenin kendisi (geri tuşu, "kaydetmeden çıkılsın mı") hesap-ekran.js'teki kutu()'dur.
-import { ikon } from './ikon.js?v=34';
-import { OYUNLAR } from './arkadas.js?v=34';
-import { PARCA, BASARIM, unvanAdi } from './avatar-ad.js?v=34';
-import { SART, skinBul, skinOyunu, skinRenk } from './skin-liste.js?v=34';
-import { hepsiHazir } from './skin-ciz.js?v=34';
-import { kapakHtml, renkVer, stil, stilYukle, unvan } from './gorunum.js?v=34';
+import { ikon } from './ikon.js?v=35';
+import { OYUNLAR } from './arkadas.js?v=35';
+import { PARCA, BASARIM, unvanAdi } from './avatar-ad.js?v=35';
+import { SART, skinBul, skinOyunu, skinRenk } from './skin-liste.js?v=35';
+import { hepsiHazir } from './skin-ciz.js?v=35';
+import { kapakHtml, renkVer, stil, stilYukle, unvan } from './gorunum.js?v=35';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const TUR = {
@@ -26,7 +26,7 @@ export function skinPenceresi({ C, T, H, kutu, esc, pen }) {
   const sayi = n => Number(n).toLocaleString(T('tr-TR', 'en-GB'));
   const simge = o => `<img src="${new URL(`../../../web/assets/img/simge/${o}.svg`, import.meta.url).href}" alt="" width="26" height="26">`;
   pen({ degisti: () => { if (!gonderiliyor && ben()?.id !== kim) k.kapat(); } });
-  const bicim = Promise.all([stilYukle(), stil(new URL('../css/skin.css?v=34', import.meta.url).href)]);
+  const bicim = Promise.all([stilYukle(), stil(new URL('../css/skin.css?v=35', import.meta.url).href)]);
 
   let gorunus = 'parca', tur = 'face', oyun = 'wordnerd';
 
@@ -79,7 +79,7 @@ export function skinPenceresi({ C, T, H, kutu, esc, pen }) {
           <button type="button" class="ek-dug yuv" data-zar aria-label="${T('Rastgele', 'Random')}" title="${T('Rastgele', 'Random')}">${ikon('zar', 20)}</button></div>
         <div class="ek-sk-sec">
           ${oyunlar.length > 1 ? `<div class="ek-hp-sek" role="group" aria-label="${T('Skinleri sırala', 'Browse skins')}"><button type="button" data-gorunus="parca">${T('Parçalar', 'Parts')}</button><button type="button" data-gorunus="oyun">${T('Oyunlar', 'Games')}</button></div>` : ''}
-          <div class="ek-hs-turler" role="group"></div>
+          <div class="ek-sk-serit"><button type="button" data-kay="-1" aria-label="${T('Sola kaydır', 'Scroll left')}">${ikon('geri', 20)}</button><div class="ek-hs-turler" role="group"></div><button type="button" data-kay="1" aria-label="${T('Sağa kaydır', 'Scroll right')}">${ikon('ileri', 20)}</button></div>
           <div class="ek-hp-govde ek-sk-liste"></div>
         </div></div>
       <div class="ek-hp-alt"><p class="ek-hs-not" role="status"></p><p class="ek-hp-hata" role="alert"></p>
@@ -129,11 +129,13 @@ export function skinPenceresi({ C, T, H, kutu, esc, pen }) {
       if (!turler.includes(tur)) tur = turler[0];
       if (!oyunlar.includes(oyun)) oyun = oyunlar[0];
       sekmeler.setAttribute('aria-label', parcali ? T('Parçalar', 'Parts') : T('Oyunlar', 'Games'));
-      sekmeler.innerHTML = parcali ? turler.map(t => `<button type="button" data-tur="${t}" aria-pressed="${t === tur}">${T(...TUR[t])}</button>`).join('')
+      // Şerit yalnız görünüş değişince kurulur: her seçimde yeniden kurulsa kaydırılan yer kaybolurdu.
+      if (sekmeler.dataset.ne === gorunus) for (const b of sekmeler.children) b.setAttribute('aria-pressed', String((b.dataset.tur ?? b.dataset.oyun) === (parcali ? tur : oyun)));
+      else { sekmeler.dataset.ne = gorunus; sekmeler.scrollLeft = 0; sekmeler.innerHTML = parcali ? turler.map(t => `<button type="button" data-tur="${t}" aria-pressed="${t === tur}">${T(...TUR[t])}</button>`).join('')
         : oyunlar.map(o => {
           const l = parcalar.filter(p => p.o === o && (p.sart || o !== 'wordnerd')), acik = l.filter(p => !p.kapali).length;
           return `<button type="button" class="oyun" data-oyun="${o}" aria-pressed="${o === oyun}">${simge(o)}<span>${OYUNLAR[o]}<small>${acik}/${l.length}</small></span></button>`;
-        }).join('');
+        }).join(''); }
       if (parcali) {
         const l = parcalar.filter(p => p.t === tur).sort((a, b) => a.kapali - b.kapali);
         liste.innerHTML = `<div class="ek-hs-parca ek-sk-kare tur-${tur}">${l.map(kare).join('')}</div>`;
@@ -144,7 +146,57 @@ export function skinPenceresi({ C, T, H, kutu, esc, pen }) {
       }
       liste.scrollTop = 0;
       goster();
+      ortala();
     }
+
+    /* ---------- şerit: oklar, fare tekeri, sürükleme ve klavye okları ---------- */
+    const serit = bul('.ek-sk-serit'), oklar = serit.querySelectorAll('[data-kay]'), yumusak = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    // Basışlar üst üste eklenir: yavaş bilgisayarda yarım kalan kayma baştan başlamaz. Süre dolunca şerit hedefte değilse oraya konur.
+    let hedef = null, bekci = 0;
+    const birak = () => { clearTimeout(bekci); hedef = null; };
+    function kaydir(x) {
+      const son = sekmeler.scrollWidth - sekmeler.clientWidth, pay = Math.min(60, sekmeler.clientWidth / 4, son / 2);
+      hedef = Math.max(0, Math.min(son, x));
+      if (hedef < pay) hedef = 0; else if (hedef > son - pay) hedef = son; // uca az kaldıysa ucuna git
+      sekmeler.scrollTo({ left: hedef, behavior: yumusak });
+      clearTimeout(bekci);
+      bekci = setTimeout(() => { if (Math.abs(sekmeler.scrollLeft - hedef) > 1) sekmeler.scrollTo({ left: hedef, behavior: 'instant' }); hedef = null; uclar(); }, 700);
+    }
+    function ortala() {
+      const y = sekmeler.querySelector('[aria-pressed="true"]');
+      if (y) kaydir(y.offsetLeft - sekmeler.offsetLeft - (sekmeler.clientWidth - y.offsetWidth) / 2);
+      uclar();
+    }
+    function uclar() {
+      const son = sekmeler.scrollWidth - sekmeler.clientWidth, x = sekmeler.scrollLeft;
+      serit.classList.toggle('sigar', son < 2);
+      oklar[0].disabled = x < 2; oklar[1].disabled = x > son - 2;
+    }
+    let bas = null, suruklendi = false;
+    sekmeler.addEventListener('scroll', uclar, { passive: true });
+    new ResizeObserver(uclar).observe(sekmeler);
+    sekmeler.addEventListener('wheel', e => {
+      if (e.ctrlKey || serit.classList.contains('sigar')) return;
+      e.preventDefault(); birak(); // yana kaydırma da burada yapılır: tarayıcı, okun süren kaymasını bırakıp ona uymaz
+      sekmeler.scrollLeft += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 32 : 1);
+    }, { passive: false });
+    sekmeler.addEventListener('dragstart', e => e.preventDefault()); // simgeden tutunca resim değil şerit sürüklenir
+    sekmeler.addEventListener('focusin', e => { if (e.target.getAttribute('aria-pressed') !== 'true') birak(); }); // Tab ile gezerken şerit geri dönmez
+    sekmeler.addEventListener('pointerdown', e => { suruklendi = false; birak(); if (e.pointerType === 'mouse' && e.button === 0) bas = { x: e.clientX, sol: sekmeler.scrollLeft }; });
+    sekmeler.addEventListener('pointermove', e => {
+      if (!bas) return;
+      if (!(e.buttons & 1)) { bas = null; return; }
+      if (!suruklendi && Math.abs(e.clientX - bas.x) > 6) { suruklendi = true; sekmeler.setPointerCapture(e.pointerId); }
+      if (suruklendi) sekmeler.scrollLeft = bas.sol + bas.x - e.clientX;
+    });
+    for (const ad of ['pointerup', 'pointercancel']) sekmeler.addEventListener(ad, () => { bas = null; });
+    sekmeler.addEventListener('click', e => { if (suruklendi) { suruklendi = false; e.stopPropagation(); } }, true); // sürükleyip bırakmak seçim değildir
+    sekmeler.addEventListener('keydown', e => {
+      const l = [...sekmeler.children], i = l.indexOf(e.target.closest('button')), y = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: l.length - 1 }[e.key];
+      if (i < 0 || y === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      l[y]?.click();
+    });
 
     /* ---------- olaylar ---------- */
     d.querySelector('.ek-sk').addEventListener('click', e => {
@@ -156,10 +208,9 @@ export function skinPenceresi({ C, T, H, kutu, esc, pen }) {
       else if (s.tur || s.oyun) {
         if (s.tur) tur = s.tur; else oyun = s.oyun;
         ciz();
-        const y = sekmeler.querySelector('[aria-pressed="true"]');
-        y.focus({ preventScroll: true });
-        sekmeler.scrollTo({ left: y.offsetLeft - sekmeler.offsetLeft - (sekmeler.clientWidth - y.offsetWidth) / 2 });
-      } else if ('zar' in s) rastgele();
+        sekmeler.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      } else if (s.kay) kaydir((hedef ?? sekmeler.scrollLeft) + s.kay * sekmeler.clientWidth * .75);
+      else if ('zar' in s) rastgele();
       else if (s.parca) {
         const p = bulParca(s.yuva, s.parca);
         not.textContent = p.sart && p.kapali ? `${OYUNLAR[p.o]}: ${nasil(p)}` : '';

@@ -1,4 +1,4 @@
-import { kayitKur } from '../../../ortak/js/bulut.js?v=34';
+import { kayitKur } from '../../../ortak/js/bulut.js?v=35';
 import { MEKAN, ISTAKA, TAKIM } from './mekan.js?v=24';
 import { ILK_KARAKTER, karakterDuzelt } from './karakter.js?v=24';
 const ANAHTAR = 'ballnerd-1';

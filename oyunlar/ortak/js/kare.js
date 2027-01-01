@@ -1,5 +1,5 @@
 // 3D oyunların ortak kare düzeni: telefonda gereksiz kare çizmez, yavaş cihazda görüntüyü bozmadan hafifler.
-import { TELEFON, dokunulmadi } from './serin.js?v=34';
+import { TELEFON, dokunulmadi } from './serin.js?v=35';
 export { TELEFON };
 /** Bu kare atlansın mı? Yalnız telefonda: sakinken (menü, bekleme; parmak da ekranda değilken) saniyede 30 kare yeter; 120 Hz ekranda oyun da 60'ı geçmez; menüye 45 saniye dokunulmazsa son resim ekranda kalır */
 export class Seyrek { constructor() { this.son = -1e9; } atla(t, sakin = false, menu = false) { if (!TELEFON) return false; if (menu && dokunulmadi() > 45000) return true; if (t - this.son < (sakin && dokunulmadi() > 900 ? 28 : 10)) return true; this.son = t; return false; } }

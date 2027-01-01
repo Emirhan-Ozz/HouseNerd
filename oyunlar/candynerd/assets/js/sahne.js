@@ -4,7 +4,7 @@ import { RENK, YATAY, DIKEY, KAZAN, ARI, DAHI, YUMURTA, BISKUVI, KARAMEL, KASE, 
 import { cal, titre } from './ses.js?v=25';
 import { azHareket } from './parca.js?v=25';
 import { tepsi, desenKur } from './dukkan.js?v=25';
-import { Seyrek } from '../../../ortak/js/kare.js?v=34';
+import { Seyrek } from '../../../ortak/js/kare.js?v=35';
 
 const TIK = 40, PI2 = Math.PI * 2, YON = [[0, 1], [-1, 0], [0, -1], [1, 0]], YAZI = '"Bagel Fat One", "Baloo 2", system-ui, sans-serif';
 const OZEL_AD = { [YATAY]: 'oklava-yat', [DIKEY]: 'oklava-dik', [KAZAN]: 'kazan', [ARI]: 'ari', [DAHI]: 'dahi', [YUMURTA]: 'yumurta' };

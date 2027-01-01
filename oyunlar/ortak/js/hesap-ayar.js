@@ -1,8 +1,8 @@
 // Girili oyuncunun hesap penceresi: Profil ve Ayarlar. Portalda, dokuz oyunda aynıdır; WordNerd'e gitmeden her şey burada yapılır.
 // Pencerenin kendisi (geri tuşu, yarım form sorusu) hesap-ekran.js'teki kutu()'dur; yalnızca girili oyuncu açınca yüklenir.
-import { ikon } from './ikon.js?v=34';
-import { OYUNLAR } from './arkadas.js?v=34';
-import { renkVer, stilYukle, unvan, yuzCiz as avatarCiz } from './gorunum.js?v=34';
+import { ikon } from './ikon.js?v=35';
+import { OYUNLAR } from './arkadas.js?v=35';
+import { renkVer, stilYukle, unvan, yuzCiz as avatarCiz } from './gorunum.js?v=35';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 

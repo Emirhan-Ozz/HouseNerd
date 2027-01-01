@@ -26,3 +26,16 @@ Bakmak için repo kökünde `python -m http.server 5180`, sonra:
 - Animasyonda yalnızca `transform` ve `opacity`. `filter`, `mix-blend-mode`, `mask`, `foreignObject`, `<image>`, `<script>`, dış adres yok; hale için saydama giden `rad()` kullan.
 - `@media(prefers-reduced-motion:reduce)` içinde bütün hareketler kapanır.
 - Dosya 130 KB altında. Yazı varsa Türkçesi doğru olsun.
+
+## Işık, vakit ve derinlik (`cizim/isik.mjs`)
+- `isikDefs('xx')` ve `isikCss('xx')` çizimin geçişlerini ve hareketlerini ekler; hepsi dairenin önekini alır. Parçalar: pencere göğü (`gok`, `bulut`, `sehir`), ışık huzmesi (`huzme`), lamba halesi (`lamba`), ampul dizisi (`ampuller`), yerdeki yansıma (`yansima`), loşluk (`los`).
+- Odalar günün saatini sayfadan okur: `--g1..4`, `--gunes`, `--bulut`, `--pencere` ve `--oda-*` (isin, guc, lamba, los, los-renk, yildiz). Değerleri `web/assets/css/guzel.css` verir; çizimde her değişkenin bir yedeği yazılır.
+- Ana öğe solmasın: loşluk `los()` ile çizildikten sonra tahta ve karakter eklenir (örnek: `wordnerd.mjs`).
+- `derin(1|3|4|5, çizim)` katmanı imleçle birlikte kayar: 1 en arkada, 5 en önde. `dk1`, `dk3`, `dk4`, `dk5` sınıfları ortaktır, önek almaz.
+- Oda geniş ekranda iki yandan 130 birime kadar kırpılır: okunacak yazı x 130 ile 1470 arasında kalsın.
+
+## Tanıtım ekranı (`cizim/cerceve.mjs`)
+- `web/assets/img/cerceve/<ad>.svg` oyunun çerçevesidir: tuval 640x450, görüntünün yeri (26, 54) noktasından 588x367,5. Süsler üst kenara oturur, 45 birimden çok yukarı taşmaz. Önek: `f` + odanın öneki.
+- `zerre-<ad>.svg` panelin arkasında süzülen parçalardır; rengini panelin yazı renginden alır.
+- İngilizcesi ayrı olan yazıya `data-en="..."` eklenir, sayfa dili İngilizceyse o yazı görünür.
+- Görüntüler `node cizim/oyun-kaydi.mjs [oyun...]` ile oyunun kendisinden çekilir (720x450, 24 kare). `kirp` seçicisi ya da `[x, y, en, boy]` 16:10 olursa yanlarda bulanık dolgu çıkmaz.

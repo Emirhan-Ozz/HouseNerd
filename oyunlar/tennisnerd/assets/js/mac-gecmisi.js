@@ -1,6 +1,6 @@
 // Biten maçın kaydı: ortak sonuç geçmişine (IndexedDB) yazılır. Canlı maçta iki üye de bildirirse sunucuya "iki_taraf" gider.
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=34';
-import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=34';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=35';
+import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=35';
 
 export const sahipKim = () => (uyeMi() ? ben().id : null);
 export const macIdMi = id => typeof id === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id);

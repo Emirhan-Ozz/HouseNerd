@@ -10,7 +10,7 @@ const arabaAdi = id => Object.hasOwn(ARABA, id) ? T(...ARABA[id].ad) : '';
 const yaz = ({ puan, ayrinti: a }, { sayi }) => ({ deger: sayi(puan), ek: [a.metre !== undefined && `${sayi(a.metre)} m`, arabaAdi(a.araba)] });
 
 async function enIyiSurusler(alan, { ad, T, gecerli }) {
-  const { rpc } = await import('../../../ortak/js/hesap.js?v=34');
+  const { rpc } = await import('../../../ortak/js/hesap.js?v=35');
   const { veri } = await rpc('hn_fastnerd_en_iyi', { p_ad: ad });
   if (!gecerli() || !veri?.ok || !veri.satirlar.length) return;
   const yer = T('tr-TR', 'en-GB'), sayi = n => Number(n).toLocaleString(yer);
@@ -29,8 +29,8 @@ async function sahne(ic) {
   oda.kare = dt => { t += dt; s.kare(dt, dt, 0, { dunya: D.secim.dunya, duz: 1, vitrin: { aci: 2.5 + Math.sin(t * .12) * .5, yuk: .3, uzak: 15, dx: innerWidth < 900 ? 0 : -5, fov: .7 } }); };
 }
 export default async (ic, k) => {
-  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=34')
-    : await import('../../../ortak/js/siralama.js?v=34');
+  const { default: ac } = k.sayfa === 'profil' ? await import('../../../ortak/js/profil.js?v=35')
+    : await import('../../../ortak/js/siralama.js?v=35');
   if (!ic.isConnected) return;
   vurguKur(D.secim.dunya);
   const kapat = await ac(ic, { ...k, oyun: 'fastnerd', T, modlar, yaz,

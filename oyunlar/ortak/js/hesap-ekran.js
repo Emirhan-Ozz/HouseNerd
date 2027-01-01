@@ -1,7 +1,7 @@
 // Pencere oyunlarınkini değil kendi <dialog>'unu kullanır: yarım formu ve gösterilen kurtarma kodunu Esc, geri tuşu ya da oyunun
 // "bütün pencereleri kapat"ı sormadan kapatmasın.
-import { ikon } from './ikon.js?v=34';
-import { EV } from './ev.js?v=34';
+import { ikon } from './ikon.js?v=35';
+import { EV } from './ev.js?v=35';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -11,7 +11,7 @@ export function hesapAc(c, hesap) {
   if (pen) return;
   C = c; T = c.T; H = hesap; sonra = null;
   if (!H.uyeMi()) return girisPenceresi();
-  import('./hesap-ayar.js?v=34').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, skinlereGit, pen: p => { pen = p; } }); },
+  import('./hesap-ayar.js?v=35').then(m => { if (!pen && H.uyeMi()) m.hesapPenceresi({ C, T, H, kutu, kodCiz, hataYaz, esc, skinlereGit, pen: p => { pen = p; } }); },
     () => C.bildir(T('Hesap penceresi yüklenemedi. Bağlantını kontrol et.', 'The account window could not load. Check your connection.')));
 }
 
@@ -20,7 +20,7 @@ export function skinAc(c, hesap) {
   if (pen) return;
   C = c; T = c.T; H = hesap; sonra = null;
   if (!H.uyeMi()) { sonra = () => skinAc(c, hesap); return girisPenceresi(); }
-  import('./skin-ekran.js?v=34').then(m => { if (!pen && H.uyeMi()) m.skinPenceresi({ C, T, H, kutu, esc, pen: p => { pen = p; } }); },
+  import('./skin-ekran.js?v=35').then(m => { if (!pen && H.uyeMi()) m.skinPenceresi({ C, T, H, kutu, esc, pen: p => { pen = p; } }); },
     () => C.bildir(T('Skinler yüklenemedi. Bağlantını kontrol et.', 'Skins could not load. Check your connection.')));
 }
 const skinlereGit = () => { if (C.oyun === 'housenerd') skinAc(C, H); else { C.giderken?.(); location.href = EV + '#skinler'; } };

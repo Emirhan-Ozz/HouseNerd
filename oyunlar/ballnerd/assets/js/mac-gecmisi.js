@@ -1,5 +1,5 @@
-import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=34';
-import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=34';
+import { ben, uyeMi } from '../../../ortak/js/hesap.js?v=35';
+import { gecmiseYaz } from '../../../ortak/js/sonuc.js?v=35';
 
 export const sahipKim = () => uyeMi() ? ben().id : null;
 export const hesapAdi = () => ben()?.username;

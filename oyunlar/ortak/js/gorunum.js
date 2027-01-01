@@ -1,9 +1,9 @@
 // Oyuncunun NerdHouse'ta seçtiği görünüş (avatar, kapak, unvan, renk) her ekranda buradan çizilir.
 // Avatarı olmayan ya da çizimi inmeyen oyuncunun yerindeki Nerdy ya da harf olduğu gibi kalır.
-import { rpc } from './hesap.js?v=34';
-import { avatarHazir, kapakResmi } from './skin-ciz.js?v=34';
-import { skinRenk } from './skin-liste.js?v=34';
-import { unvanAdi } from './avatar-ad.js?v=34';
+import { rpc } from './hesap.js?v=35';
+import { avatarHazir, kapakResmi } from './skin-ciz.js?v=35';
+import { skinRenk } from './skin-liste.js?v=35';
+import { unvanAdi } from './avatar-ad.js?v=35';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const dolu = a => !!a && typeof a === 'object' && Object.keys(a).length > 0;
@@ -20,7 +20,7 @@ export function stil(adres) {
   }
   return stiller.get(adres);
 }
-export const stilYukle = () => stil(new URL('../css/gorunum.css?v=34', import.meta.url).href);
+export const stilYukle = () => stil(new URL('../css/gorunum.css?v=35', import.meta.url).href);
 
 /** Avatarı alanın içine çizer. Çizdiyse true. */
 export async function yuzCiz(alan, avatar, gecerli = () => true) {

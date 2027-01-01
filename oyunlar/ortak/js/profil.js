@@ -1,10 +1,10 @@
 // Ortak profil ve arkadaşların bu tarayıcıdaki maçları.
-import { ben, uyeMi, rpc, degisince } from './hesap.js?v=34';
-import { sor } from './hesap-menu.js?v=34';
-import { gecmis } from './sonuc.js?v=34';
-import { OYUNLAR } from './arkadas.js?v=34';
-import { EV } from './ev.js?v=34';
-import { kapakHtml, renkVer, stilYukle as gorunumStili, unvan, yuzCiz } from './gorunum.js?v=34';
+import { ben, uyeMi, rpc, degisince } from './hesap.js?v=35';
+import { sor } from './hesap-menu.js?v=35';
+import { gecmis } from './sonuc.js?v=35';
+import { OYUNLAR } from './arkadas.js?v=35';
+import { EV } from './ev.js?v=35';
+import { kapakHtml, renkVer, stilYukle as gorunumStili, unvan, yuzCiz } from './gorunum.js?v=35';
 
 const WORDNERD = 'https://emirhan-ozz.github.io/WordNerdRevolution/';
 const OYUN = Object.keys(OYUNLAR).filter(o => o !== 'wordnerd');
@@ -25,7 +25,7 @@ function stilYukle() {
   if (stil) return;
   stil = document.createElement('link');
   stil.rel = 'stylesheet';
-  stil.href = new URL('../css/profil.css?v=34', import.meta.url).href;
+  stil.href = new URL('../css/profil.css?v=35', import.meta.url).href;
   stil.onerror = () => { stil.remove(); stil = null; };
   document.head.append(stil);
 }
